@@ -2,6 +2,16 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.402.0 - November 30, 2026 (Value for Money Studio)
+
+### Added
+
+- **Value for Money Studio** (`Labs/value-for-money-lab.html`), the 36th Free Studio. Six calculators in one page: unit costs and marginal cost, cost-effectiveness with an ICER and dominance rules, cost per DALY averted, cost-benefit analysis (net present value, benefit-cost ratio, internal rate of return, simple and discounted payback), social return on investment (deadweight, attribution, displacement, duration, drop-off and discounting, with several outcomes), and value for money (the four Es, an equity ratio, a multiple of cash and a cost-consequence table). Each has a worked example, and the cost-benefit and SROI tabs show a sensitivity table. The calculation core is a pure-function block checked against hand and independent Python calculations.
+
+### For Learners
+
+- **Value for Money Studio**: calculate unit costs, cost-effectiveness and ICER, cost per DALY averted, net present value and IRR, social return on investment and value for money, with a sensitivity table that shows how far each answer moves if your assumptions change. Each calculator loads a worked example in one click.
+
 ## Unreleased: the Evaluator's Desk, held until the files are uploaded to the products bucket
 
 ### Added

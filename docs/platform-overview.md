@@ -77,7 +77,7 @@ Each game:
 
 ---
 
-## Interactive Studios (35 Free Studio tools)
+## Interactive Studios (36 Free Studio tools)
 
 Studios are browser-based workbenches where you build something. Unlike courses (where you read and reflect), studios are hands-on: you follow a guided workflow and produce a real output.
 
@@ -306,7 +306,7 @@ Switch languages from the platform interface. This makes ImpactMojo usable for t
 
 ## What's free and what needs a paid plan?
 
-The vast majority of ImpactMojo is **completely free**, and it will stay that way. All 22 flagship and 84 foundational courses, 135 games, 35 Free Studio tools, handouts, ImpactLex, case studies, DevDiscourses, and Dataverse are available at no cost.
+The vast majority of ImpactMojo is **completely free**, and it will stay that way. All 22 flagship and 84 foundational courses, 135 games, 36 Free Studio tools, handouts, ImpactLex, case studies, DevDiscourses, and Dataverse are available at no cost.
 
 Paid memberships (starting at ₹399/month) unlock additional tools, PDF/PNG export from studios, certificates, and priority access to coaching and workshops.
 
