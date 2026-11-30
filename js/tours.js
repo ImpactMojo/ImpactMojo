@@ -136,7 +136,7 @@
   // keep the "<number> <type>" phrasing when editing.
   var TOURS = {
     index: [
-      { intro: '<strong>Welcome to ImpactMojo</strong><br>Development know-how for South Asia: 22 flagship and 84 foundational courses, 135 games and 35 Free Studio tools, built by practitioners and free to use. Here is a quick look round.' },
+      { intro: '<strong>Welcome to ImpactMojo</strong><br>Development know-how for South Asia: 22 flagship and 84 foundational courses, 135 games and 36 Free Studio tools, built by practitioners and free to use. Here is a quick look round.' },
       { element: '.im-sc-nav', whenVisible: true, intro: '<strong>Menu</strong><br>Five groups: Learn, Tools, Data, Read and Membership. Learn holds the 22 flagship courses, the 84 shorter courses of the 101 Series and Code School.' },
       { element: '.im-sc-menu', whenVisible: true, intro: '<strong>Menu</strong><br>Every part of the site, grouped as Learn, Tools, Data and Read. A small dot marks what changed recently.' },
       { element: '.im-sc-search', whenVisible: true, intro: '<strong>Search everything</strong><br>Search every course, studio, game and companion, and the answers to common questions. On a computer, Ctrl+K opens it from any page.' },

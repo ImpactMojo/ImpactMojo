@@ -2,13 +2,13 @@
 
 ## What Are the ImpactMojo Studios?
 
-ImpactMojo offers **35 interactive studios**: hands-on workbenches where you build, design, and practice real development skills. Unlike courses (which teach concepts) or games (which simulate dynamics), studios produce **tangible outputs** (a Theory of Change diagram, a MEL plan, a policy brief) that you can export and use in your actual work.
+ImpactMojo offers **36 interactive studios**: hands-on workbenches where you build, design, and practice real development skills. Unlike courses (which teach concepts) or games (which simulate dynamics), studios produce **tangible outputs** (a Theory of Change diagram, a MEL plan, a policy brief) that you can export and use in your actual work.
 
 All studios are **free, browser-based, and require no login**.
 
 ---
 
-## The 35 Studios
+## The 36 Studios
 
 ### MEL & Research Studios
 
@@ -34,6 +34,7 @@ All studios are **free, browser-based, and require no login**.
 |-----|---------------|------|
 | **Design Thinking Studio** | A human-centred design process from empathy mapping to prototyping | [Open](/Labs/design-thinking-lab.html) |
 | **Community Development Studio** | A participatory community assessment and action plan | [Open](/Labs/community-lab.html) |
+| **Value for Money Studio** | Cost-effectiveness, cost per DALY, cost-benefit, SROI and value-for-money results with sensitivity analysis | [Open](/Labs/value-for-money-lab.html) |
 | **Risk and Mitigation Studio** | A risk register with likelihood, impact, and mitigation strategies | [Open](/Labs/risk-mitigation-lab.html) |
 | **Resource and Sustainability Studio** | A resource mobilisation and sustainability plan | [Open](/Labs/resource-sustainability-lab.html) |
 | **Impact and Partnerships Studio** | A partnership mapping and impact measurement framework | [Open](/Labs/impact-partnerships-lab.html) |

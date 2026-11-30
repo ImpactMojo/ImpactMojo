@@ -206,6 +206,7 @@ Hands-on workbenches where you build, design, and practice real skills.
 | 5 | Design Thinking Studio | MEL | [Open](/Labs/design-thinking-lab.html) |
 | 6 | Community Development Studio | MEL | [Open](/Labs/community-lab.html) |
 | 7 | Policy & Advocacy Studio | Philosophy & Governance | [Open](/Labs/policy-advocacy-lab.html) |
+| 8b | Value for Money Studio | MEL | [Open](/Labs/value-for-money-lab.html) |
 | 8 | Risk and Mitigation Studio | MEL | [Open](/Labs/risk-mitigation-lab.html) |
 | 9 | Resource and Sustainability Studio | MEL | [Open](/Labs/resource-sustainability-lab.html) |
 | 10 | Impact and Partnerships Studio | MEL | [Open](/Labs/impact-partnerships-lab.html) |
