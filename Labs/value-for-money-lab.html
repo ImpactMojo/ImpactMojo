@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0F172A">
+    <title>Value for Money Studio | ImpactMojo</title>
+<!-- share:start -->
+<link rel="canonical" href="https://www.impactmojo.in/labs/value-for-money-lab.html">
+<meta name="description" content="Free calculators for unit costs, cost-effectiveness and ICER, cost per DALY averted, cost-benefit analysis with NPV, IRR and payback, social return on investment, value for money and multiples of cash, with sensitivity analysis.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ImpactMojo">
+<meta property="og:title" content="Value for Money Studio | ImpactMojo">
+<meta property="og:description" content="Free calculators for unit costs, cost-effectiveness and ICER, cost per DALY averted, cost-benefit analysis with NPV, IRR and payback, social return on investment, value for money and multiples of cash, with sensitivity analysis.">
+<meta property="og:url" content="https://www.impactmojo.in/labs/value-for-money-lab.html">
+<meta property="og:image" content="https://www.impactmojo.in/assets/og/labs-value-for-money-lab-ea26a907.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Value for Money Studio, Free Studio, ImpactMojo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Value for Money Studio | ImpactMojo">
+<meta name="twitter:description" content="Free calculators for unit costs, cost-effectiveness and ICER, cost per DALY averted, cost-benefit analysis with NPV, IRR and payback, social return on investment, value for money and multiples of cash, with sensitivity analysis.">
+<meta name="twitter:image" content="https://www.impactmojo.in/assets/og/labs-value-for-money-lab-ea26a907.jpg">
+<!-- share:end -->
+    <meta name="keywords" content="SROI, social return on investment, cost-effectiveness, ICER, DALY, cost-benefit analysis, NPV, IRR, value for money, programme evaluation, ImpactMojo">
+
+<!-- Google Analytics -->
+<script async src="/js/ga-load.js?v=7b6e3dd2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('consent','default',{analytics_storage:(function(){try{var v=localStorage.getItem('im-analytics-consent');if(v==='granted'||v==='denied')return v;if(localStorage.getItem('cookieConsent')==='true')return 'granted'}catch(e){}return 'denied'})(),ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+  gtag('config', 'G-JRCMEB9TBW');
+</script>
+
+    <link rel="stylesheet" href="/css/fonts.css?v=1a66a15d">
+<link rel="stylesheet" href="/css/site-chrome.css?v=42fa798a">
+<style>
+/* Value for Money Studio. Colours are explicit for both themes: ink tokens flip, fill tokens carry white and never flip. */
+body.ts {
+  --vf-ink: #0F172A; --vf-ink-2: #475569; --vf-line: #94A3B8; --vf-soft: #E2E8F0;
+  --vf-field: #FFFFFF; --vf-panel: #F8FAFC;
+  --vf-ink-good: #047857; --vf-ink-warn: #92400E; --vf-ink-bad: #991B1B; --vf-ink-sky: #075985;
+  --vf-fill-sky: #0369A1;
+}
+html[data-theme="dark"] body.ts, html.dark body.ts, body.ts.dark-mode {
+  --vf-ink: #F1F5F9; --vf-ink-2: #CBD5E1; --vf-line: #64748B; --vf-soft: #334155;
+  --vf-field: #0F172A; --vf-panel: #1E293B;
+  --vf-ink-good: #6EE7B7; --vf-ink-warn: #FCD34D; --vf-ink-bad: #FCA5A5; --vf-ink-sky: #7DD3FC;
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) body.ts:not(.light-mode) {
+    --vf-ink: #F1F5F9; --vf-ink-2: #CBD5E1; --vf-line: #64748B; --vf-soft: #334155;
+    --vf-field: #0F172A; --vf-panel: #1E293B;
+    --vf-ink-good: #6EE7B7; --vf-ink-warn: #FCD34D; --vf-ink-bad: #FCA5A5; --vf-ink-sky: #7DD3FC;
+  }
+}
+body.ts .tab-panel { display: none; }
+body.ts .tab-panel.active { display: block; }
+.vf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 14px 0; }
+.vf-field label { display: block; font-size: .85rem; font-weight: 600; margin-bottom: 4px; color: var(--vf-ink); }
+.vf-field input[type="number"], .vf-field input[type="text"], .vf-field select {
+  width: 100%; box-sizing: border-box; padding: 9px 10px; font: inherit; font-size: .95rem;
+  background: var(--vf-field); color: var(--vf-ink); border: 1px solid var(--vf-line); border-radius: 6px;
+}
+.vf-field .vf-hint { display: block; font-size: .78rem; color: var(--vf-ink-2); margin-top: 3px; }
+.vf-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+.vf-btn { font: inherit; font-size: .9rem; padding: 8px 14px; border-radius: 6px; cursor: pointer; border: 1px solid var(--vf-line); background: var(--vf-panel); color: var(--vf-ink); }
+.vf-btn:focus-visible { outline: 3px solid var(--vf-ink-sky); outline-offset: 2px; }
+.vf-result { border-top: 2px solid var(--vf-ink); margin-top: 18px; padding-top: 12px; }
+.vf-result h3 { margin: 0 0 8px; font-size: 1rem; color: var(--vf-ink); }
+table.vf-table caption { color: var(--vf-ink-2); }
+.vf-stat { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.vf-stat div { border: 1px solid var(--vf-soft); border-radius: 6px; padding: 10px 12px; background: var(--vf-panel); }
+.vf-stat .vf-k { display: block; font-size: .78rem; color: var(--vf-ink-2); }
+.vf-stat .vf-v { display: block; font-size: 1.25rem; font-weight: 700; color: var(--vf-ink); overflow-wrap: anywhere; }
+.vf-note { font-size: .88rem; color: var(--vf-ink-2); margin: 10px 0 0; line-height: 1.5; }
+.vf-verdict { margin-top: 10px; padding: 10px 12px; border-left: 4px solid var(--vf-ink-sky); background: var(--vf-panel); color: var(--vf-ink); font-size: .92rem; line-height: 1.5; }
+.vf-warn { border-left-color: var(--vf-ink-warn); }
+.vf-bad { border-left-color: var(--vf-ink-bad); }
+.vf-good { border-left-color: var(--vf-ink-good); }
+.vf-scroll { overflow-x: auto; margin-top: 8px; }
+table.vf-table { border-collapse: collapse; width: 100%; min-width: 420px; font-size: .88rem; }
+table.vf-table th, table.vf-table td { border: 1px solid var(--vf-soft); padding: 6px 8px; text-align: right; color: var(--vf-ink); }
+table.vf-table th:first-child, table.vf-table td:first-child { text-align: left; }
+table.vf-table thead th { background: var(--vf-panel); font-weight: 700; }
+table.vf-table input { width: 100%; min-width: 80px; box-sizing: border-box; padding: 5px 6px; font: inherit; font-size: .88rem; background: var(--vf-field); color: var(--vf-ink); border: 1px solid var(--vf-line); border-radius: 4px; text-align: right; }
+.vf-outcome { border: 1px solid var(--vf-soft); border-radius: 8px; padding: 12px; margin: 12px 0; background: var(--vf-panel); }
+.vf-outcome h3 { margin: 0 0 6px; font-size: .95rem; color: var(--vf-ink); }
+@media (max-width: 600px) { .vf-stat .vf-v { font-size: 1.1rem; } }
+body.ts .back-link { display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none; }
+body.ts .back-link svg { width: 18px; height: 18px; flex: none; }
+</style>
+
+<style>
+/* Body clears fixed im-topbar (added by site-wide audit fix) */
+body { padding-top: 56px; }
+@media (max-width: 768px) { body { padding-top: 52px; } }
+</style>
+<link rel="icon" type="image/png" href="/assets/images/favicon.png">
+<link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Value for Money Studio", "description": "Free calculators for unit costs, cost-effectiveness and ICER, cost per DALY averted, cost-benefit analysis with NPV, IRR and payback, social return on investment, value for money and multiples of cash, with sensitivity analysis.", "url": "https://www.impactmojo.in/labs/value-for-money-lab.html", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "provider": {"@type": "Organization", "name": "ImpactMojo", "url": "https://www.impactmojo.in"}}</script>
+<link rel="stylesheet" href="/css/tool-shell.css?v=6e4fdae5">
+</head>
+<body class="ts">
+<a href="#main-content" class="im-skip-link">Skip to content</a><style>.im-skip-link{position:absolute;left:-9999px;top:0;background:#0369A1;color:#fff;padding:8px 16px;z-index:100000;border-radius:0 0 6px 0;font:600 .85rem/1.2 Inter,system-ui,sans-serif;text-decoration:none}.im-skip-link:focus{left:0}
+/* This page declares one palette and no dark block: in dark mode the site
+   chrome paints the body #0F172A while these tokens stay. The inks above are
+   right on the light surface and about 3:1 on the dark one, so the dark theme
+   takes the brighter pair. */
+@media (prefers-color-scheme: dark){:root{--im-accent:#38BDF8;--im-accent-hover:#38BDF8;--im-secondary-accent:#A5B4FC;--im-success:#6EE7B7;}}
+[data-theme="dark"],body.dark-mode,html.dark{--im-accent:#38BDF8;--im-accent-hover:#38BDF8;--im-secondary-accent:#A5B4FC;--im-success:#6EE7B7;}
+</style>
+<!-- ImpactMojo Top Bar -->
+<div class="im-topbar" id="imTopbar">
+    <div class="im-topbar-left">
+        <a href="../index.html" class="im-topbar-home">
+            <img src="/assets/images/ImpactMojo%20Logo.png" alt="ImpactMojo" width="24" height="24" style="border-radius:4px;">
+            <span>ImpactMojo</span>
+        </a>
+    </div>
+    <div class="im-topbar-right">
+        <a href="/catalog.html" class="im-browse-btn" title="Browse all content"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Browse</a>
+    
+        <a href="../premium.html" class="im-premium-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            Membership
+        </a>
+        <div class="im-theme-selector" aria-label="Theme selection">
+            <button class="im-theme-btn" data-imtheme="system" title="System theme" aria-label="Use system theme">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </button>
+            <button class="im-theme-btn" data-imtheme="light" title="Light theme" aria-label="Use light theme">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            </button>
+            <button class="im-theme-btn" data-imtheme="dark" title="Dark theme" aria-label="Use dark theme">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
+        </div>
+    </div>
+</div>
+
+    <a id="main-content" tabindex="-1"></a>
+    <div class="container">
+        <a href="/Labs/" class="back-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+            Back to Free Studio
+        </a>
+
+        <div class="header">
+            <h1>Value for Money Studio</h1>
+            <p>Calculate unit costs, cost-effectiveness, cost per DALY averted, cost-benefit measures, social return on investment and value for money for a programme, then test how much each result depends on your assumptions.</p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Metrics">
+            <button class="tab-btn active" role="tab" id="tab-unit" aria-controls="panel-unit" aria-selected="true" data-tab="unit">1. Unit costs</button>
+            <button class="tab-btn" role="tab" id="tab-cea" aria-controls="panel-cea" aria-selected="false" data-tab="cea">2. Cost-effectiveness</button>
+            <button class="tab-btn" role="tab" id="tab-cua" aria-controls="panel-cua" aria-selected="false" data-tab="cua">3. Cost per DALY</button>
+            <button class="tab-btn" role="tab" id="tab-cba" aria-controls="panel-cba" aria-selected="false" data-tab="cba">4. Cost-benefit</button>
+            <button class="tab-btn" role="tab" id="tab-sroi" aria-controls="panel-sroi" aria-selected="false" data-tab="sroi">5. SROI</button>
+            <button class="tab-btn" role="tab" id="tab-vfm" aria-controls="panel-vfm" aria-selected="false" data-tab="vfm">6. Value for money</button>
+        </div>
+
+        <!-- 1. UNIT COSTS -->
+        <div class="tab-panel active" id="panel-unit" role="tabpanel" aria-labelledby="tab-unit">
+            <div class="card">
+                <h2 class="section-title">Unit costs</h2>
+                <p class="section-desc">Start here. Every other measure divides a cost by something, and the choice of denominator changes the answer. Cost per output counts what the programme delivered. Cost per outcome counts what changed for people.</p>
+                <div class="vf-grid">
+                    <div class="vf-field"><label for="u-cost">Total programme cost (Rs)</label><input type="number" id="u-cost" min="0" step="any"></div>
+                    <div class="vf-field"><label for="u-out">Outputs delivered</label><input type="number" id="u-out" min="0" step="any"><span class="vf-hint">For example children screened or sessions held</span></div>
+                    <div class="vf-field"><label for="u-oc">People who achieved the outcome</label><input type="number" id="u-oc" min="0" step="any"><span class="vf-hint">For example children enrolled after referral</span></div>
+                </div>
+                <p class="vf-note">Optional: the same programme at a larger scale, to see the cost of each extra output.</p>
+                <div class="vf-grid">
+                    <div class="vf-field"><label for="u-cost2">Total cost at larger scale (Rs)</label><input type="number" id="u-cost2" min="0" step="any"></div>
+                    <div class="vf-field"><label for="u-out2">Outputs at larger scale</label><input type="number" id="u-out2" min="0" step="any"></div>
+                </div>
+                <div class="vf-row"><button type="button" class="vf-btn" id="u-ex">Load hypothetical example</button></div>
+                <div class="vf-result" aria-live="polite"><h3>Results</h3><div class="vf-stat" id="u-res"></div><p class="vf-note" id="u-note"></p></div>
+            </div>
+        </div>
+
+        <!-- 2. COST-EFFECTIVENESS -->
+        <div class="tab-panel" id="panel-cea" role="tabpanel" aria-labelledby="tab-cea">
+            <div class="card">
+                <h2 class="section-title">Cost-effectiveness and the ICER</h2>
+                <p class="section-desc">Compare two ways of reaching the same kind of result. The cost-effectiveness ratio is cost divided by effect. The incremental cost-effectiveness ratio (ICER) is the extra cost of option B over option A divided by its extra effect, which is the figure a funder needs when B costs more.</p>
+                <div class="vf-grid">
+                    <div class="vf-field"><label for="c-unit">Effect measured in</label><input type="text" id="c-unit" value="children with improved score"><span class="vf-hint">One unit of effect, used in the results</span></div>
+                </div>
+                <div class="vf-grid">
+                    <div class="vf-field"><label for="c-ca">Option A cost (Rs)</label><input type="number" id="c-ca" min="0" step="any"></div>
+                    <div class="vf-field"><label for="c-ea">Option A effect</label><input type="number" id="c-ea" min="0" step="any"></div>
+                    <div class="vf-field"><label for="c-cb">Option B cost (Rs)</label><input type="number" id="c-cb" min="0" step="any"></div>
+                    <div class="vf-field"><label for="c-eb">Option B effect</label><input type="number" id="c-eb" min="0" step="any"></div>
+                </div>
+                <div class="vf-row"><button type="button" class="vf-btn" id="c-ex">Load hypothetical example</button></div>
+                <div class="vf-result" aria-live="polite"><h3>Results</h3><div class="vf-stat" id="c-res"></div><div class="vf-verdict" id="c-verdict"></div></div>
+            </div>
+        </div>
+
+        <!-- 3. COST PER DALY -->
+        <div class="tab-panel" id="panel-cua" role="tabpanel" aria-labelledby="tab-cua">
+            <div class="card">
+                <h2 class="section-title">Cost per DALY averted</h2>
+                <p class="section-desc">A disability-adjusted life year (DALY) puts illness and early death on one scale, so a mental health programme can be compared with a nutrition or violence prevention programme. This tool estimates DALYs averted as people reached, times the share who improve, times the reduction in disability weight, times the discounted years the improvement lasts.</p>
+                <div class="vf-grid">
+                    <div class="vf-field"><label for="d-cost">Total programme cost (Rs)</label><input type="number" id="d-cost" min="0" step="any"></div>
+                    <div class="vf-field"><label for="d-ppl">People reached</label><input type="number" id="d-ppl" min="0" step="any"></div>
+                    <div class="vf-field"><label for="d-share">Share who improve (%)</label><input type="number" id="d-share" min="0" max="100" step="any"><span class="vf-hint">From your evaluation or the evidence base</span></div>
+                    <div class="vf-field"><label for="d-w">Reduction in disability weight (0 to 1)</label><input type="number" id="d-w" min="0" max="1" step="any"><span class="vf-hint">From the burden-of-disease study for the condition</span></div>
+                    <div class="vf-field"><label for="d-yrs">Years the improvement lasts</label><input type="number" id="d-yrs" min="1" max="50" step="1"></div>
+                    <div class="vf-field"><label for="d-r">Discount rate (%)</label><input type="number" id="d-r" min="0" max="30" step="any" value="3"></div>
+                    <div class="vf-field"><label for="d-th">Your threshold (Rs per DALY), optional</label><input type="number" id="d-th" min="0" step="any"><span class="vf-hint">For example a multiple of GDP per capita</span></div>
+                </div>
+                <div class="vf-row"><button type="button" class="vf-btn" id="d-ex">Load hypothetical example</button></div>
+                <div class="vf-result" aria-live="polite"><h3>Results</h3><div class="vf-stat" id="d-res"></div><div class="vf-verdict" id="d-verdict"></div></div>
+                <p class="vf-note">This is a simplified calculation for learning and for first-pass comparisons. Published DALY estimates come from burden-of-disease models with age and mortality detail that a single weight cannot capture. Thresholds based on GDP per capita are contested, so treat any threshold as a rough guide and not a rule.</p>
+            </div>
+        </div>
+
+        <!-- 4. COST-BENEFIT -->
+        <div class="tab-panel" id="panel-cba" role="tabpanel" aria-labelledby="tab-cba">
+            <div class="card">
+                <h2 class="section-title">Cost-benefit analysis</h2>
+                <p class="section-desc">Put costs and benefits in rupees year by year. Discounting makes later money worth less than money now. The tool returns the net present value (NPV), the benefit-cost ratio (BCR), the internal rate of return (IRR) and the payback period, then shows how NPV moves with the discount rate and with the size of the benefits.</p>
+                <div class="vf-grid">
+                    <div class="vf-field"><label for="b-n">Years after year 0</label><input type="number" id="b-n" min="1" max="15" step="1" value="5"></div>
+                    <div class="vf-field"><label for="b-r">Discount rate (%)</label><input type="number" id="b-r" min="0" max="50" step="any" value="8"><span class="vf-hint">Use your funder's rate if it sets one</span></div>
+                </div>
+                <div class="vf-scroll"><table class="vf-table" id="b-table"><caption class="vf-hint" style="text-align:left">Year 0 is today and is not discounted. Enter all values in Rs.</caption></table></div>
+                <div class="vf-row"><button type="button" class="vf-btn" id="b-ex">Load hypothetical example</button></div>
+                <div class="vf-result" aria-live="polite"><h3>Results</h3><div class="vf-stat" id="b-res"></div><div class="vf-verdict" id="b-verdict"></div></div>
+                <div class="vf-result"><h3>Sensitivity: NPV in Rs</h3><div class="vf-scroll" id="b-sens" tabindex="0" role="region" aria-label="Sensitivity table, scrolls sideways"></div>
+                <p class="vf-note">Rows change the discount rate. Columns scale every benefit. A result that turns negative in the cells around your base case is a fragile one.</p></div>
+            </div>
+        </div>
+
+        <!-- 5. SROI -->
+        <div class="tab-panel" id="panel-sroi" role="tabpanel" aria-labelledby="tab-sroi">
+            <div class="card">
+                <h2 class="section-title">Social return on investment</h2>
+                <p class="section-desc">SROI values each outcome with a financial proxy, then removes what would have happened anyway (deadweight), what other actors caused (attribution) and what was simply moved from elsewhere (displacement). Benefits that fade are reduced each year by a drop-off rate, then discounted. The ratio is the present value of the social value divided by the investment.</p>
+                <div class="vf-grid">
+                    <div class="vf-field"><label for="s-inv">Total investment (Rs)</label><input type="number" id="s-inv" min="0" step="any"></div>
+                    <div class="vf-field"><label for="s-r">Discount rate (%)</label><input type="number" id="s-r" min="0" max="30" step="any" value="3.5"><span class="vf-hint">3.5% is the HM Treasury Green Book rate; use your funder's rate if it sets one</span></div>
+                </div>
+                <div id="s-outcomes"></div>
+                <div class="vf-row"><button type="button" class="vf-btn" id="s-add">Add an outcome</button><button type="button" class="vf-btn" id="s-ex">Load hypothetical example</button></div>
+                <div class="vf-result" aria-live="polite"><h3>Results</h3><div class="vf-stat" id="s-res"></div><div class="vf-verdict" id="s-verdict"></div></div>
+                <div class="vf-result"><h3>Sensitivity: SROI ratio</h3><div class="vf-scroll" id="s-sens" tabindex="0" role="region" aria-label="Sensitivity table, scrolls sideways"></div>
+                <p class="vf-note">Each row changes one assumption and recalculates. If the ratio falls below 1 under a change you cannot rule out, the claim of positive return is not secure.</p></div>
+                <p class="vf-note">An SROI ratio is only as good as its proxies. Two analysts who value the same outcome differently will report different ratios, so SROI figures should not be compared across programmes unless the proxies and adjustments are shown and match.</p>
+            </div>
+        </div>
+
+        <!-- 6. VALUE FOR MONEY -->
+        <div class="tab-panel" id="panel-vfm" role="tabpanel" aria-labelledby="tab-vfm">
+            <div class="card">
+                <h2 class="section-title">Value for money</h2>
+                <p class="section-desc">Value for money looks at four links in a chain: economy (what inputs cost), efficiency (outputs per rupee), effectiveness (outcomes from outputs) and equity (who benefits). Enter your own benchmarks. An index above 100 means better than the benchmark.</p>
+                <div class="vf-grid">
+                    <div class="vf-field"><label for="v-cost">Total programme cost (Rs)</label><input type="number" id="v-cost" min="0" step="any"></div>
+                    <div class="vf-field"><label for="v-ai">Actual cost of a key input (Rs)</label><input type="number" id="v-ai" min="0" step="any"><span class="vf-hint">For example cost per trained counsellor</span></div>
+                    <div class="vf-field"><label for="v-bi">Benchmark cost of that input (Rs)</label><input type="number" id="v-bi" min="0" step="any"></div>
+                    <div class="vf-field"><label for="v-out">Outputs delivered</label><input type="number" id="v-out" min="0" step="any"></div>
+                    <div class="vf-field"><label for="v-bo">Benchmark cost per output (Rs)</label><input type="number" id="v-bo" min="0" step="any"></div>
+                    <div class="vf-field"><label for="v-oc">Outcomes achieved</label><input type="number" id="v-oc" min="0" step="any"></div>
+                    <div class="vf-field"><label for="v-rs">Priority group share of people reached (%)</label><input type="number" id="v-rs" min="0" max="100" step="any"></div>
+                    <div class="vf-field"><label for="v-ps">Priority group share of the target population (%)</label><input type="number" id="v-ps" min="0" max="100" step="any"></div>
+                </div>
+                <div class="vf-row"><button type="button" class="vf-btn" id="v-ex">Load hypothetical example</button></div>
+                <div class="vf-result" aria-live="polite"><h3>The four Es</h3><div class="vf-stat" id="v-res"></div><p class="vf-note" id="v-note"></p></div>
+
+                <div class="vf-result"><h3>Multiple of cash</h3>
+                    <p class="vf-note" style="margin-top:0">Compare a programme with giving the same money as cash. Enter the measured benefit per Rs 100 spent for each.</p>
+                    <div class="vf-grid">
+                        <div class="vf-field"><label for="m-p">Programme benefit per Rs 100 (Rs)</label><input type="number" id="m-p" min="0" step="any"></div>
+                        <div class="vf-field"><label for="m-c">Cash transfer benefit per Rs 100 (Rs)</label><input type="number" id="m-c" min="0" step="any"></div>
+                    </div>
+                    <div class="vf-stat" id="m-res" aria-live="polite"></div>
+                </div>
+
+                <div class="vf-result"><h3>Cost-consequence table</h3>
+                    <p class="vf-note" style="margin-top:0">When outcomes cannot sensibly be combined into one ratio, list them side by side. Enter each option's cost and up to four consequences. The table shows the cost of each unit of each consequence and leaves the weighing to you.</p>
+                    <div class="vf-scroll"><table class="vf-table" id="cc-table"></table></div>
+                    <div class="vf-scroll" id="cc-res"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<script>
+/*VFM-CORE-START*/
+var VFM = (function () {
+  'use strict';
+
+  function isNum(x) { return typeof x === 'number' && isFinite(x); }
+
+  // Present value of a series. flows[0] is year 0 and is not discounted.
+  function pvSeries(flows, r) {
+    var s = 0;
+    for (var t = 0; t < flows.length; t++) s += flows[t] / Math.pow(1 + r, t);
+    return s;
+  }
+
+  // Internal rate of return by bisection. Returns null when the net flows never change sign.
+  function irr(net) {
+    var hasNeg = net.some(function (v) { return v < 0; });
+    var hasPos = net.some(function (v) { return v > 0; });
+    if (!hasNeg || !hasPos) return null;
+    var lo = -0.99, hi = 10;
+    var flo = pvSeries(net, lo), fhi = pvSeries(net, hi);
+    if (flo * fhi > 0) return null;
+    for (var i = 0; i < 300; i++) {
+      var mid = (lo + hi) / 2, fm = pvSeries(net, mid);
+      if (Math.abs(fm) < 1e-9) return mid;
+      if (flo * fm < 0) { hi = mid; fhi = fm; } else { lo = mid; flo = fm; }
+    }
+    return (lo + hi) / 2;
+  }
+
+  // Years until cumulative net flow turns non-negative, interpolated within the year.
+  // r = 0 gives simple payback, r > 0 gives discounted payback. Returns null if never.
+  function payback(net, r) {
+    var cum = 0;
+    for (var t = 0; t < net.length; t++) {
+      var v = net[t] / Math.pow(1 + r, t);
+      var before = cum;
+      cum += v;
+      if (cum >= 0 && t > 0 && before < 0) return (t - 1) + (-before) / v;
+      if (cum >= 0 && t === 0) return 0;
+    }
+    return null;
+  }
+
+  function cba(costs, benefits, r) {
+    var pvc = pvSeries(costs, r), pvb = pvSeries(benefits, r);
+    var net = costs.map(function (c, i) { return benefits[i] - c; });
+    return {
+      pvCosts: pvc, pvBenefits: pvb, npv: pvb - pvc,
+      bcr: pvc > 0 ? pvb / pvc : null,
+      irr: irr(net),
+      payback: payback(net, 0),
+      discountedPayback: payback(net, r)
+    };
+  }
+
+  function unitCosts(p) {
+    var out = {
+      costPerOutput: p.outputs > 0 ? p.cost / p.outputs : null,
+      costPerOutcome: p.outcomes > 0 ? p.cost / p.outcomes : null,
+      conversion: p.outputs > 0 ? p.outcomes / p.outputs : null,
+      marginal: null
+    };
+    if (isNum(p.cost2) && isNum(p.outputs2) && p.outputs2 !== p.outputs) {
+      out.marginal = (p.cost2 - p.cost) / (p.outputs2 - p.outputs);
+    }
+    return out;
+  }
+
+  function icer(a, b) {
+    var res = {
+      cerA: a.effect > 0 ? a.cost / a.effect : null,
+      cerB: b.effect > 0 ? b.cost / b.effect : null,
+      dCost: b.cost - a.cost, dEffect: b.effect - a.effect,
+      icer: null, verdict: ''
+    };
+    if (res.dEffect === 0) {
+      res.verdict = res.dCost === 0 ? 'same' : 'noEffectGain';
+    } else if (res.dCost <= 0 && res.dEffect > 0) {
+      res.verdict = 'dominates';
+    } else if (res.dCost >= 0 && res.dEffect < 0) {
+      res.verdict = 'dominated';
+    } else {
+      res.icer = res.dCost / res.dEffect;
+      res.verdict = res.dEffect > 0 ? 'moreCostlyMoreEffective' : 'cheaperLessEffective';
+    }
+    return res;
+  }
+
+  // Discounted years of benefit: sum over t = 1..years of 1/(1+r)^t.
+  function discountedYears(years, r) {
+    var s = 0;
+    for (var t = 1; t <= years; t++) s += 1 / Math.pow(1 + r, t);
+    return s;
+  }
+
+  function costUtility(p) {
+    var dy = discountedYears(p.years, p.rate);
+    var dalys = p.people * p.share * p.weight * dy;
+    return {
+      discountedYears: dy, dalys: dalys,
+      costPerDaly: dalys > 0 ? p.cost / dalys : null
+    };
+  }
+
+  // One SROI outcome. Fractions are 0 to 1. Benefit is received at the end of each year.
+  function sroiOutcome(o, r) {
+    var gross = o.quantity * o.proxy;
+    var impact = gross * (1 - o.deadweight) * (1 - o.attribution) * (1 - o.displacement);
+    var pv = 0, t;
+    for (t = 1; t <= o.years; t++) {
+      pv += impact * Math.pow(1 - o.dropoff, t - 1) / Math.pow(1 + r, t);
+    }
+    return { gross: gross, impact: impact, pv: pv };
+  }
+
+  function sroi(investment, outcomes, r) {
+    var rows = outcomes.map(function (o) { return sroiOutcome(o, r); });
+    var total = rows.reduce(function (s, x) { return s + x.pv; }, 0);
+    return {
+      rows: rows, totalPv: total,
+      ratio: investment > 0 ? total / investment : null,
+      net: investment > 0 ? (total - investment) / investment : null
+    };
+  }
+
+  function vfm(p) {
+    return {
+      economy: p.actualInput > 0 && p.benchInput > 0 ? p.benchInput / p.actualInput : null,
+      costPerOutput: p.outputs > 0 ? p.cost / p.outputs : null,
+      efficiency: p.outputs > 0 && p.benchOutputCost > 0 ? p.benchOutputCost / (p.cost / p.outputs) : null,
+      outcomesPerOutput: p.outputs > 0 ? p.outcomes / p.outputs : null,
+      costPerOutcome: p.outcomes > 0 ? p.cost / p.outcomes : null,
+      equity: p.popShare > 0 ? p.reachShare / p.popShare : null
+    };
+  }
+
+  function cashMultiple(programmeBenefit, cashBenefit) {
+    return cashBenefit > 0 ? programmeBenefit / cashBenefit : null;
+  }
+
+  return {
+    pvSeries: pvSeries, irr: irr, payback: payback, cba: cba, unitCosts: unitCosts,
+    icer: icer, discountedYears: discountedYears, costUtility: costUtility,
+    sroiOutcome: sroiOutcome, sroi: sroi, vfm: vfm, cashMultiple: cashMultiple
+  };
+})();
+/*VFM-CORE-END*/
+
+</script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  function num(id) { var v = parseFloat($(id).value); return isFinite(v) ? v : NaN; }
+  function has() { for (var i = 0; i < arguments.length; i++) { if (!isFinite(arguments[i])) return false; } return true; }
+  function setVals(map) { Object.keys(map).forEach(function (k) { $(k).value = map[k]; }); }
+
+  function rs(x) {
+    if (x === null || !isFinite(x)) return 'not defined';
+    var a = Math.abs(x);
+    var s = a >= 100 ? Math.round(a).toLocaleString('en-IN') : a.toLocaleString('en-IN', { maximumFractionDigits: 2 });
+    return (x < 0 ? '-' : '') + 'Rs ' + s;
+  }
+  function dec(x, d) { return (x === null || !isFinite(x)) ? 'not defined' : x.toLocaleString('en-IN', { maximumFractionDigits: d }); }
+  function pct(x, d) { return (x === null || !isFinite(x)) ? 'not defined' : (x * 100).toLocaleString('en-IN', { maximumFractionDigits: d }) + '%'; }
+
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+  function stats(id, pairs) {
+    var box = $(id); box.textContent = '';
+    pairs.forEach(function (p) {
+      var d = el('div'); d.appendChild(el('span', 'vf-k', p[0])); d.appendChild(el('span', 'vf-v', p[1])); box.appendChild(d);
+    });
+  }
+  function verdict(id, text, kind) { var e = $(id); e.className = 'vf-verdict' + (kind ? ' vf-' + kind : ''); e.textContent = text; }
+  function needInputs(id) { $(id).textContent = ''; var d = el('div'); d.appendChild(el('span', 'vf-k', 'Enter the inputs above to see results')); $(id).appendChild(d); }
+
+  /* Tabs */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab-btn'));
+  function show(name) {
+    tabs.forEach(function (b) {
+      var on = b.getAttribute('data-tab') === name;
+      b.classList.toggle('active', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
+      $('panel-' + b.getAttribute('data-tab')).classList.toggle('active', on);
+    });
+  }
+  tabs.forEach(function (b, i) {
+    b.addEventListener('click', function () { show(b.getAttribute('data-tab')); });
+    b.addEventListener('keydown', function (e) {
+      var j = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : -1;
+      if (j < 0) return; j = (j + tabs.length) % tabs.length; tabs[j].focus(); show(tabs[j].getAttribute('data-tab')); e.preventDefault();
+    });
+  });
+  show('unit');
+
+  /* 1. Unit costs */
+  function calcUnit() {
+    var p = { cost: num('u-cost'), outputs: num('u-out'), outcomes: num('u-oc'), cost2: num('u-cost2'), outputs2: num('u-out2') };
+    if (!has(p.cost, p.outputs) || p.outputs <= 0) { needInputs('u-res'); $('u-note').textContent = ''; return; }
+    var r = VFM.unitCosts(p);
+    var rows = [['Cost per output', rs(r.costPerOutput)]];
+    if (has(p.outcomes) && p.outcomes > 0) {
+      rows.push(['Cost per outcome', rs(r.costPerOutcome)]);
+      rows.push(['Outcomes per output', pct(r.conversion, 1)]);
+    }
+    if (r.marginal !== null) rows.push(['Cost of each extra output', rs(r.marginal)]);
+    stats('u-res', rows);
+    var note = '';
+    if (r.marginal !== null) {
+      note = r.marginal < r.costPerOutput
+        ? 'Each extra output costs less than the average, so the average cost per output falls as the programme grows.'
+        : 'Each extra output costs more than the average, so the average cost per output rises as the programme grows. Check whether the extra outputs reach harder-to-serve people.';
+    }
+    $('u-note').textContent = note;
+  }
+  ['u-cost', 'u-out', 'u-oc', 'u-cost2', 'u-out2'].forEach(function (id) { $(id).addEventListener('input', calcUnit); });
+  $('u-ex').addEventListener('click', function () {
+    setVals({ 'u-cost': 1200000, 'u-out': 3000, 'u-oc': 450, 'u-cost2': 1800000, 'u-out2': 5000 }); calcUnit();
+  });
+
+  /* 2. Cost-effectiveness */
+  function calcCea() {
+    var a = { cost: num('c-ca'), effect: num('c-ea') }, b = { cost: num('c-cb'), effect: num('c-eb') };
+    if (!has(a.cost, a.effect, b.cost, b.effect)) { needInputs('c-res'); $('c-verdict').textContent = ''; return; }
+    var u = $('c-unit').value.trim() || 'unit of effect';
+    var r = VFM.icer(a, b);
+    var rows = [['Option A, cost per ' + u, rs(r.cerA)], ['Option B, cost per ' + u, rs(r.cerB)],
+      ['Extra cost of B over A', rs(r.dCost)], ['Extra effect of B over A', dec(r.dEffect, 2)]];
+    if (r.icer !== null) rows.push(['ICER, per extra ' + u, rs(r.icer)]);
+    stats('c-res', rows);
+    var text, kind = '';
+    switch (r.verdict) {
+      case 'dominates': text = 'Option B costs no more than A and gives more effect, so B dominates A. No ICER is needed.'; kind = 'good'; break;
+      case 'dominated': text = 'Option B costs at least as much as A and gives less effect, so B is dominated by A.'; kind = 'bad'; break;
+      case 'moreCostlyMoreEffective': text = 'Option B gives more effect at a higher cost. Each extra ' + u + ' costs ' + rs(r.icer) + '. Whether that is worth paying depends on what else the same money could buy, so compare it with the ICER of other options.'; break;
+      case 'cheaperLessEffective': text = 'Option B costs less and gives less effect. Saving ' + rs(-r.dCost) + ' means giving up ' + dec(-r.dEffect, 2) + ' ' + u + ', or ' + rs(r.icer) + ' saved per ' + u + ' forgone.'; kind = 'warn'; break;
+      case 'noEffectGain': text = 'The two options give the same effect, so compare them on cost alone.'; break;
+      default: text = 'The two options are identical on cost and effect.';
+    }
+    verdict('c-verdict', text, kind);
+  }
+  ['c-unit', 'c-ca', 'c-ea', 'c-cb', 'c-eb'].forEach(function (id) { $(id).addEventListener('input', calcCea); });
+  $('c-ex').addEventListener('click', function () {
+    setVals({ 'c-unit': 'children with improved score', 'c-ca': 2000000, 'c-ea': 400, 'c-cb': 3500000, 'c-eb': 650 }); calcCea();
+  });
+
+  /* 3. Cost per DALY */
+  function calcCua() {
+    var p = { cost: num('d-cost'), people: num('d-ppl'), share: num('d-share') / 100, weight: num('d-w'), years: num('d-yrs'), rate: num('d-r') / 100 };
+    var th = num('d-th');
+    if (!has(p.cost, p.people, p.share, p.weight, p.years, p.rate) || p.years < 1) { needInputs('d-res'); $('d-verdict').textContent = ''; return; }
+    p.years = Math.round(p.years);
+    var r = VFM.costUtility(p);
+    stats('d-res', [['Discounted years of benefit', dec(r.discountedYears, 2)], ['DALYs averted', dec(r.dalys, 1)], ['Cost per DALY averted', rs(r.costPerDaly)]]);
+    if (r.costPerDaly === null) { verdict('d-verdict', 'No DALYs are averted under these inputs, so a cost per DALY cannot be calculated.', 'warn'); return; }
+    if (has(th) && th > 0) {
+      verdict('d-verdict', r.costPerDaly <= th
+        ? 'The cost per DALY averted is below your threshold of ' + rs(th) + '.'
+        : 'The cost per DALY averted is above your threshold of ' + rs(th) + '.', r.costPerDaly <= th ? 'good' : 'warn');
+    } else { verdict('d-verdict', 'Enter a threshold to compare, or compare this figure with the cost per DALY of other programmes.', ''); }
+  }
+  ['d-cost', 'd-ppl', 'd-share', 'd-w', 'd-yrs', 'd-r', 'd-th'].forEach(function (id) { $(id).addEventListener('input', calcCua); });
+  $('d-ex').addEventListener('click', function () {
+    setVals({ 'd-cost': 4000000, 'd-ppl': 2000, 'd-share': 30, 'd-w': 0.2, 'd-yrs': 3, 'd-r': 3, 'd-th': '' }); calcCua();
+  });
+
+  /* 4. Cost-benefit */
+  function buildCbaTable(keep) {
+    var n = Math.max(1, Math.min(15, Math.round(num('b-n')) || 5));
+    var t = $('b-table');
+    var cap = t.querySelector('caption'); t.textContent = ''; t.appendChild(cap);
+    var thead = el('thead'), hr = el('tr');
+    ['Year', 'Costs (Rs)', 'Benefits (Rs)'].forEach(function (h) { var th = el('th', '', h); th.scope = 'col'; hr.appendChild(th); });
+    thead.appendChild(hr); t.appendChild(thead);
+    var tb = el('tbody');
+    for (var y = 0; y <= n; y++) {
+      var tr = el('tr'); var th = el('th', '', String(y)); th.scope = 'row'; th.style.textAlign = 'left'; tr.appendChild(th);
+      ['c', 'b'].forEach(function (k) {
+        var td = el('td'), inp = el('input'); inp.type = 'number'; inp.step = 'any'; inp.min = '0';
+        inp.id = 'b-' + k + '-' + y; inp.setAttribute('aria-label', (k === 'c' ? 'Costs' : 'Benefits') + ' in year ' + y);
+        if (keep && keep[inp.id] !== undefined) inp.value = keep[inp.id];
+        inp.addEventListener('input', calcCba); td.appendChild(inp); tr.appendChild(td);
+      });
+      tb.appendChild(tr);
+    }
+    t.appendChild(tb);
+    return n;
+  }
+  function readCba() {
+    var n = Math.round(num('b-n')), costs = [], bens = [];
+    for (var y = 0; y <= n; y++) {
+      var c = parseFloat($('b-c-' + y).value), b = parseFloat($('b-b-' + y).value);
+      costs.push(isFinite(c) ? c : 0); bens.push(isFinite(b) ? b : 0);
+    }
+    return { costs: costs, bens: bens };
+  }
+  function calcCba() {
+    var r = num('b-r') / 100; if (!has(r)) { needInputs('b-res'); return; }
+    var d = readCba();
+    if (d.costs.every(function (x) { return x === 0; })) { needInputs('b-res'); $('b-verdict').textContent = ''; $('b-sens').textContent = ''; return; }
+    var res = VFM.cba(d.costs, d.bens, r);
+    stats('b-res', [
+      ['Present value of costs', rs(res.pvCosts)], ['Present value of benefits', rs(res.pvBenefits)],
+      ['Net present value', rs(res.npv)], ['Benefit-cost ratio', res.bcr === null ? 'not defined' : dec(res.bcr, 2)],
+      ['Internal rate of return', res.irr === null ? 'not defined' : pct(res.irr, 1)],
+      ['Payback, undiscounted', res.payback === null ? 'not within the period' : dec(res.payback, 1) + ' years'],
+      ['Payback, discounted', res.discountedPayback === null ? 'not within the period' : dec(res.discountedPayback, 1) + ' years']]);
+    verdict('b-verdict', res.npv >= 0
+      ? 'At a discount rate of ' + dec(r * 100, 1) + '% the benefits outweigh the costs by ' + rs(res.npv) + ' in today\'s money.'
+      : 'At a discount rate of ' + dec(r * 100, 1) + '% the costs exceed the benefits by ' + rs(-res.npv) + ' in today\'s money.', res.npv >= 0 ? 'good' : 'bad');
+    /* sensitivity grid */
+    var rates = [0.03, 0.05, 0.08, 0.10, 0.12], scales = [0.8, 1, 1.2];
+    var t = el('table', 'vf-table'), thead = el('thead'), hr = el('tr');
+    var h0 = el('th', '', 'Discount rate'); h0.scope = 'col'; hr.appendChild(h0);
+    scales.forEach(function (s) { var th = el('th', '', 'Benefits at ' + Math.round(s * 100) + '%'); th.scope = 'col'; hr.appendChild(th); });
+    thead.appendChild(hr); t.appendChild(thead);
+    var tb = el('tbody');
+    rates.forEach(function (rr) {
+      var tr = el('tr'); var th = el('th', '', Math.round(rr * 100) + '%'); th.scope = 'row'; th.style.textAlign = 'left'; tr.appendChild(th);
+      scales.forEach(function (s) {
+        var x = VFM.cba(d.costs, d.bens.map(function (v) { return v * s; }), rr).npv;
+        var td = el('td', '', rs(x)); if (x < 0) td.style.color = 'var(--vf-ink-bad)'; tr.appendChild(td);
+      });
+      tb.appendChild(tr);
+    });
+    t.appendChild(tb); $('b-sens').textContent = ''; $('b-sens').appendChild(t);
+  }
+  $('b-n').addEventListener('input', function () {
+    var keep = {}; Array.prototype.forEach.call($('b-table').querySelectorAll('input'), function (i) { keep[i.id] = i.value; });
+    buildCbaTable(keep); calcCba();
+  });
+  $('b-r').addEventListener('input', calcCba);
+  $('b-ex').addEventListener('click', function () {
+    $('b-n').value = 5; $('b-r').value = 8; buildCbaTable({});
+    var costs = [500000, 100000, 100000, 100000, 100000, 100000], bens = [0, 200000, 300000, 400000, 400000, 400000];
+    for (var y = 0; y <= 5; y++) { $('b-c-' + y).value = costs[y]; $('b-b-' + y).value = bens[y]; }
+    calcCba();
+  });
+  buildCbaTable({});
+
+  /* 5. SROI */
+  var sroiCount = 0;
+  var SFIELDS = [
+    ['q', 'Quantity of change', 'number', 'For example people who improved'],
+    ['p', 'Financial proxy per unit (Rs)', 'number', 'What one unit of change is worth'],
+    ['dw', 'Deadweight (%)', 'number', 'Would have happened anyway'],
+    ['at', 'Attribution (%)', 'number', 'Share caused by other people or programmes'],
+    ['dp', 'Displacement (%)', 'number', 'Moved from elsewhere'],
+    ['yr', 'Years the benefit lasts', 'number', ''],
+    ['do', 'Drop-off per year (%)', 'number', 'How much the benefit fades each year']
+  ];
+  function addOutcome(vals) {
+    sroiCount++;
+    var id = sroiCount, box = el('div', 'vf-outcome'); box.setAttribute('data-oid', id);
+    var h = el('h3', '', 'Outcome'); box.appendChild(h);
+    var g = el('div', 'vf-grid');
+    var f0 = el('div', 'vf-field'), l0 = el('label', '', 'Outcome name'); l0.setAttribute('for', 's-l-' + id);
+    var i0 = el('input'); i0.type = 'text'; i0.id = 's-l-' + id; f0.appendChild(l0); f0.appendChild(i0); g.appendChild(f0);
+    SFIELDS.forEach(function (f) {
+      var d = el('div', 'vf-field'), l = el('label', '', f[1]); l.setAttribute('for', 's-' + f[0] + '-' + id);
+      var i = el('input'); i.type = f[2]; i.id = 's-' + f[0] + '-' + id; i.min = '0'; i.step = 'any'; d.appendChild(l); d.appendChild(i);
+      if (f[3]) d.appendChild(el('span', 'vf-hint', f[3]));
+      g.appendChild(d);
+    });
+    box.appendChild(g);
+    var rm = el('button', 'vf-btn', 'Remove this outcome'); rm.type = 'button';
+    rm.addEventListener('click', function () { if ($('s-outcomes').children.length > 1) { box.remove(); calcSroi(); } });
+    box.appendChild(rm);
+    box.addEventListener('input', calcSroi);
+    $('s-outcomes').appendChild(box);
+    if (vals) { Object.keys(vals).forEach(function (k) { $('s-' + k + '-' + id).value = vals[k]; }); }
+    renumber();
+  }
+  function renumber() {
+    Array.prototype.forEach.call($('s-outcomes').children, function (b, i) {
+      b.querySelector('h3').textContent = 'Outcome ' + (i + 1);
+      var rm = b.querySelector('button'); rm.style.display = $('s-outcomes').children.length > 1 ? '' : 'none';
+    });
+  }
+  function readSroi() {
+    var out = [], ok = true;
+    Array.prototype.forEach.call($('s-outcomes').children, function (b) {
+      var id = b.getAttribute('data-oid');
+      var o = { quantity: num('s-q-' + id), proxy: num('s-p-' + id), deadweight: (num('s-dw-' + id) || 0) / 100,
+        attribution: (num('s-at-' + id) || 0) / 100, displacement: (num('s-dp-' + id) || 0) / 100,
+        years: Math.round(num('s-yr-' + id)), dropoff: (num('s-do-' + id) || 0) / 100, label: $('s-l-' + id).value.trim() };
+      if (!has(o.quantity, o.proxy, o.years) || o.years < 1) { ok = false; }
+      [o.deadweight, o.attribution, o.displacement, o.dropoff].forEach(function (x) { if (x < 0 || x > 1) ok = false; });
+      out.push(o);
+    });
+    return { ok: ok, outcomes: out };
+  }
+  function calcSroi() {
+    var inv = num('s-inv'), r = num('s-r') / 100, d = readSroi();
+    if (!has(inv, r) || inv <= 0 || !d.ok) { needInputs('s-res'); $('s-verdict').textContent = ''; $('s-sens').textContent = ''; return; }
+    var res = VFM.sroi(inv, d.outcomes, r);
+    var rows = [['Present value of social value', rs(res.totalPv)], ['SROI ratio', dec(res.ratio, 2) + ' : 1'], ['Net social value per Rs 1 invested', dec(res.net, 2)]];
+    d.outcomes.forEach(function (o, i) { rows.push([(o.label || 'Outcome ' + (i + 1)) + ', present value', rs(res.rows[i].pv)]); });
+    stats('s-res', rows);
+    verdict('s-verdict', res.ratio >= 1
+      ? 'Each rupee invested is estimated to create Rs ' + dec(res.ratio, 2) + ' of social value in today\'s money, after the adjustments entered.'
+      : 'Each rupee invested is estimated to create Rs ' + dec(res.ratio, 2) + ' of social value, which is less than the investment.', res.ratio >= 1 ? 'good' : 'bad');
+    /* sensitivity */
+    function variant(fn, rate) {
+      var os = d.outcomes.map(function (o) { var c = Object.assign({}, o); fn(c); return c; });
+      return VFM.sroi(inv, os, rate === undefined ? r : rate).ratio;
+    }
+    var cap = function (x) { return Math.min(1, x); };
+    var scen = [
+      ['Base case', variant(function () { })],
+      ['Deadweight 10 points higher', variant(function (c) { c.deadweight = cap(c.deadweight + 0.1); })],
+      ['Attribution 10 points higher', variant(function (c) { c.attribution = cap(c.attribution + 0.1); })],
+      ['Displacement 10 points higher', variant(function (c) { c.displacement = cap(c.displacement + 0.1); })],
+      ['Financial proxies 25% lower', variant(function (c) { c.proxy = c.proxy * 0.75; })],
+      ['Benefits last one year less', variant(function (c) { c.years = Math.max(1, c.years - 1); })],
+      ['Discount rate 8%', variant(function () { }, 0.08)]
+    ];
+    var t = el('table', 'vf-table'), thead = el('thead'), hr = el('tr');
+    ['Scenario', 'SROI ratio'].forEach(function (h) { var th = el('th', '', h); th.scope = 'col'; hr.appendChild(th); });
+    thead.appendChild(hr); t.appendChild(thead);
+    var tb = el('tbody');
+    scen.forEach(function (s) {
+      var tr = el('tr'), th = el('th', '', s[0]); th.scope = 'row'; th.style.textAlign = 'left'; tr.appendChild(th);
+      var td = el('td', '', dec(s[1], 2) + ' : 1'); if (s[1] < 1) td.style.color = 'var(--vf-ink-bad)'; tr.appendChild(td); tb.appendChild(tr);
+    });
+    t.appendChild(tb); $('s-sens').textContent = ''; $('s-sens').appendChild(t);
+  }
+  ['s-inv', 's-r'].forEach(function (id) { $(id).addEventListener('input', calcSroi); });
+  $('s-add').addEventListener('click', function () { addOutcome(); });
+  $('s-ex').addEventListener('click', function () {
+    $('s-outcomes').textContent = ''; $('s-inv').value = 3000000; $('s-r').value = 3.5;
+    addOutcome({ l: 'Children enrolled in school', q: 200, p: 20000, dw: 20, at: 30, dp: 0, yr: 3, do: 10 }); calcSroi();
+  });
+  addOutcome();
+
+  /* 6. Value for money */
+  function calcVfm() {
+    var p = { cost: num('v-cost'), actualInput: num('v-ai'), benchInput: num('v-bi'), outputs: num('v-out'), benchOutputCost: num('v-bo'),
+      outcomes: num('v-oc'), reachShare: num('v-rs') / 100, popShare: num('v-ps') / 100 };
+    if (!has(p.cost, p.outputs) || p.outputs <= 0) { needInputs('v-res'); $('v-note').textContent = ''; return; }
+    var r = VFM.vfm(p), rows = [];
+    if (r.economy !== null) rows.push(['Economy index', dec(r.economy * 100, 0)]);
+    rows.push(['Cost per output', rs(r.costPerOutput)]);
+    if (r.efficiency !== null) rows.push(['Efficiency index', dec(r.efficiency * 100, 0)]);
+    if (has(p.outcomes) && p.outcomes >= 0) {
+      rows.push(['Outcomes per output', pct(r.outcomesPerOutput, 1)]);
+      if (r.costPerOutcome !== null) rows.push(['Cost per outcome', rs(r.costPerOutcome)]);
+    }
+    if (r.equity !== null) rows.push(['Equity ratio', dec(r.equity, 2)]);
+    stats('v-res', rows);
+    $('v-note').textContent = 'Economy and efficiency indices are the benchmark divided by the actual figure, times 100, so 100 means equal to the benchmark. The equity ratio is the priority group\'s share of people reached divided by its share of the target population: 1 means reached in proportion, below 1 means under-reached. Low cost is not good value if the outcomes or the reach are weak, so read the four together.';
+  }
+  ['v-cost', 'v-ai', 'v-bi', 'v-out', 'v-bo', 'v-oc', 'v-rs', 'v-ps'].forEach(function (id) { $(id).addEventListener('input', calcVfm); });
+  $('v-ex').addEventListener('click', function () {
+    setVals({ 'v-cost': 1200000, 'v-ai': 500, 'v-bi': 450, 'v-out': 3000, 'v-bo': 350, 'v-oc': 450, 'v-rs': 40, 'v-ps': 50 }); calcVfm();
+  });
+
+  function calcMult() {
+    var p = num('m-p'), c = num('m-c');
+    if (!has(p, c) || c <= 0) { $('m-res').textContent = ''; return; }
+    var m = VFM.cashMultiple(p, c);
+    stats('m-res', [['Programme benefit as a multiple of cash', dec(m, 2) + ' times']]);
+  }
+  ['m-p', 'm-c'].forEach(function (id) { $(id).addEventListener('input', calcMult); });
+
+  /* Cost-consequence table */
+  var ccRows = 4, ccOpts = ['A', 'B', 'C'];
+  (function buildCc() {
+    var t = $('cc-table'), thead = el('thead'), hr = el('tr');
+    var h0 = el('th', '', 'Measure'); h0.scope = 'col'; hr.appendChild(h0);
+    ccOpts.forEach(function (o) { var th = el('th', '', 'Option ' + o); th.scope = 'col'; hr.appendChild(th); });
+    thead.appendChild(hr); t.appendChild(thead);
+    var tb = el('tbody');
+    function row(label, rid, labelled) {
+      var tr = el('tr'), td0 = el('td');
+      if (labelled) {
+        var i = el('input'); i.type = 'text'; i.id = 'cc-l-' + rid; i.setAttribute('aria-label', 'Name of consequence ' + (rid + 1)); i.style.textAlign = 'left'; i.addEventListener('input', calcCc); td0.appendChild(i);
+      } else { td0.textContent = label; }
+      tr.appendChild(td0);
+      ccOpts.forEach(function (o) {
+        var td = el('td'), i = el('input'); i.type = 'number'; i.step = 'any'; i.min = '0'; i.id = 'cc-' + (labelled ? rid : 'cost') + '-' + o;
+        i.setAttribute('aria-label', (labelled ? 'Consequence ' + (rid + 1) : 'Cost in Rs') + ', option ' + o); i.addEventListener('input', calcCc); td.appendChild(i); tr.appendChild(td);
+      });
+      tb.appendChild(tr);
+    }
+    row('Cost (Rs)', 'cost', false);
+    for (var k = 0; k < ccRows; k++) row('', k, true);
+    t.appendChild(tb);
+  })();
+  function calcCc() {
+    var costs = ccOpts.map(function (o) { return parseFloat($('cc-cost-' + o).value); });
+    var box = $('cc-res'); box.textContent = '';
+    if (!costs.some(isFinite)) return;
+    var t = el('table', 'vf-table'), thead = el('thead'), hr = el('tr');
+    var h0 = el('th', '', 'Cost per unit of each consequence'); h0.scope = 'col'; hr.appendChild(h0);
+    ccOpts.forEach(function (o) { var th = el('th', '', 'Option ' + o); th.scope = 'col'; hr.appendChild(th); });
+    thead.appendChild(hr); t.appendChild(thead);
+    var tb = el('tbody'), any = false;
+    for (var k = 0; k < ccRows; k++) {
+      var label = $('cc-l-' + k).value.trim();
+      var vals = ccOpts.map(function (o) { return parseFloat($('cc-' + k + '-' + o).value); });
+      if (!label && !vals.some(isFinite)) continue;
+      any = true;
+      var tr = el('tr'), th = el('th', '', label || 'Consequence ' + (k + 1)); th.scope = 'row'; th.style.textAlign = 'left'; tr.appendChild(th);
+      vals.forEach(function (v, i) { tr.appendChild(el('td', '', (isFinite(v) && v > 0 && isFinite(costs[i])) ? rs(costs[i] / v) : 'not defined')); });
+      tb.appendChild(tr);
+    }
+    if (!any) return;
+    t.appendChild(tb); box.appendChild(t);
+  }
+
+  needInputs('u-res'); needInputs('c-res'); needInputs('d-res'); needInputs('b-res'); needInputs('s-res'); needInputs('v-res');
+})();
+</script>
+<!-- ImpactMojo Theme Toggle JS -->
+<script src="/js/theme.js?v=ca787a55"></script>
+<!-- ImpactMojo Footer -->
+<footer class="im-footer" role="contentinfo">
+<div class="im-footer-content">
+<p class="im-footer-made">Made with &#10084; by <a href="https://www.pinpointventures.in" rel="noopener noreferrer" target="_blank">PinPoint Ventures</a></p>
+<div class="im-footer-grid">
+<div class="im-footer-section">
+<h4>About ImpactMojo</h4>
+<ul>
+<li><a href="/Labs/">&larr; Free Studio</a></li>
+<li><a href="../about.html">About Us</a></li>
+<li><a href="../contact.html">Contact</a></li>
+<li><a href="https://github.com/ImpactMojo/ImpactMojo" rel="noopener noreferrer" target="_blank">GitHub</a></li>
+<li><a href="../transparency.html">Transparency</a></li>
+</ul>
+</div>
+<div class="im-footer-section">
+<h4>Legal</h4>
+<ul>
+<li><a href="../privacy-policy.html">Privacy Policy</a></li>
+<li><a href="../terms-of-service.html">Terms of Service</a></li>
+<li><a href="../disclaimer.html">Disclaimer</a></li>
+<li><a href="../data-protection.html">Data Protection</a></li>
+</ul>
+</div>
+<div class="im-footer-section">
+<h4>Quick Links</h4>
+<ul>
+<li><a href="../catalog.html">All Courses</a></li>
+<li><a href="../premium.html">Membership</a></li>
+<li><a href="../coaching.html">Coaching</a></li>
+</ul>
+</div>
+<div class="im-footer-section">
+<h4>Resources</h4>
+<ul>
+<li><a href="../handouts.html">Handouts</a></li>
+<li><a href="../blog.html">Blog</a></li>
+<li><a href="../faq.html">FAQ</a></li>
+<li><a href="../sitemap.html">Sitemap</a></li>
+<li><a href="/docs/" rel="noopener noreferrer" target="_blank">Documentation</a></li>
+</ul>
+</div>
+</div>
+<div class="im-footer-bottom">
+<p>&copy; 2026 ImpactMojo. All content for educational purposes only.</p>
+<p>Released under <strong>MIT License</strong> | Supported by <a href="https://www.pinpointventures.in" rel="noopener noreferrer" target="_blank">PinPoint Ventures</a></p>
+</div>
+</div>
+</footer>
+
+
+<!-- Supabase Auth -->
+<script src="/js/vendor/supabase-js-2.114.0.js"></script>
+<script src="/js/state-manager.js?v=7572e1d1"></script>
+<script src="/js/config.js?v=7c56119b"></script>
+<script src="/js/auth.js?v=2ce55597"></script>
+<script src="/js/translate-sarvam.js?v=a15ba5ec" defer></script>
+  <script src="/js/site-chrome.js?v=b38089fd" defer></script>
+</body>
+</html>
