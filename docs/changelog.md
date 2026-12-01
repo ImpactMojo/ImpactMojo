@@ -2,6 +2,20 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.403.0 - December 1, 2026 (Marginalia, Essay 7)
+
+### Added
+
+- **The Volunteer Is Paid in Honorarium**, the seventh Marginalia cartoon essay (`specials/the-volunteer-is-paid-in-honorarium/`). Ten exchanges on the words the state uses for ASHA and anganwadi workers, each footnoted: the Supreme Court's 2022 gratuity ruling, the 45th Indian Labour Conference recommendation as reported to Parliament in 2018, the 2018 and 2020 PIB releases, the WHO's 2022 award citation and five research papers. The drawings were generated in Canva in the series style.
+
+### Changed
+
+- **The Marginalia index and guide now say seven essays.** Both still said five after the sixth essay went up.
+
+### For Learners
+
+- **The Volunteer Is Paid in Honorarium**: ten cartoons on the ASHA called a volunteer and paid by the task, the anganwadi worker called honorary and part-time, and what the Supreme Court and the Indian Labour Conference said about their work, each footnoted.
+
 ## v10.402.0 - November 30, 2026 (Value for Money Studio)
 
 ### Added
