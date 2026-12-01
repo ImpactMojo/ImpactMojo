@@ -2,6 +2,23 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.403.0 - December 1, 2026 (what India's new women workers do; Marginalia, Essay 7)
+
+### Added
+
+- **A Deep Dive on women's employment, computed from the PLFS microdata.** Women's labour force participation rose from 23.3% in 2017-18 to 41.7% in 2023-24. The page breaks the rise down from the unit-level records of both rounds: about 85% of it is unpaid helpers and own-account workers, about three quarters is in agriculture, and almost half is women counted only through a subsidiary activity. Four charts, all drawn by `scripts/womens-work/build_page.py` from `data/deep-dives/womens-work.json`; the aggregation stops unless it reproduces MoSPI's published participation rates. CI runs the page build with `--check`. The microdata are not in the repository.
+
+- **The Volunteer Is Paid in Honorarium**, the seventh Marginalia cartoon essay (`specials/the-volunteer-is-paid-in-honorarium/`). Ten exchanges on the words the state uses for ASHA and anganwadi workers, each footnoted: the Supreme Court's 2022 gratuity ruling, the 45th Indian Labour Conference recommendation as reported to Parliament in 2018, the 2018 and 2020 PIB releases, the WHO's 2022 award citation and five research papers. The drawings were generated in Canva in the series style.
+
+### Changed
+
+- **The Marginalia index and guide now say seven essays.** Both still said five after the sixth essay went up.
+
+### For Learners
+
+- **What India's new women workers do**: a data Deep Dive on what kind of work lies behind the rise in women's employment in India, from the Periodic Labour Force Survey 2017-18 and 2023-24.
+- **The Volunteer Is Paid in Honorarium**: ten cartoons on the ASHA called a volunteer and paid by the task, the anganwadi worker called honorary and part-time, and what the Supreme Court and the Indian Labour Conference said about their work, each footnoted.
+
 ## v10.402.0 - November 30, 2026 (Value for Money Studio)
 
 ### Added
@@ -48,6 +65,8 @@ What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](h
 - **ImpactLex is a deck of flashcards.** Each term is a card: the front shows the term, what kind of term it is, and whether the entry has been reviewed, has a source or began as a model draft. Turn a card over for the definition and open the full entry for the example, related terms, sources and the record of how it was written. Browse the deck with search, an A to Z row and filters, or switch to Study to go through one large card at a time with previous, next, shuffle and "mark as known", which is kept on your device. The dictionary now carries the same top bar, footer and theme switch as the rest of the site, and the single-term page shows the sources and the review record too.
 
 - **ImpactLex now reads as a dictionary, in the same design as Dev Case Studies and Development Discourses.** Browse shows each term with the kind of term, the first lines of its definition and one line saying whether the entry has been reviewed, whether it records a source and whether a model drafted it. Nothing turns over in Browse. Study keeps the card that turns, one term at a time. The page is set in Source Serif 4 and Inter on a plain paper ground with ruled lines, and the filters are a plain list down the side with counts. The title and the share card now say dictionary.
+
+### For Learners
 
 ## v10.401.0 - November 16, 2026 (the District Lineage Explorer reaches today)
 
