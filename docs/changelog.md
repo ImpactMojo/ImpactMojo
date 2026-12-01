@@ -2,6 +2,18 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.404.0 - December 1, 2026 (Climate TRACE India data update)
+
+### Changed
+
+- **Climate TRACE India dashboard updated from 2022 to 2024 and 2025 (preliminary).** The dashboard now shows all 10 Climate TRACE sectors (up from 6), with a year toggle to switch between 2024 (full) and 2025 (preliminary estimates). KPIs, sector charts, and insights update dynamically. India's emissions rose 9.2% from 3.89 Bt (2022) to 4.25 Bt CO2e (2024). Subsector breakdowns preserved from 2022 as the API no longer provides that granularity.
+
+- **Live Projects and Climate TRACE pages upgraded to ImpactMojo design standards.** Both pages now carry the full ImpactMojo navigation with dropdown menus, the 3-button theme selector, inline SVG icons (replacing broken Sargam filter approach), GA4 tracking, favicons, SEO meta tags, and Amaranth/Inter fonts. The climate-trace page also has a back-to-Live-Projects link.
+
+### For Learners
+
+- **India Climate Emissions Dashboard**: now shows 2024 data across all 10 Climate TRACE sectors, with a toggle for preliminary 2025 estimates. India ranks 3rd globally at 4.25 Bt CO2e.
+
 ## v10.403.0 - December 1, 2026 (what India's new women workers do; Marginalia, Essay 7)
 
 ### Added

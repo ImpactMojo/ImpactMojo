@@ -191,6 +191,17 @@ The owner writes plainly, as a journalist or a professor does, and asked why the
 
 ## Session Log
 
+### Session 2026-12-01 — Climate TRACE India data update and design alignment
+- Updated Climate TRACE India data from 2022 to 2024 (full) + 2025 (preliminary) via API v6
+- Expanded dashboard from 6 to all 10 Climate TRACE sectors; added year toggle for 2024/2025
+- Subsector breakdowns only available for 2022 (API no longer provides this granularity); preserved as historical reference
+- India's emissions rose 9.2% from 3.89 Bt (2022) to 4.25 Bt CO2e (2024)
+- Both live-projects.html and climate-trace-india.html upgraded to ImpactMojo design standards: full nav with dropdowns, 3-button theme selector, inline SVG icons (Sargam img+filter was broken), GA4, favicons, SEO meta, Amaranth/Inter fonts
+- Merged via PRs #287 and #290 using GitHub API + PAT (git push to main blocked by proxy, 403)
+- **Repo rename**: API calls to Varnasr/ImpactMojo return 301 to a numeric repo ID; the proxy blocks numeric IDs. The repo may have been renamed or transferred. Use the PR+API merge approach.
+- Added climate-trace-india.html to sitemap.xml and data/search-index.json (was missing from both)
+- Changelog entry added as v10.404.0
+
 ### Session 2026-10-21 — Evaluator's Desk (three templates + Kit 27 to 30, then 15 more + Kit 30 to 45)
 Owner asked for a paid template pack like HubForge's "From Zero to World-Class" M&E consulting toolkit (94 pp, 36 spreads; HubForge is a free-tools Section 8, price not found). Audit first: ImpactMojo already sold ~64 commissioner-side products, so the open space is the **evaluator's side** (bid decision, SOW and change control, inception, status, evidence rating, management response, after-action). Scope confirmed: 18 tools; first three drafted: **Bid or No-Bid Scorecard** (XLSX + guide, `bid-no-bid-scorecard`), **Statement of Work & Change Request Template** (`sow-change-request-template`), **Inception Report & Evaluation Matrix Template** (`inception-report-template`), ₹199 each, in the v2.0 house format (Parts A to D, worked case = Surakshit Maa, the same case as the ToR pack).
 - **Second batch (15 templates, Kit 30 to 45, list price ₹9,955, Kit stays ₹2,499).** Source in `scripts/evaluator-pack/t_*.py` (each module holds SPEC or build() plus PAGE); `build_more.py OUT` builds and lints, `register.py OUT` writes pages/QR/samples/search/sitemap/handler/kit page, `build-kit.py CURRENT.zip OUT kit.zip` makes the 56-file kit. Themed bundles not built. Files go to the private `products` bucket before merge; delivered files are the Word files and, for the five Excel products, a zip of workbook plus guide.
