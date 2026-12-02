@@ -56,6 +56,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-u
 .hero h1{font-family:'Amaranth','Inter',sans-serif;font-weight:700;letter-spacing:-.5px;font-size:clamp(1.6rem,4.4vw,2.5rem);margin:.35rem 0 .5rem;line-height:1.12}
 .lede{color:var(--mut);max-width:72ch;margin:0;font-size:1.02rem}
 .lede b{color:var(--ink)}
+.finding{font-size:1.35rem;font-weight:700;line-height:1.25;letter-spacing:-.01em;margin:20px 0 0;max-width:34ch;color:var(--ink)}
+.finding-src{font-size:.82rem;color:var(--faint);margin:6px 0 0;max-width:62ch}
+.savebtn{margin:12px 0 0;padding:8px 14px;min-height:40px;border:1px solid var(--bd);border-radius:10px;background:var(--panel);color:var(--ink);font-family:inherit;font-weight:600;font-size:.85rem;line-height:1.2;cursor:pointer}
+.savebtn:hover{border-color:var(--ink)}
 .hstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:20px 0 0;padding:0;list-style:none;border-top:1px solid var(--bd);border-bottom:1px solid var(--bd)}
 .hstats li{display:flex;flex-direction:column;gap:3px;padding:14px 16px;font-size:.82rem;line-height:1.35;color:var(--mut);border-left:1px solid var(--bd)}
 .hstats li:first-child{border-left:0;padding-left:0}
@@ -166,6 +170,8 @@ td .sub{display:block;color:var(--faint);font-size:12px}
 <!-- data-retrieved:begin -->
 <p class="data-retrieved" style="font-size:.9rem;margin:.6rem 0 0">Inventory to 30 September 2026.</p>
 <!-- data-retrieved:end -->
+    <h2 class="finding">86% of India's operating data centres are in states that offer data-centre incentives</h2>
+    <p class="finding-src">The authors' result, as stated in the abstract of their paper. The six findings are set out below the explorer.</p>
     <ul class="hstats">
       <li><b id="h-op">233</b> operating</li>
       <li><b id="h-uc">60</b> under construction</li>
@@ -319,11 +325,58 @@ td .sub{display:block;color:var(--faint);font-size:12px}
         [['o','Operating',n.o],['u','Under construction',n.u],['a','Announced',n.a],['p','Coal plants (grey) and gas plants (ochre)',PL.length]].map(function(r){
           return '<li><label><input type="checkbox" data-k="' + r[0] + '"' + (mapState.show[r[0]] ? ' checked' : '') + '>' + legendMark(r[0]) + '<span>' + r[1] + ' <b>' + r[2] + '</b></span></label></li>';
         }).join('') +
-      '</ul><div class="detail" id="detail" aria-live="polite"></div></div></div>';
+      '</ul><button type="button" class="savebtn" id="mapsave">Download image</button><div class="detail" id="detail" aria-live="polite"></div></div></div>';
     drawMap(); detail();
+  }
+  function saveMapImage(){
+    var svg = document.getElementById('map');
+    if (!svg) return;
+    var vb = svg.viewBox.baseVal, W = 1200, mapH = Math.round(W * vb.height / vb.width);
+    var clone = svg.cloneNode(true), src = svg.querySelectorAll('*'), dst = clone.querySelectorAll('*');
+    var props = ['fill', 'stroke', 'opacity'], uu = vb.width / svg.getBoundingClientRect().width;
+    for (var i = 0; i < src.length; i++){
+      var cs = getComputedStyle(src[i]);
+      for (var j = 0; j < props.length; j++) dst[i].style.setProperty(props[j], cs.getPropertyValue(props[j]));
+      /* the page draws strokes at a fixed screen width; convert it to user units for the image */
+      dst[i].style.setProperty('stroke-width', String((parseFloat(cs.getPropertyValue('stroke-width')) || 0) * uu));
+    }
+    clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+    clone.setAttribute('width', W); clone.setAttribute('height', mapH);
+    var cs0 = getComputedStyle(document.body), bg = cs0.backgroundColor, ink = cs0.color;
+    var headH = 150, footH = 96, H = headH + mapH + footH;
+    var url = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(clone));
+    var img = new Image();
+    img.onload = function(){
+      var c = document.createElement('canvas'); c.width = W; c.height = H;
+      var g = c.getContext('2d');
+      g.fillStyle = bg; g.fillRect(0, 0, W, H);
+      g.fillStyle = ink; g.textBaseline = 'alphabetic';
+      g.font = '700 38px Inter, system-ui, sans-serif';
+      var zl = ZOOMS[mapState.zoom][0];
+      if (mapState.zoom === 0){
+        g.fillText("86% of India's operating data centres are in states", 40, 64);
+        g.fillText('that offer data-centre incentives', 40, 112);
+      } else {
+        g.fillText('Data centres and power plants around', 40, 64);
+        g.fillText(zl, 40, 112);
+      }
+      g.drawImage(img, 0, headH, W, mapH);
+      g.font = '400 20px Inter, system-ui, sans-serif';
+      g.fillText('Circles: operating. Triangles: under construction. Diamonds: announced. Squares: coal and gas plants.', 40, headH + mapH + 34);
+      g.fillText('Source: deSouza et al. (2026), CC BY-NC 4.0. Map: ImpactMojo, impactmojo.in/datacentres', 40, headH + mapH + 68);
+      c.toBlob(function(b){
+        if (!b) return;
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(b); a.download = 'india-data-centres-map.png';
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+      }, 'image/png');
+    };
+    img.src = url;
   }
   view.addEventListener('click', function(e){
     var z = e.target.closest('[data-z]');
+    if (e.target.closest('#mapsave')){ saveMapImage(); return; }
     if (z){ mapState.zoom = +z.getAttribute('data-z'); viewMap(); return; }
     var m = e.target.closest('#map .f');
     if (m){ mapState.sel = +m.getAttribute('data-i'); drawMap(); detail(); return; }
