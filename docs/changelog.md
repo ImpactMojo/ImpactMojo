@@ -2,6 +2,16 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.405.0 - December 2, 2026 (a blog post on the 2026 Human Development Report)
+
+### Added
+
+- **India's 0.700: what the 2026 Human Development Report says about South Asia**, a blog post with four charts drawn from the report's statistical tables. Source values are in `data/blog/hdr-2026-south-asia.json`, extracted by `scripts/blog/extract_hdr2026.py`, and `scripts/blog/build-hdr2026-post.py --check` fails if a figure in the text or a chart no longer matches them.
+
+### For Learners
+
+- **India's 0.700: what the 2026 Human Development Report says about South Asia**: where India and its neighbours stand on the Human Development Index, what inequality takes away, the gap between women and men, and the pressure each person puts on the planet, in four charts with sources, plus four things to check before quoting the report.
+
 ## v10.404.0 - December 1, 2026 (Climate TRACE India data update)
 
 ### Changed
