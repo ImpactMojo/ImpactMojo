@@ -2,6 +2,26 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.408.0 - December 7, 2026 (housekeeping and a blog post on the two open textbooks)
+
+### Added
+
+- **Two free textbooks for the statistics and research habits evaluations assume**, a blog post on Bulmer's *A Portable Introduction to Data Analysis* and Gruwell and Ewing's *Critical Thinking in Academic Research*: what each teaches, what neither covers, and what their licences allow.
+
+### Changed
+
+- **`mcp-server` lockfile** updated past a critical `cross-spawn` advisory (command injection when spawning batch files on Windows). The package description and tool text now say 335 Dataverse entries.
+- `docs/content-catalog.md` lists the two new reading companions and no longer says "52 of the 171".
+
+### Fixed
+
+- **The Human Development Report post carried another post's structured data** (#1436). Its headline, description, address and dates described the kilometre rule post, so a search engine reading it saw a different page from the one shown. It now describes the post it belongs to.
+- **Five Dataverse links no longer answered** (#1419). Four now point at their current pages (DIVA-GIS, the IFPRI datasets page, and the archived MCP Slack and Google Drive servers). Statsource MCP was removed because its domain no longer resolves and its repository is gone, which makes Dataverse 335 entries; the count is corrected on every page that states it.
+
+### For Learners
+
+- **Two free textbooks for the statistics and research habits evaluations assume**: a short guide to two open textbooks, one on statistics with study design first and one on research questions, sources and citation, with links to each book's free download and a note on what their licences allow.
+
 ## v10.407.0 - December 7, 2026 (two open-textbook reading companions)
 
 ### Added
