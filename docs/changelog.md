@@ -2,6 +2,17 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.406.0 - December 7, 2026 (Noncompliance and LATE Studio)
+
+### Added
+
+- **Noncompliance and LATE Studio** (`Labs/noncompliance-late-lab.html`), the 37th Free Studio. Six tabs on what a randomised offer can and cannot tell you when only some of the people offered take it up: the four response types, the intention-to-treat effect, the first stage, the as-treated and per-protocol comparisons and the local average treatment effect (LATE); the four instrumental variable assumptions broken one at a time, with the bias split into its three parts; repeated noisy studies that show weak instruments at work; and the inequalities the data can test, with two populations that give identical data. All examples are hypothetical.
+- **`scripts/test-late-lab.mjs`**, which runs the Studio's calculation core against `scripts/late-lab-reference.py`, an independent calculation in exact fractions. Run in CI.
+
+### For Learners
+
+- **Noncompliance and LATE Studio**: build a population of always-takers, compliers, never-takers and defiers, see what the intention-to-treat effect, the first stage and LATE each answer, break the instrumental variable assumptions one at a time, and see what the data can and cannot test.
+
 ## v10.405.0 - December 2, 2026 (a blog post on the 2026 Human Development Report)
 
 ### Added

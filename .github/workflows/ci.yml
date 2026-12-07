@@ -1012,6 +1012,27 @@ jobs:
       - name: Check the account sync merge for streaks and notes
         run: node scripts/test-sync-merge.mjs
 
+  late-lab:
+    name: Noncompliance and LATE Studio arithmetic
+    runs-on: ubuntu-latest
+    # Without this a hung step inherits GitHub's 360-minute default and the
+    # job neither passes nor fails -- which reads as "still running".
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      # The Studio's formulas (ITT, first stage, the Wald ratio, the bias split,
+      # the four inequalities) cannot be checked by eye, and a wrong sign still
+      # renders a confident chart. The test cuts the page's own calculation core
+      # out and compares it with scripts/late-lab-reference.py, which adds up
+      # every (arm, type) cell in exact fractions. It also simulates, so a
+      # broken standard error or a missing seed fails.
+      - name: Check the Studio's calculation core against the exact reference
+        run: node scripts/test-late-lab.mjs
+
   studio-submit:
     name: Studio submissions and gradebook CSV
     runs-on: ubuntu-latest
