@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0F172A">
+    <title>Noncompliance and LATE Studio | ImpactMojo</title>
+<!-- share:start -->
+<link rel="canonical" href="https://www.impactmojo.in/labs/noncompliance-late-lab.html">
+<meta name="description" content="When a trial randomises an offer and only some of the people offered take it up, three different comparisons are on the table. This Studio builds a…">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ImpactMojo">
+<meta property="og:title" content="Noncompliance and LATE Studio | ImpactMojo">
+<meta property="og:description" content="When a trial randomises an offer and only some of the people offered take it up, three different comparisons are on the table. This Studio builds a…">
+<meta property="og:url" content="https://www.impactmojo.in/labs/noncompliance-late-lab.html">
+<meta property="og:image" content="https://www.impactmojo.in/assets/og/labs-noncompliance-late-lab-1c0f4390.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Noncompliance and LATE Studio, Free Studio, ImpactMojo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Noncompliance and LATE Studio | ImpactMojo">
+<meta name="twitter:description" content="When a trial randomises an offer and only some of the people offered take it up, three different comparisons are on the table. This Studio builds a…">
+<meta name="twitter:image" content="https://www.impactmojo.in/assets/og/labs-noncompliance-late-lab-1c0f4390.jpg">
+<!-- share:end -->
+    <meta name="keywords" content="intention to treat, ITT, LATE, local average treatment effect, instrumental variables, noncompliance, compliers, randomised trials, weak instruments, impact evaluation, ImpactMojo">
+
+<!-- Google Analytics -->
+<script async src="/js/ga-load.js?v=7b6e3dd2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('consent','default',{analytics_storage:(function(){try{var v=localStorage.getItem('im-analytics-consent');if(v==='granted'||v==='denied')return v;if(localStorage.getItem('cookieConsent')==='true')return 'granted'}catch(e){}return 'denied'})(),ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+  gtag('config', 'G-JRCMEB9TBW');
+</script>
+
+    <link rel="stylesheet" href="/css/fonts.css?v=1a66a15d">
+<link rel="stylesheet" href="/css/site-chrome.css?v=42fa798a">
+<style>
+/* Noncompliance and LATE Studio. Colours are explicit for both themes: ink tokens flip, fill tokens carry white and never flip. */
+body.ts {
+  --la-ink: #0F172A; --la-ink-2: #475569; --la-line: #94A3B8; --la-soft: #E2E8F0;
+  --la-field: #FFFFFF; --la-panel: #F8FAFC;
+  --la-ink-good: #047857; --la-ink-warn: #92400E; --la-ink-bad: #991B1B; --la-ink-sky: #075985;
+  --la-fill-sky: #0369A1;
+}
+html[data-theme="dark"] body.ts, html.dark body.ts, body.ts.dark-mode {
+  --la-ink: #F1F5F9; --la-ink-2: #CBD5E1; --la-line: #64748B; --la-soft: #334155;
+  --la-field: #0F172A; --la-panel: #1E293B;
+  --la-ink-good: #6EE7B7; --la-ink-warn: #FCD34D; --la-ink-bad: #FCA5A5; --la-ink-sky: #7DD3FC;
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) body.ts:not(.light-mode) {
+    --la-ink: #F1F5F9; --la-ink-2: #CBD5E1; --la-line: #64748B; --la-soft: #334155;
+    --la-field: #0F172A; --la-panel: #1E293B;
+    --la-ink-good: #6EE7B7; --la-ink-warn: #FCD34D; --la-ink-bad: #FCA5A5; --la-ink-sky: #7DD3FC;
+  }
+}
+body.ts .tab-panel { display: none; }
+body.ts .tab-panel.active { display: block; }
+.la-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 14px 0; }
+.la-grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 14px 0; }
+.la-box { border: 1px solid var(--la-soft); border-radius: 8px; padding: 10px 12px; background: var(--la-panel); }
+.la-box h3 { margin: 0 0 4px; font-size: .95rem; color: var(--la-ink); }
+.la-box p { margin: 0; font-size: .9rem; line-height: 1.5; color: var(--la-ink-2); }
+.la-h3 { margin: 22px 0 6px; font-size: 1.05rem; color: var(--la-ink); }
+.la-field label { display: block; font-size: .85rem; font-weight: 600; margin-bottom: 4px; color: var(--la-ink); }
+.la-field input[type="number"], .la-field select {
+  width: 100%; box-sizing: border-box; padding: 9px 10px; font: inherit; font-size: .95rem;
+  background: var(--la-field); color: var(--la-ink); border: 1px solid var(--la-line); border-radius: 6px;
+}
+.la-field .la-hint { display: block; font-size: .78rem; color: var(--la-ink-2); margin-top: 3px; }
+.la-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+.la-btn { font: inherit; font-size: .9rem; padding: 8px 14px; border-radius: 6px; cursor: pointer; border: 1px solid var(--la-line); background: var(--la-panel); color: var(--la-ink); }
+.la-btn.la-primary { background: var(--la-fill-sky); border-color: var(--la-fill-sky); color: #fff; font-weight: 600; }
+.la-btn:disabled { opacity: 1; cursor: progress; background: var(--la-soft); color: var(--la-ink); border-color: var(--la-line); }
+.la-btn:focus-visible { outline: 3px solid var(--la-ink-sky); outline-offset: 2px; }
+.la-result { border-top: 2px solid var(--la-ink); margin-top: 18px; padding-top: 12px; }
+.la-result[hidden], .la-msg[hidden] { display: none; }
+.la-result h3 { margin: 0 0 8px; font-size: 1rem; color: var(--la-ink); }
+.la-stat { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.la-stat div { border: 1px solid var(--la-soft); border-radius: 6px; padding: 10px 12px; background: var(--la-panel); }
+.la-stat .la-k { display: block; font-size: .78rem; color: var(--la-ink-2); }
+.la-stat .la-v { display: block; font-size: 1.25rem; font-weight: 700; color: var(--la-ink); overflow-wrap: anywhere; }
+.la-stat .la-h { display: block; font-size: .76rem; color: var(--la-ink-2); margin-top: 2px; }
+.la-note { font-size: .88rem; color: var(--la-ink-2); margin: 10px 0 0; line-height: 1.5; }
+.la-verdict { margin-top: 12px; padding: 10px 12px; border-left: 4px solid var(--la-ink-sky); background: var(--la-panel); color: var(--la-ink); font-size: .92rem; line-height: 1.55; }
+.la-verdict p { margin: 0 0 8px; }
+.la-verdict p:last-child { margin-bottom: 0; }
+.la-verdict.la-good { border-left-color: var(--la-ink-good); }
+.la-verdict.la-bad { border-left-color: var(--la-ink-warn); }
+.la-msg { margin: 12px 0; padding: 10px 12px; border-left: 4px solid var(--la-ink-bad); background: var(--la-panel); color: var(--la-ink); font-size: .92rem; }
+.la-scroll { overflow-x: auto; margin-top: 8px; }
+table.la-table { border-collapse: collapse; width: 100%; min-width: 440px; font-size: .88rem; margin: 6px 0 12px; }
+table.la-table caption { color: var(--la-ink-2); text-align: left; padding: 4px 0; font-size: .85rem; }
+table.la-table th, table.la-table td { border: 1px solid var(--la-soft); padding: 6px 8px; text-align: right; color: var(--la-ink); vertical-align: top; }
+table.la-table th:first-child, table.la-table td:first-child, table.la-plain td, table.la-plain th { text-align: left; }
+table.la-table thead th { background: var(--la-panel); font-weight: 700; }
+table.la-table tbody th { font-weight: 600; background: transparent; }
+table.la-table input { width: 100%; min-width: 80px; box-sizing: border-box; padding: 5px 6px; font: inherit; font-size: .88rem; background: var(--la-field); color: var(--la-ink); border: 1px solid var(--la-line); border-radius: 4px; }
+body.ts .card a:not(.la-btn) { color: var(--la-ink-sky); text-decoration: underline; text-underline-offset: 2px; }
+body.ts .card a:not(.la-btn):focus-visible { outline: 3px solid var(--la-ink-sky); outline-offset: 2px; }
+.la-scroll:focus-visible { outline: 3px solid var(--la-ink-sky); outline-offset: 2px; }
+.la-list { margin: 8px 0 0; padding-left: 1.2rem; line-height: 1.6; font-size: .92rem; color: var(--la-ink); }
+.la-list li { margin-bottom: 4px; }
+.la-refs li { overflow-wrap: anywhere; }
+.la-dl { margin: 8px 0 0; font-size: .92rem; line-height: 1.55; color: var(--la-ink); }
+.la-dl dt { font-weight: 700; margin-top: 10px; }
+.la-dl dd { margin: 2px 0 0; color: var(--la-ink-2); }
+.la-fig { margin: 14px 0 0; }
+.la-fig figcaption { font-size: .82rem; color: var(--la-ink-2); margin-top: 6px; line-height: 1.5; }
+.la-fig2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 14px; }
+.la-bars { display: grid; gap: 8px; }
+.la-brow { display: grid; grid-template-columns: 220px minmax(0, 1fr) 64px; gap: 10px; align-items: center; }
+.la-blabel { font-size: .85rem; color: var(--la-ink); }
+.la-bval { font-size: .88rem; font-weight: 700; color: var(--la-ink); text-align: right; }
+.la-btrack { position: relative; height: 18px; background: var(--la-soft); border-radius: 3px; }
+.la-bar { position: absolute; top: 0; bottom: 0; border-radius: 3px; }
+.la-bar.truth { background: var(--la-ink-good); }
+.la-bar.est { background: var(--la-ink-sky); }
+.la-bar.bad { background: var(--la-ink-warn); }
+.la-zero { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--la-ink); }
+.la-hist { margin-top: 4px; padding-top: 20px; }
+.la-hplot { position: relative; display: flex; align-items: flex-end; gap: 1px; height: 150px; border-bottom: 2px solid var(--la-ink); background: var(--la-panel); }
+.la-hcol { flex: 1 1 0; background: var(--la-ink-sky); min-height: 0; }
+.la-hmark { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--la-ink-good); }
+.la-hmarklabel { position: absolute; top: -20px; left: 4px; font-size: .75rem; font-weight: 700; color: var(--la-ink-good); white-space: nowrap; }
+.la-haxis { display: flex; justify-content: space-between; font-size: .76rem; color: var(--la-ink-2); margin-top: 3px; }
+@media (max-width: 640px) {
+  .la-brow { grid-template-columns: minmax(0, 1fr) 60px; }
+  .la-blabel { grid-column: 1 / -1; }
+  .la-btrack { grid-column: 1; }
+  .la-bval { grid-column: 2; }
+  .la-stat .la-v { font-size: 1.1rem; }
+}
+body.ts .back-link { display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none; }
+body.ts .back-link svg { width: 18px; height: 18px; flex: none; }
+</style>
+
+<style>
+/* Body clears fixed im-topbar (added by site-wide audit fix) */
+body { padding-top: 56px; }
+@media (max-width: 768px) { body { padding-top: 52px; } }
+</style>
+<link rel="icon" type="image/png" href="/assets/images/favicon.png">
+<link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Noncompliance and LATE Studio", "description": "Free interactive Studio on noncompliance in randomised trials: intention-to-treat, the first stage, LATE, always-takers, compliers, never-takers and defiers, the four IV assumptions, weak instruments and the testable implications.", "url": "https://www.impactmojo.in/labs/noncompliance-late-lab.html", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "provider": {"@type": "Organization", "name": "ImpactMojo", "url": "https://www.impactmojo.in"}}</script>
+<link rel="stylesheet" href="/css/tool-shell.css?v=6e4fdae5">
+</head>
+<body class="ts">
+<a href="#main-content" class="im-skip-link">Skip to content</a><style>.im-skip-link{position:absolute;left:-9999px;top:0;background:#0369A1;color:#fff;padding:8px 16px;z-index:100000;border-radius:0 0 6px 0;font:600 .85rem/1.2 Inter,system-ui,sans-serif;text-decoration:none}.im-skip-link:focus{left:0}
+/* This page declares one palette and no dark block: in dark mode the site
+   chrome paints the body #0F172A while these tokens stay. The inks above are
+   right on the light surface and about 3:1 on the dark one, so the dark theme
+   takes the brighter pair. */
+@media (prefers-color-scheme: dark){:root{--im-accent:#38BDF8;--im-accent-hover:#38BDF8;--im-secondary-accent:#A5B4FC;--im-success:#6EE7B7;}}
+[data-theme="dark"],body.dark-mode,html.dark{--im-accent:#38BDF8;--im-accent-hover:#38BDF8;--im-secondary-accent:#A5B4FC;--im-success:#6EE7B7;}
+</style>
+<!-- ImpactMojo Top Bar -->
+<div class="im-topbar" id="imTopbar">
+    <div class="im-topbar-left">
+        <a href="../index.html" class="im-topbar-home">
+            <img src="/assets/images/ImpactMojo%20Logo.png" alt="ImpactMojo" width="24" height="24" style="border-radius:4px;">
+            <span>ImpactMojo</span>
+        </a>
+    </div>
+    <div class="im-topbar-right">
+        <a href="/catalog.html" class="im-browse-btn" title="Browse all content"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Browse</a>
+    
+        <a href="../premium.html" class="im-premium-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            Membership
+        </a>
+        <div class="im-theme-selector" aria-label="Theme selection">
+            <button class="im-theme-btn" data-imtheme="system" title="System theme" aria-label="Use system theme">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </button>
+            <button class="im-theme-btn" data-imtheme="light" title="Light theme" aria-label="Use light theme">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            </button>
+            <button class="im-theme-btn" data-imtheme="dark" title="Dark theme" aria-label="Use dark theme">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
+        </div>
+    </div>
+</div>
+
+    <a id="main-content" tabindex="-1"></a>
+    <div class="container">
+        <a href="/Labs/" class="back-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+            Back to Free Studio
+        </a>
+
+        <div class="header">
+            <h1>Noncompliance and LATE Studio</h1>
+            <p>When a trial randomises an offer and only some of the people offered take it up, three different comparisons are on the table. This Studio builds a population of always-takers, compliers, never-takers and defiers, shows what the intention-to-treat effect, the as-treated comparison and the local average treatment effect (LATE) each measure, breaks the instrumental variable assumptions one at a time, and shows what the data can and cannot test.</p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Sections">
+            <button class="tab-btn active" role="tab" id="tab-start" aria-controls="panel-start" aria-selected="true" data-tab="start">1. Start here</button>
+            <button class="tab-btn" role="tab" id="tab-build" aria-controls="panel-build" aria-selected="false" data-tab="build">2. Build a population</button>
+            <button class="tab-btn" role="tab" id="tab-break" aria-controls="panel-break" aria-selected="false" data-tab="break">3. Break an assumption</button>
+            <button class="tab-btn" role="tab" id="tab-noise" aria-controls="panel-noise" aria-selected="false" data-tab="noise">4. Noisy data</button>
+            <button class="tab-btn" role="tab" id="tab-test" aria-controls="panel-test" aria-selected="false" data-tab="test">5. What data can test</button>
+            <button class="tab-btn" role="tab" id="tab-read" aria-controls="panel-read" aria-selected="false" data-tab="read">6. Read more</button>
+        </div>
+
+        <!-- 1. START HERE -->
+        <div class="tab-panel active" id="panel-start" role="tabpanel" aria-labelledby="tab-start">
+            <div class="card">
+                <h2 class="section-title">An offer is not the same as taking it up</h2>
+                <p class="section-desc">In many trials the thing that is randomised is an offer, an invitation or an encouragement. A district draws lots for 1,000 subsidised seats in a remedial-learning programme. Winners still have to enrol, and some losers find a regular seat anyway. The lottery decided who was offered a seat. It did not decide who attended. That gap between assignment and take-up is noncompliance, and it changes which comparisons mean anything.</p>
+                <p class="la-note">Every number in this Studio is hypothetical. The figures are chosen to show how the arithmetic works and do not come from a real study.</p>
+
+                <div class="la-grid3">
+                    <div class="la-box"><h3>Z, the offer</h3><p>1 if the child won a seat in the lottery, 0 if not. Assigned at random.</p></div>
+                    <div class="la-box"><h3>D, take-up</h3><p>1 if the child actually attended the programme, 0 if not. Families choose this.</p></div>
+                    <div class="la-box"><h3>Y, the outcome</h3><p>A reading score from 0 to 100, measured for every child, whether or not they attended.</p></div>
+                </div>
+
+                <h3 class="la-h3">Four kinds of family</h3>
+                <p class="la-note" style="margin-top:0">Each family belongs to one of four types, defined by what it would do without the offer and with it. You can never see a family's type, because you see it under only one of the two offers.</p>
+                <div class="la-scroll" tabindex="0" role="region" aria-label="The four response types"><table class="la-table la-plain">
+                    <caption>The four response types</caption>
+                    <thead><tr><th scope="col">Type</th><th scope="col">Attends if not offered?</th><th scope="col">Attends if offered?</th><th scope="col">In the lottery example</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">Always-taker</th><td>Yes</td><td>Yes</td><td>Would find a regular seat anyway</td></tr>
+                        <tr><th scope="row">Complier</th><td>No</td><td>Yes</td><td>Enrols only because the lottery guaranteed a seat</td></tr>
+                        <tr><th scope="row">Never-taker</th><td>No</td><td>No</td><td>Does not enrol whatever they are offered, because of distance, work or another school</td></tr>
+                        <tr><th scope="row">Defier</th><td>Yes</td><td>No</td><td>Would take a regular seat nearer home if they lost, but on winning decides the guaranteed seat is not worth the travel and drops out</td></tr>
+                    </tbody>
+                </table></div>
+
+                <h3 class="la-h3">Five numbers that answer five different questions</h3>
+                <div class="la-scroll" tabindex="0" role="region" aria-label="What each comparison measures"><table class="la-table la-plain">
+                    <caption>What each comparison measures</caption>
+                    <thead><tr><th scope="col">Name</th><th scope="col">How it is calculated</th><th scope="col">The question it answers</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">Intention-to-treat effect (ITT)</th><td>Average outcome of all children offered a seat minus the average of all children not offered one, whatever they did next</td><td>What did running the lottery do? Randomisation protects this comparison completely.</td></tr>
+                        <tr><th scope="row">First stage</th><td>Share attending among those offered minus the share attending among those not offered</td><td>How many families did the offer move into the programme? (Compliers minus defiers.)</td></tr>
+                        <tr><th scope="row">LATE, the Wald ratio</th><td>ITT divided by the first stage</td><td>What does attending do for the compliers, the families the offer actually moved? Valid only under the four assumptions below.</td></tr>
+                        <tr><th scope="row">As-treated comparison</th><td>Average outcome of children who attended minus the average of those who did not, ignoring the offer</td><td>Intended as the effect of attending. It compares families who chose differently, so randomisation no longer protects it.</td></tr>
+                        <tr><th scope="row">Per-protocol comparison</th><td>Offered and attended, minus not offered and did not attend</td><td>Drops everyone who did not follow their assignment. The groups left are no longer random.</td></tr>
+                    </tbody>
+                </table></div>
+                <p class="la-note">Which to report depends on the question. A funder deciding whether to hold the lottery again wants the ITT. A designer asking what attending does for the families the programme moves wants the LATE. Neither equals the average effect for everyone unless the effect is the same in every type.</p>
+
+                <h3 class="la-h3">The four assumptions behind the LATE</h3>
+                <dl class="la-dl">
+                    <dt>1. Independence</dt>
+                    <dd>The offer is assigned as if at random, so offered and non-offered groups have the same mix of types and the same potential outcomes.</dd>
+                    <dt>2. Exclusion</dt>
+                    <dd>The offer affects the outcome only by changing who attends.</dd>
+                    <dt>3. Relevance</dt>
+                    <dd>The offer changes take-up for at least some families, so the first stage is not zero.</dd>
+                    <dt>4. Monotonicity, or no defiers</dt>
+                    <dd>Nobody does the opposite of what the offer encourages.</dd>
+                </dl>
+                <p class="la-note">Tab 2 builds a population where all four hold. Tab 3 breaks each in turn. Tab 4 adds sampling noise. Tab 5 shows what the data can check and what they cannot.</p>
+                <div class="la-row"><button type="button" class="la-btn" data-goto="build">Go to tab 2: build a population</button></div>
+            </div>
+        </div>
+
+        <!-- 2. BUILD A POPULATION -->
+        <div class="tab-panel" id="panel-build" role="tabpanel" aria-labelledby="tab-build">
+            <div class="card">
+                <h2 class="section-title">Build a population</h2>
+                <p class="section-desc">Set the share of each type, what each type would score without the programme, and what attending adds for that type. Nobody here is a defier, so monotonicity holds, and the offer is randomised. The results are exact population values with no sampling noise. Tab 4 adds the noise.</p>
+                <div class="la-row" role="group" aria-label="Examples">
+                    <button type="button" class="la-btn" id="p2-default">Lottery example</button>
+                    <button type="button" class="la-btn" id="p2-same">Same effect for every type</button>
+                    <button type="button" class="la-btn" id="p2-onesided">No always-takers</button>
+                    <button type="button" class="la-btn" id="p2-full">Everyone complies</button>
+                </div>
+                <div class="la-scroll" tabindex="0" role="region" aria-label="Population settings. The never-taker share is whatever is left after the other two."><table class="la-table" id="t2-inputs">
+                    <caption>Population settings. The never-taker share is whatever is left after the other two.</caption>
+                    <thead><tr><th scope="col">Type</th><th scope="col">Share of people (%)</th><th scope="col">Score without the programme</th><th scope="col">Effect of attending (points)</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">Always-taker</th><td><input type="number" id="t2-at" min="0" max="100" step="1" aria-label="Always-taker share, percent"></td><td><input type="number" id="m0-at" step="1" aria-label="Always-taker score without the programme"></td><td><input type="number" id="tau-at" step="1" aria-label="Always-taker effect of attending"></td></tr>
+                        <tr><th scope="row">Complier</th><td><input type="number" id="t2-co" min="0" max="100" step="1" aria-label="Complier share, percent"></td><td><input type="number" id="m0-co" step="1" aria-label="Complier score without the programme"></td><td><input type="number" id="tau-co" step="1" aria-label="Complier effect of attending"></td></tr>
+                        <tr><th scope="row">Never-taker</th><td id="t2-nt" aria-live="polite"></td><td><input type="number" id="m0-nt" step="1" aria-label="Never-taker score without the programme"></td><td><input type="number" id="tau-nt" step="1" aria-label="Never-taker effect of attending"></td></tr>
+                    </tbody>
+                </table></div>
+                <div class="la-grid">
+                    <div class="la-field"><label for="t2-p">Share offered a seat (%)</label><input type="number" id="t2-p" min="1" max="99" step="1"><span class="la-hint">The lottery draws this share at random</span></div>
+                </div>
+                <p class="la-note">The effect of attending for a never-taker is what attending would do if they somehow did attend. It is never observed, and it never enters the LATE.</p>
+                <div class="la-msg" id="t2-msg" role="alert" hidden></div>
+                <div class="la-result" aria-live="polite">
+                    <h3>Results</h3>
+                    <div class="la-stat" id="t2-res"></div>
+                    <figure class="la-fig"><div id="t2-chart"></div><figcaption id="t2-cap"></figcaption></figure>
+                    <div class="la-verdict" id="t2-verdict"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. BREAK AN ASSUMPTION -->
+        <div class="tab-panel" id="panel-break" role="tabpanel" aria-labelledby="tab-break">
+            <div class="card">
+                <h2 class="section-title">Break an assumption</h2>
+                <p class="section-desc">This tab starts from the population in tab 2 and lets you break one assumption at a time. The Wald ratio is still what an IV analysis would report. The question is how far it lands from the true effect for compliers. Whatever goes wrong enters the ratio as an extra amount divided by the first stage, so the same flaw does more damage when the first stage is small.</p>
+                <div class="la-row" role="group" aria-label="Examples">
+                    <button type="button" class="la-btn" id="p3-none">All assumptions hold</button>
+                    <button type="button" class="la-btn" id="p3-def">Defiers appear</button>
+                    <button type="button" class="la-btn" id="p3-ind">The lottery is not random</button>
+                    <button type="button" class="la-btn" id="p3-exc">The offer works on its own</button>
+                    <button type="button" class="la-btn" id="p3-weak">Few compliers</button>
+                    <button type="button" class="la-btn" id="p3-all">Several fail at once</button>
+                </div>
+                <div class="la-grid">
+                    <div class="la-field"><label for="t3-de">Defiers, share of people (%)</label><input type="number" id="t3-de" min="0" max="100" step="1"><span class="la-hint">Taken out of the never-takers. Breaks monotonicity.</span></div>
+                    <div class="la-field"><label for="tau-de">Effect of attending for defiers</label><input type="number" id="tau-de" step="1"><span class="la-hint">Only matters when there are defiers</span></div>
+                    <div class="la-field"><label for="m0-de">Defier score without the programme</label><input type="number" id="m0-de" step="1"><span class="la-hint">Only matters when there are defiers</span></div>
+                    <div class="la-field"><label for="t3-gamma">Baseline gap between the arms (points)</label><input type="number" id="t3-gamma" step="0.5"><span class="la-hint">Offered families score this much higher even without the programme. Breaks independence.</span></div>
+                    <div class="la-field"><label for="t3-delta">Direct effect of the offer (points)</label><input type="number" id="t3-delta" step="0.5"><span class="la-hint">The offer raises scores by a route other than attending. Breaks exclusion.</span></div>
+                    <div class="la-field"><label for="t3-co">Compliers, share of people (%)</label><input type="number" id="t3-co" min="0" max="100" step="1"><span class="la-hint">The same setting as in tab 2. A small share is a weak first stage.</span></div>
+                </div>
+                <div class="la-msg" id="t3-msg" role="alert" hidden></div>
+                <div class="la-result" aria-live="polite">
+                    <h3>Results</h3>
+                    <div class="la-stat" id="t3-res"></div>
+                    <figure class="la-fig"><div id="t3-chart"></div><figcaption id="t3-cap"></figcaption></figure>
+                    <div class="la-verdict" id="t3-verdict"></div>
+                </div>
+                <h3 class="la-h3">What each failure does</h3>
+                <dl class="la-dl">
+                    <dt>Relevance fails or is weak</dt>
+                    <dd>This is the one assumption the data check directly, through the first stage. With few compliers the ratio divides a small noisy number by a small number. Tab 4 shows the result.</dd>
+                    <dt>Independence fails</dt>
+                    <dd>If winners were more motivated families, the offered group would score higher even without the programme. The ratio credits that gap to attendance, after dividing by the first stage.</dd>
+                    <dt>Exclusion fails</dt>
+                    <dd>If winning also brings something else that raises scores, such as a reading kit mailed with the notice, the offer works through a second route. The ratio credits that to attendance too.</dd>
+                    <dt>Monotonicity fails</dt>
+                    <dd>With defiers the offer pushes some families out of the programme while pulling others in. The ratio becomes the complier effect with extra weight, minus the defier effect with weight. It can fall outside the range of effects that any family actually has.</dd>
+                </dl>
+                <p class="la-note">A strong first stage says nothing about the other three assumptions. The first-stage F statistic depends only on take-up in the two arms and on the sample size, so it takes the same value in every case on this tab.</p>
+            </div>
+        </div>
+
+        <!-- 4. NOISY DATA -->
+        <div class="tab-panel" id="panel-noise" role="tabpanel" aria-labelledby="tab-noise">
+            <div class="card">
+                <h2 class="section-title">Noisy data</h2>
+                <p class="section-desc">Real studies have a sample, not a population. This tab runs the same experiment many times on the population you set in tabs 2 and 3, each time with fresh families, a fresh lottery and random noise in scores, and shows the spread of the estimates. Change the sample size or the share of compliers and run it again.</p>
+                <div class="la-grid">
+                    <div class="la-field"><label for="t4-n">Families per study</label><input type="number" id="t4-n" min="50" max="20000" step="50"></div>
+                    <div class="la-field"><label for="t4-sigma">Noise in scores (standard deviation)</label><input type="number" id="t4-sigma" min="0" max="100" step="1"><span class="la-hint">Differences between children that nothing here explains</span></div>
+                    <div class="la-field"><label for="t4-reps">Number of studies</label><select id="t4-reps"><option>200</option><option>500</option><option>1000</option></select></div>
+                    <div class="la-field"><label for="t4-seed">Random seed</label><input type="number" id="t4-seed" min="1" step="1"><span class="la-hint">The same seed gives the same draws</span></div>
+                </div>
+                <div class="la-row"><button type="button" class="la-btn la-primary" id="t4-run">Run the studies</button></div>
+                <div class="la-msg" id="t4-msg" role="alert" hidden></div>
+                <div class="la-result" aria-live="polite" id="t4-out" hidden>
+                    <h3>Results</h3>
+                    <div class="la-stat" id="t4-res"></div>
+                    <div class="la-fig2">
+                        <figure class="la-fig"><div id="t4-h1"></div><figcaption id="t4-c1"></figcaption></figure>
+                        <figure class="la-fig"><div id="t4-h2"></div><figcaption id="t4-c2"></figcaption></figure>
+                    </div>
+                    <div class="la-verdict" id="t4-verdict"></div>
+                </div>
+                <h3 class="la-h3">How to read this</h3>
+                <ul class="la-list">
+                    <li>The ITT is estimated as a simple difference in average scores, so it is steady from study to study. The Wald ratio divides it by the estimated first stage, so any noise in the ITT is multiplied by one over the first stage.</li>
+                    <li>The standard error of the ratio comes from the residual outcome minus estimate times take-up, in each arm. It is the usual heteroskedasticity-consistent formula for one binary instrument.</li>
+                    <li>The first-stage F statistic is the square of the t statistic on the difference in take-up. The common rule of thumb asks for an F of at least 10 (Staiger and Stock 1997). Lee, McCrary, Moreira and Porter (2022) propose an adjustment to the standard error that depends on F, and report that for a quarter of the specifications in 61 American Economic Review papers the corrected standard errors were at least 49 percent larger at the 5 percent level.</li>
+                    <li>The share of studies whose 95 percent interval covers the true effect for compliers should be near 95 percent when the assumptions hold and the first stage is strong. It falls when an assumption fails, and a bigger sample does not repair it.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 5. WHAT DATA CAN TEST -->
+        <div class="tab-panel" id="panel-test" role="tabpanel" aria-labelledby="tab-test">
+            <div class="card">
+                <h2 class="section-title">What the data can and cannot test</h2>
+                <p class="section-desc">With a binary offer, a binary take-up and a binary outcome, independence, exclusion and monotonicity together imply four inequalities about the observed shares. They can be refuted, because a violation of one can make an inequality fail. They cannot be verified, because populations that break the assumptions can still satisfy all four. This tab shows both cases.</p>
+                <p class="la-note">Here the outcome is whether a child can read a short paragraph at the 12-month check (Y = 1). The worlds are hypothetical.</p>
+
+                <h3 class="la-h3">Two populations, one dataset</h3>
+                <p class="la-note" style="margin-top:0">World A satisfies all four assumptions. World B has defiers. They produce exactly the same observed shares in both arms, so a researcher holding the data cannot tell them apart.</p>
+                <div id="t5-ab"></div>
+
+                <h3 class="la-h3">When the data contradict the assumptions</h3>
+                <p class="la-note" style="margin-top:0">World C has defiers who gain a lot from attending and compliers who gain a little. No type is worse off from attending, yet the Wald ratio comes out negative. The first inequality fails, so this time the data give the problem away.</p>
+                <div id="t5-c"></div>
+
+                <h3 class="la-h3">A test needs a sample</h3>
+                <p class="la-note" style="margin-top:0">Draw a sample from one of the three worlds and test the four inequalities. A failure of the inequalities rejects the assumptions as a bundle and does not say which one is wrong. A pass means no contradiction was found, which is weaker than finding the assumptions true.</p>
+                <div class="la-grid">
+                    <div class="la-field"><label for="t5-world">World</label><select id="t5-world"><option value="A">A: assumptions hold</option><option value="B">B: same data, defiers</option><option value="C">C: an inequality fails</option></select></div>
+                    <div class="la-field"><label for="t5-n">Families in each arm</label><input type="number" id="t5-n" min="20" max="100000" step="10"></div>
+                    <div class="la-field"><label for="t5-seed">Random seed</label><input type="number" id="t5-seed" min="1" step="1"></div>
+                </div>
+                <div class="la-row"><button type="button" class="la-btn la-primary" id="t5-draw">Draw a sample and test</button></div>
+                <div class="la-result" aria-live="polite" id="t5-out" hidden></div>
+                <p class="la-note">This is a simplified test for teaching. Each inequality is a one-sided z test on a difference of two shares, and the critical value is Bonferroni for four tests (z = 2.24), which makes it cautious. Kitagawa (2015) and Mourifié and Wan (2017) give the proper tests, which treat all the inequalities jointly. The R package ivcheck on CRAN implements them.</p>
+
+                <h3 class="la-h3">Which assumption can be checked</h3>
+                <div class="la-scroll" tabindex="0" role="region" aria-label="What the data can say about each assumption"><table class="la-table la-plain">
+                    <caption>What the data can say about each assumption</caption>
+                    <thead><tr><th scope="col">Assumption</th><th scope="col">Direct check in the data</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">Relevance</th><td>Yes. The first stage and its F statistic.</td></tr>
+                        <tr><th scope="row">Independence</th><td>Not directly. Random assignment is a feature of the design. Comparing baseline characteristics across arms can show a failed draw but cannot show balance on what you did not measure.</td></tr>
+                        <tr><th scope="row">Exclusion</th><td>No direct test. It rests on how the offer works in practice.</td></tr>
+                        <tr><th scope="row">Monotonicity</th><td>No direct test. It rests on how families respond.</td></tr>
+                        <tr><th scope="row">Independence, exclusion and monotonicity together</th><td>Refutable, not verifiable. They imply the four inequalities above. Failing is evidence against the bundle. Passing is not evidence for it.</td></tr>
+                    </tbody>
+                </table></div>
+            </div>
+        </div>
+
+        <!-- 6. READ MORE -->
+        <div class="tab-panel" id="panel-read" role="tabpanel" aria-labelledby="tab-read">
+            <div class="card">
+                <h2 class="section-title">Read more</h2>
+                <p class="section-desc">This Studio uses its own examples and numbers. The ideas follow the standard literature and, in tabs 3 to 5, the two-part series by Austin Denteh in the Methods Matter newsletter, which develops the same questions with simulated populations and is worth reading alongside this.</p>
+                <h3 class="la-h3">The series</h3>
+                <ul class="la-list">
+                    <li><a href="https://methodsmatter.substack.com/p/how-can-iv-identify-an-effect-for" rel="noopener noreferrer" target="_blank">How can IV identify an effect for people we cannot pick out in our data? Understanding LATE, part 1</a></li>
+                    <li><a href="https://methodsmatter.substack.com/p/which-instrumental-variable-assumptions" rel="noopener noreferrer" target="_blank">Which instrumental variable assumptions can we test? Understanding LATE, part 2</a></li>
+                </ul>
+                <h3 class="la-h3">References</h3>
+                <ul class="la-list la-refs">
+                    <li>Angrist, Joshua D., Guido W. Imbens and Donald B. Rubin. 1996. Identification of causal effects using instrumental variables. <em>Journal of the American Statistical Association</em> 91 (434): 444-455. <a href="https://doi.org/10.1080/01621459.1996.10476902" rel="noopener noreferrer" target="_blank">doi:10.1080/01621459.1996.10476902</a></li>
+                    <li>Balke, Alexander and Judea Pearl. 1997. Bounds on treatment effects from studies with imperfect compliance. <em>Journal of the American Statistical Association</em> 92 (439): 1171-1176. <a href="https://doi.org/10.1080/01621459.1997.10474074" rel="noopener noreferrer" target="_blank">doi:10.1080/01621459.1997.10474074</a></li>
+                    <li>Bloom, Howard S. 1984. Accounting for no-shows in experimental evaluation designs. <em>Evaluation Review</em> 8 (2): 225-246. <a href="https://doi.org/10.1177/0193841X8400800205" rel="noopener noreferrer" target="_blank">doi:10.1177/0193841X8400800205</a></li>
+                    <li>Imbens, Guido W. and Joshua D. Angrist. 1994. Identification and estimation of local average treatment effects. <em>Econometrica</em> 62 (2): 467-475. <a href="https://doi.org/10.2307/2951620" rel="noopener noreferrer" target="_blank">doi:10.2307/2951620</a></li>
+                    <li>Kitagawa, Toru. 2015. A test for instrument validity. <em>Econometrica</em> 83 (5): 2043-2063. <a href="https://doi.org/10.3982/ECTA11974" rel="noopener noreferrer" target="_blank">doi:10.3982/ECTA11974</a></li>
+                    <li>Lee, David S., Justin McCrary, Marcelo J. Moreira and Jack Porter. 2022. Valid t-ratio inference for IV. <em>American Economic Review</em> 112 (10): 3260-3290. <a href="https://doi.org/10.1257/aer.20211063" rel="noopener noreferrer" target="_blank">doi:10.1257/aer.20211063</a></li>
+                    <li>Mourifié, Ismael and Yuanyuan Wan. 2017. Testing local average treatment effect assumptions. <em>The Review of Economics and Statistics</em> 99 (2): 305-313. <a href="https://doi.org/10.1162/REST_a_00622" rel="noopener noreferrer" target="_blank">doi:10.1162/REST_a_00622</a></li>
+                    <li>Staiger, Douglas and James H. Stock. 1997. Instrumental variables regression with weak instruments. <em>Econometrica</em> 65 (3): 557-586. <a href="https://doi.org/10.2307/2171753" rel="noopener noreferrer" target="_blank">doi:10.2307/2171753</a></li>
+                </ul>
+                <h3 class="la-h3">On ImpactMojo</h3>
+                <ul class="la-list">
+                    <li><a href="/101-courses/causal-inference.html">Causal Inference 101</a>, for the potential outcomes framework behind the four types.</li>
+                    <li><a href="/101-courses/econometrics-101.html">Econometrics 101</a>, for instrumental variables in a regression setting.</li>
+                    <li><a href="/courses/causal/">Causal Inference for Development</a>, the full course.</li>
+                    <li><a href="/Labs/impact-evaluation-lab.html">Impact Evaluation Studio</a>, for choosing a design.</li>
+                    <li><a href="/Labs/rct-readiness-lab.html">RCT Readiness Studio</a>, for whether a randomised design fits your programme.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+<script>
+/*LATE-CORE-START*/
+var LATE = (function () {
+  'use strict';
+
+  /* The four response types, by (D(0), D(1)): what a person does without and with the offer.
+     at: always-taker (1,1)   co: complier (0,1)   nt: never-taker (0,0)   de: defier (1,0) */
+  var KEYS = ['at', 'co', 'nt', 'de'];
+  var TAKES = {
+    at: function () { return 1; },
+    co: function (z) { return z; },
+    nt: function () { return 0; },
+    de: function (z) { return 1 - z; }
+  };
+
+  function isNum(x) { return typeof x === 'number' && isFinite(x); }
+
+  /* Shares of the four types. Never-takers are what is left, so the four always add to one. */
+  function shares(at, co, de) {
+    var nt = 1 - at - co - de;
+    return { at: at, co: co, nt: nt, de: de, ok: nt > -1e-9 && at > -1e-9 && co > -1e-9 && de > -1e-9 };
+  }
+
+  /* One arm of the experiment, as population averages.
+     Outcome = baseline m0[type] + effect tau[type] * D + (gamma + delta) * Z, where
+     gamma is a baseline gap between the arms (independence fails) and
+     delta is an effect of the offer that does not run through D (exclusion fails). */
+  function arm(S, m0, tau, z, wedge) {
+    var d = 0, y = 0;
+    KEYS.forEach(function (k) {
+      var dk = TAKES[k](z);
+      d += S[k] * dk;
+      y += S[k] * (m0[k] + tau[k] * dk);
+    });
+    y += (wedge.gamma + wedge.delta) * z;
+    return { d: d, y: y };
+  }
+
+  function groupMean(S, m0, tau, p, wedge, keep) {
+    var num = 0, den = 0;
+    [0, 1].forEach(function (z) {
+      var w = z === 1 ? p : 1 - p;
+      KEYS.forEach(function (k) {
+        var dk = TAKES[k](z);
+        if (!keep(z, dk)) return;
+        var wt = w * S[k];
+        den += wt;
+        num += wt * (m0[k] + tau[k] * dk + (wedge.gamma + wedge.delta) * z);
+      });
+    });
+    return den > 0 ? num / den : NaN;
+  }
+
+  /* Everything the first three tabs show, as population quantities (no sampling noise). */
+  function population(S, m0, tau, p, wedge) {
+    var w = wedge || { gamma: 0, delta: 0 };
+    var a0 = arm(S, m0, tau, 0, w), a1 = arm(S, m0, tau, 1, w);
+    var fs = a1.d - a0.d, itt = a1.y - a0.y;
+    var ate = 0;
+    KEYS.forEach(function (k) { ate += S[k] * tau[k]; });
+    var asTreated = groupMean(S, m0, tau, p, w, function (z, d) { return d === 1; }) -
+                    groupMean(S, m0, tau, p, w, function (z, d) { return d === 0; });
+    var perProtocol = groupMean(S, m0, tau, p, w, function (z, d) { return z === 1 && d === 1; }) -
+                      groupMean(S, m0, tau, p, w, function (z, d) { return z === 0 && d === 0; });
+    var wald = fs !== 0 ? itt / fs : NaN;
+    var late = tau.co;
+    /* Wald minus the complier effect splits exactly into three parts, each divided by the first stage. */
+    var biasDefiers = fs !== 0 ? S.de * (tau.co - tau.de) / fs : NaN;
+    var biasIndependence = fs !== 0 ? w.gamma / fs : NaN;
+    var biasExclusion = fs !== 0 ? w.delta / fs : NaN;
+    return {
+      takeUp0: a0.d, takeUp1: a1.d, firstStage: fs, itt: itt, wald: wald,
+      late: late, ate: ate, asTreated: asTreated, perProtocol: perProtocol,
+      biasDefiers: biasDefiers, biasIndependence: biasIndependence, biasExclusion: biasExclusion,
+      bias: wald - late
+    };
+  }
+
+  /* ---- binary outcome: the observed joint distribution and the four inequalities ---- */
+
+  /* c[z][d][y] = P(Y = y, D = d | Z = z). q0[k], q1[k] = P(Y = 1) for type k untreated, treated. */
+  function cells(S, q0, q1) {
+    var c = [0, 1].map(function () { return [[0, 0], [0, 0]]; });
+    [0, 1].forEach(function (z) {
+      KEYS.forEach(function (k) {
+        var d = TAKES[k](z), q = d === 1 ? q1[k] : q0[k];
+        c[z][d][1] += S[k] * q;
+        c[z][d][0] += S[k] * (1 - q);
+      });
+    });
+    return c;
+  }
+
+  /* Under random assignment, exclusion and no defiers each of these differences is a
+     share of the population (compliers with that outcome) and so cannot be negative. */
+  function inequalities(c) {
+    return [
+      { id: 'y1d1', y: 1, d: 1, text: 'Outcome 1 and treated: offer arm minus no-offer arm', diff: c[1][1][1] - c[0][1][1] },
+      { id: 'y0d1', y: 0, d: 1, text: 'Outcome 0 and treated: offer arm minus no-offer arm', diff: c[1][1][0] - c[0][1][0] },
+      { id: 'y1d0', y: 1, d: 0, text: 'Outcome 1 and untreated: no-offer arm minus offer arm', diff: c[0][0][1] - c[1][0][1] },
+      { id: 'y0d0', y: 0, d: 0, text: 'Outcome 0 and untreated: no-offer arm minus offer arm', diff: c[0][0][0] - c[1][0][0] }
+    ];
+  }
+
+  function waldFromCells(c) {
+    var d1 = c[1][1][0] + c[1][1][1], d0 = c[0][1][0] + c[0][1][1];
+    var y1 = c[1][0][1] + c[1][1][1], y0 = c[0][0][1] + c[0][1][1];
+    return { firstStage: d1 - d0, itt: y1 - y0, wald: (d1 - d0) !== 0 ? (y1 - y0) / (d1 - d0) : NaN };
+  }
+
+  /* ---- sampling ---- */
+
+  function rng(seed) {
+    var a = (seed >>> 0) || 1;
+    return function () {
+      a = (a + 0x6D2B79F5) >>> 0;
+      var t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function normal(r) {
+    var u = 0, v = 0;
+    while (u === 0) u = r();
+    while (v === 0) v = r();
+    return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+  }
+  function pickType(S, u) {
+    var acc = 0;
+    for (var i = 0; i < KEYS.length; i++) { acc += S[KEYS[i]]; if (u < acc) return KEYS[i]; }
+    return 'nt';
+  }
+
+  /* Draw one experiment of n people and compute every estimator the Studio talks about. */
+  function oneSample(S, m0, tau, p, wedge, n, sigma, r) {
+    var N = [0, 0], sy = [0, 0], sd = [0, 0], syy = [0, 0], syd = [0, 0], sdd = [0, 0];
+    var nD = [0, 0], syD = [0, 0];
+    var g = wedge.gamma + wedge.delta;
+    for (var i = 0; i < n; i++) {
+      var z = r() < p ? 1 : 0;
+      var k = pickType(S, r());
+      var d = TAKES[k](z);
+      var y = m0[k] + tau[k] * d + g * z + sigma * normal(r);
+      N[z]++; sy[z] += y; sd[z] += d; syy[z] += y * y; syd[z] += y * d; sdd[z] += d * d;
+      nD[d]++; syD[d] += y;
+    }
+    if (N[0] < 3 || N[1] < 3) return null;
+    var yb1 = sy[1] / N[1], yb0 = sy[0] / N[0], db1 = sd[1] / N[1], db0 = sd[0] / N[0];
+    var itt = yb1 - yb0, fs = db1 - db0;
+    var wald = fs !== 0 ? itt / fs : NaN;
+    function varOf(s, ss, m) { return (ss - s * s / m) / (m - 1); }
+    var vd1 = varOf(sd[1], sdd[1], N[1]), vd0 = varOf(sd[0], sdd[0], N[0]);
+    var seFs = Math.sqrt(vd1 / N[1] + vd0 / N[0]);
+    var F = seFs > 0 ? (fs * fs) / (seFs * seFs) : 0;
+    /* residual u = y - wald * d; the heteroskedasticity-consistent variance of the ratio is var(u | z) / n_z summed, over fs squared */
+    function varU(z) {
+      var su = sy[z] - wald * sd[z];
+      var suu = syy[z] - 2 * wald * syd[z] + wald * wald * sdd[z];
+      return varOf(su, suu, N[z]);
+    }
+    var se = fs !== 0 ? Math.sqrt(varU(1) / N[1] + varU(0) / N[0]) / Math.abs(fs) : NaN;
+    var asTreated = (nD[1] > 0 && nD[0] > 0) ? syD[1] / nD[1] - syD[0] / nD[0] : NaN;
+    return { itt: itt, fs: fs, wald: wald, se: se, F: F, asTreated: asTreated };
+  }
+
+  function quantile(sorted, q) {
+    if (!sorted.length) return NaN;
+    var pos = (sorted.length - 1) * q, lo = Math.floor(pos), hi = Math.ceil(pos);
+    return sorted[lo] + (sorted[hi] - sorted[lo]) * (pos - lo);
+  }
+
+  function monteCarlo(S, m0, tau, p, wedge, n, sigma, reps, seed) {
+    var r = rng(seed), out = { wald: [], itt: [], asTreated: [], F: [], cover: 0, used: 0, weak: 0, signWrong: 0 };
+    var late = tau.co;
+    for (var i = 0; i < reps; i++) {
+      var s = oneSample(S, m0, tau, p, wedge, n, sigma, r);
+      if (!s) continue;
+      out.used++;
+      out.itt.push(s.itt); out.F.push(s.F);
+      if (isNum(s.wald)) out.wald.push(s.wald);
+      if (isNum(s.asTreated)) out.asTreated.push(s.asTreated);
+      if (isNum(s.wald) && isNum(s.se) && Math.abs(s.wald - late) <= 1.96 * s.se) out.cover++;
+      if (s.F < 10) out.weak++;
+    }
+    return out;
+  }
+
+  function summarise(arr) {
+    var a = arr.slice().sort(function (x, y) { return x - y; });
+    var m = 0;
+    a.forEach(function (x) { m += x; });
+    m = a.length ? m / a.length : NaN;
+    var v = 0;
+    a.forEach(function (x) { v += (x - m) * (x - m); });
+    return { n: a.length, mean: m, sd: a.length > 1 ? Math.sqrt(v / (a.length - 1)) : NaN,
+      p05: quantile(a, 0.05), p50: quantile(a, 0.5), p95: quantile(a, 0.95) };
+  }
+
+  /* One-sided test of the four inequalities from a sample of nPerArm people in each arm.
+     Each cell is a share of its arm; the standard error is that of a difference of two shares.
+     The critical value is Bonferroni for four tests, so it is cautious. It is not Kitagawa's test. */
+  var Z_CRIT_4 = 2.2414;
+  function drawCells(c, nPerArm, r) {
+    var counts = [0, 1].map(function () { return [[0, 0], [0, 0]]; });
+    [0, 1].forEach(function (z) {
+      var flat = [c[z][0][0], c[z][0][1], c[z][1][0], c[z][1][1]];
+      for (var i = 0; i < nPerArm; i++) {
+        var u = r(), acc = 0, j = 0;
+        for (; j < 3; j++) { acc += flat[j]; if (u < acc) break; }
+        counts[z][j >> 1][j & 1]++;
+      }
+    });
+    return counts.map(function (a) { return a.map(function (b) { return b.map(function (x) { return x / nPerArm; }); }); });
+  }
+  function testInequalities(c, nPerArm) {
+    /* each entry: [z, d, y] of the minuend then the subtrahend, matching inequalities() order */
+    var specs = [
+      [[1, 1, 1], [0, 1, 1]], [[1, 1, 0], [0, 1, 0]], [[0, 0, 1], [1, 0, 1]], [[0, 0, 0], [1, 0, 0]]
+    ];
+    var rows = specs.map(function (sp) {
+      var a = c[sp[0][0]][sp[0][1]][sp[0][2]], b = c[sp[1][0]][sp[1][1]][sp[1][2]];
+      var se = Math.sqrt(a * (1 - a) / nPerArm + b * (1 - b) / nPerArm);
+      var diff = a - b;
+      return { diff: diff, se: se, z: se > 0 ? diff / se : (diff < 0 ? -Infinity : Infinity) };
+    });
+    var minZ = Math.min.apply(null, rows.map(function (x) { return x.z; }));
+    return { rows: rows, minZ: minZ, reject: minZ < -Z_CRIT_4 };
+  }
+
+  return {
+    KEYS: KEYS, TAKES: TAKES, shares: shares, population: population, cells: cells,
+    inequalities: inequalities, waldFromCells: waldFromCells, rng: rng, oneSample: oneSample,
+    monteCarlo: monteCarlo, summarise: summarise, drawCells: drawCells,
+    testInequalities: testInequalities, Z_CRIT_4: Z_CRIT_4
+  };
+})();
+/*LATE-CORE-END*/
+</script>
+<script>
+(function () {
+  'use strict';
+
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+  function num(id, d) { var v = parseFloat($(id).value); return isFinite(v) ? v : d; }
+  function pts(x) { return (Math.round(x * 10) / 10).toFixed(1); }
+  function pc(x, dp) { return (Math.round(x * 100 * (dp ? 10 : 1)) / (dp ? 10 : 1)).toFixed(dp ? 1 : 0); }
+  function pp(x) { return (Math.round(x * 1000) / 10).toFixed(1); }   /* share difference, in percentage points */
+
+  var DEF = {
+    at: 20, co: 40, p: 50,
+    m0: { at: 55, co: 45, nt: 35, de: 45 }, tau: { at: 4, co: 12, nt: 2, de: 6 },
+    de: 0, gamma: 0, delta: 0, n: 1000, sigma: 20, reps: '500', seed: 1
+  };
+
+  function setPop(o) {
+    $('t2-at').value = o.at; $('t2-co').value = o.co; $('t3-co').value = o.co; $('t2-p').value = o.p;
+    ['at', 'co', 'nt', 'de'].forEach(function (k) { $('m0-' + k).value = o.m0[k]; $('tau-' + k).value = o.tau[k]; });
+  }
+  function setBreak(o) {
+    $('t3-de').value = o.de; $('t3-gamma').value = o.gamma; $('t3-delta').value = o.delta;
+  }
+
+  /* ---- reading the inputs ---- */
+  function readCore(withBreaks) {
+    var at = num('t2-at', 0) / 100, co = num('t2-co', 0) / 100;
+    var de = withBreaks ? num('t3-de', 0) / 100 : 0;
+    var S = LATE.shares(at, co, de);
+    var m0 = {}, tau = {};
+    ['at', 'co', 'nt', 'de'].forEach(function (k) { m0[k] = num('m0-' + k, 0); tau[k] = num('tau-' + k, 0); });
+    return {
+      S: S, m0: m0, tau: tau, p: Math.min(0.99, Math.max(0.01, num('t2-p', 50) / 100)),
+      wedge: { gamma: withBreaks ? num('t3-gamma', 0) : 0, delta: withBreaks ? num('t3-delta', 0) : 0 }
+    };
+  }
+
+  /* ---- small drawing helpers (HTML, so text stays readable on a phone) ---- */
+  function tile(host, label, value, hint) {
+    var d = el('div');
+    d.appendChild(el('span', 'la-k', label));
+    d.appendChild(el('span', 'la-v', value));
+    if (hint) d.appendChild(el('span', 'la-h', hint));
+    host.appendChild(d);
+  }
+  function para(host, text) { host.appendChild(el('p', '', text)); }
+
+  /* rows: [{label, value, kind}], kind is 'truth', 'est' or 'bad' */
+  function bars(host, rows, unit, summary) {
+    host.textContent = '';
+    var lo = 0, hi = 0;
+    rows.forEach(function (r) { lo = Math.min(lo, r.value); hi = Math.max(hi, r.value); });
+    if (hi === lo) hi = lo + 1;
+    var pad = (hi - lo) * 0.04; lo = lo < 0 ? lo - pad : 0; hi = hi + pad;
+    var span = hi - lo;
+    var wrap = el('div', 'la-bars');
+    wrap.setAttribute('role', 'group');
+    wrap.setAttribute('aria-label', summary);
+    rows.forEach(function (r) {
+      var row = el('div', 'la-brow');
+      row.appendChild(el('div', 'la-blabel', r.label));
+      var track = el('div', 'la-btrack');
+      track.setAttribute('aria-hidden', 'true');
+      var a = Math.min(0, r.value), b = Math.max(0, r.value);
+      var bar = el('div', 'la-bar ' + r.kind);
+      bar.style.left = ((a - lo) / span * 100) + '%';
+      bar.style.width = Math.max(0.5, (b - a) / span * 100) + '%';
+      track.appendChild(bar);
+      if (lo < 0) { var z = el('div', 'la-zero'); z.style.left = ((0 - lo) / span * 100) + '%'; track.appendChild(z); }
+      row.appendChild(track);
+      row.appendChild(el('div', 'la-bval', pts(r.value) + (unit || '')));
+      wrap.appendChild(row);
+    });
+    host.appendChild(wrap);
+  }
+
+  function histogram(host, values, lo, hi, bins, markX, markLabel, name) {
+    host.textContent = '';
+    var counts = [], i;
+    for (i = 0; i < bins; i++) counts.push(0);
+    var out = 0;
+    values.forEach(function (v) {
+      if (v < lo || v > hi) { out++; return; }
+      var k = Math.min(bins - 1, Math.floor((v - lo) / (hi - lo) * bins));
+      counts[k]++;
+    });
+    var mx = Math.max.apply(null, counts) || 1;
+    var wrap = el('div', 'la-hist');
+    wrap.setAttribute('role', 'img');
+    wrap.setAttribute('aria-label', name + ': a histogram of ' + values.length + ' estimates from ' + pts(lo) + ' to ' + pts(hi) + ' points. The true effect for compliers is ' + pts(markX) + '.');
+    var plot = el('div', 'la-hplot');
+    counts.forEach(function (c) {
+      var col = el('div', 'la-hcol'); col.style.height = (c / mx * 100) + '%'; plot.appendChild(col);
+    });
+    if (markX >= lo && markX <= hi) {
+      var m = el('div', 'la-hmark'); m.style.left = ((markX - lo) / (hi - lo) * 100) + '%';
+      var t = el('span', 'la-hmarklabel', markLabel); m.appendChild(t); plot.appendChild(m);
+    }
+    wrap.appendChild(plot);
+    var ax = el('div', 'la-haxis');
+    ax.appendChild(el('span', '', pts(lo))); ax.appendChild(el('span', '', pts((lo + hi) / 2))); ax.appendChild(el('span', '', pts(hi)));
+    wrap.appendChild(ax);
+    host.appendChild(wrap);
+    return out;
+  }
+
+  function showMsg(id, text) { var m = $(id); if (text) { m.textContent = text; m.hidden = false; } else { m.textContent = ''; m.hidden = true; } }
+
+  /* ---- tab 2 ---- */
+  function render2() {
+    var P = readCore(false);
+    $('t2-nt').textContent = pc(P.S.nt, 1) + '%';
+    var res = $('t2-res'), ver = $('t2-verdict'), ch = $('t2-chart');
+    res.textContent = ''; ver.textContent = ''; ch.textContent = ''; $('t2-cap').textContent = '';
+    if (!P.S.ok) { showMsg('t2-msg', 'The always-taker and complier shares add to more than 100 percent. Lower one of them.'); return; }
+    showMsg('t2-msg', '');
+    var r = LATE.population(P.S, P.m0, P.tau, P.p, { gamma: 0, delta: 0 });
+    if (!(r.firstStage > 1e-9)) { showMsg('t2-msg', 'There are no compliers, so the offer changes nobody\'s take-up and the Wald ratio is not defined. Raise the complier share.'); return; }
+    tile(res, 'First stage', pp(r.firstStage) + ' points', 'Take-up when offered, minus take-up when not');
+    tile(res, 'ITT, effect of the offer', pts(r.itt), 'Offered minus not offered, all families');
+    tile(res, 'LATE, the Wald ratio', pts(r.wald), 'ITT divided by first stage');
+    tile(res, 'True effect for compliers', pts(r.late), 'Known here because we set it');
+    tile(res, 'Average effect for everyone', pts(r.ate), 'Weighted by every type');
+    tile(res, 'As-treated comparison', pts(r.asTreated), 'Attended minus did not attend');
+    tile(res, 'Per-protocol comparison', pts(r.perProtocol), 'Offered and attended, minus not offered and did not');
+    bars(ch, [
+      { label: 'Average effect for everyone', value: r.ate, kind: 'truth' },
+      { label: 'True effect for compliers', value: r.late, kind: 'truth' },
+      { label: 'Wald ratio (LATE estimate)', value: r.wald, kind: 'est' },
+      { label: 'ITT, effect of the offer', value: r.itt, kind: 'est' },
+      { label: 'As-treated comparison', value: r.asTreated, kind: 'bad' },
+      { label: 'Per-protocol comparison', value: r.perProtocol, kind: 'bad' }
+    ], '', 'Score points. Average effect for everyone ' + pts(r.ate) + ', true effect for compliers ' + pts(r.late) + ', Wald ratio ' + pts(r.wald) + ', ITT ' + pts(r.itt) + ', as-treated ' + pts(r.asTreated) + ', per-protocol ' + pts(r.perProtocol) + '.');
+    $('t2-cap').textContent = 'Score points on the 0 to 100 scale. Green bars are the true effects, blue bars are what randomisation lets us estimate, orange bars are the comparisons that mix in who chooses to attend.';
+    para(ver, 'The offer moved ' + pp(r.firstStage) + ' percentage points more families into the programme. Those are the compliers, ' + pc(P.S.co, 0) + '% of everyone, because nobody here is a defier.');
+    para(ver, 'Offered families scored ' + pts(r.itt) + ' points more than families not offered. That is the ITT. It equals the first stage times the effect for compliers (' + (r.firstStage).toFixed(2) + ' x ' + pts(r.late) + ' = ' + pts(r.firstStage * r.late) + ') because the offer changes the outcome only for the families it moves.');
+    para(ver, 'Dividing the ITT by the first stage gives ' + pts(r.wald) + ', which is the true effect of attending for compliers, ' + pts(r.late) + '. The four assumptions hold in this population, so the ratio recovers it exactly.');
+    if (P.S.at < 1e-9) para(ver, 'With no always-takers, compliers are the only families who ever attend, so the LATE is also the average effect on the families who attend when offered. Bloom (1984) uses this to adjust for no-shows.');
+    if (Math.abs(r.ate - r.late) < 0.05) para(ver, 'The effect is the same for every type here, so the complier effect also equals the average effect for everyone.');
+    else para(ver, 'The average effect for everyone is ' + pts(r.ate) + ', not ' + pts(r.late) + ', because the effect of attending differs by type. The LATE answers a question about compliers only. It does not say what attending would do for always-takers or for never-takers.');
+    var gapA = r.asTreated - r.late, gapP = r.perProtocol - r.late;
+    para(ver, 'The as-treated comparison gives ' + pts(r.asTreated) + ', which is ' + pts(Math.abs(gapA)) + ' points ' + (gapA >= 0 ? 'above' : 'below') + ' the complier effect. Families who attend differ from those who do not in what they would have scored anyway, and this comparison mixes that difference into the effect. The per-protocol comparison gives ' + pts(r.perProtocol) + ', ' + pts(Math.abs(gapP)) + ' points ' + (gapP >= 0 ? 'above' : 'below') + ', for the same reason.');
+  }
+
+  /* ---- tab 3 ---- */
+  function render3() {
+    var P = readCore(true);
+    var res = $('t3-res'), ver = $('t3-verdict'), ch = $('t3-chart');
+    res.textContent = ''; ver.textContent = ''; ch.textContent = ''; $('t3-cap').textContent = '';
+    if (!P.S.ok) { showMsg('t3-msg', 'The shares add to more than 100 percent. Defiers come out of the never-takers, so lower the defier share or the shares in tab 2.'); return; }
+    var r = LATE.population(P.S, P.m0, P.tau, P.p, P.wedge);
+    if (!(r.firstStage > 1e-9)) { showMsg('t3-msg', 'Defiers are as common as compliers or more, so the offer does not raise take-up and the ratio is not meaningful. Lower the defier share or raise the complier share.'); return; }
+    showMsg('t3-msg', '');
+    tile(res, 'First stage', pp(r.firstStage) + ' points', 'Compliers minus defiers');
+    tile(res, 'Wald ratio, what IV reports', pts(r.wald));
+    tile(res, 'True effect for compliers', pts(r.late));
+    tile(res, 'Gap: ratio minus truth', pts(r.bias));
+    tile(res, 'From defiers', pts(r.biasDefiers), 'Monotonicity');
+    tile(res, 'From baseline gap', pts(r.biasIndependence), 'Independence');
+    tile(res, 'From direct effect', pts(r.biasExclusion), 'Exclusion');
+    bars(ch, [
+      { label: 'True effect for compliers', value: r.late, kind: 'truth' },
+      { label: 'Added by defiers', value: r.biasDefiers, kind: 'bad' },
+      { label: 'Added by baseline gap', value: r.biasIndependence, kind: 'bad' },
+      { label: 'Added by direct effect', value: r.biasExclusion, kind: 'bad' },
+      { label: 'Wald ratio', value: r.wald, kind: 'est' }
+    ], '', 'Score points. True effect for compliers ' + pts(r.late) + ', plus ' + pts(r.biasDefiers) + ' from defiers, ' + pts(r.biasIndependence) + ' from the baseline gap and ' + pts(r.biasExclusion) + ' from the direct effect, gives a Wald ratio of ' + pts(r.wald) + '.');
+    $('t3-cap').textContent = 'The first bar plus the three orange bars equals the blue bar, in score points.';
+    var broken = P.S.de > 1e-9 || Math.abs(P.wedge.gamma) > 1e-9 || Math.abs(P.wedge.delta) > 1e-9;
+    if (!broken) {
+      para(ver, 'All four assumptions hold in this population, so the Wald ratio equals the true effect for compliers (' + pts(r.late) + ').');
+    } else {
+      para(ver, 'The Wald ratio is ' + pts(r.wald) + ', against a true effect for compliers of ' + pts(r.late) + '. The gap of ' + pts(r.bias) + ' points splits into ' + pts(r.biasDefiers) + ' from defiers, ' + pts(r.biasIndependence) + ' from the baseline gap and ' + pts(r.biasExclusion) + ' from the direct effect of the offer.');
+      para(ver, 'Each part is divided by the first stage of ' + (r.firstStage).toFixed(2) + '. Every point of baseline gap or direct effect therefore adds ' + (1 / r.firstStage).toFixed(1) + ' points to the ratio, and the same flaw would do more damage with fewer compliers.');
+    }
+    if (P.S.de > 1e-9) {
+      var w1 = P.S.co / r.firstStage, w2 = -P.S.de / r.firstStage;
+      para(ver, 'With defiers the ratio puts a weight of ' + w1.toFixed(2) + ' on the complier effect and ' + w2.toFixed(2) + ' on the defier effect. A weight below zero is why the ratio can land outside the range of effects that anyone has.');
+      var lo = Math.min(P.tau.co, P.tau.de), hi = Math.max(P.tau.co, P.tau.de);
+      if (r.wald < lo - 1e-9 || r.wald > hi + 1e-9) para(ver, 'Here it does: the ratio of ' + pts(r.wald) + ' lies outside the range from ' + pts(lo) + ' to ' + pts(hi) + ', the effects of the two groups it mixes.');
+    }
+  }
+
+  /* ---- tab 4 ---- */
+  var LIMIT = 5000000;
+  function run4() {
+    var P = readCore(true);
+    var n = Math.round(Math.min(20000, Math.max(50, num('t4-n', 1000))));
+    var sigma = Math.max(0, num('t4-sigma', 20));
+    var reps = parseInt($('t4-reps').value, 10);
+    var seed = Math.max(1, Math.round(num('t4-seed', 1)));
+    $('t4-n').value = n;
+    $('t4-out').hidden = true;
+    if (!P.S.ok) { showMsg('t4-msg', 'The population shares add to more than 100 percent. Fix them in tab 2 or tab 3.'); return; }
+    if (n * reps > LIMIT) { showMsg('t4-msg', 'That is ' + (n * reps).toLocaleString('en-US') + ' families in all, over the limit of ' + LIMIT.toLocaleString('en-US') + '. Lower the sample size or the number of studies.'); return; }
+    showMsg('t4-msg', '');
+    var btn = $('t4-run'); btn.disabled = true; btn.textContent = 'Running...';
+    setTimeout(function () {
+      var mc = LATE.monteCarlo(P.S, P.m0, P.tau, P.p, P.wedge, n, sigma, reps, seed);
+      btn.disabled = false; btn.textContent = 'Run the studies';
+      draw4(P, mc, n, reps);
+    }, 30);
+  }
+  function draw4(P, mc, n, reps) {
+    var late = P.tau.co;
+    var pr = LATE.population(P.S, P.m0, P.tau, P.p, P.wedge);
+    var W = LATE.summarise(mc.wald), A = LATE.summarise(mc.asTreated), F = LATE.summarise(mc.F);
+    var cover = mc.used ? mc.cover / mc.used : NaN, weak = mc.used ? mc.weak / mc.used : NaN;
+    var res = $('t4-res'), ver = $('t4-verdict');
+    res.textContent = ''; ver.textContent = '';
+    tile(res, 'True effect for compliers', pts(late));
+    tile(res, 'Wald ratio, mean of studies', pts(W.mean), 'Spread (standard deviation) ' + pts(W.sd));
+    tile(res, 'Wald ratio, middle 90%', pts(W.p05) + ' to ' + pts(W.p95));
+    tile(res, '95% interval covers the truth', pc(cover, 0) + '% of studies', 'Should be near 95% if all is well');
+    tile(res, 'As-treated, mean of studies', pts(A.mean), 'Spread ' + pts(A.sd));
+    tile(res, 'First-stage F, median', pts(F.p50), pc(weak, 0) + '% of studies below 10');
+    var lo = Math.min(W.p05, A.p05, late) - 2, hi = Math.max(W.p95, A.p95, late) + 2;
+    var out1 = histogram($('t4-h1'), mc.wald, lo, hi, 30, late, 'true effect', 'Wald ratio estimates');
+    var out2 = histogram($('t4-h2'), mc.asTreated, lo, hi, 30, late, 'true effect', 'As-treated estimates');
+    $('t4-c1').textContent = 'Wald ratio in each of ' + mc.used + ' studies of ' + n + ' families. ' + (out1 ? out1 + ' fall outside the range shown.' : '');
+    $('t4-c2').textContent = 'As-treated comparison in the same studies, on the same scale. ' + (out2 ? out2 + ' fall outside the range shown.' : '');
+    var broken = P.S.de > 1e-9 || Math.abs(P.wedge.gamma) > 1e-9 || Math.abs(P.wedge.delta) > 1e-9;
+    if (F.p50 < 10) para(ver, 'The first stage is weak. The median F is ' + pts(F.p50) + ', below the rule of thumb of 10, and the Wald estimates spread from ' + pts(W.p05) + ' to ' + pts(W.p95) + '. Any single study could land far from the truth, and its standard error cannot be relied on.');
+    if (!broken && cover >= 0.9) para(ver, 'All four assumptions hold here, and ' + pc(cover, 0) + '% of the 95% intervals cover the true effect for compliers, close to the 95% they are built to give.');
+    if (!broken && cover < 0.9 && F.p50 >= 10) para(ver, 'All four assumptions hold, yet only ' + pc(cover, 0) + '% of the intervals cover the truth. With a sample this small the normal approximation is poor.');
+    if (!broken && cover < 0.9 && F.p50 < 10) para(ver, 'Only ' + pc(cover, 0) + '% of the intervals cover the truth even though the assumptions hold. A weak first stage makes the usual interval unreliable.');
+    if (broken) para(ver, 'An assumption is broken in this population, and only ' + pc(cover, 0) + '% of the 95% intervals cover the true effect for compliers. The ratio is aimed at ' + pts(pr.wald) + ', not at ' + pts(late) + ', so a larger sample only narrows the interval around the wrong number.');
+    var gap = A.mean - late;
+    if (Math.abs(gap) > 1) para(ver, 'The as-treated comparison averages ' + pts(A.mean) + ', which is ' + pts(Math.abs(gap)) + ' points ' + (gap > 0 ? 'above' : 'below') + ' the true effect for compliers. More families would not close that gap, because it comes from who chooses to attend.');
+    $('t4-out').hidden = false;
+  }
+
+  /* ---- tab 5 ---- */
+  var WORLDS = {
+    A: { name: 'World A', S: LATE.shares(0.25, 0.35, 0), q0: { at: 0.5, co: 0.3, nt: 0.2, de: 0 }, q1: { at: 0.7, co: 0.6, nt: 0.2, de: 0 } },
+    B: { name: 'World B', S: LATE.shares(0.10, 0.50, 0.15), q0: { at: 0.5, co: 0.27, nt: 0.2, de: 0.2 }, q1: { at: 0.4, co: 0.69, nt: 0.2, de: 0.9 } },
+    C: { name: 'World C', S: LATE.shares(0.30, 0.30, 0.15), q0: { at: 0.5, co: 0.15, nt: 0.2, de: 0.2 }, q1: { at: 0.6, co: 0.2, nt: 0.2, de: 0.8 } }
+  };
+  var INEQ_TEXT = {
+    y1d1: 'Attends and can read: offered minus not offered',
+    y0d1: 'Attends and cannot read: offered minus not offered',
+    y1d0: 'Does not attend, can read: not offered minus offered',
+    y0d0: 'Does not attend, cannot read: not offered minus offered'
+  };
+  var TYPE_NAME = { at: 'Always-taker', co: 'Complier', nt: 'Never-taker', de: 'Defier' };
+
+  function table(caption, head, rows, cls) {
+    var wrap = el('div', 'la-scroll'), t = el('table', 'la-table ' + (cls || ''));
+    wrap.tabIndex = 0; wrap.setAttribute('role', 'region'); wrap.setAttribute('aria-label', caption);
+    var cp = el('caption', '', caption); t.appendChild(cp);
+    var th = el('thead'), tr = el('tr');
+    head.forEach(function (h) { var c = el('th', '', h); c.scope = 'col'; tr.appendChild(c); });
+    th.appendChild(tr); t.appendChild(th);
+    var tb = el('tbody');
+    rows.forEach(function (r) {
+      var row = el('tr');
+      r.forEach(function (v, i) { var c = el(i === 0 ? 'th' : 'td', '', v); if (i === 0) c.scope = 'row'; row.appendChild(c); });
+      tb.appendChild(row);
+    });
+    t.appendChild(tb); wrap.appendChild(t); return wrap;
+  }
+  function cellsTable(c, caption) {
+    var lab = [['Attends, can read', 1, 1], ['Attends, cannot read', 1, 0], ['Does not attend, can read', 0, 1], ['Does not attend, cannot read', 0, 0]];
+    return table(caption, ['Share of the arm', 'Not offered', 'Offered'], lab.map(function (l) {
+      return [l[0], pc(c[0][l[1]][l[2]], 1) + '%', pc(c[1][l[1]][l[2]], 1) + '%'];
+    }));
+  }
+  function signed(x) { var v = Math.round(x * 100); return (v > 0 ? '+' : '') + v; }
+  function truthTable(w, caption) {
+    var keys = w.S.de > 0 ? ['at', 'co', 'nt', 'de'] : ['at', 'co', 'nt'];
+    return table(caption, ['Type', 'Share of people', 'Can read without the programme', 'Can read with the programme', 'Effect of attending'], keys.map(function (k) {
+      return [TYPE_NAME[k], pc(w.S[k], 0) + '%', pc(w.q0[k], 0) + '%', pc(w.q1[k], 0) + '%', signed(w.q1[k] - w.q0[k]) + ' points'];
+    }));
+  }
+  function ineqTable(c, caption) {
+    var iq = LATE.inequalities(c);
+    return table(caption, ['Inequality, must be zero or more', 'Value', 'Holds?'], iq.map(function (q) {
+      return [INEQ_TEXT[q.id], (q.diff >= 0 ? '+' : '') + pp(q.diff) + ' points', q.diff >= -1e-12 ? 'Holds' : 'FAILS'];
+    }));
+  }
+  function summaryList(items) {
+    var ul = el('ul', 'la-list');
+    items.forEach(function (t) { ul.appendChild(el('li', '', t)); });
+    return ul;
+  }
+
+  function render5() {
+    var cA = LATE.cells(WORLDS.A.S, WORLDS.A.q0, WORLDS.A.q1), cB = LATE.cells(WORLDS.B.S, WORLDS.B.q0, WORLDS.B.q1), cC = LATE.cells(WORLDS.C.S, WORLDS.C.q0, WORLDS.C.q1);
+    var wA = LATE.waldFromCells(cA), wB = LATE.waldFromCells(cB), wC = LATE.waldFromCells(cC);
+    var same = true;
+    [0, 1].forEach(function (z) { [0, 1].forEach(function (d) { [0, 1].forEach(function (y) { if (Math.abs(cA[z][d][y] - cB[z][d][y]) > 1e-12) same = false; }); }); });
+    var ab = $('t5-ab'); ab.textContent = '';
+    ab.appendChild(cellsTable(cA, 'What the researcher sees, identical for worlds A and B' + (same ? '' : ' (they differ: check the inputs)')));
+    ab.appendChild(truthTable(WORLDS.A, 'World A, the hidden truth'));
+    ab.appendChild(truthTable(WORLDS.B, 'World B, the hidden truth'));
+    ab.appendChild(ineqTable(cA, 'The four inequalities on the observed shares, the same in both worlds'));
+    var lateA = WORLDS.A.q1.co - WORLDS.A.q0.co, lateB = WORLDS.B.q1.co - WORLDS.B.q0.co;
+    var v = el('div', 'la-verdict la-bad');
+    v.appendChild(el('p', '', 'The Wald ratio from the observed data is ' + pp(wA.wald) + ' percentage points in both worlds. In world A that is the true effect for compliers (' + pp(lateA) + '). In world B the true effect for compliers is ' + pp(lateB) + ', and the ratio is a mix of the complier and defier effects.'));
+    v.appendChild(el('p', '', 'All four inequalities hold in both worlds, so the data raise no alarm in either. Nothing in these data tells a researcher which world generated them.'));
+    ab.appendChild(v);
+
+    var cc = $('t5-c'); cc.textContent = '';
+    cc.appendChild(cellsTable(cC, 'What the researcher sees in world C'));
+    cc.appendChild(truthTable(WORLDS.C, 'World C, the hidden truth'));
+    cc.appendChild(ineqTable(cC, 'The four inequalities on the observed shares in world C'));
+    var v2 = el('div', 'la-verdict la-bad');
+    v2.appendChild(el('p', '', 'No type is worse off from attending (no effect above is negative), yet the Wald ratio is ' + pp(wC.wald) + ' percentage points. The first inequality fails: compliers who would read if treated are outnumbered by defiers who would read if treated, so the offer arm has a smaller treated-and-reading share. Here the assumptions cannot all hold, and the data show it.'));
+    cc.appendChild(v2);
+  }
+
+  function draw5() {
+    var key = $('t5-world').value, w = WORLDS[key];
+    var n = Math.round(Math.min(100000, Math.max(20, num('t5-n', 500)))); $('t5-n').value = n;
+    var seed = Math.max(1, Math.round(num('t5-seed', 1)));
+    var c = LATE.cells(w.S, w.q0, w.q1);
+    var sample = LATE.drawCells(c, n, LATE.rng(seed));
+    var t = LATE.testInequalities(sample, n);
+    var truth = LATE.inequalities(c);
+    var out = $('t5-out'); out.textContent = ''; out.hidden = false;
+    out.appendChild(el('h3', '', 'Results for ' + w.name + ', ' + n.toLocaleString('en-US') + ' families in each arm'));
+    out.appendChild(table('Sample test of the four inequalities', ['Inequality', 'True value', 'Sample value', 'Standard error', 'z', 'Below -' + LATE.Z_CRIT_4.toFixed(2) + '?'],
+      t.rows.map(function (r, i) {
+        return [INEQ_TEXT[truth[i].id], (truth[i].diff >= 0 ? '+' : '') + pp(truth[i].diff), (r.diff >= 0 ? '+' : '') + pp(r.diff), pp(r.se), r.z.toFixed(2), r.z < -LATE.Z_CRIT_4 ? 'Yes' : 'No'];
+      })));
+    var v = el('div', 'la-verdict ' + (t.reject ? 'la-bad' : 'la-good'));
+    v.appendChild(el('p', '', t.reject
+      ? 'The test rejects: at least one inequality is violated beyond what chance would explain. That is evidence against independence, exclusion and monotonicity taken together. It does not say which one fails.'
+      : 'The test does not reject. No contradiction was found in this sample. That is weaker than showing the assumptions hold.'));
+    if (key === 'A') v.appendChild(el('p', '', 'World A satisfies the assumptions, so a rejection here would be a false alarm. The test is built to make that rare. Try a few seeds.'));
+    if (key === 'B') v.appendChild(el('p', '', 'World B has defiers, so the assumptions fail, yet its data are identical to world A. No sample from it can contradict the inequalities.'));
+    if (key === 'C') v.appendChild(el('p', '', 'The assumptions fail in world C and the first inequality is violated in the population. Whether a sample shows it depends on the sample size. Try 100 families in each arm, then 2,000.'));
+    out.appendChild(v);
+    out.appendChild(el('p', 'la-note', 'Values are in percentage points of the arm. Standard errors treat each cell share as a binomial proportion.'));
+  }
+
+  /* ---- tabs ---- */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab-btn'));
+  function show(name) {
+    tabs.forEach(function (b) {
+      var on = b.getAttribute('data-tab') === name;
+      b.classList.toggle('active', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
+      $('panel-' + b.getAttribute('data-tab')).classList.toggle('active', on);
+    });
+  }
+  tabs.forEach(function (b, i) {
+    b.addEventListener('click', function () { show(b.getAttribute('data-tab')); });
+    b.addEventListener('keydown', function (e) {
+      var j = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : -1;
+      if (j < 0) return; j = (j + tabs.length) % tabs.length; tabs[j].focus(); show(tabs[j].getAttribute('data-tab')); e.preventDefault();
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-goto]'), function (b) {
+    b.addEventListener('click', function () { show(b.getAttribute('data-goto')); window.scrollTo(0, 0); });
+  });
+
+  /* ---- wiring ---- */
+  function copy(o) { return JSON.parse(JSON.stringify(o)); }
+  function refresh() { render2(); render3(); }
+  ['t2-at', 't2-co', 't2-p', 'm0-at', 'm0-co', 'm0-nt', 'tau-at', 'tau-co', 'tau-nt', 'm0-de', 'tau-de', 't3-de', 't3-gamma', 't3-delta'].forEach(function (id) {
+    $(id).addEventListener('input', function () {
+      if (id === 't2-co') $('t3-co').value = $('t2-co').value;
+      refresh();
+    });
+  });
+  $('t3-co').addEventListener('input', function () { $('t2-co').value = $('t3-co').value; refresh(); });
+
+  function pre2(f) { return function () { var o = copy(DEF); f(o); setPop(o); setBreak(DEF); refresh(); }; }
+  $('p2-default').addEventListener('click', pre2(function () {}));
+  $('p2-same').addEventListener('click', pre2(function (o) { o.tau = { at: 10, co: 10, nt: 10, de: 10 }; }));
+  $('p2-onesided').addEventListener('click', pre2(function (o) { o.at = 0; o.co = 50; }));
+  $('p2-full').addEventListener('click', pre2(function (o) { o.at = 0; o.co = 100; }));
+
+  function pre3(f) { return function () { var o = copy(DEF), b = { de: 0, gamma: 0, delta: 0 }; f(o, b); setPop(o); setBreak(b); refresh(); }; }
+  $('p3-none').addEventListener('click', pre3(function () {}));
+  $('p3-def').addEventListener('click', pre3(function (o, b) { b.de = 10; }));
+  $('p3-ind').addEventListener('click', pre3(function (o, b) { b.gamma = 3; }));
+  $('p3-exc').addEventListener('click', pre3(function (o, b) { b.delta = 2; }));
+  $('p3-weak').addEventListener('click', pre3(function (o) { o.co = 5; o.at = 20; }));
+  $('p3-all').addEventListener('click', pre3(function (o, b) { b.de = 10; b.gamma = 3; b.delta = 2; }));
+
+  $('t4-run').addEventListener('click', run4);
+  $('t5-draw').addEventListener('click', draw5);
+
+  setPop(DEF); setBreak(DEF);
+  $('t4-n').value = DEF.n; $('t4-sigma').value = DEF.sigma; $('t4-reps').value = DEF.reps; $('t4-seed').value = DEF.seed;
+  $('t5-n').value = 500; $('t5-seed').value = 1;
+  refresh();
+  render5();
+})();
+</script>
+<!-- ImpactMojo Theme Toggle JS -->
+<script src="/js/theme.js?v=ca787a55"></script>
+<!-- ImpactMojo Footer -->
+<footer class="im-footer" role="contentinfo">
+<div class="im-footer-content">
+<p class="im-footer-made">Made with &#10084; by <a href="https://www.pinpointventures.in" rel="noopener noreferrer" target="_blank">PinPoint Ventures</a></p>
+<div class="im-footer-grid">
+<div class="im-footer-section">
+<h4>About ImpactMojo</h4>
+<ul>
+<li><a href="/Labs/">&larr; Free Studio</a></li>
+<li><a href="../about.html">About Us</a></li>
+<li><a href="../contact.html">Contact</a></li>
+<li><a href="https://github.com/ImpactMojo/ImpactMojo" rel="noopener noreferrer" target="_blank">GitHub</a></li>
+<li><a href="../transparency.html">Transparency</a></li>
+</ul>
+</div>
+<div class="im-footer-section">
+<h4>Legal</h4>
+<ul>
+<li><a href="../privacy-policy.html">Privacy Policy</a></li>
+<li><a href="../terms-of-service.html">Terms of Service</a></li>
+<li><a href="../disclaimer.html">Disclaimer</a></li>
+<li><a href="../data-protection.html">Data Protection</a></li>
+</ul>
+</div>
+<div class="im-footer-section">
+<h4>Quick Links</h4>
+<ul>
+<li><a href="../catalog.html">All Courses</a></li>
+<li><a href="../premium.html">Membership</a></li>
+<li><a href="../coaching.html">Coaching</a></li>
+</ul>
+</div>
+<div class="im-footer-section">
+<h4>Resources</h4>
+<ul>
+<li><a href="../handouts.html">Handouts</a></li>
+<li><a href="../blog.html">Blog</a></li>
+<li><a href="../faq.html">FAQ</a></li>
+<li><a href="../sitemap.html">Sitemap</a></li>
+<li><a href="/docs/" rel="noopener noreferrer" target="_blank">Documentation</a></li>
+</ul>
+</div>
+</div>
+<div class="im-footer-bottom">
+<p>&copy; 2026 ImpactMojo. All content for educational purposes only.</p>
+<p>Released under <strong>MIT License</strong> | Supported by <a href="https://www.pinpointventures.in" rel="noopener noreferrer" target="_blank">PinPoint Ventures</a></p>
+</div>
+</div>
+</footer>
+
+
+<!-- Supabase Auth -->
+<script src="/js/vendor/supabase-js-2.114.0.js"></script>
+<script src="/js/state-manager.js?v=7572e1d1"></script>
+<script src="/js/config.js?v=7c56119b"></script>
+<script src="/js/auth.js?v=2ce55597"></script>
+<script src="/js/translate-sarvam.js?v=a15ba5ec" defer></script>
+  <script src="/js/site-chrome.js?v=b38089fd" defer></script>
+</body>
+</html>
