@@ -34,7 +34,7 @@ Deep, multi-module courses with 8–16 modules each, interactive lexicons, South
 
 ---
 
-## Reading companions (185)
+## Reading companions (194)
 
 Interactive reading companions: deep, chapter-by-chapter explorations with data tools and AI-powered Q&A. The list below shows 52 of the 171; the full set is on the Book Summaries page. See the [Reading Companions Guide](book-summaries-guide.md) for full details.
 
@@ -95,6 +95,8 @@ Interactive reading companions: deep, chapter-by-chapter explorations with data 
 | 53 | Value of RCTs in Developing Contexts | [Open](/BookSummaries/rct-developing-contexts-companion.html) |
 | 54 | The Visual Display of Quantitative Information | [Open](/BookSummaries/tufte-companion.html) |
 | 55 | Why Nations Fail | [Open](/BookSummaries/why-nations-fail-companion.html) |
+| 56 | A Portable Introduction to Data Analysis | [Open](/BookSummaries/bulmer-data-analysis-companion.html) |
+| 57 | Critical Thinking in Academic Research | [Open](/BookSummaries/critical-thinking-academic-research-companion.html) |
 
 ---
 

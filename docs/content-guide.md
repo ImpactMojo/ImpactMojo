@@ -15,7 +15,7 @@ This page documents how educational content is structured in ImpactMojo, for con
 | Dev Case Studies | 208 | Curated library | Free |
 | DevDiscourses | 500+ | Curated papers/books | Free |
 | Handouts | 84 | HTML pages | Free |
-| Reading companions | 185 | Interactive reading companions | Free (Specials) |
+| Reading companions | 194 | Interactive reading companions | Free (Specials) |
 | Deep Dives | 27 | Curated annotated reading lists | Free (Specials) |
 | Blog posts | Ongoing | HTML articles | Free |
 | Podcast | Episodes | Audio (Spotify) | Free |
