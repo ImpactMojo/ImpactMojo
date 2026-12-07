@@ -2,6 +2,21 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.409.0 - December 7, 2026 (Sustainable Development Index: Dataverse entry and blog post)
+
+### Added
+
+- **Sustainable Development Index 2.0** in the Dataverse (Global Development Data), taking the count from 335 to 336. It is the Human Development Index adjusted for CO2 and material use beyond a fair share, with scores for 150 countries from 1990 to 2023 in three versions. The entry says that the pages state no data licence.
+- **The new Sustainable Development Index and what it says about South Asia**, a blog post on how the index works, what the paper and the downloadable scores show for 2023, and what to check before quoting it. The South Asian scores, ranks and per-person values come from the index's own download, and the HDI check is a recomputation from its components.
+
+### Changed
+
+- The package description and tool text in `mcp-server` and the Dataverse count across the site now say 336.
+
+### For Learners
+
+- **The new Sustainable Development Index and what it says about South Asia**: a plain guide to an index that adjusts human development for emissions and material use, with South Asian scores in three versions and five checks before you quote it.
+
 ## v10.408.0 - December 7, 2026 (housekeeping and a blog post on the two open textbooks)
 
 ### Added
