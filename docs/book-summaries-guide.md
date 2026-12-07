@@ -25,6 +25,8 @@ All book summaries are **free, browser-based, and require no login**. They are s
 | **Handbook of Social Protection and Inclusionary Development** | Rema Hanna & Benjamin A. Olken (Eds.), MIT Press 2026 | 30+ | Social Protection | `/BookSummaries/handbook-social-protection-companion.html` |
 | **Development Economics** | Debraj Ray, Princeton University Press 1998 | 18 | Development Economics | `/BookSummaries/debraj-ray-companion.html` |
 | **Design Thinking: A Guide to Creative Problem Solving for Everyone** | Andrew Pressman, FAIA, Routledge 2019 | 10 | Design & Innovation | `/BookSummaries/dt-companion.html` |
+| **A Portable Introduction to Data Analysis** | Michael Bulmer, The University of Queensland 2024 (CC BY-NC 4.0) | 25 | Statistics | `/BookSummaries/bulmer-data-analysis-companion.html` |
+| **Critical Thinking in Academic Research** (2nd ed.) | Cindy Gruwell & Robin Ewing, Minnesota State 2022 (CC BY-SA 4.0) | 11 Parts | Research Methods | `/BookSummaries/critical-thinking-academic-research-companion.html` |
 | **Basic Econometrics** | Damodar N. Gujarati & Dawn C. Porter, McGraw-Hill | 22 | Econometrics | `/BookSummaries/basic-econometrics-companion.html` |
 | **Econometrics by Example** | Damodar N. Gujarati, Palgrave Macmillan | 20 | Econometrics | `/BookSummaries/econometrics-by-example-companion.html` |
 | **Principles for Navigating Big Debt Crises** | Ray Dalio, 2018 | 3 Parts | Development Economics | `/BookSummaries/dalio-big-debt-crises-companion.html` |

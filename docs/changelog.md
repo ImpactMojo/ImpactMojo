@@ -2,6 +2,18 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.407.0 - December 7, 2026 (two open-textbook reading companions)
+
+### Added
+
+- **Two reading companions for open textbooks**, taking the library from 192 to 194. Each links to the publisher's free PDF and EPUB downloads and states the book's licence, and neither copies the text. Built from the chapters themselves; the few direct quotations were checked against the source.
+- **A download and licence box on the Overview tab**, a **South Asian lens** block on the Context tab, and key quotations that appear only where a section has one. The footer note on these two pages says the books are openly licensed, since the library-wide note about purchased books does not apply.
+
+### For Learners
+
+- **A Portable Introduction to Data Analysis** (Bulmer, University of Queensland): a chapter-by-chapter companion to a free introductory statistics text, from study design and distributions to confidence intervals, regression and logistic models. It has three calculators, for sample size, for what a positive test means, and for the error rate across many tests.
+- **Critical Thinking in Academic Research** (Gruwell and Ewing, Minnesota State): a companion to a free textbook on arguments, research questions, source roles, precision searching, evaluating sources, citation and copyright, with a search statement builder, an argument sheet and a source check sheet. It notes where Indian copyright law differs from the United States rules the book describes.
+
 ## v10.406.0 - December 7, 2026 (Noncompliance and LATE Studio)
 
 ### Added
