@@ -186,6 +186,14 @@
       color: '#6366F1',
       icon: 'globe'
     },
+    llms: {
+      name: 'Language Models for Research Practitioner',
+      description: 'Uses language models as a research instrument: codes and extracts from text, validates the result against human coders, and reports the method and the data law that applies.',
+      track: 'Monitoring, Evaluation & Learning',
+      competencies: ['Text as Data', 'Prompting and Validation', 'Retrieval and Extraction', 'DPDP Act Roles'],
+      color: '#0EA5E9',
+      icon: 'crosshair'
+    },
     'gender-mel': {
       name: 'Gender-Sensitive MEL Practitioner',
       description: 'Measures gender rather than counting women, from frameworks and indicators to safe data collection and feminist evaluation.',
