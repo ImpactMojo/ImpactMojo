@@ -11,7 +11,7 @@ ImpactMojo was built by people who've spent years working inside the development
 Development economist (PhD) specialising in social-impact measurement, gender studies, and development research across South Asia. At ImpactMojo, leads curriculum and course design.
 
 **What she does at ImpactMojo:**
-- Designs all 22 flagship courses, including the interactive lexicons and case studies
+- Designs all 23 flagship courses, including the interactive lexicons and case studies
 - Leads the learning design philosophy: the "Concept → Example → Reflection → Application → Connection" framework that structures every module
 - Provides one-on-one coaching on research design, career counselling, and M&E capacity building
 - Co-hosts *Between the Logframes*, ImpactMojo's podcast on honest development practice
