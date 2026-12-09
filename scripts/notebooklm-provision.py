@@ -79,8 +79,10 @@ def build_manifest(cap):
     for slug, course in readings.items():
         key = registry_key(slug, registry)
         title = (registry["notebooks"].get(key, {}) or {}).get("title") or names.get(slug) or names.get(key) or slug
-        own = [{"url": f"{SITE}/courses/{slug}/{p}", "label": lbl, "own": True}
-               for p, lbl in (("", "Course page"), ("lexicon.html", "Lexicon"), ("readings.html", "Reading list"))]
+        # Netlify lowercases paths, and the Power BI course has no index page
+        home = "powerbi.html" if slug.lower() == "powerbi" else ""
+        own = [{"url": f"{SITE}/courses/{slug.lower()}/{p}", "label": lbl, "own": True}
+               for p, lbl in ((home, "Course page"), ("lexicon.html", "Lexicon"), ("readings.html", "Reading list"))]
         seen, papers, skipped_access = set(), [], 0
         for mod in course["modules"]:
             for r in mod["readings"]:
