@@ -144,7 +144,7 @@ async def cmd_provision(args):
         return 0
     from notebooklm import NotebookLMClient
     failed = 0
-    async with NotebookLMClient.from_storage() as client:
+    async with NotebookLMClient.from_storage(timeout=120.0) as client:
         for slug in slugs:
             c = manifest["courses"][slug]
             entry = registry["notebooks"].setdefault(c["registry_key"], {"id": None, "title": c["title"], "url": None, "status": "pending"})
@@ -159,12 +159,14 @@ async def cmd_provision(args):
             held = {s.url for s in await client.sources.list(entry["id"]) if getattr(s, "url", None)}
             todo = [s["url"] for s in c["sources"] if s["url"] not in held]
             print(f"[{slug}] {len(held)} sources already there, adding {len(todo)}")
-            for i in range(0, len(todo), BATCH):
-                chunk = todo[i:i + BATCH]
-                for o in await client.sources.add_urls_batch(entry["id"], chunk):
-                    if o.error is not None:
-                        failed += 1
-                        print(f"    not added: {o.url}  ({type(o.error).__name__})")
+            for n, url in enumerate(todo, 1):
+                try:
+                    await client.sources.add_url(entry["id"], url)
+                except Exception as e:      # one bad link must not stop the run
+                    failed += 1
+                    print(f"    not added: {url}  ({type(e).__name__})")
+                if n % 10 == 0:
+                    print(f"[{slug}] {n}/{len(todo)}")
     print(f"\nDone. {failed} source(s) were refused; the notebooks are otherwise filled.")
     return 0
 
