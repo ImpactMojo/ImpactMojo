@@ -2,6 +2,16 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.410.0 - December 9, 2026 (new flagship course: Language Models for Development Research)
+
+### Added
+
+- **Language Models for Development Research**, the twenty-third flagship course (`/courses/llms/`): thirteen modules in five parts on using a language model as a measurement instrument you can defend. It runs from text as data and how a model works, through prompting, model choice and evaluation, to validating labels, correcting estimates for labelling error, extraction, retrieval over legal and policy documents, agents, and the Digital Personal Data Protection Act 2023, and ends in a capstone with a methods memo. It comes with a 61-term lexicon (also as a workbook), a reading list, and a six-question assessment. Course counts across the site rise to 107 courses, 23 of them flagship.
+
+### For Learners
+
+- **Language Models for Development Research**: a thirteen-module course on labelling, extracting and searching text with language models in a way a referee will accept, with South Asian examples, the Indian data protection law, and a capstone methods memo.
+
 ## v10.409.0 - December 7, 2026 (Sustainable Development Index: Dataverse entry and blog post)
 
 ### Added

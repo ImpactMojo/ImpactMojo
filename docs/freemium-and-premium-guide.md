@@ -12,7 +12,7 @@ This page explains exactly what is free, what is paid, and why the line is drawn
 
 No sign-in, no card, no trial clock:
 
-- **All 22 flagship courses** and **84 foundational (101) courses**
+- **All 23 flagship courses** and **84 foundational (101) courses**
 - **37 labs** and **135 games** (18 simulations + 117 puzzles)
 - **194 reading companions** and **29 deep dives**
 - **12 data notes** and **Field Radio**: 12 clips of short audio notes, and **Field Talkies**, its video explainers, each with a transcript

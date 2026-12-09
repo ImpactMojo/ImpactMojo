@@ -38,6 +38,7 @@ const COURSE_URLS = {
   gender: ['/courses/gender/', '/courses/gender/lexicon.html'],
   intervention: ['/courses/intervention/', '/courses/intervention/lexicon.html'],
   esg: ['/courses/esg/', '/courses/esg/lexicon.html'],
+  llms: ['/courses/llms/', '/courses/llms/lexicon.html'],
   'gender-mel': ['/courses/gender-mel/', '/courses/gender-mel/lexicon.html'],
   'social-protection': ['/courses/social-protection/', '/courses/social-protection/lexicon.html'],
   law: ['/courses/law/', '/courses/law/lexicon.html'],
