@@ -2,7 +2,7 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
-## v10.412.0 - December 15, 2026 (three Dataverse entries and three By the numbers cards)
+## v10.413.0 - December 15, 2026 (three Dataverse entries and three By the numbers cards)
 
 ### For Learners
 
@@ -11,6 +11,12 @@ What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](h
 - **A By the numbers card on parliamentary committees.** From the 15th to the 17th Lok Sabha, the share of bills sent to a committee fell from 71% to 16%, and the typical bill that passed took 282 days to pass in the 15th and 11 in the 17th. The card is computed from the introduction, committee and passage dates on each bill's PRS Bill Track page (CC BY 4.0). It leaves out the 14th Lok Sabha, where PRS coverage of 2004 to 2006 is partial.
 - **Two more By the numbers cards.** India scores 0.471 on UNDP's new Nature Relationship Index, 17th lowest of 152 countries and second lowest in South Asia after Pakistan, with the index and the HDI almost uncorrelated across countries. And about 47,000 women and girls were killed by a partner or relative in 2025, five an hour, with regional rates from UNODC and UN Women. The Data Room's cards now number seven.
 - **Femicides in 2025 in the Dataverse.** The UNODC and UN Women brief on women and girls killed by partners or relatives, under Gender & Inclusion Data, with its reuse terms. The Dataverse holds 339 entries.
+
+## v10.412.0 - December 15, 2026 (Power BI course cards in light mode)
+
+### Fixed
+
+- **The resource cards on the Power BI course page stayed dark in light mode** (#1445) when the device was set to dark mode, so their text was very hard to read. The section heading and introduction had the same fault. They now follow the theme chosen on the site.
 
 ## v10.411.0 - December 15, 2026 (what each course notebook holds)
 
