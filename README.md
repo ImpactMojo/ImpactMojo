@@ -51,7 +51,7 @@ We provide accessible, high-quality educational materials grounded in South Asia
 | **BCT Repository** | 203 behavior change techniques from BCT Taxonomy v1 with definitions, examples, evidence ratings, 60 WASH/nutrition case studies, fuzzy search, bookmarks, notes, comparison tool, PDF export: dark mode, filters, CSV export |
 | **Dataverse** | 336 curated tools, datasets, APIs, MCP servers, and platforms across 23 categories: dark mode, category filters, responsive cards |
 | **194 Reading Companions** | Interactive study companions for development economics, political economy, statistics, leadership, and productivity texts |
-| **12 AI Study Companions** | NotebookLM-powered study notebooks covering the flagship courses |
+| **23 AI Study Companions** | NotebookLM-powered study notebooks covering the flagship courses |
 | **84 Handouts** | Downloadable resources across 6 learning tracks |
 | **29 Deep Dives** | Curated, annotated reading guides: working syllabi on contested development questions |
 | **6 Timelines** | Citation-backed visual histories (113 nodes / 44 eras): development thinking, Indian policy, MEL methods, climate, rights, gender & work |
