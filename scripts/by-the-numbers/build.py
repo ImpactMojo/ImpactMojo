@@ -22,6 +22,7 @@ To add a card: write a function that returns a dict shaped like csr_need()'s,
 add it to CARDS, run the build, then render.mjs.
 """
 import csv
+import datetime
 import hashlib
 import html
 import importlib.util
@@ -356,8 +357,62 @@ def obc_dates():
         rows=[[r[0], f"{r[1]:,}", f"{r[2]:,}", pct(r[3])] for r in table],
     )
 
+def parliament_committees():
+    rows = read_csv(ROOT / "data" / "by-the-numbers" / "prs-bills.csv")
+    terms = [("15th", "2009 to 2014"), ("16th", "2014 to 2019"), ("17th", "2019 to 2024"), ("18th", "2024 to 2026")]
+    out = []
+    for lok, years in terms:
+        r = [x for x in rows if x["lok_sabha"] == lok]
+        sent = sum(1 for x in r if x["committee_date"])
+        passed = [x for x in r if x["status"] == "Passed"]
+        days = sorted((datetime.date.fromisoformat(x["final_passage_date"])
+                       - datetime.date.fromisoformat(x["introduced"])).days
+                      for x in passed if x["final_passage_date"])
+        if not r or not days:
+            fail(f"Parliament card: no bills or no dated passages for the {lok} Lok Sabha")
+        med = days[len(days) // 2] if len(days) % 2 else (days[len(days) // 2 - 1] + days[len(days) // 2]) / 2
+        fast = sum(1 for d in days if d <= 7)
+        out.append(dict(lok=lok, years=years, n=len(r), sent=sent, share=100 * sent / len(r),
+                        passed=len(passed), dated=len(days), median=med, fast=fast))
+    a, b = out[0], out[2]
+    if not (a["share"] > b["share"]):
+        fail("Parliament card: the committee share no longer falls from the 15th to the 17th Lok Sabha")
+    return dict(
+        id="bills-committees",
+        title="Government bills sent to a parliamentary committee, 15th to 18th Lok Sabha",
+        tags=["Parliament", "Lok Sabha", "bills", "parliamentary committees", "legislation", "PRS"],
+        topic="Parliamentary scrutiny of bills, 2009-2026",
+        headline=(f"{a['share']:.0f}% of bills in the 15th Lok Sabha went to a committee. "
+                  f"In the 17th, {b['share']:.0f}% did."),
+        sub=(f"The typical bill that passed took {a['median']:.0f} days in the 15th and {b['median']:.0f} in the 17th."),
+        pair=[dict(label=f"Sent to a committee, {a['lok']} Lok Sabha", value=f"{a['share']:.0f}%", unit=f"{a['sent']} of {a['n']} bills"),
+              dict(label=f"Sent to a committee, {b['lok']} Lok Sabha", value=f"{b['share']:.0f}%", unit=f"{b['sent']} of {b['n']} bills")],
+        chart=dict(title="Share of bills sent to a committee, by Lok Sabha",
+                   bars=[[f"{o['lok']} ({o['years']})", round(o["share"], 1)] for o in out],
+                   highlight=[f"{a['lok']} ({a['years']})", f"{b['lok']} ({b['years']})"],
+                   axis=["Earlier Lok Sabha", "Later Lok Sabha"], prefix="", suffix="%", decimals=0),
+        note=f"The 18th Lok Sabha is still sitting. Its median passage so far took {out[3]['median']:.0f} days.",
+        sources=[dict(name="PRS Legislative Research, Bill Track (CC BY 4.0), read 15 December 2026",
+                      short="PRS Legislative Research, Bill Track",
+                      detail="Introduction, committee and passage dates of each bill",
+                      url="https://prsindia.org/billtrack")],
+        page="/dataverse.html#parliament-bills-database",
+        page_label="Parliament Bills database, in the Dataverse",
+        table_title="Every Lok Sabha",
+        method=[
+            "A bill is counted in the Lok Sabha during whose term it was introduced, in either House. Terms run from the day each Lok Sabha was constituted.",
+            "A bill counts as sent to a committee when its PRS page shows an In Committee entry or a committee report. That covers standing, joint and select committees.",
+            "A bill counts as passed when PRS records its status as Passed. Days to pass run from introduction to the later of the two Houses' passage dates, for the bills where PRS shows both dates.",
+            "Appropriation bills are left out. PRS tracks government bills and does not track most private members' bills, so these figures say nothing about those.",
+            "The 14th Lok Sabha (2004 to 2009) is left out. PRS Bill Track covers only part of the bills of 2004 to 2006, so a share computed from it would be biased.",
+            "The 18th Lok Sabha is still sitting, so its figures will change."],
+        columns=["Lok Sabha", "Years", "Bills tracked", "Sent to a committee", "Share", "Passed", "Median days to pass", "Passed within 7 days"],
+        rows=[[o["lok"], o["years"], f"{o['n']:,}", f"{o['sent']:,}", pct(o["share"]), f"{o['passed']:,}",
+               f"{o['median']:.0f}", f"{o['fast']} of {o['dated']}"] for o in out],
+    )
 
-CARDS = [csr_need, undertrials_caste, travel_by_sex, obc_dates]
+
+CARDS = [csr_need, undertrials_caste, travel_by_sex, obc_dates, parliament_committees]
 
 
 # ---------------------------------------------------------------- output

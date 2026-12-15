@@ -2,12 +2,13 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
-## v10.411.0 - December 15, 2026 (three Dataverse entries)
+## v10.411.0 - December 15, 2026 (three Dataverse entries and a Parliament card)
 
 ### For Learners
 
 - **Parliament Bills database in the Dataverse.** Piyush Zaware's searchable record of 887 government bills since 2004, with committee referral, days to pass and outcome, built on PRS Bill Track (CC BY 4.0). It sits under Electoral & Political Data Tools and notes that the 14th Lok Sabha referral share is a range.
 - **Nature Relationship Index in the Dataverse.** UNDP's 2026 index for 152 countries and territories, under Climate & Environment. The entry says the page states no data licence.
+- **A By the numbers card on parliamentary committees.** From the 15th to the 17th Lok Sabha, the share of bills sent to a committee fell from 71% to 16%, and the typical bill that passed took 282 days to pass in the 15th and 11 in the 17th. The card is computed from the introduction, committee and passage dates on each bill's PRS Bill Track page (CC BY 4.0). It leaves out the 14th Lok Sabha, where PRS coverage of 2004 to 2006 is partial.
 - **Femicides in 2025 in the Dataverse.** The UNODC and UN Women brief on women and girls killed by partners or relatives, under Gender & Inclusion Data, with its reuse terms. The Dataverse holds 339 entries.
 
 ## v10.410.0 - December 9, 2026 (new flagship course: Language Models for Development Research)
