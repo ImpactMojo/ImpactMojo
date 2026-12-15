@@ -2,6 +2,12 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.412.0 - December 15, 2026 (Power BI course cards in light mode)
+
+### Fixed
+
+- **The resource cards on the Power BI course page stayed dark in light mode** (#1445) when the device was set to dark mode, so their text was very hard to read. The section heading and introduction had the same fault. They now follow the theme chosen on the site.
+
 ## v10.411.0 - December 15, 2026 (what each course notebook holds)
 
 ### Changed
