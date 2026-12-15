@@ -52,7 +52,11 @@ function bars(chart) {
     const cx = x + bw / 2;
     if (few) {
       labels += `<text x="${cx.toFixed(1)}" y="${(y - 10).toFixed(1)}" text-anchor="middle" font-size="24" font-weight="700" fill="${on ? '#7C2D12' : '#334155'}">${esc(fmt(v))}</text>`;
-      labels += `<text x="${cx.toFixed(1)}" y="${H + 30}" text-anchor="middle" font-size="20" font-weight="600" fill="#475569">${esc(name)}</text>`;
+      // A name wider than its bar at either end of the row is held to the chart's edge, so it is not cut off.
+      const tw = name.length * 11;
+      const edge = tw > bw && i === n - 1 ? 'end' : tw > bw && i === 0 ? 'start' : 'middle';
+      const lx = edge === 'end' ? x + bw : edge === 'start' ? x : cx;
+      labels += `<text x="${lx.toFixed(1)}" y="${H + 30}" text-anchor="${edge}" font-size="20" font-weight="600" fill="#475569">${esc(name)}</text>`;
     } else if (on) {
       const anchor = i < n / 2 ? 'start' : 'end';
       const lx = anchor === 'start' ? x : x + bw;

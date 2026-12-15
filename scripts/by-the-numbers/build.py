@@ -22,6 +22,7 @@ To add a card: write a function that returns a dict shaped like csr_need()'s,
 add it to CARDS, run the build, then render.mjs.
 """
 import csv
+import datetime
 import hashlib
 import html
 import importlib.util
@@ -356,8 +357,143 @@ def obc_dates():
         rows=[[r[0], f"{r[1]:,}", f"{r[2]:,}", pct(r[3])] for r in table],
     )
 
+def parliament_committees():
+    rows = read_csv(ROOT / "data" / "by-the-numbers" / "prs-bills.csv")
+    terms = [("15th", "2009 to 2014"), ("16th", "2014 to 2019"), ("17th", "2019 to 2024"), ("18th", "2024 to 2026")]
+    out = []
+    for lok, years in terms:
+        r = [x for x in rows if x["lok_sabha"] == lok]
+        sent = sum(1 for x in r if x["committee_date"])
+        passed = [x for x in r if x["status"] == "Passed"]
+        days = sorted((datetime.date.fromisoformat(x["final_passage_date"])
+                       - datetime.date.fromisoformat(x["introduced"])).days
+                      for x in passed if x["final_passage_date"])
+        if not r or not days:
+            fail(f"Parliament card: no bills or no dated passages for the {lok} Lok Sabha")
+        med = days[len(days) // 2] if len(days) % 2 else (days[len(days) // 2 - 1] + days[len(days) // 2]) / 2
+        fast = sum(1 for d in days if d <= 7)
+        out.append(dict(lok=lok, years=years, n=len(r), sent=sent, share=100 * sent / len(r),
+                        passed=len(passed), dated=len(days), median=med, fast=fast))
+    a, b = out[0], out[2]
+    if not (a["share"] > b["share"]):
+        fail("Parliament card: the committee share no longer falls from the 15th to the 17th Lok Sabha")
+    return dict(
+        id="bills-committees",
+        title="Government bills sent to a parliamentary committee, 15th to 18th Lok Sabha",
+        tags=["Parliament", "Lok Sabha", "bills", "parliamentary committees", "legislation", "PRS"],
+        topic="Parliamentary scrutiny of bills, 2009-2026",
+        headline=(f"{a['share']:.0f}% of bills in the 15th Lok Sabha went to a committee. "
+                  f"In the 17th, {b['share']:.0f}% did."),
+        sub=(f"The typical bill that passed took {a['median']:.0f} days in the 15th and {b['median']:.0f} in the 17th."),
+        pair=[dict(label=f"Sent to a committee, {a['lok']} Lok Sabha", value=f"{a['share']:.0f}%", unit=f"{a['sent']} of {a['n']} bills"),
+              dict(label=f"Sent to a committee, {b['lok']} Lok Sabha", value=f"{b['share']:.0f}%", unit=f"{b['sent']} of {b['n']} bills")],
+        chart=dict(title="Share of bills sent to a committee, by Lok Sabha",
+                   bars=[[f"{o['lok']} ({o['years']})", round(o["share"], 1)] for o in out],
+                   highlight=[f"{a['lok']} ({a['years']})", f"{b['lok']} ({b['years']})"],
+                   axis=["Earlier Lok Sabha", "Later Lok Sabha"], prefix="", suffix="%", decimals=0),
+        note=f"The 18th Lok Sabha is still sitting. Its median passage so far took {out[3]['median']:.0f} days.",
+        sources=[dict(name="PRS Legislative Research, Bill Track (CC BY 4.0), read 15 December 2026",
+                      short="PRS Legislative Research, Bill Track",
+                      detail="Introduction, committee and passage dates of each bill",
+                      url="https://prsindia.org/billtrack")],
+        page="/dataverse.html#parliament-bills-database",
+        page_label="Parliament Bills database, in the Dataverse",
+        table_title="Every Lok Sabha",
+        method=[
+            "A bill is counted in the Lok Sabha during whose term it was introduced, in either House. Terms run from the day each Lok Sabha was constituted.",
+            "A bill counts as sent to a committee when its PRS page shows an In Committee entry or a committee report. That covers standing, joint and select committees.",
+            "A bill counts as passed when PRS records its status as Passed. Days to pass run from introduction to the later of the two Houses' passage dates, for the bills where PRS shows both dates.",
+            "Appropriation bills are left out. PRS tracks government bills and does not track most private members' bills, so these figures say nothing about those.",
+            "The 14th Lok Sabha (2004 to 2009) is left out. PRS Bill Track covers only part of the bills of 2004 to 2006, so a share computed from it would be biased.",
+            "The 18th Lok Sabha is still sitting, so its figures will change."],
+        columns=["Lok Sabha", "Years", "Bills tracked", "Sent to a committee", "Share", "Passed", "Median days to pass", "Passed within 7 days"],
+        rows=[[o["lok"], o["years"], f"{o['n']:,}", f"{o['sent']:,}", pct(o["share"]), f"{o['passed']:,}",
+               f"{o['median']:.0f}", f"{o['fast']} of {o['dated']}"] for o in out],
+    )
 
-CARDS = [csr_need, undertrials_caste, travel_by_sex, obc_dates]
+def nature_index():
+    rows = read_csv(ROOT / "data" / "by-the-numbers" / "nri-south-asia.csv")
+    N = 152  # countries and territories scored in the inaugural index
+    for r in rows:
+        r["nri"], r["hdi"], r["rank"] = float(r["nri"]), float(r["hdi"]), int(r["rank_from_lowest_of_152"])
+    rows.sort(key=lambda r: r["nri"])
+    if [r["rank"] for r in rows] != sorted(r["rank"] for r in rows):
+        fail("Nature index card: ranks do not rise with the scores")
+    india = next(r for r in rows if r["country"] == "India")
+    below = [r["country"] for r in rows if r["nri"] < india["nri"]]
+    best = rows[-1]
+    return dict(
+        id="nature-relationship-index",
+        title="Nature Relationship Index scores for South Asia, 2026",
+        tags=["Nature Relationship Index", "UNDP", "Human Development Report", "biodiversity", "climate", "South Asia", "India"],
+        topic="Nature Relationship Index, 2026",
+        headline=f"India scores {india['nri']:.3f} on UNDP's Nature Relationship Index, {india['rank']}th lowest of {N} countries.",
+        sub=f"In South Asia only {below[0]} scores lower. {best['country']}, with a low HDI, scores highest at {best['nri']:.3f}.",
+        pair=[dict(label="India, Nature Relationship Index", value=f"{india['nri']:.3f}", unit=f"{india['rank']}th lowest of {N}"),
+              dict(label="India, Human Development Index", value=f"{india['hdi']:.3f}", unit="on the same 0 to 1 scale")],
+        chart=dict(title="Nature Relationship Index score, South Asia",
+                   bars=[[r["country"], r["nri"]] for r in rows],
+                   highlight=["India"], axis=["Lower score", "Higher score"], prefix="", suffix="", decimals=3),
+        note="Across all 152 countries the index and the HDI are almost uncorrelated (+0.091, as UNDP reports).",
+        sources=[dict(name="UNDP Human Development Report Office (2026), Nature Relationship Index: inaugural version",
+                      short="UNDP, Nature Relationship Index (2026)",
+                      detail="Country scores for the index and the HDI, from the index's own page",
+                      url="https://hdr.undp.org/nature-relationship-index")],
+        page="/dataverse.html#nature-relationship-index",
+        page_label="Nature Relationship Index, in the Dataverse",
+        table_title="South Asia",
+        method=[
+            "The index scores 152 countries and territories from 0 to 1 on six indicators in three dimensions: nature is accessible, respected and safeguarded. Each indicator carries one sixth of the score.",
+            "A higher score is a better outcome on those indicators. A score is not the share of a country that is sustainable, and small differences should not be over-read.",
+            "Natural conditions differ. Dryland and forest-rich countries, and large and small ones, face different constraints, so differences between scores do not reflect policy alone.",
+            "Habitat conserved measures protected-area coverage, not how well the areas are protected. UNDP notes that missing protected-area data for India were estimated from OpenStreetMap outlines.",
+            "The table lists the seven South Asian countries in the index's own regional field. Maldives is not among the 152 scored. The rank counts from the lowest score."],
+        columns=["Country", "Index score", "HDI", f"Rank from lowest (of {N})"],
+        rows=[[r["country"], f"{r['nri']:.3f}", f"{r['hdi']:.3f}", str(r["rank"])] for r in rows],
+    )
+
+
+def femicide_regions():
+    rows = read_csv(ROOT / "data" / "by-the-numbers" / "femicide-2025-regions.csv")
+    for r in rows:
+        r["n"], r["rate"] = int(r["victims_partner_or_family_2025"]), float(r["rate_per_100000_women_and_girls"])
+    total = sum(r["n"] for r in rows)
+    if total != 47000:
+        fail(f"Femicide card: regional victims add to {total:,}, the brief's total is 47,000")
+    rows.sort(key=lambda r: -r["rate"])
+    asia = next(r for r in rows if r["region"] == "Asia")
+    return dict(
+        id="femicide-regions",
+        title="Women and girls killed by partners or relatives, by region, 2025",
+        tags=["femicide", "violence against women", "UNODC", "UN Women", "intimate partner violence", "homicide", "Asia"],
+        topic="Femicide estimates, 2025",
+        headline="About 47,000 women and girls were killed by a partner or relative in 2025, five every hour.",
+        sub=f"Africa's rate was {rows[0]['rate']:.1f} per 100,000 women and girls. Asia's was {asia['rate']:.1f}.",
+        pair=[dict(label="Killed by a partner or relative, 2025", value="47,000", unit="estimate, worldwide"),
+              dict(label="Intentionally killed, 2025", value="78,000", unit="about 60% by a partner or relative")],
+        chart=dict(title="Partner and family femicide per 100,000 women and girls, 2025",
+                   bars=[[r["region"], r["rate"]] for r in rows],
+                   highlight=[rows[0]["region"], "Asia"], axis=["Highest rate", "Lowest rate"], prefix="", suffix="", decimals=1),
+        note=f"Asia had {asia['n']:,} of the 47,000 victims, {100 * asia['n'] / total:.0f}% of them, at the second lowest rate.",
+        sources=[dict(name="UNODC and UN Women (2026), Femicides in 2025: Global Estimates of Intimate Partner/Family Member Femicides",
+                      short="UNODC and UN Women, Femicides in 2025",
+                      detail="Regional estimates of victims and rates, and the worldwide totals",
+                      url="https://www.unodc.org/documents/data-and-analysis/briefs/Femicide_Brief_2026.pdf")],
+        page="/crime.html",
+        page_label="Crime Explorer",
+        table_title="Every region",
+        method=[
+            "Femicide here means intentional killings of women and girls by an intimate partner or another family member. The brief also defines other gender-related killings, but data on them are too limited to estimate.",
+            "Where a country reports no data, the estimate is imputed, so the regional figures are indicative of scale and not precise. UNODC says the fall from 50,000 in 2024 should not be read as a decline, because it mostly reflects better data.",
+            "The estimates come mainly from national reports to the UN Survey of Crime Trends. Africa's figures should be read with caution, because data are missing in some countries there.",
+            "The brief's regional rates are per 100,000 female population. Population comes from the UN World Population Prospects 2024.",
+            "The brief's worldwide figure for all intentional killings of women and girls is about 78,000, of which roughly 60% were by a partner or relative."],
+        columns=["Region", "Victims, 2025", "Rate per 100,000 women and girls"],
+        rows=[[r["region"], f"{r['n']:,}", f"{r['rate']:.1f}"] for r in rows],
+    )
+
+
+CARDS = [csr_need, undertrials_caste, travel_by_sex, obc_dates, parliament_committees, nature_index, femicide_regions]
 
 
 # ---------------------------------------------------------------- output
