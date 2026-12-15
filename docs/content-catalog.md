@@ -503,7 +503,7 @@ Thirteen browser tools for research and evaluation work. Seven builders are free
 | **Dataverse** | 336 data tools, APIs, and datasets | Free: [Browse](/dataverse.html) |
 | **DevDiscourses** | 500+ curated research papers and books | Free |
 | **PolicyDhara** | Indian policy tracking and analysis | Free: [Browse](https://policydhara.impactmojo.in/) |
-| **NotebookLM Study Companions** | 12 AI study companion notebooks | Free |
+| **NotebookLM Study Companions** | 23 AI study companion notebooks | Free |
 | **Blog: Learning Loops** | 32 articles on development practice | Free, [Read](/blog.html) |
 | **Podcast: Between the Logframes** | Audio episodes on Spotify | Free |
 | **Dojos** | 56-session practice program | Paid |
@@ -535,6 +535,6 @@ Thirteen browser tools for research and evaluation work. Seven builders are free
 | DevDiscourses entries | 500+ |
 | ImpactLex terms | 494 |
 | NudgeKit BCTs | 203 |
-| NotebookLM study companions | 12 |
+| NotebookLM study companions | 23 |
 | Languages supported | 6 (English, Hindi, Tamil, Bengali, Telugu, Marathi) |
 | Learning tracks | 6 |
