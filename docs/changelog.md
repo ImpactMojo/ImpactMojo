@@ -2,6 +2,12 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.414.0 - December 17, 2026 (The 1991 Project in the Dataverse)
+
+### For Learners
+
+- **The 1991 Project in the Dataverse.** The Mercatus Center's public repository on India's economic liberalisation: the original 1991 speeches and policy statements, expert committee reports from 1964, a timeline of the crisis, reformer profiles and oral histories. It sits under India Data and says plainly that it is a document archive with no data tables and that the site states no reuse licence.
+
 ## v10.413.0 - December 15, 2026 (three Dataverse entries and three By the numbers cards)
 
 ### For Learners
