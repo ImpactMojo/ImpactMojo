@@ -7,6 +7,7 @@ What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](h
 ### For Learners
 
 - **A By the numbers card on India's 1991 reserves and the rupee.** India's reserves excluding gold were $1.19 billion in June 1991, 69% below June 1990, and the rupee lost 18% of its dollar value between the June and July 1991 monthly averages. The card is computed from the IMF's monthly reserves series and the Federal Reserve's monthly rupee rate, both via FRED, for 1989 to 1993. It leaves gold out, as the series does, and gives no cause for the movement.
+- **A link to the applied statistics workbooks on the products page.** The Workbooks section now opens with a box for the six PDF workbooks at workbooks.impactmojo.in (₹600 each, ₹2,700 for all six, free samples), which are sold on their own site with their own purchase terms and are separate from the all-products bundle.
 - **The 1991 Project in the Dataverse.** The Mercatus Center's public repository on India's economic liberalisation: the original 1991 speeches and policy statements, expert committee reports from 1964, a timeline of the crisis, reformer profiles and oral histories. It sits under India Data and says plainly that it is a document archive with no data tables and that the site states no reuse licence.
 
 ## v10.413.0 - December 15, 2026 (three Dataverse entries and three By the numbers cards)
