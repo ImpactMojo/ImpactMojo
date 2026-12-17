@@ -2,6 +2,12 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.422.0 - December 17, 2026 (designed covers for every product)
+
+### For Learners
+
+- **Every product on the Products page has a designed cover.** Each one carries the ImpactMojo logo, the title, what the product is and its format, in a colour for its type. Word, PDF and PowerPoint products also show a corner of the real first page, and the course notes show their module and page counts. The Excel templates, calculators, assessed tracks, Build Circles, the Verified Credential Upgrade and the Evaluation Essentials Kit have their own covers too.
+
 ## v10.421.0 - December 17, 2026 (Find a book on the Dataverse)
 
 ### For Learners
