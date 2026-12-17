@@ -192,7 +192,7 @@
   // the header (About, Impact, Testimonials, Contribute, Roadmap...).
   var MENU = [
     ['Learn', [
-      ['/courses/', 'Flagship courses', '22 courses with several modules each'],
+      ['/courses/', 'Flagship courses', '23 courses with several modules each'],
       ['/101-courses/', '101 Series', '84 short courses, each a slide deck'],
       ['/code/', 'Code School', 'R, Python and SQL in your browser'],
       ['/practice-packs/', 'Practice Packs', 'Worked exercises by topic'],
@@ -201,6 +201,7 @@
     ['Tools', [
       ['/Labs/', 'Free Studio', 'Browser tools for the work itself'],
       ['/premium-tools/', 'Pro Studio', 'Research tools, exports with Membership'],
+      ['/products.html', 'Products', 'Templates, workbooks and course notes to buy'],
       ['/law-guides/', 'Law guides', 'Indian laws for the social sector'],
       ['/libraries.html', 'Libraries', 'Every collection in one place']]],
     ['Data', [
