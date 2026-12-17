@@ -2,6 +2,13 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.415.0 - December 17, 2026 (Products in the header menu and three stale counts)
+
+### For Learners
+
+- **Products is in the header menu.** It sits under Tools beside Pro Studio, so the templates, workbooks and course notes on sale no longer need the footer to be found.
+- **Three counts on the site now match the catalogue.** The flagship courses menu says 23 courses, the Reading Companions page says 194 and the Deep Dives page says 29.
+
 ## v10.414.0 - December 17, 2026 (The 1991 Project in the Dataverse and a 1991 reserves card)
 
 ### For Learners
