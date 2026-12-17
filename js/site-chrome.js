@@ -201,7 +201,6 @@
     ['Tools', [
       ['/Labs/', 'Free Studio', 'Browser tools for the work itself'],
       ['/premium-tools/', 'Pro Studio', 'Research tools, exports with Membership'],
-      ['/products.html', 'Products', 'Templates, workbooks and course notes to buy'],
       ['/law-guides/', 'Law guides', 'Indian laws for the social sector'],
       ['/libraries.html', 'Libraries', 'Every collection in one place']]],
     ['Data', [
@@ -362,6 +361,7 @@
         if (h && h !== '/' && (here === h || here.indexOf(h + '/') === 0)) return MENU[i][0];
       }
     }
+    if (here === '/products' || here.indexOf('/products/') === 0) return 'Products';
     var sec = section();
     if (sec && sec.name === 'Data Room') return 'Data';
     return null;
@@ -377,7 +377,8 @@
         '<button class="im-sc-dd-btn" type="button" aria-expanded="false" aria-controls="' + id + '"' +
           (cur === g[0] ? ' data-current="true"' : '') + '>' + g[0] + I.chev + '</button>' +
         '<ul class="im-sc-dd-panel" id="' + id + '" hidden>' + items + '</ul></div>';
-    }).join('');
+    }).join('') + '<a class="im-sc-top" href="' + SITE + '/products.html"' +
+      (cur === 'Products' ? ' data-current="true" aria-current="page"' : '') + '>Products</a>';
   }
 
   // ── Styles ─────────────────────────────────────────────────────────
@@ -406,6 +407,10 @@
 '.im-sc-nav{display:flex;align-items:center;gap:2px;flex:none}',
 '.im-sc-dd{position:relative}',
 '.im-sc-dd-btn{display:inline-flex;align-items:center;gap:4px;height:34px;padding:0 10px;border:0;border-radius:8px;background:transparent;color:var(--sc-fg);font:500 14px/1 inherit;cursor:pointer;white-space:nowrap}',
+'.im-sc-top{display:inline-flex;align-items:center;height:34px;padding:0 10px;border-radius:8px;color:var(--sc-fg);font:500 14px/1 inherit;text-decoration:none;white-space:nowrap}',
+'.im-sc-top:hover{background:color-mix(in srgb,var(--sc-acc) 10%,transparent);color:var(--sc-ink)}',
+'.im-sc-top[data-current="true"]{color:var(--sc-ink);box-shadow:inset 0 -2px 0 var(--sc-sel)}',
+'.im-sc-top:focus-visible{outline:2px solid var(--sc-sel);outline-offset:2px}',
 '.im-sc-dd-btn:hover,.im-sc-dd-btn[aria-expanded="true"]{background:color-mix(in srgb,var(--sc-acc) 10%,transparent);color:var(--sc-ink)}',
 '.im-sc-dd-btn[data-current="true"]{color:var(--sc-ink);box-shadow:inset 0 -2px 0 var(--sc-sel)}',
 '.im-sc-dd-btn .im-sc-i{width:13px;height:13px;transition:transform .15s}',

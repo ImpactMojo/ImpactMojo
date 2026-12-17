@@ -2,6 +2,13 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.419.0 - December 17, 2026 (real previews on the Products page, and Products in the header)
+
+### For Learners
+
+- **Real previews on the Products page.** Each template, workbook, refresher, poster, checklist and deck shows the first page of the actual file. Bundles show their first three files fanned out. Course notes show a branded cover with the course title and size. Practice Packs and Pro Studio tools show their own page.
+- **Products in the header.** Products is now its own link in the top bar, next to Membership, and is marked as the current page on the Products page and on each product page.
+
 ## v10.417.0 - December 17, 2026 (course notes for Social Protection and Language Models)
 
 ### For Learners
