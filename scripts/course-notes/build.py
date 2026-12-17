@@ -52,6 +52,8 @@ COURSES = {
     "social-movements": ("social-movements", "Social Movements & Protests: Theory and South Asian Practice", "Policy & Economics"),
     "esg": ("esg", "Sustainability, ESG & Corporate Responsibility for Development Practice", "Policy & Economics"),
     "gender-mel": ("gender-mel", "Gender-Sensitive Monitoring, Evaluation & Learning", "Gender & Equity"),
+    "social-protection": ("social-protection", "Social Protection and Welfare Delivery in India", "Policy & Economics"),
+    "llms": ("llms", "Language Models for Development Research", "Data & Technology"),
 }
 
 PRINT_CSS = """

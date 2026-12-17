@@ -93,6 +93,8 @@ const FILES = {
   "Sustainability, ESG & Corporate Responsibility for Development Practice, Course Notes": "ImpactMojo-Notes-esg.pdf",
   "Gender-Sensitive Monitoring, Evaluation & Learning, Course Notes": "ImpactMojo-Notes-gender-mel.pdf",
   "Social Movements & Protests: Theory and South Asian Practice, Course Notes": "ImpactMojo-Notes-social-movements.pdf",
+  "Social Protection and Welfare Delivery in India, Course Notes": "ImpactMojo-Notes-social-protection.pdf",
+  "Language Models for Development Research, Course Notes": "ImpactMojo-Notes-llms.pdf",
   // 101-notes:start (written by build-101-shop.py)
   "Academic Writing & Publishing 101, Course Notes": "ImpactMojo-101-Notes-academic-writing.pdf",
   "Advocacy Basics 101, Course Notes": "ImpactMojo-101-Notes-advocacy-basics.pdf",
