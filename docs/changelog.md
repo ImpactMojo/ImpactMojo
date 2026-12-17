@@ -2,6 +2,13 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.421.0 - December 17, 2026 (Find a book on the Dataverse)
+
+### For Learners
+
+- **Find a book.** A search box on the Dataverse looks up a title or author in Open Library and says whether a legal digital copy exists: free to read, borrow online, print-disabled readers only, or no digital copy listed. Each result links to the library's own page.
+- **Five book sources in the Dataverse.** Open Library, the Internet Archive's books and texts, Project Gutenberg, the Directory of Open Access Books and Shodhganga (Indian theses), each with what is free to read and what is borrow-only. The Dataverse now lists 345 resources.
+
 ## v10.420.0 - December 17, 2026 (maths in three course notes)
 
 ### For Learners
