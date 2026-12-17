@@ -2,6 +2,12 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.417.0 - December 17, 2026 (course notes for Social Protection and Language Models)
+
+### For Learners
+
+- **Course notes for the last two flagship courses.** Social Protection and Welfare Delivery in India (13 modules, 125 pages) and Language Models for Development Research (13 modules, 83 pages) now have printable PDF notes at ₹350 each, so all 23 flagship courses have them. Each has its own product page and a Course Notes link on the course page.
+
 ## v10.416.0 - December 17, 2026 (product mockups on the Products page)
 
 ### For Learners
