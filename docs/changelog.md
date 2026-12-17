@@ -2,6 +2,12 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.420.0 - December 17, 2026 (maths in three course notes)
+
+### For Learners
+
+- **Maths now prints properly in three course notes.** Causal Inference for Development, Designing What Works and Language Models for Development Research showed the formulas as raw code, such as a backslash and square bracket, instead of typeset equations. They are re-issued with the equations typeset. Causal Inference is now 61 pages and Designing What Works 97 pages. Anyone who bought a copy earlier can ask for the new file.
+
 ## v10.419.0 - December 17, 2026 (real previews on the Products page, and Products in the header)
 
 ### For Learners
