@@ -6,7 +6,7 @@
 <title>ImpactMojo Dataverse | Curated Tools & Data for Social Impact</title>
 <!-- share:start -->
 <link rel="canonical" href="https://www.impactmojo.in/dataverse.html">
-<meta name="description" content="ImpactMojo Dataverse: A curated catalog of 340 tools, datasets, APIs, and platforms for social impact, development economics, and policy research.">
+<meta name="description" content="ImpactMojo Dataverse: A curated catalog of 345 tools, datasets, APIs, and platforms for social impact, development economics, and policy research.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ImpactMojo">
 <meta property="og:title" content="ImpactMojo Dataverse | Curated Tools &amp; Data for Social Impact">
@@ -775,6 +775,28 @@ button.sp-open:focus-visible, a.sp-visit:focus-visible, a.dv-featured:focus-visi
 .dv-guides { max-width: 1180px; margin: 0 auto 56px; padding: 0 20px; }
 .dv-guides > summary { cursor: pointer; font-weight: 700; color: var(--text-primary); padding: 14px 0; border-top: 1px solid var(--border-color); }
 .dv-guides > summary:focus-visible { outline: 3px solid var(--accent-color); outline-offset: 2px; }
+.bf { padding: 18px 0 4px; }
+.bf[hidden], .bf [hidden] { display: none; }
+.bf-box { background: var(--card-bg); border: 1px solid var(--border-color); border-left: 4px solid var(--accent-color); border-radius: var(--radius-lg); padding: 16px 18px; }
+.bf-box h2 { margin: 0 0 4px; font-size: 1.15rem; color: var(--text-primary); }
+.bf-lede { margin: 0 0 12px; font-size: 0.9rem; color: var(--text-secondary); max-width: 70ch; }
+.bf-form { display: flex; gap: 10px; flex-wrap: wrap; }
+.bf-form .dv-search { flex: 1 1 260px; min-width: 0; }
+.bf-go { height: 44px; padding: 0 18px; font: inherit; font-weight: 700; color: var(--card-bg); background: var(--text-primary); border: 0; border-radius: 12px; cursor: pointer; }
+.bf-go:focus-visible, .bf-more a:focus-visible, .bf-item a:focus-visible { outline: 3px solid var(--text-primary); outline-offset: 2px; }
+.bf-status { margin: 10px 0 0; font-size: 0.88rem; color: var(--text-secondary); }
+.bf-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 0; }
+.bf-item { display: grid; grid-template-columns: 1fr auto; gap: 4px 14px; padding: 10px 0; border-top: 1px solid var(--border-color); align-items: baseline; }
+.bf-item h3 { margin: 0; font-size: 0.98rem; line-height: 1.3; }
+.bf-item h3 a { color: var(--text-primary); text-decoration: underline; text-underline-offset: 3px; }
+.bf-by { margin: 0; font-size: 0.85rem; color: var(--text-secondary); }
+.bf-tag { font-size: 0.8rem; font-weight: 700; color: var(--text-primary); border: 1px solid var(--text-secondary); border-radius: 6px; padding: 2px 8px; white-space: nowrap; }
+.bf-read { grid-column: 1 / -1; margin: 0; font-size: 0.85rem; }
+.bf-read a { color: var(--text-primary); text-decoration: underline; text-underline-offset: 3px; }
+.bf-note { margin: 12px 0 0; font-size: 0.82rem; color: var(--text-secondary); max-width: 80ch; }
+.bf-more { margin: 8px 0 0; font-size: 0.85rem; color: var(--text-secondary); }
+.bf-more a { color: var(--text-primary); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 600px) { .bf-item { grid-template-columns: 1fr; } .bf-tag { justify-self: start; white-space: normal; } .bf-go { width: 100%; } }
 @media (max-width: 1000px) {
     .dv-bar-in { grid-template-columns: 1fr 1fr; }
     .dv-search { grid-column: 1 / -1; }
@@ -1753,6 +1775,68 @@ body.dark-mode .tag, [data-theme="dark"] .tag, html.dark .tag { background: #2B3
             </div>
         </div>
     </section>
+
+    <section class="bf" id="bookFinder" aria-labelledby="bfTitle">
+        <div class="dv-wrap">
+            <div class="bf-box">
+                <h2 id="bfTitle">Find a book</h2>
+                <p class="bf-lede">Search Open Library for a title or author and see whether a legal digital copy exists and on what terms. Results link to the library's own page. Nothing is downloaded through ImpactMojo.</p>
+                <form class="bf-form" id="bfForm" role="search">
+                    <div class="dv-search"><input type="search" id="bfQ" placeholder="Title or author, for example Development as Freedom" aria-label="Book title or author" maxlength="120" autocomplete="off"></div>
+                    <button type="submit" class="bf-go">Search books</button>
+                </form>
+                <p class="bf-status" id="bfStatus" role="status" aria-live="polite" hidden></p>
+                <ul class="bf-list" id="bfList" hidden></ul>
+                <p class="bf-note">Access labels come from Open Library and can differ by country: a book that is public domain in one country may be in copyright in another. Borrowing means reading online for a limited time, not keeping a file. Where no digital copy is listed, the library page shows where to find a print copy.</p>
+                <p class="bf-more" id="bfMore" hidden>Also search: <a id="bfIa" target="_blank" rel="noopener noreferrer" href="https://archive.org/search">Internet Archive</a>, <a id="bfPg" target="_blank" rel="noopener noreferrer" href="https://www.gutenberg.org/ebooks/search/">Project Gutenberg</a>, <a target="_blank" rel="noopener noreferrer" href="https://www.doabooks.org/">Directory of Open Access Books</a>, <a target="_blank" rel="noopener noreferrer" href="https://shodhganga.inflibnet.ac.in/">Shodhganga</a> (Indian theses).</p>
+            </div>
+        </div>
+    </section>
+    <script>
+    (function () {
+        var form = document.getElementById('bfForm'); if (!form) return;
+        var q = document.getElementById('bfQ'), st = document.getElementById('bfStatus'), list = document.getElementById('bfList'), more = document.getElementById('bfMore');
+        var LABEL = { public: 'Free to read online', borrowable: 'Borrow online', printdisabled: 'Print-disabled readers only', no_ebook: 'No digital copy listed' };
+        var busy = null;
+        function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+        function say(msg) { st.textContent = msg; st.hidden = !msg; }
+        function render(docs, term) {
+            var out = [];
+            docs.forEach(function (d) {
+                if (!d || typeof d.key !== 'string' || d.key.indexOf('/works/') !== 0 || !/^\/works\/OL\d+W$/.test(d.key)) return;
+                var acc = LABEL[d.ebook_access] ? d.ebook_access : 'no_ebook';
+                var by = (d.author_name || []).slice(0, 3).join(', ');
+                var meta = [by, d.first_publish_year ? 'first published ' + d.first_publish_year : ''].filter(Boolean).join(', ');
+                var read = '';
+                var ia = (d.ia && d.ia[0] && /^[A-Za-z0-9._-]+$/.test(d.ia[0])) ? d.ia[0] : '';
+                if (ia && (acc === 'public' || acc === 'borrowable')) {
+                    read = '<p class="bf-read"><a href="https://archive.org/details/' + encodeURIComponent(ia) + '" target="_blank" rel="noopener noreferrer">' + (acc === 'public' ? 'Read it on the Internet Archive' : 'Borrow it on the Internet Archive') + '</a></p>';
+                }
+                out.push('<li class="bf-item"><div><h3><a href="https://openlibrary.org' + d.key + '" target="_blank" rel="noopener noreferrer">' + esc(d.title || 'Untitled') + '</a></h3>' + (meta ? '<p class="bf-by">' + esc(meta) + '</p>' : '') + '</div><span class="bf-tag">' + LABEL[acc] + '</span>' + read + '</li>');
+            });
+            list.innerHTML = out.join('');
+            list.hidden = !out.length;
+            say(out.length ? 'Showing ' + out.length + ' of the closest matches for "' + term + '".' : 'No books found for "' + term + '". Try fewer words, or the author alone.');
+        }
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var term = q.value.trim();
+            if (term.length < 2) { say('Type at least two characters.'); list.hidden = true; return; }
+            more.hidden = false;
+            document.getElementById('bfIa').href = 'https://archive.org/search?query=' + encodeURIComponent(term);
+            document.getElementById('bfPg').href = 'https://www.gutenberg.org/ebooks/search/?query=' + encodeURIComponent(term);
+            if (busy) busy.abort();
+            var ctl = new AbortController(); busy = ctl;
+            var timer = setTimeout(function () { ctl.abort(); }, 10000);
+            say('Searching Open Library'); list.hidden = true;
+            fetch('https://openlibrary.org/search.json?limit=10&fields=key,title,author_name,first_publish_year,ebook_access,ia&q=' + encodeURIComponent(term), { signal: ctl.signal, credentials: 'omit', referrerPolicy: 'no-referrer' })
+                .then(function (r) { if (!r.ok) throw new Error('status ' + r.status); return r.json(); })
+                .then(function (j) { render(Array.isArray(j.docs) ? j.docs : [], term); })
+                .catch(function () { list.hidden = true; say('Open Library did not answer. Try again, or search it directly: https://openlibrary.org/search?q=' + encodeURIComponent(term)); })
+                .then(function () { clearTimeout(timer); if (busy === ctl) busy = null; });
+        });
+    })();
+    </script>
 
     <!-- Card Grid -->
     <div class="card-grid" id="cardGrid">
