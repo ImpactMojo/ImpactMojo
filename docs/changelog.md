@@ -2,6 +2,12 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.416.0 - December 17, 2026 (product mockups on the Products page)
+
+### For Learners
+
+- **Every product on the Products page now has a mockup.** Each card shows a cover for its format (a document, a spreadsheet, a slide, a poster, a checklist or a stack of files for a bundle) in the colour of its format badge, with the product's title on it.
+
 ## v10.415.0 - December 17, 2026 (Products in the header menu and three stale counts)
 
 ### For Learners
