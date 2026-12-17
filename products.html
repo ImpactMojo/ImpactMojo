@@ -242,6 +242,34 @@ main p a:not([class]), main .free-banner a{color:#075985}
 [data-theme="dark"] main p a:not([class]), [data-theme="dark"] main .free-banner a{color:#7DD3FC}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) main p a:not([class]), :root:not([data-theme="light"]) main .free-banner a{color:#7DD3FC}}
 
+
+/* Product mockups: drawn on the page by the script below, one per card. */
+.mk{position:relative;display:flex;align-items:center;justify-content:center;height:176px;margin:-.1rem -.1rem .9rem;border-radius:10px;overflow:hidden;background:var(--secondary-bg,#f1f5f9);background:color-mix(in srgb,var(--mk,#0369A1) 12%,var(--card-bg));}
+.mk-page{position:relative;width:108px;height:144px;background:#fff;border-radius:3px;box-shadow:0 1px 2px rgba(15,23,42,.25),0 10px 22px rgba(15,23,42,.22);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s;}
+.mk-band{flex:none;height:16px;background:var(--mk,#0369A1);}
+.mk-t{padding:.5rem .55rem .3rem;font-family:'Inter',sans-serif;font-weight:700;font-size:.64rem;line-height:1.25;color:#111827;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;}
+.mk-ln{margin:.25rem .55rem 0;height:4px;border-radius:2px;background:#cbd5e1;}
+.mk-ln:nth-of-type(2n){width:70%;}.mk-ln:nth-of-type(3n){width:85%;}
+.mk-kind-sheet .mk-page{width:150px;height:104px;}
+.mk-kind-sheet .mk-g{flex:1;margin:.3rem .5rem .5rem;border:1px solid #94a3b8;background:repeating-linear-gradient(0deg,transparent 0 11px,#cbd5e1 11px 12px),repeating-linear-gradient(90deg,transparent 0 29px,#cbd5e1 29px 30px);}
+.mk-kind-sheet .mk-t{-webkit-line-clamp:2;padding:.35rem .5rem .1rem;}
+.mk-kind-slide .mk-page{width:168px;height:95px;}
+.mk-kind-slide .mk-band{width:14px;height:100%;position:absolute;left:0;top:0;}
+.mk-kind-slide .mk-t{padding:.7rem .6rem .3rem 1.4rem;font-size:.7rem;-webkit-line-clamp:3;}
+.mk-kind-slide .mk-ln{margin-left:1.4rem;}
+.mk-kind-poster .mk-page{width:100px;height:150px;}
+.mk-kind-poster .mk-box{margin:.4rem .55rem 0;height:34px;border:2px solid var(--mk,#0369A1);border-radius:3px;}
+.mk-kind-check .mk-row{display:flex;align-items:center;gap:.3rem;margin:.28rem .55rem 0;}
+.mk-kind-check .mk-row i{flex:none;width:8px;height:8px;border:1.5px solid var(--mk,#0369A1);border-radius:2px;}
+.mk-kind-check .mk-row b{flex:1;height:4px;border-radius:2px;background:#cbd5e1;}
+.mk-kind-stack .mk-page.mk-back{position:absolute;opacity:.9;}
+.mk-kind-stack .mk-b1{transform:translateX(-30px) rotate(-8deg);}
+.mk-kind-stack .mk-b2{transform:translateX(30px) rotate(8deg);}
+.mk-kind-stack .mk-page.mk-front{z-index:1;}
+.dl:hover .mk-page{transform:translateY(-3px) rotate(-1deg);}
+.dl:hover .mk-kind-stack .mk-b1{transform:translateX(-34px) rotate(-10deg);}
+.dl:hover .mk-kind-stack .mk-b2{transform:translateX(34px) rotate(10deg);}
+@media (prefers-reduced-motion:reduce){.mk-page{transition:none;}.dl:hover .mk-page{transform:none;}.dl:hover .mk-kind-stack .mk-b1{transform:translateX(-30px) rotate(-8deg);}.dl:hover .mk-kind-stack .mk-b2{transform:translateX(30px) rotate(8deg);}}
 </style>
 </head>
 <body>
@@ -594,6 +622,54 @@ renderPacks('methodPacks', METHOD);
 renderPacks('subjectPacks', SUBJECT);
 </script>
 
+<script>
+(function () {
+  function el(tag, cls, txt) { var n = document.createElement(tag); if (cls) n.className = cls; if (txt) n.textContent = txt; return n; }
+  function lines(page, n) { for (var i = 0; i < n; i++) page.appendChild(el('div', 'mk-ln')); }
+  function section(card) {
+    var g = card.parentElement, n = g && g.previousElementSibling;
+    while (n && !(n.classList && n.classList.contains('section-head'))) n = n.previousElementSibling;
+    return n ? n.id : '';
+  }
+  function page(kind, title, extra) {
+    var pg = el('div', 'mk-page' + (extra ? ' ' + extra : ''));
+    pg.appendChild(el('div', 'mk-band'));
+    if (title) pg.appendChild(el('div', 'mk-t', title));
+    return pg;
+  }
+  var cards = document.querySelectorAll('.dl');
+  for (var i = 0; i < cards.length; i++) {
+    var c = cards[i], ext = c.querySelector('.ext'), h = c.querySelector('h3');
+    if (!ext || !h || c.querySelector('.mk')) continue;
+    var fmt = (ext.textContent || '').trim().toLowerCase(), sec = section(c), kind = 'doc';
+    if (fmt === 'bundle') kind = 'stack';
+    else if (fmt === 'xlsx') kind = 'sheet';
+    else if (fmt === 'pptx') kind = 'slide';
+    else if (sec === 'posters') kind = 'poster';
+    else if (sec === 'checklists') kind = 'check';
+    var mk = el('div', 'mk mk-kind-' + kind);
+    mk.setAttribute('aria-hidden', 'true');
+    mk.style.setProperty('--mk', getComputedStyle(ext).backgroundColor);
+    var title = h.textContent, pg;
+    if (kind === 'stack') {
+      pg = page(kind, '', 'mk-back mk-b1'); lines(pg, 5); mk.appendChild(pg);
+      pg = page(kind, '', 'mk-back mk-b2'); lines(pg, 5); mk.appendChild(pg);
+      pg = page(kind, title, 'mk-front'); lines(pg, 3); mk.appendChild(pg);
+    } else if (kind === 'sheet') {
+      pg = page(kind, title); pg.appendChild(el('div', 'mk-g')); mk.appendChild(pg);
+    } else if (kind === 'check') {
+      pg = page(kind, title);
+      for (var r = 0; r < 5; r++) { var row = el('div', 'mk-row'); row.appendChild(el('i')); row.appendChild(el('b')); pg.appendChild(row); }
+      mk.appendChild(pg);
+    } else if (kind === 'poster') {
+      pg = page(kind, title); pg.appendChild(el('div', 'mk-box')); lines(pg, 4); mk.appendChild(pg);
+    } else {
+      pg = page(kind, title); lines(pg, kind === 'slide' ? 2 : 6); mk.appendChild(pg);
+    }
+    c.insertBefore(mk, c.firstChild);
+  }
+})();
+</script>
 <script src="/js/translate-sarvam.js?v=a15ba5ec" defer></script>
 <script src="/js/vendor/supabase-js-2.114.0.js"></script>
 <script src="/js/state-manager.js?v=7572e1d1"></script>
