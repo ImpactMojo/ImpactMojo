@@ -2,12 +2,25 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
-## v10.418.0 - December 17, 2026 (Find a book on the Dataverse)
+## v10.421.0 - December 17, 2026 (Find a book on the Dataverse)
 
 ### For Learners
 
 - **Find a book.** A search box on the Dataverse looks up a title or author in Open Library and says whether a legal digital copy exists: free to read, borrow online, print-disabled readers only, or no digital copy listed. Each result links to the library's own page.
 - **Five book sources in the Dataverse.** Open Library, the Internet Archive's books and texts, Project Gutenberg, the Directory of Open Access Books and Shodhganga (Indian theses), each with what is free to read and what is borrow-only. The Dataverse now lists 345 resources.
+
+## v10.420.0 - December 17, 2026 (maths in three course notes)
+
+### For Learners
+
+- **Maths now prints properly in three course notes.** Causal Inference for Development, Designing What Works and Language Models for Development Research showed the formulas as raw code, such as a backslash and square bracket, instead of typeset equations. They are re-issued with the equations typeset. Causal Inference is now 61 pages and Designing What Works 97 pages. Anyone who bought a copy earlier can ask for the new file.
+
+## v10.419.0 - December 17, 2026 (real previews on the Products page, and Products in the header)
+
+### For Learners
+
+- **Real previews on the Products page.** Each template, workbook, refresher, poster, checklist and deck shows the first page of the actual file. Bundles show their first three files fanned out. Course notes show a branded cover with the course title and size. Practice Packs and Pro Studio tools show their own page.
+- **Products in the header.** Products is now its own link in the top bar, next to Membership, and is marked as the current page on the Products page and on each product page.
 
 ## v10.417.0 - December 17, 2026 (course notes for Social Protection and Language Models)
 
