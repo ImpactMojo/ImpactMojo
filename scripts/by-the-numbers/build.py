@@ -453,6 +453,71 @@ def nature_index():
     )
 
 
+def reserves_1991():
+    rows = read_csv(ROOT / "data" / "by-the-numbers" / "india-reserves-1989-1993.csv")
+    res = {r["month"]: float(r["reserves_excl_gold_usd_million"]) for r in rows}
+    fx = {r["month"]: float(r["rupees_per_usd_monthly_average"]) for r in rows}
+    months = sorted(res)
+    trough = min(months, key=res.get)
+    # The comparison is the low against the same month a year before. Any "highest month before the
+    # low" would depend on where this file's window starts, so none is used.
+    peak = f"{int(trough[:4]) - 1}{trough[4:]}"
+    if peak not in res:
+        fail("1991 card: the data file has no month a year before the low")
+    drop = res[trough] / res[peak] - 1
+    regained = next(m for m in months if m > trough and res[m] >= res[peak])
+    # The month in which the rupee lost most against the dollar, 1990 to 1993.
+    jumps = {m: fx[m] / fx[p] - 1 for p, m in zip(months, months[1:]) if "1990-01" <= m <= "1993-12"}
+    devalue = max(jumps, key=jumps.get)
+    prev = months[months.index(devalue) - 1]
+    if (trough, devalue) != ("1991-06", "1991-07"):
+        fail(f"1991 card: trough {trough} and rupee fall {devalue} are not June and July 1991; check the series before the text is reused")
+    lost = 1 - fx[prev] / fx[devalue]
+
+    def mon(m):
+        d = datetime.date(int(m[:4]), int(m[5:]), 1)
+        return d.strftime("%B %Y")
+
+    def short(m):
+        return datetime.date(int(m[:4]), int(m[5:]), 1).strftime("%b %Y")
+
+    picks = [m for m in months if m[5:] == trough[5:]]
+    return dict(
+        id="reserves-1991",
+        title="India's foreign exchange reserves around the 1991 crisis",
+        tags=["foreign exchange reserves", "1991 crisis", "balance of payments", "rupee", "economic reforms", "IMF", "India"],
+        topic="India's reserves and the rupee, 1989 to 1993",
+        headline=f"India's reserves excluding gold were ${res[trough] / 1000:.2f} billion in {mon(trough)}, {abs(drop) * 100:.0f}% below a year before.",
+        sub=f"Back above the {short(peak)} level by {short(regained)}. In {mon(devalue)} the rupee lost {lost * 100:.0f}% of its dollar value.",
+        pair=[dict(label=f"Reserves excl. gold, {short(trough)}", value=f"${res[trough] / 1000:.2f} bn", unit=f"from ${res[peak] / 1000:.2f} bn in {short(peak)}"),
+              dict(label=f"Rupees per US dollar, {short(devalue)}", value=f"{fx[devalue]:.2f}", unit=f"from {fx[prev]:.2f} in {short(prev)}, monthly averages")],
+        chart=dict(title="Reserves excluding gold, US$ billion",
+                   bars=[[short(m), round(res[m] / 1000, 2)] for m in picks],
+                   highlight=[short(peak), short(trough)], axis=["Earlier", "Later"], prefix="$", suffix="", decimals=2),
+        note="Gold is not in this series, so the Reserve Bank's own totals were higher. The card gives no cause.",
+        sources=[dict(name="International Monetary Fund, International Financial Statistics, series Reserves Excluding Gold for India, via FRED (TRESEGINM052N)",
+                      short="IMF via FRED",
+                      detail="Monthly total reserves excluding gold, millions of US dollars. IMF copyright, citation required",
+                      url="https://fred.stlouisfed.org/series/TRESEGINM052N"),
+                 dict(name="Board of Governors of the Federal Reserve System, G.5 Foreign Exchange Rates, series EXINUS, via FRED",
+                      short="Federal Reserve via FRED",
+                      detail="Monthly average of daily noon buying rates, Indian rupees per US dollar",
+                      url="https://fred.stlouisfed.org/series/EXINUS")],
+        page="/dataverse.html#fred-data",
+        page_label="FRED, in the Dataverse",
+        table_title="Reserves and the rupee",
+        method=[
+            "Reserves are the IMF's monthly figure for total reserves excluding gold, in millions of US dollars, as FRED carries it. The data were retrieved on 17 December 2026. The series does not say whether each month is a month-end or an average, and the page does not either, so the card compares months with each other and does not read a single month as a day.",
+            f"The low is the lowest month in 1989 to 1993 ({short(trough)}), found by the script. It is compared with the same month a year earlier ({short(peak)}), so the comparison does not depend on where the file starts.",
+            "The exchange rate is the Federal Reserve's monthly average of daily noon buying rates in New York. A monthly average blends the days before and after a change, so the move recorded for July 1991 is smaller than the move the rupee made on the days it was devalued.",
+            "Gold is outside the reserves series, so the Reserve Bank's total reserves, which include gold, were higher than the series on the card. The card gives no cause for any movement.",
+            f"The chart shows the same calendar month ({mon(trough).split()[0]}) in each year from 1989 to 1993. The table gives every month from January 1989 to December 1993.",
+            "The two series are published by different bodies and are not adjusted to each other."],
+        columns=["Month", "Reserves excluding gold, US$ million", "Rupees per US dollar"],
+        rows=[[mon(m), format(round(res[m]), ","), f"{fx[m]:.2f}"] for m in months],
+    )
+
+
 def femicide_regions():
     rows = read_csv(ROOT / "data" / "by-the-numbers" / "femicide-2025-regions.csv")
     for r in rows:
@@ -493,7 +558,7 @@ def femicide_regions():
     )
 
 
-CARDS = [csr_need, undertrials_caste, travel_by_sex, obc_dates, parliament_committees, nature_index, femicide_regions]
+CARDS = [csr_need, undertrials_caste, travel_by_sex, obc_dates, parliament_committees, nature_index, femicide_regions, reserves_1991]
 
 
 # ---------------------------------------------------------------- output

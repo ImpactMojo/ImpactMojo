@@ -27,11 +27,15 @@ let pass = 0, fail = 0;
 const ck = (n, c) => { c ? (pass++, console.log('  PASS ' + n)) : (fail++, console.log('  FAIL ' + n)); };
 
 const id1 = '11111111-1111-4111-8111-111111111111', id2 = '22222222-2222-4222-8222-222222222222';
+// Dates are relative to now: confirm.mjs checks a link's age against the real
+// clock (30 days), so a fixed date makes this test fail once that date passes.
+const NOW = Date.now(), DAY = 24 * 3600 * 1000;
+const at = (daysAgo) => new Date(NOW - daysAgo * DAY).toISOString();
 const rows = [
-  { id: id2, form_name: 'contact', email: 'x@example.org', submitted_at: '2026-11-13T05:00:00Z', data: { name: 'Yzoozg Rqcmy', message: '4159628894' } },
-  { id: id1, form_name: 'contact', email: 'ngo@example.org', submitted_at: '2026-10-26T05:00:00Z', data: { name: 'A Person', subject: 'Partnership', message: 'We would like <b>to</b> talk.' } },
+  { id: id2, form_name: 'contact', email: 'x@example.org', submitted_at: at(3), data: { name: 'Yzoozg Rqcmy', message: '4159628894' } },
+  { id: id1, form_name: 'contact', email: 'ngo@example.org', submitted_at: at(20), data: { name: 'A Person', subject: 'Partnership', message: 'We would like <b>to</b> talk.' } },
 ];
-const mail = buildEmail(rows, Date.parse('2026-11-16T03:30:00Z'));
+const mail = buildEmail(rows, NOW);
 
 console.log('The email');
 ck('counts the real entry only in the subject', mail.subject === 'ImpactMojo: 1 open form entry');
