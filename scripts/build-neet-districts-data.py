@@ -71,6 +71,11 @@ def num(c):
     return float(c.rstrip("*")) if isinstance(c, str) else float(c)
 
 
+def norm(name):
+    """Spelling-insensitive key: the snapshot and the appendix differ in spaces and hyphens."""
+    return re.sub(r"[^a-z0-9]", "", name.lower())
+
+
 def parse_appendix(xlsx):
     import openpyxl
     ws = openpyxl.load_workbook(xlsx, data_only=True).active
@@ -137,6 +142,11 @@ def extract(pdf, xlsx):
     if sha(xlsx) != XLSX_SHA256:
         fail("the workbook is not the All Districts Annexure this script was written against")
     states, districts = parse_appendix(xlsx)
+    snap = parse_snapshot(pdf)
+    chosen = {(s, norm(n)) for s, (_, rows) in snap.items() for n in rows}
+    for d in districts:
+        if (states[d["s"]], norm(d["n"])) in chosen:
+            d["t"] = 1
     D = {
         "_source": {
             "title": "Labour Market Snapshot of Selected Districts, PLFS 2025 (Appendix A, all districts)",
@@ -148,7 +158,7 @@ def extract(pdf, xlsx):
         },
         "states": states,
         "districts": districts,
-        "snapshot": {s: [v[0], v[1]] for s, v in parse_snapshot(pdf).items()},
+        "snapshot": {s: [v[0], v[1]] for s, v in snap.items()},
     }
     RAW.write_text(json.dumps(D, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print("wrote %s: %d districts in %d states" % (RAW.relative_to(ROOT), len(districts), len(states)))
@@ -177,20 +187,29 @@ def check(D):
                     problems.append("%s: rural+urban %.1f outside rural %.1f and urban %.1f (cell %d)" % (label, t, a, b, c))
     # The snapshot's own tables: the ten largest districts per state, persons 15-29, usual status.
     matched = mismatched = 0
-    by_name = {(names[d["s"]], d["n"]): d for d in D["districts"]}
+    by_name = {(names[d["s"]], norm(d["n"])): d for d in D["districts"]}
+    unmatched = []
     for state, (sv, rows) in D["snapshot"].items():
         r57 = st["rates"]["usual"]["Rural+Urban"]["Person"].get(state)
         if r57 is None or abs(r57[1] - sv) > 0.051:
             problems.append("snapshot %s total %.1f differs from the annual report's state rate %s" % (state, sv, r57))
         for dn, val in rows.items():
-            d = by_name.get((state, dn))
+            d = by_name.get((state, norm(dn)))
             if d is None:
+                unmatched.append("%s, %s" % (state, dn))
                 continue
+            if not d.get("t"):
+                problems.append("%s, %s is in the snapshot's main tables but not marked" % (state, dn))
             got = num(d["v"]["Rural+Urban"][5])
             matched += 1
             if got is None or abs(got - val) > 0.051:
                 mismatched += 1
                 problems.append("snapshot %s %s: %.1f, appendix %s" % (state, dn, val, got))
+    if unmatched:
+        problems.append("snapshot rows with no district in the appendix: " + "; ".join(unmatched))
+    flagged = sum(1 for d in D["districts"] if d.get("t"))
+    if flagged != matched:
+        problems.append("%d districts are marked as in the snapshot's main tables but %d snapshot rows matched" % (flagged, matched))
     if matched < 150:
         problems.append("only %d snapshot district rows matched the appendix; the parser or the names have moved" % matched)
     if problems:

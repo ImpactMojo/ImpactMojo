@@ -2,6 +2,12 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.425.0 - December 21, 2026 (the ten most populous districts)
+
+### For Learners
+
+- **Ten most populous districts per state in the NEET Explorer.** The district panel can now show only the districts the National Statistics Office lists in the main tables of its district snapshot, up to ten of the most populous in each state, and marks them on hover.
+
 ## v10.424.0 - December 21, 2026 (NEET rates by district)
 
 ### For Learners
