@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""District NEET rates for neet.html, from the NSO's district snapshot.
+"""District NEET rates and labour market measures for neet.html, from the NSO's district snapshot.
 
     python3 scripts/build-neet-districts-data.py                       # write neet.html's district block
     python3 scripts/build-neet-districts-data.py --check               # CI: fail if stale or inconsistent
@@ -7,8 +7,10 @@
 
 data/neet-districts-india.json holds Appendix A of "Labour Market Snapshot of
 Selected Districts" (PLFS 2025, National Statistics Office, September 2026): the
-NEET rate for 15 to 59 and 15 to 29 year olds, by sector and sex, for every
-district or basic stratum, with the households and persons surveyed. neet.html
+NEET rate for 15 to 59 and 15 to 29 year olds, and the labour force participation
+rate, worker population ratio and unemployment rate (usual status, 15 and above),
+by sector and sex, for every district or basic stratum, with the households and
+persons surveyed. neet.html
 carries the same figures inline, so the two copies must agree.
 
 --extract refuses a PDF or workbook whose SHA-256 is not the one recorded below,
@@ -91,10 +93,10 @@ def parse_appendix(xlsx):
         name = raw.rstrip("#").strip()
         d = dist.setdefault((state, name), {"s": state, "n": name, "k": {}, "v": {}})
         k = d["k"].setdefault(r[0], [int(r[4]), int(r[5]), None, small])
-        v = d["v"].setdefault(r[0], [None] * 6)
+        v = d["v"].setdefault(r[0], [None] * 15)
         i = SEXES.index(r[1])
-        v[2 * i] = cell(r[13])      # NEET 15 to 59
-        v[2 * i + 1] = cell(r[14])  # NEET 15 to 29
+        # Per sex: NEET 15-59, NEET 15-29, then usual-status LFPR, WPR and UR for 15 and above.
+        v[5 * i:5 * i + 5] = [cell(r[13]), cell(r[14]), cell(r[7]), cell(r[9]), cell(r[11])]
         if r[1] == "Person":
             k[2] = int(r[6])
     out = []
@@ -109,7 +111,7 @@ NUMTOK = re.compile(r"^-?\d+(\.\d+)?\*?$")
 
 
 def parse_snapshot(pdf):
-    """The snapshot's state tables: {state: (state NEET, {district: NEET})} for 15 to 29, persons."""
+    """The snapshot's state tables: {state: (state row, {district: row})}; a row is LFPR, WPR, UR, NEET."""
     text = subprocess.run(["pdftotext", "-layout", pdf, "-"], capture_output=True, text=True, check=True).stdout
     lines = text.splitlines()
     out, i = {}, 0
@@ -129,9 +131,9 @@ def parse_snapshot(pdf):
                     if m:
                         v = m.group(2).split()
                         if len(v) == 4 and all(NUMTOK.match(x) for x in v):
-                            rows[m.group(1).strip().rstrip("#").strip()] = float(v[3].rstrip("*"))
+                            rows[m.group(1).strip().rstrip("#").strip()] = [float(x.rstrip("*")) for x in v]
                     k += 1
-                out[state] = (float(vals[3]), rows)
+                out[state] = ([float(x.rstrip("*")) for x in vals], rows)
         i += 1
     return out
 
@@ -175,13 +177,25 @@ def check(D):
             if sec not in d["v"]:
                 continue
             v = d["v"][sec]
-            for a in (0, 1):  # 15-59, 15-29
-                m, f, p = num(v[a]), num(v[2 + a]), num(v[4 + a])
+            for a in range(5):  # NEET 15-59, NEET 15-29, LFPR, WPR, UR
+                m, f, p = num(v[a]), num(v[5 + a]), num(v[10 + a])
                 if None not in (m, f, p) and not (min(m, f) - 0.06 <= p <= max(m, f) + 0.06):
-                    problems.append("%s %s age %d: person %.1f outside men %.1f and women %.1f" % (label, sec, a, p, m, f))
+                    problems.append("%s %s measure %d: person %.1f outside men %.1f and women %.1f" % (label, sec, a, p, m, f))
+            for sx in range(3):  # WPR cannot exceed LFPR, and UR is the gap between them over LFPR
+                lf, wp, ur = num(v[5 * sx + 2]), num(v[5 * sx + 3]), num(v[5 * sx + 4])
+                if None not in (lf, wp) and wp > lf + 0.06:
+                    problems.append("%s %s: WPR %.1f above LFPR %.1f" % (label, sec, wp, lf))
+                if None not in (lf, wp) and lf > 0.05:
+                    # Each printed figure is rounded to one decimal, so the unemployment rate it
+                    # implies is only known within these bounds.
+                    lo = (lf - 0.05 - (wp + 0.05)) / (lf + 0.05) * 100
+                    hi = (lf + 0.05 - (wp - 0.05)) / (lf - 0.05) * 100
+                    got = 0.0 if ur is None else ur
+                    if not (lo - 0.06 <= got <= hi + 0.06):
+                        problems.append("%s %s: unemployment %.1f outside %.1f to %.1f implied by LFPR %.1f and WPR %.1f" % (label, sec, got, lo, hi, lf, wp))
         r, u, ru = d["v"].get("Rural"), d["v"].get("Urban"), d["v"].get("Rural+Urban")
         if r and u and ru:
-            for c in range(6):
+            for c in range(15):
                 a, b, t = num(r[c]), num(u[c]), num(ru[c])
                 if None not in (a, b, t) and not (min(a, b) - 0.06 <= t <= max(a, b) + 0.06):
                     problems.append("%s: rural+urban %.1f outside rural %.1f and urban %.1f (cell %d)" % (label, t, a, b, c))
@@ -191,8 +205,8 @@ def check(D):
     unmatched = []
     for state, (sv, rows) in D["snapshot"].items():
         r57 = st["rates"]["usual"]["Rural+Urban"]["Person"].get(state)
-        if r57 is None or abs(r57[1] - sv) > 0.051:
-            problems.append("snapshot %s total %.1f differs from the annual report's state rate %s" % (state, sv, r57))
+        if r57 is None or abs(r57[1] - sv[3]) > 0.051:
+            problems.append("snapshot %s total %.1f differs from the annual report's state rate %s" % (state, sv[3], r57))
         for dn, val in rows.items():
             d = by_name.get((state, norm(dn)))
             if d is None:
@@ -200,11 +214,12 @@ def check(D):
                 continue
             if not d.get("t"):
                 problems.append("%s, %s is in the snapshot's main tables but not marked" % (state, dn))
-            got = num(d["v"]["Rural+Urban"][5])
+            ap = d["v"]["Rural+Urban"][10:15]  # persons: NEET 15-59, NEET 15-29, LFPR, WPR, UR
+            got = [num(ap[2]), num(ap[3]), num(ap[4]), num(ap[1])]
             matched += 1
-            if got is None or abs(got - val) > 0.051:
+            if any(g is None or abs(g - x) > 0.051 for g, x in zip(got, val)):
                 mismatched += 1
-                problems.append("snapshot %s %s: %.1f, appendix %s" % (state, dn, val, got))
+                problems.append("snapshot %s %s: %s, appendix %s" % (state, dn, val, got))
     if unmatched:
         problems.append("snapshot rows with no district in the appendix: " + "; ".join(unmatched))
     flagged = sum(1 for d in D["districts"] if d.get("t"))
@@ -219,6 +234,7 @@ def check(D):
 
 def block(D):
     d = {k: D[k] for k in ("_source", "states", "districts")}
+    d["state_rows"] = {s: v[0][:3] for s, v in D["snapshot"].items()}
     return json.dumps(d, ensure_ascii=False, separators=(",", ":"))
 
 

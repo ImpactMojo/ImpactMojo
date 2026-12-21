@@ -2,6 +2,12 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.426.0 - December 21, 2026 (labour market measures by district)
+
+### For Learners
+
+- **Participation, work and unemployment by district in the NEET Explorer.** The district panel can now show the labour force participation rate, the worker population ratio and the unemployment rate for each district, beside the NEET rate, by sex and area. The figures are usual status for people aged 15 and above, from the National Statistics Office's district snapshot of September 2026, and starred or small-sample estimates are marked as before.
+
 ## v10.425.0 - December 21, 2026 (the ten most populous districts)
 
 ### For Learners
