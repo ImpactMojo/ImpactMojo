@@ -2,6 +2,12 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.423.0 - December 21, 2026 (NEET Explorer)
+
+### For Learners
+
+- **NEET Explorer.** A new data explorer on young people not in employment, education or training, from the Periodic Labour Force Survey 2025: the rate by age, sex and area, what NEET young people do instead, how much schooling they have, and the rate in every state and union territory. Among Indians aged 15 to 29, 42.2% of women and 8.0% of men were NEET on usual status.
+
 ## v10.422.0 - December 17, 2026 (designed covers for every product)
 
 ### For Learners

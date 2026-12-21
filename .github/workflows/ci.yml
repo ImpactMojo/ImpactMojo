@@ -426,6 +426,25 @@ jobs:
       - name: Check the Data retrieved line on each page
         run: python3 scripts/build-explorer-freshness.py --check
 
+  neet-data:
+    name: NEET explorer data is current
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Setup Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+
+      # Rebuilds neet.html's inline data from data/neet-india.json and fails
+      # if the page's copy is stale. It also re-checks the transcription of
+      # the PLFS annual report: the state table's all-India rows equal the
+      # national statements, person lies between male and female, each
+      # composition adds to 100 and equals the NEET rate in Table 57.
+      - name: Rebuild the NEET data and compare
+        run: python3 scripts/build-neet-explorer-data.py --check
+
   nhts-data:
     name: Travel survey explorer data is current
     runs-on: ubuntu-latest
