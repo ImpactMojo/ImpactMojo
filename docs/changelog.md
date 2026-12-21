@@ -2,6 +2,12 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.424.0 - December 21, 2026 (NEET rates by district)
+
+### For Learners
+
+- **District NEET rates in the NEET Explorer.** Choose a state to see the NEET rate in each of its districts for young people aged 15 to 29, or for everyone aged 15 to 59, by sex and area, from the National Statistics Office's district snapshot of September 2026. Starred estimates, small samples and districts that share one estimate are marked, and the country view ranks only the reliable ones.
+
 ## v10.423.0 - December 21, 2026 (NEET Explorer)
 
 ### For Learners
