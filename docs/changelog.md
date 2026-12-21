@@ -2,6 +2,12 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.427.0 - December 21, 2026 (NEET district map)
+
+### For Learners
+
+- **A map of NEET by district in the NEET Explorer.** The district panel now draws the chosen measure on district outlines, in five equal-sized groups, with starred and small-sample estimates outlined. Pick a state to zoom to it, or click a district in the country view. Districts without an outline, such as groups of districts that share one sampling stratum, are shown in grey.
+
 ## v10.426.0 - December 21, 2026 (labour market measures by district)
 
 ### For Learners

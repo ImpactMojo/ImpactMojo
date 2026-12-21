@@ -33,6 +33,7 @@
   --chip:#EEF3F9; --chipactive:#0369A1; --chipink:#FFFFFF;
   --gridline:#E9EEF5; --bar:#0369A1;
   --s1:#0369A1; --s2:#7C3AED; --s4:#0F766E; --s3:#EEF3F9; --s3line:#7C8CA5; --alt:#B45309;
+  --m1:#DCEBF7; --m2:#9CC7E8; --m3:#4F9BD0; --m4:#1F6FAE; --m5:#0B3F73;
 }
 html[data-theme="dark"]{
   --bg:#0B1120; --panel:#131C2E; --ink:#F1F5F9; --mut:#A8BACF; --faint:#8D9DB4;
@@ -40,6 +41,7 @@ html[data-theme="dark"]{
   --chip:#1C2740; --chipactive:#38BDF8; --chipink:#06283B;
   --gridline:#1E2A42; --bar:#38BDF8;
   --s1:#38BDF8; --s2:#C4B5FD; --s4:#5EEAD4; --s3:#1C2740; --s3line:#7C8CA5; --alt:#FBBF24;
+  --m1:#2A5784; --m2:#3F78AB; --m3:#5F9BCB; --m4:#98C7EC; --m5:#D6EAF8;
 }
 @media(prefers-color-scheme:dark){html:not([data-theme]){
   --bg:#0B1120; --panel:#131C2E; --ink:#F1F5F9; --mut:#A8BACF; --faint:#8D9DB4;
@@ -47,6 +49,7 @@ html[data-theme="dark"]{
   --chip:#1C2740; --chipactive:#38BDF8; --chipink:#06283B;
   --gridline:#1E2A42; --bar:#38BDF8;
   --s1:#38BDF8; --s2:#C4B5FD; --s4:#5EEAD4; --s3:#1C2740; --s3line:#7C8CA5; --alt:#FBBF24;
+  --m1:#2A5784; --m2:#3F78AB; --m3:#5F9BCB; --m4:#98C7EC; --m5:#D6EAF8;
 }}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);
@@ -91,6 +94,15 @@ svg{display:block;max-width:100%;height:auto}
 .key{display:flex;flex-wrap:wrap;gap:14px;font-size:.82rem;color:var(--mut);margin:4px 0 10px}
 .key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .key .k1{background:var(--s1)} .key .k4{background:var(--s4)} .key .k2{background:var(--s2)} .key .ka{background:var(--alt)} .key .k3{background:var(--s3);border:1px solid var(--s3line)}
+.mapbox{position:relative;width:100%;margin-top:6px}
+.mapbox svg{width:100%;height:auto;display:block;max-height:640px}
+.mapbox path{stroke:var(--panel);stroke-width:.6;cursor:pointer}
+.mapbox path.m0{fill:var(--s3);stroke:var(--s3line);stroke-width:.4;cursor:default}
+.mapbox path.m1{fill:var(--m1)} .mapbox path.m2{fill:var(--m2)} .mapbox path.m3{fill:var(--m3)} .mapbox path.m4{fill:var(--m4)} .mapbox path.m5{fill:var(--m5)}
+.mapbox path.ms{stroke:var(--alt);stroke-width:1.6}
+.mapbox path:hover,.mapbox path:focus{stroke:var(--ink);stroke-width:1.8;outline:none}
+.key .l1{background:var(--m1)} .key .l2{background:var(--m2)} .key .l3{background:var(--m3)} .key .l4{background:var(--m4)} .key .l5{background:var(--m5)}
+.key .lo{background:var(--s3);border:1px solid var(--s3line)} .key .ls{background:transparent;border:2px solid var(--alt)}
 .tip{position:absolute;pointer-events:none;background:var(--panel);border:1px solid var(--bd);
   border-radius:9px;padding:8px 11px;font-size:.82rem;box-shadow:0 6px 22px rgba(15,23,42,.16);
   opacity:0;transition:opacity .1s;max-width:260px;z-index:5}
@@ -282,6 +294,11 @@ details.tbl summary{cursor:pointer;font-size:.85rem;color:var(--acc);font-weight
   <div class="key" aria-hidden="true"><span><i class="k1"></i>District estimate</span><span><i class="k3"></i>Starred: high standard error, read with caution</span><span><i class="ka"></i>State figure</span></div>
   <div class="chartbox"><svg id="dsChart" role="img" aria-labelledby="dsTitle"><title id="dsTitle">NEET rate by district</title></svg><div class="tip" id="dsTip"></div></div>
   <p class="notes" id="dsNote"></p>
+  <h3 style="font-size:1rem;margin:22px 0 6px">Map</h3>
+  <p class="sub" style="margin-top:0" id="dsMapSub">The same choice as the chart above, drawn on district outlines.</p>
+  <div class="key" id="dsLegend" aria-hidden="true"></div>
+  <div class="mapbox"><svg id="dsMap" role="img" aria-labelledby="dsMapTitle" viewBox="0 0 1000 1000"><title id="dsMapTitle">Map of districts</title></svg><div class="tip" id="dsMapTip"></div></div>
+  <p class="notes" id="dsMapNote"></p>
 </section>
 
 <section class="panel" id="limits">
@@ -541,7 +558,7 @@ details.tbl summary{cursor:pointer;font-size:.85rem;color:var(--acc);font-weight
     var neet=dsMeasure==='neet', sx=dsSex===5?'women':dsSex===0?'men':(neet?'all young people':'all persons');
     return MEAS[dsMeasure]+', '+sx+' aged '+(neet?(dsAge===1?'15 to 29':'15 to 59'):'15 and above');
   }
-  function districts(){
+  function districtsBars(){
     if(!DD) return;
     var area=AREA[dsSector], rows=[], note='';
     if(dsState==='*'){
@@ -588,6 +605,79 @@ details.tbl summary{cursor:pointer;font-size:.85rem;color:var(--acc);font-weight
       'A gap of a few points between two districts is within what sampling can produce.';
   }
 
+  /* Map. Outlines come from data/neet-district-shapes.json, fetched on first use. */
+  var SH=null, SHLOADING=false, SHB={};
+  function shapes(cb){
+    if(SH) return cb();
+    if(SHLOADING) return;
+    SHLOADING=true;
+    fetch('/data/neet-district-shapes.json').then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(j){
+      SH=j; var by={};
+      j.shapes.forEach(function(sp){
+        var nums=sp.p.match(/-?[\d.]+/g).map(Number), x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+        for(var k=0;k<nums.length;k+=2){ x0=Math.min(x0,nums[k]); x1=Math.max(x1,nums[k]); y0=Math.min(y0,nums[k+1]); y1=Math.max(y1,nums[k+1]); }
+        var st=DD.districts[sp.i].s, b=by[st]||(by[st]=[1e9,1e9,-1e9,-1e9]);
+        b[0]=Math.min(b[0],x0); b[1]=Math.min(b[1],y0); b[2]=Math.max(b[2],x1); b[3]=Math.max(b[3],y1);
+      });
+      var all=[1e9,1e9,-1e9,-1e9]; Object.keys(by).forEach(function(k){ var b=by[k]; all=[Math.min(all[0],b[0]),Math.min(all[1],b[1]),Math.max(all[2],b[2]),Math.max(all[3],b[3])]; });
+      by.all=all; SHB=by; cb();
+    }).catch(function(){ SHLOADING=false; document.getElementById('dsMapNote').textContent='The district outlines could not be loaded.'; });
+  }
+  function drawMap(){
+    if(!DD) return;
+    shapes(function(){
+      var svg=document.getElementById('dsMap'), tip=document.getElementById('dsMapTip'), vals=[], items=[];
+      SH.shapes.forEach(function(sp){
+        var d=DD.districts[sp.i], r=dsRow(d,false), show=(dsState==='*'||d.s===+dsState)&&(dsWhich==='all'||d.t);
+        items.push({sp:sp,d:d,r:r,show:show});
+        if(r && show) vals.push(r.total);
+      });
+      vals.sort(function(a,b){ return a-b; });
+      var cuts=[1,2,3,4].map(function(q){ return vals.length?vals[Math.min(vals.length-1,Math.floor(vals.length*q/5))]:0; });
+      function cls(v){ var c=1; for(var k=0;k<4;k++) if(v>=cuts[k]) c=k+2; return c; }
+      var lo=vals.length?vals[0]:0, hi=vals.length?vals[vals.length-1]:0, edges=[lo].concat(cuts,[hi]);
+      var g=[];
+      items.forEach(function(it,k){
+        var r=it.r, c=(r&&it.show)?cls(r.total):0;
+        g.push('<path class="m'+c+(c&&(r.star||r.small)?' ms':'')+'" d="'+it.sp.p+'" data-k="'+k+'"/>');
+      });
+      var vb=(function(){ var b=dsState==='*'?SHB.all:SHB[+dsState]; if(!b) return [0,0,1000,1000];
+        var w=b[2]-b[0], h=b[3]-b[1], m=Math.max(w,h)*0.06; return [b[0]-m,b[1]-m,w+2*m,h+2*m]; })();
+      var ttl=dsHead()+', '+AREA[dsSector]+': map of districts'+(dsState==='*'?'':' in '+DD.states[+dsState]);
+      svg.setAttribute('viewBox',vb.join(' '));
+      svg.innerHTML='<title id="dsMapTitle">'+esc(ttl)+'</title>'+g.join('');
+      svg.querySelectorAll('path').forEach(function(pth){
+        var it=items[+pth.getAttribute('data-k')];
+        pth.addEventListener('mousemove',function(e){
+          var r=it.r, box=svg.parentNode.getBoundingClientRect();
+          tip.innerHTML=(r&&it.show)?r.tip:'<b>'+esc(it.d.n)+'</b><br>'+(r?'Not in the selected set':'No estimate for this choice');
+          tip.style.opacity=1;
+          tip.style.left=Math.max(0,Math.min(box.width-230,e.clientX-box.left+12))+'px';
+          tip.style.top=Math.max(0,e.clientY-box.top-14)+'px';
+        });
+        pth.addEventListener('mouseleave',function(){ tip.style.opacity=0; });
+        pth.addEventListener('click',function(){
+          if(dsState!=='*') return;
+          var sel=document.getElementById('dsState'); sel.value=String(it.d.s); dsState=sel.value; districts();
+        });
+      });
+      var L=[];
+      if(vals.length){ for(var k=0;k<5;k++) L.push('<span><i class="l'+(k+1)+'"></i>'+fmt(edges[k],1)+' to '+fmt(edges[k+1],1)+'%</span>'); }
+      L.push('<span><i class="ls"></i>Outlined: starred or fewer than 250 households</span><span><i class="lo"></i>No outline or no estimate</span>');
+      document.getElementById('dsLegend').innerHTML=L.join('');
+      var nAll=0;
+      DD.districts.forEach(function(d){ if((dsState==='*'||d.s===+dsState)){ nAll++; } });
+      var withOutline=items.filter(function(it){ return dsState==='*'||it.d.s===+dsState; }).length;
+      document.getElementById('dsMapNote').innerHTML=
+        'Colours split the districts shown into five equal-sized groups, so the ranges change with the choice above. '+
+        'Outlines come from a public district boundary file and are matched to the survey\u2019s districts by name. '+withOutline+' of the '+nAll+
+        ' survey districts or strata in '+(dsState==='*'?'the country':esc(DD.states[+dsState]))+' have an outline. The rest are not drawn: groups of districts that share one sampling stratum, '+
+        'districts the boundary file does not hold under the survey\u2019s name, and Delhi. '+(dsState==='*'?'Click a district to open its state.':'')+
+        ' The map draws only the survey\u2019s districts. It is not a depiction of the country\u2019s boundary and leaves out Ladakh and the union territories.';
+    });
+  }
+  function districts(){ districtsBars(); drawMap(); }
+
   function notes(){
     var li=[
       'Every figure comes from the NSO\u2019s own tables in its annual report. The all-India row of the state table is checked against the national statement, each composition adds to 100, and a few headline figures are checked against the report\u2019s text before the page is built.',
@@ -609,7 +699,7 @@ details.tbl summary{cursor:pointer;font-size:.85rem;color:var(--acc);font-weight
     ];
     document.getElementById('defs').innerHTML=d.map(function(c){ return '<li>'+esc(c)+'</li>'; }).join('');
     var s=D._source, DDsrc=DD?DD._source:{url:'',annexure_url:''};
-    document.getElementById('src').innerHTML='Source: '+esc(s.publisher)+', '+esc(s.title)+'. '+esc(s.released)+'. Statements 30 and 30.1 and Appendix A Tables 57 to 59. <a href="'+esc(s.url)+'">Annual report (PDF)</a>. District figures: National Statistics Office, <em>Labour Market Snapshot of Selected Districts, PLFS 2025</em>, September 2026, Appendix A (<a href="'+esc(DDsrc.url)+'">PDF</a>, <a href="'+esc(DDsrc.annexure_url)+'">Excel</a>). Built by <code>scripts/build-neet-explorer-data.py</code> from <code>data/neet-india.json</code>.';
+    document.getElementById('src').innerHTML='Source: '+esc(s.publisher)+', '+esc(s.title)+'. '+esc(s.released)+'. Statements 30 and 30.1 and Appendix A Tables 57 to 59. <a href="'+esc(s.url)+'">Annual report (PDF)</a>. District figures: National Statistics Office, <em>Labour Market Snapshot of Selected Districts, PLFS 2025</em>, September 2026, Appendix A (<a href="'+esc(DDsrc.url)+'">PDF</a>, <a href="'+esc(DDsrc.annexure_url)+'">Excel</a>). District outlines: <a href="https://github.com/udit-001/india-maps-data">India maps data</a> (state files, generalised).';
   }
 
   function chipGroup(id,set){
