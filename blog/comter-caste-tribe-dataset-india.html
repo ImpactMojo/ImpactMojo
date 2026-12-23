@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<!-- Version 2.0.0 - December 23, 2026 -->
+<!-- Google tag (gtag.js) -->
+<script async src="/js/ga-load.js"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('consent','default',{analytics_storage:(function(){try{var v=localStorage.getItem('im-analytics-consent');if(v==='granted'||v==='denied')return v;if(localStorage.getItem('cookieConsent')==='true')return 'granted'}catch(e){}return 'denied'})(),ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+  gtag('config', 'G-JRCMEB9TBW');
+</script>
+
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate, max-age=0">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="-1">
+<meta name="version" content="2.0.20261223">
+
+<meta property="article:author" content="The ImpactMojo Team">
+<meta property="article:published_time" content="2026-12-23">
+<meta property="article:section" content="Methods">
+<meta property="article:tag" content="caste">
+<meta property="article:tag" content="NFHS-4">
+<meta property="article:tag" content="microdata">
+<meta property="article:tag" content="inclusion">
+
+<title>ComTer, the first microdata on individual castes in India | Learning Loops</title>
+<!-- share:start -->
+<link rel="canonical" href="https://www.impactmojo.in/blog/comter-caste-tribe-dataset-india.html">
+<meta name="description" content="What the ComTer dataset holds, how about 60,000 caste names from NFHS-4 were cleaned into groups, how it checks against other sources, and where it breaks.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ImpactMojo">
+<meta property="og:title" content="ComTer, the first microdata on individual castes in India | Learning Loops">
+<meta property="og:description" content="What the ComTer dataset holds, how about 60,000 caste names from NFHS-4 were cleaned into groups, how it checks against other sources, and where it breaks.">
+<meta property="og:url" content="https://www.impactmojo.in/blog/comter-caste-tribe-dataset-india.html">
+<meta property="og:image" content="https://www.impactmojo.in/assets/og/blog-comter-caste-tribe-dataset-india-8b003d3f.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ComTer, the first microdata on individual castes in India, Learning Loops, ImpactMojo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ComTer, the first microdata on individual castes in India | Learning Loops">
+<meta name="twitter:description" content="What the ComTer dataset holds, how about 60,000 caste names from NFHS-4 were cleaned into groups, how it checks against other sources, and where it breaks.">
+<meta name="twitter:image" content="https://www.impactmojo.in/assets/og/blog-comter-caste-tribe-dataset-india-8b003d3f.jpg">
+<!-- share:end -->
+<link href="../assets/images/favicon.png" rel="icon" type="image/png"/>
+<link href="../assets/images/apple-touch-icon.png" rel="apple-touch-icon"/>
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/css/site-chrome.css">
+
+<!-- ImpactMojo Fonts: Amaranth (body) + Inter (headings) + JetBrains Mono (code) -->
+<style>
+/* Light values for tokens the dark blocks below also set. Without them these have no value in the light theme. */
+:root { --link-ink: #0369A1; --accent-color: #0369A1; --danger-color: #B91C1C; --gradient-primary: linear-gradient(135deg, #0369A1 0%, #4F46E5 100%); --success-color: #047857; --warning-color: #B45309; }
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+    --primary-bg: #FFFFFF;
+    --secondary-bg: #F8FAFC;
+    --text-primary: #0F172A;
+    --text-secondary: #475569;
+    --text-muted: #52627A;
+    --card-bg: #FFFFFF;
+    --hover-bg: #F1F5F9;
+    --border-color: #E2E8F0;
+    --nav-bg: rgba(255, 255, 255, 0.95);
+    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07);
+    --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+}
+@media (prefers-color-scheme: dark) { :root {
+    --primary-bg: #0F172A;
+    --secondary-bg: #1E293B;
+    --accent-color: #0EA5E9; --link-ink: #7DD3FC;
+    --accent-hover: #0284C7;
+    --secondary-accent: #6366F1;
+    --success-color: #6EE7B7;
+    --warning-color: #F59E0B;
+    --danger-color: #FCA5A5;
+    --text-primary: #F1F5F9;
+    --text-secondary: #CBD5E1;
+    --text-muted: #94A3B8;
+    --card-bg: #1E293B;
+    --hover-bg: #334155;
+    --border-color: #334155;
+    --gradient-primary: linear-gradient(135deg, #0EA5E9 0%, #6366F1 100%);
+    --nav-bg: rgba(15, 23, 42, 0.95);
+    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.2);
+} }
+body.light-mode, [data-theme="light"] {
+    --primary-bg: #FFFFFF;
+    --secondary-bg: #F8FAFC;
+    --text-primary: #0F172A;
+    --text-secondary: #475569;
+    --text-muted: #52627A;
+    --card-bg: #FFFFFF;
+    --hover-bg: #F1F5F9;
+    --border-color: #E2E8F0;
+    --nav-bg: rgba(255, 255, 255, 0.95);
+    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07);
+    --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+}
+body.dark-mode, [data-theme="dark"] {
+    --primary-bg: #0F172A;
+    --secondary-bg: #1E293B;
+    --accent-color: #0EA5E9; --link-ink: #7DD3FC;
+    --accent-hover: #0284C7;
+    --secondary-accent: #6366F1;
+    --success-color: #6EE7B7;
+    --warning-color: #F59E0B;
+    --danger-color: #FCA5A5;
+    --text-primary: #F1F5F9;
+    --text-secondary: #CBD5E1;
+    --text-muted: #94A3B8;
+    --card-bg: #1E293B;
+    --hover-bg: #334155;
+    --border-color: #334155;
+    --gradient-primary: linear-gradient(135deg, #0EA5E9 0%, #6366F1 100%);
+    --nav-bg: rgba(15, 23, 42, 0.95);
+    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    background: var(--primary-bg);
+    color: var(--text-primary);
+    line-height: 1.8;
+    min-height: 100vh;
+    transition: background 0.3s ease, color 0.3s ease;
+} h1, h2, h3 {font-family: 'Amaranth', 'Inter', system-ui, sans-serif;}
+
+/* Header */
+.header {
+    position: fixed; left: 0; right: 0;
+    top: 0;
+    background: var(--nav-bg);
+    backdrop-filter: blur(20px);
+    z-index: 1000;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.nav-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 1rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+}
+
+.logo-container img { border-radius: 6px; }
+
+.logo-main {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.nav-right { display: flex; align-items: center; gap: 1rem; }
+
+.back-link {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-size: 0.9rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+.back-link:hover { background: #283242; color: var(--accent-color); }
+.back-link svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; }
+
+/* Article Container */
+.article-container { max-width: 750px; margin: 0 auto; padding: 3rem 1.5rem; }
+
+/* Article Header */
+.article-header { margin-bottom: 2.5rem; text-align: center; }
+
+.article-category {
+    display: inline-block;
+    background: #A06707;
+    color: white;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    margin-bottom: 1rem;
+}
+
+.article-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 1.25rem;
+}
+
+.article-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+    color: var(--text-muted);
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.article-meta span { display: flex; align-items: center; gap: 0.35rem; }
+.article-meta svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; }
+
+.article-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+
+.article-tag {
+    background: #F1F5F9;
+    color: var(--text-muted);
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-size: 0.75rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 12px;
+}
+
+/* Article Content */
+.table-scroll { overflow-x: auto; max-width: 100%; margin: 1.5rem 0; }
+.table-scroll .de-table { margin: 0; min-width: 34rem; }
+.table-scroll:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
+.de-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 0.9rem; }
+.de-table th, .de-table td { padding: 0.75rem; text-align: center; border: 1px solid var(--border-color); }
+.de-table th { background: var(--secondary-bg); font-weight: 600; color: var(--text-muted); text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.5px; }
+.de-table td { color: var(--text-secondary); }
+.de-table tr:nth-child(even) td { background: var(--hover-bg); }
+@media (max-width: 600px) { .de-table { font-size: 0.8rem; } .de-table th, .de-table td { padding: 0.5rem; } }
+.article-content { font-size: 1.1rem; color: var(--text-primary); }
+.article-content p { margin-bottom: 1.5rem; }
+
+.article-content h2 {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin: 2.5rem 0 1rem;
+    color: var(--text-primary);
+}
+
+.article-content h3 {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.35rem;
+    font-weight: 600;
+    margin: 2rem 0 0.75rem;
+    color: var(--text-primary);
+}
+
+.article-content strong { color: var(--text-primary); font-weight: 700; }
+.article-content ul, .article-content ol { margin: 1.5rem 0; padding-left: 1.5rem; }
+.article-content li { margin-bottom: 0.75rem; }
+
+.article-content blockquote {
+    border-left: 4px solid var(--warning-color);
+    padding: 1rem 1.5rem;
+    margin: 2rem 0;
+    background: var(--secondary-bg);
+    border-radius: 0 8px 8px 0;
+    font-style: italic;
+    color: var(--text-secondary);
+}
+
+/* Illustration */
+.article-illustration { margin: 2.5rem 0; text-align: center; }
+.article-illustration img { max-width: 100%; height: auto; border-radius: 12px; box-shadow: var(--shadow-lg); }
+.article-illustration figcaption { margin-top: 0.75rem; font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 0.85rem; color: var(--text-muted); font-style: italic; }
+
+/* Pitfall Cards */
+.pitfall-card {
+    background: var(--secondary-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+    position: relative;
+}
+
+.pitfall-number {
+    position: absolute;
+    top: -12px;
+    left: 1.5rem;
+    background: #E71414;
+    color: white;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+}
+
+.pitfall-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    margin-top: 0.5rem;
+    color: var(--text-primary);
+}
+
+.pitfall-desc {
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+
+/* Fix Box */
+.fix-box {
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid var(--success-color);
+    border-radius: 8px;
+    padding: 1rem;
+    margin-top: 1rem;
+}
+
+.fix-box h5 {
+    font-family: 'Amaranth', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--success-color);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.5rem;
+}
+
+.fix-box p {
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* Example Box */
+.example-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.example-weak, .example-strong {
+    background: var(--hover-bg);
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+.example-weak { border-left: 3px solid var(--danger-color); }
+.example-strong { border-left: 3px solid var(--success-color); }
+
+.example-label {
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.5rem;
+}
+
+.example-weak .example-label { color: var(--danger-color); }
+.example-strong .example-label { color: var(--success-color); }
+
+.example-text {
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.4;
+}
+
+/* Checklist */
+.checklist {
+    background: var(--secondary-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin: 2rem 0;
+}
+
+.checklist h4 {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--text-primary);
+}
+
+.checklist-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+}
+
+.checklist-item::before {
+    content: '☐';
+    color: var(--accent-color);
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+/* Share Section */
+.share-section { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--border-color); text-align: center; }
+.share-section h4 { font-family: 'Amaranth', sans-serif; font-size: 0.9rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 1rem; }
+.share-buttons { display: flex; justify-content: center; gap: 0.75rem; }
+
+.share-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--secondary-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.share-btn:hover { background: #0A7AAD; border-color: var(--accent-color); color: white; transform: translateY(-2px); }
+.share-btn svg { width: 20px; height: 20px; fill: currentColor; }
+
+/* Newsletter CTA */
+.newsletter-cta { background: var(--secondary-bg); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem; margin: 3rem 0; text-align: center; }
+.newsletter-cta h3 { font-family: 'Inter', sans-serif; font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem; }
+.newsletter-cta p { color: var(--text-secondary); margin-bottom: 1rem; font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 0.95rem; }
+
+.newsletter-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--gradient-primary);
+    color: white;
+    text-decoration: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+}
+
+.newsletter-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+
+/* Related Posts */
+.related-posts { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--border-color); }
+.related-posts h3 { font-family: 'Inter', sans-serif; font-size: 1.25rem; font-weight: 700; margin-bottom: 1.5rem; text-align: center; }
+.related-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+
+.related-card {
+    background: var(--secondary-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.25rem;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.related-card:hover { border-color: var(--accent-color); transform: translateY(-3px); }
+.related-card-category { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; color: var(--accent-color); margin-bottom: 0.5rem; }
+.related-card-title { font-family: 'Inter', sans-serif; font-size: 1rem; font-weight: 600; color: var(--text-primary); line-height: 1.3; }
+
+/* Footer */
+.footer { background: var(--secondary-bg); border-top: 1px solid var(--border-color); padding: 2rem; text-align: center; margin-top: 3rem; }
+.footer p { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; color: var(--text-muted); font-size: 0.875rem; margin-bottom: 0.5rem; }
+.footer a { color: var(--accent-color); text-decoration: none; }
+.footer a:hover { text-decoration: underline; }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .article-title { font-size: 2rem; }
+    .example-box { grid-template-columns: 1fr; }
+    .related-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+    .article-container { padding: 2rem 1rem; }
+    .article-title { font-size: 1.75rem; }
+    .article-content { font-size: 1rem; }
+    .article-meta { flex-direction: column; gap: 0.5rem; }
+}
+</style>
+<style>
+/* ===== ImpactMojo Design System ===== */
+:root {
+    --im-primary-bg: #0F172A;
+    --im-secondary-bg: #1E293B;
+    --im-accent: #0EA5E9;
+    --im-accent-hover: #0284C7;
+    --im-secondary-accent: #6366F1;
+    --im-success: #10B981;
+    --im-text-primary: #F1F5F9;
+    --im-text-secondary: #CBD5E1;
+    --im-text-muted: #94A3B8;
+    --im-card-bg: #1E293B;
+    --im-hover-bg: #334155;
+    --im-border: #334155;
+    --im-nav-bg: rgba(15, 23, 42, 0.95);
+    --im-gradient: linear-gradient(135deg, #0EA5E9 0%, #6366F1 100%);
+}
+[data-theme="light"] {
+    --im-primary-bg: #F8FAFC;
+    --im-secondary-bg: #FFFFFF;
+    --im-accent: #0284C7;
+    --im-accent-hover: #0369A1;
+    --im-text-primary: #0F172A;
+    --im-text-secondary: #475569;
+    --im-text-muted: #94A3B8;
+    --im-card-bg: #FFFFFF;
+    --im-hover-bg: #F1F5F9;
+    --im-border: #E2E8F0;
+    --im-nav-bg: rgba(248, 250, 252, 0.95);
+}
+
+/* ImpactMojo Top Bar */
+.im-topbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 9999;
+    background: var(--im-nav-bg, rgba(15, 23, 42, 0.95));
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--im-border, #334155);
+    padding: 0.5rem 1rem;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 0.75rem; flex-wrap: wrap;
+    font-family: 'Inter', sans-serif;
+}
+.im-topbar a { text-decoration: none; }
+.im-topbar-left {
+    display: flex; align-items: center; gap: 0.75rem;
+}
+.im-topbar-home {
+    display: flex; align-items: center; gap: 0.5rem;
+    color: var(--im-text-primary, #F1F5F9);
+    font-weight: 700; font-size: 1rem;
+    background: var(--im-gradient);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+.im-topbar-home svg { width: 24px; height: 24px; flex-shrink: 0; }
+.im-topbar-right {
+    display: flex; align-items: center; gap: 0.5rem;
+}
+.im-premium-btn {
+    background: var(--im-gradient);
+    color: #fff !important;
+    padding: 0.35rem 0.85rem;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    display: flex; align-items: center; gap: 0.35rem;
+    transition: opacity 0.2s;
+    -webkit-text-fill-color: #fff;
+}
+.im-browse-btn { display: inline-flex; align-items: center; gap: 0.4rem; font-family: 'Inter', sans-serif; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; color: var(--im-text, #1C1917); background: var(--im-surface, #FFFFFF); border: 1.5px solid var(--im-border, #E2E8F0); padding: 0.5rem 1rem; border-radius: 0.5rem; text-decoration: none; transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease; }
+.im-browse-btn:hover { background: #027AB8; color: #FFFFFF; border-color: var(--im-accent, #0EA5E9); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(14, 165, 233, 0.25); }
+.im-browse-btn svg { width: 14px; height: 14px; }
+@media (prefers-color-scheme: dark) { .im-browse-btn { color: rgba(255,255,255,0.9); background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.18); } .im-browse-btn:hover { background: #027AB8; border-color: var(--im-accent, #0EA5E9); color: #FFFFFF; } }
+.im-premium-btn:hover { opacity: 0.9; }
+.im-premium-btn svg { width: 14px; height: 14px; }
+
+/* Theme Selector - 3 mode */
+.im-theme-selector {
+    display: flex; gap: 2px;
+    background: var(--im-card-bg, #1E293B);
+    border: 1px solid var(--im-border, #334155);
+    border-radius: 8px; padding: 2px;
+}
+.im-theme-btn {
+    background: transparent; border: none;
+    color: var(--im-text-secondary, #94A3B8);
+    padding: 6px; border-radius: 5px; cursor: pointer;
+    transition: all 0.2s; display: flex; align-items: center;
+    justify-content: center; width: 30px; height: 30px;
+}
+.im-theme-btn:hover {
+    background: var(--im-hover-bg, #334155);
+    color: var(--im-text-primary, #F1F5F9);
+}
+.im-theme-btn.active {
+    background: #027AB8;
+    color: #fff;
+}
+.im-theme-btn svg { width: 16px; height: 16px; }
+
+/* Paper Plane */
+.im-paper-plane {
+    position: fixed; top: 15%; right: 8%;
+    width: 120px; height: 120px;
+    opacity: 0.15; z-index: 0;
+    pointer-events: none;
+    animation: im-fly 25s ease-in-out infinite;
+}
+[data-theme="light"] .im-paper-plane { opacity: 0.2; }
+@keyframes im-fly {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    20% { transform: translate(60px, -40px) rotate(12deg); }
+    40% { transform: translate(120px, 30px) rotate(-8deg); }
+    60% { transform: translate(40px, 60px) rotate(15deg); }
+    80% { transform: translate(-30px, 20px) rotate(-5deg); }
+}
+
+/* ImpactMojo Footer */
+.im-footer {
+    background: var(--im-secondary-bg, #1E293B);
+    border-top: 1px solid var(--im-border, #334155);
+    padding: 2rem 1rem; margin-top: auto;
+    font-family: 'Inter', sans-serif;
+    color: var(--im-text-secondary, #94A3B8);
+}
+.im-footer-content {
+    max-width: 1100px; margin: 0 auto;
+}
+.im-footer-made {
+    text-align: center; margin-bottom: 1.5rem;
+    font-size: 0.9rem; color: var(--im-text-muted, #64748B);
+}
+.im-footer-made a { color: var(--im-accent, #0EA5E9); }
+.im-footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem; margin-bottom: 1.5rem;
+}
+.im-footer-section h4 {
+    font-family: 'Inter', sans-serif;
+    color: var(--im-text-primary, #F1F5F9);
+    font-size: 0.9rem; margin-bottom: 0.75rem;
+    font-weight: 600;
+}
+.im-footer-section ul { list-style: none; padding: 0; margin: 0; }
+.im-footer-section li { margin-bottom: 0.4rem; }
+.im-footer-section a {
+    color: var(--im-text-secondary, #94A3B8);
+    text-decoration: none; font-size: 0.85rem;
+    transition: color 0.2s;
+}
+.im-footer-section a:hover { color: var(--im-accent, #0EA5E9); }
+.im-footer-bottom {
+    text-align: center; padding-top: 1rem;
+    border-top: 1px solid var(--im-border, #334155);
+    font-size: 0.8rem; color: var(--im-text-muted, #64748B);
+}
+.im-footer-bottom p { margin: 0.25rem 0; }
+.im-footer-bottom a { color: var(--im-accent, #0EA5E9); text-decoration: none; }
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .im-topbar { padding: 0.4rem 0.75rem; gap: 0.5rem; }
+    .im-topbar-home { font-size: 0.85rem; }
+    .im-topbar-home svg { width: 20px; height: 20px; }
+    .im-premium-btn { padding: 0.3rem 0.6rem; font-size: 0.75rem; }
+    .im-theme-btn { width: 26px; height: 26px; padding: 4px; }
+    .im-theme-btn svg { width: 14px; height: 14px; }
+    .im-paper-plane { width: 80px; height: 80px; top: 10%; right: 5%; }
+    .im-footer-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+}
+@media (max-width: 480px) {
+    .im-footer-grid { grid-template-columns: 1fr; }
+    .im-topbar-home span { display: none; }
+}
+
+/* ImpactMojo Global Font Overrides */
+body { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important; } h1, h2, h3 {font-family: 'Amaranth', 'Inter', system-ui, sans-serif;}
+h1, h2, h3, h4, h5, h6 { font-family: 'Inter', sans-serif !important; }
+code, pre, .monospace, kbd, samp { font-family: 'JetBrains Mono', monospace !important; }
+
+/* WCAG 2.1 AA (1.4.1 Use of Color): inline anchors in content paragraphs must be distinguishable without relying on color alone. Scoped to <main> so nav/footer button-links are unaffected. */
+main p a[href]:not([class*="btn"]):not([class*="button"]):not([role="button"]),
+main li a[href]:not([class*="btn"]):not([class*="button"]):not([role="button"]) {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+
+/* Theme-scoped contrast corrections. The pairs below resolve to
+   different colours per theme, so no single value clears WCAG AA in
+   both: a near-white ground needs a dark ink and a near-slate ground
+   a light one. Light values sit on the rules themselves; these carry
+   the dark ones, for the unstamped default and for either explicit
+   choice. Enforced by scripts/check-theme-contrast.py. */
+@media (prefers-color-scheme: dark) { body:not(.light-mode):not([data-theme="light"]) .article-tag { background: #2B3748; } }
+body.dark-mode .article-tag, [data-theme="dark"] .article-tag, html.dark .article-tag { background: #2B3748; }/* Phone: the bar carries six controls and ran 100px past the screen, cutting off Premium and the theme buttons. Browse is hidden (the logo goes home), Premium becomes an icon, and the system-theme button goes (light and dark stay), so the bar stays on one row. */
+@media (max-width: 640px) {
+    .im-topbar { flex-wrap: nowrap; }
+    .im-topbar-right { flex: 1 1 0; min-width: 0; flex-wrap: nowrap; justify-content: flex-end; gap: 0.3rem; }
+    .im-browse-btn { display: none !important; }
+    .im-premium-btn { font-size: 0 !important; gap: 0 !important; padding: 0.45rem !important; min-width: 36px; min-height: 36px; justify-content: center; }
+    .im-premium-btn svg { width: 18px; height: 18px; }
+    .im-theme-btn[data-imtheme="system"] { display: none; }
+    .im-theme-btn { width: 34px; height: 34px; }
+    .im-topbar-home, .im-topbar-right .auth-logged-out, .im-topbar-right .auth-logged-in { display: inline-flex; align-items: center; min-height: 36px; }
+    .tab-btn { min-height: 40px; }
+}
+</style>
+<!-- SEO meta (autogenerated) -->
+<meta name="robots" content="index, follow">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "ComTer, the first microdata on individual castes in India", "description": "India has not published caste counts by name since 1931. ComTer puts caste and tribe codes on the 601,509 households of NFHS-4. What is released, how it was made, how it checks out, and its limits.", "url": "https://www.impactmojo.in/blog/comter-caste-tribe-dataset-india.html", "inLanguage": "en", "isAccessibleForFree": true, "author": {"@type": "Organization", "name": "ImpactMojo", "url": "https://www.impactmojo.in"}, "publisher": {"@type": "Organization", "name": "ImpactMojo", "url": "https://www.impactmojo.in"}, "datePublished": "2026-12-23", "dateModified": "2026-12-23"}</script>
+<style>
+/* Links written into the article body. They take an ink that clears 4.5:1 on every surface the post uses, in both themes, and stay underlined. */
+main a:not([class]) { color: var(--link-ink); }
+</style>
+</head>
+<body>
+<header class="header">
+<nav class="nav-container">
+    <a class="logo-container" href="../index.html">
+        <img alt="ImpactMojo" src="../assets/images/ImpactMojo%20Logo.png" width="36" height="36">
+        <div class="logo-main">ImpactMojo</div>
+    </a>
+    <div class="nav-right">
+        <a href="../blog.html" class="back-link">
+            <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            All Posts
+        </a>
+        <div class="im-theme-selector" aria-label="Theme selection">
+            <button class="im-theme-btn" data-imtheme="system" title="System theme" aria-label="Use system theme">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </button>
+            <button class="im-theme-btn" data-imtheme="light" title="Light theme" aria-label="Use light theme">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            </button>
+            <button class="im-theme-btn" data-imtheme="dark" title="Dark theme" aria-label="Use dark theme">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
+        </div>
+    </div>
+</nav>
+</header>
+
+<main class="article-container">
+    <article>
+        <header class="article-header">
+            <span class="article-category">Methods</span>
+            <h1 class="article-title">ComTer, the first microdata on individual castes in India</h1>
+            <div class="article-meta">
+                <span>
+                    <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                    The ImpactMojo Team
+                </span>
+                <span>
+                    <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                    December 23, 2026
+                </span>
+                <span>
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                    12 min read
+                </span>
+            </div>
+            <div class="article-tags">
+                    <span class="article-tag">caste</span>
+                    <span class="article-tag">NFHS-4</span>
+                    <span class="article-tag">microdata</span>
+                    <span class="article-tag">inclusion</span>
+                </div>
+        </header>
+
+        <div class="article-content">
+                <p class="lead">India has not published caste counts by name since 1931. The 2011 caste census collected them and never released a table. This week a French and Indian team published the nearest thing available: caste and tribe codes for the 601,509 households in the 2015-16 National Family Health Survey, free to use under a CC BY 4.0 licence. Only a 7 percent sample is out so far. This post explains what the data are, how they were made, what the authors' own checks show, and what to be careful about.</p>
+
+                <h2>What has been released</h2>
+                <p>The <a href="https://doi.org/10.5281/zenodo.24284813" target="_blank" rel="noopener noreferrer">ComTer dataset</a> comes from the Communities and Territories in India project (ComTer), a research programme funded by France's Agence Nationale de la Recherche. The authors are Christophe Guilmoto, Mayur Kudupale and Shambhavi Madan. The Zenodo record is dated 22 December 2026, and a <a href="https://doi.org/10.5281/zenodo.25452910" target="_blank" rel="noopener noreferrer">93-page data paper</a> documents it.</p>
+                <p>The file is small. It has three columns: a household identifier, the caste or tribe of the household head, and a 0 or 1 flag for composite groups. It carries no other survey variables. You get those by joining it to the NFHS-4 files, which are distributed by the International Institute for Population Sciences and the DHS Program. The identifier is built from the survey's cluster and household numbers (idhh = hv001 × 100 + hv002), so the join works on any NFHS-4 file that has them. The authors say to apply the standard sample weight of whichever NFHS-4 file you are analysing.</p>
+                <p>The released file holds 42,152 households, matching the sample size of the second India Human Development Survey. The data paper says the full sample of 601,509 households is scheduled for release one year later, after further checks. A count of the released file shows 38,830 households (92.1 percent) with a group assigned and 413 distinct group labels. The rest are blank, which the paper says happens for households that could not be classified and for groups with fewer than 100 households in the full sample.</p>
+
+                <h2>Why the data did not exist</h2>
+                <p>The colonial censuses published caste tables up to 1931. After independence the national census kept tables only for Scheduled Castes and Scheduled Tribes. The Socio-Economic and Caste Census of 2011 asked an open question on caste and never published caste tabulations. The data paper puts the number of distinct caste names in that exercise at 4.7 million.</p>
+                <p>The 2027 census is expected to count caste. According to the paper, written at the end of 2026, the Registrar General has chosen an open-ended question for groups outside the Scheduled lists, despite the 2011 experience. The census has never released sample microdata. The authors expect ComTer to remain the most comprehensive district-level resource on caste and tribe for the foreseeable future.</p>
+                <p>One survey did record caste names for a large national sample. Every round of the National Family Health Survey has asked for the household head's caste or tribe, written down word for word by the interviewer. NFHS-4 is the only round for which the institute made those names available, and it is by far the largest, with 601,509 households and 2.7 million people in all 640 districts of 2011.</p>
+
+                <h2>The mess in the raw answers</h2>
+                <p>Interviewers recorded names in the Latin alphabet, in more than ten languages, with no pick-list. The result was 59,688 distinct entries. More than 40,000 appeared in a single household. Entries given by fewer than five households make up 87 percent of the distinct names. The most common raw entry, Chamar, covers only 1.7 percent of households.</p>
+                <p>Spelling explains much of it. Adi Dravidar, a Dalit community in Tamil Nadu, appears in more than 400 spellings, and the standard spelling accounts for 7 percent of the records. Kayastha has nearly 200 variants. Catholic, which is a religion and was entered in the caste field, has about 300. Yadav is the clean case, with 85 percent of records in the standard spelling. Northeast tribal names such as Ao, Mizo and Angami are almost always spelled correctly, which the authors link to wider use of English there.</p>
+                <p>The authors also show that the proliferation follows a rule. They drew random subsamples of the survey and counted distinct names: 2,373 names in a 1 percent sample, 12,257 in a 10 percent sample, 37,227 in a 50 percent sample, 59,688 in the whole. The relationship is a power law with an r² of 0.999. Applied to the 245 million households of the 2011 caste census, it predicts about 4.0 million distinct names, against the 4.7 million reported. The authors read this as showing that the proliferation of names is not random. They add that the open question and the survey agencies' lack of preparation are both reasonable explanations for the failure of the 2011 exercise.</p>
+                <p>A second problem is meaning, not spelling. Some entries repeat the religion or the administrative category already recorded elsewhere. The paper lists Harijan (4,927 entries, a label the authors call imposed), Muslim, Islam, Sunni, SC, Adivasi and OBC among the commonest entries that carry no caste information. The same title can belong to different castes in different places. The paper's example is Sharma, a common Brahman surname in north India that Lohar, Badhai and Bhumihar households in Bihar and Uttar Pradesh have also adopted. Patel and Chowdhury work the same way in other regions. A spelling algorithm cannot tell these apart, and a lookup table cannot either.</p>
+
+                <h2>What the authors did about it</h2>
+                <p>In outline, the pipeline has four stages.</p>
+                <ol>
+                    <li>Cleaning. Symbols, numbers and redundant words such as Hindu or OBC were stripped. Names were then grouped by sound with the Soundex algorithm, which cut the number of distinct names by a factor of 15. Soundex makes errors in both directions. It puts Brahman and the tribal name Barman in one group, for example, so every grouping was reviewed afterwards.</li>
+                    <li>Context. Each provisional group was tabulated against state, religion, mother tongue, administrative category and household wealth, and mapped by survey cluster. Groups that looked wrong on those dimensions were flagged. A name that is Brahman in one state and Lohar in another has to be split by location, language and category.</li>
+                    <li>Review. Revision rounds lasted two to three months each. There were 14 before the dataset was declared stable. In 2025 the team consulted regional experts, among them sociologists, anthropologists, journalists, a lawyer involved in caste litigation and local activists, with field visits to Lucknow, Mysore and Guwahati. Every coding decision was recorded in code so that it can be traced.</li>
+                    <li>Aggregation. Subcastes and synonyms were merged into larger groups, with a slash where two names are used for one community, such as Nishad/Mallah. Where a name needed religion or region to be unambiguous, it carries a bracket, such as Jat (Sikh) or Teli (Muslim). Names the authors judged derogatory were dropped. Households with no caste entry, an unusable entry or a name too rare to keep were not discarded. Where a state had at least 1,000 such households, they were pooled into composite groups defined by state, religion, mother tongue and administrative category, and the third column flags them.</li>
+                </ol>
+                <p>The composite groups need care. Labels such as Other J&amp;K Muslim, Other Odisha SC and Other WB Muslim describe residual households, not castes. In the released sample, 4,287 households (10.2 percent) carry the flag, and Other J&amp;K Muslim is the fifth largest label, with 648 households. Drop them for any analysis that treats a label as a caste.</p>
+                <p>The paper's flow of households shows how much was lost on the way. Of 601,509 households, 24,581 had no caste entry and 26,066 more had nothing usable. Another 10,835 had a name that could not be placed. That leaves 540,027 households coded, or 89.8 percent. The final file then blanks every group with fewer than 100 sample households. About 400 groups pass that threshold, and only 120 have 1,000 or more.</p>
+
+                <h2>The gaps are not random</h2>
+                <p>Missing data are concentrated in particular communities and states. For the whole sample, 4.1 percent of heads gave no caste, but the share is 20.0 percent among Muslims and 1.9 percent among Hindus. By state, it is 40.9 percent in Jammu and Kashmir, 20.5 percent in West Bengal, 18.1 percent in Assam and 0.2 percent in Haryana and Rajasthan. Adding entries that said nothing useful, only 66.2 percent of Muslim households and 53.4 percent of households in Jammu and Kashmir have a usable caste entry. In Kerala, 76.1 percent of Muslim households have no detailed return, and most of them answered Islam.</p>
+                <p>Scheduled Caste and Scheduled Tribe households often answered with the category itself. The paper suggests the cause is enumerator shortcuts, since few Dalit or Adivasi households use Harijan or Adivasi as their own name. Those shortcuts cluster by state, in Madhya Pradesh, Himachal Pradesh and Odisha. They cost the most for small tribal groups such as the Korku and Bhuiyan.</p>
+                <p>The authors warn that the missing entries bias the sample. Unless the missing groups are added back, there will be too few Muslims, Dalits and Adivasis in the coded data. Any analysis that compares castes should check who is blank in the state it uses.</p>
+
+                <h2>How well the codes match other sources</h2>
+                <p>No national caste count exists to test against, so the authors compared ComTer with four kinds of source. Their conclusions are summarised here and the tables are in the paper.</p>
+                <p>For the 1931 census, using the extract compiled by Jolad and colleagues (also in our <a href="/dataverse.html#database-of-castes">Dataverse</a>), the shares of 30 large Hindu castes correlate at r² = 0.925. Chamars were 5.5 percent in 1931 and 5.3 percent in ComTer, Rajputs 4.2 and 4.3, Kumhars 1.5 and 1.7. Brahmans fall from 7.3 to 5.7 percent. The paper says the differences mostly reflect different growth rates and changing caste boundaries.</p>
+                <p>For the 2011 census, the paper compares Dalit castes in Uttar Pradesh and tribes in Arunachal Pradesh. Chamars are 56.3 percent of Dalit households in the census and 54.9 percent in ComTer. Nyishi are 26.0 and 27.4 percent of Arunachal households. The authors report no significant gaps. The census leaves out Nishad in Uttar Pradesh and Chakma in Arunachal because neither is on the official list, and ComTer picks both up.</p>
+                <p>The most demanding test is Bihar. The 2023 state caste survey recorded 215 groups. The table gives the largest groups and some of the gaps.</p>
+                <div class="table-scroll" tabindex="0" role="region" aria-label="Household shares in Bihar, 2023 caste survey and ComTer, scrolls sideways on a small screen">
+                <table class="de-table">
+                    <thead><tr><th>Group</th><th>Bihar survey 2023 (%)</th><th>ComTer 2015-16 (%)</th></tr></thead>
+                    <tbody>
+<tr><td style="text-align:left">Yadav</td><td>13.7</td><td>14.1</td></tr>
+<tr><td style="text-align:left">Nishad/Mallah</td><td>5.9</td><td>5.6</td></tr>
+<tr><td style="text-align:left">Chamar</td><td>5.1</td><td>5.3</td></tr>
+<tr><td style="text-align:left">Brahman</td><td>3.8</td><td>4.3</td></tr>
+<tr><td style="text-align:left">Rajput/Thakur</td><td>3.7</td><td>4.0</td></tr>
+<tr><td style="text-align:left">Shaikh</td><td>3.7</td><td>5.2</td></tr>
+<tr><td style="text-align:left">Kurmi</td><td>2.9</td><td>4.9</td></tr>
+<tr><td style="text-align:left">Teli</td><td>2.8</td><td>4.0</td></tr>
+<tr><td style="text-align:left">Surjapuri Muslims</td><td>2.0</td><td>0.3</td></tr>
+                    </tbody>
+                </table>
+                </div>
+                <p>Most of the large groups agree to within half a percentage point. Kurmi, Teli and Shaikh are higher in ComTer, and Surjapuri Muslims are far lower. The authors infer a strategic reason for the Muslim gap. In Bihar, Surjapuri and Shershabadia Muslims are listed as Other Backward Classes and Shaikh as General Category, so some households in the northeast of the state probably chose the first two names in 2023. For Kurmi and Dhanuk they say the cause is unclear and may involve the title Mahto, which both use. The paper then ranks 44 Bihar castes by socioeconomic standing in the state survey and by the NFHS wealth index in ComTer. The two orders correlate at r² = 0.90 (rank correlation 0.91), with Kayasthas at the top and Musahars at the bottom in both.</p>
+                <p>In Telangana, the largest groups are the same in both sources. Madiga are 10.7 percent in the 2024 census and 12.6 percent in ComTer. Shaikh, Pathan and Mansuri together are 7.3 percent in the census and 4.2 percent in ComTer. The authors trace much of the difference to 47 percent of Telangana's Muslim households giving no caste in NFHS-4, which partly explains why almost every Hindu caste looks too large in ComTer. Karnataka's 2015 survey was never officially released, and the only figures come from press leaks, so the authors say they cannot evaluate its reliability.</p>
+                <p>The administrative category is the weaker variable. In Bihar, NFHS-4 puts Other Backward Classes at 57.9 percent of households against 62.7 percent in the 2023 survey, and Scheduled Tribes at 3.5 against 1.7 percent. For six large castes tied to one category, 3.1 to 4.1 percent of households reported a different category from the expected one, and the rate is higher for castes with blurry boundaries such as Bania, Jat and Rajput. The authors suggest that the caste name is reported more accurately than the broad category.</p>
+
+                <h2>Sampling limits that change what you can do</h2>
+                <p>NFHS-4 was designed to give district estimates, not caste estimates, and its sampling is uneven. The most populous districts, Thane and North 24 Parganas with about 10 million people each, have samples of 714 and 800 households. Dibang in Arunachal Pradesh, with fewer than 10,000 people, has 870. Tribal districts and the Northeast are heavily oversampled. The raw and weighted shares in the paper's top-20 table show the effect.</p>
+                <div class="table-scroll" tabindex="0" role="region" aria-label="Share of coded households, raw and weighted, scrolls sideways on a small screen">
+                <table class="de-table">
+                    <thead><tr><th>Group</th><th>Raw share (%)</th><th>Weighted share (%)</th></tr></thead>
+                    <tbody>
+<tr><td style="text-align:left">Brahman</td><td>4.9</td><td>5.0</td></tr>
+<tr><td style="text-align:left">Chamar</td><td>4.0</td><td>4.1</td></tr>
+<tr><td style="text-align:left">Gond</td><td>1.5</td><td>1.0</td></tr>
+<tr><td style="text-align:left">Mizo</td><td>1.6</td><td>0.1</td></tr>
+<tr><td style="text-align:left">Meitei</td><td>1.1</td><td>0.1</td></tr>
+<tr><td style="text-align:left">Shaikh</td><td>1.4</td><td>2.1</td></tr>
+<tr><td style="text-align:left">Maratha</td><td>1.1</td><td>2.3</td></tr>
+<tr><td style="text-align:left">Adi Dravidar</td><td>0.9</td><td>1.6</td></tr>
+                    </tbody>
+                </table>
+                </div>
+                <p>Mizo are the seventh largest group by raw count and almost vanish once weighted. Maratha households, undersampled in the west, more than double. Unweighted tabulations of this file describe the survey, not India. After weighting, 71 groups that passed the 100-household threshold drop below it, and most of those are Northeast tribes.</p>
+                <p>The paper's confidence intervals show how thin small groups are. A group that is 5 percent of its sample, observed in 1,000 households, has a 95 percent interval of 3.6 to 6.4 percent. With 100 households the interval is 0.7 to 9.3 percent. Rates that use only part of each household shrink the usable sample further. Children under five and women aged 15 to 49 together make up about 10 percent of a subsample. The authors recommend 1,000 households as the minimum for age and sex breakdowns, demographic rates and State Module questions, and say the 100-household groups suit only whole-sample descriptions such as wealth quintiles or rural share.</p>
+                <p>Other limits to keep in mind:</p>
+                <ul>
+                    <li>The caste is the head's. Spouses and daughters-in-law can belong to different castes, and the paper leaves it to further research to test how often.</li>
+                    <li>Small and well-known communities fall below the cut-off, among them Parsis, Bohras, Todas, Kotas and the Nattukottai Chettiars. Rajput clans, Lingayat sub-castes and Brahman jatis were merged into larger groups.</li>
+                    <li>The survey does not identify denotified tribes, nomadic tribes or the 75 Particularly Vulnerable Tribal Groups as such, so some of the most disadvantaged communities are hard to find.</li>
+                    <li>Mislabelled entries remain. With about 60,000 raw names, most of them singletons, some will have ended up in the wrong group without a flag from religion, language or location.</li>
+                    <li>The data are from 2015-16. NFHS-4 is the only round for which the caste names were released.</li>
+                </ul>
+                <p>The authors' own summary of the use is that ComTer is best for comparative and statistical analysis and poor for producing headline population counts. Population shares by caste, especially within districts, need a census.</p>
+
+                <h2>A short guide to using it</h2>
+                <ol>
+                    <li>Download the CSV from Zenodo and the NFHS-4 household recode from the DHS Program or the institute. Build idhh in the NFHS file as the cluster number times 100 plus the household number, then merge on it.</li>
+                    <li>Use the standard sample weight of the NFHS file you analyse.</li>
+                    <li>Drop blank castetribe values for caste-level work, and drop composite groups unless the region or religion is what you are studying. Check that your result does not come from who is blank, which differs by state and religion.</li>
+                    <li>Keep to groups with at least 1,000 households for rates, age-sex tables and State Module questions. Use smaller groups only for whole-sample shares, with confidence intervals.</li>
+                    <li>Work with the 7 percent sample for exploration. Findings from it will not match the full sample exactly, and groups that would clear 100 households in the full data may have only a few dozen households in this file.</li>
+                    <li>Quote the dataset and the data paper, and say which release you used.</li>
+                </ol>
+
+                <h2>Where to find it</h2>
+                <p>The dataset is at <a href="https://doi.org/10.5281/zenodo.24284813" target="_blank" rel="noopener noreferrer">doi.org/10.5281/zenodo.24284813</a> and the data paper, Guilmoto, Kudupale and Madan (2026), <em>Measuring Graded Inequality: A New Dataset on Caste and Tribe in India</em>, at <a href="https://doi.org/10.5281/zenodo.25452910" target="_blank" rel="noopener noreferrer">doi.org/10.5281/zenodo.25452910</a>. Both carry a CC BY 4.0 licence. The project's community page on Zenodo is <a href="https://zenodo.org/communities/comter/" target="_blank" rel="noopener noreferrer">zenodo.org/communities/comter</a>. We have added the dataset to the <a href="/dataverse.html#comter-caste-tribe-dataset">Dataverse</a>. The older caste lists, the 1931 census tables and the SC, ST and OBC lists, are in our <a href="/castes.html">Caste Lists Explorer</a>.</p>
+                <p>All figures in this post come from the data paper and the Zenodo record, except the counts for the released file (42,152 rows, 38,830 with a group, 413 labels), which are our own count of the CSV. The data paper is dated December 2026 and has not been through peer review as far as we can tell, so treat its validation results as the authors' own.</p>
+        </div>
+
+        <!-- Share Section -->
+        <div class="share-section">
+            <h4>Share this article</h4>
+            <div class="share-buttons">
+                <a href="https://twitter.com/intent/tweet?url=https://www.impactmojo.in/blog/comter-caste-tribe-dataset-india.html&text=ComTer%2C%20the%20first%20microdata%20on%20individual%20castes%20in%20India" target="_blank" class="share-btn" title="Share on X/Twitter">
+                    <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                </a>
+                <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://www.impactmojo.in/blog/comter-caste-tribe-dataset-india.html" target="_blank" class="share-btn" title="Share on LinkedIn">
+                    <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                </a>
+                <a href="https://www.facebook.com/sharer/sharer.php?u=https://www.impactmojo.in/blog/comter-caste-tribe-dataset-india.html" target="_blank" class="share-btn" title="Share on Facebook">
+                    <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                </a>
+                <a href="mailto:?subject=ComTer%2C%20the%20first%20microdata%20on%20individual%20castes%20in%20India&body=Check%20out%20this%20article%3A%20https://www.impactmojo.in/blog/comter-caste-tribe-dataset-india.html" class="share-btn" title="Share via Email">
+                    <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                </a>
+            </div>
+        </div>
+
+        <!-- Newsletter CTA -->
+        <div class="newsletter-cta">
+            <h3>Research Rundown</h3>
+            <p>Subscribe for Research Rundown, which includes a Methods Monday series.</p>
+            <a href="https://varna.substack.com" target="_blank" class="newsletter-btn">
+                Subscribe on Substack →
+            </a>
+        </div>
+
+        <!-- Related Posts -->
+        <div class="related-posts">
+            <h3>Related Posts</h3>
+            <div class="related-grid">
+                <a href="sustainable-development-index-south-asia.html" class="related-card">
+                    <div class="related-card-category">Methods</div>
+                    <div class="related-card-title">The new Sustainable Development Index and what it says about South Asia</div>
+                </a>
+                <a href="india-human-development-2026.html" class="related-card">
+                    <div class="related-card-category">Methods</div>
+                    <div class="related-card-title">India's 0.700: what the 2026 Human Development Report says about South Asia</div>
+                </a>
+            </div>
+        </div>
+    </article>
+</main>
+
+<footer class="footer">
+    <p>© 2026 ImpactMojo. Released under <a href="https://opensource.org/licenses/MIT" target="_blank">MIT License</a>.</p>
+    <p>Supported by <a href="https://www.pinpointventures.in" target="_blank">PinPoint Ventures</a></p>
+    <p style="margin-top: 1rem;"><a href="../blog.html">← Back to Learning Loops</a></p>
+    <p style="margin-top: 0.5rem;"><a href="/docs/" rel="noopener noreferrer" target="_blank">Documentation</a></p>
+</footer>
+
+
+<!-- Language Translation (Hindi, Tamil, Bengali, Marathi) -->
+<script src="/js/search.js" defer></script>
+<!-- ImpactMojo Theme Toggle JS -->
+<script src="/js/theme.js"></script>
+<!-- ImpactMojo Paper Plane -->
+<svg class="im-paper-plane" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M50,150 L150,50 L50,100 L80,130 Z" fill="none" stroke="#0EA5E9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M80,130 L150,50" stroke="#10B981" stroke-width="2" stroke-dasharray="4,4"/>
+    <circle cx="150" cy="50" r="4" fill="#6366F1"/>
+    <circle cx="40" cy="155" r="2" fill="#0EA5E9" opacity="0.6"/>
+    <circle cx="35" cy="165" r="1.5" fill="#6366F1" opacity="0.4"/>
+    <circle cx="45" cy="170" r="1" fill="#10B981" opacity="0.5"/>
+</svg>
+
+<!-- Supabase Auth -->
+<script src="/js/vendor/supabase-js-2.114.0.js"></script>
+<script src="/js/state-manager.js"></script>
+<script src="/js/config.js"></script>
+<script src="/js/auth.js"></script>
+<script src="/js/translate-sarvam.js" defer></script>
+  <script src="/js/site-chrome.js" defer></script>
+</body>
+</html>

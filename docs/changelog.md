@@ -2,11 +2,17 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
-## v10.428.0 - December 23, 2026 (Dataverse: The Lok Archives)
+## v10.428.0 - December 23, 2026 (Dataverse: The Lok Archives and ComTer; a ComTer blog post)
+
+### Added
+
+- **The Lok Archives** in the Dataverse (Electoral and Political Data): a searchable record of Lok Sabha speeches from 1999, linked to the official debates on sansad.in. The entry says the debates are the Lok Sabha Secretariat's copyright and that the project offers no download.
+- **ComTer** in the Dataverse (Gender and Inclusion Data): caste and tribe codes for the 2015-16 National Family Health Survey, CC BY 4.0, with a 7 percent sample out now and the full sample scheduled for a year later. The Dataverse count goes from 345 to 347.
+- **ComTer, the first microdata on individual castes in India**, a blog post on what the dataset holds, how about 60,000 raw caste names were turned into groups, how the authors checked it against the 1931 and 2011 censuses and the Bihar and Telangana caste surveys, and the sampling limits that change how it can be used. The counts for the released file are our own count of the CSV.
 
 ### For Learners
 
-- **The Lok Archives, in the Dataverse.** A searchable record of Lok Sabha speeches from 1999 onward, each tied to the member, constituency, bill and subject, with a link to the official debate on sansad.in. Listed under Electoral and Political Data.
+- **ComTer, the first microdata on individual castes in India**: what the new caste and tribe codes for NFHS-4 contain, how they were made and checked, and six steps for using them without misreading them.
 
 ## v10.427.0 - December 21, 2026 (NEET district map)
 
