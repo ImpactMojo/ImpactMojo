@@ -2,6 +2,12 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.428.0 - December 23, 2026 (Dataverse: The Lok Archives)
+
+### For Learners
+
+- **The Lok Archives, in the Dataverse.** A searchable record of Lok Sabha speeches from 1999 onward, each tied to the member, constituency, bill and subject, with a link to the official debate on sansad.in. Listed under Electoral and Political Data.
+
 ## v10.427.0 - December 21, 2026 (NEET district map)
 
 ### For Learners
