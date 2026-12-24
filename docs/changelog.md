@@ -2,6 +2,12 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.432.0 - December 24, 2026 (2026 roadmap post updated)
+
+### Fixed
+
+- **The 2026 roadmap post carried old counts** (#1472). It now gives 23 flagship courses, all with Course Notes, 84 foundational courses, 29 Deep Dives, 37 Free Studio tools and 11 Pro Studio tools. It had also said that the 101 decks, labs, games and deep dives were in English only. Every page can be read in five Indian languages, and the post now says which translations have been checked. The 2026 year in review makes the same distinction.
+
 ## v10.431.0 - December 24, 2026 (Transparency page figures)
 
 ### Fixed
