@@ -2,6 +2,16 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.434.0 - December 24, 2026 (SDG scores in Development Economics 101)
+
+### Fixed
+
+- **Development Economics 101 showed SDG scores that NITI Aayog did not publish** (#1476). Slide 77 now carries the fifteen national goal scores of the SDG India Index 2023-24, and the text beside it follows them. It had shown ten scores, all different from the index.
+
+### Changed
+
+- **Seven older workshop tools now open their current versions on this site.** The launcher and the catalogue data had pointed to copies at another address, where export cannot work.
+
 ## v10.433.0 - December 24, 2026 (Fieldwork Planner Studio)
 
 ### Added
