@@ -311,9 +311,9 @@ details.tbl summary{cursor:pointer;font-size:.85rem;color:var(--acc);font-weight
     bars({ svg:'cities', tip:'ctTip', rows:rows, d:0 });
     var silent=D.cities.length-all.length;
     document.getElementById('ctNote').innerHTML =
-      '<b>'+all.length+'</b> of '+D.cities.length+' cities had at least one station with a score for '+
+      '<b>'+esc(all.length)+'</b> of '+esc(D.cities.length)+' cities had at least one station with a score for '+
       (pollutant==='AQI'?'the Air Quality Index':esc(LABEL[pollutant]))+
-      (silent ? '; <b>'+silent+'</b> had none, and are left out rather than shown as zero.' : '.')+
+      (silent ? '; <b>'+esc(silent)+'</b> had none, and are left out rather than shown as zero.' : '.')+
       (topN && all.length>topN ? ' Showing the highest '+topN+'.' : '');
   }
 
@@ -327,8 +327,8 @@ details.tbl summary{cursor:pointer;font-size:.85rem;color:var(--acc);font-weight
     document.getElementById('stTable').innerHTML = head+'<tbody>'+
       rows.map(function(c){
         return '<tr><td>'+esc(c.city)+'</td><td>'+esc(c.state)+'</td><td class="n">'+
-          c.stations+'</td>'+D.pollutants.map(function(p){
-            return '<td class="n">'+fmt(c.v[p],0)+'</td>'; }).join('')+'</tr>';
+          esc(c.stations)+'</td>'+D.pollutants.map(function(p){
+            return '<td class="n">'+esc(fmt(c.v[p],0))+'</td>'; }).join('')+'</tr>';
       }).join('')+'</tbody>';
   }
 
