@@ -225,7 +225,7 @@ SEC1 = [
 
     S("Agriculture Census 2015-16", "Two-thirds of holdings are under one hectare and they hold a quarter of the land", [
         TC([BAR("chHoldings", "Share of holdings and of operated area by size class, 2015-16 (%)", AGC,
-                ["Marginal (&lt;1 ha)", "Small (1-2)", "Semi-medium (2-4)", "Medium (4-10)", "Large (10+)"],
+                ["Marginal (<1 ha)", "Small (1-2)", "Semi-medium (2-4)", "Medium (4-10)", "Large (10+)"],
                 [DS("Share of holdings", [68.45, 17.62, 9.55, 3.80, 0.57], CYAN),
                  DS("Share of operated area", [24.03, 22.91, 23.84, 20.16, 9.07], AMBER)],
                 legend=True, ytitle="per cent")],

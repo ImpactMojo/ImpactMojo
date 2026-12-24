@@ -2,6 +2,15 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.435.0 - December 24, 2026 (Charts in the 101 decks checked against their sources)
+
+### Fixed
+
+- **Many charts in the 101 decks showed figures their named sources did not publish** (#1478). 277 charts were checked and 47 decks changed. Charts that differed now carry the published figures with the source and the year. Climate Essentials had the largest errors: its sea level projection, its emissions by sector and its solar costs were wrong, and it named the EU as the largest historical emitter of carbon dioxide when it is the United States.
+- **Charts with invented numbers now say so** (#1478). They had named a real survey beside values made up for teaching.
+- **Development Economics 101 gave women's labour force participation as 20.9%** (#1478). The Periodic Labour Force Survey puts it at 41.7% in 2023-24.
+- **Fourteen decks printed codes such as `&ndash;` inside a chart** (#1478). The labels now show the character itself.
+
 ## v10.434.0 - December 24, 2026 (SDG scores in Development Economics 101)
 
 ### Fixed

@@ -1187,7 +1187,7 @@ SLIDES += [
       {"t": "chart", "canvas": "crMarriageChart", "type": "line",
        "title": "Women aged 20-24 first married by age 18 (%)",
        "source": "DHS surveys via the DHS Program API, indicator MA_MBAY_W_B18; India = NFHS",
-       "data": {"labels": ["1992-94", "1996-2001", "2004-07", "2011-13", "2014-17", "2019-22"],
+       "data": {"labels": ["1990-94", "1996-2001", "2004-07", "2011-13", "2015-18", "2019-22"],
                 "datasets": [
                     {"label": "Bangladesh", "data": [73.3, 65.3, 66.2, 64.9, 58.9, 50.7],
                      "borderColor": "#EF4444", "backgroundColor": "#EF4444", "tension": 0.2},
@@ -1378,7 +1378,7 @@ SLIDES += [
                            "20-21", "21-22", "22-23", "23-24", "24-25", "25-26", "26-27"],
                 "datasets": [{"label": "Share (%)",
                               "data": [4.76, 4.64, 4.52, 3.26, 3.32, 3.32, 3.24, 3.29, 3.16,
-                                       2.46, 2.35, 2.31, 2.28, 2.30, 2.47],
+                                       2.46, 2.35, 2.31, 2.28, 2.29, 2.47],
                               "borderColor": "#0EA5E9", "backgroundColor": "rgba(14,165,233,0.1)",
                               "fill": True, "tension": 0.2, "pointRadius": 3}]},
        "options": {"__js__": "{ plugins:{legend:{display:false}}, scales:{ y:{ min:0, max:5 } } }"}},
