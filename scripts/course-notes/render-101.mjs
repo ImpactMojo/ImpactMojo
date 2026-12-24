@@ -101,6 +101,19 @@ for (const slug of slugs) {
     const deck = document.getElementById("deck") || document.body;
     const stage = host;
     const r = NotesLayout.build({ meta, notes, deck: deckText, slideEls, host: stage, SHEET });
+    // On screen a slide taller than its frame scrolls. On paper the rest would be lost, so
+    // shrink the content until all of it fits. The check after layout fails what still does not.
+    for (const c of document.querySelectorAll(".slide .slide-content")) {
+      const cs = getComputedStyle(c), top = parseFloat(cs.top), bottom = parseFloat(cs.bottom);
+      // A full-slide chart is as tall as the slide, with its title above it: take the title off the chart.
+      const frame = c.querySelector(".chart-slide-frame"), over = c.scrollHeight - c.clientHeight;
+      if (frame && over > 0) frame.style.setProperty("height", `${frame.clientHeight - over}px`, "important");
+      for (let z = 0.98; c.scrollHeight > c.clientHeight + 1 && z >= 0.7; z -= 0.02) {
+        c.style.setProperty("zoom", z.toFixed(2), "important");
+        c.style.setProperty("top", `${top / z}px`, "important");
+        c.style.setProperty("bottom", `${bottom / z}px`, "important");
+      }
+    }
     window.dispatchEvent(new Event("resize"));
     if (window.Chart && Chart.instances) Object.values(Chart.instances).forEach((c) => { try { c.resize(); c.update("none"); } catch (e) {} });
     if (window.echarts) document.querySelectorAll("[_echarts_instance_]").forEach((el) => { try { echarts.getInstanceByDom(el).resize(); } catch (e) {} });
@@ -112,6 +125,10 @@ for (const slug of slugs) {
     document.querySelectorAll(".nsheet").forEach((sh, i) => {
       if (sh.scrollHeight > sh.clientHeight + 2) bad.push(`page ${i + 2} overflows by ${sh.scrollHeight - sh.clientHeight}px`);
       sh.querySelectorAll(".nnote").forEach((nn) => { if (nn.scrollHeight > nn.clientHeight + 2) bad.push(`page ${i + 2}: a note is cut off (${nn.scrollHeight - nn.clientHeight}px)`); });
+    });
+    document.querySelectorAll(".slide").forEach((s, i) => {
+      const c = s.querySelector(".slide-content");
+      if (c && c.scrollHeight > c.clientHeight + 2) bad.push(`slide ${i + 1} is cut off by ${c.scrollHeight - c.clientHeight}px`);
     });
     return bad;
   });
