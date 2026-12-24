@@ -62,6 +62,7 @@ KINDS = [
 # Pages about the site itself (release round-ups, the colophon posts) belong
 # on the updates page and the blog, never in the home page's headline list.
 SITE_PAGES = {
+    "/blog/impactmojo-2026-year-in-review.html",
     "/blog/whats-new-early-october-2026.html",
     "/blog/making-accessible-websites.html",
     "/blog/notes-and-new-courses.html",

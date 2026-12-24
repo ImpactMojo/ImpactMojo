@@ -22,6 +22,7 @@ What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](h
 
 ### For Learners
 
+- **What ImpactMojo added and corrected in 2026** - a review of the year: what was added, five findings, the mistakes corrected and what is still owed.
 - **Related Projects** brings together our other data sites, libraries and research tools, and 45 pages now link to the ones that fit their subject.
 
 ## v10.429.0 - December 24, 2026 (NFHS-6 by district, persecution tracker, air quality)
