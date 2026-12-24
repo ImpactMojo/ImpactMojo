@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0F172A">
+    <title>Fieldwork Planner Studio | ImpactMojo</title>
+<!-- share:start -->
+<link rel="canonical" href="https://www.impactmojo.in/labs/fieldwork-planner-lab.html">
+<meta name="description" content="Free Studio for planning a household survey in India: count the field days, budget them in rupees, and place them in 2027 around the monsoon and the festivals.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ImpactMojo">
+<meta property="og:title" content="Fieldwork Planner Studio | ImpactMojo">
+<meta property="og:description" content="Free Studio for planning a household survey in India: count the field days, budget them in rupees, and place them in 2027 around the monsoon and the festivals.">
+<meta property="og:url" content="https://www.impactmojo.in/labs/fieldwork-planner-lab.html">
+<meta property="og:image" content="https://www.impactmojo.in/assets/og/labs-fieldwork-planner-lab-56503caa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fieldwork Planner Studio, Free Studio, ImpactMojo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fieldwork Planner Studio | ImpactMojo">
+<meta name="twitter:description" content="Free Studio for planning a household survey in India: count the field days, budget them in rupees, and place them in 2027 around the monsoon and the festivals.">
+<meta name="twitter:image" content="https://www.impactmojo.in/assets/og/labs-fieldwork-planner-lab-56503caa.jpg">
+<!-- share:end -->
+    <meta name="keywords" content="survey budget, fieldwork calendar, survey cost, enumerators, monsoon, festivals 2027, household survey, India, ImpactMojo">
+
+<!-- Google Analytics -->
+<script async src="/js/ga-load.js?v=7b6e3dd2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('consent','default',{analytics_storage:(function(){try{var v=localStorage.getItem('im-analytics-consent');if(v==='granted'||v==='denied')return v;if(localStorage.getItem('cookieConsent')==='true')return 'granted'}catch(e){}return 'denied'})(),ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+  gtag('config', 'G-JRCMEB9TBW');
+</script>
+
+    <link rel="stylesheet" href="/css/fonts.css?v=1a66a15d">
+<link rel="stylesheet" href="/css/site-chrome.css?v=42fa798a">
+<style>
+/* Fieldwork Planner Studio. Colours are explicit for both themes: ink tokens flip, fill tokens carry white and never flip. */
+body.ts {
+  --la-ink: #0F172A; --la-ink-2: #475569; --la-line: #94A3B8; --la-soft: #E2E8F0;
+  --la-field: #FFFFFF; --la-panel: #F8FAFC;
+  --la-ink-good: #047857; --la-ink-warn: #92400E; --la-ink-bad: #991B1B; --la-ink-sky: #075985;
+  --la-fill-sky: #0369A1;
+}
+html[data-theme="dark"] body.ts, html.dark body.ts, body.ts.dark-mode {
+  --la-ink: #F1F5F9; --la-ink-2: #CBD5E1; --la-line: #64748B; --la-soft: #334155;
+  --la-field: #0F172A; --la-panel: #1E293B;
+  --la-ink-good: #6EE7B7; --la-ink-warn: #FCD34D; --la-ink-bad: #FCA5A5; --la-ink-sky: #7DD3FC;
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) body.ts:not(.light-mode) {
+    --la-ink: #F1F5F9; --la-ink-2: #CBD5E1; --la-line: #64748B; --la-soft: #334155;
+    --la-field: #0F172A; --la-panel: #1E293B;
+    --la-ink-good: #6EE7B7; --la-ink-warn: #FCD34D; --la-ink-bad: #FCA5A5; --la-ink-sky: #7DD3FC;
+  }
+}
+body.ts .tab-panel { display: none; }
+body.ts .tab-panel.active { display: block; }
+.la-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 14px 0; }
+.la-grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 14px 0; }
+.la-box { border: 1px solid var(--la-soft); border-radius: 8px; padding: 10px 12px; background: var(--la-panel); }
+.la-box h3 { margin: 0 0 4px; font-size: .95rem; color: var(--la-ink); }
+.la-box p { margin: 0; font-size: .9rem; line-height: 1.5; color: var(--la-ink-2); }
+.la-h3 { margin: 22px 0 6px; font-size: 1.05rem; color: var(--la-ink); }
+.la-field label { display: block; font-size: .85rem; font-weight: 600; margin-bottom: 4px; color: var(--la-ink); }
+.la-field input[type="number"], .la-field select {
+  width: 100%; box-sizing: border-box; padding: 9px 10px; font: inherit; font-size: .95rem;
+  background: var(--la-field); color: var(--la-ink); border: 1px solid var(--la-line); border-radius: 6px;
+}
+.la-field .la-hint { display: block; font-size: .78rem; color: var(--la-ink-2); margin-top: 3px; }
+.la-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+.la-btn { font: inherit; font-size: .9rem; padding: 8px 14px; border-radius: 6px; cursor: pointer; border: 1px solid var(--la-line); background: var(--la-panel); color: var(--la-ink); }
+.la-btn.la-primary { background: var(--la-fill-sky); border-color: var(--la-fill-sky); color: #fff; font-weight: 600; }
+.la-btn:disabled { opacity: 1; cursor: progress; background: var(--la-soft); color: var(--la-ink); border-color: var(--la-line); }
+.la-btn:focus-visible { outline: 3px solid var(--la-ink-sky); outline-offset: 2px; }
+.la-result { border-top: 2px solid var(--la-ink); margin-top: 18px; padding-top: 12px; }
+.la-result[hidden], .la-msg[hidden] { display: none; }
+.la-result h3 { margin: 0 0 8px; font-size: 1rem; color: var(--la-ink); }
+.la-stat { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.la-stat div { border: 1px solid var(--la-soft); border-radius: 6px; padding: 10px 12px; background: var(--la-panel); }
+.la-stat .la-k { display: block; font-size: .78rem; color: var(--la-ink-2); }
+.la-stat .la-v { display: block; font-size: 1.25rem; font-weight: 700; color: var(--la-ink); overflow-wrap: anywhere; }
+.la-stat .la-h { display: block; font-size: .76rem; color: var(--la-ink-2); margin-top: 2px; }
+.la-note { font-size: .88rem; color: var(--la-ink-2); margin: 10px 0 0; line-height: 1.5; }
+.la-verdict { margin-top: 12px; padding: 10px 12px; border-left: 4px solid var(--la-ink-sky); background: var(--la-panel); color: var(--la-ink); font-size: .92rem; line-height: 1.55; }
+.la-verdict p { margin: 0 0 8px; }
+.la-verdict p:last-child { margin-bottom: 0; }
+.la-verdict.la-good { border-left-color: var(--la-ink-good); }
+.la-verdict.la-bad { border-left-color: var(--la-ink-warn); }
+.la-msg { margin: 12px 0; padding: 10px 12px; border-left: 4px solid var(--la-ink-bad); background: var(--la-panel); color: var(--la-ink); font-size: .92rem; }
+.la-scroll { overflow-x: auto; margin-top: 8px; }
+table.la-table { border-collapse: collapse; width: 100%; min-width: 440px; font-size: .88rem; margin: 6px 0 12px; }
+table.la-table caption { color: var(--la-ink-2); text-align: left; padding: 4px 0; font-size: .85rem; }
+table.la-table th, table.la-table td { border: 1px solid var(--la-soft); padding: 6px 8px; text-align: right; color: var(--la-ink); vertical-align: top; }
+table.la-table th:first-child, table.la-table td:first-child, table.la-plain td, table.la-plain th { text-align: left; }
+table.la-table thead th { background: var(--la-panel); font-weight: 700; }
+table.la-table tbody th { font-weight: 600; background: transparent; }
+table.la-table input { width: 100%; min-width: 80px; box-sizing: border-box; padding: 5px 6px; font: inherit; font-size: .88rem; background: var(--la-field); color: var(--la-ink); border: 1px solid var(--la-line); border-radius: 4px; }
+body.ts .card a:not(.la-btn) { color: var(--la-ink-sky); text-decoration: underline; text-underline-offset: 2px; }
+body.ts .card a:not(.la-btn):focus-visible { outline: 3px solid var(--la-ink-sky); outline-offset: 2px; }
+.la-scroll:focus-visible { outline: 3px solid var(--la-ink-sky); outline-offset: 2px; }
+.la-list { margin: 8px 0 0; padding-left: 1.2rem; line-height: 1.6; font-size: .92rem; color: var(--la-ink); }
+.la-list li { margin-bottom: 4px; }
+.la-refs li { overflow-wrap: anywhere; }
+.la-dl { margin: 8px 0 0; font-size: .92rem; line-height: 1.55; color: var(--la-ink); }
+.la-dl dt { font-weight: 700; margin-top: 10px; }
+.la-dl dd { margin: 2px 0 0; color: var(--la-ink-2); }
+@media (max-width: 640px) {
+  .la-stat .la-v { font-size: 1.1rem; }
+}
+body.ts { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; }
+html[data-theme="dark"] body.ts input, html[data-theme="dark"] body.ts select { color-scheme: dark; }
+.fp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.fp-det { margin: 12px 0; border-top: 1px solid var(--la-soft); padding-top: 10px; }
+.fp-det summary { cursor: pointer; font-weight: 600; color: var(--la-ink); min-height: 28px; }
+.fp-det summary:focus-visible { outline: 3px solid var(--la-ink-sky); outline-offset: 2px; }
+.fp-ticks { border: 0; padding: 0; margin: 10px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 4px 16px; min-width: 0; }
+.fp-tick { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; font-size: .9rem; line-height: 1.4; color: var(--la-ink); cursor: pointer; }
+.fp-tick input { width: 18px; height: 18px; margin: 1px 0 0; flex: none; }
+.la-field input[type="date"] { width: 100%; box-sizing: border-box; }
+.la-field input[aria-invalid="true"] { border: 2px solid var(--la-ink-bad); }
+.fp-chart { margin: 6px 0 0; }
+.fp-row { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 10px; align-items: center; min-height: 30px; }
+.fp-name { font-size: .85rem; color: var(--la-ink); }
+.fp-track { position: relative; height: 30px; border-bottom: 1px solid var(--la-soft); overflow: hidden; }
+.fp-axis { position: relative; height: 20px; margin-left: 120px; font-size: .76rem; color: var(--la-ink-2); overflow: hidden; }
+.fp-axis span { position: absolute; border-left: 1px solid var(--la-line); padding-left: 4px; }
+.fp-wet { position: absolute; top: 0; bottom: 0; background: color-mix(in srgb, var(--la-ink-sky) 20%, transparent); }
+.fp-bar { position: absolute; top: 8px; height: 14px; border-radius: 2px; background: var(--la-ink-2); }
+.fp-bar.fp-main { background: var(--la-ink-good); }
+.fp-lost { position: absolute; top: 3px; height: 24px; width: 2px; background: var(--la-ink-bad); }
+.fp-key { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 10px 0 0; font-size: .8rem; color: var(--la-ink-2); }
+.fp-key span { display: inline-flex; align-items: center; gap: 6px; }
+.fp-key i { width: 14px; height: 12px; border-radius: 2px; flex: none; }
+.fp-k-main { background: var(--la-ink-good); } .fp-k-bar { background: var(--la-ink-2); } .fp-k-wet { background: color-mix(in srgb, var(--la-ink-sky) 20%, transparent); border: 1px solid var(--la-line); box-sizing: border-box; }
+.fp-key i.fp-k-lost { width: 2px; background: var(--la-ink-bad); }
+tr.fp-strong th, tr.fp-strong td { font-weight: 700; border-top: 2px solid var(--la-ink); }
+@media (max-width: 640px) { .fp-row { grid-template-columns: 84px minmax(0, 1fr); } .fp-axis { margin-left: 94px; } }
+@media print { .im-topbar, .tabs, .la-row, .im-footer, .back-link, .fp-det { display: none !important; } body.ts .tab-panel { display: block !important; } }
+body.fp-stale .la-result > :not(.la-verdict):not(h3) { display: none; }
+@media (max-width: 640px) { table.la-table { min-width: 0; font-size: .82rem; } table.la-table th, table.la-table td { padding: 6px 5px; } }
+body.ts .back-link { display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none; }
+body.ts .back-link svg { width: 18px; height: 18px; flex: none; }
+</style>
+
+<style>
+/* Body clears fixed im-topbar (added by site-wide audit fix) */
+body { padding-top: 56px; }
+@media (max-width: 768px) { body { padding-top: 52px; } }
+</style>
+<link rel="icon" type="image/png" href="/assets/images/favicon.png">
+<link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Fieldwork Planner Studio", "description": "Free Studio for planning a household survey in India: count the field days, budget them in rupees, and place them in 2027 around the monsoon and the festivals.", "url": "https://www.impactmojo.in/labs/fieldwork-planner-lab.html", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "inLanguage": "en", "publisher": {"@type": "Organization", "name": "ImpactMojo", "url": "https://www.impactmojo.in"}}</script>
+<link rel="stylesheet" href="/css/tool-shell.css?v=6e4fdae5">
+</head>
+<body class="ts">
+<a href="#main-content" class="im-skip-link">Skip to content</a><style>.im-skip-link{position:absolute;left:-9999px;top:0;background:#0369A1;color:#fff;padding:8px 16px;z-index:100000;border-radius:0 0 6px 0;font:600 .85rem/1.2 Inter,system-ui,sans-serif;text-decoration:none}.im-skip-link:focus{left:0}
+/* This page declares one palette and no dark block: in dark mode the site
+   chrome paints the body #0F172A while these tokens stay. The inks above are
+   right on the light surface and about 3:1 on the dark one, so the dark theme
+   takes the brighter pair. */
+@media (prefers-color-scheme: dark){:root{--im-accent:#38BDF8;--im-accent-hover:#38BDF8;--im-secondary-accent:#A5B4FC;--im-success:#6EE7B7;}}
+[data-theme="dark"],body.dark-mode,html.dark{--im-accent:#38BDF8;--im-accent-hover:#38BDF8;--im-secondary-accent:#A5B4FC;--im-success:#6EE7B7;}
+</style>
+<!-- ImpactMojo Top Bar -->
+<div class="im-topbar" id="imTopbar">
+    <div class="im-topbar-left">
+        <a href="../index.html" class="im-topbar-home">
+            <img src="/assets/images/ImpactMojo%20Logo.png" alt="ImpactMojo" width="24" height="24" style="border-radius:4px;">
+            <span>ImpactMojo</span>
+        </a>
+    </div>
+    <div class="im-topbar-right">
+        <a href="/catalog.html" class="im-browse-btn" title="Browse all content"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Browse</a>
+    
+        <a href="../premium.html" class="im-premium-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            Membership
+        </a>
+        <div class="im-theme-selector" aria-label="Theme selection">
+            <button class="im-theme-btn" data-imtheme="system" title="System theme" aria-label="Use system theme">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </button>
+            <button class="im-theme-btn" data-imtheme="light" title="Light theme" aria-label="Use light theme">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            </button>
+            <button class="im-theme-btn" data-imtheme="dark" title="Dark theme" aria-label="Use dark theme">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
+        </div>
+    </div>
+</div>
+
+    <a id="main-content" tabindex="-1"></a>
+    <div class="container">
+        <a href="/Labs/" class="back-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+            Back to Free Studio
+        </a>
+
+        <div class="header">
+            <h1>Fieldwork Planner Studio</h1>
+            <p>Work out how many days a household survey will take, what it will cost in rupees, and which weeks of 2027 the monsoon and the festivals leave free. The budget and the calendar share one set of inputs, because every extra day in the field is also a day of pay, food and vehicles.</p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Sections">
+            <button class="tab-btn active" role="tab" id="tab-work" aria-controls="panel-work" aria-selected="true" data-tab="work">1. Survey and team</button>
+            <button class="tab-btn" role="tab" id="tab-cal" aria-controls="panel-cal" aria-selected="false" data-tab="cal" tabindex="-1">2. Field calendar</button>
+            <button class="tab-btn" role="tab" id="tab-cost" aria-controls="panel-cost" aria-selected="false" data-tab="cost" tabindex="-1">3. Cost estimate</button>
+            <button class="tab-btn" role="tab" id="tab-src" aria-controls="panel-src" aria-selected="false" data-tab="src" tabindex="-1">4. Method and sources</button>
+        </div>
+
+        <div class="tab-panel active" id="panel-work" role="tabpanel" aria-labelledby="tab-work">
+            <div class="card">
+                <h2 class="section-title">Survey and team</h2>
+                <p class="section-desc">Replace the starting numbers with your own. The one that matters most is interviews per interviewer per day. Take it from your pilot, because nobody can look it up for your questionnaire.</p>
+                <h3 class="la-h3">The sample</h3>
+                <div class="la-grid">
+                    <div class="la-field"><label for="n">Completed interviews</label><input type="number" inputmode="decimal" step="any" min="1" id="n" value="1200" data-fp data-name="Completed interviews" aria-describedby="n-h"><span class="la-hint" id="n-h">Get this from the Sampling Design Studio.</span></div>
+                    <div class="la-field"><label for="sites">Villages or wards</label><input type="number" inputmode="decimal" step="any" min="1" id="sites" value="60" data-fp data-name="Villages or wards" aria-describedby="sites-h"><span class="la-hint" id="sites-h">The clusters your teams will visit.</span></div>
+                    <div class="la-field"><label for="q">Interviews per interviewer per day</label><input type="number" inputmode="decimal" step="any" min="0.5" id="q" value="4" data-fp data-name="Interviews per interviewer per day" aria-describedby="q-h"><span class="la-hint" id="q-h">Completed ones, after refusals and repeat calls.</span></div>
+                    <div class="la-field"><label for="listDays">Days to list each site</label><input type="number" inputmode="decimal" step="any" min="0" id="listDays" value="0.5" data-fp data-name="Days to list each site" aria-describedby="listDays-h"><span class="la-hint" id="listDays-h">Mapping and listing by the whole team.</span></div>
+                    <div class="la-field"><label for="moveDays">Days to move between sites</label><input type="number" inputmode="decimal" step="any" min="0" id="moveDays" value="0.5" data-fp data-name="Days to move between sites" aria-describedby="moveDays-h"><span class="la-hint" id="moveDays-h">Include permission from the panchayat or ward office.</span></div>
+                </div>
+                <h3 class="la-h3">The team</h3>
+                <div class="la-grid">
+                    <div class="la-field"><label for="teams">Teams</label><input type="number" inputmode="decimal" step="any" min="1" id="teams" value="3" data-fp data-name="Teams" aria-describedby="teams-h"><span class="la-hint" id="teams-h">Each with one supervisor.</span></div>
+                    <div class="la-field"><label for="perTeam">Interviewers per team</label><input type="number" inputmode="decimal" step="any" min="1" id="perTeam" value="4" data-fp data-name="Interviewers per team" aria-describedby="perTeam-h"><span class="la-hint" id="perTeam-h">LASI Wave 2 used four, two women and two men.</span></div>
+                    <div class="la-field"><label for="buffer">Extra days for repeat visits and delays, %</label><input type="number" inputmode="decimal" step="any" min="0" id="buffer" value="10" data-fp data-name="Extra days for repeat visits and delays, %" aria-describedby="buffer-h"><span class="la-hint" id="buffer-h">Illness, locked houses, rain, vehicle trouble.</span></div>
+                    <div class="la-field"><label for="spare">Extra people trained, %</label><input type="number" inputmode="decimal" step="any" min="0" id="spare" value="15" data-fp data-name="Extra people trained, %" aria-describedby="spare-h"><span class="la-hint" id="spare-h">LASI Wave 2 asked agencies for 15%.</span></div>
+                </div>
+                <h3 class="la-h3">Before and after fieldwork</h3>
+                <div class="la-grid">
+                    <div class="la-field"><label for="prepWeeks">Preparation, weeks</label><input type="number" inputmode="decimal" step="any" min="0" id="prepWeeks" value="8" data-fp data-name="Preparation, weeks" aria-describedby="prepWeeks-h"><span class="la-hint" id="prepWeeks-h">Questionnaire, translation, ethics review, permissions.</span></div>
+                    <div class="la-field"><label for="trainDays">Training, working days</label><input type="number" inputmode="decimal" step="any" min="0" id="trainDays" value="6" data-fp data-name="Training, working days" aria-describedby="trainDays-h"><span class="la-hint" id="trainDays-h">LASI Wave 2, a long health survey, asked for 30 days.</span></div>
+                    <div class="la-field"><label for="pilotDays">Pilot, working days</label><input type="number" inputmode="decimal" step="any" min="0" id="pilotDays" value="2" data-fp data-name="Pilot, working days"></div>
+                    <div class="la-field"><label for="fixDays">Corrections after the pilot, working days</label><input type="number" inputmode="decimal" step="any" min="0" id="fixDays" value="5" data-fp data-name="Corrections after the pilot, working days"></div>
+                    <div class="la-field"><label for="cleanWeeks">Data cleaning, weeks</label><input type="number" inputmode="decimal" step="any" min="0" id="cleanWeeks" value="4" data-fp data-name="Data cleaning, weeks"></div>
+                    <div class="la-field"><label for="week">Working week</label><select id="week"><option value="6">6 days, Sunday off</option><option value="5">5 days, weekend off</option><option value="7">7 days</option></select></div>
+                </div>
+                <div class="la-row"><button type="button" class="la-btn" id="reset">Start again</button></div>
+                <p class="la-msg" id="msg" role="alert" hidden></p>
+                <div class="la-result" aria-live="polite"><h3>What this means in the field</h3><div class="la-stat" id="out-work"></div><p class="la-note" id="work-note"></p></div>
+            </div>
+        </div>
+
+        <div class="tab-panel" id="panel-cal" role="tabpanel" aria-labelledby="tab-cal">
+            <div class="card">
+                <h2 class="section-title">Field calendar</h2>
+                <p class="section-desc">Choose when preparation starts and the weather station nearest your sites. The planner places each phase on working days and skips the festivals you tick.</p>
+                <div class="la-grid">
+                    <div class="la-field"><label for="start">Preparation starts</label><input type="date" id="start" value="2027-01-04" min="2026-12-01" max="2028-12-31"></div>
+                    <div class="la-field"><label for="station">Nearest weather station</label><select id="station"></select></div>
+                    <div class="la-field"><label for="pad">Days lost on each side of a main festival</label><input type="number" inputmode="decimal" step="any" min="0" id="pad" value="1" data-fp data-name="Days lost on each side of a main festival" aria-describedby="pad-h"><span class="la-hint" id="pad-h">Applies to those marked &quot;main&quot; below.</span></div>
+                </div>
+                <details class="fp-det"><summary>Festivals and holidays in 2027 (<span id="tick-n"></span> ticked)</summary>
+                    <p class="la-note">Central government holidays start ticked, along with some that are widely kept in the state you choose. Untick those that will not stop work where you are. The four Muslim festivals move with the sighting of the moon.</p>
+                    <fieldset class="fp-ticks" id="ticks"><legend class="fp-sr">Festivals and holidays to skip</legend></fieldset>
+                </details>
+                <details class="fp-det"><summary>Add dates of your own</summary>
+                    <p class="la-note">Harvest and sowing, school examinations, a local mela, or polling days once they are announced.</p>
+                    <div class="la-grid">
+                        <div class="la-field"><label for="own1a">First period, from</label><input type="date" id="own1a"></div><div class="la-field"><label for="own1b">First period, to</label><input type="date" id="own1b"></div>
+                        <div class="la-field"><label for="own2a">Second period, from</label><input type="date" id="own2a"></div><div class="la-field"><label for="own2b">Second period, to</label><input type="date" id="own2b"></div>
+                    </div>
+                </details>
+                <div class="la-result"><h3>Your calendar</h3>
+                    <div id="chart"></div>
+                    <div class="la-verdict" id="cal-verdict" aria-live="polite"></div>
+                    <div class="la-scroll" tabindex="0" role="region" aria-label="Phase dates"><table class="la-table" id="phase-table"></table></div>
+                    <h3 class="la-h3">If you started in another month</h3>
+                    <p class="la-note">The same survey, with preparation starting on the first of each month. Compare the last two columns before you fix a date.</p>
+                    <div class="la-scroll" tabindex="0" role="region" aria-label="Start months compared"><table class="la-table" id="month-table"></table></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-panel" id="panel-cost" role="tabpanel" aria-labelledby="tab-cost">
+            <div class="card">
+                <h2 class="section-title">Cost estimate</h2>
+                <p class="section-desc">Pay and the daily allowance start at the minimum the International Institute for Population Sciences set for agencies in its 2024-25 ageing survey. We found no published rate we could stand behind for the other lines, so they start empty. Get quotes and fill them in.</p>
+                <h3 class="la-h3">People</h3>
+                <div class="la-grid">
+                    <div class="la-field"><label for="pay">Interviewer pay, Rs a month</label><input type="number" inputmode="decimal" step="any" min="0" id="pay" value="21000" data-fp data-name="Interviewer pay, Rs a month" aria-describedby="pay-h"><span class="la-hint" id="pay-h">LASI Wave 2 minimum, 2024-25.</span></div>
+                    <div class="la-field"><label for="supPct">Extra for supervisors, %</label><input type="number" inputmode="decimal" step="any" min="0" id="supPct" value="10" data-fp data-name="Extra for supervisors, %" aria-describedby="supPct-h"><span class="la-hint" id="supPct-h">LASI Wave 2 rule.</span></div>
+                    <div class="la-field"><label for="da">Daily allowance, Rs a person a day</label><input type="number" inputmode="decimal" step="any" min="0" id="da" value="400" data-fp data-name="Daily allowance, Rs a person a day" aria-describedby="da-h"><span class="la-hint" id="da-h">LASI Wave 2 minimum, 2024-25.</span></div>
+                    <div class="la-field"><label for="minwage">Minimum wage in your state, Rs a day</label><input type="number" inputmode="decimal" step="any" min="0" id="minwage" value="" data-fp data-name="Minimum wage in your state, Rs a day" aria-describedby="minwage-h"><span class="la-hint" id="minwage-h">Optional. Used only to check the pay above.</span></div>
+                    <div class="la-field"><label for="coord">Field coordinator, Rs a month</label><input type="number" inputmode="decimal" step="any" min="0" id="coord" value="" data-fp data-name="Field coordinator, Rs a month" aria-describedby="coord-h"><span class="la-hint" id="coord-h">Paid from preparation to the end of cleaning.</span></div>
+                </div>
+                <h3 class="la-h3">Running costs</h3>
+                <div class="la-grid">
+                    <div class="la-field"><label for="lodging">Lodging, Rs a person a night</label><input type="number" inputmode="decimal" step="any" min="0" id="lodging" value="" data-fp data-name="Lodging, Rs a person a night"></div>
+                    <div class="la-field"><label for="vehicle">Vehicle, Rs a team a day</label><input type="number" inputmode="decimal" step="any" min="0" id="vehicle" value="" data-fp data-name="Vehicle, Rs a team a day" aria-describedby="vehicle-h"><span class="la-hint" id="vehicle-h">Hire, fuel and driver.</span></div>
+                    <div class="la-field"><label for="venue">Training venue and food, Rs a person a day</label><input type="number" inputmode="decimal" step="any" min="0" id="venue" value="" data-fp data-name="Training venue and food, Rs a person a day"></div>
+                    <div class="la-field"><label for="device">Tablet or phone, Rs each</label><input type="number" inputmode="decimal" step="any" min="0" id="device" value="" data-fp data-name="Tablet or phone, Rs each" aria-describedby="device-h"><span class="la-hint" id="device-h">To buy or rent for the whole survey.</span></div>
+                    <div class="la-field"><label for="incentive">Payment to each respondent, Rs</label><input type="number" inputmode="decimal" step="any" min="0" id="incentive" value="" data-fp data-name="Payment to each respondent, Rs" aria-describedby="incentive-h"><span class="la-hint" id="incentive-h">Enter 0 if you will not pay.</span></div>
+                    <div class="la-field"><label for="backPct">Interviews back-checked, %</label><input type="number" inputmode="decimal" step="any" min="0" id="backPct" value="10" data-fp data-name="Interviews back-checked, %"></div>
+                    <div class="la-field"><label for="backCost">Cost of one back-check, Rs</label><input type="number" inputmode="decimal" step="any" min="0" id="backCost" value="" data-fp data-name="Cost of one back-check, Rs"></div>
+                    <div class="la-field"><label for="lump">Fixed costs, Rs</label><input type="number" inputmode="decimal" step="any" min="0" id="lump" value="" data-fp data-name="Fixed costs, Rs" aria-describedby="lump-h"><span class="la-hint" id="lump-h">Translation, printing, ethics review, software.</span></div>
+                </div>
+                <h3 class="la-h3">Added on top</h3>
+                <div class="la-grid">
+                    <div class="la-field"><label for="overhead">Overhead, %</label><input type="number" inputmode="decimal" step="any" min="0" id="overhead" value="0" data-fp data-name="Overhead, %"></div>
+                    <div class="la-field"><label for="contingency">Contingency, %</label><input type="number" inputmode="decimal" step="any" min="0" id="contingency" value="0" data-fp data-name="Contingency, %" aria-describedby="contingency-h"><span class="la-hint" id="contingency-h">On costs and overhead.</span></div>
+                    <div class="la-field"><label for="tax">GST, %</label><input type="number" inputmode="decimal" step="any" min="0" id="tax" value="0" data-fp data-name="GST, %" aria-describedby="tax-h"><span class="la-hint" id="tax-h">If an agency will invoice you, ask what rate it charges.</span></div>
+                </div>
+                <div class="la-result"><h3>Your estimate</h3>
+                    <div class="la-stat" id="out-cost" aria-live="polite"></div>
+                    <div class="la-verdict" id="cost-verdict"></div>
+                    <div class="la-scroll" tabindex="0" role="region" aria-label="Budget by line"><table class="la-table" id="cost-table"></table></div>
+                    <h3 class="la-h3">What would change the total</h3>
+                    <div class="la-scroll" tabindex="0" role="region" aria-label="What would change the total"><table class="la-table" id="what-table"></table></div>
+                    <div class="la-row"><button type="button" class="la-btn la-primary" id="csv">Download budget and calendar (CSV)</button><button type="button" class="la-btn" id="print">Print</button></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-panel" id="panel-src" role="tabpanel" aria-labelledby="tab-src">
+            <div class="card">
+                <h2 class="section-title">Method and sources</h2>
+                <h3 class="la-h3">How the days are counted</h3>
+                <ul class="la-list">
+                    <li>Interviews are spread evenly over the sites. The interview days at a site are the interviews there, divided by what a team completes in a day, rounded up to half a day. Listing and moving are added.</li>
+                    <li>Sites are shared equally between teams, and the team with most sites sets the length of fieldwork. The extra days for repeat visits are added to that.</li>
+                    <li>Training, pilot, corrections and fieldwork use working days only. Preparation and data cleaning run in calendar weeks.</li>
+                </ul>
+                <h3 class="la-h3">How the money is counted</h3>
+                <ul class="la-list">
+                    <li>Interviewers and supervisors are paid by the month from the first day of training to the last day of fieldwork, so weekly holidays and festivals are paid. The extra people trained are paid for the training only.</li>
+                    <li>The daily allowance covers every calendar day of training, pilot and fieldwork. Lodging covers the pilot and fieldwork. Neither is charged while the questionnaire is corrected after the pilot.</li>
+                    <li>Contingency is taken on costs and overhead. GST is taken on everything.</li>
+                    <li>Provident fund, insurance and other statutory costs are not included. Add them to the pay or to the fixed costs.</li>
+                </ul>
+                <h3 class="la-h3">Where the starting figures come from</h3>
+                <ul class="la-list la-refs">
+                    <li>Pay of Rs 21,000 a month, a daily allowance of Rs 400, 10% more for supervisors, 15% extra recruits, 30 days of training and the team of four interviewers: International Institute for Population Sciences, <a href="https://www.iipsindia.ac.in/sites/default/files/LASI_Wave2_Field_Agency_RFP_Group_2.pdf" rel="noopener noreferrer" target="_blank">request for proposals, LASI Wave 2, Group 2 states, 2024-25</a>, sections 2.3 and 2.6. LASI teams also had a health investigator, who is left out here. The rates are two years old and are minimums.</li>
+                    <li>Festival dates: Department of Personnel and Training, <a href="https://dopt.gov.in/static/uploads/2026/08/2ffd159748162a48c025f7e6ca5807d5.pdf" rel="noopener noreferrer" target="_blank">holidays in central government offices, 2027</a>, Annexures I and II. State governments publish their own lists, and local practice differs from both.</li>
+                    <li>Monsoon dates: India Meteorological Department, new normal dates of onset (1961 to 2019) and withdrawal (1971 to 2019) for selected stations, issued in 2020. The method is in <a href="https://mausamjournal.imd.gov.in/index.php/MAUSAM/article/view/33" rel="noopener noreferrer" target="_blank">Pai and others, Mausam, 2020</a>. These are averages, and the monsoon of any one year can come or go weeks away from them.</li>
+                    <li>At Chennai, Thiruvananthapuram, Udupi, Ongole and Machilipatnam the southwest monsoon gives way to the northeast monsoon, so the planner treats October to December as wet there too.</li>
+                </ul>
+                <p class="la-note">All other starting numbers are placeholders to get you going and carry no authority. The Studio holds festival dates for 2027 only and warns you when a plan runs outside that year. What you type stays in this browser.</p>
+                <p class="la-note">Next: size the sample in the <a href="/Labs/sampling-design-lab.html">Sampling Design Studio</a>.</p>
+            </div>
+        </div>
+    </div>
+
+<script>
+/*FP-CORE-START*/
+var FP = (function () {
+  'use strict';
+  var DAY = 86400000, MONTH = 365 / 12;
+  /* DoPT office memorandum on holidays in 2027, Annexures I and II. m = main festival, s = states where it is ticked by default. g = Annexure I. */
+  var HOLIDAYS = [
+    ['2027-01-14','Makar Sankranti, Magha Bihu',0,0,['Assam','Gujarat','Karnataka','Andhra Pradesh','Telangana']],
+    ['2027-01-15','Pongal, Guru Gobind Singh\'s birthday',0,1,['Tamil Nadu','Punjab']],
+    ['2027-01-26','Republic Day',1,0],
+    ['2027-02-11','Basant Panchami',0,0,['West Bengal']],
+    ['2027-03-06','Maha Shivratri',0,0],
+    ['2027-03-10','Id-ul-Fitr',1,1],
+    ['2027-03-23','Holi',1,1],
+    ['2027-03-26','Good Friday',1,0],
+    ['2027-04-07','Ugadi, Gudi Padava',0,0,['Karnataka','Andhra Pradesh','Telangana','Maharashtra','Goa']],
+    ['2027-04-14','Vaisakhi, Vishu, Tamil New Year',0,0,['Punjab','Haryana','Kerala','Tamil Nadu']],
+    ['2027-04-15','Ram Navami; Bahag Bihu, Bengali New Year',1,0],
+    ['2027-04-19','Mahavir Jayanti',1,0],
+    ['2027-05-17','Id-ul-Zuha (Bakrid)',1,1],
+    ['2027-05-20','Buddha Purnima',1,0],
+    ['2027-06-16','Muharram',1,0],
+    ['2027-07-05','Rath Yatra',0,1,['Odisha']],
+    ['2027-08-15','Independence Day; Id-e-Milad',1,0],
+    ['2027-08-17','Raksha Bandhan',0,0],
+    ['2027-08-25','Janmashtami',1,0],
+    ['2027-09-04','Ganesh Chaturthi',0,1,['Maharashtra','Goa','Karnataka','Andhra Pradesh','Telangana']],
+    ['2027-09-12','Onam',0,1,['Kerala']],
+    ['2027-10-02','Gandhi Jayanti',1,0],
+    ['2027-10-06','Durga Puja: Saptami',0,0,['West Bengal','Tripura','Assam','Odisha']],
+    ['2027-10-07','Durga Puja: Mahashtami',0,0,['West Bengal','Tripura','Assam','Odisha','Bihar','Jharkhand']],
+    ['2027-10-08','Durga Puja: Mahanavami',0,0,['West Bengal','Tripura','Assam','Odisha','Bihar','Jharkhand']],
+    ['2027-10-09','Dussehra (Vijaya Dashami)',1,1],
+    ['2027-10-18','Karva Chauth',0,0],
+    ['2027-10-28','Naraka Chaturdashi',0,0,['Tamil Nadu','Karnataka']],
+    ['2027-10-29','Diwali',1,1],
+    ['2027-10-30','Govardhan Puja',0,0],
+    ['2027-10-31','Bhai Duj',0,0],
+    ['2027-11-04','Chhath Puja',0,1,['Bihar','Jharkhand']],
+    ['2027-11-14','Guru Nanak\'s birthday',1,0],
+    ['2027-12-25','Christmas Day',1,0]
+  ];
+  /* IMD, new normal dates of the southwest monsoon: onset 1961-2019, withdrawal 1971-2019 (month-day). '' = the southwest monsoon gives way to the northeast monsoon there. */
+  var STATIONS = [
+    ['Andhra Pradesh','Machilipatnam','06-13',''],['Andhra Pradesh','Ongole','06-08',''],['Andhra Pradesh','Visakhapatnam','06-11','10-14'],
+    ['Arunachal Pradesh','Itanagar','06-05','10-14'],
+    ['Assam','Dibrugarh','06-04','10-14'],['Assam','Guwahati','06-04','10-14'],['Assam','Tezpur','06-05','10-14'],
+    ['Bihar','Chhapra','06-18','10-06'],['Bihar','Gaya','06-16','10-08'],
+    ['Chandigarh','Chandigarh','06-26','09-22'],
+    ['Chhattisgarh','Bilaspur','06-16','10-07'],['Chhattisgarh','Jagdalpur','06-13','10-13'],['Chhattisgarh','Raipur','06-16','10-09'],
+    ['Delhi','New Delhi','06-27','09-25'],
+    ['Goa','Panaji','06-07','10-14'],
+    ['Gujarat','Ahmedabad','06-21','09-30'],['Gujarat','Bhuj','06-30','09-26'],['Gujarat','Surat','06-19','10-02'],['Gujarat','Surendranagar','06-26','09-27'],
+    ['Haryana','Bhiwani','07-03','09-21'],['Haryana','Sonipat','06-30','09-23'],
+    ['Himachal Pradesh','Shimla','06-24','09-24'],
+    ['Jammu and Kashmir','Jammu','06-28','09-21'],
+    ['Jharkhand','Jamshedpur','06-14','10-10'],
+    ['Karnataka','Gangavathi','06-06','10-15'],['Karnataka','Udupi','06-04',''],
+    ['Kerala','Thiruvananthapuram','06-01',''],
+    ['Ladakh','Ladakh','06-23','09-23'],
+    ['Madhya Pradesh','Bhopal','06-22','09-30'],['Madhya Pradesh','Khandwa','06-20','10-03'],
+    ['Maharashtra','Ahmednagar','06-12','10-08'],['Maharashtra','Jalgaon','06-18','10-06'],['Maharashtra','Kolhapur','06-09','10-11'],['Maharashtra','Mumbai','06-11','10-08'],['Maharashtra','Nagpur','06-15','10-06'],['Maharashtra','Pune','06-10','10-11'],['Maharashtra','Satara','06-10','10-09'],
+    ['Manipur','Imphal','06-05','10-15'],['Meghalaya','Shillong','06-05','10-14'],['Mizoram','Aizawl','06-05','10-14'],['Nagaland','Dimapur','06-04','10-14'],
+    ['Odisha','Cuttack','06-12','10-12'],['Odisha','Puri','06-13','10-12'],
+    ['Punjab','Jalandhar','06-28','09-21'],
+    ['Rajasthan','Ajmer','07-01','09-21'],['Rajasthan','Bikaner','07-05','09-17'],['Rajasthan','Churu','07-04','09-19'],['Rajasthan','Dholpur','06-28','09-29'],['Rajasthan','Jaipur','07-01','09-22'],['Rajasthan','Jaisalmer','07-08','09-17'],
+    ['Sikkim','Gangtok','06-10','10-09'],
+    ['Tamil Nadu','Chennai','06-04',''],
+    ['Telangana','Hyderabad','06-08','10-14'],
+    ['Tripura','Agartala','06-04','10-14'],
+    ['Uttar Pradesh','Azamgarh','06-20','10-04'],['Uttar Pradesh','Lucknow','06-23','10-03'],['Uttar Pradesh','Varanasi','06-20','10-05'],
+    ['Uttarakhand','Pithoragarh','06-20','09-28'],
+    ['West Bengal','Jalpaiguri','06-07','10-12'],['West Bengal','Kolkata','06-11','10-12'],['West Bengal','Siliguri','06-08','10-12']
+  ];
+  function toDay(iso) { var p = String(iso).split('-'); return Math.round(Date.UTC(+p[0], +p[1] - 1, +p[2]) / DAY); }
+  function toIso(d) { return new Date(d * DAY).toISOString().slice(0, 10); }
+  function dow(d) { return (((d + 4) % 7) + 7) % 7; } /* 0 = Sunday; day 0 was a Thursday */
+  function weekOff(d, week) { var w = dow(d); return week <= 5 ? (w === 0 || w === 6) : week === 6 ? w === 0 : false; }
+  function monsoonOn(d, st) {
+    if (!st) return false;
+    var md = toIso(d).slice(5);
+    return md >= st[2] && md <= (st[3] || '12-31');
+  }
+  /* Whole site visits: a team finishes a site before it moves. Interview days at a site round up to half a day. */
+  function effort(i) {
+    var perSite = i.n / i.sites;
+    var interviewDays = Math.ceil(perSite / (i.perTeam * i.q) * 2 - 1e-9) / 2;
+    var siteDays = interviewDays + i.listDays + i.moveDays;
+    var sitesPerTeam = Math.ceil(i.sites / i.teams);
+    var base = Math.ceil(sitesPerTeam * siteDays - 1e-9);
+    return { perSite: perSite, siteDays: siteDays, sitesPerTeam: sitesPerTeam, baseDays: base, fieldDays: Math.ceil(base * (1 + i.buffer / 100) - 1e-9) };
+  }
+  function schedule(i, fieldDays) {
+    var blocked = i.blocked || {}, d = i.start, phases = [], lost = 0;
+    function cal(key, days) { if (days > 0) { phases.push({ key: key, from: d, to: d + days - 1, work: days, days: null }); d += days; } }
+    function work(key, n) {
+      if (!(n > 0)) return;
+      var list = [], from = null, guard = 0, lostHere = [];
+      while (list.length < n && guard++ < 4000) {
+        if (!weekOff(d, i.week)) {
+          if (blocked[d]) { if (from !== null) lostHere.push(d); }
+          else { if (from === null) from = d; list.push(d); }
+        }
+        d++;
+      }
+      lost += lostHere.length;
+      phases.push({ key: key, from: from, to: list[list.length - 1], work: n, days: list, lost: lostHere });
+    }
+    cal('prep', Math.round(i.prepWeeks * 7));
+    work('train', i.trainDays); work('pilot', i.pilotDays); work('fix', i.fixDays); work('field', fieldDays);
+    cal('clean', Math.round(i.cleanWeeks * 7));
+    var by = {}; phases.forEach(function (p) { by[p.key] = p; });
+    return { phases: phases, by: by, start: i.start, end: d - 1, lost: lost };
+  }
+  var LINES = [['pay', 'Interviewer pay'], ['sup', 'Supervisor pay'], ['da', 'Daily allowance'], ['lodging', 'Lodging'], ['vehicle', 'Vehicles'], ['venue', 'Training venue and food'],
+    ['device', 'Tablets or phones'], ['incentive', 'Payment to respondents'], ['back', 'Back-checks'], ['coord', 'Field coordinator'], ['lump', 'Translation, printing, ethics review and other fixed costs']];
+  function cost(i, sched) {
+    function has(v) { return typeof v === 'number' && isFinite(v); }
+    var N = i.teams * i.perTeam, S = i.teams, recruits = Math.ceil(N * (1 + i.spare / 100) - 1e-9), extra = recruits - N;
+    var tr = sched.by.train, fl = sched.by.field, first = (tr || sched.by.pilot || sched.by.fix || fl).from;
+    var span = fl.to - first + 1, trainSpan = tr ? tr.to - tr.from + 1 : 0;
+    var awayFrom = (sched.by.pilot || fl).from, nights = fl.to - awayFrom + 1;
+    if (sched.by.fix && sched.by.pilot) nights -= (fl.from - sched.by.pilot.to - 1); /* the team goes home while the questionnaire is corrected */
+    var daDays = trainSpan + nights;
+    var out = {}, m = {};
+    m.pay = has(i.pay) ? i.pay * (N * span + extra * trainSpan) / MONTH : null;
+    m.sup = has(i.pay) ? i.pay * (1 + i.supPct / 100) * S * span / MONTH : null;
+    m.da = has(i.da) ? i.da * ((N + S) * daDays + extra * trainSpan) : null;
+    m.lodging = has(i.lodging) ? i.lodging * (N + S) * nights : null;
+    m.vehicle = has(i.vehicle) ? i.vehicle * S * ((i.pilotDays || 0) + fl.work) : null;
+    m.venue = has(i.venue) ? i.venue * (recruits + S) * (i.trainDays || 0) : null;
+    m.device = has(i.device) ? i.device * (N + S) : null;
+    m.incentive = has(i.incentive) ? i.incentive * i.n : null;
+    m.back = has(i.backCost) ? i.backCost * Math.ceil(i.n * i.backPct / 100 - 1e-9) : null;
+    m.coord = has(i.coord) ? i.coord * (sched.end - sched.start + 1) / MONTH : null;
+    m.lump = has(i.lump) ? i.lump : null;
+    var sub = 0, missing = [];
+    LINES.forEach(function (l) { if (m[l[0]] === null) missing.push(l[1]); else sub += m[l[0]]; });
+    out.lines = m; out.missing = missing; out.subtotal = sub;
+    out.overhead = sub * (i.overhead || 0) / 100;
+    out.contingency = (sub + out.overhead) * (i.contingency || 0) / 100;
+    out.tax = (sub + out.overhead + out.contingency) * (i.tax || 0) / 100;
+    out.total = sub + out.overhead + out.contingency + out.tax;
+    out.per = out.total / i.n;
+    out.people = { interviewers: N, supervisors: S, recruits: recruits, span: span, nights: nights, trainSpan: trainSpan, daDays: daDays };
+    return out;
+  }
+  function plan(i) {
+    var e = effort(i), s = schedule(i, e.fieldDays), wet = 0;
+    s.by.field.days.forEach(function (d) { if (monsoonOn(d, i.station)) wet++; });
+    return { effort: e, sched: s, cost: cost(i, s), wetDays: wet };
+  }
+  function blockedSet(ticks, pad, ranges) {
+    var b = {};
+    ticks.forEach(function (h) { var d = toDay(h[0]), p = h[3] ? pad : 0; for (var k = -p; k <= p; k++) b[d + k] = h[1]; });
+    (ranges || []).forEach(function (r) { for (var d = r[0]; d <= r[1] && d - r[0] < 400; d++) b[d] = r[2] || 'Your own dates'; });
+    return b;
+  }
+  return { HOLIDAYS: HOLIDAYS, STATIONS: STATIONS, LINES: LINES, toDay: toDay, toIso: toIso, dow: dow, weekOff: weekOff, monsoonOn: monsoonOn, effort: effort, schedule: schedule, cost: cost, plan: plan, blockedSet: blockedSet };
+})();
+/*FP-CORE-END*/
+</script>
+<script>
+(function () {
+  'use strict';
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined && text !== null) e.textContent = text; return e; }
+  var KEY = 'im-fieldwork-planner-v1';
+  var NUM = Array.prototype.map.call(document.querySelectorAll('[data-fp]'), function (x) { return x.id; });
+  var NAMES = { prep: 'Preparation', train: 'Training', pilot: 'Pilot', fix: 'Corrections', field: 'Fieldwork', clean: 'Data cleaning' };
+  var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function nice(d, year) { var p = FP.toIso(d).split('-'); return +p[2] + ' ' + MON[+p[1] - 1] + (year === false ? '' : ' ' + p[0]); }
+  function rs(x) { return 'Rs\u00a0' + Math.round(x).toLocaleString('en-IN'); }
+  function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
+  function val(id) { var t = $(id).value.trim(); if (t === '') return null; var v = Number(t); return isFinite(v) ? v : NaN; }
+
+  /* festivals and stations */
+  FP.HOLIDAYS.forEach(function (h, k) {
+    var l = el('label', 'fp-tick'), c = document.createElement('input');
+    c.type = 'checkbox'; c.id = 'h' + k; l.appendChild(c);
+    l.appendChild(el('span', '', nice(FP.toDay(h[0]), false) + ': ' + h[1] + (h[3] ? ' (main)' : '')));
+    $('ticks').appendChild(l);
+  });
+  var groups = {};
+  FP.STATIONS.forEach(function (s, k) {
+    var g = groups[s[0]]; if (!g) { g = groups[s[0]] = document.createElement('optgroup'); g.label = s[0]; $('station').appendChild(g); }
+    var o = el('option', '', s[1] + ', ' + s[0]); o.value = s[1]; g.appendChild(o); if (s[1] === 'Gaya') o.selected = true;
+  });
+  function station() { return FP.STATIONS.filter(function (s) { return s[1] === $('station').value; })[0]; }
+  function tickDefaults() { var st = station()[0]; FP.HOLIDAYS.forEach(function (h, k) { $('h' + k).checked = !!h[2] || (h[4] || []).indexOf(st) >= 0; }); }
+
+  function read() {
+    var i = { bad: null }, whole = { n: 1, sites: 1, teams: 1, perTeam: 1, trainDays: 1, pilotDays: 1, fixDays: 1, pad: 1 }, canBlank = {};
+    ['minwage', 'coord', 'lodging', 'vehicle', 'venue', 'device', 'incentive', 'backCost', 'lump', 'pay', 'da'].forEach(function (k) { canBlank[k] = 1; });
+    var hi = { n: 200000, sites: 5000, q: 40, listDays: 30, moveDays: 30, teams: 500, perTeam: 50, buffer: 200, spare: 200, prepWeeks: 104, trainDays: 90, pilotDays: 60, fixDays: 90, cleanWeeks: 104, pad: 7, supPct: 300, backPct: 100, overhead: 100, contingency: 100, tax: 50 };
+    NUM.forEach(function (id) {
+      var v = val(id), x = $(id), lo = +x.min, wrong = (v === null && !canBlank[id]) || (v !== null && (isNaN(v) || v < lo || v > (hi[id] || 1e8) || (whole[id] && v % 1)));
+      x.setAttribute('aria-invalid', wrong ? 'true' : 'false');
+      if (wrong && !i.bad) i.bad = x.getAttribute('data-name') + ' needs ' + (whole[id] ? 'a whole number' : 'a number') + ' from ' + lo + ' to ' + (hi[id] || 1e8).toLocaleString('en-IN') + '.';
+      i[id] = v;
+    });
+    i.week = +$('week').value; i.station = station();
+    if (!i.bad && i.sites > i.n) i.bad = 'There are more sites than interviews. Check the two numbers.';
+    if (!i.bad && i.teams > i.sites) i.bad = 'There are more teams than sites, so some teams would have nothing to do.';
+    if (!/^\d{4}-\d\d-\d\d$/.test($('start').value)) i.bad = i.bad || 'Choose a date for preparation to start.';
+    else { i.start = FP.toDay($('start').value); if (i.start < FP.toDay('2026-01-01') || i.start > FP.toDay('2029-12-31')) i.bad = i.bad || 'Choose a start date between 2026 and 2029.'; }
+    var ranges = [];
+    [['own1a', 'own1b'], ['own2a', 'own2b']].forEach(function (r) {
+      var a = $(r[0]).value, b = $(r[1]).value; if (!a) return;
+      var x = FP.toDay(a), y = FP.toDay(b || a); if (y < x) i.bad = i.bad || 'One of your own periods ends before it starts.'; else ranges.push([x, y, 'Your own dates']);
+    });
+    i.blocked = FP.blockedSet(FP.HOLIDAYS.filter(function (h, k) { return $('h' + k).checked; }), i.pad || 0, ranges);
+    if (!i.bad && FP.effort(i).fieldDays > 1000) i.bad = 'That is more than 1,000 days of fieldwork. Add teams or check the inputs.';
+    return i;
+  }
+  function copy(i, o) { var r = {}, k; for (k in i) r[k] = i[k]; for (k in o) r[k] = o[k]; return r; }
+  function tiles(host, rows) { host.textContent = ''; rows.forEach(function (r) { var d = el('div'); d.appendChild(el('span', 'la-k', r[0])); d.appendChild(el('span', 'la-v', r[1])); if (r[2]) d.appendChild(el('span', 'la-h', r[2])); host.appendChild(d); }); }
+  function table(host, caption, head, rows) {
+    host.textContent = ''; host.appendChild(el('caption', '', caption));
+    var h = el('thead'), tr = el('tr'); head.forEach(function (x) { var th = el('th', '', x); th.scope = 'col'; tr.appendChild(th); }); h.appendChild(tr); host.appendChild(h);
+    var b = el('tbody'); rows.forEach(function (r) { var t = el('tr', r.strong ? 'fp-strong' : ''); r.forEach(function (x, k) { var c = el(k ? 'td' : 'th', '', x); if (!k) c.scope = 'row'; t.appendChild(c); }); b.appendChild(t); }); host.appendChild(b);
+  }
+  function paras(host, list, cls) { host.className = 'la-verdict' + (cls ? ' ' + cls : ''); host.textContent = ''; list.forEach(function (t) { host.appendChild(el('p', '', t)); }); }
+  function outside(s) { return s.start < FP.toDay('2027-01-01') || s.end > FP.toDay('2027-12-31'); }
+
+  function chart(p, i) {
+    var host = $('chart'); host.textContent = '';
+    var a = FP.toIso(p.sched.start).slice(0, 8) + '01', from = FP.toDay(a), e = FP.toIso(p.sched.end).split('-');
+    var to = Math.round(Date.UTC(+e[0], +e[1], 1) / 86400000), span = to - from;
+    function pos(d) { return (d - from) / span * 100; }
+    var fig = el('div', 'fp-chart'); fig.setAttribute('role', 'img');
+    fig.setAttribute('aria-label', 'Bars for each phase against the months, with the monsoon shaded. The dates are in the table below.');
+    var axis = el('div', 'fp-axis'), d = from, months = []; while (d < to) { months.push(d); var q = FP.toIso(d).split('-'); d = Math.round(Date.UTC(+q[0], +q[1], 1) / 86400000); }
+    var step = Math.ceil(months.length / 7);
+    months.forEach(function (m, k) { if (k % step) return; var s = el('span', '', MON[+FP.toIso(m).slice(5, 7) - 1]); s.style.left = pos(m) + '%'; axis.appendChild(s); });
+    p.sched.phases.forEach(function (ph) {
+      var row = el('div', 'fp-row'), track = el('div', 'fp-track'); row.appendChild(el('span', 'fp-name', NAMES[ph.key]));
+      var run = null; for (var x = from; x <= to; x++) { var w = x < to && FP.monsoonOn(x, i.station); if (w && run === null) run = x; if (!w && run !== null) { var wet = el('span', 'fp-wet'); wet.style.left = pos(run) + '%'; wet.style.width = (pos(x) - pos(run)) + '%'; track.appendChild(wet); run = null; } }
+      var bar = el('span', 'fp-bar' + (ph.key === 'field' ? ' fp-main' : '')); bar.style.left = pos(ph.from) + '%'; bar.style.width = Math.max(.8, pos(ph.to + 1) - pos(ph.from)) + '%'; track.appendChild(bar);
+      (ph.lost || []).forEach(function (l) { var t = el('span', 'fp-lost'); t.style.left = pos(l) + '%'; track.appendChild(t); });
+      row.appendChild(track); fig.appendChild(row);
+    });
+    fig.insertBefore(axis, fig.firstChild); host.appendChild(fig);
+    var key = el('p', 'fp-key'); [['fp-k-main', 'Fieldwork'], ['fp-k-bar', 'Other phases'], ['fp-k-wet', 'Normal monsoon season'], ['fp-k-lost', 'Working day lost to a festival or your own dates']].forEach(function (k) { var s = el('span'); s.appendChild(el('i', k[0])); s.appendChild(document.createTextNode(k[1])); key.appendChild(s); }); host.appendChild(key);
+  }
+
+  var last = null;
+  function render() {
+    var i = read(), m = $('msg');
+    $('tick-n').textContent = FP.HOLIDAYS.filter(function (h, k) { return $('h' + k).checked; }).length;
+    if (i.bad) { m.textContent = i.bad; m.hidden = false; document.body.classList.add('fp-stale'); ['cal-verdict', 'cost-verdict'].forEach(function (x) { paras($(x), [i.bad], 'la-bad'); }); last = null; return; }
+    m.hidden = true; document.body.classList.remove('fp-stale');
+    var p = FP.plan(i), f = p.sched.by.field, c = p.cost, e = p.effort; last = { i: i, p: p };
+    tiles($('out-work'), [
+      ['Working days of fieldwork', String(e.fieldDays), 'with the extra ' + i.buffer + '% included'],
+      ['Days at each site', String(e.siteDays), 'listing, interviews and the move'],
+      ['Sites per team', (i.sites % i.teams ? 'up to ' : '') + e.sitesPerTeam, ''],
+      ['People to train', String(c.people.recruits + c.people.supervisors), c.people.recruits + ' interviewers and ' + plural(c.people.supervisors, 'supervisor', 'supervisors')],
+      ['Whole project', plural(Math.round((p.sched.end - p.sched.start + 1) / 7), 'week', 'weeks'), nice(p.sched.start) + ' to ' + nice(p.sched.end)]
+    ]);
+    var ideal = i.n / (i.teams * i.perTeam * i.q);
+    $('work-note').textContent = 'If interviews were all there was to do, ' + plural(i.teams * i.perTeam, 'interviewer', 'interviewers') + ' would finish in ' + Math.ceil(ideal) + ' days. Listing, moving, part-days at a site and delays bring it to ' + e.fieldDays + '.';
+
+    chart(p, i);
+    var st = i.station, v = [], wet = p.wetDays;
+    v.push('Fieldwork runs from ' + nice(f.from) + ' to ' + nice(f.to) + ': ' + plural(f.work, 'working day', 'working days') + ' over ' + plural(f.to - f.from + 1, 'calendar day', 'calendar days') + '. ' + (f.lost.length ? plural(f.lost.length, 'working day inside it is', 'working days inside it are') + ' lost to festivals or your own dates.' : 'No working day inside it is lost to a ticked festival.'));
+    v.push(wet ? wet + ' of the ' + f.work + ' field days fall in the normal monsoon season at ' + st[1] + ', which starts on ' + nice(FP.toDay('2027-' + st[2]), false) + (st[3] ? ' and ends on ' + nice(FP.toDay('2027-' + st[3]), false) + '.' : ' and is followed by the northeast monsoon to December.') : 'None of the field days fall in the normal monsoon season at ' + st[1] + '.');
+    if (outside(p.sched)) v.push('Part of this plan is outside 2027. The Studio has no festival dates for other years, so check those months yourself.');
+    paras($('cal-verdict'), v, wet ? 'la-bad' : 'la-good');
+    table($('phase-table'), 'Dates of each phase. Preparation and cleaning are in calendar days, the rest in working days.', ['Phase', 'From', 'To', 'Days', 'Lost'], p.sched.phases.map(function (x) { return [NAMES[x.key], nice(x.from, x.from > FP.toDay('2027-12-31') || x.from < FP.toDay('2027-01-01')), nice(x.to, x.to > FP.toDay('2027-12-31') || x.to < FP.toDay('2027-01-01')), String(x.work), x.days ? String(x.lost.length) : '']; }));
+    var y = '2027', rows = [];
+    for (var k = 1; k <= 12; k++) { var j = copy(i, { start: FP.toDay(y + '-' + (k < 10 ? '0' : '') + k + '-01') }), r = FP.plan(j), g = r.sched.by.field; rows.push([MON[k - 1] + ' ' + y, nice(g.from, false) + ' to ' + nice(g.to, g.to > FP.toDay('2027-12-31')), String(r.wetDays), String(g.lost.length) + (g.to > FP.toDay('2027-12-31') ? ' (2027 only)' : '')]); }
+    table($('month-table'), 'Start is the first day of preparation. Monsoon days are field days in the normal monsoon season. Days lost are working days lost to festivals or your own dates.', ['Start', 'Fieldwork', 'Monsoon days', 'Days lost'], rows);
+
+    tiles($('out-cost'), [['Total so far', rs(c.total), c.missing.length ? 'leaves out ' + plural(c.missing.length, 'line', 'lines') : 'every line filled in'], ['For each completed interview', rs(c.per), ''], ['Months on the payroll', (c.people.span / (365 / 12)).toFixed(1), 'training to the end of fieldwork']]);
+    var cv = [];
+    if (c.missing.length) cv.push('This is not yet a full budget. Nothing has been entered for: ' + c.missing.map(function (x) { return x.charAt(0).toLowerCase() + x.slice(1); }).join('; ') + '.');
+    else cv.push('Every line has a figure. Statutory costs such as provident fund and insurance are still yours to add.');
+    if (i.minwage !== null && i.pay !== null) { var day = i.pay / 26; cv.push(day < i.minwage ? 'The interviewer pay works out to ' + rs(day) + ' a day over 26 days, which is below the minimum wage you entered. Raise it.' : 'The interviewer pay works out to ' + rs(day) + ' a day over 26 days, at or above the minimum wage you entered.'); }
+    paras($('cost-verdict'), cv, c.missing.length || (i.minwage !== null && i.pay !== null && i.pay / 26 < i.minwage) ? 'la-bad' : 'la-good');
+    var lines = FP.LINES.map(function (l) { var a = c.lines[l[0]]; return [l[1], a === null ? 'Not entered' : rs(a), a === null || !c.total ? '' : (a / c.total * 100).toFixed(1) + '%']; });
+    [['Overhead', c.overhead], ['Contingency', c.contingency], ['GST', c.tax]].forEach(function (x) { if (x[1]) lines.push([x[0], rs(x[1]), (x[1] / c.total * 100).toFixed(1) + '%']); });
+    var t = ['Total so far', rs(c.total), '']; t.strong = true; lines.push(t);
+    table($('cost-table'), 'Budget by line', ['Line', 'Amount', 'Share'], lines);
+    var what = [['As planned', {}], ['A quarter fewer interviews a day', { q: i.q * .75 }], ['One more team', { teams: i.teams + 1 }], ['One team fewer', { teams: i.teams - 1 }], ['Half as many sites, same interviews', { sites: Math.max(1, Math.round(i.sites / 2)) }]], wr = [];
+    what.forEach(function (w) { var j = copy(i, w[1]); if (j.teams < 1 || j.teams > j.sites) return; var r = FP.plan(j), diff = r.cost.total - c.total; wr.push([w[0], String(r.effort.fieldDays), rs(r.cost.total), w[1] && Object.keys(w[1]).length ? (diff < 0 ? 'less by ' : 'more by ') + rs(Math.abs(diff)) : '']); });
+    table($('what-table'), 'Counting only the lines you have filled in', ['Change', 'Field days', 'Total', 'Difference'], wr);
+    save();
+  }
+
+  function save() { try { var o = { t: {} }; NUM.concat(['week', 'start', 'station', 'own1a', 'own1b', 'own2a', 'own2b']).forEach(function (k) { o[k] = $(k).value; }); FP.HOLIDAYS.forEach(function (h, k) { o.t[h[0]] = $('h' + k).checked; }); localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) { /* private browsing */ } }
+  function load() { try { var o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (!o) return false; NUM.concat(['week', 'start', 'station', 'own1a', 'own1b', 'own2a', 'own2b']).forEach(function (k) { if (typeof o[k] === 'string') $(k).value = o[k]; }); if (!station()) $('station').value = 'Gaya'; FP.HOLIDAYS.forEach(function (h, k) { $('h' + k).checked = !!(o.t && o.t[h[0]]); }); return true; } catch (e) { return false; } }
+  function cell(x) { x = String(x); if (/^[=+\-@]/.test(x)) x = "'" + x; return '"' + x.replace(/"/g, '""') + '"'; }
+  $('csv').addEventListener('click', function () {
+    if (!last) return; var c = last.p.cost, out = [['Fieldwork plan', ''], ['Completed interviews', last.i.n], ['Sites', last.i.sites], ['Teams', last.i.teams], ['Interviewers per team', last.i.perTeam], ['Interviews per interviewer per day', last.i.q], ['Weather station', last.i.station[1]], [], ['Phase', 'From', 'To', 'Days']];
+    last.p.sched.phases.forEach(function (x) { out.push([NAMES[x.key], FP.toIso(x.from), FP.toIso(x.to), x.work]); });
+    out.push([], ['Budget line', 'Rs']); FP.LINES.forEach(function (l) { out.push([l[1], c.lines[l[0]] === null ? 'Not entered' : Math.round(c.lines[l[0]])]); });
+    out.push(['Overhead', Math.round(c.overhead)], ['Contingency', Math.round(c.contingency)], ['GST', Math.round(c.tax)], ['Total so far', Math.round(c.total)], ['For each completed interview', Math.round(c.per)]);
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + out.map(function (r) { return r.map(cell).join(','); }).join('\r\n')], { type: 'text/csv' })); a.download = 'fieldwork-plan.csv'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  });
+  $('print').addEventListener('click', function () { window.print(); });
+  $('reset').addEventListener('click', function () { if (!window.confirm('Clear your entries and go back to the starting numbers?')) return; NUM.concat(['start', 'own1a', 'own1b', 'own2a', 'own2b']).forEach(function (k) { $(k).value = $(k).defaultValue; }); $('week').value = '6'; $('station').value = 'Gaya'; tickDefaults(); render(); });
+
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab-btn'));
+  function show(b, focus) { tabs.forEach(function (t) { var on = t === b; t.classList.toggle('active', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1; $('panel-' + t.dataset.tab).classList.toggle('active', on); }); if (focus) b.focus(); }
+  tabs.forEach(function (b, k) { b.addEventListener('click', function () { show(b); }); b.addEventListener('keydown', function (e) { var n = { ArrowRight: k + 1, ArrowDown: k + 1, ArrowLeft: k - 1, ArrowUp: k - 1, Home: 0, End: tabs.length - 1 }[e.key]; if (n === undefined) return; e.preventDefault(); show(tabs[(n + tabs.length) % tabs.length], true); }); });
+
+  if (!load()) tickDefaults();
+  $('station').addEventListener('change', tickDefaults);
+  Array.prototype.forEach.call(document.querySelectorAll('.tab-panel input, .tab-panel select'), function (x) { x.addEventListener(x.type === 'number' ? 'input' : 'change', render); });
+  render();
+})();
+</script>
+
+<script src="/js/theme.js?v=ca787a55"></script>
+<!-- ImpactMojo Footer -->
+<!-- related-work:start -->
+<aside class="im-sc im-rel" aria-labelledby="im-rel-h">
+<h2 id="im-rel-h">Related work</h2>
+<ul>
+<li><a href="https://idealogworks.foo/sampling-design/" rel="noopener">Sampling Design</a><span>Sample size, allocation across strata and a draw of clusters, with weights.</span></li>
+<li><a href="https://idealogworks.foo/survey-audit/" rel="noopener">Survey Data Auditor</a><span>Check field data for duplicates, age heaping and unusual enumerators.</span></li>
+</ul>
+<p><a href="/live-projects.html">All related projects</a></p>
+</aside>
+<!-- related-work:end -->
+<footer class="im-footer" role="contentinfo">
+<div class="im-footer-content">
+<p class="im-footer-made">Made with &#10084; by <a href="https://www.pinpointventures.in" rel="noopener noreferrer" target="_blank">PinPoint Ventures</a></p>
+<div class="im-footer-grid">
+<div class="im-footer-section">
+<h4>About ImpactMojo</h4>
+<ul>
+<li><a href="/Labs/">&larr; Free Studio</a></li>
+<li><a href="../about.html">About Us</a></li>
+<li><a href="../contact.html">Contact</a></li>
+<li><a href="https://github.com/ImpactMojo/ImpactMojo" rel="noopener noreferrer" target="_blank">GitHub</a></li>
+<li><a href="../transparency.html">Transparency</a></li>
+</ul>
+</div>
+<div class="im-footer-section">
+<h4>Legal</h4>
+<ul>
+<li><a href="../privacy-policy.html">Privacy Policy</a></li>
+<li><a href="../terms-of-service.html">Terms of Service</a></li>
+<li><a href="../disclaimer.html">Disclaimer</a></li>
+<li><a href="../data-protection.html">Data Protection</a></li>
+</ul>
+</div>
+<div class="im-footer-section">
+<h4>Quick Links</h4>
+<ul>
+<li><a href="../catalog.html">All Courses</a></li>
+<li><a href="../premium.html">Membership</a></li>
+<li><a href="../coaching.html">Coaching</a></li>
+</ul>
+</div>
+<div class="im-footer-section">
+<h4>Resources</h4>
+<ul>
+<li><a href="../handouts.html">Handouts</a></li>
+<li><a href="../blog.html">Blog</a></li>
+<li><a href="../faq.html">FAQ</a></li>
+<li><a href="../sitemap.html">Sitemap</a></li>
+<li><a href="/docs/" rel="noopener noreferrer" target="_blank">Documentation</a></li>
+</ul>
+</div>
+</div>
+<div class="im-footer-bottom">
+<p>&copy; 2026 ImpactMojo. All content for educational purposes only.</p>
+<p>Released under <strong>MIT License</strong> | Supported by <a href="https://www.pinpointventures.in" rel="noopener noreferrer" target="_blank">PinPoint Ventures</a></p>
+</div>
+</div>
+</footer>
+
+
+<!-- Supabase Auth -->
+<script src="/js/vendor/supabase-js-2.114.0.js"></script>
+<script src="/js/state-manager.js?v=7572e1d1"></script>
+<script src="/js/config.js?v=7c56119b"></script>
+<script src="/js/auth.js?v=2ce55597"></script>
+<script src="/js/translate-sarvam.js?v=a15ba5ec" defer></script>
+  <script src="/js/site-chrome.js?v=91dc5c3e" defer></script>
+</body>
+</html>
