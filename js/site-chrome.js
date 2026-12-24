@@ -208,7 +208,8 @@
       ['/by-the-numbers/', 'By the numbers', 'One figure at a time, with the working'],
       ['/dataverse.html', 'Dataverse', 'Data sources, listed and described'],
       ['/field-radio.html', 'Field Radio', 'Short audio notes on development practice'],
-      ['/field-talkies.html', 'Field Talkies', 'Video explainers on the hard parts of practice']]],
+      ['/field-talkies.html', 'Field Talkies', 'Video explainers on the hard parts of practice'],
+      ['/live-projects.html', 'Related projects', 'Our other data sites and tools']]],
     ['Read', [
       ['/BookSummaries/', 'Reading Companions', 'Companions to key books'],
       ['/DeepDives/', 'Deep Dives', 'Curated readings on one question'],
@@ -231,7 +232,7 @@
       ['/law-guides/development-law-docket.html', 'Law Docket'], ['/libraries.html', 'Libraries'], ['/products.html', 'Products']]],
     ['Data', [
       ['/explorers.html', 'Data Room'], ['/by-the-numbers/', 'By the numbers'], ['/dataverse.html', 'Dataverse'], ['/fundamentals/', 'Fundamentals'],
-      ['/field-radio.html', 'Field Radio'], ['/field-talkies.html', 'Field Talkies']]],
+      ['/field-radio.html', 'Field Radio'], ['/field-talkies.html', 'Field Talkies'], ['/live-projects.html', 'Related projects']]],
     ['Read', [
       ['/BookSummaries/', 'Reading Companions'], ['/DeepDives/', 'Deep Dives'], ['/handouts.html', 'Handouts'],
       ['/blog.html', 'Blog'], ['/dojos.html', 'Dojos &amp; Practice']]],
@@ -533,6 +534,10 @@
 'html[data-theme="dark"] .im-sc-foot,html.dark .im-sc-foot{--sc-bg:#0B1120}',
 // Phone first: the brand, then one closed row per column. From 700px four
 // columns, from 1100px the brand on a row of its own above all eight.
+// A course's fixed sidebar reaches the bottom of the window, so without this it
+// covers the first footer columns. Wide screens only: on a phone the sidebar is a
+// drawer that has to open over the footer.
+'@media(min-width:1025px){body:has(.sidebar) .im-sc-foot{position:relative;z-index:1002;background:var(--sc-solid)}}',
 '.im-sc-foot-in{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}',
 '.im-sc-foot-brand,.im-sc-foot-col[open]{grid-column:1/-1}',
 '.im-sc-foot-brand{margin-bottom:14px}',
@@ -566,10 +571,22 @@
 // Consent notice: one slim strip along the bottom edge, text and buttons on a
 // single line where they fit. It never covers the page with a scrim, and the
 // floating buttons are lifted above it.
+// Related work: written into the page by scripts/build-related-work.py.
+'.im-rel{display:block;box-sizing:border-box;width:min(1100px,calc(100% - 32px));margin:40px auto 24px;padding:18px 20px 16px;background:var(--sc-solid);border:1px solid var(--sc-bd);border-radius:10px;text-align:left}',
+'.im-rel:has(+.back){width:auto}',
+'html body .im-rel h2{margin:0 0 10px;padding:0;border:0;font:700 18px/1.3 Amaranth,Inter,system-ui,sans-serif;color:var(--sc-fg);text-align:left}',
+'html body .im-rel ul{list-style:none;margin:0;padding:0;display:grid;gap:14px 28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}',
+'html body .im-rel li{margin:0;padding:0;font-size:14px;line-height:1.5;color:var(--sc-mut)}',
+'html body .im-rel li::before{content:none}',
+'html body .im-rel li a{display:block;font-weight:600;font-size:15px}',
+'html body .im-rel li span{display:block;color:var(--sc-mut)}',
+'html body .im-rel p{margin:14px 0 0;font-size:14px}',
+'html body .im-rel a{color:var(--sc-ink)!important;text-decoration:underline;text-underline-offset:2px}',
+'.im-rel a:focus-visible{outline:2px solid var(--sc-sel);outline-offset:2px}',
 '.im-sc-consent{position:fixed;left:0;right:0;bottom:0;z-index:9997;background:var(--sc-solid);color:var(--sc-fg);border-top:1px solid var(--sc-bd);',
  "box-shadow:0 -4px 16px rgba(15,23,42,.10);padding:8px 16px;font:400 13px/1.45 'Inter',system-ui,-apple-system,sans-serif;",
  'display:flex;align-items:center;justify-content:center;gap:8px 16px;flex-wrap:wrap}',
-'.im-sc-consent p{margin:0;max-width:720px}',
+'.im-sc-consent p{margin:0;max-width:720px;color:inherit}',
 '.im-sc-consent a{color:var(--sc-ink);text-decoration:underline}',
 '.im-sc-consent div{display:flex;gap:8px;flex:0 0 auto}',
 '.im-sc-consent button{min-height:36px;min-width:88px;padding:0 14px;border-radius:8px;font:600 13px/1 inherit;cursor:pointer;border:1px solid var(--sc-sel)}',

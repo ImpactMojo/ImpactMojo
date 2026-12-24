@@ -256,6 +256,8 @@ Before considering any change complete:
 
     **Directions are set by hand** in `names.py`, because the keyword rule that set them read "diarrhoea" as bad and so called treatment for it a worsening. NFHS-6 district numbering differs from the state sheets (93 rows against 101), and Chandigarh and Lakshadweep use the state one.
 
+54. **Related work**: the links to the owner's other sites near the end of explorers, Studios and courses come from `data/related-work.json`. After editing it, or rebuilding a page that carries the block, run `python3 scripts/build-related-work.py`; `--check` runs in CI in the `related-work` job. The menu calls `live-projects.html` "Related projects"; its cards are written by hand. Off the Roll and Who Gave the Order do not name the owner, and Democracy by Design is curated with a party's arts wing, so none of the three is listed as the owner's work here. Ask before adding them.
+
 ### A note on the retired maintenance Routines
 
 Between 2026-07-19 and 2026-08-04 this repo was maintained by ~12 scheduled Claude Routines (daily Supabase health, count drift, content wiring; weekly backend/i18n/link/forms/SEO; monthly fact-check). **They no longer exist**, and they left a mess worth remembering: each run pushed a `claude/routine-<name>-<date>` branch and never opened a PR, so 41 such branches accumulated carrying work that never reached `main`. The Supabase routine spent eleven days re-deriving its own history from unmerged branches and recording, in its own snapshot file, that "none of the 11 daily PRs 20260721-20260802 have ever been merged to main".

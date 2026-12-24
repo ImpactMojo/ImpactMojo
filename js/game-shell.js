@@ -468,6 +468,10 @@
        a section of the page with the page's own ground, and the light ink
        there read 1.1:1 in the light theme. Text only: the Begin button keeps
        its own fill. */
+    // The opening scene stays dark in both themes, so its text must not take the light theme's ink.
+    'body .imx-story-overlay .story-narrative { color: #E2E8F0 !important; }' +
+    'body .imx-story-overlay .story-narrative strong { color: #FDE68A !important; }' +
+    'body.light-mode .imx-story-overlay .back-link:not(#imx-none) { color: #FBBF24 !important; }' +
     'body .imx-story-overlay .story-inner :is(p, span, li, label, small, strong, em, h1, h2, h3) { color: #E2E8F0 !important; }' +
     /* Form controls do not inherit a font by default, so buttons drew in the
        browser's Arial. :where() keeps this below any game's own rule. */
