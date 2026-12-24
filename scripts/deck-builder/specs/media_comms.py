@@ -82,7 +82,7 @@ TRAI_Q4 = ("TRAI, Indian Telecom Services Performance Indicator Report, January-
            "(Press Release 76/2026, 22 June 2026)")
 PB_AR = "Prasar Bharati Annual Report 2024-25 (figures as on 31 March 2025)"
 NFHS6 = "NFHS-6 (2023-24) India Fact Sheet, MoHFW and IIPS, May 2026, provisional (read from the OpenCity mirror)"
-DNR25 = "Reuters Institute Digital News Report 2025, India page"
+DNR26 = "Reuters Institute Digital News Report 2026, India page"
 DNR26 = "Reuters Institute Digital News Report 2026, India page"
 RSF26 = "RSF World Press Freedom Index 2026 and 2025, country pages (rsf.org)"
 MOM = "RSF and DataLEADS, Media Ownership Monitor India, research November 2018 to May 2019"
@@ -517,14 +517,14 @@ S04 = [
              "figures as a picture of urban, connected, English-using audiences, which are also "
              "the audiences most policy-makers belong to."),
         {"t": "chart", "canvas": "mcDnrChart",
-         "title": "Share of respondents using each platform for news, India, 2025 (%)",
-         "source": DNR25 + " (reutersinstitute.politics.ox.ac.uk)",
+         "title": "Share of respondents using each platform for news, India, 2026 (%)",
+         "source": DNR26 + " (reutersinstitute.politics.ox.ac.uk)",
          "type": "bar",
          "data": {"labels": ["YouTube", "WhatsApp", "Instagram", "Facebook"],
-                  "datasets": [{"label": "% using for news", "data": [55, 46, 37, 36],
+                  "datasets": [{"label": "% using for news", "data": [58, 56, 45, 39],
                                 "backgroundColor": "#6366F1"}]},
          "options": {"__js__": "{ plugins:{legend:{display:false}}, scales:{ y:{ min:0, max:70, title:{display:true,text:'% of respondents'} } } }"}},
-        body("The 2026 report puts YouTube's share at around 58%. It also notes the popularity of "
+        body("In the 2025 report the shares were 55%, 46%, 37% and 36%. The 2026 report also notes the popularity of "
              "news creators on YouTube among its respondents. For a communicator, a ten-minute "
              "explainer by a trusted creator may reach more of this audience than a newspaper "
              "article, and it will be judged on different terms.", sm=True),

@@ -264,6 +264,10 @@ Before considering any change complete:
 
     **Only pay and the daily allowance have a published starting rate**, the minimums in IIPS's tender for LASI Wave 2. Every other cost line starts blank, is left out of the total and is named beneath it. Do not fill one in without a source you have opened.
 
+56. **Chart labels in the 101 decks hold characters, never HTML entities**: after editing a chart in `101-courses/`, run `python3 scripts/check-chart-labels.py`. It must print `PASS`, and CI runs it beside `check-decks.py`. A canvas does not decode `&ndash;`, so the reader sees the code. Run against the decks as they stood on 24 December 2026, it failed on 21 lines in fourteen decks.
+
+    **Nothing checks a deck chart's values.** 277 charts were read against their sources that day (#1478), and more than 100 were wrong or invented. A chart now names a source whose figures it carries, or says its values are invented for teaching. Do not write "patterned on" a named survey: a reader takes the numbers for the survey's. Seventeen charts could not be checked because their sources refused automated reading. Among them are poverty, convergence and structural change in `dev-economics`, and five in `disaster-heat`. When a deck comes from a spec in `scripts/deck-builder/specs/`, change the spec too, or `check-deck-specs.py` fails.
+
 ### A note on the retired maintenance Routines
 
 Between 2026-07-19 and 2026-08-04 this repo was maintained by ~12 scheduled Claude Routines (daily Supabase health, count drift, content wiring; weekly backend/i18n/link/forms/SEO; monthly fact-check). **They no longer exist**, and they left a mess worth remembering: each run pushed a `claude/routine-<name>-<date>` branch and never opened a PR, so 41 such branches accumulated carrying work that never reached `main`. The Supabase routine spent eleven days re-deriving its own history from unmerged branches and recording, in its own snapshot file, that "none of the 11 daily PRs 20260721-20260802 have ever been merged to main".

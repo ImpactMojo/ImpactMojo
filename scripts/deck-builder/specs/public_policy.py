@@ -920,7 +920,7 @@ DECK = {
              "title": "Share of bills referred to parliamentary committees, by Lok Sabha (%)",
              "source": PRS17,
              "type": "bar",
-             "data": {"labels": ["14th (2004&ndash;09)", "15th (2009&ndash;14)", "16th (2014&ndash;19)", "17th (2019&ndash;24)"],
+             "data": {"labels": ["14th (2004-09)", "15th (2009-14)", "16th (2014-19)", "17th (2019-24)"],
                       "datasets": [{"label": "% of bills referred",
                                     "data": [60, 71, 28, 16],
                                     "backgroundColor": ["#0369A1", "#0369A1", "#B45309", "#B91C1C"]}]},

@@ -770,7 +770,7 @@ SLIDES = [
         TC([{"t": "chart", "canvas": "nfhsChart", "type": "bar",
              "title": "NFHS-5 response rates (%)",
              "source": "IIPS &amp; ICF, NFHS-5 India Report, 2021",
-             "data": {"labels": ["Households", "Women 15&ndash;49", "Men 15&ndash;54"],
+             "data": {"labels": ["Households", "Women 15-49", "Men 15-54"],
                       "datasets": [{"label": "Response rate", "data": [98, 97, 92],
                                     "backgroundColor": ["#0EA5E9", "#10B981", "#6366F1"]}]},
              "options": {"__js__": "{ plugins:{legend:{display:false}}, scales:{ y:{ min:80, max:100 } } }"}}],

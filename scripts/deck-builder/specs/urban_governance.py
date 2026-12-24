@@ -1371,22 +1371,22 @@ DECK = {
          "blocks": [
              {"t": "twocol", "ratio": "half",
               "left": [{"t": "chart", "canvas": "ugPmay", "type": "bar",
-                        "title": "PMAY-U and PMAY-U 2.0 houses, lakh, as on 28 September 2026",
-                        "source": "Ministry of Housing and Urban Affairs, 'Achievement under PMAY-U & PMAY-U 2.0', pmay-urban.gov.in, as on 28 September 2026",
+                        "title": "PMAY-U and PMAY-U 2.0 houses, lakh, as on 14 December 2026",
+                        "source": "Ministry of Housing and Urban Affairs, 'Achievement under PMAY-U & PMAY-U 2.0', pmay-urban.gov.in, as on 14 December 2026",
                         "data": {"labels": ["Sanctioned", "Grounded", "Completed", "Occupied"],
-                                 "datasets": [{"label": "Lakh houses", "data": [125.31, 119.26, 100.48, 98.05],
+                                 "datasets": [{"label": "Lakh houses", "data": [129.21, 121.85, 100.87, 98.40],
                                                "backgroundColor": ["#94A3B8", "#38BDF8", "#0369A1", "#047857"]}]},
                         "options": {"plugins": {"legend": {"display": False}}, "scales": {"y": {"min": 0}}}}],
-              "right": [{"t": "body", "html": "By 28 September 2026 the two phases together had "
-                         "sanctioned 125.31 lakh houses with committed investment of ₹9.01 lakh crore. "
+              "right": [{"t": "body", "html": "By 14 December 2026 the two phases together had "
+                         "sanctioned 129.21 lakh houses. On 28 September 2026 the committed investment stood at ₹9.01 lakh crore. "
                          "Of ₹2,08,720 crore of committed central assistance, ₹1,82,128 crore had been "
-                         "released. In August 2024, before the second phase began, the Ministry had "
+                         "released by that date. In August 2024, before the second phase began, the Ministry had "
                          "reported 1.18 crore sanctioned and 85.5 lakh completed."},
                         {"t": "body", "html": "The Ministry reports completion and occupation "
                          "separately because a finished house is not always lived in. Section 08 "
                          "reports an Indian study of why households offered new houses on the edge of "
                          "a city did not stay."},
-                        {"t": "hbox", "color": "amber", "html": "The 2.43 lakh gap between completed "
+                        {"t": "hbox", "color": "amber", "html": "The 2.47 lakh gap between completed "
                          "and occupied houses is small in percentage terms and large in households."}]},
          ]},
 
@@ -2076,7 +2076,7 @@ DECK = {
                   "<a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2043927'>PIB, Cabinet approves PMAY-Urban 2.0, August 2024</a>",
                   "<a href='https://static.pib.gov.in/WriteReadData/specificdocs/documents/2024/aug/doc2024810372701.pdf'>PIB backgrounder, PMAY-Urban 2.0, 10 August 2024</a>",
                   "<a href='https://pmaymis.gov.in/PMAYMIS2_2024/Operational-Guidelines-of-PMAY-U-2.pdf'>MoHUA, PMAY-U 2.0 Operational Guidelines</a>",
-                  "<a href='https://pmay-urban.gov.in/'>MoHUA, Achievement under PMAY-U and PMAY-U 2.0, as on 28 September 2026 (pmay-urban.gov.in)</a>",
+                  "<a href='https://pmay-urban.gov.in/'>MoHUA, Achievement under PMAY-U and PMAY-U 2.0, as on 28 September and 14 December 2026 (pmay-urban.gov.in)</a>",
                   "<a href='https://www.pmindia.gov.in/en/news_updates/cabinet-approves-the-continuation-of-swachh-bharat-mission-urban-sbm-u-till-2025-26-for-sustainable-outcomes/'>Cabinet approves SBM-Urban 2.0 till 2025-26, October 2021</a>",
                   "<a href='https://prsindia.org/files/bills_acts/bills_parliament/2012/Street_Vendors__Act,_2014.pdf'>Street Vendors (Protection of Livelihood and Regulation of Street Vending) Act, 2014, Gazette text (PRS)</a>",
                   "<a href='https://prsindia.org/billtrack/the-street-vendors-protection-of-livelihood-and-regulation-of-street-vending-bill-2012'>PRS, Street Vendors Bill, 2012, analysis</a>",

@@ -1183,12 +1183,13 @@ SEC8 = [
           "scale, the same India Philanthropy Report estimates total private philanthropy at well over "
           "a lakh crore, so mandatory CSR is a large but minority share of private giving."),
         TC([BAR("apCsr", "Total CSR expenditure, &#8377; crore", MCA,
-                ["2018-19", "2019-20", "2020-21", "2021-22", "2022-23"], "&#8377; crore",
+                ["2018-19", "2019-20", "2020-21", "2021-22", "2022-23"], "₹ crore",
                 [20218, 24966, 26211, 26616, 29988], "#F59E0B", ytitle="Rupees crore")],
            [B("Reported spending rose in every year of this series, including the pandemic year "
               "2020-21. Growth was slowest between 2020-21 and 2021-22.", sm=True),
-            H("amber", "These are reported figures. The MCA's state-level series ends in 2022-23, "
-              "the latest year it publishes at that level.")], ratio="a32"),
+            H("amber", "These are reported figures. In a reply to the Lok Sabha on 20 July "
+              "2026, the Ministry gave a revised &#8377;31,183 crore for 2022-23, then "
+              "&#8377;35,918 crore for 2023-24 and &#8377;40,794 crore for 2024-25.")], ratio="a32"),
     ]),
 
     S("Concentration", "CSR money follows company headquarters", [
