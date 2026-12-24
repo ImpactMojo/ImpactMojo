@@ -137,6 +137,21 @@ jobs:
       - name: Rebuild the air quality data and compare
         run: python3 scripts/build-aqi-explorer-data.py --check
 
+  related-work:
+    name: Related work links are current
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Setup Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+
+      # The block on each page is written from data/related-work.json.
+      - name: Compare each page with the list
+        run: python3 scripts/build-related-work.py --check
+
   justice-data:
     name: Justice explorer data is current
     runs-on: ubuntu-latest

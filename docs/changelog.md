@@ -2,6 +2,29 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.430.0 - December 24, 2026 (Related work linked across the site)
+
+### Added
+
+- **Related work on 45 pages.** Data explorers, Studios and flagship courses now end with two or three links to our other sites and tools that take the subject further. Examples are Women on Record beside the crime explorer and the RCT Planner beside the RCT Readiness Studio.
+- **Eight more projects on the Related Projects page**: Women on Record, The Measurement Trap, PolicyDhara, Dev Case Studies, Development Discourses, Experiments, OpenStacks for Change and DevData Practice. The page was called Live Projects and is now in the Data menu and the footer.
+
+### Changed
+
+- **Two descriptions on the Related Projects page were out of date.** The page on business houses now covers the Adani and Reliance groups, and India Development Indicators holds national figures with no state comparison.
+
+### Fixed
+
+- **The opening story of some games could not be read on a phone in the light theme** (#1468). The scene stays dark, and its text now stays light. The cookie notice also keeps its own text colour on every page.
+- **On courses with a side menu, the menu covered the first two columns of the footer** (#1468). Learn and Tools could not be clicked on a laptop. The footer now sits above the menu.
+- **Papers and Resources on the Public Policy course had slipped under the side menu** (#1468). Two stray closing tags ended the page's main column early.
+- **Two catalogue links to the blog pointed at a folder** (#1468). They now open the blog page.
+
+### For Learners
+
+- **What ImpactMojo added and corrected in 2026** - a review of the year: what was added, five findings, the mistakes corrected and what is still owed.
+- **Related Projects** brings together our other data sites, libraries and research tools, and 45 pages now link to the ones that fit their subject.
+
 ## v10.429.0 - December 24, 2026 (NFHS-6 by district, persecution tracker, air quality)
 
 ### Added
