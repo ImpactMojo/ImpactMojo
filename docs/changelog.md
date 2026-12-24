@@ -2,6 +2,14 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.436.0 - December 24, 2026 (Course Notes for 47 decks updated)
+
+### Fixed
+
+- **The Course Notes PDFs for 47 decks showed old charts and figures** (#1480). The decks changed in v10.435.0 and the PDFs on sale had not. All 47 now carry the corrected charts, and the notes, worked examples and answers beside them use the same figures. Anyone who bought one of these titles is sent the new edition.
+- **Some slides were cut off at the foot in the Course Notes PDFs** (#1480). A slide that does not fit its frame is now drawn smaller, so that all its text shows.
+- **Inequality Basics 101 gave the wrong gap between consumption and income inequality** (#1480). Slide 12 now gives India's consumption Gini, 0.237 rural and 0.284 urban, beside income estimates of about 0.48 to 0.55.
+
 ## v10.435.0 - December 24, 2026 (Charts in the 101 decks checked against their sources)
 
 ### Fixed

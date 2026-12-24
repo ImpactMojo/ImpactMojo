@@ -4,7 +4,8 @@
 //
 // Needs build/slides/<slug>.json (extract-deck.mjs). Fails on: a content slide with no note, a note for a
 // slide that is not content, the wrong number of sections, text over its length limit, a diagram with the
-// wrong shape, or a number written in a note that the slide it explains does not contain as a whole word.
+// wrong shape, or arithmetic that does not come out. It does not compare the figures in a note with its slide:
+// when a deck's figures change, read that deck's notes against it by hand and render the PDF again.
 import fs from "node:fs";
 import path from "node:path";
 
