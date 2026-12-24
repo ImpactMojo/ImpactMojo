@@ -2,6 +2,22 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.429.0 - December 24, 2026 (Persecution tracker and air quality data)
+
+### Changed
+
+- **India Persecution Tracker Explorer** now includes the South Asia Justice Campaign's edition for August to October 2026: 696 more records, 2,168 in all, and 15 more killing marks and 15 more demolition marks on the map.
+- **Air Quality Explorer** now uses the Central Pollution Control Board's station feed of 24 December 2026, 09:00: 559 stations in 286 cities, against 502 in 265 in August. Mizoram now has a station, which leaves five states and union territories with none. The page also shows the Air Quality Index itself.
+
+### Fixed
+
+- **The Air Quality Explorer called index scores concentrations** (#1465). The station values are scores from 0 to 500 covering the previous 24 hours, and the page gave them in micrograms and milligrams for a single hour. The units are gone, the scale is explained, and the station counts were never affected.
+
+### For Learners
+
+- **India Persecution Tracker Explorer** now runs to October 2026, with 2,168 source-linked records from five editions.
+- **Air Quality Explorer** now covers 559 monitoring stations and shows each city's Air Quality Index.
+
 ## v10.428.1 - December 24, 2026 (UDISE+ district year)
 
 ### Fixed
