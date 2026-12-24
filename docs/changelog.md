@@ -2,6 +2,12 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.431.0 - December 24, 2026 (Transparency page figures)
+
+### Fixed
+
+- **The Transparency page overstated current use** (#1470). "Active in last 30 days" could not fall below a fixed 35 entered in July, and now shows the recorded count, which was 19 on 24 December. "Courses started" was an estimate of course users up to April 2026, and is now labelled as one. The page also explains how the learning hours estimate was worked out.
+
 ## v10.430.0 - December 24, 2026 (Related work linked across the site)
 
 ### Added

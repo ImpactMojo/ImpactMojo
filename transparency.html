@@ -808,11 +808,18 @@ main li a[href]:not([class*="btn"]):not([class*="button"]):not([role="button"]) 
         <h2>Live numbers</h2>
         <div class="card-body">
             <p style="margin-bottom:16px;color:var(--text-secondary);">
-                These are current numbers, updated whenever you open this page.
-                <strong>Practitioners reached</strong> is our all-time total, which is the people we reached before
-                2026 plus everyone who has registered since. The engagement figures below are also all-time
-                totals, and we only show a number once it reflects something real. If we haven&rsquo;t
-                measured it yet, we leave it out rather than show a misleading zero.
+                Registered learners and active learners are counted from accounts each time you open this page.
+                <strong>Practitioners reached</strong>, courses completed, certificates and learning hours are
+                all-time totals: older records up to April 2026, plus what the site has recorded since.
+                <strong>Course users</strong> is an estimate for the period up to April 2026 and is not
+                updated. It adds up the users of each course, so someone who used three courses is counted three times.
+            </p>
+            <p style="margin-bottom:16px;color:var(--text-secondary);">
+                <strong>Learning hours</strong> is calculated from completions, and the hours were not timed. Our records
+                show 727 course completions up to April 2026. We multiplied those by 18 hours, the median completion
+                time stated on our course pages when we worked this out in July 2026, which gives 13,086 hours. Some
+                learners will have taken more time and some less. Hours spent by people who started a course and did
+                not finish are left out. Any learning time the site has recorded for account holders since is added.
             </p>
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;" id="liveStatsGrid">
                 <div style="text-align:center;padding:18px 10px;background:var(--hover-bg);border-radius:12px;">
@@ -825,11 +832,11 @@ main li a[href]:not([class*="btn"]):not([class*="button"]):not([role="button"]) 
                 </div>
                 <div style="text-align:center;padding:18px 10px;background:var(--hover-bg);border-radius:12px;">
                     <div style="font-family:'JetBrains Mono',monospace;font-size:1.6rem;font-weight:700;color:var(--accent-color);" id="ls-active">—</div>
-                    <div style="font-size:0.8rem;color:var(--text-muted);">Active in last 30 days</div>
+                    <div style="font-size:0.8rem;color:var(--text-muted);">Registered learners active in last 30 days</div>
                 </div>
                 <div style="text-align:center;padding:18px 10px;background:var(--hover-bg);border-radius:12px;">
                     <div style="font-family:'JetBrains Mono',monospace;font-size:1.6rem;font-weight:700;color:var(--accent-color);" id="ls-started">—</div>
-                    <div style="font-size:0.8rem;color:var(--text-muted);">Courses started</div>
+                    <div style="font-size:0.8rem;color:var(--text-muted);">Course users up to April 2026 (estimate)</div>
                 </div>
                 <div style="text-align:center;padding:18px 10px;background:var(--hover-bg);border-radius:12px;">
                     <div style="font-family:'JetBrains Mono',monospace;font-size:1.6rem;font-weight:700;color:var(--accent-color);" id="ls-completed">—</div>
@@ -876,7 +883,7 @@ main li a[href]:not([class*="btn"]):not([class*="button"]):not([role="button"]) 
                 set('ls-total', s.practitioners_total);
                 set('ls-learners', s.registered_learners);
                 setOrHide('ls-active', s.active_learners_30d);
-                setOrHide('ls-started', s.courses_started_total);
+                setOrHide('ls-started', s.baseline && s.baseline.course_users && s.baseline.course_users.value);
                 setOrHide('ls-completed', s.courses_completed_total);
                 setOrHide('ls-certs', s.certificates_issued_total);
                 setOrHide('ls-hours', s.learning_minutes_total ? Math.round(s.learning_minutes_total / 60) : 0);
