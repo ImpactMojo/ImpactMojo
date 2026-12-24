@@ -18,9 +18,12 @@ the NEP preparatory, middle and secondary figure; the older primary PTR is 20).
 
 data/udise-base.json holds what the page showed before the 2025-26 update: the
 2021-22 and 2024-25 figures for states, districts and All-India, read from the
-UDISE+ open-data service. District figures for 2025-26 are served only by the
-UDISE+ API (api.udiseplus.gov.in), which could not be reached when this was
-built, so the district view stays on 2024-25 and says so.
+UDISE+ open-data service. The UDISE+ API (api.udiseplus.gov.in, POST
+kpi/schools-basic-infra/public with yearId 12, regionType 22) had no 2025-26
+district rows on 24 December 2026: 0 in all 36 states and UTs, where the same
+call for 2024-25 (yearId 11) returned 782. So the district view stays on
+2024-25 and says so. The API answered requests from
+Indian addresses and reset connections from this repository's cloud sessions.
 
 Checks run on extract, and again on every build:
   * every count column of Table 2.5: the states and UTs add up to the India row;

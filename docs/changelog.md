@@ -2,6 +2,12 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.428.1 - December 24, 2026 (UDISE+ district year)
+
+### Fixed
+
+- **The UDISE+ explorer no longer says 2025-26 district figures are published** (#1463). The Ministry's data service returned none for any state or union territory on 24 December 2026, so the district view stays on 2024-25 and now gives that reason.
+
 ## v10.428.0 - December 23, 2026 (Dataverse: The Lok Archives and ComTer; a ComTer blog post)
 
 ### Added
