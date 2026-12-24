@@ -1385,5 +1385,5 @@ attribution matches what every other explorer here already does.
 
 ## Session 2026-12-24 (UDISE+ districts, 2025-26)
 - Asked to add 2025-26 district data. It does not exist yet: `kpi/schools-basic-infra/public` (yearId 12, regionType 22) returned 0 rows in all 36 states, against 782 for yearId 11. PTR, enrolment and teacher endpoints were also empty for Bihar. State rows for yearId 12 are there.
-- The API resets connections from cloud sessions. Two routes work: Firecrawl scrape with `location.country` IN (GET only), and a temporary Supabase Edge Function called with `x-region: ap-south-1` (POST). The function was deleted after use; the owner approved it for that one job, so ask again.
+- The API resets connections from cloud sessions. Two routes work: Firecrawl scrape with `location.country` IN (GET only), and a temporary Supabase Edge Function called with `x-region: ap-south-1` (POST). That function was deleted. The owner then approved `udise-district-watch`, which stays deployed: no input, four fixed requests, row counts only. A weekly scheduled task calls it and reports when 2025-26 district rows appear.
 - To test for the data: call the endpoint above for one state. When rows appear, check that each state's districts add up to the counts in `data/udise-2025-26.json`, which come from the printed booklet.
