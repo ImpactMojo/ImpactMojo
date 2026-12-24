@@ -2,6 +2,13 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.437.0 - December 24, 2026 (Equations in seven 101 decks)
+
+### Fixed
+
+- **Equations and worked examples in seven 101 decks showed one symbol to a line** (#1482). 96 panels are repaired in Quantitative Methods, Time Series Analysis, Systematic Reviews, Stats Without Code, Academic Writing, Structural Equation Modelling and QDA Software.
+- **The remaining 37 Course Notes PDFs were checked and replaced** (#1482). Thirteen of them had slide text cut off at the foot, and the PDFs for the seven decks above now show their equations correctly.
+
 ## v10.436.0 - December 24, 2026 (Course Notes for 47 decks updated)
 
 ### Fixed
