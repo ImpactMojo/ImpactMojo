@@ -41,14 +41,15 @@
     'field-notes-pro':    'https://impactmojo-field-notes-pro.netlify.app/',
     'qual-insights-lab':  '/premium-tools/qual-insights-lab.html',
     'code-converter-pro': '/premium-tools/code-converter-pro.html',
-    // Workshop Pro templates
-    'toc-workshop-pro':   'https://impactmojo-workshop-pro.netlify.app/toc-pro.html',
-    'logframe-pro':       'https://impactmojo-workshop-pro.netlify.app/logframe-pro.html',
-    'chart-selector-pro': 'https://impactmojo-workshop-pro.netlify.app/chart-selector-pro.html',
-    'stakeholder-pro':    'https://impactmojo-workshop-pro.netlify.app/stakeholder-pro.html',
-    'empathy-pro':        'https://impactmojo-workshop-pro.netlify.app/empathy-pro.html',
-    'policy-canvas-pro':  'https://impactmojo-workshop-pro.netlify.app/policy-canvas-pro.html',
-    'ai-canvas-pro':      'https://impactmojo-workshop-pro.netlify.app/ai-canvas-pro.html',
+    // Former Workshop Pro templates: the current versions are on this site, and
+    // the older copies at impactmojo-workshop-pro.netlify.app cannot export.
+    'toc-workshop-pro':   '/labs/toc-lab.html',
+    'logframe-pro':       '/labs/logframe-builder-lab.html',
+    'chart-selector-pro': '/premium-tools/chart-selector-pro.html',
+    'stakeholder-pro':    '/labs/stakeholder-mapping-lab.html',
+    'empathy-pro':        '/labs/design-thinking-lab.html',
+    'policy-canvas-pro':  '/labs/policy-analysis-lab.html',
+    'ai-canvas-pro':      '/premium-tools/ai-canvas-pro.html',
   };
 
   // Resources served from this same origin (/premium-tools/*) are gated by
