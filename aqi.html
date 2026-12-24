@@ -240,13 +240,13 @@ details.tbl summary{cursor:pointer;font-size:.85rem;color:var(--acc);font-weight
     var g=[];
     rows.forEach(function(r,i){
       var y=M.t+i*BH, w=Math.max(2,(r.v||0)/max*(W-M.l-M.r));
-      var hitA='tabindex="0" role="img" aria-label="'+esc(r.n)+': '+fmt(r.v,d)+unit+'" '+
+      var hitA='tabindex="0" role="img" aria-label="'+esc(r.n)+': '+esc(fmt(r.v,d))+unit+'" '+
              'data-n="'+esc(r.n)+'" data-v="'+(r.v||0)+'" data-e="'+esc(r.extra||'')+'"';
       g.push('<rect class="bar" x="'+M.l+'" y="'+(y+(BH-BT)/2)+'" width="'+w+'" height="'+BT+'" rx="4"'+
              (narrowHit?' aria-hidden="true"':' '+hitA)+'/>');
       g.push('<text class="glab" x="'+(M.l-8)+'" y="'+(y+BH/2+4)+'" text-anchor="end">'+
              esc(clip(r.n,M.l-10,mName))+'</text>');
-      g.push('<text class="dlab" x="'+(M.l+w+7)+'" y="'+(y+BH/2+4)+'">'+fmt(r.v,d)+unit+'</text>');
+      g.push('<text class="dlab" x="'+(M.l+w+7)+'" y="'+(y+BH/2+4)+'">'+esc(fmt(r.v,d))+unit+'</text>');
       if(narrowHit) g.push('<rect class="hit" x="0" y="'+y+'" width="'+W+'" height="'+BH+'" fill="transparent" '+hitA+'/>');
     });
     mName.done(); mVal.done();
@@ -259,8 +259,8 @@ details.tbl summary{cursor:pointer;font-size:.85rem;color:var(--acc);font-weight
     svg.querySelectorAll('rect[tabindex]').forEach(function(b){
       function go(){
         var r=svg.getBoundingClientRect(), p=svg.parentNode.getBoundingClientRect();
-        tip.innerHTML='<b>'+b.dataset.n+'</b><br><span class="n">'+fmt(+b.dataset.v,d)+unit+
-          '</span>'+(b.dataset.e?'<br>'+b.dataset.e:'');
+        tip.innerHTML='<b>'+esc(b.dataset.n)+'</b><br><span class="n">'+esc(fmt(+b.dataset.v,d))+unit+
+          '</span>'+(b.dataset.e?'<br>'+esc(b.dataset.e):'');
         tip.style.opacity=1;
         tip.style.left=Math.min(p.width-210,M.l*(r.width/W))+'px';
         tip.style.top=((+b.getAttribute('y'))*(r.height/H)-6)+'px';
@@ -288,10 +288,10 @@ details.tbl summary{cursor:pointer;font-size:.85rem;color:var(--acc);font-weight
     var T=D.totals;
     var pop=D.states.reduce(function(a,s){ return a+(s.population_2011||0); },0);
     var t=[
-      [fmt(T.stations), 'monitoring stations reporting'],
-      [fmt(T.cities), 'cities and towns, in '+T.states+' states and UTs'],
-      [fmt(pop/T.stations/1e5,1)+' lakh', 'people per station, on average'],
-      [fmt(100*T.not_reported/T.readings,1)+'%', 'of readings came back blank']
+      [esc(fmt(T.stations)), 'monitoring stations reporting'],
+      [esc(fmt(T.cities)), 'cities and towns, in '+T.states+' states and UTs'],
+      [esc(fmt(pop/T.stations/1e5,1))+' lakh', 'people per station, on average'],
+      [esc(fmt(100*T.not_reported/T.readings,1))+'%', 'of readings came back blank']
     ];
     document.getElementById('tiles').innerHTML = t.map(function(x){
       return '<div class="tile"><div class="v">'+esc(x[0])+'</div><div class="l">'+esc(x[1])+'</div></div>';
@@ -346,9 +346,9 @@ details.tbl summary{cursor:pointer;font-size:.85rem;color:var(--acc);font-weight
                       .map(function(s){ return s.state; });
     var best=rows[0], worst=rows[rows.length-1];
     document.getElementById('covNote').innerHTML = covMeasure==='per'
-      ? '<b>'+esc(best.n)+'</b> has '+fmt(best.v,1)+' stations per 10 million residents; '+
-        '<b>'+esc(worst.n)+'</b> has '+fmt(worst.v,1)+'. '+
-        D.totals.states+' of India’s 36 states and union territories have a station in this '+
+      ? '<b>'+esc(best.n)+'</b> has '+esc(fmt(best.v,1))+' stations per 10 million residents; '+
+        '<b>'+esc(worst.n)+'</b> has '+esc(fmt(worst.v,1))+'. '+
+        esc(D.totals.states)+' of India’s 36 states and union territories have a station in this '+
         'snapshot; the other '+(36-D.totals.states)+' have none, so they are not on this chart '+
         'and cannot appear in any ranking of the air.'+
         (noPop.length ? ' '+esc(noPop.join(', '))+' has stations but no Census 2011 population '+
