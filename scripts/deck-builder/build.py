@@ -77,6 +77,33 @@ def render_blocks(blocks):
     return "\n".join(render_block(b) for b in blocks)
 
 
+VOID = {"br", "img", "hr", "wbr", "input"}
+INLINE = {"a", "b", "br", "code", "em", "i", "mark", "small", "span", "strong", "sub", "sup"}
+
+
+def wrap_mixed(inner):
+    """Wrap panel text that sits beside inline tags in one <div>.
+
+    `.col-panel` is a column flexbox, so every bare run of text and every <em>, <sub> or
+    <br> directly inside it becomes a line of its own, and an equation prints one symbol
+    to a line.
+    """
+    depth, text, inline = 0, False, False
+    for m in re.finditer(r"<(/?)([a-zA-Z][\w-]*)[^>]*?(/?)>|([^<]+)", inner):
+        close, tag, selfclose, run = m.groups()
+        if run is not None:
+            text = text or (depth == 0 and bool(run.strip()))
+            continue
+        tag = tag.lower()
+        if close:
+            depth -= 1
+            continue
+        inline = inline or (depth == 0 and tag in INLINE)
+        if tag not in VOID and not selfclose:
+            depth += 1
+    return f"<div>{inner}</div>" if text and inline else inner
+
+
 def render_block(b):
     t = b["t"]
     if t == "body":
@@ -111,7 +138,7 @@ def render_block(b):
         color = (" " + b["color"]) if b.get("color") else ""
         title = f'<div class="col-panel-title">{b["title"]}</div>' if b.get("title") else ""
         inner = b["html"] if "html" in b else render_blocks(b.get("blocks", []))
-        return f'<div class="col-panel{color}">{title}{inner}</div>'
+        return f'<div class="col-panel{color}">{title}{wrap_mixed(inner)}</div>'
     if t == "hbox":
         color = (" " + b["color"]) if b.get("color") else ""
         return f'<div class="hbox{color}"><div class="hbox-text">{b["html"]}</div></div>'
