@@ -1,16 +1,20 @@
 #!/usr/bin/env python3
 """Reshape the CPCB station readings into one table for aqi.html.
 
+The values are AQI sub-indices, scores from 0 to 500, not concentrations; see
+scripts/fetch-aqi-data.py for the proof and issue #1465 for the day the page
+said otherwise.
+
 Three things this handles that would otherwise go quietly wrong:
 
   1. A station that reports no value for a pollutant sends the string 'NA',
-     not a zero. 330 of 3,514 rows are like that. Averaged as zero, a city
+     not a zero. Several hundred rows are like that. Averaged as zero, a city
      with two working sensors and one dead one reads a third cleaner than it
      is.
   2. Readings are per station, and cities have between one and a dozen. A
      city figure is the mean of its stations, so a city is never ranked on a
      single sensor without saying how many it has.
-  3. 'Real time' means the hour the snapshot was taken. Every reading in the
+  3. The feed is reissued every hour. Every reading in the
      file carries the same timestamp, and the build asserts that: a file
      mixing hours would be averaging across time without saying so.
 """
@@ -27,8 +31,9 @@ PAGE = ROOT / "aqi.html"
 SLOT = re.compile(
     r'(<script id="aqi-data" type="application/json">)(.*?)(</script>)', re.S)
 
-# The order the page offers them in: the two that drive health guidance first.
-POLLUTANTS = ["PM2.5", "PM10", "NO2", "SO2", "OZONE", "CO", "NH3"]
+# The order the page offers them in: the overall index, then the two that drive
+# health guidance.
+POLLUTANTS = ["AQI", "PM2.5", "PM10", "NO2", "SO2", "OZONE", "CO", "NH3"]
 
 ALIAS = {"nct of delhi": "delhi", "orissa": "odisha", "pondicherry": "puducherry",
          "uttaranchal": "uttarakhand", "a n island": "andaman nicobar island",
@@ -162,6 +167,8 @@ def main():
                   for q in POLLUTANTS},
         })
 
+    # Blank readings are counted over pollutants; the index is derived from them.
+    rows = [r for r in rows if r.get("pollutant_id") != "AQI"]
     missing = sum(1 for r in rows if num(r.get("avg_value")) is None)
     out = {
         "_source": raw["_source"],
@@ -170,15 +177,17 @@ def main():
         "_built_by": "scripts/build-aqi-explorer-data.py",
         "reading_time": reading_time,
         "_caveats": [
-            "These are readings from one hour, not an average over a day or a "
-            "year. Air quality swings with the time of day, the weather and the "
-            "season, so a single hour ranks the hour, not the city.",
+            "Each score covers the previous 24 hours (8 hours for carbon monoxide "
+            "and ozone), as the CPCB describes it. One day says little about a "
+            "year: north India's air is far worse in winter than in the monsoon, "
+            "so a December day cannot be compared with an August one.",
             "A station that did not report a pollutant is left out of the "
             "average rather than counted as zero. Each figure shows how many of "
             "the city's stations reported it.",
-            "Values are concentrations in micrograms per cubic metre (milligrams "
-            "for CO), not the composite Air Quality Index number. The AQI is "
-            "derived from the worst pollutant at a station over a longer window.",
+            "Values are index scores from 0 to 500, not concentrations. The CPCB "
+            "converts each pollutant to a score, and a station's Air Quality Index "
+            "is its highest score. A city's figure here is the plain average of "
+            "its stations.",
             "Stations sit where they were installed, usually in larger cities. "
             "A state with no station is not a state with clean air; it is a "
             "state with no measurement.",

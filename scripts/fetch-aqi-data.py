@@ -1,58 +1,91 @@
 #!/usr/bin/env python3
-"""Snapshot the CPCB station-level air quality readings into data/aqi-india.json.
+"""Snapshot the CPCB station feed into data/aqi-india.json.
 
-This is the one live series among the explorers: the CPCB publishes a fresh
-reading for every station every hour. The page still ships a snapshot rather
-than calling the API in the browser, for the same reasons as the others -- the
-key would have to be in the page, the API is rate-limited, and a visitor
-cannot act on a failed fetch. The trade is that the readings age, so the page
-states the reading time at the top rather than implying it is current.
+    python3 scripts/fetch-aqi-data.py               # fetch CPCB's feed directly
+    python3 scripts/fetch-aqi-data.py --feed FILE   # read a saved copy of the feed
 
-Re-run to refresh. Roughly 3,500 rows, so a few seconds on a registered key.
+The Central Pollution Control Board publishes one XML file holding every
+station, rewritten each hour: https://airquality.cpcb.gov.in/caaqms/rss_feed
+The page ships a snapshot rather than calling it in the browser, because a
+visitor cannot act on a failed fetch. The page states the reading time.
 
-Sources, via data.gov.in:
-  Central Pollution Control Board, real-time station readings
-  Census 2011 population, as the denominator for network coverage
+CPCB resets connections from outside India. Save the feed through an address
+in India and pass it with --feed; that is how the 24 December 2026 copy was
+made (Firecrawl, rawHtml, location IN).
+
+What the numbers are. Min, Max and Avg are AQI SUB-INDICES, scores from 0 to
+500, and they cover the previous 24 hours (8 for CO and ozone). They are not
+concentrations. main() proves it on every run: a station's published Air
+Quality Index must equal its highest Avg, which is CPCB's own definition of the
+index. Until 24 December 2026 the page labelled them as micrograms (#1465).
+
+Until that date this read data.gov.in's hourly copy of the same feed. Its
+shared demo key returns ten rows a request, so 3,900 rows took longer than the
+hour the readings last, and it refused most requests.
 """
 import json
+import subprocess
 import sys
 import time
+import xml.etree.ElementTree as ET
 from pathlib import Path
-
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-import datagov  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "aqi-india.json"
+FEED = "https://airquality.cpcb.gov.in/caaqms/rss_feed"
 
-RESOURCES = {
-    "readings": ("3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69",
-                 "Real time Air Quality Index from various locations (CPCB)"),
-    # How many people each monitoring station covers is a fact about the
-    # network, not about the air, and it is the part that varies most.
-    "population": ("cd3f9ecd-0bc3-406a-bb7d-8562ffb75083",
-                   "State/UT-wise Population, Decadal Growth Rate and Density, Census 2011"),
-}
+
+def read_feed(args):
+    if args[:1] == ["--feed"]:
+        return Path(args[1]).read_bytes()
+    return subprocess.run(["curl", "-sSf", "--max-time", "90", FEED],
+                          capture_output=True, check=True).stdout
 
 
 def main():
-    out = {
-        "_source": ("Central Pollution Control Board and the Office of the Registrar General "
-                    "of India, via data.gov.in (Open Government Data Platform)"),
-        "_licence": "Government Open Data Licence - India",
-        "_note": ("Station readings are hourly and this file is a snapshot of one hour. "
-                  "Refresh with scripts/fetch-aqi-data.py."),
-        "_fetched": time.strftime("%Y-%m-%d %H:%M"),
-        "series": {},
-    }
-    for name, (rid, title) in RESOURCES.items():
-        print(f"  {name}: {title[:70]}")
-        rows = datagov.fetch_all(rid, quiet=True)
-        print(f"    {len(rows):,} rows")
-        out["series"][name] = {"resource_id": rid, "title": title, "rows": rows}
+    root = ET.fromstring(read_feed(sys.argv[1:]))
+    rows, checked = [], 0
+    for state in root.iter("State"):
+        for city in state.iter("City"):
+            for st in city.iter("Station"):
+                base = {"state": state.get("id"), "city": city.get("id"), "station": st.get("id"),
+                        "last_update": st.get("lastupdate"),
+                        "latitude": st.get("latitude"), "longitude": st.get("longitude")}
+                avgs = []
+                for p in st.iter("Pollutant_Index"):
+                    rows.append(dict(base, pollutant_id=p.get("id"), min_value=p.get("Min"),
+                                     max_value=p.get("Max"), avg_value=p.get("Avg")))
+                    if (p.get("Avg") or "").isdigit():
+                        avgs.append(int(p.get("Avg")))
+                a = st.find("Air_Quality_Index")
+                value = (a.get("Value") or "NA") if a is not None else "NA"
+                rows.append(dict(base, pollutant_id="AQI", min_value="NA", max_value="NA", avg_value=value))
+                if value.isdigit():
+                    if int(value) != max(avgs, default=None):
+                        raise SystemExit("FAIL - %s: index %s is not its highest sub-index %s. The feed may have "
+                                         "changed what it reports; do not publish." % (st.get("id"), value, avgs))
+                    checked += 1
+    stations = {r["station"] for r in rows}
+    if len(stations) < 400 or checked < 300:
+        raise SystemExit("FAIL - only %d stations, %d with an index; the feed looks truncated" % (len(stations), checked))
 
+    # Census 2011 population does not change, so it is carried over.
+    population = json.loads(OUT.read_text(encoding="utf-8"))["series"]["population"]
+    out = {
+        "_source": ("Central Pollution Control Board station feed (airquality.cpcb.gov.in); population from the "
+                    "Office of the Registrar General of India, Census 2011, via data.gov.in"),
+        "_licence": ("Government Open Data Licence - India for the population table and for the copy of the station "
+                     "feed on data.gov.in"),
+        "_note": ("AQI sub-indices (0 to 500), not concentrations. One hourly issue of the feed. "
+                  "Refresh with scripts/fetch-aqi-data.py."),
+        "_fetched": time.strftime("%Y-%m-%d"),
+        "series": {"readings": {"resource_id": FEED, "title": "CPCB continuous monitoring stations, hourly feed",
+                                "rows": rows},
+                   "population": population},
+    }
     OUT.write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")
-    print(f"\nwrote {OUT.relative_to(ROOT)}")
+    print("wrote %s: %d stations, index equals the highest sub-index at all %d stations that have one"
+          % (OUT.relative_to(ROOT), len(stations), checked))
     return 0
 
 

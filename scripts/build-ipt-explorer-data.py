@@ -2,21 +2,30 @@
 """India Persecution Tracker explorer: the data file and its checks.
 
     python3 scripts/build-ipt-explorer-data.py --extract DIR   # rewrite data/ipt-india.json
+    python3 scripts/build-ipt-explorer-data.py --add ipt2026-3 DIR   # append one new edition, leave the rest alone
     python3 scripts/build-ipt-explorer-data.py                 # CI: validate the data and the page that loads it
 
 data/ipt-india.json is a navigation and analysis layer over the South Asia
 Justice Campaign's India Persecution Tracker (southasiajusticecampaign.org),
-four editions: 2025 (annual), 2025 July-September, 2026 January-April and
-2026 May-July. It is not a republication. Each record is one source-linked
+five editions: 2025 (annual), 2025 July-September, 2026 January-April,
+2026 May-July and 2026 August-October. It is not a republication. Each record is one source-linked
 sentence from an edition, kept to 240 characters, credited, and linked to the
 news report SAJC cites and to the edition it came from. The explorer never
 claims the records are complete: SAJC says its own are not.
 
---extract reads a folder holding the four saved editions (ipt2025.html,
-ipt2025-3.html, ipt2026-1.html, ipt2026-2.html) and, in maps/, the map files
+--extract reads a folder holding the five saved editions (ipt2025.html,
+ipt2025-3.html, ipt2026-1.html, ipt2026-2.html, ipt2026-3.html) and, in maps/, the map files
 those editions embed (killings_map_2026-Q1_v5.html, killings_map_2026-Q2_v1.html,
 demolitions_map_2026-Q1_v1.html, demolitions_map_2026-Q2_v1.html,
-violence_choropleth_2026-Q1_v1.html, IPT_anticonversion-map_v2.html).
+violence_choropleth_2026-Q1_v1.html, IPT_anticonversion-map_v2.html,
+IPT_hero_2026-3_interactive_v2.html).
+
+--add is the way to take in a new edition. It appends that edition's records
+after the existing ones, so record ids stay put. From edition 2026/3 SAJC draws
+one map holding every kind of incident (`const P`); only its killings and
+demolitions are taken, and only marks SAJC counts in its own totals (`s` true).
+The 118 "half-encounter" shootings and the hate-crime assaults on that map have
+no layer here because no earlier edition mapped them.
 
 Decisions that are easy to undo by accident:
 
@@ -40,6 +49,7 @@ import json
 import re
 import sys
 from collections import Counter
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -53,6 +63,7 @@ EDITIONS = {
     "ipt2025-3": dict(id="ipt2025-3", label="2025 July to September", start="2025-07-01", end="2025-09-30"),
     "ipt2026-1": dict(id="ipt2026-1", label="2026 January to April", start="2026-01-01", end="2026-04-30"),
     "ipt2026-2": dict(id="ipt2026-2", label="2026 May to July", start="2026-05-01", end="2026-07-31"),
+    "ipt2026-3": dict(id="ipt2026-3", label="2026 August to October", start="2026-08-01", end="2026-10-31"),
 }
 
 # (panel index) -> (section, actor). Read off the first paragraph of every panel.
@@ -64,6 +75,11 @@ SECTIONS = {
     "remedy": "Lack of effective remedy", "overview": "Overview", "mixed": "Rights, civic space and discrimination",
 }
 PANELS = {
+    # Expulsions and disenfranchisement swapped places in this edition.
+    "ipt2026-3": {0: ("overview", None), 2: ("life", "state"), 3: ("life", "non-state"), 4: ("arrests", None),
+                  6: ("torture", "state"), 7: ("torture", "non-state"), 8: ("expulsions", None),
+                  9: ("disenfranchisement", None), 10: ("hate", None), 11: ("freedom", None), 12: ("discrimination", None),
+                  13: ("civic", None), 14: ("remedy", None)},
     "ipt2026-2": {0: ("overview", None), 2: ("life", "state"), 3: ("life", "non-state"), 4: ("arrests", None),
                   6: ("torture", "state"), 7: ("torture", "non-state"), 8: ("disenfranchisement", None),
                   9: ("expulsions", None), 10: ("hate", None), 11: ("freedom", None), 12: ("discrimination", None),
@@ -186,9 +202,11 @@ def excerpt_of(sentence):
     return plain, False
 
 
-def extract_editions(folder):
+def extract_editions(folder, only=None):
     recs, counts = [], {}
     for eid, ed in EDITIONS.items():
+        if only and eid != only:
+            continue
         text = (folder / (eid + ".html")).read_text(encoding="utf-8")
         panels = panels_of(text)
         n_panels = 0
@@ -238,6 +256,53 @@ def json_after(s, name):
     raise SystemExit("unterminated %s" % name)
 
 
+# Edition 2026/3 onwards: one map file per edition, every incident in one list.
+HERO_MAPS = {"ipt2026-3": "IPT_hero_2026-3_interactive_v2.html"}
+
+
+def extract_hero(folder, eid):
+    """Killings and demolitions from SAJC's single incident map."""
+    s = (folder / "maps" / HERO_MAPS[eid]).read_text(encoding="utf-8")
+    points, _ = json.JSONDecoder().raw_decode(s[s.index("const P = [") + 10:])
+    killings, demolitions = [], []
+    for p in points:
+        if not p["s"] or not p["c"].startswith(("killing_", "demolition_")):
+            continue
+        place, state = p["p"].rsplit(", ", 1)
+        m = re.fullmatch(r"(\d{1,2}) (\w+) (\d{4})", p["d"])
+        iso = "%s-%02d-%02d" % (m.group(3), MONTHS[m.group(2)], int(m.group(1))) if m else None
+        rec = {"edition": eid, "date": iso, "date_text": None if iso else p["d"].replace("\u2013", " to "),
+               "place": place, "state": ALIASES.get(state, state), "lat": float(p["lat"]), "lon": float(p["lon"])}
+        summary = None if sensitive(p["t"]) else tidy_dashes(p["t"])
+        if p["c"].startswith("killing_"):
+            killings.append(dict(rec, victims=int(p["v"]), actor="state" if p["c"] == "killing_state" else "non-state",
+                                 summary=summary))
+        else:
+            religious = p["c"] == "demolition_religious"
+            demolitions.append(dict(rec, type="religious structure" if religious else "homes, businesses or other property",
+                                    kind="religious" if religious else "property", summary=summary))
+    return killings, demolitions
+
+
+def add_edition(eid, folder, retrieved):
+    folder = Path(folder)
+    data = json.loads(DATA.read_text(encoding="utf-8"))
+    if any(e["id"] == eid for e in data["meta"]["editions"]):
+        raise SystemExit("%s is already in %s" % (eid, DATA.name))
+    recs = extract_editions(folder, only=eid)
+    last = max(r["id"] for r in data["records"])
+    for i, r in enumerate(recs, last + 1):
+        r["id"] = i
+    k, d = extract_hero(folder, eid)
+    data["meta"]["editions"].append(dict(EDITIONS[eid], url="%s%s/" % (BASE, eid)))
+    data["meta"]["retrieved"] = retrieved
+    data["records"] += recs
+    data["killings"] += k
+    data["demolitions"] += d
+    DATA.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print("added %s: %d records, %d killing marks, %d demolition marks" % (eid, len(recs), len(k), len(d)))
+
+
 def extract_maps(folder):
     killings, demolitions = [], []
     for q, ed in (("2026-Q1_v5", "ipt2026-1"), ("2026-Q2_v1", "ipt2026-2")):
@@ -256,6 +321,10 @@ def extract_maps(folder):
             demolitions.append({"edition": ed, "date": iso, "date_text": None if iso else r["date"], "place": r["loc"], "state": r["state"],
                                 "lat": float(r["lat"]), "lon": float(r["lon"]), "type": r["type"], "kind": r["cat"],
                                 "summary": None if sensitive(r["summary"]) else r["summary"]})
+    for eid in HERO_MAPS:
+        k, d = extract_hero(folder, eid)
+        killings += k
+        demolitions += d
     s = (folder / "maps" / "IPT_anticonversion-map_v2.html").read_text(encoding="utf-8")
     raw = json_after(s, "stateData")
     laws = []
@@ -276,7 +345,7 @@ def extract(folder):
             "editions": [dict(EDITIONS[e], url="%s%s/" % (BASE, e)) for e in EDITIONS],
             "note": "Each record is one source-linked sentence from an edition, shortened to 240 characters and credited. "
                     "The editions say their own record is not exhaustive. Counts here are counts of these records.",
-            "retrieved": "2026-11-19",
+            "retrieved": "2026-12-24",
         },
         "records": recs, "killings": k, "demolitions": d, "anticonversion": laws,
         "map": json.loads((ROOT / "data" / "datacentres-india.json").read_text(encoding="utf-8"))["map"],
@@ -337,6 +406,8 @@ def main():
     args = sys.argv[1:]
     if args[:1] == ["--extract"]:
         extract(args[1]); return
+    if args[:1] == ["--add"]:
+        add_edition(args[1], args[2], date.today().isoformat()); return
     data = json.loads(DATA.read_text(encoding="utf-8"))
     errs = validate(data)
     if errs:
