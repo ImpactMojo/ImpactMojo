@@ -209,6 +209,7 @@ Hands-on workbenches where you build, design, and practice real skills.
 | 6 | Community Development Studio | MEL | [Open](/Labs/community-lab.html) |
 | 7 | Policy & Advocacy Studio | Philosophy & Governance | [Open](/Labs/policy-advocacy-lab.html) |
 | 8b | Value for Money Studio | MEL | [Open](/Labs/value-for-money-lab.html) |
+| 8d | Fieldwork Planner Studio | MEL | [Open](/Labs/fieldwork-planner-lab.html) |
 | 8c | Noncompliance and LATE Studio | MEL | [Open](/Labs/noncompliance-late-lab.html) |
 | 8 | Risk and Mitigation Studio | MEL | [Open](/Labs/risk-mitigation-lab.html) |
 | 9 | Resource and Sustainability Studio | MEL | [Open](/Labs/resource-sustainability-lab.html) |

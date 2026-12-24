@@ -2,6 +2,20 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.433.0 - December 24, 2026 (Fieldwork Planner Studio)
+
+### Added
+
+- **Fieldwork Planner Studio** at `/Labs/fieldwork-planner-lab.html`, the 38th Free Studio. It joins the survey cost estimator and the field timeline planner promised in the 2026 roadmap post. Field days come from interviews, sites, listing, moving and team size. The same inputs drive a budget in rupees and a calendar that skips ticked festivals (Department of Personnel and Training, holidays in 2027) and counts field days inside the normal monsoon season (India Meteorological Department). Pay and daily allowance start from the minimums in the tender for the second wave of the Longitudinal Ageing Study in India. Lines with no published rate start blank and are listed as left out of the total.
+
+### Fixed
+
+- **The Noncompliance and LATE Studio showed its running text in Times New Roman** (#1474). The page now sets the same font as the other Studios.
+
+### For Learners
+
+- **Fieldwork Planner Studio** - work out field days, a budget in rupees and a 2027 calendar that steps around festivals and the monsoon, then download the plan.
+
 ## v10.432.0 - December 24, 2026 (2026 roadmap post updated)
 
 ### Fixed

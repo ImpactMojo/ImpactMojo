@@ -1092,6 +1092,23 @@ jobs:
       - name: Check the Studio's calculation core against the exact reference
         run: node scripts/test-late-lab.mjs
 
+  fieldwork-planner:
+    name: Fieldwork Planner Studio arithmetic
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      # A wrong day count or a mistyped festival date still draws a tidy calendar
+      # and a tidy budget. The test cuts the page's calculation core out and
+      # compares it with scripts/fieldwork-planner-reference.py, which walks the
+      # calendar one date at a time and adds the rupees up in exact fractions.
+      - name: Check the Studio's dates and rupees against the reference
+        run: node scripts/test-fieldwork-planner.mjs
+
   studio-submit:
     name: Studio submissions and gradebook CSV
     runs-on: ubuntu-latest
