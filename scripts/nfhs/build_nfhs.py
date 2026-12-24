@@ -11,58 +11,12 @@ SRC = "/tmp/claude-0/-home-user-ImpactMojo/ca887b3f-2cee-5895-ae94-988cdf63214a/
 OUT = "/home/user/ImpactMojo/data/nfhs"
 os.makedirs(OUT, exist_ok=True)
 
-SYN = [('pashchimi','west'),('pashchim','west'),('paschim','west'),('purba','east'),('purbi','east'),
-       ('uttar','north'),('dakshin','south'),('madhya','central'),('purvi','east'),('poorvi','east')]
-def nrm(s):
-    s=(s or '').lower(); s=re.sub(r'\(.*?\)','',s); s=s.replace('&','and')
-    s=re.sub(r'[^a-z0-9]','',s); s=s.replace('district','')
-    for a,b in SYN: s=s.replace(a,b)
-    return s
-def nstate(s):
-    # NOTE: state names must NOT go through the district SYN table (which maps
-    # uttar->north, madhya->central etc.) or "Uttar Pradesh" -> "northpradesh".
-    s=(s or '').lower(); s=re.sub(r'\(.*?\)','',s); s=s.replace('&','and'); s=re.sub(r'[^a-z0-9]','',s)
-    s=s.replace('nctof','').replace('nct','').replace('islands','island').replace('orissa','odisha')
-    s=s.replace('uttaranchal','uttarakhand').replace('pondicherry','puducherry')
-    # merge the two NFHS UTs onto the combined geometry state
-    if s in ('damananddiu','dadraandnagarhaveli'): s='dadraandnagarhavelianddamananddiu'
-    return s
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from names import nrm, nstate, ALIAS, fix_nfhs5
 
-# --- explicit renamings a fuzzy matcher gets wrong (NFHS name -> geometry name), by norm(state) ---
-ALIAS = {
- 'uttarpradesh': {'faizabad':'Ayodhya','jyotibaphulenagar':'Amroha','kanshiramnagar':'Kasganj',
-    'mahamayanagar':'Hathras','santravidasnagar':'Bhadohi','kheri':'Lakhimpur Kheri','mahrajganj':'Maharajganj'},
- 'karnataka': {'bangalore':'Bengaluru Urban','bangalorerural':'Bengaluru Rural','gulbarga':'Kalaburagi',
-    'mysore':'Mysuru','bellary':'Ballari','bijapur':'Vijayapura','belgaum':'Belagavi','shimoga':'Shivamogga',
-    'tumkur':'Tumakuru','bagalkot':'Bagalkote','chikmagalur':'Chikkamagaluru','chamarajanagar':'Chamarajanagara'},
- 'haryana': {'mewat':'Nuh','gurgaon':'Gurugram','dadri':'Charkhi Dadri'},
- 'westbengal': {'haora':'Howrah','hugli':'Hooghly','kochbihar':'Cooch Behar','maldah':'Malda',
-    'northtwentyfourparganas':'North 24 Parganas','southtwentyfourparganas':'South 24 Parganas',
-    'puruliya':'Purulia','paschimbarddhaman':'Paschim Bardhaman'},
- 'odisha': {'anugul':'Angul','baleshwar':'Balasore','baudh':'Boudh','debagarh':'Deogarh',
-    'jagatsinghapur':'Jagatsinghpur','jajapur':'Jajpur'},
- 'gujarat': {'aravali':'Aravalli','kachchh':'Kutch','mahesana':'Mehsana','thedangs':'Dang'},
- 'punjab': {'firozpur':'Ferozepur','gurudaspur':'Gurdaspur','muktsar':'Sri Muktsar Sahib',
-    'sahibzadaajitsinghnagar':'S.A.S. Nagar'},  # SAS Nagar = Mohali (kept distinct from Nawanshahr)
- 'rajasthan': {'chittaurgarh':'Chittorgarh','dhaulpur':'Dholpur','jalor':'Jalore'},
- 'maharashtra': {'bid':'Beed','buldana':'Buldhana','gondiya':'Gondia','raigarh':'Raigad'},
- 'jammuandkashmir': {'badgam':'Budgam','bandipore':'Bandipora','baramula':'Baramulla','shupiyan':'Shopiyan'},
- 'himachalpradesh': {'lahulandspiti':'Lahaul and Spiti'},
- 'jharkhand': {'kodarma':'Koderma'},
- 'madhyapradesh': {'narsimhapur':'Narsinghpur'},
- 'chhattisgarh': {'dantewada':'Dakshin Bastar Dantewada'},
- 'tamilnadu': {'kanniyakumari':'Kanyakumari','thenilgiris':'Nilgiris'},
- 'sikkim': {'east':'East Sikkim','north':'North Sikkim','south':'South Sikkim','west':'West Sikkim'},
- 'telangana': {'jangoan':'Jangaon','komarambheemasifabad':'Komaram Bheem'},
- 'tripura': {'unakoti':'Unokoti'},
- 'andamanandnicobarisland': {'nicobar':'Nicobars'},
- 'arunachalpradesh': {'dibangvalley':'Lower Dibang Valley'},  # NFHS old undivided ~ lower valley bulk
- 'andhrapradesh': {'sripottisriramulunellore':'S.P.S. Nellore','ysr':'Y.S.R. Kadapa'},
- 'dadraandnagarhavelianddamananddiu': {'dadraandnagarhaveli':'Dadra and Nagar Haveli','daman':'Daman','diu':'Diu'},
-}
 DROP = {('jammuandkashmir','datanotavailable')}          # junk row
 # districts with no separate polygon in this boundary set -> data views only, not the map
-NO_POLYGON_NOTE = {('maharashtra','mumbaisuburban')}
+NO_POLYGON_NOTE = {('maharashtra','mumbaisuburban'),('arunachalpradesh','dibangvalley')}
 
 # ---------- load geometry ----------
 geo = json.load(open(f"{SRC}/maps/geojson/india.geojson"))
@@ -253,7 +207,7 @@ payload={'meta':{'source':'IIPS/MoHFW NFHS-4 (2015-16) & NFHS-5 (2019-21) distri
                  'districts':len(data_out),'mapped':len(geo_out),'indicators':len(catalog)},
          'catalog':catalog,'hero':hero,'data':data_out}
 json.dump(geojson,open(f"{OUT}/india-districts-geo.json",'w'),separators=(',',':'))
-json.dump(payload,open(f"{OUT}/nfhs-districts.json",'w'),separators=(',',':'))
+json.dump(fix_nfhs5(payload),open(f"{OUT}/nfhs-districts.json",'w'),separators=(',',':'))
 print("viewBox: %.0f x %.0f"%(W,H))
 for fn in ['india-districts-geo.json','nfhs-districts.json']:
     print("  %s : %.0f KB"%(fn, os.path.getsize(f"{OUT}/{fn}")/1024))

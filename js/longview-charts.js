@@ -1279,14 +1279,14 @@ window.LV = (function() {
     if (window.LV_UPSET) {
       upset('c-upset-deprivation', window.LV_UPSET.deprivation,
         { acc: 1, unit: 'districts',
-          caption: 'Each column is one exact combination. 706 districts, NFHS-5.',
-          alt: 'UpSet plot: how six deprivations overlap across 706 Indian districts. '
+          caption: 'Each column is one exact combination. 707 districts, NFHS-5.',
+          alt: 'UpSet plot: how six deprivations overlap across 707 Indian districts. '
              + 'The largest single group is 129 districts carrying five at once: every '
              + 'one except sanitation.' });
 
       upset('c-upset-backwards', window.LV_UPSET.backwards,
         { acc: 2, unit: 'districts',
-          caption: 'Districts that moved the wrong way, NFHS-4 to NFHS-5. 574 districts.',
+          caption: 'Districts that moved the wrong way, NFHS-4 to NFHS-5. 575 districts.',
           alt: 'UpSet plot: which indicators went backwards between the two survey rounds. '
              + 'The largest group is 128 districts where both women\u2019s and '
              + 'children\u2019s anaemia worsened together.' });
@@ -1988,14 +1988,14 @@ window.LV = (function() {
       how:"Each cell is coloured by its value on a single green scale, with the number printed in the cell so colour and figure agree.",
       look:"Most rows turn greener from left to right. The bottom row doesn't." },
     'c-upset-deprivation': { tag:'Poverty · Method', title:'Deprivation travels in packs',
-      takeaway:"Only 21 of 706 districts clear all six thresholds. The single biggest group \u2014 129 districts \u2014 carries five at once: stunting, anaemia, child marriage, no clean cooking fuel and women under-schooled. The one it does not include is sanitation.",
+      takeaway:"Only 21 of 707 districts clear all six thresholds. The single biggest group \u2014 129 districts \u2014 carries five at once: stunting, anaemia, child marriage, no clean cooking fuel and women under-schooled. The one it does not include is sanitation.",
       source:"NFHS-5 (2019-21) district fact sheets, IIPS/MoHFW. Thresholds: stunting \u226530% and women's anaemia \u226540% are the WHO 'very high' and 'severe public health problem' marks; the other three are stated on the chart.",
       why:"A Venn diagram cannot be drawn accurately for six sets, and six separate bars actively mislead: reading 63%, 90%, 50%, 8%, 75% and 46% invites you to picture six different sets of places. An UpSet plot answers the question those bars cannot \u2014 whether the same district carries several at once. That is what 'multidimensional' poverty means, and it is the only chart form that shows it directly.",
       how:"Every column is one exact combination. The dots below say which deprivations are in it, joined by a line; the bar above says how many districts have that combination and nothing else. The small bars on the left are how common each deprivation is on its own.",
       look:"The tall column five dots deep, and which row its line skips. Sanitation is the one dimension that broke away from the pack." },
     'c-upset-backwards': { tag:'Health & Nutrition', title:'What went backwards',
-      takeaway:"Between the two rounds, sanitation went backwards in 20 districts and clean cooking fuel in 13. Women's anaemia went backwards in 353, and children's in 401 \u2014 and in 128 districts the two worsened together, the largest single pattern of reversal.",
-      source:"NFHS-4 (2015-16) and NFHS-5 (2019-21) district fact sheets, IIPS/MoHFW. 574 districts have comparable values on all eight indicators.",
+      takeaway:"Between the two rounds, sanitation went backwards in 20 districts and clean cooking fuel in 13. Women's anaemia went backwards in 354, and children's in 402 \u2014 and in 128 districts the two worsened together, the largest single pattern of reversal.",
+      source:"NFHS-4 (2015-16) and NFHS-5 (2019-21) district fact sheets, IIPS/MoHFW. 575 districts have comparable values on all eight indicators.",
       why:"National averages can hide who moved and who did not. Counting the districts that went the wrong way, and then asking which reversals travelled together, separates a broad retreat from a handful of unlucky places \u2014 something a line of national averages cannot do.",
       how:"Same reading as the chart above: a column is one exact combination of indicators that worsened, the dots say which, and the bar says how many districts.",
       look:"How short the infrastructure rows are against the two anaemia rows. Things the state builds improved almost everywhere; things measured in people's blood did not." },

@@ -3,37 +3,37 @@
 window.LV_UPSET = {
  "deprivation": {
   "round": "NFHS-5 (2019-21)",
-  "universe": 706,
+  "universe": 707,
   "sets": [
    {
     "key": "stunting",
     "label": "Child stunting",
-    "n": 445
+    "n": 446
    },
    {
     "key": "anaemia",
     "label": "Women anaemic",
-    "n": 633
+    "n": 634
    },
    {
     "key": "fuel",
     "label": "No clean cooking fuel",
-    "n": 351
+    "n": 352
    },
    {
     "key": "sanitation",
     "label": "No safe sanitation",
-    "n": 56
+    "n": 57
    },
    {
     "key": "schooling",
     "label": "Women under-schooled",
-    "n": 530
+    "n": 531
    },
    {
     "key": "marriage",
     "label": "Child marriage",
-    "n": 323
+    "n": 324
    }
   ],
   "shown": [
@@ -88,7 +88,7 @@ window.LV_UPSET = {
      "schooling",
      "stunting"
     ],
-    "n": 44
+    "n": 45
    },
    {
     "sets": [
@@ -139,17 +139,17 @@ window.LV_UPSET = {
  },
  "backwards": {
   "round": "NFHS-4 (2015-16) → NFHS-5 (2019-21)",
-  "universe": 574,
+  "universe": 575,
   "sets": [
    {
     "key": "wanaemia",
     "label": "Women's anaemia",
-    "n": 353
+    "n": 354
    },
    {
     "key": "canaemia",
     "label": "Children's anaemia",
-    "n": 401
+    "n": 402
    },
    {
     "key": "stunting",
@@ -159,7 +159,7 @@ window.LV_UPSET = {
    {
     "key": "marriage",
     "label": "Child marriage",
-    "n": 143
+    "n": 144
    },
    {
     "key": "schooling",
@@ -214,7 +214,7 @@ window.LV_UPSET = {
      "marriage",
      "wanaemia"
     ],
-    "n": 39
+    "n": 40
    },
    {
     "sets": [

@@ -2,7 +2,11 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
-## v10.429.0 - December 24, 2026 (Persecution tracker and air quality data)
+## v10.429.0 - December 24, 2026 (NFHS-6 by district, persecution tracker, air quality)
+
+### Added
+
+- **NFHS-6 by district in the NFHS District Explorer.** The page opens on the 2023-24 survey: 93 indicators for 715 districts, each beside the NFHS-5 figure from the same sheet. A switch brings back NFHS-4 to NFHS-5, which still covers anaemia, sanitation and cooking fuel. IIPS publishes these sheets as PDFs, so the figures come from two tables other people typed from them, by Saket Choudhary and N. K. Patra. The two agree on every figure. We checked them against the official state totals (84 figures equal, 1,341 within range) and against the NFHS-5 sheets. Figures the sheets mark as small samples are in brackets and are left out of the rankings.
 
 ### Changed
 
@@ -12,9 +16,13 @@ What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](h
 ### Fixed
 
 - **The Air Quality Explorer called index scores concentrations** (#1465). The station values are scores from 0 to 500 covering the previous 24 hours, and the page gave them in micrograms and milligrams for a single hour. The units are gone, the scale is explained, and the station counts were never affected.
+- **The NFHS District Explorer had nine districts' NFHS-5 figures under the wrong name** (#1467). Six districts of Delhi (North, North East, North West, South, South East, South West) carried each other's figures, Mahoba and Maharajganj in Uttar Pradesh were swapped, and Sahibganj in Jharkhand showed those of Saraikela-Kharsawan, which was missing. All ten now match the official sheets, and the count is 707 districts. NFHS-4 figures moved with them. The two Long View charts drawn from this file change by one district.
+- **The NFHS District Explorer coloured some indicators the wrong way** (#1467). A rise in sick children being treated was shown as a worsening, and a rise in out-of-pocket spending on childbirth as an improvement. An empty duplicate indicator is gone, which leaves 104.
+- **The NFHS District Explorer cut off its map on phones** (#1467). The map card and the rankings were wider than a 390px screen, and the right-hand side could not be reached. Both now fit.
 
 ### For Learners
 
+- **NFHS District Explorer** now shows NFHS-6 (2023-24) for 715 districts, with the change since NFHS-5.
 - **India Persecution Tracker Explorer** now runs to October 2026, with 2,168 source-linked records from five editions.
 - **Air Quality Explorer** now covers 559 monitoring stations and shows each city's Air Quality Index.
 

@@ -426,6 +426,22 @@ jobs:
       - name: Check the Data retrieved line on each page
         run: python3 scripts/build-explorer-freshness.py --check
 
+  nfhs-data:
+    name: NFHS district data matches its sources
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: Setup Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+
+      # NFHS-6 districts must agree with the official state totals, and their
+      # NFHS-5 column with the NFHS-5 sheet filed under the same district name.
+      - name: Check the district files
+        run: python3 scripts/nfhs/build_nfhs6.py
+
   neet-data:
     name: NEET explorer data is current
     runs-on: ubuntu-latest
