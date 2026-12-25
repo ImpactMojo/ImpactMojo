@@ -437,7 +437,7 @@
   }
   // The group the current page belongs to, so its heading can say so.
   function currentGroup() {
-    if (GUEST) return 'Data';
+    if (GUEST) return slot.getAttribute('data-im-group') || 'Data';
     var here = normHref(location.pathname);
     for (var i = 0; i < MENU.length; i++) {
       for (var j = 0; j < MENU[i][1].length; j++) {

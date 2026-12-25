@@ -16,7 +16,7 @@ thing it counts maintained in another. This checks three of them:
   * every card links to a file that exists
 
 And one more, added after #1064. The two cards that point at the library from
-*outside* it -- on index.html and libraries.html -- had gone on describing four
+*outside* it -- on index.html and the old libraries.html -- had gone on describing four
 frameworks and "171 statistics" long after there were eight, and the homepage
 card still said "Open the wheel". Neither was covered by anything: this script
 deliberately stopped at the library's own directory, and check-counts.py reads
@@ -39,7 +39,7 @@ ROOT = Path(__file__).resolve().parent.parent
 INDEX = ROOT / "fundamentals" / "index.html"
 
 # Cards elsewhere on the site that point at the library (#1064).
-ENTRY_POINTS = ["index.html", "libraries.html"]
+ENTRY_POINTS = ["index.html"]
 
 # A number immediately in front of one of these nouns is a count of the library,
 # which is what must not be hardcoded outside it. "Fundamentals" on its own, or a

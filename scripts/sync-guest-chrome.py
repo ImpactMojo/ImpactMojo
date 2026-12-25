@@ -5,14 +5,14 @@
     python3 scripts/sync-guest-chrome.py --check    # compare, exit 1 on a difference
 
 climatetrace, devindicators, sdgtracker, howindialives, industrygroups,
-policydhara, devdiscourses, casestudies and devdata are separate repositories on their own
+policydhara, devdiscourses, casestudies, devdata and workbooks are separate repositories on their own
 hosting. Each carries
 its own copy of the bar, so none of them depends on impactmojo.in being up and
 each one's Content-Security-Policy can stay at script-src 'self'. The copies are
 never edited there. Change js/site-chrome.js, css/site-chrome-guest.css or
 css/site-row.css, css/data-site.css, js/data-forms.js, js/india-outline.js or js/ga-load.js here, run this, and commit in each repository.
 
-The site icons are copied the same way, to all nine.
+The site icons are copied the same way, to all ten. workbooks keeps its own icon.
 
 It expects the repositories cloned beside this one and names any it cannot find.
 CI cannot run it, because CI has only this repository.
@@ -47,6 +47,7 @@ SITES = {
     'development-discourses': ('site-chrome', READING + SERIF + EXTENDED, []),
     'dev-case-studies': ('site-chrome', READING + SERIF + EXTENDED, []),
     'devdata-practice': ('docs/site-chrome', READING + SERIF, []),
+    'fieldbooks': ('site/site-chrome', READING, []),
 }
 # The browser tab shows the ImpactMojo mark on every subdomain site. The two larger
 # sizes are for a site with a web app manifest.
