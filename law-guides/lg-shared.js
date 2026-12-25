@@ -29,3 +29,17 @@
     });
   });
 })();
+
+/* Law pages: print with every closed point open, and open the point an address names. */
+(function () {
+  'use strict';
+  var closed = [];
+  window.addEventListener('beforeprint', function () {
+    closed = Array.prototype.slice.call(document.querySelectorAll('.lg2 details:not([open])'));
+    closed.forEach(function (d) { d.open = true; });
+  });
+  window.addEventListener('afterprint', function () {
+    closed.forEach(function (d) { d.open = false; });
+    closed = [];
+  });
+})();
