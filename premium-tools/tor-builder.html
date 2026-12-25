@@ -471,7 +471,7 @@ body.dark-mode .skip-link, [data-theme="dark"] .skip-link, html.dark .skip-link 
 <script>
 const SKEY = 'imx-tor-builder-v1';
 const $ = id => document.getElementById(id);
-const esc = s => (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const esc = s => (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 
 const METHOD_LIBRARY = {
     quant: ['Household survey','Structured questionnaire','Quasi-experimental comparison','Administrative / MIS data analysis','Difference-in-differences'],
@@ -593,14 +593,15 @@ function render(){
     const m = model();
     const ol = a => a.length ? '<ol>'+a.map(x=>`<li>${esc(x)}</li>`).join('')+'</ol>' : '<p class="empty">—</p>';
     const ul = a => a.length ? '<ul>'+a.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>' : '<p class="empty">—</p>';
+    const cur = esc(m.cost.cur);
     let costTable = '<p class="empty">—</p>';
     const rows = m.cost.rows.filter(r=>r.item||r.cost);
     if(rows.length){
         costTable = '<table><tr><th>Item</th><th>Days</th><th>Rate</th><th>Cost</th></tr>'+
-            rows.map(r=>`<tr><td>${esc(r.item)}</td><td>${r.days}</td><td>${m.cost.cur}${fmt(r.rate)}</td><td>${m.cost.cur}${fmt(r.cost)}</td></tr>`).join('')+
-            `<tr><td colspan="3"><strong>Subtotal</strong></td><td><strong>${m.cost.cur}${fmt(m.cost.sub)}</strong></td></tr>`+
-            (m.cost.cont? `<tr><td colspan="3">Contingency (${Math.round(m.cost.cont*100)}%)</td><td>${m.cost.cur}${fmt(m.cost.sub*m.cost.cont)}</td></tr>`:'')+
-            `<tr><td colspan="3"><strong>Total</strong></td><td><strong>${m.cost.cur}${fmt(m.cost.total)}</strong></td></tr></table>`;
+            rows.map(r=>`<tr><td>${esc(r.item)}</td><td>${r.days}</td><td>${cur}${fmt(r.rate)}</td><td>${cur}${fmt(r.cost)}</td></tr>`).join('')+
+            `<tr><td colspan="3"><strong>Subtotal</strong></td><td><strong>${cur}${fmt(m.cost.sub)}</strong></td></tr>`+
+            (m.cost.cont? `<tr><td colspan="3">Contingency (${Math.round(m.cost.cont*100)}%)</td><td>${cur}${fmt(m.cost.sub*m.cost.cont)}</td></tr>`:'')+
+            `<tr><td colspan="3"><strong>Total</strong></td><td><strong>${cur}${fmt(m.cost.total)}</strong></td></tr></table>`;
     }
     $('preview').innerHTML = `
         <h2 class="doc-title">${esc(m.title)||'Terms of Reference'}</h2>

@@ -8,6 +8,10 @@ What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](h
 
 - **Browser tab and bookmark names** now follow one pattern on every page: the name of the page, then "ImpactMojo". Reading companions, case challenges, Deep Dives, Data Notes, law guides and workshop handouts say what they are in brackets after the name. Four pages that had no icon in the browser tab now have one.
 
+### Fixed
+
+- **Typed text in the Research Question Builder, the Terms of Reference Builder and the content manager** (#1498) is now shown exactly as typed, including brackets, ampersands and quotation marks.
+
 ## v10.441.0 - December 25, 2026 (Studios keep names exactly as typed)
 
 ### Changed

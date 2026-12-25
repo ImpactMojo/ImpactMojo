@@ -325,26 +325,29 @@
      * @returns {string} HTML
      */
     renderField: function (field, value, prefix) {
+      var esc = function (s) {
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      };
       var id = prefix + '_' + field.key.replace(/\./g, '_');
       var html = '<div class="cms-field">';
       html += '<label class="cms-label" for="' + id + '">' + field.label + '</label>';
 
       if (field.type === 'textarea') {
-        html += '<textarea class="cms-input cms-textarea" id="' + id + '" data-key="' + field.key + '">' + (value || '') + '</textarea>';
+        html += '<textarea class="cms-input cms-textarea" id="' + id + '" data-key="' + field.key + '">' + esc(value || '') + '</textarea>';
       } else if (field.type === 'select') {
         html += '<select class="cms-input cms-select" id="' + id + '" data-key="' + field.key + '">';
         (field.options || []).forEach(function (opt) {
           var selected = opt === value ? ' selected' : '';
-          html += '<option value="' + opt + '"' + selected + '>' + opt + '</option>';
+          html += '<option value="' + esc(opt) + '"' + selected + '>' + esc(opt) + '</option>';
         });
         html += '</select>';
       } else if (field.type === 'checkbox') {
         var checked = value ? ' checked' : '';
         html += '<input type="checkbox" class="cms-checkbox" id="' + id + '" data-key="' + field.key + '"' + checked + '>';
       } else if (field.type === 'number') {
-        html += '<input type="number" class="cms-input" id="' + id + '" data-key="' + field.key + '" value="' + (value || '') + '">';
+        html += '<input type="number" class="cms-input" id="' + id + '" data-key="' + field.key + '" value="' + esc(value || '') + '">';
       } else {
-        html += '<input type="text" class="cms-input" id="' + id + '" data-key="' + field.key + '" value="' + (value || '').toString().replace(/"/g, '&quot;') + '">';
+        html += '<input type="text" class="cms-input" id="' + id + '" data-key="' + field.key + '" value="' + esc(value || '') + '">';
       }
 
       html += '</div>';
