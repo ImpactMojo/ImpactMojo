@@ -13,6 +13,7 @@ These were previously listed as planned or in progress, and are now live. Each n
 - **BookSummaries expansion**: the interactive reading companion library has grown to **194 companions** across development economics, statistics, research methods, communication, leadership, and productivity. ([#272](https://github.com/ImpactMojo/ImpactMojo/issues/272))
 - **Native 101 deck migration**: all **84 foundational course decks** are now self-hosted HTML with ~100 slides each, interactive charts, and keyboard/touch navigation. No third-party presentation embeds remain.
 - **Every page in five Indian languages**: use the language menu on any page to read it in Hindi, Tamil, Bengali, Marathi or Telugu, the 101 decks, Handouts and Deep Dives included. The menus, the homepage and the flagship course pages use translations we have checked. The rest is machine translation, which is readable but not reviewed. If you spot an error, tell us and we will save the corrected wording. ([#29](https://github.com/ImpactMojo/ImpactMojo/issues/29))
+- **Survey Instrument Library**: 26 validated scales and modules to adapt, on mental health, food security, empowerment and more. ([/survey-instruments.html](/survey-instruments.html))
 - **Practitioner voices**: this was listed as a planned "practitioner interview series". It shipped as **Field Radio**, a station of **23 clips**: voice notes and short videos from practitioners, each with a full transcript, playing back-to-back and filterable by track. Every clip is in site search, including its transcript, so a phrase you half-remember finds the clip. ([Listen](/field-radio.html))
 - **Peer review system**: get feedback on your work from other practitioners, and give it. ([/peer-review.html](/peer-review.html))
 - **Certificate verification for employers**: listed as a "certificate marketplace"; what shipped is the part that matters to a hiring manager, a page that checks whether a credential is real. ([/verify-certificate.html](/verify-certificate.html))
@@ -43,7 +44,6 @@ These were previously listed as planned or in progress, and are now live. Each n
 - **Video walkthroughs for the Studios** (the interactive labs): short guided videos showing how to work through each one
 
 **Content**
-- **Survey Instrument Library**: browse and adapt *validated* instruments. Note this is not the existing [Designing a Survey Instrument](/practice-packs/survey-instrument/) Practice Pack, which teaches you to write one from scratch; the library would let you start from instruments that have already been tested.
 - More foundational (101) courses across all six tracks
 - Regional case study packs built on state-level Indian data
 

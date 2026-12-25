@@ -2,6 +2,28 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.438.0 - December 25, 2026 (Blog covers, and a better layout on phones)
+
+### For Learners
+
+- **What ImpactMojo built in 2026**: the year in review, rewritten: what the library holds now, what you can do that you could not do in February, and what comes next.
+
+### Added
+
+- **Covers for sixteen blog posts**, each drawn from the numbers in its post, and figures in nine posts that had none. The covers are drawn by `scripts/blog-covers/`.
+- **A check that every blog card has a picture** (`scripts/check-blog-covers.py`, in CI).
+
+### Changed
+
+- **What ImpactMojo built in 2026** replaces "What ImpactMojo added and corrected in 2026" at the same address. The corrections a reader needs in order to recheck a figure are kept in one short section.
+- **Related projects** no longer names the founder.
+
+### Fixed
+
+- **Blog posts without a cover, and a wrong picture** (#1484). The picture in "Learning by Doing" showed learning retention percentages that the post itself says are a myth. It now shows a finding the post cites.
+- **Pages cramped and very long on a phone** (#1485). Blog posts, the 2026 roadmap post, What's New, Products, Practice Packs, the Dataverse, Membership, Transparency and Coaching have a phone layout with wider text and shorter cards. The Products page is a little over half its former height.
+- **What's New icons that did not draw, and an old count of data explorers** (#1486). The roadmap now lists the Survey Instrument Library as shipped.
+
 ## v10.437.0 - December 24, 2026 (Equations in seven 101 decks)
 
 ### Fixed
