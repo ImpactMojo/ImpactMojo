@@ -497,6 +497,12 @@ body {
     .article-content { font-size: 1rem; }
     .article-meta { flex-direction: column; gap: 0.5rem; }
 }
+
+/* Data figures: series colours chosen for each theme. Text uses the page's own ink. */
+.fg-a { fill: #0369A1; } .fg-b { fill: #D97706; } .fg-as { stroke: #0369A1; }
+[data-theme="dark"] .fg-a, body.dark-mode .fg-a { fill: #3B9BD9; }
+[data-theme="dark"] .fg-b, body.dark-mode .fg-b { fill: #C97A1E; }
+[data-theme="dark"] .fg-as, body.dark-mode .fg-as { stroke: #3B9BD9; }
 </style>
 <style>
 /* ===== ImpactMojo Design System ===== */
@@ -831,7 +837,36 @@ better than being told.
 - [ ] The whole population aged 15 to 59
 </code></pre>
 
-                <p>A facilitator can read that and know exactly what happens in the room. So can a participant. So can a person deciding whether this session is worth an hour of their team's time, which is a group that almost never gets to see inside a workshop before committing to it.</p>
+                <figure class="article-illustration">
+<svg viewBox="0 0 420 310" role="img" aria-labelledby="figFile" style="width:100%;max-width:600px;height:auto;color:var(--text-primary)">
+<title id="figFile">What each line of the workshop file does: a single hash starts a step; ordinary text is what the room does; #[quiz] turns the step into a graded quiz; a double hash is a question; an empty checkbox is a wrong option and a ticked one is the right answer.</title>
+<g font-family="Inter, sans-serif" fill="currentColor">
+<rect x="0" y="6" width="420" height="25" rx="4" fill="currentColor" fill-opacity=".07"/>
+<rect class="fg-b" x="0" y="6" width="5" height="25"/>
+<text x="14" y="23" font-size="13" font-family="'JetBrains Mono', monospace"># Work out both ratios</text>
+<text x="14" y="47" text-anchor="start" font-size="13" fill-opacity="0.8">starts a step on screen</text>
+<rect x="0" y="58" width="420" height="25" rx="4" fill="currentColor" fill-opacity=".07"/>
+<text x="14" y="75" font-size="13" font-family="'JetBrains Mono', monospace">1. Divide women’s minutes…</text>
+<text x="14" y="99" text-anchor="start" font-size="13" fill-opacity="0.8">what the room does</text>
+<rect x="0" y="110" width="420" height="25" rx="4" fill="currentColor" fill-opacity=".07"/>
+<rect class="fg-b" x="0" y="110" width="5" height="25"/>
+<text x="14" y="127" font-size="13" font-family="'JetBrains Mono', monospace">#[quiz] Check yourself</text>
+<text x="14" y="151" text-anchor="start" font-size="13" fill-opacity="0.8">turns the step into a graded quiz</text>
+<rect x="0" y="162" width="420" height="25" rx="4" fill="currentColor" fill-opacity=".07"/>
+<rect class="fg-b" x="0" y="162" width="5" height="25"/>
+<text x="14" y="179" font-size="13" font-family="'JetBrains Mono', monospace">## What does 3.2 condition on?</text>
+<text x="14" y="203" text-anchor="start" font-size="13" fill-opacity="0.8">is the question</text>
+<rect x="0" y="214" width="420" height="25" rx="4" fill="currentColor" fill-opacity=".07"/>
+<text x="14" y="231" font-size="13" font-family="'JetBrains Mono', monospace">- [ ] Rural households only</text>
+<text x="14" y="255" text-anchor="start" font-size="13" fill-opacity="0.8">is a wrong option</text>
+<rect x="0" y="266" width="420" height="25" rx="4" fill="currentColor" fill-opacity=".07"/>
+<text x="14" y="283" font-size="13" font-family="'JetBrains Mono', monospace">- [x] Only the people who…</text>
+<text x="14" y="307" text-anchor="start" font-size="13" fill-opacity="0.8">is the right answer</text>
+</g>
+</svg>
+<figcaption>The whole format, line by line, from the kit called “The denominator decides”.</figcaption>
+</figure>
+<p>A facilitator can read that and know exactly what happens in the room. So can a participant. So can a person deciding whether this session is worth an hour of their team's time, which is a group that almost never gets to see inside a workshop before committing to it.</p>
 
                 <h2>The constraint we designed around</h2>
 
@@ -863,19 +898,14 @@ better than being told.
 
                 <p>If you forget to mark the correct option with <code>[x]</code>, the file looks completely normal. Every checkbox renders, the question reads fine, and the first you learn of the problem is a room full of people who have all been graded wrong. Similarly a <code>##</code> outside a quiz step looks like a question and is not one, and a stray <code>#</code> mid-paragraph silently splits a step in two.</p>
 
-                <p>So we wrote a short program that reads the six files and objects if a quiz has no correct answer, if a question has fewer than two options, if a heading level appears that the format does not use, or if a kit grows past twelve steps and stops fitting in the room. It runs every time one of the kits changes. We tested it by breaking a file three ways on purpose, and it caught all three.</p>
+                <p>So we wrote a short program that reads the six files and objects if a quiz has no correct answer, if a question has fewer than two options, if a heading level appears that the format does not use, or if a kit grows past twelve steps and stops fitting in the room. </p>
 
-                <p>It took about twenty minutes to write and it protects against the class of error that is otherwise discovered in public.</p>
+                
 
-                <h2>The part we are least sure about</h2>
+                <h2>Free to use and change</h2>
+<p>The six kits draw on our three-day <a href="/workshops.html">team workshops</a>. A team can run the 45-minute version itself, and can book a longer workshop if it wants one.</p>
 
-                <p>Giving away material that people currently pay us for is not obviously correct, and we should not pretend it is.</p>
-
-                <p>We run three-day <a href="/workshops.html">team workshops</a> at a flat cohort rate, and some of what is in these six files has appeared in them. The bet is that a person who runs the 45-minute version with their own team, and finds it useful, is a better prospect than a person who read a brochure, and that the ones who decide they do not need us after running it were never going to book anyway.</p>
-
-                <p>That is a bet. Ask us in a year.</p>
-
-                <p>What we are more confident about is narrower and does not depend on any of that. A workshop stored as a text file survives contact with the next person who needs it, and a workshop stored as a deck mostly does not.</p>
+                <p>A workshop stored as a text file survives contact with the next person who needs it, and a workshop stored as a deck mostly does not.</p>
 
                 <p>The files are at <a href="/facilitator-kits/">impactmojo.in/facilitator-kits</a>. Take them, change them, run them, and do not feel obliged to say where they came from.</p>
             </div>

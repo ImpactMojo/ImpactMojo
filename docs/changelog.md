@@ -2,6 +2,44 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.440.0 - December 25, 2026 (A read through the whole site)
+
+### Changed
+
+- **Wording across about 400 pages.** Pages now say what they offer and where a figure comes from, in plain sentences. Notes about how pages are built have been taken out.
+- **Body text is set in Inter** on about 290 pages that used the heading font for it. Headings are unchanged.
+- **Refund policy**: the seven-day full refund that the assessed certificate pages already promised is now written into the policy.
+- **Product labels and titles** are easier to read in both themes.
+
+### Fixed
+
+- **Out-of-date and unsourced statements** (#1488). The Labour Laws and 12A/80G digests say on their pages that the law has changed since they were written. The ASHA incentive, the tax-devolution arithmetic, the date the rural employment Act was replaced, and counts of courses, Studios and companions are corrected. Quotations and results with no source are removed, and invented cases are labelled as illustrations.
+- **Broken punctuation and wording** (#1489) in the practice packs, product pages, course quotations and blog posts.
+- **Advisory Board and account help chat** (#1493): the AI provider key a visitor enters in the Advisory Board is now encrypted before their browser keeps it, and the help chat on the account page shows a message exactly as it was typed.
+- **Pages that were hard to read on a phone** (#1490): two econometrics companions, the timelines, peer review, the theories, the handouts and the Deep Dives list.
+
+## v10.439.0 - December 25, 2026 (Blog covers, and a better layout on phones)
+
+### For Learners
+
+- **What ImpactMojo built in 2026**: the year in review, rewritten: what the library holds now, what you can do that you could not do in February, and what comes next.
+
+### Added
+
+- **Covers for sixteen blog posts**, each drawn from the numbers in its post, and figures in nine posts that had none. The covers are drawn by `scripts/blog-covers/`.
+- **A check that every blog card has a picture** (`scripts/check-blog-covers.py`, in CI).
+
+### Changed
+
+- **What ImpactMojo built in 2026** replaces "What ImpactMojo added and corrected in 2026" at the same address. The corrections a reader needs in order to recheck a figure are kept in one short section.
+- **Related projects** no longer names the founder.
+
+### Fixed
+
+- **Blog posts without a cover, and a wrong picture** (#1484). The picture in "Learning by Doing" showed learning retention percentages that the post itself says are a myth. It now shows a finding the post cites.
+- **Pages cramped and very long on a phone** (#1485). Blog posts, the 2026 roadmap post, What's New, Products, Practice Packs, the Dataverse, Membership, Transparency and Coaching have a phone layout with wider text and shorter cards. The Products page is a little over half its former height.
+- **What's New icons that did not draw, and an old count of data explorers** (#1486). The roadmap now lists the Survey Instrument Library as shipped.
+
 ## v10.438.0 - December 25, 2026 (ImpactLex in 2026)
 
 ### For Learners

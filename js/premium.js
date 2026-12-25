@@ -706,23 +706,10 @@
                 }
             }));
             
-            // Track in localStorage for analytics
+            // Earlier versions also kept a list of prompts in this browser. Nothing
+            // read it, so it is no longer written, and any old copy is removed.
             try {
-                var prompts = (typeof window.IMState !== 'undefined')
-                    ? window.IMState.upgradePrompts.get()
-                    : JSON.parse(localStorage.getItem('impactmojo_upgrade_prompts') || '[]');
-                prompts.push({
-                    required: requiredTier,
-                    current: this.currentTier,
-                    time: Date.now()
-                });
-                // Keep last 50 prompts
-                if (prompts.length > 50) prompts.shift();
-                if (typeof window.IMState !== 'undefined') {
-                    window.IMState.upgradePrompts.set(prompts);
-                } else {
-                    localStorage.setItem('impactmojo_upgrade_prompts', JSON.stringify(prompts));
-                }
+                localStorage.removeItem('impactmojo_upgrade_prompts');
             } catch (e) {
                 // Ignore storage errors
             }

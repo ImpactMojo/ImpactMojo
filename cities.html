@@ -168,7 +168,7 @@ table.data td.hi{font-weight:800;color:var(--acc)}
   gtag('config', 'G-JRCMEB9TBW');
 </script>
 <link rel="stylesheet" href="/css/fonts.css?v=1a66a15d">
-<link rel="stylesheet" href="/css/site-chrome.css?v=42fa798a">
+<link rel="stylesheet" href="/css/site-chrome.css?v=c5d3fdb6">
 </head>
 <body>
 
@@ -176,7 +176,7 @@ table.data td.hi{font-weight:800;color:var(--acc)}
   <section class="hero">
     <div class="eyebrow">Data Room · Cities &amp; the economy</div>
     <h1>LEAP Cities Explorer</h1>
-    <p class="lede">Which of India's <b>smaller cities</b> have the strongest economies? India's national accounts stop at the state line, and no official measure exists for the size or shape of a city's economy below it. The <b>LEAP Cities Index</b> fills that gap for <b>233 Tier-2 and Tier-3 cities</b>, scoring each across <b>eight sectors</b> of economic life, from manufacturing to the living foundation. Rank them, compare any two head-to-head, or read your own state's small-city story.</p>
+    <p class="lede">Which of India's <b>smaller cities</b> have the strongest economies? India's national accounts stop at the state line, and no official national series measures the economy of each city. The <b>LEAP Cities Index</b> fills that gap for <b>233 Tier-2 and Tier-3 cities</b>, scoring each across <b>eight sectors</b> of economic life, from manufacturing to the living foundation. Rank them, compare any two head-to-head, or read your own state's small-city story.</p>
     <ul class="hstats" aria-hidden="true">
       <li><b>233</b> cities</li>
       <li><b>94 + 139</b> Tier-2 and Tier-3</li>
@@ -190,7 +190,7 @@ table.data td.hi{font-weight:800;color:var(--acc)}
   <section class="about">
     <h2>What is the LEAP Cities Index, and why it matters</h2>
     <p><b>Is a city Tier 2 or Tier 3?</b> The index lists <b>94 cities as Tier 2 and 139 as Tier 3</b>, using its own population-based classification. Nagpur, for example, is Tier 2 and Baramati is Tier 3. Search for any city in the table below to see its tier. Other classifications can place the same city differently.</p>
-    <p>Most of what is written about the Indian economy is about the eight big metros. But the next phase of India's urban growth is happening in places like <b>Mangaluru, Kolhapur and Indore</b>. These cities are large enough to matter and small enough to be invisible in official statistics, because <b>GDP is not estimated below the state level</b>. The index, built by economist <b>Megha Patnaik</b> (India Productivity Lab / LUISS), synthesises <b>43 variables from official and administrative sources</b> into eight pillars mapped to the sectors of India's Gross Value Added classification, then scores every city 0–100 <b>relative to its peers</b>. It is a ruler for the part of urban India that never had one.</p>
+    <p>Most of what is written about the Indian economy is about the eight big metros. But the next phase of India's urban growth is happening in places like <b>Mangaluru, Kolhapur and Indore</b>. These cities are large enough to matter and small enough to be invisible in official statistics, because <b>the national accounts do not estimate GDP below the state level</b>. The index, built by economist <b>Megha Patnaik</b> (India Productivity Lab / LUISS), synthesises <b>43 variables from official and administrative sources</b> into eight pillars mapped to the sectors of India's Gross Value Added classification, then scores every city 0–100 <b>relative to its peers</b>. It is a ruler for the part of urban India that never had one.</p>
   </section>
 
   <div class="howto">
@@ -250,7 +250,7 @@ window.LEAP_DATA={"meta":{"src":"LEAP Cities Index 2026 · Patnaik (2026) · Zen
   var VIEW_OPTS=[["rank","Rank the cities"],["compare","Compare two cities"],["state","See the state picture"],["table","List the full table"]];
   var S={view:"rank", m:0, tier:"all", state:"all", a:0, b:2, rankAll:false, sortCol:0, sortAsc:true, q:""};
 
-  function esc(s){return String(s).replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c];});}
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
   function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim();}
   function mix(a,b,t){function h(x){x=x.replace('#','');return[parseInt(x.slice(0,2),16),parseInt(x.slice(2,4),16),parseInt(x.slice(4,6),16)];}
     var A=h(a),B=h(b),o=A.map(function(c,i){return Math.round(c+(B[i]-c)*t);});return"rgb("+o.join(",")+")";}
@@ -280,7 +280,9 @@ window.LEAP_DATA={"meta":{"src":"LEAP Cities Index 2026 · Patnaik (2026) · Zen
         var k=this.getAttribute("data-key"),v=this.value;
         if(k==="m")S.m=parseInt(v,10);
         else if(k==="a"||k==="b")S[k]=parseInt(v,10);
-        else S[k]=v;
+        else if(k==="view")S.view=v;
+        else if(k==="tier")S.tier=v;
+        else if(k==="state")S.state=v;
         if(k==="view"){renderQuestion();}
         S.rankAll=false;
         render();
@@ -300,7 +302,7 @@ window.LEAP_DATA={"meta":{"src":"LEAP Cities Index 2026 · Patnaik (2026) · Zen
     var mName=MEAS_SHORT[S.m];
     if(S.view==="rank"){
       var n=filt().length;
-      h='<div class="q">'+esc(mName)+': '+(S.tier==="all"?"all tiers":"Tier-"+S.tier)+(S.state==="all"?", all India":", "+esc(S.state))+' ('+n+' '+(n===1?'city':'cities')+')</div>'+
+      h='<div class="q">'+esc(mName)+': '+(S.tier==="all"?"all tiers":"Tier-"+esc(S.tier))+(S.state==="all"?", all India":", "+esc(S.state))+' ('+n+' '+(n===1?'city':'cities')+')</div>'+
         '<div class="sub">Scores are relative (0–100) within the 233-city set. Bars are shaded by score.</div>'+
         (S.m>0?'<div class="why">Single-pillar ranks reshuffle the league table. A mid-table composite city can lead a pillar outright.</div>':'');
     }else if(S.view==="compare"){
@@ -386,7 +388,7 @@ window.LEAP_DATA={"meta":{"src":"LEAP Cities Index 2026 · Patnaik (2026) · Zen
     var h='<div class="searchrow"><input type="search" id="tq" placeholder="Filter by city or state…" value="'+esc(S.q)+'" aria-label="Filter table"><span class="cnt">'+rows.length+' / 233</span></div>';
     h+='<div class="tablewrap"><table class="data"><thead><tr>';
     TCOLS.forEach(function(col,i){
-      h+='<th data-c="'+i+'" class="'+(i===S.sortCol?'on':'')+'">'+esc(col[0].replace(' & ',' & '))+(i===S.sortCol?(S.sortAsc?' ▲':' ▼'):'')+'</th>';
+      h+='<th data-c="'+i+'" class="'+(i===S.sortCol?'on':'')+'">'+esc(col[0])+(i===S.sortCol?(S.sortAsc?' ▲':' ▼'):'')+'</th>';
     });
     h+='</tr></thead><tbody>';
     rows.forEach(function(c){

@@ -226,7 +226,7 @@ def products_table():
 
 
 WHATS_NEW = """<div id="wt-new" class="stat-grid c3" aria-live="polite"></div>
-<p class="slide-body sm" id="wt-new-note" style="margin-top:10px">The newest additions, read from the same list as the homepage. """ + a("/updates#whats-new", "See every change") + """.</p>
+<p class="slide-body sm" id="wt-new-note" style="margin-top:10px">The newest additions. """ + a("/updates#whats-new", "See every change") + """.</p>
 <script>
 (function(){
   var box=document.getElementById('wt-new');
@@ -279,7 +279,7 @@ def slides():
             dict(num=str(n("deep-dives")), label="Deep Dives, curated readings on one question", color="red"),
             dict(num=str(n("handouts")), label="printable handouts", color="cyan"),
             dict(num=str(n("law-guides")), label="law guides for the social sector", color="amber")]),
-        dict(t="body", cls="sm", html="Every number on these slides is read from the site's own count file when the deck is built.")]))
+        dict(t="body", cls="sm", html="")]))
 
     # 2. Menu
     S.append(dict(type="divider", num="02", label="Section two", title="The site, menu by menu"))
@@ -303,7 +303,7 @@ def slides():
             dict(t="panel", color="amber", title="Translation",
                  html=f"Pages can be switched into {', '.join(E(x) for x in LANGS)} from the language switch."),
             dict(t="panel", color="indigo", title="Accessibility",
-                 html="Core pages target WCAG 2.1 AA, and an automated audit runs over every page each day. "
+                 html="Core pages target WCAG 2.1 AA, and every page is checked for accessibility each day. "
                       + a("/accessibility.html", "Read the accessibility statement"))])]))
     S.append(dict(label="Features", title="An account is optional, and adds a few things", blocks=[
         dict(t="bullets", items=[
@@ -350,7 +350,7 @@ def slides():
         dict(t="bullets", items=[
             "Capacity building and workshops for organisations, alongside the Team Plan.",
             "Partners named on the " + a("/partnerships.html", "partnerships page") + ": " + ", ".join(E(p) for p in PARTNERS) + ".",
-            "Contribute content or corrections through " + a("/contribute.html", "Contribute") + "; every known defect is listed on " + a("/known-issues.html", "Known issues") + ".",
+            "Contribute content or corrections through " + a("/contribute.html", "Contribute") + ".",
             "Write to the team from " + a("/contact.html", "Contact") + "."])]))
 
     # 6. What's new

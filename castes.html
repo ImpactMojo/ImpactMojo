@@ -105,7 +105,7 @@ details.tbl summary{cursor:pointer;font-size:.85rem;color:var(--acc);font-weight
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <link rel="stylesheet" href="/css/fonts.css?v=1a66a15d">
-<link rel="stylesheet" href="/css/site-chrome.css?v=42fa798a">
+<link rel="stylesheet" href="/css/site-chrome.css?v=c5d3fdb6">
 </head>
 <body>
 <div class="wrap">
@@ -217,10 +217,14 @@ details.tbl summary{cursor:pointer;font-size:.85rem;color:var(--acc);font-weight
   if(!D || !D.exterior){ return; }
 
   var fmt = function(n,d){ return (n==null||isNaN(n)) ? '-' :
-    n.toLocaleString('en-IN',{minimumFractionDigits:d||0,maximumFractionDigits:d||0}); };
+    Number(n).toLocaleString('en-IN',{minimumFractionDigits:d||0,maximumFractionDigits:d||0}); };
   var pct = function(a,b){ return b ? 100*a/b : 0; };
   var esc = function(s){ return String(s).replace(/[&<>"]/g,function(c){
     return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+  var int = function(n){ return Math.round(Number(n)||0); };
+  // Tooltip markup is kept here and the shape carries only its index.
+  var TIPS = [];
+  var tipRef = function(html){ return TIPS.push(html)-1; };
   var lakh = function(n){ return fmt(n/1e5,1)+' lakh'; };
   var crore = function(n){ return fmt(n/1e7,2)+' crore'; };
 
@@ -249,13 +253,14 @@ details.tbl summary{cursor:pointer;font-size:.85rem;color:var(--acc);font-weight
     svg.setAttribute('viewBox','0 0 '+W+' '+H);
     svg.setAttribute('width',W); svg.setAttribute('height',H);
     var ttl=svg.querySelector('title');
-    svg.innerHTML=(ttl?ttl.outerHTML:'')+g.join('');
+    svg.innerHTML=g.join('');
+    if(ttl) svg.insertBefore(ttl,svg.firstChild);
   }
   function tips(svg,tip,W,H,left){
     svg.querySelectorAll('[data-tip]').forEach(function(b){
       function show(){
         var r=svg.getBoundingClientRect(), p=svg.parentNode.getBoundingClientRect();
-        tip.innerHTML=b.getAttribute('data-tip');
+        tip.innerHTML=TIPS[int(b.getAttribute('data-tip'))]||'';
         tip.style.opacity=1;
         var x = left!=null ? left : (+b.getAttribute('x'));
         tip.style.left=Math.max(0,Math.min(p.width-230,x*(r.width/W)))+'px';
@@ -288,12 +293,12 @@ details.tbl summary{cursor:pointer;font-size:.85rem;color:var(--acc);font-weight
         var w=Math.max(s.v>0?1.5:0,s.v/max*span);
         if(w<=0) return;
         g.push('<rect class="'+s.cls+'" x="'+x+'" y="'+(y+(BH-BT)/2)+'" width="'+w+'" height="'+BT+'"'+
-          (k===0&&!narrow?' tabindex="0" role="img" aria-label="'+esc(r.label)+'" data-tip="'+esc(r.tip)+'"':'')+'/>');
+          (k===0&&!narrow?' tabindex="0" role="img" aria-label="'+esc(r.label)+'" data-tip="'+tipRef(r.tip)+'"':'')+'/>');
         x+=w;
       });
       g.push('<text class="glab" x="'+(M.l-8)+'" y="'+(y+BH/2+4)+'" text-anchor="end">'+esc(clip(r.n,M.l-10,mName))+'</text>');
       g.push('<text class="dlab" x="'+(x+7)+'" y="'+(y+BH/2+4)+'">'+esc(valueText(r))+'</text>');
-      if(narrow) g.push('<rect class="hit" x="0" y="'+y+'" width="'+W+'" height="'+BH+'" fill="transparent" tabindex="0" role="img" aria-label="'+esc(r.label)+'" data-tip="'+esc(r.tip)+'"/>');
+      if(narrow) g.push('<rect class="hit" x="0" y="'+y+'" width="'+W+'" height="'+BH+'" fill="transparent" tabindex="0" role="img" aria-label="'+esc(r.label)+'" data-tip="'+tipRef(r.tip)+'"/>');
     });
     mName.done(); mVal.done();
     finish(svg,W,H,g);
@@ -367,10 +372,10 @@ details.tbl summary{cursor:pointer;font-size:.85rem;color:var(--acc);font-weight
       fmt(t.exterior_1931)+' entries carry a name that appears in the 1931 exterior-caste tables. '+
       'Matching is highest in '+esc(hi[0].state)+' and lowest in '+esc(hi[hi.length-1].state)+'. Where it is low, look first at spelling and at the 1931 unit: every state carved from Punjab is compared with the whole of undivided Punjab. '+
       (rep.length?'* '+rep.map(function(s){ return esc(s.state); }).join(' and ')+' repeat the '+esc(rep[0].repeats)+' list on the source page. ':'')+
-      'Not shown, because they lay outside the 1931 Census of India: '+out.map(function(s){ return esc(s.state)+' ('+s.entries+')'; }).join(', ')+'.';
+      'Not shown, because they lay outside the 1931 Census of India: '+out.map(function(s){ return esc(s.state)+' ('+int(s.entries)+')'; }).join(', ')+'.';
     document.getElementById('scTable').innerHTML='<thead><tr><th>State / UT</th><th class="n">Entries</th><th class="n">Main name in 1931</th><th class="n">Alternative only</th><th class="n">Exterior in 1931</th><th>1931 unit</th></tr></thead><tbody>'+
       S.states.map(function(s){
-        return '<tr><td>'+esc(s.state)+'</td><td class="n">'+s.entries+'</td><td class="n">'+(s.outside_1931?'-':s.main_name)+'</td><td class="n">'+(s.outside_1931?'-':s.alt_only)+'</td><td class="n">'+(s.outside_1931?'-':s.exterior_1931)+'</td><td>'+esc(s.outside_1931?'Outside the 1931 Census':s.units_1931)+'</td></tr>';
+        return '<tr><td>'+esc(s.state)+'</td><td class="n">'+int(s.entries)+'</td><td class="n">'+(s.outside_1931?'-':int(s.main_name))+'</td><td class="n">'+(s.outside_1931?'-':int(s.alt_only))+'</td><td class="n">'+(s.outside_1931?'-':int(s.exterior_1931))+'</td><td>'+esc(s.outside_1931?'Outside the 1931 Census':s.units_1931)+'</td></tr>';
       }).join('')+'</tbody>';
   }
 
@@ -390,23 +395,23 @@ details.tbl summary{cursor:pointer;font-size:.85rem;color:var(--acc);font-weight
       var v=byY[y]?byY[y][obMode]:0, h=v/max*(H-M.t-M.b), x=M.l+i*cw;
       if(v>0){
         g.push('<rect class="bar" x="'+(x+cw*0.12)+'" y="'+(H-M.b-h)+'" width="'+(cw*0.76)+'" height="'+h+'" tabindex="0" role="img" '+
-          'aria-label="'+y+': '+v+' entries" data-tip="<b>'+y+'</b><br>'+fmt(v)+' entries"/>');
+          'aria-label="'+int(y)+': '+int(v)+' entries" data-tip="'+tipRef('<b>'+int(y)+'</b><br>'+fmt(v)+' entries')+'"/>');
         if(!narrow || v>=50) g.push('<text class="dlab" x="'+(x+cw/2)+'" y="'+(H-M.b-h-5)+'" text-anchor="middle">'+fmt(v)+'</text>');
       }
-      if(!narrow || y%4===1) g.push('<text class="glab" x="'+(x+cw/2)+'" y="'+(H-M.b+16)+'" text-anchor="middle">'+(narrow?y:("'"+String(y).slice(2)))+'</text>');
+      if(!narrow || y%4===1) g.push('<text class="glab" x="'+(x+cw/2)+'" y="'+(H-M.b+16)+'" text-anchor="middle">'+(narrow?int(y):("'"+String(int(y)).slice(2)))+'</text>');
     });
     g.push('<line x1="'+M.l+'" x2="'+(W-M.r)+'" y1="'+(H-M.b)+'" y2="'+(H-M.b)+'" stroke="var(--gridline)"/>');
     finish(svg,W,H,g);
     tips(svg,tip,W,H,null);
     document.getElementById('obNote').innerHTML=
-      'Today’s list holds '+fmt(o.active)+' active entries. '+fmt(o.first_list)+' were in the first notification of '+o.first_year+
-      ' and '+fmt(o.later)+' were added later, the last of them in '+o.last_year+'. '+fmt(o.muslim)+' entries name Muslims and '+fmt(o.christian)+' name Christians. '+
+      'Today’s list holds '+fmt(o.active)+' active entries. '+fmt(o.first_list)+' were in the first notification of '+int(o.first_year)+
+      ' and '+fmt(o.later)+' were added later, the last of them in '+int(o.last_year)+'. '+fmt(o.muslim)+' entries name Muslims and '+fmt(o.christian)+' name Christians. '+
       'The dataset records the year printed in each resolution’s file number. File 12011/14/2004-BCC, for example, was dated 12 March 2007. '+
       'For '+fmt(o.moved)+' entries the resolution date falls one to five years after the file year, so this page dates entries by the resolution. '+
       'Switch to the file number to see the difference. '+fmt(o.undated)+' entries carry no printed date and keep their file year.';
-    document.getElementById('obTable').innerHTML='<thead><tr><th>State / UT</th><th class="n">Entries</th><th class="n">From '+o.first_year+'</th><th class="n">Added later</th><th class="n">Name Muslims</th><th class="n">Name Christians</th></tr></thead><tbody>'+
+    document.getElementById('obTable').innerHTML='<thead><tr><th>State / UT</th><th class="n">Entries</th><th class="n">From '+int(o.first_year)+'</th><th class="n">Added later</th><th class="n">Name Muslims</th><th class="n">Name Christians</th></tr></thead><tbody>'+
       D.obc.states.map(function(s){
-        return '<tr><td>'+esc(s.state)+'</td><td class="n">'+s.active+'</td><td class="n">'+s.first_list+'</td><td class="n">'+s.later+'</td><td class="n">'+s.muslim+'</td><td class="n">'+s.christian+'</td></tr>';
+        return '<tr><td>'+esc(s.state)+'</td><td class="n">'+int(s.active)+'</td><td class="n">'+int(s.first_list)+'</td><td class="n">'+int(s.later)+'</td><td class="n">'+int(s.muslim)+'</td><td class="n">'+int(s.christian)+'</td></tr>';
       }).join('')+'</tbody>';
   }
 

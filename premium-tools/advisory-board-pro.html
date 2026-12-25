@@ -46,7 +46,7 @@
             --card-bg: #FFFFFF; --hover-bg: #F1F5F9; --border-color: #E2E8F0;
             --gradient-primary: linear-gradient(135deg, #0EA5E9 0%, #6366F1 100%);
             --gradient-premium: linear-gradient(135deg, #6366F1 0%, #6D28D9 100%);
-            --font-sans: 'Amaranth', sans-serif; --font-heading: 'Inter', sans-serif; --font-mono: 'JetBrains Mono', monospace;
+            --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; --font-heading: 'Inter', sans-serif; --font-mono: 'JetBrains Mono', monospace;
         }
         @media (prefers-color-scheme: dark) { :root {
             --accent-color: #0EA5E9;
@@ -159,7 +159,7 @@
         <div class="header">
             <span class="header-badge">Pro Studio · free to try with your own key</span>
             <h1>Advisory Board Pro</h1>
-            <p>Pose a real development-sector dilemma. A panel of AI advisors debates it from four different lenses, then the moderator synthesises. Use your own API key and all five advisors speak through the model you choose. On a Professional plan you can use ImpactMojo's models instead, where each advisor runs on a different one.</p>
+            <p>Pose a real development-sector dilemma. A panel of AI advisors debates it from four viewpoints, then a moderator sums up. Use your own API key and all five speak through the model you choose. On a Professional plan you can use ImpactMojo's models instead, where each advisor runs on a different one.</p>
             <div class="panel-roster" id="roster"></div>
         </div>
 
@@ -201,7 +201,7 @@
                     <input type="text" id="modelName" autocomplete="off" spellcheck="false">
                     <div class="char-count" id="modelHint"></div>
                 </div>
-                <label class="remember"><input type="checkbox" id="remember"> Remember this key on this device (stored in this browser only)</label>
+                <label class="remember"><input type="checkbox" id="remember"> Remember this key on this device (encrypted, in this browser only)</label>
                 <p class="hint">Usage is billed by your provider. A full panel is about a dozen short calls. Delete the key from the provider's dashboard if you stop using it.</p>
             </div>
             <div id="hostedNote" class="hint" style="display:none">Hosted mode uses ImpactMojo's models and counts toward your daily limit on the Professional plan.</div>
@@ -410,19 +410,69 @@
         const prov = PROVIDERS[$("provider").value];
         $("modelName").placeholder = prov.model;
         $("modelHint").textContent = "Leave blank to use " + prov.model + ". Enter another model name if your account uses a different one.";
-        const saved = readSaved();
+        const saved = savedRec;
         if (saved && saved.provider === $("provider").value) { $("apiKey").value = saved.key; $("modelName").value = saved.model || ""; }
     }
-    function readSaved() {
-        try { return JSON.parse(sessionStorage.getItem("imAdvisorKey") || localStorage.getItem("imAdvisorKey") || "null"); }
-        catch (e) { return null; }
+    // The visitor's key is encrypted before it is kept. The encryption key is
+    // made in this browser, lives in IndexedDB and cannot be exported, so a copy
+    // of the browser's storage values does not reveal the API key.
+    const STORE_ID = "imAdvisorKey";
+    let savedRec = null;
+    function openVault() {
+        return new Promise((resolve, reject) => {
+            const rq = indexedDB.open("imAdvisor", 1);
+            rq.onupgradeneeded = () => rq.result.createObjectStore("vault");
+            rq.onsuccess = () => resolve(rq.result);
+            rq.onerror = () => reject(rq.error);
+        });
     }
-    function saveKey() {
-        const rec = JSON.stringify({ provider: $("provider").value, key: $("apiKey").value.trim(), model: $("modelName").value.trim() });
+    function vaultCall(db, mode, run) {
+        return new Promise((resolve, reject) => {
+            const rq = run(db.transaction("vault", mode).objectStore("vault"));
+            rq.onsuccess = () => resolve(rq.result);
+            rq.onerror = () => reject(rq.error);
+        });
+    }
+    async function vaultKey(create) {
+        const db = await openVault();
         try {
-            sessionStorage.setItem("imAdvisorKey", rec);
-            if ($("remember").checked) localStorage.setItem("imAdvisorKey", rec); else localStorage.removeItem("imAdvisorKey");
-        } catch (e) { /* storage blocked: the key simply is not remembered */ }
+            let k = await vaultCall(db, "readonly", (s) => s.get("k"));
+            if (!k && create) {
+                k = await crypto.subtle.generateKey({ name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+                await vaultCall(db, "readwrite", (s) => s.put(k, "k"));
+            }
+            return k;
+        } finally { db.close(); }
+    }
+    const toB64 = (bytes) => btoa(String.fromCharCode(...new Uint8Array(bytes)));
+    const fromB64 = (text) => Uint8Array.from(atob(text), (c) => c.charCodeAt(0));
+    async function readSaved() {
+        try {
+            const raw = JSON.parse(sessionStorage.getItem(STORE_ID) || localStorage.getItem(STORE_ID) || "null");
+            if (!raw) return null;
+            if (raw.key) {
+                // Saved unencrypted by an earlier version: use it once, then replace it.
+                await storeRecord(raw, !!localStorage.getItem(STORE_ID));
+                return raw;
+            }
+            const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: fromB64(raw.iv) }, await vaultKey(false), fromB64(raw.data));
+            return JSON.parse(new TextDecoder().decode(plain));
+        } catch (e) { return null; }
+    }
+    async function storeRecord(rec, remember) {
+        // Clear first, so a failure below never leaves an older copy behind.
+        sessionStorage.removeItem(STORE_ID); localStorage.removeItem(STORE_ID);
+        const iv = crypto.getRandomValues(new Uint8Array(12));
+        const data = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, await vaultKey(true), new TextEncoder().encode(JSON.stringify(rec)));
+        const box = JSON.stringify({ iv: toB64(iv), data: toB64(data) });
+        sessionStorage.setItem(STORE_ID, box);
+        if (remember) localStorage.setItem(STORE_ID, box);
+    }
+    async function saveKey() {
+        const rec = { provider: $("provider").value, key: $("apiKey").value.trim(), model: $("modelName").value.trim() };
+        savedRec = rec;
+        try { await storeRecord(rec, $("remember").checked); }
+        catch (e) { /* storage blocked: the key simply is not remembered */ }
     }
     async function initGate() {
         try { if (window.ImpactMojoAuth) await window.ImpactMojoAuth.waitForAuthReady(); } catch (e) {}
@@ -431,8 +481,8 @@
         if (isPro) $("modeRow").style.display = "block";
         document.querySelectorAll('input[name="mode"]').forEach((r) => r.addEventListener("change", syncMode));
         $("provider").addEventListener("change", syncProvider);
-        const saved = readSaved();
-        if (saved && PROVIDERS[saved.provider]) { $("provider").value = saved.provider; $("remember").checked = !!localStorage.getItem("imAdvisorKey"); }
+        const saved = savedRec = await readSaved();
+        if (saved && PROVIDERS[saved.provider]) { $("provider").value = saved.provider; $("remember").checked = !!localStorage.getItem(STORE_ID); }
         syncProvider(); syncMode();
         wireTool();
     }
@@ -529,7 +579,7 @@
                 if (!res.ok) throw new Error(data.error || "request failed");
             } else {
                 data = await callOwnKey(id, opts);
-                saveKey();
+                await saveKey();
             }
             clearTyping();
             const entry = { id, name: data.name, lens: data.lens, text: data.text, model: data.model };

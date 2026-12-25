@@ -22,3 +22,126 @@ html:not([data-im-home]):not(:has(meta[name="im-chrome"][content="off"])) body:n
 @media print {
   html body:not(.im-sc-on) { padding-top: 0; }
 }
+
+/* ------------------------------------------------------------------ phones
+   Most pages carry their own inline styles, written for a wide screen and then
+   narrowed: boxes inside boxes each keep 24 to 32px of padding, so a paragraph
+   on a 390px phone ended up 230px wide, and long card lists ran for dozens of
+   screens. These rules sit here because this is the one stylesheet every page
+   links. The `html body` prefix lets them win over a page's own class rules. */
+@media (max-width: 640px) {
+  /* Blog posts */
+  html body .article-container { padding: 1.25rem 1rem 2rem; }
+  html body .article-header { text-align: left; margin-bottom: 1.5rem; padding-bottom: 1rem; }
+  html body .article-title { font-size: 1.7rem; line-height: 1.2; text-align: left; margin-bottom: .75rem; }
+  html body .article-meta { flex-direction: row; justify-content: flex-start; gap: .3rem .9rem; font-size: .82rem; margin-bottom: .75rem; }
+  html body .article-meta svg { width: 14px; height: 14px; }
+  html body .article-tags { justify-content: flex-start; gap: .4rem; }
+  html body .article-content { font-size: 1.03rem; line-height: 1.65; }
+  html body .article-content p { margin-bottom: 1.1rem; }
+  html body .article-content h2 { font-size: 1.4rem; line-height: 1.25; margin: 2rem 0 .7rem; }
+  html body .article-content h3 { font-size: 1.15rem; line-height: 1.3; margin: 1.5rem 0 .5rem; }
+  html body .article-content ul, html body .article-content ol { margin: 1rem 0; padding-left: 1.25rem; }
+  html body .article-content li { margin-bottom: .5rem; }
+  html body .article-content blockquote,
+  html body .article-content .callout { padding: .85rem 1rem; margin: 1.25rem 0; }
+  html body .article-illustration { margin: 1.5rem 0; }
+  html body .article-illustration figcaption { font-size: .8rem; line-height: 1.45; text-align: left; margin-top: .5rem; }
+
+  /* The 2026 roadmap post: the icon column took 56px from every paragraph. */
+  html body .roadmap-section { margin: 1.25rem 0; }
+  html body .roadmap-quarter { padding: 1.1rem 1rem 1.1rem 1.15rem; margin-bottom: 1rem; }
+  html body .quarter-header { flex-wrap: wrap; gap: .35rem .6rem; margin-bottom: 1rem; }
+  html body .quarter-badge { white-space: nowrap; font-size: .75rem; padding: .2rem .65rem; }
+  html body .quarter-title { flex-basis: 100%; font-size: 1.2rem; line-height: 1.25; margin: 0; }
+  html body .quarter-items { gap: 0; }
+  html body .quarter-items > .roadmap-item { display: block; padding: .85rem 0; border-top: 1px solid var(--border-color); }
+  html body .quarter-items .item-icon { display: none; }
+  html body .item-content h4 { line-height: 1.35; margin: 0 0 .3rem; }
+  html body .article-content .item-content p { font-size: .95rem; line-height: 1.55; margin: 0; }
+
+  /* Roadmap & What's New: the release list */
+  html body .content-section { padding: 1.5rem 1rem; }
+  html body .whats-new-grid { gap: .6rem; }
+  html body .whats-new-card { padding: .95rem 1rem; }
+  html body .whats-new-card .whats-new-card-icon { display: none; }
+  html body .whats-new-toggle-icon { top: .9rem; right: .8rem; }
+  html body .whats-new-card-title { font-size: 1rem; line-height: 1.35; }
+  html body .whats-new-card-desc,
+  html body .whats-new-card-expand-content { font-size: .9rem; }
+  html body .roadmap-grid { gap: .6rem; }
+  html body .roadmap-grid .roadmap-item { padding: 1rem; }
+  html body .roadmap-grid .roadmap-item p { font-size: .9rem; }
+
+  /* Products: picture beside the text, so three or four fit on a screen */
+  html body .dl-grid { gap: .6rem; }
+  html body .dl-grid .dl { display: grid; grid-template-columns: 104px minmax(0, 1fr); column-gap: .9rem; padding: .75rem; align-content: start; }
+  html body .dl-grid .dl > * { grid-column: 2; }
+  html body .dl-grid .dl > .mk { grid-column: 1; grid-row: 1 / span 6; width: 104px; height: 139px; margin: 0; padding: 0; align-self: start; }
+  html body .dl-grid .dl > .mk .mk-page { zoom: .78; }
+  html body .dl-grid .dl > .mk.mk-photo { padding: 7px; }
+  html body .dl-grid .dl .ext { margin-bottom: .3rem; justify-self: start; }
+  html body .dl-grid .dl h3 { font-size: .98rem; line-height: 1.3; margin-bottom: .2rem; }
+  html body .dl-grid .dl .dlmeta { margin: .3rem 0 .5rem; }
+  html body .dl-grid .dl .dlbtn { justify-self: start; }
+
+  html body .pack-grid { gap: .6rem; }
+  html body .pack-grid .pack { display: grid; grid-template-columns: 132px minmax(0, 1fr); column-gap: .85rem; padding: .7rem; align-content: start; }
+  html body .pack-grid .pack > * { grid-column: 2; padding: 0; }
+  html body .pack-grid .pack > .pshot { grid-column: 1; grid-row: 1 / span 3; width: 132px; border: 1px solid var(--border-color); border-radius: 6px; margin: 0; }
+
+  /* Dataverse: 347 cards. The tags stay in each card's full view. */
+  html body #cardGrid { gap: .6rem; padding: 1rem 1rem 2rem; }
+  html body #cardGrid .card-body { padding: .9rem 1rem .35rem; }
+  html body #cardGrid .card-tags { display: none; }
+  html body #cardGrid .card-badges { margin-bottom: .5rem; }
+  html body #cardGrid .card-header { margin-bottom: .6rem; }
+  html body #cardGrid .card-description { margin-bottom: .35rem; }
+  html body #cardGrid .card-footer { padding: .25rem 1rem .9rem; border-top: 0; }
+
+  /* Membership page: the count beside its name */
+  html body .prx .grid > a.card:has(> .chip) { display: grid; grid-template-columns: 58px minmax(0, 1fr); column-gap: .9rem; row-gap: .15rem; padding: .9rem 1rem; align-content: start; }
+  html body .prx .grid > a.card > .chip { grid-row: 1 / span 2; margin: 0; align-self: start; justify-self: start; }
+  html body .prx .grid > a.card:has(> .chip) > .nm { margin: 0; }
+  html body .prx .grid:has(> a.card > .chip) { gap: .6rem; }
+
+  /* Transparency and coaching: padding inside padding */
+  html body .page-main { padding: 1.25rem 1rem; }
+  html body .page-main > .card { padding: 1.25rem 1.1rem; }
+  html body .page-main .info-box { padding: .9rem 1rem; }
+  html body .main-content:has(> .services-grid) { padding: 2rem 1rem; }
+  html body .coach-card { flex-direction: column; gap: .75rem; padding: 1.1rem; }
+  html body .main-content .service-card { padding: 1.1rem; }
+
+  /* Two compiled reading companions keep a fixed 260px side menu, which left
+     the text a column 50px wide. The menu goes above the text instead. */
+  html body div[style*="height: 100vh"]:has(> div[style*="width: 260px"]) { flex-direction: column; height: auto !important; }
+  html body div[style*="height: 100vh"] > div[style*="width: 260px"] { width: 100% !important; max-height: 38vh; }
+  html body div[style*="height: 100vh"]:has(> div[style*="width: 260px"]) > div[style*="flex: 1"] { overflow: visible !important; }
+  html body div[style*="height: 100vh"]:has(> div[style*="width: 260px"]) div[style*="padding: 24px 32px"] { padding: 20px 14px !important; }
+
+  /* Timelines: the era number sits beside its title */
+  html body .timeline .era, html body .era { padding-left: 0; }
+  html body .era-header { display: grid; grid-template-columns: 36px minmax(0, 1fr); column-gap: .7rem; align-items: center; position: static; }
+  html body .era-header > .era-marker { position: static; grid-row: 1; width: 34px; height: 34px; }
+  html body .era-header > .era-title { grid-row: 1; grid-column: 2; margin: 0; }
+  html body .era-header > .era-num { display: none; }
+  html body .era-header > .era-years { grid-column: 2; justify-self: start; }
+  html body .era-header > .era-blurb { grid-column: 1 / -1; }
+
+  /* Deep Dives cards: name, kind and count on whole lines */
+  html body .dd-card-meta { flex-wrap: wrap; gap: .3rem .6rem; }
+  html body .dd-card-meta > * { white-space: nowrap; }
+
+  /* Side margins that had shrunk below 16px, or gone */
+  html body main > section.wrap { padding-left: 1rem; padding-right: 1rem; }
+  html body #peerReviewExamples { padding-left: 1rem; padding-right: 1rem; }
+
+  /* Nested boxes in the handouts, courses and tools */
+  html body .exercise-box, html body .statistical-note, html body .question-box, html body .analysis-framework,
+  html body .measurement-note, html body .problem-description, html body .mistake-item { padding: .9rem; }
+  html body .capstone-phase { gap: .75rem; padding: 1rem .9rem; }
+  html body .callout { padding-left: .9rem; padding-right: .9rem; }
+  html body .resources-section { padding: 2rem 1rem; }
+  html body .principles { grid-template-columns: 1fr; gap: .6rem; }
+}

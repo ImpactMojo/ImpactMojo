@@ -626,7 +626,7 @@ def index_body(meta, theories):
     <h2>In a classroom or a workshop</h2>
   </div>
   <p>Give a group two theories that contrast, one from the global canon and one from South Asia, and have them find the sentence in each that the other would refuse. The disagreement is usually not about facts and usually not about values either; it is about which mechanism is doing the work, which is what the diagrams are for.</p>
-  <p>The evidence section on each page is deliberately unkind to the theory it belongs to, including the ones we find persuasive. If you reproduce a diagram or the evidence, credit ImpactMojo. If you reproduce a theory, credit the person who thought of it, which each page names.</p>
+  <p>The evidence section on each page gives the findings that count against the theory as well as those that support it. If you reproduce a diagram or the evidence, credit ImpactMojo. If you reproduce a theory, credit the person who thought of it, which each page names.</p>
 </section>
 """
 

@@ -84,9 +84,9 @@ def render(guide_stem, cases):
         # litigation was ever run. An empty list is a fact about the dataset, and
         # on a page about someone's statutory obligations, dressing it up as a
         # fact about the world errs toward false reassurance. (#1008)
-        body = ('<p>No judgment in this docket turns on this law. The docket covers the '
-                'Supreme Court only and is deliberately narrow, so read that as the limit '
-                'of what is collected here, not as a finding that no such case exists. '
+        body = ('<p>No judgment in this docket turns on this law. The docket holds a '
+                'selection of judgments, and courts may have decided cases on this law '
+                'that it does not include. '
                 'If you know of one, <a href="/contribute.html">tell us</a>.</p>')
 
     return (
