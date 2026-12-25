@@ -253,7 +253,7 @@ For full details, see [Certificates and Progress](certificates-and-progress.md).
 Pro Studio is ImpactMojo's set of 11 browser tools for research and evaluation work.
 
 - **Seven builders** are free to use and charge only for export: the Research Question Builder, ToR Builder, Logframe Builder, Empathy Mapping, AI Strategy Canvas, Statistical Code Converter and Qualitative Insights Lab.
-- **Four reference tools** are free to open: the Chart Selector, DevData Practice (36 synthetic dataset generators, more than 840,000 rows), the Visualization Cookbook (63 chart recipes with Python code) and Field Notes. Copying code from the Cookbook or a note from Field Notes needs a Professional plan.
+- **Four reference tools** are free to open: the Chart Selector, DevData Practice (36 synthetic dataset generators, more than 840,000 rows), the Visualization Cookbook (63 chart recipes with Python code) and Field Notes. Copying a note from Field Notes needs a Professional plan.
 - **Two AI tools** run on your own API key, so they are free to try: the Advisory Board (a panel of five AI personas that debates your dilemma) and VaniScribe (field transcription with your own Sarvam key). Professional adds ImpactMojo's hosted models for the Advisory Board and the VaniScribe Colab notebook.
 
 Plans are Practitioner (₹399 a month) and Professional (₹999 a month). For every tool in detail, see the [Pro Studio guide](premium-tools-guide.md).

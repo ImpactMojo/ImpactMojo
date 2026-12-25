@@ -476,21 +476,21 @@ Downloadable reference sheets organized by learning track. Browse all at [Handou
 
 ## Pro Studio tools & products
 
-Thirteen browser tools for research and evaluation work. Seven builders are free to use and need a paid plan to export. Four reference tools are free to open, and two AI tools run on your own API key. See the [Pro Studio guide](premium-tools-guide.md) for what each one does and what needs a paid plan.
+Eleven browser tools for research and evaluation work. Five builders are free to use and need a paid plan to export. Four reference tools are free to open, and two AI tools run on your own API key. See the [Pro Studio guide](premium-tools-guide.md) for what each one does and what needs a paid plan.
 
 | # | Tool | What needs a paid plan | Link |
 |---|------|------------------------|------|
 | 1 | Research Question Builder | Export | [Open](/premium-tools/rq-builder.html) |
 | 2 | ToR Builder | Export | [Open](/premium-tools/tor-builder.html) |
-| 5 | AI Strategy Canvas | Export | [Open](/premium-tools/ai-canvas-pro.html) |
-| 6 | Statistical Code Converter | Export | [Open](/premium-tools/code-converter-pro.html) |
-| 7 | Qualitative Insights Lab | Export | [Open](/premium-tools/qual-insights-lab.html) |
-| 8 | Chart Selector | Nothing | [Open](/premium-tools/chart-selector-pro.html) |
-| 9 | DevData Practice | Nothing | [Open](/premium-tools/devdata-practice.html) |
-| 10 | Visualization Cookbook | Copying the code (Professional) | [Open](/premium-tools/viz-cookbook.html) |
-| 11 | Field Notes | Copying a note (Professional) | [Open](/premium-tools/field-notes.html) |
-| 12 | Advisory Board | Hosted models (Professional); free with your own API key | [Open](/premium-tools/advisory-board-pro.html) |
-| 13 | VaniScribe | The Colab notebook (Professional); the browser transcriber is free with your own Sarvam key | [Open](/premium-tools/vaniscribe.html) |
+| 3 | AI Strategy Canvas | Export | [Open](/premium-tools/ai-canvas-pro.html) |
+| 4 | Statistical Code Converter | Export | [Open](/premium-tools/code-converter-pro.html) |
+| 5 | Qualitative Insights Lab | Export | [Open](/premium-tools/qual-insights-lab.html) |
+| 6 | Chart Selector | Nothing | [Open](/premium-tools/chart-selector-pro.html) |
+| 7 | DevData Practice | Nothing | [Open](/premium-tools/devdata-practice.html) |
+| 8 | Visualization Cookbook | Nothing | [Open](/premium-tools/viz-cookbook.html) |
+| 9 | Field Notes | Copying a note (Professional) | [Open](/premium-tools/field-notes.html) |
+| 10 | Advisory Board | Hosted models (Professional); free with your own API key | [Open](/premium-tools/advisory-board-pro.html) |
+| 11 | VaniScribe | The Colab notebook (Professional); the browser transcriber is free with your own Sarvam key | [Open](/premium-tools/vaniscribe.html) |
 
 ---
 

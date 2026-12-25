@@ -317,7 +317,7 @@ def pro_studio():
     need(len(T.PRO) == COUNTS["premium-tools"], "counts.json premium-tools is not %d" % len(T.PRO))
     need(not any(gate("premium-tools/%s.html" % f) for f in T.FREE_PAGES), "a tool described as free asks for a plan")
     plan = {k: gate("premium-tools/%s.html" % k) for k in T.PRO}
-    need(all(plan.values()), "a Pro tool no longer asks for a plan: %s" % [k for k, v in plan.items() if not v])
+    need({k for k, v in plan.items() if not v} == set(T.NO_PLAN), "the tools without a plan and T.NO_PLAN disagree: %s" % plan)
     notes = json.loads(read("premium-tools/field-notes-data/notes.json"))
     notes = notes if isinstance(notes, list) else notes["notes"]
     note = next(n["text"] for n in notes if n["text"].startswith("Went back to a village"))
@@ -334,12 +334,13 @@ def pro_studio():
             pic = picture("assets/images/cookbook/jmp-water-ladder-distribution.webp", "shot whole")
         else:
             pic = picture("assets/images/landing/pro/%s.webp" % k)
-        return ('<li><a href="/premium-tools/%s.html">%s<b>%s</b></a><p>%s</p><dl><dt>Free</dt><dd>%s</dd><dt>%s</dt><dd>%s</dd></dl></li>'
-                % (k, pic, e(name), e(line.format(**fill)), e(free), paid, e(adds)))
+        more = "<dt>%s</dt><dd>%s</dd>" % (paid, e(adds)) if adds else ""
+        return ('<li><a href="/premium-tools/%s.html">%s<b>%s</b></a><p>%s</p><dl><dt>Free</dt><dd>%s</dd>%s</dl></li>'
+                % (k, pic, e(name), e(line.format(**fill)), e(free), more))
     on = lambda p: [k for k in T.PRO if plan[k] == p and k not in T.OWN_KEY]
     prac, prof = on("Practitioner"), on("Professional")
     own = {plan[k] for k in T.OWN_KEY}
-    need(len(prac) + len(prof) + len(T.OWN_KEY) == len(T.PRO) and own == {"Professional"}, "a tool has an unexpected plan: %s" % plan)
+    need(len(prac) + len(prof) + len(T.OWN_KEY) + len(T.NO_PLAN) == len(T.PRO) and own == {"Professional"}, "a tool has an unexpected plan: %s" % plan)
     grid = lambda ks, **kw: '<ul class="tools">\n%s\n</ul>' % "\n".join(tool(k, **kw) for k in ks)
     rows, pct = example_budget()
     sub = sum(d * r for _, d, r in rows)
@@ -352,6 +353,8 @@ def pro_studio():
 {grid(prac)}
 <h2>Professional, ₹{price["Professional"]} a month</h2>
 {grid(prof)}
+<h2>Free in full</h2>
+{grid(T.NO_PLAN)}
 <h2>Free with your own AI key</h2>
 <p class="note">The AI company charges you directly for what you use.</p>
 {grid(T.OWN_KEY, paid="With Professional")}

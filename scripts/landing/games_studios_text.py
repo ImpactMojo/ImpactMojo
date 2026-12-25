@@ -85,7 +85,7 @@ PRO = {
     'tor-builder': ('ToR Builder', 'Write terms of reference for an evaluation or a study, with a costing sheet that adds itself up.', 'Fill in every section and watch the document build. Your draft stays in your browser.', 'Copy it, download it or print it.'),
     'rq-builder': ('Research Question Builder', 'Turn a topic into a question that can be answered, using PICO or SPIDER.', 'Work through all five steps and read your question at the end.', 'Copy it or download it.'),
     'qual-insights-lab': ('Qualitative Insights Lab', 'Code interview transcripts, write memos and compare cases side by side.', 'Code as many transcripts as you like. The work stays in your browser.', 'Export your coded data.'),
-    'viz-cookbook': ('Visualization Cookbook', '{recipes} charts for survey and programme data, each with the Python that draws it.', 'See every chart and read every recipe.', 'Copy the code.'),
+    'viz-cookbook': ('Visualization Cookbook', '{recipes} charts for survey and programme data, each with the Python that draws it.', 'See every chart, read every recipe and copy the code.', None),
     'code-converter-pro': ('Statistical Code Converter', 'Move an analysis between R, Python, Stata and SPSS.', 'Convert your code and read the result.', 'Copy it or download it.'),
     'ai-canvas-pro': ('AI Strategy Canvas', 'Ten questions to answer before a programme buys or builds anything with AI in it.', 'Fill in the canvas and score it. Your answers stay in your browser.', 'Export it or print it.'),
     'field-notes': ('Field Notes', '{notes} short observations from fieldwork in South Asia, sorted by theme.', 'Read and search all of them.', 'Copy a note into your own work.'),
@@ -94,5 +94,7 @@ PRO = {
 }
 # These run on the reader's own AI key and are shown apart from the plans.
 OWN_KEY = ['advisory-board-pro', 'vaniscribe']
+# In Pro Studio and free in full, so its page may not ask for a plan.
+NO_PLAN = ['viz-cookbook']
 # Free in full, so they are listed under Free Studio.
 FREE_PAGES = ['chart-selector-pro', 'devdata-practice']

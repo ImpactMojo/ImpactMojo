@@ -26,6 +26,7 @@ What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](h
 - **The homepage's paper planes are now on every page that has planes.** They sit in clear space beside the title and never cross the text. The small plane in the 101 decks is the same drawing.
 - **The Products page and all 86 covers are redrawn.** Each cover now shows an idea from the file it belongs to, and the page opens with every kind of product and its price.
 - **Chart Selector and DevData Practice are listed under Free Studio.** Both are free in full. Free Studio now has 40 tools and Pro Studio has nine.
+- **Copying code from the Visualization Cookbook is free.** All 63 recipes can be read, copied and used without a plan.
 - **The menu offers the brochure where it listed the catalogue.** Links to the catalogue on other pages still work.
 
 ### Fixed
@@ -36,6 +37,7 @@ What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](h
 - **Two paid law digests explained repealed Acts** (#1524). Labour Laws for NGOs now covers the four Labour Codes, and 12A, 12AB and 80G covers the Income-tax Act, 2025. Both are second editions that state the law on 25 December 2026.
 - **The homepage described its data as Indian official figures only** (#1522). It now covers the Dataverse and the reading beside it, and gives the right number of Pro Studio tools.
 - **The Advisory Board and the question box in reading companions had stopped answering** (#1526). The AI models they named were switched off between June and August 2026. Both now use current ones.
+- **Advisory Board answers showed stray asterisks and gave figures without a source** (#1530). The asterisks are gone, the advisors are told not to state a figure they cannot be sure of, and the page asks you to check what they mention.
 - **VaniScribe could not transcribe** (#1528). The browser tool called an address its provider had closed, and the notebook waited for ever after the transcript was ready. Both work again, and the page gives the provider's December 2026 prices.
 - **Three reading companions carried the title of a different book** (#1527). They are The Grammar of Graphics, the Real State of the Economy 2026 and The Handbook of Social Protection. Sixteen more now open with a sentence about the book.
 - **The privacy, data protection and AI policies left out some of the services we use** (#1526). They now name each one and what it receives. Disputes under the terms go to the courts in Delhi.

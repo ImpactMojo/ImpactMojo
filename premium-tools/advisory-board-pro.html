@@ -159,7 +159,7 @@
         <div class="header">
             <span class="header-badge">Pro Studio · free to try with your own key</span>
             <h1>Advisory Board Pro</h1>
-            <p>Pose a real development-sector dilemma. A panel of AI advisors debates it from four viewpoints, then a moderator sums up. Use your own API key and all five speak through the model you choose. On a Professional plan you can use ImpactMojo's models instead, where each advisor runs on a different one.</p>
+            <p>Pose a real development-sector dilemma. A panel of AI advisors debates it from four viewpoints, then a moderator sums up. Use your own API key and all five speak through the model you choose. On a Professional plan you can use ImpactMojo's models instead, without a key.</p>
             <div class="panel-roster" id="roster"></div>
         </div>
 
@@ -219,7 +219,7 @@
                     <button class="btn btn-primary" id="convene">Convene the panel</button>
                 </div>
                 <div class="err" id="setupErr" style="display:none"></div>
-                <p class="hint">Advisors are AI personas that offer informative perspectives and do not give professional advice.</p>
+                <p class="hint">The advisors are AI personas and do not give professional advice. They can get facts wrong, so check any study or figure they mention before you use it.</p>
             </div>
 
             <div class="transcript" id="transcript"></div>
@@ -278,7 +278,7 @@
         behavioral: "You are a Behavioural Scientist. You focus on why people do or don't take up an intervention (friction, defaults, salience, social norms, trust) and how design choices change behaviour. You bring concrete behavioural mechanisms, not just 'add a nudge'.",
         critic: "You are the panel's Critic, arguing from a power and equity lens. You ask who is excluded, who bears the cost, whose voice is missing, and what could go wrong. You challenge the other advisors' assumptions directly but in good faith: you are a sharp critic, not a cynic.",
     };
-    const SHARED_RULES = "This is a panel discussion for a development-education audience. Stay strictly on the development-sector topic at hand. Keep your contribution to 2\u20134 sentences: make ONE substantive point, and where natural, explicitly build on or push back against a specific advisor by name. Do not repeat what others already said. No headings, no bullet lists, no preamble like 'As the X...': just speak. If the topic is off-topic, harmful, or not a genuine development question, briefly decline and steer back.";
+    const SHARED_RULES = "This is a panel discussion for a development-education audience. Stay strictly on the development-sector topic at hand. Keep your contribution to 2\u20134 sentences: make ONE substantive point, and where natural, explicitly build on or push back against a specific advisor by name. Do not repeat what others already said. No headings, no bullet lists, no preamble like 'As the X...': just speak. If the topic is off-topic, harmful, or not a genuine development question, briefly decline and steer back. Write plain sentences without Markdown, asterisks or bold. Do not give a number, percentage, date or named study unless you are certain it is real; describe the kind of evidence in words and say what the reader should check.";
 
     function buildPrompts(id, opts) {
         const adv = ADVISORS[id];
@@ -344,7 +344,7 @@
         if (prov.kind === "openai") text = data?.choices?.[0]?.message?.content;
         else if (prov.kind === "anthropic") text = (data?.content || []).map((c) => c.text || "").join("");
         else text = (data?.candidates?.[0]?.content?.parts || []).filter((x) => !x.thought).map((x) => x.text || "").join("");
-        text = stripThinking(text);
+        text = stripThinking(text || "").replace(/\*\*|__/g, "").trim();
         if (!text) throw new Error(prov.label + " sent back an empty answer. Try again or pick another model.");
         return { name: ADVISORS[id].name, lens: ADVISORS[id].lens, text, model };
     }

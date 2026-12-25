@@ -84,7 +84,7 @@ body{margin:0;background:var(--c-bg);color:var(--c-ink);font:400 16px/1.6 'Inter
 <main class="ck" id="main">
 <h1>Visualization Cookbook</h1>
 <p class="ck-lede">63 charts for survey and programme data, each with the Python that draws it. Find the one that answers your question, then change the column names to yours.</p>
-<p class="ck-note">The data in the pictures is simulated and comes from <a href="/premium-tools/devdata-practice.html">DevData Practice</a>, so you can run every recipe before you try it on your own survey. Reading the recipes and the code is free. The copy button is part of the <a href="/premium.html#detail-professional">Professional plan</a>.</p>
+<p class="ck-note">The data in the pictures is simulated and comes from <a href="/premium-tools/devdata-practice.html">DevData Practice</a>, so you can run every recipe before you try it on your own survey. Every recipe is free to read, copy and use.</p>
 <section class="ck-find" aria-label="Find a chart">
 <fieldset class="ck-qs"><legend>What do you want to know?</legend><button type="button" data-v="" aria-pressed="true">Show all</button><button type="button" data-v="compare" aria-pressed="false">How do groups compare?</button><button type="button" data-v="relate" aria-pressed="false">Are two things related?</button><button type="button" data-v="compose" aria-pressed="false">What is it made of?</button><button type="button" data-v="trend" aria-pressed="false">How does it change over time?</button><button type="button" data-v="distribute" aria-pressed="false">How is it spread out?</button></fieldset>
 <div class="ck-row">
@@ -208,8 +208,6 @@ body{margin:0;background:var(--c-bg);color:var(--c-ink);font:400 16px/1.6 'Inter
   dlg.addEventListener('close',function(){history.replaceState(null,'',location.pathname+location.search)});
   $('ckCopy').addEventListener('click',function(){
     if(!open)return;
-    if(!window.TOOL_PREMIUM)dlg.close(); // a modal dialog would sit on top of the plan notice
-    if(!requirePremium())return;
     var b=this;navigator.clipboard.writeText(code(open)).then(function(){b.firstChild.textContent='Copied'});
   });
   if(location.hash)show(location.hash.slice(1));
@@ -223,12 +221,6 @@ body{margin:0;background:var(--c-bg);color:var(--c-ink);font:400 16px/1.6 'Inter
 <script src="/js/config.js"></script>
 <script src="/js/auth.js"></script>
 <script src="/js/premium.js"></script>
-<script>
-window.TOOL_PREMIUM=false; var TOOL_TIER='professional';
-async function initGate(){ try{ if(window.ImpactMojoAuth) await window.ImpactMojoAuth.waitForAuthReady(); }catch(e){} var a=window.ImpactMojoAuth; window.TOOL_PREMIUM=!!(a&&typeof a.hasTierAccess==='function'&&a.hasTierAccess(TOOL_TIER)); }
-function requirePremium(){ if(window.TOOL_PREMIUM) return true; if(window.IMXPremium&&typeof window.IMXPremium.showUpgradeModal==='function') window.IMXPremium.showUpgradeModal(TOOL_TIER); else window.location.href='/premium.html#detail-'+TOOL_TIER; return false; }
-if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',initGate); else initGate();
-</script>
   <script src="/js/translate-sarvam.js" defer></script>
   <script src="/js/site-chrome.js" defer></script>
 </body>

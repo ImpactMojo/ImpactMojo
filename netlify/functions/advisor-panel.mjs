@@ -107,14 +107,14 @@ const PANEL = {
 };
 
 const SHARED_RULES =
-  "This is a panel discussion for a development-education audience. Stay strictly on the development-sector topic at hand. Keep your contribution to 2–4 sentences: make ONE substantive point, and where natural, explicitly build on or push back against a specific advisor by name. Do not repeat what others already said. No headings, no bullet lists, no preamble like 'As the X...': just speak. If the topic is off-topic, harmful, or not a genuine development question, briefly decline and steer back.";
+  "This is a panel discussion for a development-education audience. Stay strictly on the development-sector topic at hand. Keep your contribution to 2–4 sentences: make ONE substantive point, and where natural, explicitly build on or push back against a specific advisor by name. Do not repeat what others already said. No headings, no bullet lists, no preamble like 'As the X...': just speak. If the topic is off-topic, harmful, or not a genuine development question, briefly decline and steer back. Write plain sentences without Markdown, asterisks or bold. Do not give a number, percentage, date or named study unless you are certain it is real; describe the kind of evidence in words and say what the reader should check.";
 
 // ---- Providers (server-side keys only) ----------------------------------
 // Some open models leak chain-of-thought as <think>…</think> inside content;
 // strip it so only the spoken contribution reaches the panel.
 function clean(text) {
   if (!text) return text;
-  return text.replace(/<think>[\s\S]*?<\/think>/gi, "").replace(/^[\s\S]*?<\/think>/i, "").trim();
+  return text.replace(/<think>[\s\S]*?<\/think>/gi, "").replace(/^[\s\S]*?<\/think>/i, "").replace(/\*\*|__/g, "").trim();
 }
 
 // These models reason before they answer, and the reasoning counts against the
