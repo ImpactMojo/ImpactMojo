@@ -1022,7 +1022,7 @@ function updateProgress() {
     document.getElementById('progressFill').style.width = (f / 8 * 100) + '%';
 }
 
-function esc(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function(c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
 function addKEQ() {
     const v = document.getElementById('keqInput').value.trim(); if (!v) return;
@@ -1175,7 +1175,7 @@ loadState(); renderKEQs(); renderIndicators(); renderTimeline(); renderReports()
 /* ===== MEL Plan module (Phases 5-8) — namespaced to avoid collision with the design module ===== */
 window.MELPlan = (function() {
 const state = { objectives: [], matrix: [], calendar: [], reports: [] };
-function esc(s) { const d = document.createElement('div'); d.textContent = s || ''; return d.innerHTML; }
+function esc(s) { return String(s || '').replace(/[&<>"']/g, function(c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 function progressCount() {
     let f = 0;
     if (document.getElementById('projName')?.value || state.objectives.length) f++;
@@ -1218,7 +1218,7 @@ function renderMatrix() {
     if (!state.matrix.length) { el.innerHTML = '<p style="color:var(--text-muted);font-size:0.9rem;">No indicators added yet. Add rows below to build your matrix.</p>'; return; }
     let html = '<table class="matrix-table"><thead><tr><th>Level</th><th>Result</th><th>Indicator</th><th>MOV</th><th>Baseline</th><th>Target</th><th>Freq</th><th></th></tr></thead><tbody>';
     state.matrix.forEach((r, i) => {
-        html += '<tr><td><span class="level-badge level-' + r.level + '">' + r.level.toUpperCase() + '</span></td>' +
+        html += '<tr><td><span class="level-badge level-' + esc(r.level) + '">' + esc(r.level.toUpperCase()) + '</span></td>' +
             '<td>' + esc(r.result) + '</td><td>' + esc(r.indicator) + '</td><td>' + esc(r.mov) + '</td>' +
             '<td>' + esc(r.baseline) + '</td><td>' + esc(r.target) + '</td><td>' + esc(r.frequency) + '</td>' +
             '<td><button class="btn btn-sm btn-danger" onclick="MELPlan.state.matrix.splice(' + i + ',1);MELPlan.renderMatrix();MELPlan.saveState();">&times;</button></td></tr>';

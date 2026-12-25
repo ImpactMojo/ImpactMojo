@@ -231,7 +231,7 @@ window.FWheel = (function () {
     var h = [];
     h.push('<div class="panel-axis"><span class="swatch" style="background:' + esc(axis.color) + '"></span>' + esc(axis.name) + '</div>');
     h.push('<h3>' + esc(band.short) + '</h3>');
-    h.push('<span class="ring-pos r-' + ring + '">' + esc(D.RING_LABEL[ring]) + '</span>');
+    h.push('<span class="ring-pos r-' + esc(ring) + '">' + esc(D.RING_LABEL[ring]) + '</span>');
     h.push('<p class="axis-q">' + esc(axis.question) + '</p>');
     h.push('<p class="who"><b>Who is in this band:</b> ' + esc(band.groups) + '</p>');
 

@@ -933,7 +933,7 @@ body.facil-on .facil{display:block}
       return '<div class="grp-row">'+
         '<input type="checkbox" data-grp="'+g.id+'" '+(on?'checked':'')+' aria-label="'+g.nm+'">'+
         '<span class="nm">'+g.nm+'</span>'+
-        '<input class="pop" type="number" min="1" step="1" data-pop="'+g.id+'" value="'+pop+'" title="Population (frame size) for this group" '+(on?'':'disabled')+'>'+
+        '<input class="pop" type="number" min="1" step="1" data-pop="'+g.id+'" value="'+(Number(pop)||1)+'" title="Population (frame size) for this group" '+(on?'':'disabled')+'>'+
         '</div>';
     }).join('');
     $('groupList').querySelectorAll('[data-grp]').forEach(function(cb){
@@ -983,7 +983,8 @@ body.facil-on .facil{display:block}
   }
 
   // ---- The engine (mirrors the Sample Size Calculator) -------------------
-  function fmt(n){ return (Math.round(n)).toLocaleString('en-IN'); }
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function fmt(n){ return (Math.round(Number(n))).toLocaleString('en-IN'); }
   function computeForGroup(N){
     var z = S.conf, nr = Math.min(0.95, S.nr/100), out = {N:N, rows:[]};
     var n0, deff = 1;
@@ -1070,7 +1071,7 @@ body.facil-on .facil{display:block}
   }
 
   function howSteps(rec){
-    var unit = $('unit').value;
+    var unit = esc($('unit').value);
     if(rec.disp<=1){
       return rec.stratified
         ? ['List everyone in each group/stratum.','Randomly draw the target number from each list independently (random-number or systematic every k-th).','Keep the strata separate through analysis; weight back if strata sampled at different rates.']
@@ -1111,7 +1112,7 @@ body.facil-on .facil{display:block}
       if(r.ideal && r.final > r.ideal) html += '<div class="stat"><b style="color:var(--faint)">'+fmt(r.ideal)+'</b><span>statistical ideal</span></div>';
       html += '<div class="stat"><b>'+fmt(r.final)+'</b><span>'+(S.design==='impact'?'total to enrol':'field target, to approach')+'</span></div>';
       if(r.twoArm) html += '<div class="stat"><b>'+fmt(r.twoArm)+'</b><span>per arm (T &amp; C)</span></div>';
-      if(r.clusters) html += '<div class="stat"><b>'+fmt(r.clusters)+'</b><span>clusters &times; '+S.mSize+'</span></div>';
+      if(r.clusters) html += '<div class="stat"><b>'+fmt(r.clusters)+'</b><span>clusters &times; '+Number(S.mSize)+'</span></div>';
       html += '</div>';
       html += '<table class="work">'+r.rows.map(function(row){return '<tr><td>'+row[0]+'</td><td>'+row[1]+'</td></tr>';}).join('')+'</table>';
       // per-group warnings
@@ -1144,7 +1145,7 @@ body.facil-on .facil{display:block}
     L.push('- Recommended strategy: **'+rec.strat+'**');
     L.push('');
     L.push('## 2. Why this strategy');
-    rec.why.forEach(function(w){ L.push('- '+w.replace(/<[^>]+>/g,'')); });
+    rec.why.forEach(function(w){ L.push('- '+new DOMParser().parseFromString(w,'text/html').body.textContent); });
     L.push('');
     L.push('## 3. Precision assumptions');
     L.push('- Confidence: '+({1.645:'90%',1.96:'95%',2.576:'99%'}[S.conf]||S.conf));

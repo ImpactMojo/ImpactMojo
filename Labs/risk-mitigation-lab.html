@@ -1081,9 +1081,9 @@ function renderRiskList() {
     tbody.innerHTML = risks.map(r => `
         <tr>
             <td class="risk-id">R${String(r.id).padStart(2,'0')}</td>
-            <td><span class="cat-badge">${r.category}</span></td>
+            <td><span class="cat-badge">${esc(r.category)}</span></td>
             <td>${esc(r.title)}</td>
-            <td>${esc(r.description).substring(0, 80)}${r.description.length > 80 ? '...' : ''}</td>
+            <td>${esc(r.description.substring(0, 80))}${r.description.length > 80 ? '...' : ''}</td>
             <td><button class="btn-danger" onclick="removeRisk(${r.id})">Remove</button></td>
         </tr>
     `).join('');
@@ -1115,7 +1115,7 @@ function renderAssessTable() {
         <tr>
             <td class="risk-id">R${String(r.id).padStart(2,'0')}</td>
             <td>${esc(r.title)}</td>
-            <td><span class="cat-badge">${r.category}</span></td>
+            <td><span class="cat-badge">${esc(r.category)}</span></td>
             <td><select onchange="updateLikelihood(${r.id}, this.value)" style="padding:0.35rem 0.5rem;background:var(--secondary-bg);border:1px solid var(--border-color);border-radius:6px;color:var(--text-primary);font-size:0.85rem;font-family:var(--font-sans);">
                 <option value="0" ${r.likelihood===0?'selected':''}>--</option>
                 <option value="1" ${r.likelihood===1?'selected':''}>1 - Rare</option>
@@ -1391,8 +1391,15 @@ function loadFromStorage() {
     if (!raw) { notify('No saved data found', 'warn'); return; }
     try {
         const data = JSON.parse(raw);
-        risks = data.risks || [];
-        riskIdCounter = data.riskIdCounter || (risks.length > 0 ? Math.max(...risks.map(r=>r.id)) + 1 : 1);
+        // Saved text is escaped where it is drawn; ids and scores must be numbers.
+        risks = (data.risks || []).map(r => {
+            const t = k => String(r[k] == null ? '' : r[k]);
+            return { id: Number(r.id) || 0, category: t('category'), title: t('title'), description: t('description'),
+                likelihood: Number(r.likelihood) || 0, impact: Number(r.impact) || 0,
+                prevention: t('prevention'), contingency: t('contingency'), responsible: t('responsible'),
+                timeline: t('timeline'), indicators: t('indicators'), notes: t('notes') };
+        });
+        riskIdCounter = Number(data.riskIdCounter) || (risks.length > 0 ? Math.max(...risks.map(r=>r.id)) + 1 : 1);
         if (data.context) {
             document.getElementById('project-name').value = data.context.name || '';
             document.getElementById('project-sector').value = data.context.sector || '';
@@ -1421,9 +1428,7 @@ document.getElementById('modal-overlay').addEventListener('click', e => { if (e.
 /* ========== UTILS ========== */
 function esc(str) {
     if (!str) return '';
-    const div = document.createElement('div');
-    div.textContent = str;
-    return div.innerHTML;
+    return String(str).replace(/[&<>"']/g, function(c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
 }
 
 /* ========== INIT ========== */

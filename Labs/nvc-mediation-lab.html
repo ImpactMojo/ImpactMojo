@@ -771,16 +771,17 @@ function renderShortlist() {
         box.innerHTML = '<span class="empty">Nothing selected yet. Tap words above to collect the feelings and needs that fit your situation.</span>';
         return;
     }
-    box.innerHTML = state.shortlist.map(function(id) {
+    box.innerHTML = state.shortlist.map(function(id, k) {
         var parts = id.split(':');
         var kindLabel = parts[0] === 'need' ? 'need' : 'feeling';
-        return '<span class="pill">' + escapeHTML(parts[1]) + ' <em style="font-style:normal;color:var(--text-muted);font-size:0.72rem;">' + kindLabel + '</em> <span class="x" onclick="removeChip(\'' + id.replace(/'/g, "\\'") + '\')">&times;</span></span>';
+        return '<span class="pill">' + escapeHTML(parts[1]) + ' <em style="font-style:normal;color:var(--text-muted);font-size:0.72rem;">' + kindLabel + '</em> <span class="x" onclick="removeChip(' + k + ')">&times;</span></span>';
     }).join('');
 }
 
-function removeChip(id) {
-    var i = state.shortlist.indexOf(id);
-    if (i !== -1) state.shortlist.splice(i, 1);
+function removeChip(i) {
+    var id = state.shortlist[i];
+    if (id === undefined) return;
+    state.shortlist.splice(i, 1);
     document.querySelectorAll('.chip').forEach(function(c) {
         if (c.getAttribute('data-id') === id) c.classList.remove('selected');
     });

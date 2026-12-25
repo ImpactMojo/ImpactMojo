@@ -835,8 +835,8 @@ function addStakeholder() {
     nameEl.focus();
 }
 
-function removeStakeholder(name) {
-    stakeholders = stakeholders.filter(function(s) { return s.name !== name; });
+function removeStakeholder(i) {
+    stakeholders = stakeholders.filter(function(s, k) { return k !== i; });
     renderStakeholderList();
 }
 
@@ -845,11 +845,10 @@ function renderStakeholderList() {
     if (!stakeholders.length) {
         list.innerHTML = '<div class="empty-hint" id="stakeEmptyHint">No stakeholders yet. Add at least 4 to continue.</div>';
     } else {
-        list.innerHTML = stakeholders.map(function(s) {
-            var safe = s.name.replace(/"/g, '&quot;');
+        list.innerHTML = stakeholders.map(function(s, i) {
             return '<div class="stake-item"><span>' + escapeHTML(s.name) +
                 ' <span class="stake-tag ' + typeClasses[s.type] + '">' + typeLabels[s.type] + '</span></span>' +
-                '<button class="remove-btn" onclick="removeStakeholder(\'' + safe.replace(/'/g, "\\'") + '\')">Remove</button></div>';
+                '<button class="remove-btn" onclick="removeStakeholder(' + i + ')">Remove</button></div>';
         }).join('');
     }
     document.getElementById('valStakeBtn').disabled = stakeholders.length < 4;
