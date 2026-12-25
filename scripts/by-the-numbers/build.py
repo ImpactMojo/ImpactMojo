@@ -117,7 +117,7 @@ def file_png(c):
 
 def tile(c, size):
     return (f'<a class="bit {size} pal-{c["pal"]}" id="{c["id"]}" href="/by-the-numbers/{c["id"]}.html" data-p="{E(c["places"])}" data-k="{c["kick"]}" '
-            f'data-pal="{c["pal"]}" data-key="{E(c["art"]["key"])}" data-src="{E(short_sources(c))}" data-png="{file_png(c)}"><span class="in">'
+            f'data-pal="{c["pal"]}" data-key="{E(c["art"]["key"])}" data-source="{E(short_sources(c))}" data-png="{file_png(c)}"><span class="in">'
             f'<span class="pix">{c["art"]["svg"]}</span><span class="wd"><span class="where">{E(where(c))}</span>{big(c)}<span class="tell">{keep(c["say"])}</span></span></span></a>')
 
 
@@ -158,7 +158,7 @@ LANDING = """<script>
     $('st-where').textContent = b.querySelector('.where').textContent;
     $('st-words').innerHTML = h.outerHTML + ' ' + s.outerHTML;
     $('st-key').textContent = b.dataset.key;
-    $('st-src').textContent = 'Source: ' + b.dataset.src + '.';
+    $('st-src').textContent = 'Source: ' + b.dataset.source + '.';
     $('st-link').href = b.href; $('st-png').href = b.dataset.png;
     requestAnimationFrame(function () { requestAnimationFrame(function () { pix.classList.add('in'); }); });
   }

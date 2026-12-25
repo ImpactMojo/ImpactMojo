@@ -9,7 +9,7 @@
 <meta name="description" content="Choose between safe and risky gambles to reveal your own loss aversion and framing bias: an interactive tour of Kahneman and Tversky's prospect theory.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ImpactMojo">
-<meta property="og:title" content="Risk &amp;amp; Reward Explorer | ImpactMojo">
+<meta property="og:title" content="Risk &amp; Reward Explorer | ImpactMojo">
 <meta property="og:description" content="Choose between safe and risky gambles to reveal your own loss aversion and framing bias: an interactive tour of Kahneman and Tversky's prospect theory.">
 <meta property="og:url" content="https://www.impactmojo.in/games/risk-reward-game.html">
 <meta property="og:image" content="https://www.impactmojo.in/assets/og/games-risk-reward-game-924db925.jpg">
@@ -17,423 +17,44 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Risk &amp; Reward Explorer, Simulation, ImpactMojo">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Risk &amp;amp; Reward Explorer | ImpactMojo">
+<meta name="twitter:title" content="Risk &amp; Reward Explorer | ImpactMojo">
 <meta name="twitter:description" content="Choose between safe and risky gambles to reveal your own loss aversion and framing bias: an interactive tour of Kahneman and Tversky's prospect theory.">
 <meta name="twitter:image" content="https://www.impactmojo.in/assets/og/games-risk-reward-game-924db925.jpg">
 <!-- share:end -->
-<!-- ImpactMojo Fonts: Amaranth (h1, h2) + Inter (body and smaller headings) + JetBrains Mono (code); set in js/game-shell.js -->
 <link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="/css/site-chrome.css">
+<link rel="stylesheet" href="/css/game-stage.css">
+<link rel="stylesheet" href="/css/game-art.css">
 <style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --bg:#0F172A;--bg2:#1E293B;--bg3:#334155;
-  --green:#10B981;--green-dim:#065F46;--green-glow:rgba(16,185,129,.25);
-  --red:#EF4444;--red-dim:#EF4444;--red-glow:rgba(239,68,68,.25);
-  --amber:#F59E0B;--amber-dim:#F59E0B;
-  --white:#F8FAFC;--muted:#94A3B8;--border:#475569;
-  --radius:14px;
-}
-html{font-size:16px}
-body{
-  background:var(--bg);color:var(--white);
-  font-family:'Amaranth',-apple-system,BlinkMacSystemFont,sans-serif;
-  min-height:100vh;overflow-x:hidden;
-}
-button{cursor:pointer;font-family:inherit;border:none;outline:none}
-.screen{display:none;min-height:100vh;padding:20px;max-width:900px;margin:0 auto}
-.screen.active{display:flex;flex-direction:column;align-items:center}
+.tabs .screen.active,.stack{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);align-content:start}
+.tabs .intro.active{padding-top:clamp(4px,8vh,80px)}
+@media (max-width:999px){.tabs .intro.active{padding-top:0}}
+.screen>:is(.btn-start,.btn-restart,.btn-story,.btn-primary,.btn){justify-self:start}
+.big{font:700 3rem/1 Amaranth,Inter,sans-serif;font-variant-numeric:tabular-nums}
+.k,.label{font-size:.86rem;font-weight:600;color:var(--ink2);line-height:1.3}.v,.value{font:700 1.5rem/1.15 Amaranth,Inter,sans-serif;font-variant-numeric:tabular-nums}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
 
-/* ─── Welcome ─── */
-#welcome{justify-content:center;text-align:center;gap:28px;padding-top:40px}
-#welcome h1{font-size:2.4rem;font-weight:800;background:linear-gradient(135deg,var(--green),var(--amber));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-#welcome .subtitle{font-size:1.1rem;color:var(--muted);max-width:560px;line-height:1.6}
-.theory-box{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:22px 28px;max-width:620px;text-align:left;line-height:1.7;color:var(--muted);font-size:.93rem}
-.theory-box strong{color:var(--im-ink-warn, #92400E)}
-.agent-cards{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;width:100%}
-.agent-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;width:220px;text-align:left}
-.agent-card .aname{font-weight:700;font-size:1.05rem;margin-bottom:4px}
-.agent-card .arole{font-size:.82rem;color:var(--im-ink-warn, #92400E);margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px}
-.agent-card .adesc{font-size:.85rem;color:var(--muted);line-height:1.5}
-.btn-primary{
-  background:linear-gradient(135deg,var(--green),#059669);
-  color:#fff;font-size:1.1rem;font-weight:700;
-  padding:16px 48px;border-radius:60px;
-  transition:transform .15s,box-shadow .15s;
-  box-shadow:0 4px 24px var(--green-glow);
-}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 32px var(--green-glow)}
-
-/* ─── Game HUD ─── */
-#game{gap:20px;padding-top:20px}
-.hud{display:flex;justify-content:space-between;align-items:center;width:100%;flex-wrap:wrap;gap:12px}
-.hud-left{display:flex;align-items:center;gap:16px}
-.token-display{
-  background:var(--bg2);border:1px solid var(--border);border-radius:10px;
-  padding:10px 20px;font-size:1.05rem;font-weight:700;
-  display:flex;align-items:center;gap:8px;
-}
-.token-display .coin{font-size:1.3rem}
-.token-val{color:var(--im-ink-warn, #92400E);font-variant-numeric:tabular-nums;min-width:50px;text-align:right;transition:color .3s}
-.round-badge{background: #2B3748;border-radius:8px;padding:8px 16px;font-size:.9rem;font-weight:600;color:var(--muted)}
-.frame-badge{
-  padding:8px 20px;border-radius:8px;font-weight:700;font-size:.95rem;
-  letter-spacing:1px;text-transform:uppercase;
-}
-.frame-gain{background: #04402F;color:var(--im-ink-good, #047857);border:1px solid var(--green)}
-.frame-loss{background: #350909;color:var(--im-ink-bad, #991B1B);border:1px solid var(--red)}
-
-/* ─── Choice Cards ─── */
-.choices{display:grid;grid-template-columns:1fr 1fr;gap:24px;width:100%;margin:8px 0}
-.choice-card{
-  background:var(--bg2);border:2px solid var(--border);border-radius:var(--radius);
-  padding:28px 24px;cursor:pointer;transition:all .25s;position:relative;overflow:hidden;
-  display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;
-}
-.choice-card:hover{transform:translateY(-4px);border-color:var(--im-ink-warn, #92400E)}
-.choice-card.selected{border-color:var(--im-ink-warn, #92400E);box-shadow:0 0 30px rgba(245,158,11,.2)}
-.choice-card.disabled{pointer-events:none;opacity:.6}
-.choice-label{font-size:.8rem;text-transform:uppercase;letter-spacing:2px;color:var(--muted);font-weight:700}
-.choice-value{font-size:2rem;font-weight:800}
-.choice-detail{font-size:.9rem;color:var(--muted);line-height:1.6}
-.ev-reveal{
-  margin-top:8px;padding:8px 14px;border-radius:8px;font-size:.82rem;font-weight:600;
-  background: #2B3748;color:var(--muted);opacity:0;transition:opacity .4s;
-}
-.ev-reveal.show{opacity:1}
-
-/* Safe card */
-.choice-card.safe-card{border-left:4px solid var(--green)}
-.safe-card .choice-value.gain{color:var(--im-ink-good, #047857)}
-.safe-card .choice-value.loss{color:var(--im-ink-bad, #991B1B)}
-
-/* Risky card shimmer */
-.choice-card.risky-card{border-left:4px solid var(--amber)}
-.risky-card::before{
-  content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;
-  background:conic-gradient(from 0deg,transparent,rgba(245,158,11,.06),transparent,transparent);
-  animation:shimmer 4s linear infinite;
-}
-@keyframes shimmer{to{transform:rotate(360deg)}}
-
-/* Probability bar */
-.prob-bar-wrap{width:100%;max-width:220px}
-.prob-bar{height:16px;border-radius:8px;overflow:hidden;display:flex;background:var(--bg)}
-.prob-bar .seg-win{background:var(--green);transition:width .5s}
-.prob-bar .seg-lose{background:var(--red);transition:width .5s}
-.prob-labels{display:flex;justify-content:space-between;font-size:.75rem;margin-top:4px;color:var(--muted)}
-
-/* ─── Outcome Reveal ─── */
-.outcome-area{width:100%;text-align:center;min-height:180px;display:flex;flex-direction:column;align-items:center;gap:14px}
-.spinner-wheel{
-  width:120px;height:120px;border-radius:50%;
-  border:6px solid var(--bg3);border-top:6px solid var(--amber);
-  animation:spin 0.6s linear infinite;margin:10px auto;
-}
-@keyframes spin{to{transform:rotate(360deg)}}
-.outcome-result{font-size:1.6rem;font-weight:800;animation:fadeUp .5s ease}
-@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-.outcome-gain{color:var(--im-ink-good, #047857)}
-.outcome-loss{color:var(--im-ink-bad, #991B1B)}
-.outcome-zero{color:var(--muted)}
-.insight-box{
-  background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);
-  padding:16px 22px;font-size:.88rem;color:var(--muted);line-height:1.6;max-width:600px;
-}
-.insight-box strong{color:var(--im-ink-warn, #92400E)}
-
-/* Agent results */
-.agent-results{width:100%;display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
-.agent-result-card{
-  background:var(--bg2);border:1px solid var(--border);border-radius:10px;
-  padding:14px 18px;width:200px;font-size:.85rem;
-}
-.agent-result-card .ar-name{font-weight:700;margin-bottom:4px}
-.agent-result-card .ar-choice{color:var(--muted)}
-.agent-result-card .ar-outcome{font-weight:700;margin-top:4px}
-
-/* ─── Profile Tracker ─── */
-.profile-section{width:100%;margin:8px 0}
-.profile-section h3{font-size:.9rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;text-align:center}
-.spectrum-bar{
-  width:100%;height:32px;border-radius:16px;
-  background:linear-gradient(90deg,var(--green),var(--bg3),var(--red));
-  position:relative;overflow:visible;
-}
-.spectrum-labels{display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted);margin-top:6px}
-.spectrum-dot{
-  position:absolute;top:50%;width:18px;height:18px;border-radius:50%;
-  background:var(--amber);border:3px solid var(--white);
-  transform:translate(-50%,-50%);transition:left .6s ease;
-  box-shadow:0 0 12px rgba(245,158,11,.5);
-}
-.btn-next{
-  background:var(--bg3);color:var(--white);font-weight:700;font-size:1rem;
-  padding:14px 40px;border-radius:60px;transition:background .2s;
-}
-.btn-next:hover{background:var(--border)}
-
-/* ─── End Screen ─── */
-#endscreen{justify-content:center;text-align:center;gap:24px;padding-top:40px}
-#endscreen h1{font-size:2rem;font-weight:800}
-.final-tokens{font-size:3rem;font-weight:800;color:var(--im-ink-warn, #92400E)}
-.profile-label{font-size:1.2rem;font-weight:700;margin-bottom:4px}
-.profile-desc{font-size:.95rem;color:var(--muted);max-width:520px;line-height:1.6}
-.comparison-grid{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
-.comp-card{
-  background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);
-  padding:20px;width:180px;text-align:center;
-}
-.comp-card .comp-name{font-weight:700;font-size:1.05rem;margin-bottom:4px}
-.comp-card .comp-tokens{font-size:1.4rem;font-weight:800;color:var(--im-ink-warn, #92400E)}
-.comp-card .comp-profile{font-size:.82rem;color:var(--muted);margin-top:6px}
-
-/* Prospect theory graph */
-.pt-graph{width:100%;max-width:400px;margin:0 auto}
-.pt-graph canvas{width:100%;height:auto;border-radius:var(--radius)}
-.pt-explain{font-size:.88rem;color:var(--muted);line-height:1.6;max-width:560px;text-align:left}
-.pt-explain strong{color:var(--im-ink-warn, #92400E)}
-
-.framing-summary{
-  background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);
-  padding:20px 24px;max-width:560px;text-align:left;
-}
-.framing-summary h3{color:var(--im-ink-warn, #92400E);margin-bottom:10px;font-size:1rem}
-.framing-summary p{font-size:.88rem;color:var(--muted);line-height:1.6;margin-bottom:8px}
-
-/* ─── Story Intro Screen ─── */
-#story-intro{justify-content:center;text-align:center;gap:24px;padding-top:20px}
-#story-intro .story-narrative{
-  font-size:1.08rem;color:var(--muted);max-width:620px;line-height:1.8;
-  font-style:italic;padding:0 16px;
-}
-#story-intro .story-narrative strong{color:var(--im-ink-warn, #92400E)}
-.kalamkari-art{width:100%;max-width:820px;margin:0 auto}
-.kalamkari-art svg{width:100%;height:auto;min-height:300px;border-radius:var(--radius)}
-
-/* ─── End Screen Story Art ─── */
-.end-story-art{width:100%;max-width:820px;margin:0 auto 8px}
-.end-story-art svg{width:100%;height:auto;min-height:260px;border-radius:var(--radius)}
-
-/* ─── Responsive ─── */
-@media(max-width:640px){
-  .choices{grid-template-columns:1fr;gap:16px}
-  .agent-cards{flex-direction:column;align-items:center}
-  .agent-card{width:100%;max-width:320px}
-  .agent-results{flex-direction:column;align-items:center}
-  .agent-result-card{width:100%;max-width:320px}
-  .comparison-grid{flex-direction:column;align-items:center}
-  .comp-card{width:100%;max-width:280px}
-  #welcome h1{font-size:1.8rem}
-  .choice-value{font-size:1.5rem}
-  .hud{flex-direction:column;align-items:flex-start}
-}
-
-/* This page declares one palette and no dark block: in dark mode the site
-   chrome paints the body #0F172A while these tokens stay. The inks above are
-   right on the light surface and about 3:1 on the dark one, so the dark theme
-   takes the brighter pair. */
-@media (prefers-color-scheme: dark){:root{--green:#6EE7B7;--im-accent:#38BDF8;--im-secondary-accent:#A5B4FC;--im-success:#6EE7B7;--red:#FCA5A5;}}
-[data-theme="dark"],body.dark-mode,html.dark{--green:#6EE7B7;--im-accent:#38BDF8;--im-secondary-accent:#A5B4FC;--im-success:#6EE7B7;--red:#FCA5A5;}
-
-/* Ink, not fill: the saturated token stays for backgrounds. */
-:root{--im-ink-bad:#991B1B;--im-ink-good:#047857;--im-ink-warn:#92400E;}
-@media (prefers-color-scheme: dark){:root{--im-ink-bad:#FCA5A5;--im-ink-good:#6EE7B7;--im-ink-warn:#FCD34D;}}
-[data-theme="dark"],body.dark-mode,html.dark{--im-ink-bad:#FCA5A5;--im-ink-good:#6EE7B7;--im-ink-warn:#FCD34D;}
-</style>
-<style>
-/* ===== ImpactMojo Design System ===== */
-:root {
-    --im-primary-bg: #0F172A;
-    --im-secondary-bg: #1E293B;
-    --im-accent: #0369A1;
-    --im-accent-hover: #0284C7;
-    --im-secondary-accent: #4F46E5;
-    --im-success: #047857;
-    --im-text-primary: #F1F5F9;
-    --im-text-secondary: #CBD5E1;
-    --im-text-muted: #94A3B8;
-    --im-card-bg: #1E293B;
-    --im-hover-bg: #334155;
-    --im-border: #334155;
-    --im-nav-bg: rgba(15, 23, 42, 0.95);
-    --im-gradient: linear-gradient(135deg, #0EA5E9 0%, #6366F1 100%);
-}
-[data-theme="light"] {
-    --im-primary-bg: #F8FAFC;
-    --im-secondary-bg: #FFFFFF;
-    --im-accent: #0284C7;
-    --im-accent-hover: #0369A1;
-    --im-text-primary: #0F172A;
-    --im-text-secondary: #475569;
-    --im-text-muted: #94A3B8;
-    --im-card-bg: #FFFFFF;
-    --im-hover-bg: #F1F5F9;
-    --im-border: #E2E8F0;
-    --im-nav-bg: rgba(248, 250, 252, 0.95);
-}
-
-/* ImpactMojo Top Bar */
-.im-topbar {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 9999;
-    background: var(--im-nav-bg, rgba(15, 23, 42, 0.95));
-    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-    border-bottom: 1px solid var(--im-border, #334155);
-    padding: 0.5rem 1rem;
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 0.75rem; flex-wrap: wrap;
-    font-family: 'Inter', sans-serif;
-}
-.im-topbar a { text-decoration: none; }
-.im-topbar-left {
-    display: flex; align-items: center; gap: 0.75rem;
-}
-.im-topbar-home {
-    display: flex; align-items: center; gap: 0.5rem;
-    color: var(--im-text-primary, #F1F5F9);
-    font-weight: 700; font-size: 1rem;
-    background: var(--im-gradient);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    background-clip: text;
-}
-.im-topbar-home svg { width: 24px; height: 24px; flex-shrink: 0; }
-.im-topbar-right {
-    display: flex; align-items: center; gap: 0.5rem;
-}
-.im-premium-btn {
-    background: var(--im-gradient);
-    color: #fff !important;
-    padding: 0.35rem 0.85rem;
-    border-radius: 6px;
-    font-size: 0.8rem;
-    font-weight: 600;
-    display: flex; align-items: center; gap: 0.35rem;
-    transition: opacity 0.2s;
-    -webkit-text-fill-color: #fff;
-}
-.im-browse-btn { display: inline-flex; align-items: center; gap: 0.4rem; font-family: 'Inter', sans-serif; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; color: var(--im-text, #1C1917); background: var(--im-surface, #FFFFFF); border: 1.5px solid var(--im-border, #E2E8F0); padding: 0.5rem 1rem; border-radius: 0.5rem; text-decoration: none; transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease; }
-.im-browse-btn:hover { background: #027AB8; color: #FFFFFF; border-color: var(--im-accent, #0EA5E9); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(14, 165, 233, 0.25); }
-.im-browse-btn svg { width: 14px; height: 14px; }
-@media (prefers-color-scheme: dark) { .im-browse-btn { color: rgba(255,255,255,0.9); background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.18); } .im-browse-btn:hover { background: #027AB8; border-color: var(--im-accent, #0EA5E9); color: #FFFFFF; } }
-.im-premium-btn:hover { opacity: 0.9; }
-.im-premium-btn svg { width: 14px; height: 14px; }
-
-/* Theme Selector - 3 mode */
-.im-theme-selector {
-    display: flex; gap: 2px;
-    background: var(--im-card-bg, #1E293B);
-    border: 1px solid var(--im-border, #334155);
-    border-radius: 8px; padding: 2px;
-}
-.im-theme-btn {
-    background: transparent; border: none;
-    color: var(--im-text-secondary, #94A3B8);
-    padding: 6px; border-radius: 5px; cursor: pointer;
-    transition: all 0.2s; display: flex; align-items: center;
-    justify-content: center; width: 30px; height: 30px;
-}
-.im-theme-btn:hover {
-    background: var(--im-hover-bg, #334155);
-    color: var(--im-text-primary, #F1F5F9);
-}
-.im-theme-btn.active {
-    background: #027AB8;
-    color: #fff;
-}
-.im-theme-btn svg { width: 16px; height: 16px; }
-
-/* Paper Plane */
-.im-paper-plane {
-    position: fixed; top: 15%; right: 8%;
-    width: 120px; height: 120px;
-    opacity: 0.15; z-index: 0;
-    pointer-events: none;
-    animation: im-fly 25s ease-in-out infinite;
-}
-[data-theme="light"] .im-paper-plane { opacity: 0.2; }
-@keyframes im-fly {
-    0%, 100% { transform: translate(0, 0) rotate(0deg); }
-    20% { transform: translate(60px, -40px) rotate(12deg); }
-    40% { transform: translate(120px, 30px) rotate(-8deg); }
-    60% { transform: translate(40px, 60px) rotate(15deg); }
-    80% { transform: translate(-30px, 20px) rotate(-5deg); }
-}
-
-/* ImpactMojo Footer */
-.im-footer {
-    background: var(--im-secondary-bg, #1E293B);
-    border-top: 1px solid var(--im-border, #334155);
-    padding: 2rem 1rem; margin-top: auto;
-    font-family: 'Inter', sans-serif;
-    color: var(--im-text-secondary, #94A3B8);
-}
-.im-footer-content {
-    max-width: 1100px; margin: 0 auto;
-}
-.im-footer-made {
-    text-align: center; margin-bottom: 1.5rem;
-    font-size: 0.9rem; color: var(--im-text-muted, #64748B);
-}
-.im-footer-made a { color: var(--im-accent, #0EA5E9); }
-.im-footer-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 1.5rem; margin-bottom: 1.5rem;
-}
-.im-footer-section h4 {
-    font-family: 'Inter', sans-serif;
-    color: var(--im-text-primary, #F1F5F9);
-    font-size: 0.9rem; margin-bottom: 0.75rem;
-    font-weight: 600;
-}
-.im-footer-section ul { list-style: none; padding: 0; margin: 0; }
-.im-footer-section li { margin-bottom: 0.4rem; }
-.im-footer-section a {
-    color: var(--im-text-secondary, #94A3B8);
-    text-decoration: none; font-size: 0.85rem;
-    transition: color 0.2s;
-}
-.im-footer-section a:hover { color: var(--im-accent, #0EA5E9); }
-.im-footer-bottom {
-    text-align: center; padding-top: 1rem;
-    border-top: 1px solid var(--im-border, #334155);
-    font-size: 0.8rem; color: var(--im-text-muted, #64748B);
-}
-.im-footer-bottom p { margin: 0.25rem 0; }
-.im-footer-bottom a { color: var(--im-accent, #0EA5E9); text-decoration: none; }
-
-/* Mobile Responsive */
-@media (max-width: 768px) {
-    .im-topbar { padding: 0.4rem 0.75rem; gap: 0.5rem; }
-    .im-topbar-home { font-size: 0.85rem; }
-    .im-topbar-home svg { width: 20px; height: 20px; }
-    .im-premium-btn { padding: 0.3rem 0.6rem; font-size: 0.75rem; }
-    .im-theme-btn { width: 26px; height: 26px; padding: 4px; }
-    .im-theme-btn svg { width: 14px; height: 14px; }
-    .im-paper-plane { width: 80px; height: 80px; top: 10%; right: 5%; }
-    .im-footer-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
-}
-@media (max-width: 480px) {
-    .im-footer-grid { grid-template-columns: 1fr; }
-    .im-topbar-home span { display: none; }
-}
-
-/* ImpactMojo Global Font Overrides */
-body { font-family: 'Inter', sans-serif !important; }
-h1, h2, h3, h4, h5, h6 { font-family: 'Inter', sans-serif !important; }
-code, pre, .monospace, kbd, samp { font-family: 'JetBrains Mono', monospace !important; }
-/* Phone: the bar carries six controls and ran 100px past the screen, cutting off Premium and the theme buttons. Browse is hidden (the logo goes home), Premium becomes an icon, and the system-theme button goes (light and dark stay), so the bar stays on one row. */
-@media (max-width: 640px) {
-    .im-topbar { flex-wrap: nowrap; }
-    .im-topbar-right { flex: 1 1 0; min-width: 0; flex-wrap: nowrap; justify-content: flex-end; gap: 0.3rem; }
-    .im-browse-btn { display: none !important; }
-    .im-premium-btn { font-size: 0 !important; gap: 0 !important; padding: 0.45rem !important; min-width: 36px; min-height: 36px; justify-content: center; }
-    .im-premium-btn svg { width: 18px; height: 18px; }
-    .im-theme-btn[data-imtheme="system"] { display: none; }
-    .im-theme-btn { width: 34px; height: 34px; }
-    .im-topbar-home, .im-topbar-right .auth-logged-out, .im-topbar-right .auth-logged-in { display: inline-flex; align-items: center; min-height: 36px; }
-    .tab-btn { min-height: 40px; }
-}
+html[data-theme=dark] [data-scene=fair] .ga-dusk{opacity:.5}
+#story-intro{padding-top:clamp(4px,8vh,80px)}@media (max-width:999px){#story-intro{padding-top:0}}
+.subtitle{margin-top:-8px!important;font-size:1.1rem;color:var(--ink2)}.theory-box{padding:16px 20px;border-radius:14px;background:var(--t-blue)}
+.go{position:sticky;bottom:0;z-index:2;padding:12px 0;background:var(--paper)}.go:has([style*=none]){display:none}
+.hud{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 18px;padding-bottom:10px;border-bottom:2px solid var(--ink)}.hud-left{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:baseline;font-weight:600}.token-val{display:inline-block;font:700 1.5rem/1 Amaranth,Inter,sans-serif;font-variant-numeric:tabular-nums;transition:transform .2s ease-out}.round-badge{color:var(--ink2)}
+.frame-badge{padding:5px 12px;border-radius:8px;font-size:.86rem;font-weight:700}.frame-gain{background:var(--t-green);color:var(--i-green)}.frame-loss{background:var(--t-red);color:var(--i-red)}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.choice-card{display:grid;gap:8px;align-content:start;padding:18px;border:2px solid var(--strong);border-radius:14px;background:var(--paper);cursor:pointer;transition:border-color .15s ease-out,background-color .15s ease-out}.choice-card:hover{border-color:var(--c-blue)}.choice-card:active{background:var(--t-blue)}.choice-card.selected{border-color:var(--c-blue);background:var(--t-blue)}.choice-card.disabled{pointer-events:none;border-color:var(--hair)}
+.choice-label{font-weight:700}.choice-value{font:700 1.9rem/1.1 Amaranth,Inter,sans-serif;font-variant-numeric:tabular-nums}.gain,.outcome-gain{color:var(--i-green)}.loss,.outcome-loss{color:var(--i-red)}.outcome-zero{color:var(--ink2)}.choice-detail{font-size:.95rem;color:var(--ink2);line-height:1.45}
+.prob-bar{display:flex;height:16px;border-radius:8px;overflow:hidden}.seg-win{background:var(--c-green)}.seg-lose{background:var(--c-red)}.prob-labels{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;margin-top:6px;font-size:.86rem;font-weight:600}.prob-labels span+span{color:var(--i-red)}.prob-labels span:first-child{color:var(--i-green)}
+.ev-reveal{display:none;font-weight:700}.ev-reveal.show{display:block}
+/* once a stall is chosen the two offers shrink and the result takes the space */
+.choices:has(.selected) .choice-card{padding:12px 16px;gap:4px}.choices:has(.selected) .choice-value{font-size:1.4rem}.choices:has(.selected) :is(.prob-bar-wrap,#riskyValue){display:none}
+.outcome-area{align-items:center;gap:14px;min-height:46px;font-weight:600}.outcome-result{font:700 2.3rem/1 Amaranth,Inter,sans-serif;font-variant-numeric:tabular-nums}.spinner-wheel{width:36px;height:36px;border-radius:50%;background:conic-gradient(var(--c-green) 0 60%,var(--c-red) 0);animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(1turn)}}@media (prefers-reduced-motion:reduce){.spinner-wheel{animation:none}}
+.agent-results{flex-direction:column;border-top:1px solid var(--hair)}.agent-result-card{display:grid;grid-template-columns:5rem minmax(0,1fr) auto 6.6rem;gap:4px 12px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--hair);font-size:.97rem;font-variant-numeric:tabular-nums}.ar-name,.ar-outcome{font-weight:700}.ar-total{text-align:right;color:var(--ink2)}
+.insight-box,.framing-summary{padding:16px 20px;border-radius:14px;background:var(--t-amber)}.framing-summary{background:var(--t-blue)}.framing-summary p{margin-top:8px}
+.profile-section h3{margin-bottom:16px}.spectrum-bar{position:relative;height:12px;border-radius:6px;background:linear-gradient(90deg,var(--c-green) 0 33.3%,var(--c-amber) 0 66.6%,var(--c-red) 0)}.spectrum-dot{position:absolute;top:50%;width:24px;height:24px;margin:-12px 0 0 -12px;border:4px solid var(--paper);border-radius:50%;background:var(--ink);transition:left .25s ease-out}.spectrum-labels{display:flex;justify-content:space-between;margin-top:10px;font-size:.88rem;font-weight:600;color:var(--ink2)}
+.final-tokens{font:700 2.6rem/1 Amaranth,Inter,sans-serif;font-variant-numeric:tabular-nums}.profile-label{font:700 1.45rem/1.2 Amaranth,Inter,sans-serif}.profile-desc{margin-top:6px}
+.comparison-grid{border-top:2px solid var(--ink)}.comp-card{display:grid;grid-template-columns:6rem minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--hair)}.comp-name{font-weight:700}.comp-tokens{order:2;font:700 1.3rem/1 Amaranth,Inter,sans-serif;font-variant-numeric:tabular-nums}.comp-profile{color:var(--ink2);font-size:.95rem}
+.pt-graph canvas{display:block;width:100%;height:auto;aspect-ratio:4/3;max-height:420px;object-fit:contain}
+@media (max-width:480px){.choice-card{padding:14px 12px}.choices{gap:10px}.choice-value{font-size:1.5rem}.agent-result-card{grid-template-columns:minmax(0,1fr) auto}.ar-choice{order:1}.ar-total{order:2}}
 </style>
 <!-- Google Analytics -->
 <script async src="/js/ga-load.js"></script>
@@ -442,11 +63,6 @@ code, pre, .monospace, kbd, samp { font-family: 'JetBrains Mono', monospace !imp
 
 <meta name="robots" content="index, follow">
 
-<style>
-/* Body clears fixed im-topbar (added by site-wide audit fix) */
-body { padding-top: 56px; }
-@media (max-width: 768px) { body { padding-top: 52px; } }
-</style>
 <link rel="icon" type="image/png" href="/assets/images/favicon.png">
 <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
 <script type="application/ld+json">
@@ -464,376 +80,18 @@ body { padding-top: 56px; }
   }
 }
 </script>
-<style>
-.back-link{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;color:inherit;text-decoration:none;margin-bottom:12px;transition:opacity .2s}
-.back-link:hover{opacity:1;text-decoration:none}
-</style>
 </head>
-<body>
-<!-- ImpactMojo Top Bar -->
-<div class="im-topbar" id="imTopbar">
-    <div class="im-topbar-left">
-        <a href="../index.html" class="im-topbar-home">
-            <img src="/assets/images/ImpactMojo%20Logo.png" alt="ImpactMojo" width="24" height="24" style="border-radius:4px;">
-            <span>ImpactMojo</span>
-        </a>
-    </div>
-    <div class="im-topbar-right">
-        <a href="/catalog.html" class="im-browse-btn" title="Browse all content"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Browse</a>
-    
-        <a href="../premium.html" class="im-premium-btn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-            Membership
-        </a>
-        <div class="im-theme-selector" aria-label="Theme selection">
-            <button class="im-theme-btn" data-imtheme="system" title="System theme" aria-label="Use system theme">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-            </button>
-            <button class="im-theme-btn" data-imtheme="light" title="Light theme" aria-label="Use light theme">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-            </button>
-            <button class="im-theme-btn" data-imtheme="dark" title="Dark theme" aria-label="Use dark theme">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-            </button>
-        </div>
-    </div>
-</div>
-
-
+<body class="gs tabs">
+<a href="#main-content" class="skip-link">Skip to the game</a>
+<main class="gs-main" id="main-content">
+<div class="gs-view"><div class="gs-scene" data-scene="fair"></div></div>
+<div class="gs-side" tabindex="-1">
+<p class="gs-bar gs-new" data-keep><a href="/Games/">All simulations</a><b>Risk & Reward Explorer</b></p>
 <!-- ════════════ STORY INTRO SCREEN ════════════ -->
 <div id="story-intro" class="screen active">
-  <a href="/game-library.html" class="back-link">← Back to Games</a>
-  <div class="kalamkari-art">
-    <svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kalamkari illustration of a figure at a crossroads choosing between a safe and risky path">
-      <!-- Background sky -->
-      <rect width="800" height="400" fill="#1a1510"/>
-      <!-- Ornate floral border -->
-      <rect x="8" y="8" width="784" height="384" rx="12" fill="none" stroke="#8B4513" stroke-width="2"/>
-      <rect x="14" y="14" width="772" height="372" rx="10" fill="none" stroke="#DAA520" stroke-width="1"/>
-      <!-- Vine scrollwork border - top -->
-      <path d="M30 14 Q60 -2 90 14 Q120 30 150 14 Q180 -2 210 14 Q240 30 270 14 Q300 -2 330 14 Q360 30 390 14 Q420 -2 450 14 Q480 30 510 14 Q540 -2 570 14 Q600 30 630 14 Q660 -2 690 14 Q720 30 750 14 Q770 -2 780 14" fill="none" stroke="#556B2F" stroke-width="1.5"/>
-      <!-- Small leaves on top border vine -->
-      <g fill="#556B2F" stroke="#3a4a1f" stroke-width="0.5">
-        <ellipse cx="75" cy="8" rx="6" ry="3" transform="rotate(-30 75 8)"/>
-        <ellipse cx="135" cy="20" rx="6" ry="3" transform="rotate(20 135 20)"/>
-        <ellipse cx="195" cy="8" rx="6" ry="3" transform="rotate(-25 195 8)"/>
-        <ellipse cx="255" cy="20" rx="6" ry="3" transform="rotate(20 255 20)"/>
-        <ellipse cx="315" cy="8" rx="6" ry="3" transform="rotate(-30 315 8)"/>
-        <ellipse cx="375" cy="20" rx="6" ry="3" transform="rotate(20 375 20)"/>
-        <ellipse cx="435" cy="8" rx="6" ry="3" transform="rotate(-25 435 8)"/>
-        <ellipse cx="495" cy="20" rx="6" ry="3" transform="rotate(20 495 20)"/>
-        <ellipse cx="555" cy="8" rx="6" ry="3" transform="rotate(-30 555 8)"/>
-        <ellipse cx="615" cy="20" rx="6" ry="3" transform="rotate(20 615 20)"/>
-        <ellipse cx="675" cy="8" rx="6" ry="3" transform="rotate(-25 675 8)"/>
-        <ellipse cx="735" cy="20" rx="6" ry="3" transform="rotate(20 735 20)"/>
-      </g>
-      <!-- Vine scrollwork border - bottom -->
-      <path d="M30 386 Q60 402 90 386 Q120 370 150 386 Q180 402 210 386 Q240 370 270 386 Q300 402 330 386 Q360 370 390 386 Q420 402 450 386 Q480 370 510 386 Q540 402 570 386 Q600 370 630 386 Q660 402 690 386 Q720 370 750 386 Q770 402 780 386" fill="none" stroke="#556B2F" stroke-width="1.5"/>
-      <!-- Small leaves on bottom border -->
-      <g fill="#556B2F" stroke="#3a4a1f" stroke-width="0.5">
-        <ellipse cx="75" cy="392" rx="6" ry="3" transform="rotate(30 75 392)"/>
-        <ellipse cx="195" cy="392" rx="6" ry="3" transform="rotate(25 195 392)"/>
-        <ellipse cx="315" cy="392" rx="6" ry="3" transform="rotate(30 315 392)"/>
-        <ellipse cx="435" cy="392" rx="6" ry="3" transform="rotate(25 435 392)"/>
-        <ellipse cx="555" cy="392" rx="6" ry="3" transform="rotate(30 555 392)"/>
-        <ellipse cx="675" cy="392" rx="6" ry="3" transform="rotate(25 675 392)"/>
-      </g>
-      <!-- Vine scrollwork border - left -->
-      <path d="M14 30 Q-2 60 14 90 Q30 120 14 150 Q-2 180 14 210 Q30 240 14 270 Q-2 300 14 330 Q30 360 14 375" fill="none" stroke="#556B2F" stroke-width="1.5"/>
-      <!-- Vine scrollwork border - right -->
-      <path d="M786 30 Q802 60 786 90 Q770 120 786 150 Q802 180 786 210 Q770 240 786 270 Q802 300 786 330 Q770 360 786 375" fill="none" stroke="#556B2F" stroke-width="1.5"/>
+  
 
-      <!-- Corner flower medallions -->
-      <g transform="translate(40,40)">
-        <circle cx="0" cy="0" r="14" fill="none" stroke="#800020" stroke-width="1.5"/>
-        <circle cx="0" cy="0" r="5" fill="#DAA520" stroke="#8B4513" stroke-width="0.8"/>
-        <g stroke="#800020" stroke-width="1" fill="none">
-          <ellipse cx="0" cy="-10" rx="3" ry="6"/>
-          <ellipse cx="10" cy="0" rx="6" ry="3"/>
-          <ellipse cx="0" cy="10" rx="3" ry="6"/>
-          <ellipse cx="-10" cy="0" rx="6" ry="3"/>
-          <ellipse cx="7" cy="-7" rx="3" ry="5" transform="rotate(45 7 -7)"/>
-          <ellipse cx="7" cy="7" rx="3" ry="5" transform="rotate(-45 7 7)"/>
-          <ellipse cx="-7" cy="7" rx="3" ry="5" transform="rotate(45 -7 7)"/>
-          <ellipse cx="-7" cy="-7" rx="3" ry="5" transform="rotate(-45 -7 -7)"/>
-        </g>
-      </g>
-      <g transform="translate(760,40)">
-        <circle cx="0" cy="0" r="14" fill="none" stroke="#800020" stroke-width="1.5"/>
-        <circle cx="0" cy="0" r="5" fill="#DAA520" stroke="#8B4513" stroke-width="0.8"/>
-        <g stroke="#800020" stroke-width="1" fill="none">
-          <ellipse cx="0" cy="-10" rx="3" ry="6"/><ellipse cx="10" cy="0" rx="6" ry="3"/>
-          <ellipse cx="0" cy="10" rx="3" ry="6"/><ellipse cx="-10" cy="0" rx="6" ry="3"/>
-        </g>
-      </g>
-      <g transform="translate(40,360)">
-        <circle cx="0" cy="0" r="14" fill="none" stroke="#800020" stroke-width="1.5"/>
-        <circle cx="0" cy="0" r="5" fill="#DAA520" stroke="#8B4513" stroke-width="0.8"/>
-        <g stroke="#800020" stroke-width="1" fill="none">
-          <ellipse cx="0" cy="-10" rx="3" ry="6"/><ellipse cx="10" cy="0" rx="6" ry="3"/>
-          <ellipse cx="0" cy="10" rx="3" ry="6"/><ellipse cx="-10" cy="0" rx="6" ry="3"/>
-        </g>
-      </g>
-      <g transform="translate(760,360)">
-        <circle cx="0" cy="0" r="14" fill="none" stroke="#800020" stroke-width="1.5"/>
-        <circle cx="0" cy="0" r="5" fill="#DAA520" stroke="#8B4513" stroke-width="0.8"/>
-        <g stroke="#800020" stroke-width="1" fill="none">
-          <ellipse cx="0" cy="-10" rx="3" ry="6"/><ellipse cx="10" cy="0" rx="6" ry="3"/>
-          <ellipse cx="0" cy="10" rx="3" ry="6"/><ellipse cx="-10" cy="0" rx="6" ry="3"/>
-        </g>
-      </g>
-
-      <!-- Kalamkari Sky: stylized sun -->
-      <g transform="translate(400,65)">
-        <circle cx="0" cy="0" r="28" fill="#DAA520" stroke="#8B4513" stroke-width="1.5"/>
-        <circle cx="0" cy="0" r="20" fill="none" stroke="#8B4513" stroke-width="1"/>
-        <circle cx="0" cy="0" r="12" fill="none" stroke="#8B4513" stroke-width="0.8"/>
-        <!-- Sun rays as thin petals -->
-        <g stroke="#DAA520" stroke-width="1.2" fill="none">
-          <line x1="0" y1="-30" x2="0" y2="-42"/>
-          <line x1="21" y1="-21" x2="30" y2="-30"/>
-          <line x1="30" y1="0" x2="42" y2="0"/>
-          <line x1="21" y1="21" x2="30" y2="30"/>
-          <line x1="0" y1="30" x2="0" y2="42"/>
-          <line x1="-21" y1="21" x2="-30" y2="30"/>
-          <line x1="-30" y1="0" x2="-42" y2="0"/>
-          <line x1="-21" y1="-21" x2="-30" y2="-30"/>
-        </g>
-        <!-- Small decorative dots at ray tips -->
-        <g fill="#DAA520">
-          <circle cx="0" cy="-44" r="2.5"/><circle cx="31" cy="-31" r="2.5"/>
-          <circle cx="44" cy="0" r="2.5"/><circle cx="31" cy="31" r="2.5"/>
-          <circle cx="0" cy="44" r="2.5"/><circle cx="-31" cy="31" r="2.5"/>
-          <circle cx="-44" cy="0" r="2.5"/><circle cx="-31" cy="-31" r="2.5"/>
-        </g>
-      </g>
-
-      <!-- Stylized Kalamkari clouds -->
-      <g fill="none" stroke="#556B2F" stroke-width="1.2">
-        <path d="M120 55 Q135 35 160 45 Q175 30 200 42 Q215 32 230 48 Q218 58 200 55 Q180 62 160 56 Z"/>
-        <path d="M580 50 Q600 30 625 40 Q645 28 665 42 Q680 35 690 50 Q675 60 655 55 Q635 62 615 55 Q595 60 580 50 Z"/>
-        <!-- Swirl details inside clouds -->
-        <path d="M150 48 Q160 42 170 48" stroke-width="0.8"/>
-        <path d="M620 45 Q632 38 645 45" stroke-width="0.8"/>
-      </g>
-
-      <!-- Ground/landscape -->
-      <path d="M30 310 Q100 290 200 300 Q300 310 400 295 Q500 280 600 290 Q700 300 770 285 L770 375 L30 375 Z" fill="#2a1f12" stroke="#8B4513" stroke-width="1"/>
-      <!-- Earthy ground texture lines -->
-      <g stroke="#3d2b14" stroke-width="0.6" fill="none">
-        <path d="M50 320 Q150 315 250 325 Q350 335 400 320"/>
-        <path d="M400 318 Q500 308 600 315 Q700 325 760 310"/>
-        <path d="M60 340 Q160 335 260 345 Q360 350 460 340 Q560 330 660 340 Q720 345 750 338"/>
-        <path d="M70 358 Q200 352 350 360 Q500 368 650 358 Q720 354 750 356"/>
-      </g>
-
-      <!-- Central figure at crossroads -->
-      <g transform="translate(400,240)">
-        <!-- Figure body - Kalamkari style with intricate clothing -->
-        <!-- Head -->
-        <circle cx="0" cy="-45" r="12" fill="#c68642" stroke="#8B4513" stroke-width="1.5"/>
-        <!-- Hair detail -->
-        <path d="M-10 -52 Q-5 -62 0 -58 Q5 -62 10 -52" fill="#1a1510" stroke="#8B4513" stroke-width="0.8"/>
-        <!-- Eyes -->
-        <ellipse cx="-4" cy="-46" rx="2" ry="1.5" fill="#1a1510"/>
-        <ellipse cx="4" cy="-46" rx="2" ry="1.5" fill="#1a1510"/>
-        <!-- Body/torso with patterned garment -->
-        <path d="M-12 -33 L-16 10 L16 10 L12 -33 Z" fill="#800020" stroke="#8B4513" stroke-width="1.2"/>
-        <!-- Garment pattern - Kalamkari floral motif -->
-        <path d="M0 -25 Q4 -20 0 -15 Q-4 -20 0 -25 Z" fill="#DAA520" stroke="#8B4513" stroke-width="0.5"/>
-        <path d="M0 -10 Q3 -6 0 -2 Q-3 -6 0 -10 Z" fill="#DAA520" stroke="#8B4513" stroke-width="0.5"/>
-        <circle cx="0" cy="-20" r="1.5" fill="#DAA520"/>
-        <circle cx="0" cy="-7" r="1.5" fill="#DAA520"/>
-        <!-- Arms outstretched (choosing) -->
-        <path d="M-12 -28 L-35 -18 L-38 -22" fill="none" stroke="#c68642" stroke-width="3" stroke-linecap="round"/>
-        <path d="M12 -28 L35 -18 L38 -22" fill="none" stroke="#c68642" stroke-width="3" stroke-linecap="round"/>
-        <!-- Hands pointing to paths -->
-        <circle cx="-39" cy="-23" r="3" fill="#c68642" stroke="#8B4513" stroke-width="0.8"/>
-        <circle cx="39" cy="-23" r="3" fill="#c68642" stroke="#8B4513" stroke-width="0.8"/>
-        <!-- Lower garment -->
-        <path d="M-16 10 L-20 55 L-6 55 L0 15 L6 55 L20 55 L16 10 Z" fill="#1A237E" stroke="#8B4513" stroke-width="1"/>
-        <!-- Garment border pattern -->
-        <line x1="-16" y1="10" x2="16" y2="10" stroke="#DAA520" stroke-width="1.5"/>
-        <!-- Feet -->
-        <path d="M-20 55 L-24 58 L-6 58 L-6 55" fill="#8B4513" stroke="#5a2d0a" stroke-width="0.8"/>
-        <path d="M6 55 L6 58 L24 58 L20 55" fill="#8B4513" stroke="#5a2d0a" stroke-width="0.8"/>
-      </g>
-
-      <!-- LEFT PATH - Safe, straight, lined with flowers -->
-      <g>
-        <!-- Path itself -->
-        <path d="M350 295 Q300 280 240 260 Q180 240 130 220 Q100 210 70 195" fill="none" stroke="#556B2F" stroke-width="3" stroke-dasharray="8,4"/>
-        <path d="M355 300 Q305 285 245 265 Q185 245 135 225 Q105 215 75 200" fill="none" stroke="#556B2F" stroke-width="1" stroke-dasharray="4,3"/>
-        <!-- Blooming flowers along safe path -->
-        <g transform="translate(280,270)">
-          <circle cx="0" cy="0" r="7" fill="none" stroke="#800020" stroke-width="1"/>
-          <circle cx="0" cy="0" r="3" fill="#DAA520" stroke="#8B4513" stroke-width="0.5"/>
-          <ellipse cx="0" cy="-5.5" rx="2" ry="4" fill="#800020" stroke="#5a0010" stroke-width="0.5"/>
-          <ellipse cx="5.5" cy="0" rx="4" ry="2" fill="#800020" stroke="#5a0010" stroke-width="0.5"/>
-          <ellipse cx="0" cy="5.5" rx="2" ry="4" fill="#800020" stroke="#5a0010" stroke-width="0.5"/>
-          <ellipse cx="-5.5" cy="0" rx="4" ry="2" fill="#800020" stroke="#5a0010" stroke-width="0.5"/>
-          <!-- Stem -->
-          <line x1="0" y1="7" x2="0" y2="18" stroke="#556B2F" stroke-width="1"/>
-          <ellipse cx="-4" cy="14" rx="4" ry="2" fill="#556B2F" stroke="#3a4a1f" stroke-width="0.4" transform="rotate(-20 -4 14)"/>
-        </g>
-        <g transform="translate(220,248)">
-          <circle cx="0" cy="0" r="6" fill="none" stroke="#800020" stroke-width="1"/>
-          <circle cx="0" cy="0" r="2.5" fill="#DAA520"/>
-          <ellipse cx="0" cy="-4.5" rx="1.8" ry="3.5" fill="#800020" stroke="#5a0010" stroke-width="0.4"/>
-          <ellipse cx="4.5" cy="0" rx="3.5" ry="1.8" fill="#800020" stroke="#5a0010" stroke-width="0.4"/>
-          <ellipse cx="0" cy="4.5" rx="1.8" ry="3.5" fill="#800020" stroke="#5a0010" stroke-width="0.4"/>
-          <ellipse cx="-4.5" cy="0" rx="3.5" ry="1.8" fill="#800020" stroke="#5a0010" stroke-width="0.4"/>
-          <line x1="0" y1="6" x2="0" y2="15" stroke="#556B2F" stroke-width="1"/>
-        </g>
-        <g transform="translate(160,230)">
-          <circle cx="0" cy="0" r="5.5" fill="none" stroke="#556B2F" stroke-width="1"/>
-          <circle cx="0" cy="0" r="2" fill="#DAA520"/>
-          <ellipse cx="0" cy="-4" rx="1.5" ry="3" fill="#556B2F" stroke="#3a4a1f" stroke-width="0.4"/>
-          <ellipse cx="4" cy="0" rx="3" ry="1.5" fill="#556B2F" stroke="#3a4a1f" stroke-width="0.4"/>
-          <ellipse cx="0" cy="4" rx="1.5" ry="3" fill="#556B2F" stroke="#3a4a1f" stroke-width="0.4"/>
-          <ellipse cx="-4" cy="0" rx="3" ry="1.5" fill="#556B2F" stroke="#3a4a1f" stroke-width="0.4"/>
-          <line x1="0" y1="5.5" x2="0" y2="14" stroke="#556B2F" stroke-width="0.8"/>
-        </g>
-        <g transform="translate(110,212)">
-          <circle cx="0" cy="0" r="5" fill="none" stroke="#800020" stroke-width="1"/>
-          <circle cx="0" cy="0" r="2" fill="#DAA520"/>
-          <ellipse cx="0" cy="-4" rx="1.5" ry="3" fill="#800020" stroke="#5a0010" stroke-width="0.4"/>
-          <ellipse cx="4" cy="0" rx="3" ry="1.5" fill="#800020" stroke="#5a0010" stroke-width="0.4"/>
-          <ellipse cx="0" cy="4" rx="1.5" ry="3" fill="#800020" stroke="#5a0010" stroke-width="0.4"/>
-          <ellipse cx="-4" cy="0" rx="3" ry="1.5" fill="#800020" stroke="#5a0010" stroke-width="0.4"/>
-        </g>
-        <!-- Modest treasure at end of safe path -->
-        <g transform="translate(62,180)">
-          <!-- Small treasure chest -->
-          <rect x="-12" y="-8" width="24" height="16" rx="2" fill="#8B4513" stroke="#5a2d0a" stroke-width="1.2"/>
-          <rect x="-12" y="-8" width="24" height="6" rx="2" fill="#a0522d" stroke="#5a2d0a" stroke-width="0.8"/>
-          <rect x="-2" y="-4" width="4" height="4" rx="1" fill="#DAA520" stroke="#8B4513" stroke-width="0.5"/>
-          <!-- Small coins -->
-          <circle cx="-6" cy="-12" r="3" fill="#DAA520" stroke="#8B4513" stroke-width="0.6"/>
-          <circle cx="0" cy="-14" r="3" fill="#DAA520" stroke="#8B4513" stroke-width="0.6"/>
-          <circle cx="6" cy="-12" r="3" fill="#DAA520" stroke="#8B4513" stroke-width="0.6"/>
-          <text x="0" y="24" text-anchor="middle" fill="#DAA520" font-size="9" font-family="serif" font-style="italic">Certain</text>
-        </g>
-      </g>
-
-      <!-- RIGHT PATH - Risky, winding, flowers + thorns, treasure OR cliff -->
-      <g>
-        <!-- Winding path -->
-        <path d="M450 295 Q480 275 510 280 Q550 260 570 250 Q610 235 640 245 Q680 230 710 210 Q730 200 740 185" fill="none" stroke="#8B4513" stroke-width="3" stroke-dasharray="8,4"/>
-        <path d="M455 300 Q485 280 515 285 Q555 265 575 255 Q615 240 645 250 Q685 235 715 215 Q735 205 745 190" fill="none" stroke="#8B4513" stroke-width="1" stroke-dasharray="4,3"/>
-        <!-- Flowers along risky path -->
-        <g transform="translate(500,275)">
-          <circle cx="0" cy="0" r="5" fill="none" stroke="#800020" stroke-width="0.8"/>
-          <circle cx="0" cy="0" r="2" fill="#DAA520"/>
-          <ellipse cx="0" cy="-4" rx="1.5" ry="3" fill="#800020" stroke-width="0.3"/>
-          <ellipse cx="4" cy="0" rx="3" ry="1.5" fill="#800020" stroke-width="0.3"/>
-          <ellipse cx="0" cy="4" rx="1.5" ry="3" fill="#800020" stroke-width="0.3"/>
-          <ellipse cx="-4" cy="0" rx="3" ry="1.5" fill="#800020" stroke-width="0.3"/>
-        </g>
-        <!-- Thorns along path -->
-        <g stroke="#5a2d0a" stroke-width="1.2" fill="none">
-          <path d="M540 265 L535 255 L543 260"/>
-          <path d="M545 268 L550 256 L542 262"/>
-          <path d="M600 242 L595 232 L603 237"/>
-          <path d="M605 245 L610 233 L602 240"/>
-          <path d="M660 235 L655 224 L663 229"/>
-          <path d="M665 238 L670 226 L662 233"/>
-        </g>
-        <g transform="translate(630,240)">
-          <circle cx="0" cy="0" r="4.5" fill="none" stroke="#556B2F" stroke-width="0.8"/>
-          <circle cx="0" cy="0" r="1.8" fill="#DAA520"/>
-          <ellipse cx="0" cy="-3.5" rx="1.2" ry="2.5" fill="#556B2F" stroke-width="0.3"/>
-          <ellipse cx="3.5" cy="0" rx="2.5" ry="1.2" fill="#556B2F" stroke-width="0.3"/>
-          <ellipse cx="0" cy="3.5" rx="1.2" ry="2.5" fill="#556B2F" stroke-width="0.3"/>
-          <ellipse cx="-3.5" cy="0" rx="2.5" ry="1.2" fill="#556B2F" stroke-width="0.3"/>
-        </g>
-        <!-- Dual ending: large treasure AND cliff -->
-        <!-- Large treasure (possibility) -->
-        <g transform="translate(720,170)">
-          <rect x="-16" y="-10" width="32" height="20" rx="3" fill="#DAA520" stroke="#8B4513" stroke-width="1.5"/>
-          <rect x="-16" y="-10" width="32" height="7" rx="3" fill="#e6b422" stroke="#8B4513" stroke-width="1"/>
-          <rect x="-3" y="-5" width="6" height="5" rx="1" fill="#800020" stroke="#5a0010" stroke-width="0.5"/>
-          <!-- Coins overflowing -->
-          <circle cx="-8" cy="-15" r="4" fill="#DAA520" stroke="#8B4513" stroke-width="0.8"/>
-          <circle cx="0" cy="-18" r="4" fill="#DAA520" stroke="#8B4513" stroke-width="0.8"/>
-          <circle cx="8" cy="-15" r="4" fill="#DAA520" stroke="#8B4513" stroke-width="0.8"/>
-          <circle cx="-4" cy="-20" r="3" fill="#e6b422" stroke="#8B4513" stroke-width="0.6"/>
-          <circle cx="4" cy="-20" r="3" fill="#e6b422" stroke="#8B4513" stroke-width="0.6"/>
-          <!-- Sparkle -->
-          <g stroke="#DAA520" stroke-width="0.8">
-            <line x1="18" y1="-22" x2="22" y2="-26"/><line x1="20" y1="-22" x2="20" y2="-28"/>
-            <line x1="-18" y1="-18" x2="-22" y2="-22"/><line x1="-20" y1="-18" x2="-20" y2="-24"/>
-          </g>
-        </g>
-        <!-- OR divider -->
-        <text x="740" y="158" text-anchor="middle" fill="#DAA520" font-size="8" font-family="serif">OR</text>
-        <!-- Cliff edge (danger) -->
-        <g transform="translate(755,170)">
-          <path d="M0 10 L15 10 L15 50 L5 50 Q8 30 0 25 Z" fill="#3d2b14" stroke="#8B4513" stroke-width="1.2"/>
-          <path d="M15 20 L20 22 L20 50 L15 50 Z" fill="#2a1f12" stroke="#8B4513" stroke-width="0.8"/>
-          <!-- Falling rocks -->
-          <circle cx="10" cy="42" r="2" fill="#5a2d0a" stroke="#3d2b14" stroke-width="0.5"/>
-          <circle cx="14" cy="46" r="1.5" fill="#5a2d0a" stroke="#3d2b14" stroke-width="0.4"/>
-          <text x="10" y="60" text-anchor="middle" fill="#EF4444" font-size="8" font-family="serif" font-style="italic">Ruin</text>
-        </g>
-        <text x="720" y="200" text-anchor="middle" fill="#DAA520" font-size="9" font-family="serif" font-style="italic">Fortune</text>
-      </g>
-
-      <!-- Paisley patterns in landscape -->
-      <g fill="none" stroke-width="1">
-        <!-- Left paisley -->
-        <g transform="translate(100,330)">
-          <path d="M0 -15 Q12 -15 12 0 Q12 12 0 15 Q-4 10 -3 0 Q-2 -10 0 -15 Z" stroke="#8B4513" fill="rgba(139,69,19,0.15)"/>
-          <path d="M1 -10 Q8 -10 8 0 Q8 8 1 10" stroke="#8B4513" stroke-width="0.6" fill="none"/>
-          <path d="M2 -6 Q5 -6 5 0 Q5 5 2 6" stroke="#8B4513" stroke-width="0.5" fill="none"/>
-          <circle cx="3" cy="0" r="1" fill="#DAA520"/>
-        </g>
-        <!-- Center paisley -->
-        <g transform="translate(400,345)">
-          <path d="M0 -18 Q15 -18 15 0 Q15 15 0 18 Q-5 12 -4 0 Q-3 -12 0 -18 Z" stroke="#1A237E" fill="rgba(26,35,126,0.12)"/>
-          <path d="M1 -12 Q10 -12 10 0 Q10 10 1 12" stroke="#1A237E" stroke-width="0.6" fill="none"/>
-          <path d="M2 -7 Q6 -7 6 0 Q6 6 2 7" stroke="#1A237E" stroke-width="0.5" fill="none"/>
-          <circle cx="3" cy="0" r="1.2" fill="#DAA520"/>
-        </g>
-        <!-- Right paisley -->
-        <g transform="translate(680,325)">
-          <path d="M0 -14 Q11 -14 11 0 Q11 11 0 14 Q-4 9 -3 0 Q-2 -9 0 -14 Z" stroke="#800020" fill="rgba(128,0,32,0.12)"/>
-          <path d="M1 -9 Q7 -9 7 0 Q7 7 1 9" stroke="#800020" stroke-width="0.6" fill="none"/>
-          <path d="M2 -5 Q4 -5 4 0 Q4 4 2 5" stroke="#800020" stroke-width="0.5" fill="none"/>
-          <circle cx="3" cy="0" r="1" fill="#DAA520"/>
-        </g>
-      </g>
-
-      <!-- Decorative divider at the crossroads fork -->
-      <g transform="translate(400,290)">
-        <path d="M-8 0 Q0 -8 8 0 Q0 8 -8 0 Z" fill="#DAA520" stroke="#8B4513" stroke-width="0.8"/>
-        <circle cx="0" cy="0" r="2" fill="#800020"/>
-      </g>
-
-      <!-- Text labels for paths -->
-      <text x="150" y="175" text-anchor="middle" fill="#556B2F" font-size="11" font-family="serif" font-weight="bold" font-style="italic">The Safe Path</text>
-      <text x="660" y="165" text-anchor="middle" fill="#8B4513" font-size="11" font-family="serif" font-weight="bold" font-style="italic">The Risky Path</text>
-
-      <!-- Small decorative Kalamkari leaf clusters -->
-      <g fill="#556B2F" stroke="#3a4a1f" stroke-width="0.4">
-        <ellipse cx="320" cy="310" rx="8" ry="3" transform="rotate(-15 320 310)"/>
-        <line x1="320" y1="310" x2="320" y2="313" stroke="#556B2F" stroke-width="0.5"/>
-        <ellipse cx="316" cy="315" rx="6" ry="2.5" transform="rotate(25 316 315)"/>
-        <ellipse cx="470" cy="305" rx="7" ry="3" transform="rotate(10 470 305)"/>
-        <ellipse cx="475" cy="310" rx="6" ry="2.5" transform="rotate(-20 475 310)"/>
-      </g>
-
-      <!-- Leaf vein details on select leaves -->
-      <g stroke="#3a4a1f" stroke-width="0.3" fill="none">
-        <line x1="317" y1="309" x2="323" y2="311"/>
-        <line x1="319" y1="308" x2="321" y2="312"/>
-        <line x1="468" y1="304" x2="472" y2="306"/>
-        <line x1="470" y1="303" x2="470" y2="307"/>
-      </g>
-    </svg>
-  </div>
-
-  <p class="story-narrative">
+  <p class="story-narrative open">
     Your mind plays tricks when fortune is at stake. A guaranteed gain feels safe. A guaranteed loss feels unbearable. But are you actually rational, or is your brain's ancient wiring making the choice for you? <strong>Kahneman and Tversky</strong> discovered the answer.
   </p>
 
@@ -849,26 +107,26 @@ body { padding-top: 56px; }
     <strong>Prospect Theory</strong> (Kahneman &amp; Tversky, 1979) shows that people don't evaluate outcomes rationally. We feel losses roughly <strong>twice as strongly</strong> as equivalent gains. We also flip our risk preferences depending on whether a choice is framed as a gain or a loss. Over 8 rounds, you'll see this in action, in yourself and in three AI opponents.
   </div>
 
-  <h2 style="font-size:1.1rem;color:var(--muted);margin-top:8px">Your AI Opponents</h2>
-  <div class="agent-cards">
-    <div class="agent-card">
-      <div class="aname" style="color:var(--green)">Sanjay</div>
-      <div class="arole">Loss-Averse</div>
-      <div class="adesc">Always takes the safe option, especially when there's something to gain. Hates uncertainty.</div>
+  <h2>Your AI Opponents</h2>
+  <div class="who">
+    <div class="agent-card"><span class="dot" style="background:var(--c-green)" aria-hidden="true"></span>
+      <div class="n">Sanjay</div>
+      <div class="r">Loss-Averse</div>
+      <div class="d">Always takes the safe option, especially when there's something to gain. Hates uncertainty.</div>
     </div>
-    <div class="agent-card">
-      <div class="aname" style="color:var(--red)">Pooja</div>
-      <div class="arole">Risk-Seeker</div>
-      <div class="adesc">Goes for the gamble every time. Loves the thrill and believes luck favors the bold.</div>
+    <div class="agent-card"><span class="dot" style="background:var(--c-red)" aria-hidden="true"></span>
+      <div class="n">Pooja</div>
+      <div class="r">Risk-Seeker</div>
+      <div class="d">Goes for the gamble every time. Loves the thrill and believes luck favors the bold.</div>
     </div>
-    <div class="agent-card">
-      <div class="aname" style="color:var(--amber)">Arun</div>
-      <div class="arole">Framing-Sensitive</div>
-      <div class="adesc">Classic prospect theory: risk-averse for gains, risk-seeking for losses. The textbook human.</div>
+    <div class="agent-card"><span class="dot" style="background:var(--c-amber)" aria-hidden="true"></span>
+      <div class="n">Arun</div>
+      <div class="r">Framing-Sensitive</div>
+      <div class="d">Classic prospect theory: risk-averse for gains, risk-seeking for losses. The textbook human.</div>
     </div>
   </div>
 
-  <button class="btn-primary" onclick="startGame()">Start Playing &rarr;</button>
+  <div class="go"><button class="btn-primary" onclick="startGame()">Start Playing &rarr;</button></div>
 </div>
 
 <!-- ════════════ GAME SCREEN ════════════ -->
@@ -876,7 +134,7 @@ body { padding-top: 56px; }
   <!-- HUD -->
   <div class="hud">
     <div class="hud-left">
-      <div class="token-display"><span class="coin"><img src="https://cdn.jsdelivr.net/npm/sargam-icons@1.6.7/Icons/Line/si_Rupee.svg" width="20" height="20" alt="" class="imx-sargam-icon" aria-hidden="true"></span> Tokens: <span class="token-val" id="tokenVal">500</span></div>
+      <div class="token-display"><span class="coin"><i data-icon="Rupee"></i></span> Tokens: <span class="token-val" id="tokenVal">500</span></div>
       <div class="round-badge" id="roundBadge">Round 1 / 8</div>
     </div>
     <div class="frame-badge" id="frameBadge">GAIN SCENARIO</div>
@@ -884,15 +142,15 @@ body { padding-top: 56px; }
 
   <!-- Choice Cards -->
   <div class="choices" id="choiceArea">
-    <div class="choice-card safe-card" id="safeCard" onclick="choose('safe')">
+    <div class="choice-card safe-card" id="safeCard" role="button" tabindex="0" onclick="choose('safe')">
       <div class="choice-label">Safe Option</div>
       <div class="choice-value" id="safeValue"></div>
       <div class="choice-detail" id="safeDetail">Certain outcome</div>
       <div class="ev-reveal" id="safeEV"></div>
     </div>
-    <div class="choice-card risky-card" id="riskyCard" onclick="choose('risky')">
+    <div class="choice-card risky-card" id="riskyCard" role="button" tabindex="0" onclick="choose('risky')">
       <div class="choice-label">Risky Option</div>
-      <div class="choice-value" id="riskyValue" style="color:var(--amber)">?</div>
+      <div class="choice-value" id="riskyValue">?</div>
       <div class="choice-detail" id="riskyDetail"></div>
       <div class="prob-bar-wrap">
         <div class="prob-bar"><div class="seg-win" id="segWin"></div><div class="seg-lose" id="segLose"></div></div>
@@ -903,7 +161,7 @@ body { padding-top: 56px; }
   </div>
 
   <!-- Outcome Area -->
-  <div class="outcome-area" id="outcomeArea" style="display:none"></div>
+  <div class="outcome-area" id="outcomeArea" role="status" style="display:none"></div>
 
   <!-- Agent Results -->
   <div class="agent-results" id="agentResults" style="display:none"></div>
@@ -918,12 +176,12 @@ body { padding-top: 56px; }
     <div class="spectrum-labels"><span>Risk-Averse</span><span>Neutral</span><span>Risk-Seeking</span></div>
   </div>
 
-  <button class="btn-next" id="btnNext" style="display:none" onclick="nextRound()">Next Round &rarr;</button>
+  <div class="go"><button class="btn-next" id="btnNext" style="display:none" onclick="nextRound()">Next Round &rarr;</button></div>
 </div>
 
 <!-- ════════════ END SCREEN ════════════ -->
 <div id="endscreen" class="screen">
-  <div class="end-story-art" id="endStoryArt"></div>
+  
   <h1>Experiment Complete</h1>
   <div class="final-tokens" id="finalTokens"></div>
   <div>
@@ -933,19 +191,24 @@ body { padding-top: 56px; }
 
   <div class="framing-summary" id="framingSummary"></div>
 
-  <h2 style="font-size:1.05rem;color:var(--muted)">Final Standings</h2>
+  <h2>Final Standings</h2>
   <div class="comparison-grid" id="comparisonGrid"></div>
 
-  <div class="pt-graph"><canvas id="ptCanvas" width="400" height="300"></canvas></div>
+  <div class="pt-graph"><canvas id="ptCanvas" role="img" aria-label="The value function. It rises gently for gains and falls about twice as steeply for losses." width="400" height="300"></canvas></div>
   <div class="pt-explain">
     <strong>The Prospect Theory Value Function</strong><br>
     This S-shaped curve shows how we perceive value. The curve is <strong>steeper for losses</strong> than for gains, meaning losing 50 tokens feels worse than gaining 50 feels good. The curve is also <strong>concave for gains</strong> (risk-averse) and <strong>convex for losses</strong> (risk-seeking). This explains why most people take the safe bet when gaining but gamble when losing.
   </div>
 
-  <button class="btn-primary" onclick="location.reload()" style="margin-top:10px">Play Again</button>
+  <button class="btn-primary" onclick="location.reload()">Play Again</button>
 </div>
+</div>
+</main>
 
-<script src="../js/game-agents.js"></script>
+<script src="/js/game-shell.js"></script>
+<script src="/js/game-art.js"></script>
+<script src="/js/game-art-fair.js"></script>
+<script src="/js/game-agents.js"></script>
 <script>
 (function(){
 'use strict';
@@ -998,6 +261,12 @@ window.startGame = function(){
 };
 
 /* ─── Setup Round ─── */
+// tells the drawing what happened; the rules never read it back
+function scene(x){ if(window.GameArt){ x.tok = tokens; GameArt.set(x); } }
+// the two offers work from the keyboard as well
+['safe','risky'].forEach(function(id){
+  $(id+'Card').addEventListener('keydown',function(e){ if((e.key==='Enter'||e.key===' ')&&!this.classList.contains('disabled')&&!this.classList.contains('selected')){ e.preventDefault(); choose(id); } });
+});
 function setupRound(){
   var s = scenarios[currentRound];
   $('roundBadge').textContent = 'Round '+(currentRound+1)+' / '+TOTAL_ROUNDS;
@@ -1021,7 +290,7 @@ function setupRound(){
 
   // Risky card
   $('riskyValue').textContent = '?';
-  $('riskyValue').style.color = 'var(--amber)';
+  $('riskyValue').style.color = 'var(--i-amber)';
   var winTxt = (s.risky.win>=0?'+':'')+s.risky.win;
   var loseTxt = (s.risky.lose>=0?'+':'')+s.risky.lose;
   $('riskyDetail').textContent = (s.risky.winProb*100)+'% chance of '+winTxt+' · '+(s.risky.loseProb*100)+'% chance of '+loseTxt;
@@ -1041,10 +310,13 @@ function setupRound(){
   $('insightBox').style.display='none';
   $('btnNext').style.display='none';
   $('profileSection').style.display='none';
+  scene({ loss: s.frame==='loss', val: (s.safe.value>=0?'+':'')+s.safe.value, odds: Math.round(s.risky.winProb*100), at: '', spin: false, win: null, done: false });
 }
 
 /* ─── Choose ─── */
 window.choose = function(choice){
+  // One choice a round: a second click must not score again.
+  if(document.querySelector('.choice-card.selected')) return;
   var s = scenarios[currentRound];
 
   // Mark selection
@@ -1056,6 +328,7 @@ window.choose = function(choice){
     $('safeCard').classList.add('disabled');
   }
 
+  scene({ at: choice, spin: choice==='risky' });
   // Reveal EVs
   $('safeEV').classList.add('show');
   $('riskyEV').classList.add('show');
@@ -1080,7 +353,7 @@ function resolveRisky(s){
 function showSpinner(cb, s){
   var oa = $('outcomeArea');
   oa.style.display='flex';
-  oa.innerHTML='<div class="spinner-wheel"></div><div style="color:var(--muted);font-size:.95rem">Resolving gamble...</div>';
+  oa.innerHTML='<div class="spinner-wheel"></div><div>Resolving gamble...</div>';
   setTimeout(function(){
     cb(resolveRisky(s));
   }, 1200);
@@ -1093,6 +366,7 @@ function showOutcome(playerOutcome, wasRisky, s, choice){
   var oa = $('outcomeArea');
   oa.style.display = 'flex';
 
+  scene({ at: choice, spin: false, win: wasRisky ? playerOutcome===s.risky.win : null });
   var cls = playerOutcome>0?'outcome-gain':playerOutcome<0?'outcome-loss':'outcome-zero';
   var sign = playerOutcome>=0?'+':'';
   oa.innerHTML='<div class="outcome-result '+cls+'">'+sign+playerOutcome+' tokens</div>';
@@ -1124,7 +398,7 @@ function resolveAgents(s, playerChoice, playerOutcome){
   // Resolve outcomes
   var agentOutcomes = {};
   var agentNames = {sanjay:'Sanjay', pooja:'Pooja', arun:'Arun'};
-  var agentColors = {sanjay:'var(--green)', pooja:'var(--red)', arun:'var(--amber)'};
+  var agentColors = {sanjay:'var(--i-green)', pooja:'var(--i-red)', arun:'var(--i-amber)'};
 
   ['sanjay','pooja','arun'].forEach(function(id){
     if(agentChoicesLocal[id]==='safe'){
@@ -1169,7 +443,7 @@ function resolveAgents(s, playerChoice, playerOutcome){
       +'<div class="ar-name" style="color:'+agentColors[id]+'">'+agentNames[id]+'</div>'
       +'<div class="ar-choice">Chose: <strong>'+agentChoicesLocal[id].toUpperCase()+'</strong></div>'
       +'<div class="ar-outcome '+ocCls+'">'+(oc>=0?'+':'')+oc+' tokens</div>'
-      +'<div style="font-size:.78rem;color:var(--muted);margin-top:4px">Total: '+agentTokens[id]+'</div>'
+      +'<div class="ar-total">Total: '+agentTokens[id]+'</div>'
       +'</div>';
   });
   ar.innerHTML=html;
@@ -1229,7 +503,7 @@ function updateProfile(){
 function updateTokenDisplay(){
   var el = $('tokenVal');
   el.textContent = tokens;
-  el.style.color = tokens >= START_TOKENS ? 'var(--green)' : 'var(--red)';
+  el.style.color = tokens >= START_TOKENS ? 'var(--i-green)' : 'var(--i-red)';
   el.style.transform = 'scale(1.3)';
   setTimeout(function(){ el.style.transform='scale(1)'; }, 300);
 }
@@ -1305,221 +579,25 @@ function showEndScreen(){
   cg.innerHTML=html;
 
   // Draw end screen story art
-  drawEndStoryArt(label);
+  scene({ done: true, win: null, val: '' });
 
   // Draw prospect theory graph
   drawPTCurve();
 }
 
 /* ─── End Screen Story Art ─── */
-function drawEndStoryArt(profileLabel){
-  var art = $('endStoryArt');
-  // Shared Kalamkari border and decorations
-  var borderSvg = ''
-    +'<rect width="800" height="350" fill="#1a1510"/>'
-    +'<rect x="6" y="6" width="788" height="338" rx="10" fill="none" stroke="#8B4513" stroke-width="2"/>'
-    +'<rect x="12" y="12" width="776" height="326" rx="8" fill="none" stroke="#DAA520" stroke-width="1"/>'
-    // Top vine
-    +'<path d="M28 12 Q55 -2 82 12 Q109 26 136 12 Q163 -2 190 12 Q217 26 244 12 Q271 -2 298 12 Q325 26 352 12 Q379 -2 406 12 Q433 26 460 12 Q487 -2 514 12 Q541 26 568 12 Q595 -2 622 12 Q649 26 676 12 Q703 -2 730 12 Q757 26 775 12" fill="none" stroke="#556B2F" stroke-width="1.2"/>'
-    // Bottom vine
-    +'<path d="M28 338 Q55 352 82 338 Q109 324 136 338 Q163 352 190 338 Q217 324 244 338 Q271 352 298 338 Q325 324 352 338 Q379 352 406 338 Q433 324 460 338 Q487 352 514 338 Q541 324 568 338 Q595 352 622 338 Q649 324 676 338 Q703 352 730 338 Q757 324 775 338" fill="none" stroke="#556B2F" stroke-width="1.2"/>'
-    // Corner medallions
-    +'<g transform="translate(35,35)"><circle r="10" fill="none" stroke="#800020" stroke-width="1.2"/><circle r="3.5" fill="#DAA520" stroke="#8B4513" stroke-width="0.6"/><ellipse cx="0" cy="-7.5" rx="2" ry="4.5" fill="#800020" stroke="#5a0010" stroke-width="0.4"/><ellipse cx="7.5" cy="0" rx="4.5" ry="2" fill="#800020" stroke="#5a0010" stroke-width="0.4"/><ellipse cx="0" cy="7.5" rx="2" ry="4.5" fill="#800020" stroke="#5a0010" stroke-width="0.4"/><ellipse cx="-7.5" cy="0" rx="4.5" ry="2" fill="#800020" stroke="#5a0010" stroke-width="0.4"/></g>'
-    +'<g transform="translate(765,35)"><circle r="10" fill="none" stroke="#800020" stroke-width="1.2"/><circle r="3.5" fill="#DAA520" stroke="#8B4513" stroke-width="0.6"/><ellipse cx="0" cy="-7.5" rx="2" ry="4.5" fill="#800020" stroke-width="0.4"/><ellipse cx="7.5" cy="0" rx="4.5" ry="2" fill="#800020" stroke-width="0.4"/><ellipse cx="0" cy="7.5" rx="2" ry="4.5" fill="#800020" stroke-width="0.4"/><ellipse cx="-7.5" cy="0" rx="4.5" ry="2" fill="#800020" stroke-width="0.4"/></g>'
-    +'<g transform="translate(35,315)"><circle r="10" fill="none" stroke="#800020" stroke-width="1.2"/><circle r="3.5" fill="#DAA520" stroke="#8B4513" stroke-width="0.6"/><ellipse cx="0" cy="-7.5" rx="2" ry="4.5" fill="#800020" stroke-width="0.4"/><ellipse cx="7.5" cy="0" rx="4.5" ry="2" fill="#800020" stroke-width="0.4"/><ellipse cx="0" cy="7.5" rx="2" ry="4.5" fill="#800020" stroke-width="0.4"/><ellipse cx="-7.5" cy="0" rx="4.5" ry="2" fill="#800020" stroke-width="0.4"/></g>'
-    +'<g transform="translate(765,315)"><circle r="10" fill="none" stroke="#800020" stroke-width="1.2"/><circle r="3.5" fill="#DAA520" stroke="#8B4513" stroke-width="0.6"/><ellipse cx="0" cy="-7.5" rx="2" ry="4.5" fill="#800020" stroke-width="0.4"/><ellipse cx="7.5" cy="0" rx="4.5" ry="2" fill="#800020" stroke-width="0.4"/><ellipse cx="0" cy="7.5" rx="2" ry="4.5" fill="#800020" stroke-width="0.4"/><ellipse cx="-7.5" cy="0" rx="4.5" ry="2" fill="#800020" stroke-width="0.4"/></g>';
-
-  // Paisley decorations for all variants
-  var paisleyDeco = ''
-    +'<g fill="none" stroke-width="1">'
-    +'<g transform="translate(80,280)"><path d="M0 -12 Q10 -12 10 0 Q10 10 0 12 Q-3 8 -2 0 Q-1 -8 0 -12 Z" stroke="#1A237E" fill="rgba(26,35,126,0.1)"/><path d="M1 -8 Q6 -8 6 0 Q6 6 1 8" stroke="#1A237E" stroke-width="0.5"/><circle cx="2" cy="0" r="1" fill="#DAA520"/></g>'
-    +'<g transform="translate(720,280)"><path d="M0 -12 Q10 -12 10 0 Q10 10 0 12 Q-3 8 -2 0 Q-1 -8 0 -12 Z" stroke="#800020" fill="rgba(128,0,32,0.1)"/><path d="M1 -8 Q6 -8 6 0 Q6 6 1 8" stroke="#800020" stroke-width="0.5"/><circle cx="2" cy="0" r="1" fill="#DAA520"/></g>'
-    +'</g>';
-
-  var sceneSvg = '';
-
-  if(profileLabel === 'Classic Prospect Theory Profile'){
-    // Scene: A figure balanced on a scale/balance, gains side lighter, losses side heavier
-    sceneSvg = ''
-      // Ground
-      +'<path d="M30 260 Q200 250 400 255 Q600 250 770 260 L770 330 L30 330 Z" fill="#2a1f12" stroke="#8B4513" stroke-width="1"/>'
-      +'<g stroke="#3d2b14" stroke-width="0.5" fill="none"><path d="M50 270 Q200 265 400 272 Q600 265 750 275"/><path d="M60 290 Q250 283 400 288 Q550 283 740 292"/></g>'
-      // Balance/scale pillar
-      +'<rect x="394" y="160" width="12" height="100" fill="#8B4513" stroke="#5a2d0a" stroke-width="1"/>'
-      +'<path d="M388 160 L412 160 L400 148 Z" fill="#DAA520" stroke="#8B4513" stroke-width="1"/>'
-      // Balance beam tilted (losses heavier)
-      +'<line x1="240" y1="155" x2="560" y2="140" stroke="#8B4513" stroke-width="3"/>'
-      // Gains pan (higher - lighter)
-      +'<path d="M220 155 L260 155 L270 175 L210 175 Z" fill="none" stroke="#556B2F" stroke-width="1.5"/>'
-      +'<line x1="240" y1="140" x2="240" y2="155" stroke="#8B4513" stroke-width="1.2"/>'
-      +'<circle cx="230" cy="168" r="5" fill="#DAA520" stroke="#8B4513" stroke-width="0.6"/>'
-      +'<circle cx="240" cy="166" r="5" fill="#DAA520" stroke="#8B4513" stroke-width="0.6"/>'
-      +'<circle cx="250" cy="168" r="5" fill="#DAA520" stroke="#8B4513" stroke-width="0.6"/>'
-      +'<text x="240" y="192" text-anchor="middle" fill="#556B2F" font-size="10" font-family="serif" font-style="italic">Gains</text>'
-      // Losses pan (lower - heavier)
-      +'<path d="M540 140 L580 140 L590 160 L530 160 Z" fill="none" stroke="#800020" stroke-width="1.5"/>'
-      +'<line x1="560" y1="125" x2="560" y2="140" stroke="#8B4513" stroke-width="1.2"/>'
-      // Heavy dark weight
-      +'<rect x="543" y="144" width="34" height="14" rx="2" fill="#800020" stroke="#5a0010" stroke-width="1"/>'
-      +'<text x="560" y="155" text-anchor="middle" fill="#DAA520" font-size="7" font-family="serif">2.25x</text>'
-      +'<text x="560" y="178" text-anchor="middle" fill="#800020" font-size="10" font-family="serif" font-style="italic">Losses</text>'
-      // Figure standing thoughtfully
-      +'<g transform="translate(400,120)">'
-      +'<circle cx="0" cy="-30" r="9" fill="#c68642" stroke="#8B4513" stroke-width="1.2"/>'
-      +'<path d="M-8 -21 L-10 10 L10 10 L8 -21 Z" fill="#1A237E" stroke="#8B4513" stroke-width="1"/>'
-      +'<path d="M0 -16 Q2.5 -13 0 -10 Q-2.5 -13 0 -16 Z" fill="#DAA520" stroke-width="0.4" stroke="#8B4513"/>'
-      +'<path d="M-8 -16 L-20 -10" stroke="#c68642" stroke-width="2.5" stroke-linecap="round" fill="none"/>'
-      +'<path d="M8 -16 L20 -10" stroke="#c68642" stroke-width="2.5" stroke-linecap="round" fill="none"/>'
-      +'<path d="M-10 10 L-14 38 L-4 38 L0 14 L4 38 L14 38 L10 10 Z" fill="#800020" stroke="#8B4513" stroke-width="0.8"/>'
-      +'</g>'
-      // Decorative flowers
-      +'<g transform="translate(140,220)"><circle r="8" fill="none" stroke="#800020" stroke-width="1"/><circle r="3" fill="#DAA520" stroke="#8B4513" stroke-width="0.5"/><ellipse cx="0" cy="-6" rx="2" ry="4" fill="#800020" stroke-width="0.3"/><ellipse cx="6" cy="0" rx="4" ry="2" fill="#800020" stroke-width="0.3"/><ellipse cx="0" cy="6" rx="2" ry="4" fill="#800020" stroke-width="0.3"/><ellipse cx="-6" cy="0" rx="4" ry="2" fill="#800020" stroke-width="0.3"/><line x1="0" y1="8" x2="0" y2="22" stroke="#556B2F" stroke-width="0.8"/><ellipse cx="-3" cy="16" rx="4" ry="2" fill="#556B2F" stroke="#3a4a1f" stroke-width="0.3" transform="rotate(-20 -3 16)"/></g>'
-      +'<g transform="translate(660,210)"><circle r="7" fill="none" stroke="#556B2F" stroke-width="1"/><circle r="2.5" fill="#DAA520" stroke="#8B4513" stroke-width="0.5"/><ellipse cx="0" cy="-5.5" rx="1.8" ry="3.5" fill="#556B2F" stroke-width="0.3"/><ellipse cx="5.5" cy="0" rx="3.5" ry="1.8" fill="#556B2F" stroke-width="0.3"/><ellipse cx="0" cy="5.5" rx="1.8" ry="3.5" fill="#556B2F" stroke-width="0.3"/><ellipse cx="-5.5" cy="0" rx="3.5" ry="1.8" fill="#556B2F" stroke-width="0.3"/><line x1="0" y1="7" x2="0" y2="20" stroke="#556B2F" stroke-width="0.7"/></g>'
-      // Title
-      +'<text x="400" y="80" text-anchor="middle" fill="#DAA520" font-size="16" font-family="serif" font-weight="bold">Loss Weighs More</text>'
-      +'<text x="400" y="100" text-anchor="middle" fill="#8B4513" font-size="10" font-family="serif" font-style="italic">Losses loom larger than gains, the ancient imbalance</text>';
-
-  } else if(profileLabel === 'Strongly Risk-Averse'){
-    // Scene: A figure inside a walled garden of certainty, flowers inside, storm outside
-    sceneSvg = ''
-      +'<path d="M30 260 Q200 250 400 255 Q600 250 770 260 L770 330 L30 330 Z" fill="#2a1f12" stroke="#8B4513" stroke-width="1"/>'
-      // Garden walls
-      +'<path d="M200 260 L200 130 Q210 120 220 130 L220 125 Q230 115 240 125 L240 130 Q250 120 260 130 L260 125 Q270 115 280 125 L280 130 Q290 120 300 130 L300 125 Q310 115 320 125 L320 130 Q330 120 340 130 L340 125 Q350 115 360 125 L360 130 Q370 120 380 130 L380 125 Q390 115 400 125 L400 130 Q410 120 420 130 L420 125 Q430 115 440 125 L440 130 Q450 120 460 130 L460 125 Q470 115 480 125 L480 130 Q490 120 500 130 L500 125 Q510 115 520 125 L520 130 Q530 120 540 130 L540 125 Q550 115 560 125 L560 130 Q570 120 580 130 L580 260" fill="none" stroke="#8B4513" stroke-width="2"/>'
-      // Inside garden - peaceful flowers
-      +'<g transform="translate(300,210)"><circle r="9" fill="none" stroke="#800020" stroke-width="1.2"/><circle r="3.5" fill="#DAA520" stroke="#8B4513" stroke-width="0.5"/><ellipse cx="0" cy="-7" rx="2.2" ry="5" fill="#800020" stroke-width="0.4"/><ellipse cx="7" cy="0" rx="5" ry="2.2" fill="#800020" stroke-width="0.4"/><ellipse cx="0" cy="7" rx="2.2" ry="5" fill="#800020" stroke-width="0.4"/><ellipse cx="-7" cy="0" rx="5" ry="2.2" fill="#800020" stroke-width="0.4"/><line x1="0" y1="9" x2="0" y2="30" stroke="#556B2F" stroke-width="1"/><ellipse cx="-4" cy="22" rx="5" ry="2" fill="#556B2F" stroke="#3a4a1f" stroke-width="0.3" transform="rotate(-15 -4 22)"/><ellipse cx="4" cy="26" rx="5" ry="2" fill="#556B2F" stroke="#3a4a1f" stroke-width="0.3" transform="rotate(15 4 26)"/></g>'
-      +'<g transform="translate(400,200)"><circle r="8" fill="none" stroke="#556B2F" stroke-width="1"/><circle r="3" fill="#DAA520"/><ellipse cx="0" cy="-6" rx="2" ry="4" fill="#556B2F" stroke-width="0.3"/><ellipse cx="6" cy="0" rx="4" ry="2" fill="#556B2F" stroke-width="0.3"/><ellipse cx="0" cy="6" rx="2" ry="4" fill="#556B2F" stroke-width="0.3"/><ellipse cx="-6" cy="0" rx="4" ry="2" fill="#556B2F" stroke-width="0.3"/><line x1="0" y1="8" x2="0" y2="28" stroke="#556B2F" stroke-width="0.8"/></g>'
-      +'<g transform="translate(490,215)"><circle r="7" fill="none" stroke="#800020" stroke-width="1"/><circle r="2.5" fill="#DAA520"/><ellipse cx="0" cy="-5.5" rx="1.8" ry="3.5" fill="#800020" stroke-width="0.3"/><ellipse cx="5.5" cy="0" rx="3.5" ry="1.8" fill="#800020" stroke-width="0.3"/><ellipse cx="0" cy="5.5" rx="1.8" ry="3.5" fill="#800020" stroke-width="0.3"/><ellipse cx="-5.5" cy="0" rx="3.5" ry="1.8" fill="#800020" stroke-width="0.3"/><line x1="0" y1="7" x2="0" y2="25" stroke="#556B2F" stroke-width="0.7"/></g>'
-      // Figure inside garden
-      +'<g transform="translate(390,175)">'
-      +'<circle cx="0" cy="-22" r="8" fill="#c68642" stroke="#8B4513" stroke-width="1"/>'
-      +'<path d="M-7 -14 L-9 12 L9 12 L7 -14 Z" fill="#556B2F" stroke="#8B4513" stroke-width="0.8"/>'
-      +'<path d="M0 -8 Q2 -5.5 0 -3 Q-2 -5.5 0 -8 Z" fill="#DAA520" stroke-width="0.3" stroke="#8B4513"/>'
-      +'<path d="M-9 12 L-12 35 L-3 35 L0 15 L3 35 L12 35 L9 12 Z" fill="#1A237E" stroke="#8B4513" stroke-width="0.7"/>'
-      +'</g>'
-      // Outside walls - storm clouds and wind
-      +'<g fill="none" stroke="#475569" stroke-width="1">'
-      +'<path d="M60 100 Q80 75 110 88 Q130 70 155 85 Q170 72 185 90 Q170 98 155 95 Q135 105 115 95 Q90 105 60 100 Z"/>'
-      +'<path d="M620 90 Q645 65 675 78 Q700 60 725 80 Q740 70 755 88 Q740 96 725 92 Q705 100 685 92 Q660 100 620 90 Z"/>'
-      +'</g>'
-      // Rain lines outside
-      +'<g stroke="#475569" stroke-width="0.6"><line x1="80" y1="110" x2="75" y2="130"/><line x1="100" y1="105" x2="95" y2="125"/><line x1="130" y1="100" x2="125" y2="120"/><line x1="150" y1="105" x2="145" y2="125"/><line x1="650" y1="100" x2="645" y2="120"/><line x1="680" y1="95" x2="675" y2="115"/><line x1="710" y1="100" x2="705" y2="120"/><line x1="735" y1="98" x2="730" y2="118"/></g>'
-      +'<text x="400" y="75" text-anchor="middle" fill="#DAA520" font-size="16" font-family="serif" font-weight="bold">The Walled Garden</text>'
-      +'<text x="400" y="95" text-anchor="middle" fill="#8B4513" font-size="10" font-family="serif" font-style="italic">Safety is its own reward, the shelter of certainty</text>';
-
-  } else if(profileLabel === 'Strongly Risk-Seeking'){
-    // Scene: A figure leaping across a chasm, flames and treasure on far side
-    sceneSvg = ''
-      // Chasm
-      +'<path d="M30 250 L340 250 L360 330 L300 330 Z" fill="#2a1f12" stroke="#8B4513" stroke-width="1"/>'
-      +'<path d="M460 250 L770 250 L770 330 L440 330 Z" fill="#2a1f12" stroke="#8B4513" stroke-width="1"/>'
-      +'<rect x="360" y="250" width="80" height="80" fill="#0a0806"/>'
-      +'<path d="M360 260 Q380 280 370 310 Q385 290 395 320 Q405 285 420 310 Q415 280 440 260" fill="none" stroke="#3d2b14" stroke-width="0.8"/>'
-      // Figure leaping
-      +'<g transform="translate(380,195) rotate(-15)">'
-      +'<circle cx="0" cy="-28" r="9" fill="#c68642" stroke="#8B4513" stroke-width="1.2"/>'
-      +'<path d="M-9 -19 L-11 10 L11 10 L9 -19 Z" fill="#800020" stroke="#8B4513" stroke-width="1"/>'
-      +'<path d="M0 -12 Q3 -8 0 -4 Q-3 -8 0 -12 Z" fill="#DAA520" stroke-width="0.4" stroke="#8B4513"/>'
-      // Arms forward
-      +'<path d="M9 -14 L28 -20" stroke="#c68642" stroke-width="2.5" stroke-linecap="round"/>'
-      +'<path d="M-9 -14 L-18 -8" stroke="#c68642" stroke-width="2.5" stroke-linecap="round"/>'
-      // Legs mid-leap
-      +'<path d="M-6 10 L-18 30" stroke="#1A237E" stroke-width="3" stroke-linecap="round"/>'
-      +'<path d="M6 10 L20 25" stroke="#1A237E" stroke-width="3" stroke-linecap="round"/>'
-      +'</g>'
-      // Treasure on far side
-      +'<g transform="translate(600,225)">'
-      +'<rect x="-18" y="-12" width="36" height="22" rx="3" fill="#DAA520" stroke="#8B4513" stroke-width="1.5"/>'
-      +'<rect x="-18" y="-12" width="36" height="8" rx="3" fill="#e6b422" stroke="#8B4513" stroke-width="1"/>'
-      +'<rect x="-3" y="-6" width="6" height="6" rx="1" fill="#800020" stroke="#5a0010" stroke-width="0.5"/>'
-      +'<circle cx="-10" cy="-18" r="5" fill="#DAA520" stroke="#8B4513" stroke-width="0.8"/>'
-      +'<circle cx="0" cy="-22" r="5" fill="#DAA520" stroke="#8B4513" stroke-width="0.8"/>'
-      +'<circle cx="10" cy="-18" r="5" fill="#DAA520" stroke="#8B4513" stroke-width="0.8"/>'
-      +'<circle cx="-5" cy="-24" r="4" fill="#e6b422" stroke="#8B4513" stroke-width="0.6"/>'
-      +'<circle cx="5" cy="-24" r="4" fill="#e6b422" stroke="#8B4513" stroke-width="0.6"/>'
-      +'</g>'
-      // Flowers on safe side (left behind)
-      +'<g transform="translate(150,220)"><circle r="7" fill="none" stroke="#556B2F" stroke-width="1"/><circle r="2.5" fill="#DAA520"/><ellipse cx="0" cy="-5.5" rx="1.5" ry="3.5" fill="#556B2F" stroke-width="0.3"/><ellipse cx="5.5" cy="0" rx="3.5" ry="1.5" fill="#556B2F" stroke-width="0.3"/><ellipse cx="0" cy="5.5" rx="1.5" ry="3.5" fill="#556B2F" stroke-width="0.3"/><ellipse cx="-5.5" cy="0" rx="3.5" ry="1.5" fill="#556B2F" stroke-width="0.3"/><line x1="0" y1="7" x2="0" y2="20" stroke="#556B2F" stroke-width="0.7"/></g>'
-      +'<g transform="translate(240,228)"><circle r="6" fill="none" stroke="#800020" stroke-width="0.8"/><circle r="2" fill="#DAA520"/><ellipse cx="0" cy="-4.5" rx="1.2" ry="3" fill="#800020" stroke-width="0.3"/><ellipse cx="4.5" cy="0" rx="3" ry="1.2" fill="#800020" stroke-width="0.3"/><ellipse cx="0" cy="4.5" rx="1.2" ry="3" fill="#800020" stroke-width="0.3"/><ellipse cx="-4.5" cy="0" rx="3" ry="1.2" fill="#800020" stroke-width="0.3"/></g>'
-      // Sparkle effects near treasure
-      +'<g stroke="#DAA520" stroke-width="0.8"><line x1="630" y1="195" x2="635" y2="190"/><line x1="632" y1="195" x2="632" y2="188"/><line x1="570" y1="200" x2="565" y2="195"/><line x1="568" y1="200" x2="568" y2="193"/></g>'
-      +'<text x="400" y="75" text-anchor="middle" fill="#DAA520" font-size="16" font-family="serif" font-weight="bold">The Leap of Fortune</text>'
-      +'<text x="400" y="95" text-anchor="middle" fill="#8B4513" font-size="10" font-family="serif" font-style="italic">Nothing ventured, nothing gained, the bold cross chasms</text>';
-
-  } else if(profileLabel === 'Reverse Framing Profile'){
-    // Scene: A figure walking against the current, fish swimming the other way
-    sceneSvg = ''
-      // River/water
-      +'<path d="M30 160 Q200 150 400 165 Q600 150 770 160 L770 330 L30 330 Z" fill="#1A237E" fill-opacity="0.2" stroke="#1A237E" stroke-width="1"/>'
-      +'<g stroke="#1A237E" stroke-width="0.6" fill="none" opacity="0.5"><path d="M50 180 Q200 172 400 180 Q600 172 750 182"/><path d="M60 210 Q250 200 400 208 Q550 200 740 212"/><path d="M50 240 Q200 232 400 240 Q600 232 750 242"/><path d="M60 270 Q250 262 400 268 Q550 262 740 272"/><path d="M50 300 Q200 292 400 298 Q600 292 750 302"/></g>'
-      // Figure walking against current (facing right while current flows left)
-      +'<g transform="translate(400,210)">'
-      +'<circle cx="0" cy="-30" r="9" fill="#c68642" stroke="#8B4513" stroke-width="1.2"/>'
-      +'<path d="M-9 -21 L-10 8 L10 8 L9 -21 Z" fill="#800020" stroke="#8B4513" stroke-width="1"/>'
-      +'<path d="M0 -14 Q2.5 -11 0 -8 Q-2.5 -11 0 -14 Z" fill="#DAA520" stroke-width="0.4" stroke="#8B4513"/>'
-      +'<path d="M9 -16 L22 -22" stroke="#c68642" stroke-width="2.5" stroke-linecap="round"/>'
-      +'<path d="M-9 -16 L-15 -6" stroke="#c68642" stroke-width="2.5" stroke-linecap="round"/>'
-      +'<path d="M-10 8 L-16 38 L-4 38 L0 12 L4 38 L16 38 L10 8 Z" fill="#1A237E" stroke="#8B4513" stroke-width="0.7"/>'
-      +'</g>'
-      // Fish swimming the other direction (arrows/fish shapes)
-      +'<g fill="#556B2F" stroke="#3a4a1f" stroke-width="0.6">'
-      +'<path d="M250 195 L235 190 L235 200 Z"/><ellipse cx="243" cy="195" rx="8" ry="4"/><circle cx="248" cy="194" r="1" fill="#1a1510"/>'
-      +'<path d="M180 220 L165 215 L165 225 Z"/><ellipse cx="173" cy="220" rx="7" ry="3.5"/><circle cx="178" cy="219" r="1" fill="#1a1510"/>'
-      +'<path d="M300 235 L285 230 L285 240 Z"/><ellipse cx="293" cy="235" rx="7" ry="3.5"/><circle cx="298" cy="234" r="1" fill="#1a1510"/>'
-      +'<path d="M550 200 L535 195 L535 205 Z"/><ellipse cx="543" cy="200" rx="8" ry="4"/><circle cx="548" cy="199" r="1" fill="#1a1510"/>'
-      +'<path d="M620 230 L605 225 L605 235 Z"/><ellipse cx="613" cy="230" rx="7" ry="3.5"/><circle cx="618" cy="229" r="1" fill="#1a1510"/>'
-      +'</g>'
-      // Current direction arrows
-      +'<g stroke="#1A237E" stroke-width="1" fill="none" opacity="0.4"><path d="M650 180 L630 180 L635 176 M630 180 L635 184"/><path d="M600 260 L580 260 L585 256 M580 260 L585 264"/><path d="M200 250 L180 250 L185 246 M180 250 L185 254"/></g>'
-      // Flowers along riverbank
-      +'<g transform="translate(100,160)"><circle r="6" fill="none" stroke="#800020" stroke-width="0.8"/><circle r="2" fill="#DAA520"/><ellipse cx="0" cy="-4.5" rx="1.2" ry="3" fill="#800020" stroke-width="0.3"/><ellipse cx="4.5" cy="0" rx="3" ry="1.2" fill="#800020" stroke-width="0.3"/><ellipse cx="0" cy="4.5" rx="1.2" ry="3" fill="#800020" stroke-width="0.3"/><ellipse cx="-4.5" cy="0" rx="3" ry="1.2" fill="#800020" stroke-width="0.3"/></g>'
-      +'<g transform="translate(700,155)"><circle r="6" fill="none" stroke="#556B2F" stroke-width="0.8"/><circle r="2" fill="#DAA520"/><ellipse cx="0" cy="-4.5" rx="1.2" ry="3" fill="#556B2F" stroke-width="0.3"/><ellipse cx="4.5" cy="0" rx="3" ry="1.2" fill="#556B2F" stroke-width="0.3"/><ellipse cx="0" cy="4.5" rx="1.2" ry="3" fill="#556B2F" stroke-width="0.3"/><ellipse cx="-4.5" cy="0" rx="3" ry="1.2" fill="#556B2F" stroke-width="0.3"/></g>'
-      +'<text x="400" y="75" text-anchor="middle" fill="#DAA520" font-size="16" font-family="serif" font-weight="bold">Against the Current</text>'
-      +'<text x="400" y="95" text-anchor="middle" fill="#8B4513" font-size="10" font-family="serif" font-style="italic">You defy the pattern, your mind charts its own course</text>';
-
-  } else {
-    // Mixed profile: figure at a garden crossroads, flowers on all sides, many paths
-    sceneSvg = ''
-      +'<path d="M30 260 Q200 250 400 255 Q600 250 770 260 L770 330 L30 330 Z" fill="#2a1f12" stroke="#8B4513" stroke-width="1"/>'
-      +'<g stroke="#3d2b14" stroke-width="0.5" fill="none"><path d="M50 270 Q200 265 400 272 Q600 265 750 275"/><path d="M60 290 Q250 283 400 288 Q550 283 740 292"/></g>'
-      // Multiple winding paths
-      +'<path d="M400 255 Q350 240 300 220 Q250 200 200 180" fill="none" stroke="#556B2F" stroke-width="2" stroke-dasharray="6,3"/>'
-      +'<path d="M400 255 Q380 230 370 200 Q360 170 355 140" fill="none" stroke="#8B4513" stroke-width="2" stroke-dasharray="6,3"/>'
-      +'<path d="M400 255 Q450 240 500 220 Q550 200 600 180" fill="none" stroke="#800020" stroke-width="2" stroke-dasharray="6,3"/>'
-      +'<path d="M400 255 Q420 230 430 200 Q440 170 445 140" fill="none" stroke="#1A237E" stroke-width="2" stroke-dasharray="6,3"/>'
-      // Figure at center
-      +'<g transform="translate(400,210)">'
-      +'<circle cx="0" cy="-28" r="9" fill="#c68642" stroke="#8B4513" stroke-width="1.2"/>'
-      +'<path d="M-9 -19 L-10 8 L10 8 L9 -19 Z" fill="#DAA520" stroke="#8B4513" stroke-width="1"/>'
-      +'<path d="M0 -12 Q2 -9.5 0 -7 Q-2 -9.5 0 -12 Z" fill="#800020" stroke-width="0.3" stroke="#8B4513"/>'
-      +'<path d="M-9 -14 L-22 -18" stroke="#c68642" stroke-width="2.5" stroke-linecap="round"/>'
-      +'<path d="M9 -14 L22 -18" stroke="#c68642" stroke-width="2.5" stroke-linecap="round"/>'
-      +'<path d="M-10 8 L-14 35 L-4 35 L0 12 L4 35 L14 35 L10 8 Z" fill="#1A237E" stroke="#8B4513" stroke-width="0.7"/>'
-      +'</g>'
-      // Flowers at path ends
-      +'<g transform="translate(195,170)"><circle r="7" fill="none" stroke="#556B2F" stroke-width="1"/><circle r="2.5" fill="#DAA520"/><ellipse cx="0" cy="-5.5" rx="1.5" ry="3.5" fill="#556B2F" stroke-width="0.3"/><ellipse cx="5.5" cy="0" rx="3.5" ry="1.5" fill="#556B2F" stroke-width="0.3"/><ellipse cx="0" cy="5.5" rx="1.5" ry="3.5" fill="#556B2F" stroke-width="0.3"/><ellipse cx="-5.5" cy="0" rx="3.5" ry="1.5" fill="#556B2F" stroke-width="0.3"/></g>'
-      +'<g transform="translate(350,132)"><circle r="7" fill="none" stroke="#8B4513" stroke-width="1"/><circle r="2.5" fill="#DAA520"/><ellipse cx="0" cy="-5.5" rx="1.5" ry="3.5" fill="#8B4513" stroke-width="0.3"/><ellipse cx="5.5" cy="0" rx="3.5" ry="1.5" fill="#8B4513" stroke-width="0.3"/><ellipse cx="0" cy="5.5" rx="1.5" ry="3.5" fill="#8B4513" stroke-width="0.3"/><ellipse cx="-5.5" cy="0" rx="3.5" ry="1.5" fill="#8B4513" stroke-width="0.3"/></g>'
-      +'<g transform="translate(605,170)"><circle r="7" fill="none" stroke="#800020" stroke-width="1"/><circle r="2.5" fill="#DAA520"/><ellipse cx="0" cy="-5.5" rx="1.5" ry="3.5" fill="#800020" stroke-width="0.3"/><ellipse cx="5.5" cy="0" rx="3.5" ry="1.5" fill="#800020" stroke-width="0.3"/><ellipse cx="0" cy="5.5" rx="1.5" ry="3.5" fill="#800020" stroke-width="0.3"/><ellipse cx="-5.5" cy="0" rx="3.5" ry="1.5" fill="#800020" stroke-width="0.3"/></g>'
-      +'<g transform="translate(450,132)"><circle r="7" fill="none" stroke="#1A237E" stroke-width="1"/><circle r="2.5" fill="#DAA520"/><ellipse cx="0" cy="-5.5" rx="1.5" ry="3.5" fill="#1A237E" stroke-width="0.3"/><ellipse cx="5.5" cy="0" rx="3.5" ry="1.5" fill="#1A237E" stroke-width="0.3"/><ellipse cx="0" cy="5.5" rx="1.5" ry="3.5" fill="#1A237E" stroke-width="0.3"/><ellipse cx="-5.5" cy="0" rx="3.5" ry="1.5" fill="#1A237E" stroke-width="0.3"/></g>'
-      +'<text x="400" y="75" text-anchor="middle" fill="#DAA520" font-size="16" font-family="serif" font-weight="bold">The Garden of Many Paths</text>'
-      +'<text x="400" y="95" text-anchor="middle" fill="#8B4513" font-size="10" font-family="serif" font-style="italic">Each choice weighed on its own, the flexible mind</text>';
-  }
-
-  art.innerHTML = '<svg viewBox="0 0 800 350" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kalamkari illustration of your risk profile story">'
-    + borderSvg + sceneSvg + paisleyDeco + '</svg>';
-}
 
 /* ─── Prospect Theory Value Function Graph ─── */
 function drawPTCurve(){
   var canvas = $('ptCanvas');
   var ctx = canvas.getContext('2d');
   var W = canvas.width, H = canvas.height;
-  var cx = W/2, cy = H/2 - 10;
+  var cx = W/2, cy = H/2 - 14;
 
-  ctx.fillStyle = '#1E293B';
-  ctx.fillRect(0,0,W,H);
+  ctx.clearRect(0,0,W,H);
 
   // Axes
-  ctx.strokeStyle = '#475569';
+  ctx.strokeStyle = IMXInk('strong');
   ctx.lineWidth = 1;
   ctx.beginPath();
   ctx.moveTo(20,cy);ctx.lineTo(W-20,cy);
@@ -1527,8 +605,8 @@ function drawPTCurve(){
   ctx.stroke();
 
   // Labels
-  ctx.fillStyle = '#94A3B8';
-  ctx.font = '11px sans-serif';
+  ctx.fillStyle = IMXInk('ink2');
+  ctx.font = '13px Inter, sans-serif';
   ctx.textAlign = 'center';
   ctx.fillText('Losses',70,cy-8);
   ctx.fillText('Gains',W-70,cy-8);
@@ -1541,7 +619,7 @@ function drawPTCurve(){
   var scaleX = (W/2 - 30);
   var scaleY = (H/2 - 30);
 
-  ctx.strokeStyle = '#F59E0B';
+  ctx.strokeStyle = IMXInk('i-amber');
   ctx.lineWidth = 3;
   ctx.beginPath();
 
@@ -1572,7 +650,7 @@ function drawPTCurve(){
   ctx.stroke();
 
   // Dashed reference line (45-degree, linear)
-  ctx.strokeStyle = '#475569';
+  ctx.strokeStyle = IMXInk('strong');
   ctx.lineWidth = 1;
   ctx.setLineDash([5,5]);
   ctx.beginPath();
@@ -1582,75 +660,21 @@ function drawPTCurve(){
   ctx.setLineDash([]);
 
   // Legend
-  ctx.fillStyle = '#F59E0B';
-  ctx.fillRect(20,H-22,14,3);
-  ctx.fillStyle = '#94A3B8';
-  ctx.font = '10px sans-serif';
+  ctx.fillStyle = IMXInk('i-amber');
+  ctx.fillRect(20,H-10,14,3);
+  ctx.fillStyle = IMXInk('ink2');
+  ctx.font = '12px Inter, sans-serif';
   ctx.textAlign = 'left';
-  ctx.fillText('Value function (steeper for losses)',40,H-18);
-  ctx.fillStyle = '#475569';
-  ctx.fillRect(260,H-22,14,3);
-  ctx.fillStyle = '#94A3B8';
-  ctx.fillText('Linear reference',280,H-18);
+  ctx.fillText('Value function (steeper for losses)',40,H-5);
+  ctx.fillStyle = IMXInk('strong');
+  ctx.fillRect(272,H-10,14,3);
+  ctx.fillStyle = IMXInk('ink2');
+  ctx.fillText('Linear reference',291,H-5);
 }
 
 })();
 </script>
-<script src="../js/game-shell.js?v=9"></script>
-<!-- ImpactMojo Theme Toggle JS -->
 <script src="/js/theme.js"></script>
-<!-- ImpactMojo Paper Plane -->
-<script src="/js/planes.js" defer></script>
-<!-- ImpactMojo Footer -->
-<footer class="im-footer" role="contentinfo">
-<div class="im-footer-content">
-<p class="im-footer-made">Made with &#10084; by <a href="https://www.pinpointventures.in" rel="noopener noreferrer" target="_blank">PinPoint Ventures</a></p>
-<div class="im-footer-grid">
-<div class="im-footer-section">
-<h4>About ImpactMojo</h4>
-<ul>
-<li><a href="../about.html">About Us</a></li>
-<li><a href="../contact.html">Contact</a></li>
-<li><a href="https://github.com/ImpactMojo/ImpactMojo" rel="noopener noreferrer" target="_blank">GitHub</a></li>
-<li><a href="../transparency.html">Transparency</a></li>
-</ul>
-</div>
-<div class="im-footer-section">
-<h4>Legal</h4>
-<ul>
-<li><a href="../privacy-policy.html">Privacy Policy</a></li>
-<li><a href="../terms-of-service.html">Terms of Service</a></li>
-<li><a href="../disclaimer.html">Disclaimer</a></li>
-<li><a href="../data-protection.html">Data Protection</a></li>
-</ul>
-</div>
-<div class="im-footer-section">
-<h4>Quick Links</h4>
-<ul>
-<li><a href="../catalog.html">All Courses</a></li>
-<li><a href="../premium.html">Membership</a></li>
-<li><a href="../coaching.html">Coaching</a></li>
-</ul>
-</div>
-<div class="im-footer-section">
-<h4>Resources</h4>
-<ul>
-<li><a href="../handouts.html">Handouts</a></li>
-<li><a href="../blog.html">Blog</a></li>
-<li><a href="../faq.html">FAQ</a></li>
-<li><a href="../sitemap.html">Sitemap</a></li>
-<li><a href="/docs/" rel="noopener noreferrer" target="_blank">Documentation</a></li>
-</ul>
-</div>
-</div>
-<div class="im-footer-bottom">
-<p>&copy; 2026 ImpactMojo. All content for educational purposes only.</p>
-<p>Released under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" rel="noopener noreferrer license" target="_blank">CC BY-NC-ND 4.0</a> | Supported by <a href="https://www.pinpointventures.in" rel="noopener noreferrer" target="_blank">PinPoint Ventures</a></p>
-</div>
-</div>
-</footer>
-
-
 <!-- Supabase Auth -->
 <script src="/js/vendor/supabase-js-2.114.0.js"></script>
 <script src="/js/state-manager.js"></script>

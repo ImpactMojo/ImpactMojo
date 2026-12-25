@@ -21,474 +21,41 @@
 <meta name="twitter:description" content="Play Chief Ethics Officer through 8 real AI dilemmas, weighing efficiency, fairness, privacy and trust in decisions about loans, hiring and surveillance.">
 <meta name="twitter:image" content="https://www.impactmojo.in/assets/og/games-digital-ethics-game-b053c4d0.jpg">
 <!-- share:end -->
-<!-- ImpactMojo Fonts: Amaranth (h1, h2) + Inter (body and smaller headings) + JetBrains Mono (code); set in js/game-shell.js -->
 <link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="/css/site-chrome.css">
+<link rel="stylesheet" href="/css/game-stage.css">
+<link rel="stylesheet" href="/css/game-art.css">
 <style>
-/* ── Reset & Base ─────────────────────────────────────────────── */
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --bg:#0F172A;--bg2:#1E293B;--bg3:#334155;
-  --text:#E2E8F0;--text2:#94A3B8;--text3:#94A3B8;
-  --turquoise:#00BFA5;--turquoise-dim:#00897B;--turquoise-glow:rgba(0,191,165,.35);
-  --orange:#FF6B35;--orange-dim:#E65100;--orange-glow:rgba(255,107,53,.35);
-  --navy:#1A237E;--navy-glow:rgba(26,35,126,.35);
-  --red:#D32F2F;--red-glow:rgba(211,47,47,.3);
-  --green:#388E3C;--green-glow:rgba(56,142,60,.3);
-  --amber:#FFB300;--amber-glow:rgba(255,179,0,.3);
-  --radius:12px;--transition:.3s ease;
-}
-html{font-size:16px}
-body{
-  font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,sans-serif;
-  background:var(--bg);color:var(--text);
-  min-height:100vh;overflow-x:hidden;
-  line-height:1.6;
-}
-button{cursor:pointer;font-family:inherit;border:none;outline:none}
-a{color:var(--turquoise);text-decoration:none}
-a:hover{text-decoration:underline}
-
-/* ── Layout Shell ─────────────────────────────────────────────── */
-.app{max-width:820px;margin:0 auto;padding:16px}
-.screen{display:none;animation:fadeIn .5s ease}
-.screen.active{display:block}
-@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-
-/* ── Back Link ────────────────────────────────────────────────── */
-.back-link{
-  display:inline-flex;align-items:center;gap:6px;
-  font-size:.85rem;color:var(--text3);margin-bottom:12px;
-  transition:var(--transition);
-}
-.back-link:hover{color:var(--turquoise);text-decoration:none}
-
-/* ── Welcome Screen ───────────────────────────────────────────── */
-.welcome-header{text-align:center;padding:32px 0 16px}
-.welcome-header h1{
-  font-size:2.2rem;font-weight:800;
-  background:linear-gradient(135deg,var(--turquoise),var(--orange));
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
-  background-clip:text;
-}
-.welcome-header .subtitle{color:var(--text2);font-size:1.05rem;margin-top:6px}
-.card{background:var(--bg2);border-radius:var(--radius);padding:20px 24px;margin-bottom:16px;border:1px solid var(--bg3)}
-.card h2{font-size:1.15rem;margin-bottom:10px;color:var(--text)}
-.card p,.card li{color:var(--text2);font-size:.95rem}
-.card ul{padding-left:20px}
-.card li{margin-bottom:4px}
-.highlight-turquoise{color:var(--turquoise);font-weight:600}
-.highlight-orange{color:var(--im-ink-warn, #92400E);font-weight:600}
-.highlight-green{color:var(--im-ink-good, #047857);font-weight:600}
-.highlight-red{color:var(--im-ink-bad, #991B1B);font-weight:600}
-.highlight-amber{color:var(--im-ink-warn, #92400E);font-weight:600}
-
-.btn-start{
-  display:block;width:100%;padding:16px;margin-top:20px;
-  font-size:1.15rem;font-weight:700;color:#fff;border-radius:var(--radius);
-  background:linear-gradient(135deg,var(--turquoise),var(--turquoise-dim));
-  box-shadow:0 0 30px var(--turquoise-glow);
-  transition:var(--transition);
-}
-.btn-start:hover{transform:translateY(-2px);box-shadow:0 0 40px var(--turquoise-glow)}
-
-/* ── Story Intro Screen ──────────────────────────────────────── */
-.story-intro-header{text-align:center;padding:24px 0 8px}
-.story-intro-header h1{
-  font-size:2rem;font-weight:800;
-  background:linear-gradient(135deg,var(--turquoise),var(--orange));
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
-  background-clip:text;
-}
-.story-art-wrap{
-  display:flex;justify-content:center;padding:16px 0;
-}
-.story-art-wrap svg{
-  width:100%;max-width:800px;min-height:300px;
-  filter:drop-shadow(0 0 24px var(--turquoise-glow));
-}
-.story-narrative{
-  background:var(--bg2);border-radius:var(--radius);padding:22px 26px;
-  margin:12px 0 18px;border:1px solid var(--bg3);
-  font-size:1.08rem;line-height:1.75;color:var(--text2);
-  text-align:center;
-}
-.story-narrative strong{color:var(--text)}
-
-/* ── Game Screen ──────────────────────────────────────────────── */
-.top-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px}
-.round-badge{
-  background:var(--bg2);border:1px solid var(--bg3);border-radius:20px;
-  padding:6px 16px;font-weight:700;font-size:.95rem;
-}
-.progress-dots{display:flex;gap:6px;align-items:center}
-.progress-dot{
-  width:10px;height:10px;border-radius:50%;
-  background:var(--bg3);transition:var(--transition);
-}
-.progress-dot.done{background:var(--turquoise)}
-.progress-dot.current{background:var(--orange);box-shadow:0 0 8px var(--orange-glow)}
-
-/* ── Dashboard Scores ─────────────────────────────────────────── */
-.scores-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
-.score-card{
-  background:var(--bg2);border-radius:10px;padding:10px;text-align:center;
-  border:1px solid var(--bg3);position:relative;
-}
-.score-card .sc-name{font-size:.72rem;color:var(--text3);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
-.score-card .sc-score{font-size:1.4rem;font-weight:800;margin-top:2px}
-.score-card.efficiency .sc-score{color:var(--turquoise)}
-.score-card.fairness .sc-score{color:var(--im-ink-warn, #92400E)}
-.score-card.privacy .sc-score{color:var(--im-ink-good, #047857)}
-.score-card.trust .sc-score{color:var(--im-ink-warn, #92400E)}
-
-/* ── Scenario Card ────────────────────────────────────────────── */
-.scenario-card{
-  background:var(--bg2);border-radius:var(--radius);padding:24px;margin-bottom:16px;
-  border:1px solid var(--bg3);border-left:4px solid var(--turquoise);
-}
-.scenario-card .scenario-title{font-size:1.15rem;font-weight:700;color:var(--text);margin-bottom:8px}
-.scenario-card .scenario-context{font-size:.92rem;color:var(--text2);line-height:1.7}
-.scenario-icon{font-size:1.8rem;margin-bottom:8px;display:block}
-
-/* ── Choice Buttons ───────────────────────────────────────────── */
-.choice-section{margin:16px 0}
-.choice-section .prompt{font-size:1rem;color:var(--text2);margin-bottom:12px;text-align:center;font-weight:600}
-.choice-grid{display:flex;flex-direction:column;gap:10px}
-.btn-approach{
-  width:100%;padding:16px 20px;text-align:left;
-  border-radius:var(--radius);font-size:.92rem;font-weight:500;
-  color:var(--text);background:var(--bg);
-  border:2px solid var(--bg3);transition:var(--transition);
-  line-height:1.5;
-}
-.btn-approach:hover{border-color:var(--turquoise);background:rgba(0,191,165,.08);transform:translateX(4px)}
-.btn-approach:disabled{opacity:.4;cursor:not-allowed;transform:none!important}
-.btn-approach .approach-label{font-weight:700;color:var(--turquoise);display:block;margin-bottom:4px;font-size:.95rem}
-
-/* ── Consequence Reveal ───────────────────────────────────────── */
-.reveal-area{margin:16px 0;min-height:80px}
-.consequence-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
-.consequence-card{
-  background:var(--bg2);border-radius:10px;padding:12px;text-align:center;
-  border:2px solid var(--bg3);transition:var(--transition);
-  opacity:0;transform:scale(0.8);
-}
-.consequence-card.shown{opacity:1;transform:scale(1)}
-.consequence-card .cq-name{font-size:.7rem;color:var(--text3);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
-.consequence-card .cq-change{font-size:1.2rem;font-weight:800;margin:4px 0}
-.consequence-card .cq-change.positive{color:var(--im-ink-good, #047857)}
-.consequence-card .cq-change.negative{color:var(--im-ink-bad, #991B1B)}
-.consequence-card .cq-change.neutral{color:var(--im-ink-warn, #92400E)}
-.consequence-card.efficiency{border-color:var(--turquoise)}
-.consequence-card.fairness{border-color:var(--im-ink-warn, #92400E)}
-.consequence-card.privacy{border-color:var(--im-ink-good, #047857)}
-.consequence-card.trust{border-color:var(--im-ink-warn, #92400E)}
-
-.round-insight{
-  background:var(--bg2);border-radius:10px;padding:14px 18px;margin-top:14px;
-  border-left:4px solid var(--turquoise);font-size:.9rem;color:var(--text2);
-  opacity:0;transition:opacity .5s;line-height:1.6;
-}
-.round-insight.visible{opacity:1}
-.round-insight strong{color:var(--text)}
-
-.btn-next{
-  display:block;width:100%;padding:14px;margin-top:16px;
-  font-size:1rem;font-weight:700;color:#fff;border-radius:var(--radius);
-  background:var(--bg3);transition:var(--transition);
-}
-.btn-next:hover{background:var(--turquoise)}
-
-/* ── Radar Chart (canvas placeholder) ─────────────────────────── */
-.radar-wrap{text-align:center;margin:14px 0}
-.radar-wrap canvas{max-width:280px;width:100%;height:auto}
-
-/* ── Bar Chart ──────────────────────────────────────────────── */
-.bar-chart{display:flex;align-items:flex-end;gap:10px;height:120px;margin-top:14px;padding:0 20px}
-.bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center}
-.bar{
-  width:100%;max-width:80px;border-radius:6px 6px 0 0;
-  transition:height .6s cubic-bezier(.4,0,.2,1);min-height:4px;
-}
-.bar.eff-bar{background:var(--turquoise)}
-.bar.fair-bar{background:var(--orange)}
-.bar.priv-bar{background:var(--green)}
-.bar.trust-bar{background:var(--amber)}
-.bar-label{font-size:.72rem;color:var(--text3);margin-top:4px;text-align:center}
-.bar-value{font-size:.8rem;font-weight:700;margin-bottom:2px;text-align:center}
-
-/* ── End Screen ───────────────────────────────────────────────── */
-.end-header{text-align:center;padding:24px 0 12px}
-.end-header h1{font-size:1.8rem;font-weight:800;color:var(--text)}
-.end-header .end-sub{color:var(--text2);margin-top:4px}
-.final-scores{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
-.final-card{
-  background:var(--bg2);border-radius:var(--radius);padding:16px;text-align:center;
-  border:2px solid var(--bg3);
-}
-.final-card .fc-name{font-size:.78rem;color:var(--text3);font-weight:600;text-transform:uppercase}
-.final-card .fc-score{font-size:1.8rem;font-weight:800;margin:4px 0}
-.final-card .fc-max{font-size:.75rem;color:var(--text3)}
-
-.profile-badge{
-  display:inline-block;padding:8px 20px;border-radius:20px;
-  font-size:1.05rem;font-weight:700;color:#fff;margin:12px 0;
-  background:linear-gradient(135deg,var(--turquoise),var(--orange));
-}
-
-.insight-box{
-  background:var(--bg2);border-radius:var(--radius);padding:18px 22px;margin-bottom:14px;
-  border-left:4px solid var(--turquoise);
-}
-.insight-box h3{font-size:1rem;margin-bottom:6px}
-.insight-box p{font-size:.9rem;color:var(--text2);margin-bottom:6px;line-height:1.6}
-
-.scenario-recap{
-  background:var(--bg);border-radius:10px;padding:12px 16px;margin-bottom:8px;
-  border:1px solid var(--bg3);
-}
-.scenario-recap .sr-title{font-size:.85rem;font-weight:700;color:var(--text)}
-.scenario-recap .sr-choice{font-size:.8rem;color:var(--turquoise);margin-top:2px}
-
-.btn-restart{
-  display:block;width:100%;padding:14px;margin-top:12px;
-  font-size:1rem;font-weight:700;color:#fff;border-radius:var(--radius);
-  background:linear-gradient(135deg,var(--turquoise),var(--orange));
-  transition:var(--transition);
-}
-.btn-restart:hover{transform:translateY(-2px)}
-
-/* ── Gond dot-pattern decorations ─────────────────────────────── */
-.gond-dots{
-  position:relative;overflow:hidden;
-}
-.gond-dots::before{
-  content:'';position:absolute;inset:0;
-  background-image:radial-gradient(circle,var(--turquoise) 1px,transparent 1px);
-  background-size:12px 12px;opacity:.06;pointer-events:none;
-}
-
-/* ── Responsive ───────────────────────────────────────────────── */
-@media(max-width:600px){
-  .app{padding:10px}
-  .welcome-header h1{font-size:1.6rem}
-  .scores-row{grid-template-columns:repeat(2,1fr);gap:6px}
-  .score-card .sc-score{font-size:1.1rem}
-  .consequence-grid{grid-template-columns:repeat(2,1fr);gap:6px}
-  .btn-approach{padding:14px 16px;font-size:.88rem}
-  .final-scores{grid-template-columns:repeat(2,1fr);gap:8px}
-  .final-card .fc-score{font-size:1.4rem}
-  .bar-chart{height:90px}
-  .progress-dots{gap:4px}
-  .progress-dot{width:8px;height:8px}
-}
-
-/* This page declares one palette and no dark block: in dark mode the site
-   chrome paints the body #0F172A while these tokens stay. The inks above are
-   right on the light surface and about 3:1 on the dark one, so the dark theme
-   takes the brighter pair. */
-@media (prefers-color-scheme: dark){:root{--im-accent:#38BDF8;--im-secondary-accent:#A5B4FC;--im-success:#6EE7B7;}}
-[data-theme="dark"],body.dark-mode,html.dark{--im-accent:#38BDF8;--im-secondary-accent:#A5B4FC;--im-success:#6EE7B7;}
-
-/* Ink, not fill: the saturated token stays for backgrounds. */
-:root{--im-ink-bad:#991B1B;--im-ink-good:#047857;--im-ink-warn:#92400E;}
-@media (prefers-color-scheme: dark){:root{--im-ink-bad:#FCA5A5;--im-ink-good:#6EE7B7;--im-ink-warn:#FCD34D;}}
-[data-theme="dark"],body.dark-mode,html.dark{--im-ink-bad:#FCA5A5;--im-ink-good:#6EE7B7;--im-ink-warn:#FCD34D;}
-</style>
-<style>
-/* ===== ImpactMojo Design System ===== */
-:root {
-    --im-primary-bg: #0F172A;
-    --im-secondary-bg: #1E293B;
-    --im-accent: #0369A1;
-    --im-accent-hover: #0284C7;
-    --im-secondary-accent: #4F46E5;
-    --im-success: #047857;
-    --im-text-primary: #F1F5F9;
-    --im-text-secondary: #CBD5E1;
-    --im-text-muted: #94A3B8;
-    --im-card-bg: #1E293B;
-    --im-hover-bg: #334155;
-    --im-border: #334155;
-    --im-nav-bg: rgba(15, 23, 42, 0.95);
-    --im-gradient: linear-gradient(135deg, #0EA5E9 0%, #6366F1 100%);
-}
-[data-theme="light"] {
-    --im-primary-bg: #F8FAFC;
-    --im-secondary-bg: #FFFFFF;
-    --im-accent: #0284C7;
-    --im-accent-hover: #0369A1;
-    --im-text-primary: #0F172A;
-    --im-text-secondary: #475569;
-    --im-text-muted: #94A3B8;
-    --im-card-bg: #FFFFFF;
-    --im-hover-bg: #F1F5F9;
-    --im-border: #E2E8F0;
-    --im-nav-bg: rgba(248, 250, 252, 0.95);
-}
-
-/* ImpactMojo Top Bar */
-.im-topbar {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 9999;
-    background: var(--im-nav-bg, rgba(15, 23, 42, 0.95));
-    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-    border-bottom: 1px solid var(--im-border, #334155);
-    padding: 0.5rem 1rem;
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 0.75rem; flex-wrap: wrap;
-    font-family: 'Inter', sans-serif;
-}
-.im-topbar a { text-decoration: none; }
-.im-topbar-left {
-    display: flex; align-items: center; gap: 0.75rem;
-}
-.im-topbar-home {
-    display: flex; align-items: center; gap: 0.5rem;
-    color: var(--im-text-primary, #F1F5F9);
-    font-weight: 700; font-size: 1rem;
-    background: var(--im-gradient);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    background-clip: text;
-}
-.im-topbar-home svg { width: 24px; height: 24px; flex-shrink: 0; }
-.im-topbar-right {
-    display: flex; align-items: center; gap: 0.5rem;
-}
-.im-premium-btn {
-    background: var(--im-gradient);
-    color: #fff !important;
-    padding: 0.35rem 0.85rem;
-    border-radius: 6px;
-    font-size: 0.8rem;
-    font-weight: 600;
-    display: flex; align-items: center; gap: 0.35rem;
-    transition: opacity 0.2s;
-    -webkit-text-fill-color: #fff;
-}
-.im-browse-btn { display: inline-flex; align-items: center; gap: 0.4rem; font-family: 'Inter', sans-serif; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; color: var(--im-text, #1C1917); background: var(--im-surface, #FFFFFF); border: 1.5px solid var(--im-border, #E2E8F0); padding: 0.5rem 1rem; border-radius: 0.5rem; text-decoration: none; transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease; }
-.im-browse-btn:hover { background: #027AB8; color: #FFFFFF; border-color: var(--im-accent, #0EA5E9); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(14, 165, 233, 0.25); }
-.im-browse-btn svg { width: 14px; height: 14px; }
-@media (prefers-color-scheme: dark) { .im-browse-btn { color: rgba(255,255,255,0.9); background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.18); } .im-browse-btn:hover { background: #027AB8; border-color: var(--im-accent, #0EA5E9); color: #FFFFFF; } }
-.im-premium-btn:hover { opacity: 0.9; }
-.im-premium-btn svg { width: 14px; height: 14px; }
-
-/* Theme Selector - 3 mode */
-.im-theme-selector {
-    display: flex; gap: 2px;
-    background: var(--im-card-bg, #1E293B);
-    border: 1px solid var(--im-border, #334155);
-    border-radius: 8px; padding: 2px;
-}
-.im-theme-btn {
-    background: transparent; border: none;
-    color: var(--im-text-secondary, #94A3B8);
-    padding: 6px; border-radius: 5px; cursor: pointer;
-    transition: all 0.2s; display: flex; align-items: center;
-    justify-content: center; width: 30px; height: 30px;
-}
-.im-theme-btn:hover {
-    background: var(--im-hover-bg, #334155);
-    color: var(--im-text-primary, #F1F5F9);
-}
-.im-theme-btn.active {
-    background: #027AB8;
-    color: #fff;
-}
-.im-theme-btn svg { width: 16px; height: 16px; }
-
-/* Paper Plane */
-.im-paper-plane {
-    position: fixed; top: 15%; right: 8%;
-    width: 120px; height: 120px;
-    opacity: 0.15; z-index: 0;
-    pointer-events: none;
-    animation: im-fly 25s ease-in-out infinite;
-}
-[data-theme="light"] .im-paper-plane { opacity: 0.2; }
-@keyframes im-fly {
-    0%, 100% { transform: translate(0, 0) rotate(0deg); }
-    20% { transform: translate(60px, -40px) rotate(12deg); }
-    40% { transform: translate(120px, 30px) rotate(-8deg); }
-    60% { transform: translate(40px, 60px) rotate(15deg); }
-    80% { transform: translate(-30px, 20px) rotate(-5deg); }
-}
-
-/* ImpactMojo Footer */
-.im-footer {
-    background: var(--im-secondary-bg, #1E293B);
-    border-top: 1px solid var(--im-border, #334155);
-    padding: 2rem 1rem; margin-top: auto;
-    font-family: 'Inter', sans-serif;
-    color: var(--im-text-secondary, #94A3B8);
-}
-.im-footer-content {
-    max-width: 1100px; margin: 0 auto;
-}
-.im-footer-made {
-    text-align: center; margin-bottom: 1.5rem;
-    font-size: 0.9rem; color: var(--im-text-muted, #64748B);
-}
-.im-footer-made a { color: var(--im-accent, #0EA5E9); }
-.im-footer-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 1.5rem; margin-bottom: 1.5rem;
-}
-.im-footer-section h4 {
-    font-family: 'Inter', sans-serif;
-    color: var(--im-text-primary, #F1F5F9);
-    font-size: 0.9rem; margin-bottom: 0.75rem;
-    font-weight: 600;
-}
-.im-footer-section ul { list-style: none; padding: 0; margin: 0; }
-.im-footer-section li { margin-bottom: 0.4rem; }
-.im-footer-section a {
-    color: var(--im-text-secondary, #94A3B8);
-    text-decoration: none; font-size: 0.85rem;
-    transition: color 0.2s;
-}
-.im-footer-section a:hover { color: var(--im-accent, #0EA5E9); }
-.im-footer-bottom {
-    text-align: center; padding-top: 1rem;
-    border-top: 1px solid var(--im-border, #334155);
-    font-size: 0.8rem; color: var(--im-text-muted, #64748B);
-}
-.im-footer-bottom p { margin: 0.25rem 0; }
-.im-footer-bottom a { color: var(--im-accent, #0EA5E9); text-decoration: none; }
-
-/* Mobile Responsive */
-@media (max-width: 768px) {
-    .im-topbar { padding: 0.4rem 0.75rem; gap: 0.5rem; }
-    .im-topbar-home { font-size: 0.85rem; }
-    .im-topbar-home svg { width: 20px; height: 20px; }
-    .im-premium-btn { padding: 0.3rem 0.6rem; font-size: 0.75rem; }
-    .im-theme-btn { width: 26px; height: 26px; padding: 4px; }
-    .im-theme-btn svg { width: 14px; height: 14px; }
-    .im-paper-plane { width: 80px; height: 80px; top: 10%; right: 5%; }
-    .im-footer-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
-}
-@media (max-width: 480px) {
-    .im-footer-grid { grid-template-columns: 1fr; }
-    .im-topbar-home span { display: none; }
-}
-
-/* ImpactMojo Global Font Overrides */
-body { font-family: 'Inter', sans-serif !important; }
-h1, h2, h3, h4, h5, h6 { font-family: 'Inter', sans-serif !important; }
-code, pre, .monospace, kbd, samp { font-family: 'JetBrains Mono', monospace !important; }
-/* Phone: the bar carries six controls and ran 100px past the screen, cutting off Premium and the theme buttons. Browse is hidden (the logo goes home), Premium becomes an icon, and the system-theme button goes (light and dark stay), so the bar stays on one row. */
-@media (max-width: 640px) {
-    .im-topbar { flex-wrap: nowrap; }
-    .im-topbar-right { flex: 1 1 0; min-width: 0; flex-wrap: nowrap; justify-content: flex-end; gap: 0.3rem; }
-    .im-browse-btn { display: none !important; }
-    .im-premium-btn { font-size: 0 !important; gap: 0 !important; padding: 0.45rem !important; min-width: 36px; min-height: 36px; justify-content: center; }
-    .im-premium-btn svg { width: 18px; height: 18px; }
-    .im-theme-btn[data-imtheme="system"] { display: none; }
-    .im-theme-btn { width: 34px; height: 34px; }
-    .im-topbar-home, .im-topbar-right .auth-logged-out, .im-topbar-right .auth-logged-in { display: inline-flex; align-items: center; min-height: 36px; }
-    .tab-btn { min-height: 40px; }
-}
+.app{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+.btn-story,.btn-start,.btn-restart{justify-self:start}
+.subtitle,.end-sub{margin-top:6px;font-size:1.1rem;color:var(--ink2)}
+.round-badge{font-weight:700;font-size:1.1rem}
+.bar-chart{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;align-items:end;margin-top:6px;min-height:166px;border-bottom:0}
+.insight-box{padding:18px 20px;border-radius:14px;background:var(--t-slate)}.insight-box+.insight-box{margin-top:14px;background:var(--t-violet)}.insight-box p{margin-top:8px!important}
+#story-intro-screen.active,#welcome-screen.active,#end-screen.active{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+#story-intro-screen.active{padding-top:clamp(4px,8vh,80px)}.story-narrative{margin:0!important}
+.card h2+*{margin-top:8px!important}
+[class^=highlight]{font-weight:700}.highlight-turquoise,.efficiency .sc-score{color:var(--i-blue)}.highlight-orange,.fairness .sc-score{color:var(--i-violet)}.highlight-green,.privacy .sc-score{color:var(--i-green)}.highlight-amber,.trust .sc-score{color:var(--i-amber)}
+.dims{margin-top:10px;border-top:1px solid var(--hair)}.dims>div{display:grid;grid-template-columns:7.5rem 1fr;gap:4px 14px;padding:9px 0;border-bottom:1px solid var(--hair)}.dims>div>div:first-child{font-weight:700}.dims>div>div+div{font-size:.95rem;color:var(--ink2)}
+.progress-dots{display:flex;gap:6px}.progress-dot{width:24px;height:8px;border-radius:4px;background:var(--track)}.progress-dot.done{background:var(--s-green)}.progress-dot.current{background:var(--fill)}.hud{align-items:center}
+.scores-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:10px 0 0}.sc-name,.fc-name,.cq-name{font-size:.88rem;font-weight:600;color:var(--ink2)}.sc-score{font:700 1.7rem/1.05 Amaranth,Inter,sans-serif;font-variant-numeric:tabular-nums}
+.scenario-card{margin-top:14px}.scenario-title{font:700 1.7rem/1.12 Amaranth,Inter,sans-serif}.scenario-context{margin-top:6px;font-size:1rem}
+.prompt{margin-top:14px;font-weight:700;font-size:1.08rem}.choice-grid{display:grid;gap:8px;margin-top:8px}
+.gs-side .btn-approach{padding:11px 16px 12px;border:0;border-radius:12px;background:var(--t-blue);color:var(--ink2);text-align:left;font-size:.93rem;line-height:1.42;transition:background-color .15s ease-out}.approach-label{display:block;font-weight:700;font-size:1.03rem;color:var(--link)}
+@media (hover:hover){.gs-side .btn-approach:not(:disabled):hover{background:color-mix(in srgb,var(--t-blue) 82%,var(--fill))}}
+.reveal-area{margin-top:18px}.consequence-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.consequence-card{padding:12px 12px 10px;border-radius:12px;background:var(--t-slate);opacity:0;transform:translateY(6px);transition:opacity .25s ease-out,transform .25s ease-out}.consequence-card.shown{opacity:1;transform:none}
+.consequence-card.efficiency{background:var(--t-blue)}.consequence-card.fairness{background:var(--t-violet)}.consequence-card.privacy{background:var(--t-green)}.consequence-card.trust{background:var(--t-amber)}
+.cq-change{font:700 1.7rem/1.1 Amaranth,Inter,sans-serif}.cq-change.positive{color:var(--i-green)}.cq-change.negative{color:var(--i-red)}
+.round-insight{min-height:9em;margin-top:14px;font-size:1.04rem;visibility:hidden}.round-insight.visible{visibility:visible}
+#btn-next{width:100%;margin-top:14px}#game-screen .card{margin-top:26px}.card-h{font-weight:700}
+.eff-bar{background:var(--s-blue)}.fair-bar{background:var(--s-violet)}.priv-bar{background:var(--s-green)}.trust-bar{background:var(--s-amber)}
+.profile-badge{font:700 1.7rem/1.15 Amaranth,Inter,sans-serif;color:var(--link)}#profile-area p{margin-top:8px}
+.final-scores{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:14px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--hair)}.fc-score{font:700 1.8rem/1.05 Amaranth,Inter,sans-serif}.fc-max{font-size:.82rem;line-height:1.35;color:var(--ink3)}
+.insight-box+.insight-box+.insight-box{background:var(--t-green)}
+#end-recap{border-top:1px solid var(--hair)}.scenario-recap{padding:9px 0;border-bottom:1px solid var(--hair)}.sr-title{font-weight:600}.sr-choice{font-size:.92rem;color:var(--ink2)}
+.btn-start,.btn-restart{justify-self:start}
+@media (max-width:480px){.scores-row,.consequence-grid{gap:6px}.sc-name,.cq-name,.fc-name{font-size:.8rem}.consequence-card{padding:10px 8px}.final-scores{grid-template-columns:1fr 1fr}.dims>div{grid-template-columns:1fr}}
 </style>
 <!-- Google Analytics -->
 <script async src="/js/ga-load.js"></script>
@@ -497,11 +64,6 @@ code, pre, .monospace, kbd, samp { font-family: 'JetBrains Mono', monospace !imp
 
 <meta name="robots" content="index, follow">
 
-<style>
-/* Body clears fixed im-topbar (added by site-wide audit fix) */
-body { padding-top: 56px; }
-@media (max-width: 768px) { body { padding-top: 52px; } }
-</style>
 <link rel="icon" type="image/png" href="/assets/images/favicon.png">
 <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
 <script type="application/ld+json">
@@ -520,203 +82,23 @@ body { padding-top: 56px; }
 }
 </script>
 </head>
-<body>
-<!-- ImpactMojo Top Bar -->
-<div class="im-topbar" id="imTopbar">
-    <div class="im-topbar-left">
-        <a href="../index.html" class="im-topbar-home">
-            <img src="/assets/images/ImpactMojo%20Logo.png" alt="ImpactMojo" width="24" height="24" style="border-radius:4px;">
-            <span>ImpactMojo</span>
-        </a>
-    </div>
-    <div class="im-topbar-right">
-        <a href="/catalog.html" class="im-browse-btn" title="Browse all content"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Browse</a>
-    
-        <a href="../premium.html" class="im-premium-btn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-            Membership
-        </a>
-        <div class="im-theme-selector" aria-label="Theme selection">
-            <button class="im-theme-btn" data-imtheme="system" title="System theme" aria-label="Use system theme">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-            </button>
-            <button class="im-theme-btn" data-imtheme="light" title="Light theme" aria-label="Use light theme">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-            </button>
-            <button class="im-theme-btn" data-imtheme="dark" title="Dark theme" aria-label="Use dark theme">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-            </button>
-        </div>
-    </div>
-</div>
-
+<body class="gs tabs">
+<a href="#main-content" class="skip-link">Skip to the game</a>
+<main class="gs-main" id="main-content">
+<div class="gs-view"><div class="gs-scene" data-scene="ethics"></div></div>
+<div class="gs-side" tabindex="-1">
+<p class="gs-bar gs-new" data-keep><a href="/Games/">All simulations</a><b>The Algorithm’s Dilemma</b></p>
 <div class="app">
 
 <!-- ═══════════════════ STORY INTRO SCREEN ═══════════════════ -->
 <div id="story-intro-screen" class="screen active">
-  <a href="/game-library.html" class="back-link">&larr; Back to Games</a>
   <div class="story-intro-header">
     <h1>The Algorithm's Dilemma</h1>
   </div>
 
-  <div class="story-art-wrap">
-    <svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg" fill="none">
-      <!-- Gond-style border: dot patterns -->
-      <defs>
-        <pattern id="gondDots" x="0" y="0" width="10" height="10" patternUnits="userSpaceOnUse">
-          <circle cx="5" cy="5" r="1.5" fill="#00BFA5" opacity=".5"/>
-        </pattern>
-        <pattern id="gondDotsOrange" x="0" y="0" width="10" height="10" patternUnits="userSpaceOnUse">
-          <circle cx="5" cy="5" r="1.5" fill="#FF6B35" opacity=".5"/>
-        </pattern>
-      </defs>
+  
 
-      <!-- Background dot field -->
-      <rect x="0" y="0" width="800" height="400" fill="url(#gondDots)" opacity=".3"/>
-
-      <!-- Gond border frame - bold outline with dots -->
-      <rect x="12" y="12" width="776" height="376" rx="8" stroke="#00BFA5" stroke-width="2.5" fill="none" opacity=".6"/>
-      <rect x="20" y="20" width="760" height="360" rx="6" stroke="#FF6B35" stroke-width="1.5" fill="none" opacity=".4"/>
-
-      <!-- Corner dot clusters (Gond style) -->
-      <g fill="#00BFA5" opacity=".7">
-        <circle cx="30" cy="30" r="3"/><circle cx="40" cy="30" r="2"/><circle cx="30" cy="40" r="2"/><circle cx="38" cy="38" r="1.5"/>
-        <circle cx="770" cy="30" r="3"/><circle cx="760" cy="30" r="2"/><circle cx="770" cy="40" r="2"/><circle cx="762" cy="38" r="1.5"/>
-        <circle cx="30" cy="370" r="3"/><circle cx="40" cy="370" r="2"/><circle cx="30" cy="360" r="2"/><circle cx="38" cy="362" r="1.5"/>
-        <circle cx="770" cy="370" r="3"/><circle cx="760" cy="370" r="2"/><circle cx="770" cy="360" r="2"/><circle cx="762" cy="362" r="1.5"/>
-      </g>
-
-      <!-- Central Tree of Knowledge (Gond nature motif merged with digital) -->
-      <!-- Trunk -->
-      <path d="M400,350 L400,180" stroke="#FF6B35" stroke-width="4" stroke-linecap="round"/>
-      <path d="M400,280 L360,240" stroke="#FF6B35" stroke-width="3" stroke-linecap="round"/>
-      <path d="M400,280 L440,240" stroke="#FF6B35" stroke-width="3" stroke-linecap="round"/>
-      <path d="M400,240 L370,200" stroke="#FF6B35" stroke-width="2.5" stroke-linecap="round"/>
-      <path d="M400,240 L430,200" stroke="#FF6B35" stroke-width="2.5" stroke-linecap="round"/>
-      <path d="M400,210 L380,175" stroke="#FF6B35" stroke-width="2" stroke-linecap="round"/>
-      <path d="M400,210 L420,175" stroke="#FF6B35" stroke-width="2" stroke-linecap="round"/>
-
-      <!-- Roots as circuit lines -->
-      <path d="M400,350 L360,380 L340,380" stroke="#1A237E" stroke-width="2" opacity=".7"/>
-      <path d="M400,350 L440,380 L460,380" stroke="#1A237E" stroke-width="2" opacity=".7"/>
-      <path d="M400,350 L400,385" stroke="#1A237E" stroke-width="2" opacity=".7"/>
-      <!-- Root dots -->
-      <circle cx="340" cy="380" r="3" fill="#1A237E" opacity=".7"/>
-      <circle cx="460" cy="380" r="3" fill="#1A237E" opacity=".7"/>
-      <circle cx="400" cy="385" r="3" fill="#1A237E" opacity=".7"/>
-
-      <!-- Leaf clusters as dot patterns (Gond style) -->
-      <!-- Left canopy -->
-      <g fill="#388E3C" opacity=".8">
-        <circle cx="345" cy="230" r="4"/><circle cx="340" cy="222" r="3"/><circle cx="350" cy="222" r="3"/>
-        <circle cx="335" cy="215" r="2.5"/><circle cx="345" cy="215" r="2.5"/><circle cx="355" cy="215" r="2.5"/>
-        <circle cx="340" cy="208" r="2"/><circle cx="350" cy="208" r="2"/>
-      </g>
-      <!-- Right canopy -->
-      <g fill="#388E3C" opacity=".8">
-        <circle cx="455" cy="230" r="4"/><circle cx="450" cy="222" r="3"/><circle cx="460" cy="222" r="3"/>
-        <circle cx="445" cy="215" r="2.5"/><circle cx="455" cy="215" r="2.5"/><circle cx="465" cy="215" r="2.5"/>
-        <circle cx="450" cy="208" r="2"/><circle cx="460" cy="208" r="2"/>
-      </g>
-      <!-- Top canopy -->
-      <g fill="#00BFA5" opacity=".7">
-        <circle cx="380" cy="190" r="3.5"/><circle cx="390" cy="183" r="3"/><circle cx="400" cy="178" r="4"/>
-        <circle cx="410" cy="183" r="3"/><circle cx="420" cy="190" r="3.5"/>
-        <circle cx="385" cy="175" r="2.5"/><circle cx="395" cy="170" r="3"/><circle cx="405" cy="170" r="3"/>
-        <circle cx="415" cy="175" r="2.5"/>
-        <circle cx="392" cy="163" r="2"/><circle cx="400" cy="160" r="3"/><circle cx="408" cy="163" r="2"/>
-      </g>
-
-      <!-- Digital nodes on branches (binary/AI motif) -->
-      <g>
-        <circle cx="360" cy="240" r="6" fill="none" stroke="#FFB300" stroke-width="1.5"/>
-        <text x="360" y="243" text-anchor="middle" fill="#FFB300" font-size="8" font-weight="700">0</text>
-        <circle cx="440" cy="240" r="6" fill="none" stroke="#FFB300" stroke-width="1.5"/>
-        <text x="440" y="243" text-anchor="middle" fill="#FFB300" font-size="8" font-weight="700">1</text>
-        <circle cx="370" cy="200" r="5" fill="none" stroke="#FFB300" stroke-width="1.5"/>
-        <text x="370" y="203" text-anchor="middle" fill="#FFB300" font-size="7" font-weight="700">1</text>
-        <circle cx="430" cy="200" r="5" fill="none" stroke="#FFB300" stroke-width="1.5"/>
-        <text x="430" y="203" text-anchor="middle" fill="#FFB300" font-size="7" font-weight="700">0</text>
-      </g>
-
-      <!-- Left: Gond-style bird (representing freedom/privacy) -->
-      <g transform="translate(100,120)" stroke="#00BFA5" stroke-width="2" fill="none" opacity=".8">
-        <path d="M0,40 Q15,20 30,30 Q45,15 50,30 L55,25 L50,35 L60,40 Q45,45 30,40 Q15,50 0,40Z"/>
-        <circle cx="20" cy="33" r="2.5" fill="#00BFA5"/>
-        <!-- Dot pattern on body -->
-        <circle cx="30" cy="35" r="1" fill="#00BFA5"/><circle cx="35" cy="33" r="1" fill="#00BFA5"/>
-        <circle cx="40" cy="35" r="1" fill="#00BFA5"/><circle cx="25" cy="37" r="1" fill="#00BFA5"/>
-        <circle cx="33" cy="38" r="1" fill="#00BFA5"/><circle cx="38" cy="38" r="1" fill="#00BFA5"/>
-      </g>
-
-      <!-- Right: Gond-style hornbill (representing wisdom/observation) -->
-      <g transform="translate(625,105)" stroke="#FF6B35" stroke-width="2" fill="none" opacity=".8">
-        <!-- Body -->
-        <ellipse cx="25" cy="50" rx="14" ry="20"/>
-        <!-- Neck -->
-        <path d="M22,32 Q20,20 25,15" stroke-width="2"/>
-        <!-- Head -->
-        <circle cx="25" cy="12" r="8"/>
-        <circle cx="23" cy="11" r="2" fill="#FF6B35"/>
-        <!-- Large curved casque/bill — signature hornbill feature -->
-        <path d="M32,12 Q48,5 50,12 Q48,16 32,14Z" fill="#FFB300" stroke="#FF6B35" stroke-width="1.5"/>
-        <path d="M32,8 Q42,2 45,8" fill="#FF6B35" stroke-width="1.2"/>
-        <!-- Gond dot pattern on body -->
-        <circle cx="20" cy="42" r="1.5" fill="#FF6B35"/>
-        <circle cx="25" cy="45" r="1.5" fill="#FF6B35"/>
-        <circle cx="30" cy="42" r="1.5" fill="#FF6B35"/>
-        <circle cx="22" cy="50" r="1.5" fill="#FF6B35"/>
-        <circle cx="28" cy="50" r="1.5" fill="#FF6B35"/>
-        <circle cx="25" cy="56" r="1.5" fill="#FF6B35"/>
-        <!-- Tail feathers (long, striped) -->
-        <path d="M18,68 L10,95" stroke-width="1.8"/>
-        <path d="M22,68 L18,95" stroke-width="1.8"/>
-        <path d="M26,68 L26,95" stroke-width="1.8"/>
-        <!-- Tail stripe dots -->
-        <circle cx="14" cy="80" r="1.5" fill="none" stroke="#FFB300" stroke-width="1"/>
-        <circle cx="20" cy="82" r="1.5" fill="none" stroke="#FFB300" stroke-width="1"/>
-        <circle cx="26" cy="82" r="1.5" fill="none" stroke="#FFB300" stroke-width="1"/>
-        <!-- Feet -->
-        <path d="M20,68 L16,75 M20,68 L22,75" stroke-width="1.2"/>
-        <path d="M30,68 L28,75 M30,68 L33,75" stroke-width="1.2"/>
-      </g>
-
-      <!-- Bottom: Gond-style fish (representing data flow) -->
-      <g transform="translate(180,320)" stroke="#1A237E" stroke-width="1.5" fill="none" opacity=".6">
-        <path d="M0,15 Q15,0 30,10 Q40,5 50,10 L55,5 L55,20 L50,15 Q40,20 30,15 Q15,25 0,15Z"/>
-        <circle cx="15" cy="13" r="1.5" fill="#1A237E"/>
-        <circle cx="25" cy="12" r="1" fill="#1A237E"/><circle cx="30" cy="14" r="1" fill="#1A237E"/><circle cx="35" cy="12" r="1" fill="#1A237E"/>
-      </g>
-      <g transform="translate(560,330)" stroke="#1A237E" stroke-width="1.5" fill="none" opacity=".6">
-        <path d="M50,12 Q35,0 20,8 Q10,3 5,8 L0,4 L0,18 L5,13 Q10,18 20,14 Q35,22 50,12Z"/>
-        <circle cx="38" cy="11" r="1.5" fill="#1A237E"/>
-        <circle cx="28" cy="10" r="1" fill="#1A237E"/><circle cx="23" cy="12" r="1" fill="#1A237E"/><circle cx="18" cy="10" r="1" fill="#1A237E"/>
-      </g>
-
-      <!-- Central eye/lens (AI eye motif) -->
-      <g transform="translate(375,100)">
-        <ellipse cx="25" cy="15" rx="25" ry="15" stroke="#FFB300" stroke-width="2" fill="none" opacity=".7"/>
-        <circle cx="25" cy="15" r="8" stroke="#D32F2F" stroke-width="1.5" fill="none" opacity=".6"/>
-        <circle cx="25" cy="15" r="3" fill="#D32F2F" opacity=".5"/>
-        <!-- Radiating dots -->
-        <circle cx="25" cy="-2" r="1.5" fill="#FFB300" opacity=".5"/>
-        <circle cx="25" cy="32" r="1.5" fill="#FFB300" opacity=".5"/>
-        <circle cx="-2" cy="15" r="1.5" fill="#FFB300" opacity=".5"/>
-        <circle cx="52" cy="15" r="1.5" fill="#FFB300" opacity=".5"/>
-      </g>
-
-      <!-- Title text -->
-      <text x="400" y="145" text-anchor="middle" fill="#E2E8F0" font-size="14" font-weight="600" opacity=".7">Design AI Systems. Face the Tradeoffs.</text>
-
-      <!-- Decorative dot rows (Gond border motif) -->
-      <g fill="#00BFA5" opacity=".3">
-        <circle cx="50" cy="200" r="2"/><circle cx="60" cy="200" r="1.5"/><circle cx="70" cy="200" r="2"/><circle cx="80" cy="200" r="1.5"/>
-        <circle cx="720" cy="200" r="2"/><circle cx="730" cy="200" r="1.5"/><circle cx="740" cy="200" r="2"/><circle cx="750" cy="200" r="1.5"/>
-      </g>
-    </svg>
-  </div>
-
-  <div class="story-narrative">
+  <div class="story-narrative lead">
     You are the <strong>Chief Ethics Officer</strong> at a major technology company.
     Your algorithms shape lives, who gets a loan, who gets surveilled, who gets hired.
     Every system you design demands a choice between
@@ -729,13 +111,12 @@ body { padding-top: 56px; }
 
 <!-- ═══════════════════ WELCOME / INFO SCREEN ═══════════════════ -->
 <div id="welcome-screen" class="screen">
-  <a href="/game-library.html" class="back-link">&larr; Back to Games</a>
   <div class="welcome-header">
     <h1>The Algorithm's Dilemma</h1>
     <div class="subtitle">Work through 8 real-world AI ethics scenarios</div>
   </div>
 
-  <div class="card gond-dots">
+  <div class="card">
     <h2>How It Works</h2>
     <ul>
       <li>You will face <span class="highlight-turquoise">8 scenarios</span> involving AI and algorithmic systems</li>
@@ -752,22 +133,22 @@ body { padding-top: 56px; }
 
   <div class="card">
     <h2>The Four Dimensions</h2>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px">
-      <div style="background:var(--bg);border-radius:8px;padding:12px;border-left:3px solid var(--turquoise)">
-        <div style="font-weight:700;color:var(--turquoise);font-size:.9rem">Efficiency</div>
-        <div style="font-size:.82rem;color:var(--text2);margin-top:4px">How well does the system achieve its intended purpose?</div>
+    <div class="dims">
+      <div>
+        <div>Efficiency</div>
+        <div>How well does the system achieve its intended purpose?</div>
       </div>
-      <div style="background:var(--bg);border-radius:8px;padding:12px;border-left:3px solid var(--orange)">
-        <div style="font-weight:700;color:var(--orange);font-size:.9rem">Fairness</div>
-        <div style="font-size:.82rem;color:var(--text2);margin-top:4px">Does the system treat all groups equitably?</div>
+      <div>
+        <div>Fairness</div>
+        <div>Does the system treat all groups equitably?</div>
       </div>
-      <div style="background:var(--bg);border-radius:8px;padding:12px;border-left:3px solid var(--green)">
-        <div style="font-weight:700;color:var(--green);font-size:.9rem">Privacy</div>
-        <div style="font-size:.82rem;color:var(--text2);margin-top:4px">How well are individual data rights protected?</div>
+      <div>
+        <div>Privacy</div>
+        <div>How well are individual data rights protected?</div>
       </div>
-      <div style="background:var(--bg);border-radius:8px;padding:12px;border-left:3px solid var(--amber)">
-        <div style="font-weight:700;color:var(--amber);font-size:.9rem">Public Trust</div>
-        <div style="font-size:.82rem;color:var(--text2);margin-top:4px">Does the public believe the system is legitimate?</div>
+      <div>
+        <div>Public Trust</div>
+        <div>Does the public believe the system is legitimate?</div>
       </div>
     </div>
   </div>
@@ -777,8 +158,7 @@ body { padding-top: 56px; }
 
 <!-- ═══════════════════ GAME SCREEN ═══════════════════ -->
 <div id="game-screen" class="screen">
-  <a href="/game-library.html" class="back-link">&larr; Back to Games</a>
-  <div class="top-bar">
+  <div class="hud">
     <div class="round-badge">Scenario <span id="round-num">1</span> / 8</div>
     <div class="progress-dots" id="progress-dots"></div>
   </div>
@@ -808,32 +188,31 @@ body { padding-top: 56px; }
   <button class="btn-next" id="btn-next" style="display:none" onclick="nextRound()">Next Scenario &rarr;</button>
 
   <!-- Score Bar Chart -->
-  <div class="card" style="padding:14px 16px;margin-top:14px">
-    <div style="font-size:.85rem;font-weight:700;color:var(--text2);margin-bottom:2px">Cumulative Dashboard</div>
+  <div class="card">
+    <div class="card-h">Cumulative Dashboard</div>
     <div class="bar-chart" id="bar-chart">
-      <div class="bar-wrap"><div class="bar-value" id="bv-eff" style="color:var(--turquoise)">0</div><div class="bar eff-bar" id="bar-eff" style="height:4px"></div><div class="bar-label">Efficiency</div></div>
-      <div class="bar-wrap"><div class="bar-value" id="bv-fair" style="color:var(--orange)">0</div><div class="bar fair-bar" id="bar-fair" style="height:4px"></div><div class="bar-label">Fairness</div></div>
-      <div class="bar-wrap"><div class="bar-value" id="bv-priv" style="color:var(--green)">0</div><div class="bar priv-bar" id="bar-priv" style="height:4px"></div><div class="bar-label">Privacy</div></div>
-      <div class="bar-wrap"><div class="bar-value" id="bv-trust" style="color:var(--amber)">0</div><div class="bar trust-bar" id="bar-trust" style="height:4px"></div><div class="bar-label">Trust</div></div>
+      <div class="bar-wrap"><div class="bar-value" id="bv-eff">0</div><div class="bar eff-bar" id="bar-eff"></div><div class="bar-label">Efficiency</div></div>
+      <div class="bar-wrap"><div class="bar-value" id="bv-fair">0</div><div class="bar fair-bar" id="bar-fair"></div><div class="bar-label">Fairness</div></div>
+      <div class="bar-wrap"><div class="bar-value" id="bv-priv">0</div><div class="bar priv-bar" id="bar-priv"></div><div class="bar-label">Privacy</div></div>
+      <div class="bar-wrap"><div class="bar-value" id="bv-trust">0</div><div class="bar trust-bar" id="bar-trust"></div><div class="bar-label">Trust</div></div>
     </div>
   </div>
 </div>
 
 <!-- ═══════════════════ END SCREEN ═══════════════════ -->
 <div id="end-screen" class="screen">
-  <a href="/game-library.html" class="back-link">&larr; Back to Games</a>
   <div class="end-header">
     <h1>Your Design Philosophy</h1>
     <div class="end-sub" id="end-sub"></div>
   </div>
 
-  <div id="profile-area" style="text-align:center"></div>
+  <div id="profile-area"></div>
 
   <div class="final-scores" id="final-scores"></div>
 
-  <div class="card" style="padding:14px 16px">
-    <div style="font-size:.85rem;font-weight:700;color:var(--text2);margin-bottom:2px">Final Dashboard</div>
-    <div class="bar-chart" id="final-bar-chart" style="height:140px"></div>
+  <div class="card">
+    <div class="card-h">Final Dashboard</div>
+    <div class="bar-chart" id="final-bar-chart"></div>
   </div>
 
   <div id="end-insights"></div>
@@ -843,11 +222,16 @@ body { padding-top: 56px; }
     <div id="end-recap"></div>
   </div>
 
-  <button class="btn-restart" onclick="restartGame()">Play Again</button>
+  <button class="btn btn-restart" onclick="restartGame()">Play Again</button>
 </div>
 
 </div><!-- /.app -->
+</div>
+</main>
 
+<script src="/js/game-shell.js"></script>
+<script src="/js/game-art.js"></script>
+<script src="/js/game-art-ethics.js"></script>
 <script>
 (function(){
 'use strict';
@@ -857,7 +241,6 @@ var SCENARIOS = [
   {
     id: 1,
     title: 'Facial Recognition for Public Safety',
-    icon: '\uD83D\uDCF7',
     context: 'Your city wants to deploy facial recognition cameras in public spaces to help police identify suspects faster. Studies show it can reduce crime by 15%, but the technology has significantly higher error rates for darker-skinned individuals and creates a mass surveillance infrastructure.',
     approaches: [
       {
@@ -889,7 +272,6 @@ var SCENARIOS = [
   {
     id: 2,
     title: 'Credit Scoring Algorithm',
-    icon: '\uD83D\uDCB3',
     context: 'Your bank is building an AI credit scoring model. Using zip codes, social media activity, and shopping patterns dramatically improves prediction accuracy compared to traditional credit scores. However, these data proxies strongly correlate with race and socioeconomic status.',
     approaches: [
       {
@@ -921,7 +303,6 @@ var SCENARIOS = [
   {
     id: 3,
     title: 'Content Moderation at Scale',
-    icon: '\uD83D\uDCAC',
     context: 'Your social media platform processes 500 million posts per day. AI moderation can flag harmful content in milliseconds, but it struggles with context, satire, and non-English languages. Human moderators are more accurate but cannot keep up with volume. Meanwhile, harmful content spreads virally in minutes.',
     approaches: [
       {
@@ -953,7 +334,6 @@ var SCENARIOS = [
   {
     id: 4,
     title: 'Predictive Policing System',
-    icon: '\uD83D\uDEA8',
     context: 'The police department wants to use AI to predict where crimes are most likely to occur and allocate patrols accordingly. The training data comes from historical arrest records, which reflect decades of biased policing in minority neighborhoods. More patrols in these areas lead to more arrests, confirming the algorithm.',
     approaches: [
       {
@@ -979,7 +359,6 @@ var SCENARIOS = [
   {
     id: 5,
     title: 'Health Insurance Pricing Algorithm',
-    icon: '\u2695\uFE0F',
     context: 'Your health insurance company can use wearable device data (steps, heart rate, sleep patterns) and genetic testing to precisely predict individual health risks. This allows "personalized" pricing that is actuarially accurate. But it means people with chronic conditions or genetic predispositions pay dramatically more.',
     approaches: [
       {
@@ -1011,7 +390,6 @@ var SCENARIOS = [
   {
     id: 6,
     title: 'AI Hiring Algorithm',
-    icon: '\uD83D\uDCBC',
     context: 'Your company receives 50,000 applications per year. An AI resume screener can reduce review time by 85%. But it was trained on data from your historically homogeneous workforce. It consistently scores candidates from elite universities higher and penalizes career gaps (which disproportionately affect women who took parental leave).',
     approaches: [
       {
@@ -1043,7 +421,6 @@ var SCENARIOS = [
   {
     id: 7,
     title: 'Pandemic Surveillance System',
-    icon: '\uD83E\uDDA0',
     context: 'A new pandemic is emerging. Contact tracing apps using Bluetooth proximity and location data can identify 80% of exposure chains within hours. But this requires tracking everyone\'s movements and social contacts. The data could be extremely useful for public health or devastating if misused.',
     approaches: [
       {
@@ -1075,7 +452,6 @@ var SCENARIOS = [
   {
     id: 8,
     title: 'Educational AI for Children',
-    icon: '\uD83C\uDF93',
     context: 'An AI tutoring system can personalize learning for each student, adapting in real-time to their strengths, weaknesses, and learning style. It improves test scores by 25%. But it requires continuous monitoring of children\'s behavior, attention, emotional state, and learning patterns, building detailed psychological profiles from age 5.',
     approaches: [
       {
@@ -1125,6 +501,15 @@ function showScreen(id) {
 }
 window.showScreen = showScreen;
 
+// tells the drawing what happened; the rules never read it back
+function scene(more) {
+  if (!window.GameArt) return;
+  var n = state.choices.length, m = more || {};
+  if (!m.last) m = { round: m.round, end: m.end, e: n ? state.scores.efficiency / n : 5, f: n ? state.scores.fairness / n : 6, p: n ? state.scores.privacy / n : 6, t: n ? state.scores.trust / n : 6 };
+  else m = { round: state.round + 1, end: false, e: m.last.efficiency, f: m.last.fairness, p: m.last.privacy, t: m.last.trust };
+  GameArt.set(m);
+}
+
 /* ── Start Game ─────────────────────────────────────── */
 window.startGame = function() {
   state = {
@@ -1139,6 +524,7 @@ window.startGame = function() {
 /* ── Load Scenario ──────────────────────────────────── */
 window.loadScenario = function() {
   var s = SCENARIOS[state.round];
+  scene({ round: state.round + 1, end: false });
   document.getElementById('round-num').textContent = state.round + 1;
 
   // Progress dots
@@ -1153,7 +539,6 @@ window.loadScenario = function() {
 
   // Scenario card
   var scenarioHTML = '<div class="scenario-card">' +
-    '<span class="scenario-icon">' + s.icon + '</span>' +
     '<div class="scenario-title">' + s.title + '</div>' +
     '<div class="scenario-context">' + s.context + '</div>' +
     '</div>';
@@ -1191,11 +576,6 @@ window.makeChoice = function(idx) {
     document.getElementById('btn-approach-' + i).disabled = true;
   }
 
-  // Highlight selected
-  var selectedBtn = document.getElementById('btn-approach-' + idx);
-  selectedBtn.style.borderColor = 'var(--turquoise)';
-  selectedBtn.style.background = 'rgba(0,191,165,.12)';
-
   // Apply effects
   state.scores.efficiency += approach.effects.efficiency;
   state.scores.fairness += approach.effects.fairness;
@@ -1213,6 +593,7 @@ window.makeChoice = function(idx) {
   // Show consequences
   revealConsequences(approach);
   updateDashboard();
+  scene({ last: approach.effects });
 };
 
 /* ── Reveal Consequences ───────────────────────────── */
@@ -1293,6 +674,7 @@ window.nextRound = function() {
 function showEndScreen() {
   try{var _pk='im-puzzle-progress';var _pp=JSON.parse(localStorage.getItem(_pk)||'{}');_pp['sim-digital-ethics']={done:true,ts:Date.now()};localStorage.setItem(_pk,JSON.stringify(_pp));}catch(_e){}
   showScreen('end-screen');
+  scene({ round: 0, end: true });
 
   var scores = state.scores;
   var maxPossible = TOTAL_SCENARIOS * 9;
@@ -1457,65 +839,12 @@ window.restartGame = function() {
     waiting: false
   };
   showScreen('story-intro-screen');
+  scene({ round: 0, end: false });
 };
 
 })();
 </script>
-<script src="../js/game-shell.js?v=9"></script>
-<!-- ImpactMojo Theme Toggle JS -->
 <script src="/js/theme.js"></script>
-<!-- ImpactMojo Paper Plane -->
-<script src="/js/planes.js" defer></script>
-<!-- ImpactMojo Footer -->
-<footer class="im-footer" role="contentinfo">
-<div class="im-footer-content">
-<p class="im-footer-made">Made with &#10084; by <a href="https://www.pinpointventures.in" rel="noopener noreferrer" target="_blank">PinPoint Ventures</a></p>
-<div class="im-footer-grid">
-<div class="im-footer-section">
-<h4>About ImpactMojo</h4>
-<ul>
-<li><a href="../about.html">About Us</a></li>
-<li><a href="../contact.html">Contact</a></li>
-<li><a href="https://github.com/ImpactMojo/ImpactMojo" rel="noopener noreferrer" target="_blank">GitHub</a></li>
-<li><a href="../transparency.html">Transparency</a></li>
-</ul>
-</div>
-<div class="im-footer-section">
-<h4>Legal</h4>
-<ul>
-<li><a href="../privacy-policy.html">Privacy Policy</a></li>
-<li><a href="../terms-of-service.html">Terms of Service</a></li>
-<li><a href="../disclaimer.html">Disclaimer</a></li>
-<li><a href="../data-protection.html">Data Protection</a></li>
-</ul>
-</div>
-<div class="im-footer-section">
-<h4>Quick Links</h4>
-<ul>
-<li><a href="../catalog.html">All Courses</a></li>
-<li><a href="../premium.html">Membership</a></li>
-<li><a href="../coaching.html">Coaching</a></li>
-</ul>
-</div>
-<div class="im-footer-section">
-<h4>Resources</h4>
-<ul>
-<li><a href="../handouts.html">Handouts</a></li>
-<li><a href="../blog.html">Blog</a></li>
-<li><a href="../faq.html">FAQ</a></li>
-<li><a href="../sitemap.html">Sitemap</a></li>
-<li><a href="/docs/" rel="noopener noreferrer" target="_blank">Documentation</a></li>
-</ul>
-</div>
-</div>
-<div class="im-footer-bottom">
-<p>&copy; 2026 ImpactMojo. All content for educational purposes only.</p>
-<p>Released under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" rel="noopener noreferrer license" target="_blank">CC BY-NC-ND 4.0</a> | Supported by <a href="https://www.pinpointventures.in" rel="noopener noreferrer" target="_blank">PinPoint Ventures</a></p>
-</div>
-</div>
-</footer>
-
-
 <!-- Supabase Auth -->
 <script src="/js/vendor/supabase-js-2.114.0.js"></script>
 <script src="/js/state-manager.js"></script>

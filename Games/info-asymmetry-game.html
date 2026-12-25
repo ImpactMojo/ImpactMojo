@@ -21,633 +21,6 @@
 <meta name="twitter:description" content="Buy used cars you cannot inspect in Akerlof's market for lemons: learn how information asymmetry breaks trust and drives good products from the market.">
 <meta name="twitter:image" content="https://www.impactmojo.in/assets/og/games-info-asymmetry-game-3c5b1a2c.jpg">
 <!-- share:end -->
-<style>
-/* ── Reset & Base ─────────────────────────────────────────────── */
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-:root {
-  --bg: #0F172A; --bg2: #1E293B; --bg3: #334155;
-  --teal: #14B8A6; --teal-dim: #0D9488; --teal-glow: rgba(20,184,166,.25);
-  --amber: #F59E0B; --amber-dim: #F59E0B; --amber-glow: rgba(245,158,11,.25);
-  --red: #EF4444; --red-dim: #EF4444; --red-glow: rgba(239,68,68,.25);
-  --green: #22C55E; --green-glow: rgba(34,197,94,.25);
-  --text: #E2E8F0; --text-dim: #94A3B8; --text-bright: #F8FAFC;
-  --font: 'Inter', system-ui, sans-serif;
-  --mono: 'JetBrains Mono', monospace;
-  --radius: 12px; --radius-sm: 8px;
-}
-html { font-size: 16px; }
-body {
-  font-family: var(--font); background: var(--bg); color: var(--text);
-  min-height: 100vh; line-height: 1.6; overflow-x: hidden;
-}
-button {
-  font-family: var(--font); cursor: pointer; border: none;
-  transition: all .2s ease;
-}
-button:active { transform: scale(.97); }
-h1, h2, h3, h4 { font-family: 'Inter', sans-serif; }
-
-/* ── Utility ──────────────────────────────────────────────────── */
-.hidden { display: none !important; }
-.fade-in { animation: fadeIn .5s ease both; }
-.slide-up { animation: slideUp .5s ease both; }
-@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-@keyframes slideUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
-@keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
-@keyframes shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
-}
-@keyframes popIn { 0% { transform: scale(0); opacity:0; } 60% { transform: scale(1.15); } 100% { transform: scale(1); opacity:1; } }
-@keyframes shake { 0%,100%{transform:translateX(0);} 20%{transform:translateX(-6px);} 40%{transform:translateX(6px);} 60%{transform:translateX(-4px);} 80%{transform:translateX(4px);} }
-
-/* ── Screens ──────────────────────────────────────────────────── */
-.screen {
-  max-width: 960px; margin: 0 auto; padding: 24px 16px;
-  min-height: 100vh; display: flex; flex-direction: column;
-}
-
-/* ── Welcome Screen ───────────────────────────────────────────── */
-#welcome { justify-content: center; align-items: center; text-align: center; }
-.welcome-icon {
-  font-size: 64px; margin-bottom: 16px;
-  animation: pulse 2s ease infinite;
-}
-#welcome h1 {
-  font-size: 2.2rem; font-weight: 800; color: var(--text-bright);
-  margin-bottom: 8px; letter-spacing: -.02em;
-}
-#welcome .subtitle {
-  font-size: 1.1rem; color: var(--im-ink-warn, #92400E); font-weight: 600; margin-bottom: 24px;
-}
-.lemon-card {
-  background: var(--bg2); border: 1px solid var(--bg3); border-radius: var(--radius);
-  padding: 24px; max-width: 600px; text-align: left; margin-bottom: 32px;
-}
-.lemon-card h3 { color: var(--im-ink-warn, #92400E); margin-bottom: 8px; font-size: 1rem; }
-.lemon-card p { color: var(--text-dim); font-size: .92rem; margin-bottom: 12px; }
-.lemon-card .highlight {
-  background: var(--amber-glow); border-left: 3px solid var(--amber);
-  padding: 10px 14px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  color: var(--text); font-size: .88rem; margin-top: 8px;
-}
-
-/* Agent intro cards */
-.agent-intros {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
-  max-width: 640px; margin: 0 auto 32px;
-}
-.agent-intro {
-  background: var(--bg2); border-radius: var(--radius-sm); padding: 16px;
-  border: 1px solid var(--bg3); text-align: center;
-}
-.agent-intro .avatar { font-size: 36px; margin-bottom: 6px; }
-.agent-intro .aname { font-weight: 700; font-size: .95rem; color: var(--text-bright); }
-.agent-intro .arole { font-size: .78rem; color: var(--text-dim); margin-top: 2px; }
-.agent-intro.honest { border-color: var(--teal-dim); }
-.agent-intro.lemon { border-color: var(--amber-dim); }
-.agent-intro.buyer { border-color: var(--bg3); }
-
-.btn-primary {
-  background: linear-gradient(135deg, var(--teal), var(--teal-dim));
-  color: #fff; font-weight: 700; font-size: 1.05rem;
-  padding: 14px 40px; border-radius: 50px;
-  box-shadow: 0 4px 20px var(--teal-glow);
-}
-.btn-primary:hover { box-shadow: 0 6px 28px var(--teal-glow); transform: translateY(-1px); }
-
-.btn-secondary {
-  background: var(--bg3); color: var(--text); font-weight: 600;
-  padding: 10px 24px; border-radius: 50px; font-size: .9rem;
-}
-.btn-secondary:hover { background: #475569; }
-
-/* ── Top Bar ──────────────────────────────────────────────────── */
-.top-bar {
-  display: flex; justify-content: space-between; align-items: center;
-  background: var(--bg2); border-radius: var(--radius); padding: 14px 20px;
-  margin-bottom: 20px; border: 1px solid var(--bg3); flex-wrap: wrap; gap: 8px;
-}
-.top-bar .stat {
-  display: flex; align-items: center; gap: 6px; font-size: .9rem;
-}
-.stat .label { color: var(--text-dim); }
-.stat .value { font-weight: 700; color: var(--text-bright); font-family: var(--mono); }
-.stat .value.tokens { color: var(--teal); }
-.stat .value.round { color: var(--im-ink-warn, #92400E); }
-.stat .value.lemon { color: var(--im-ink-bad, #991B1B); }
-
-/* ── Market Insight Banner ────────────────────────────────────── */
-.insight-banner {
-  background: var(--amber-glow); border: 1px solid var(--amber-dim);
-  border-radius: var(--radius-sm); padding: 12px 16px; margin-bottom: 18px;
-  font-size: .88rem; color: var(--im-ink-warn, #92400E); display: flex; align-items: flex-start; gap: 10px;
-}
-.insight-banner .icon { font-size: 1.3rem; flex-shrink: 0; }
-
-/* ── Seller Cards ─────────────────────────────────────────────── */
-.sellers-grid {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
-  margin-bottom: 20px;
-}
-.seller-card {
-  background: var(--bg2); border: 2px solid var(--bg3); border-radius: var(--radius);
-  padding: 20px; position: relative; transition: all .25s ease;
-}
-.seller-card:hover { border-color: #475569; }
-.seller-card.selected { border-color: var(--teal); box-shadow: 0 0 20px var(--teal-glow); }
-.seller-card.revealed-honest { border-color: var(--im-ink-good, #047857); box-shadow: 0 0 20px var(--green-glow); }
-.seller-card.revealed-lemon { border-color: var(--im-ink-bad, #991B1B); box-shadow: 0 0 20px var(--red-glow); }
-
-.seller-header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
-.seller-avatar { font-size: 32px; }
-.seller-info { flex: 1; }
-.seller-name { font-weight: 700; font-size: 1.05rem; color: var(--text-bright); }
-.seller-role { font-size: .78rem; color: var(--text-dim); }
-.seller-rep {
-  font-size: .72rem; font-weight: 600; padding: 3px 8px;
-  border-radius: 50px; background: var(--bg3); color: var(--text-dim);
-}
-.seller-rep.good { background: var(--green-glow); color: var(--im-ink-good, #047857); }
-.seller-rep.bad { background: var(--red-glow); color: var(--im-ink-bad, #991B1B); }
-.seller-rep.neutral { background: var(--amber-glow); color: var(--im-ink-warn, #92400E); }
-
-.quality-section { margin-bottom: 14px; }
-.quality-label { font-size: .78rem; color: var(--text-dim); margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
-.stars { font-size: 1.1rem; letter-spacing: 2px; line-height: 1; }
-.stars.claimed { color: var(--im-ink-warn, #92400E); }
-.stars.true-quality { font-size: 1.2rem; }
-.stars.true-quality.honest { color: var(--im-ink-good, #047857); }
-.stars.true-quality.inflated { color: var(--im-ink-bad, #991B1B); }
-
-.price-range {
-  font-size: .85rem; color: var(--text-dim); margin-bottom: 14px;
-  padding: 8px 12px; background: var(--bg); border-radius: var(--radius-sm);
-}
-.price-range span { color: var(--text-bright); font-weight: 600; font-family: var(--mono); }
-
-.seller-pitch {
-  font-size: .82rem; color: var(--text-dim); font-style: italic;
-  margin-bottom: 14px; min-height: 40px;
-  padding: 8px 12px; background: rgba(255,255,255,.03); border-radius: var(--radius-sm);
-}
-
-.seller-actions { display: flex; gap: 8px; }
-.btn-verify {
-  flex: 1; padding: 10px; border-radius: var(--radius-sm);
-  background: rgba(20,184,166,.18); color: var(--teal); font-weight: 600;
-  font-size: .82rem; border: 1px solid var(--teal-dim);
-}
-.btn-verify:hover { background: rgba(20,184,166,.2); }
-.btn-verify:disabled { opacity: .4; cursor: not-allowed; }
-.btn-verify .cost { font-size: .72rem; opacity: .7; }
-
-.btn-select {
-  flex: 1; padding: 10px; border-radius: var(--radius-sm);
-  background: var(--teal); color: #fff; font-weight: 700; font-size: .88rem;
-}
-.btn-select:hover { background: var(--teal-dim); }
-.btn-select:disabled { opacity: .4; cursor: not-allowed; }
-
-.verified-badge {
-  position: absolute; top: 12px; right: 12px;
-  background: #0E8174; color: #fff; font-size: .7rem; font-weight: 700;
-  padding: 3px 8px; border-radius: 50px;
-  animation: popIn .3s ease both;
-}
-
-/* True quality reveal */
-.true-reveal {
-  margin-top: 12px; padding: 10px 14px; border-radius: var(--radius-sm);
-  animation: slideUp .4s ease both;
-}
-.true-reveal.good { background: var(--green-glow); border: 1px solid rgba(34,197,94,.3); }
-.true-reveal.bad { background: var(--red-glow); border: 1px solid rgba(239,68,68,.3); }
-.true-reveal .reveal-label { font-size: .75rem; font-weight: 600; margin-bottom: 2px; }
-.true-reveal.good .reveal-label { color: var(--im-ink-good, #047857); }
-.true-reveal.bad .reveal-label { color: var(--im-ink-bad, #991B1B); }
-
-/* ── Purchase Panel ───────────────────────────────────────────── */
-.purchase-panel {
-  background: var(--bg2); border: 1px solid var(--bg3); border-radius: var(--radius);
-  padding: 20px; margin-bottom: 20px;
-}
-.purchase-panel h3 { font-size: 1rem; color: var(--text-bright); margin-bottom: 14px; }
-.price-input-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-.price-slider-wrap { flex: 1; min-width: 200px; }
-.price-slider-wrap label { font-size: .82rem; color: var(--text-dim); display: block; margin-bottom: 6px; }
-.price-slider {
-  width: 100%; -webkit-appearance: none; appearance: none;
-  height: 6px; border-radius: 3px; background: var(--bg3); outline: none;
-}
-.price-slider::-webkit-slider-thumb {
-  -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%;
-  background: var(--teal); cursor: pointer; box-shadow: 0 2px 8px var(--teal-glow);
-}
-.price-slider::-moz-range-thumb {
-  width: 22px; height: 22px; border-radius: 50%;
-  background: var(--teal); cursor: pointer; border: none;
-}
-.price-display {
-  font-size: 1.8rem; font-weight: 800; color: var(--teal);
-  font-family: var(--mono); min-width: 80px; text-align: center;
-}
-.price-display span { font-size: .7rem; color: var(--text-dim); font-weight: 400; display: block; }
-.btn-buy {
-  padding: 14px 32px; border-radius: var(--radius-sm);
-  background: linear-gradient(135deg, var(--teal), var(--teal-dim));
-  color: #fff; font-weight: 700; font-size: 1rem;
-  box-shadow: 0 4px 16px var(--teal-glow);
-}
-.btn-buy:hover { box-shadow: 0 6px 24px var(--teal-glow); }
-.btn-buy:disabled { opacity: .4; cursor: not-allowed; }
-
-/* ── Result Banner ────────────────────────────────────────────── */
-.result-banner {
-  padding: 20px; border-radius: var(--radius); margin-bottom: 20px;
-  text-align: center; animation: slideUp .4s ease both;
-}
-.result-banner.profit { background: var(--green-glow); border: 1px solid rgba(34,197,94,.3); }
-.result-banner.loss { background: var(--red-glow); border: 1px solid rgba(239,68,68,.3); }
-.result-banner .result-amount {
-  font-size: 2rem; font-weight: 800; font-family: var(--mono);
-}
-.result-banner.profit .result-amount { color: var(--im-ink-good, #047857); }
-.result-banner.loss .result-amount { color: var(--im-ink-bad, #991B1B); }
-.result-banner .result-detail { font-size: .88rem; color: var(--text-dim); margin-top: 4px; }
-
-.btn-next {
-  display: block; margin: 0 auto; padding: 12px 36px;
-  border-radius: 50px; background: var(--amber); color: #000;
-  font-weight: 700; font-size: .95rem;
-}
-.btn-next:hover { background: var(--amber-dim); }
-
-/* ── Aisha Insight ────────────────────────────────────────────── */
-.aisha-panel {
-  background: var(--bg2); border: 1px solid var(--bg3); border-radius: var(--radius);
-  padding: 16px; margin-bottom: 20px; display: flex; align-items: flex-start; gap: 12px;
-}
-.aisha-panel .avatar { font-size: 28px; flex-shrink: 0; }
-.aisha-panel .content { flex: 1; }
-.aisha-panel .aname { font-weight: 700; color: var(--text-bright); font-size: .88rem; }
-.aisha-panel .arole { font-size: .72rem; color: var(--text-dim); }
-.aisha-panel .text { font-size: .85rem; color: var(--text-dim); margin-top: 6px; }
-.aisha-panel .rational-price {
-  display: inline-block; margin-top: 6px; padding: 4px 10px;
-  background: #523100; border-radius: var(--radius-sm);
-  font-family: var(--mono); font-weight: 700; color: var(--teal); font-size: .85rem;
-}
-
-/* ── Market Tracker ───────────────────────────────────────────── */
-.tracker-row {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 20px;
-}
-.tracker-card {
-  background: var(--bg2); border: 1px solid var(--bg3); border-radius: var(--radius);
-  padding: 16px;
-}
-.tracker-card h4 { font-size: .82rem; color: var(--text-dim); margin-bottom: 10px; text-transform: uppercase; letter-spacing: .04em; }
-.tracker-bars { display: flex; flex-direction: column; gap: 6px; }
-.tracker-bar-row { display: flex; align-items: center; gap: 8px; font-size: .78rem; }
-.tracker-bar-row .label { width: 24px; color: var(--text-dim); text-align: center; }
-.tracker-bar-row .bar-bg {
-  flex: 1; height: 8px; background: var(--bg); border-radius: 4px; overflow: hidden;
-}
-.tracker-bar-row .bar-fill {
-  height: 100%; border-radius: 4px; transition: width .6s ease;
-}
-.tracker-bar-row .bar-fill.quality { background: var(--teal); }
-.tracker-bar-row .bar-fill.lemon { background: var(--red); }
-
-.rep-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
-.rep-row .name { font-size: .85rem; color: var(--text); width: 70px; }
-.rep-row .rep-bar-bg {
-  flex: 1; height: 10px; background: var(--bg); border-radius: 5px; overflow: hidden;
-}
-.rep-row .rep-bar-fill { height: 100%; border-radius: 5px; transition: width .5s ease; }
-.rep-row .rep-bar-fill.honest { background: var(--teal); }
-.rep-row .rep-bar-fill.dishonest { background: var(--red); }
-.rep-row .rep-bar-fill.mixed { background: var(--amber); }
-.rep-row .pct { font-size: .78rem; font-family: var(--mono); color: var(--text-dim); width: 40px; text-align: right; }
-
-/* ── End Screen ───────────────────────────────────────────────── */
-#endScreen { justify-content: center; align-items: center; text-align: center; }
-#endScreen h1 { font-size: 2rem; font-weight: 800; color: var(--text-bright); margin-bottom: 8px; }
-.final-score {
-  font-size: 3.2rem; font-weight: 800; font-family: var(--mono);
-  margin: 12px 0 24px;
-}
-.final-score.positive { color: var(--im-ink-good, #047857); }
-.final-score.negative { color: var(--im-ink-bad, #991B1B); }
-
-.final-stats {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
-  max-width: 500px; margin: 0 auto 32px;
-}
-.final-stat {
-  background: var(--bg2); border-radius: var(--radius-sm); padding: 16px;
-  border: 1px solid var(--bg3);
-}
-.final-stat .val { font-size: 1.6rem; font-weight: 800; font-family: var(--mono); }
-.final-stat .val.green { color: var(--im-ink-good, #047857); }
-.final-stat .val.red { color: var(--im-ink-bad, #991B1B); }
-.final-stat .val.amber { color: var(--im-ink-warn, #92400E); }
-.final-stat .lbl { font-size: .75rem; color: var(--text-dim); margin-top: 4px; }
-
-.lesson-card {
-  background: var(--bg2); border: 1px solid var(--bg3); border-radius: var(--radius);
-  padding: 24px; max-width: 640px; text-align: left; margin: 0 auto 24px;
-}
-.lesson-card h3 { color: var(--im-ink-warn, #92400E); font-size: 1rem; margin-bottom: 12px; }
-.lesson-card .lesson-item {
-  margin-bottom: 14px; padding-left: 16px;
-  border-left: 3px solid var(--bg3); font-size: .88rem; color: var(--text-dim);
-}
-.lesson-card .lesson-item strong { color: var(--text); display: block; margin-bottom: 2px; }
-.lesson-card .lesson-item.teal { border-color: var(--teal); }
-.lesson-card .lesson-item.amber { border-color: var(--im-ink-warn, #92400E); }
-.lesson-card .lesson-item.red { border-color: var(--im-ink-bad, #991B1B); }
-
-/* ── Story Intro Screen (Pattachitra) ─────────────────────────── */
-#storyIntro {
-  justify-content: center; align-items: center; text-align: center;
-  background: radial-gradient(ellipse at center, #1a1206 0%, #0F172A 70%);
-}
-.pattachitra-frame {
-  width: 100%; max-width: 840px; margin: 0 auto 28px; border-radius: var(--radius);
-  box-shadow: 0 8px 40px rgba(229,57,53,.18), 0 0 80px rgba(245,127,23,.08);
-  overflow: hidden; border: 3px solid #E53935;
-  background: #FFFDE7;
-}
-.pattachitra-frame svg { display: block; width: 100%; height: auto; }
-.story-narrative {
-  max-width: 640px; margin: 0 auto 28px;
-  font-size: 1.08rem; line-height: 1.75; color: #FFFDE7;
-  font-style: italic; text-shadow: 0 1px 8px rgba(0,0,0,.5);
-}
-.story-narrative em { color: #F59E0B; font-style: normal; font-weight: 700; }
-.story-title {
-  font-size: 1.8rem; font-weight: 800; color: #E53935;
-  margin-bottom: 12px; letter-spacing: .02em;
-  text-shadow: 0 2px 12px rgba(229,57,53,.3);
-  font-family: 'Inter', sans-serif;
-}
-.story-subtitle {
-  font-size: .95rem; color: #F57F17; margin-bottom: 20px; font-weight: 600;
-}
-.btn-enter-market {
-  background: linear-gradient(135deg, #E53935, #C62828);
-  color: #FFFDE7; font-weight: 700; font-size: 1.1rem;
-  padding: 16px 48px; border-radius: 50px;
-  box-shadow: 0 4px 24px rgba(229,57,53,.35);
-  border: 2px solid #F57F17;
-  letter-spacing: .02em;
-}
-.btn-enter-market:hover {
-  box-shadow: 0 6px 32px rgba(229,57,53,.5);
-  transform: translateY(-2px);
-}
-
-/* ── End Screen Story Art ─────────────────────────────────────── */
-.end-story-art {
-  width: 100%; max-width: 700px; margin: 0 auto 24px;
-  border-radius: var(--radius); overflow: hidden;
-  border: 3px solid #E53935; background: #FFFDE7;
-  box-shadow: 0 6px 30px rgba(229,57,53,.15);
-}
-.end-story-art svg { display: block; width: 100%; height: auto; }
-
-/* ── Responsive ───────────────────────────────────────────────── */
-@media (max-width: 700px) {
-  .sellers-grid { grid-template-columns: 1fr; }
-  .agent-intros { grid-template-columns: 1fr; max-width: 300px; }
-  .tracker-row { grid-template-columns: 1fr; }
-  .final-stats { grid-template-columns: 1fr; max-width: 240px; }
-  #welcome h1 { font-size: 1.6rem; }
-  .price-input-row { flex-direction: column; align-items: stretch; }
-}
-/* ── Light mode overrides ── */
-body.light-mode { --bg: #FFFBF5; --bg2: #FFFFFF; --bg3: #E7DDD0; --text: #1E293B; --text-dim: #78350F; --text-bright: #1A1207; }
-body.light-mode .top-bar { background: #FFFFFF; border-color: #E7DDD0; }
-body.light-mode .seller-card { background: #FFFFFF; border-color: #E7DDD0; }
-body.light-mode .seller-pitch { background: rgba(0,0,0,.03); }
-body.light-mode .price-range { background: #FFF8F0; }
-body.light-mode .insight-banner { background: rgba(245,158,11,.1); }
-body.light-mode .tracker-row { border-color: #E7DDD0; }
-body.light-mode .tracker-row .round-badge { background: #FFF3E6; color: #78350F; }
-body.light-mode .agent-intro { background: #FFFFFF; border-color: #E7DDD0; }
-body.light-mode .lemon-card { background: #FFFFFF; border-color: #E7DDD0; }
-body.light-mode .lemon-card p { color: #78350F; }
-body.light-mode .final-stat-card { background: #FFFFFF; border-color: #E7DDD0; }
-body.light-mode .pattachitra-frame { border-color: #E7DDD0; }
-
-/* This page declares one palette and no dark block: in dark mode the site
-   chrome paints the body #0F172A while these tokens stay. The inks above are
-   right on the light surface and about 3:1 on the dark one, so the dark theme
-   takes the brighter pair. */
-@media (prefers-color-scheme: dark){:root{--im-accent:#38BDF8;--im-secondary-accent:#A5B4FC;--im-success:#6EE7B7;--red:#FCA5A5;}}
-[data-theme="dark"],body.dark-mode,html.dark{--im-accent:#38BDF8;--im-secondary-accent:#A5B4FC;--im-success:#6EE7B7;--red:#FCA5A5;}
-
-/* Ink, not fill: the saturated token stays for backgrounds. */
-:root{--im-ink-bad:#991B1B;--im-ink-good:#047857;--im-ink-warn:#92400E;}
-@media (prefers-color-scheme: dark){:root{--im-ink-bad:#FCA5A5;--im-ink-good:#6EE7B7;--im-ink-warn:#FCD34D;}}
-[data-theme="dark"],body.dark-mode,html.dark{--im-ink-bad:#FCA5A5;--im-ink-good:#6EE7B7;--im-ink-warn:#FCD34D;}
-</style>
-<style>
-/* ===== ImpactMojo Design System ===== */
-:root {
-    --im-primary-bg: #0F172A;
-    --im-secondary-bg: #1E293B;
-    --im-accent: #0369A1;
-    --im-accent-hover: #0284C7;
-    --im-secondary-accent: #4F46E5;
-    --im-success: #047857;
-    --im-text-primary: #F1F5F9;
-    --im-text-secondary: #CBD5E1;
-    --im-text-muted: #94A3B8;
-    --im-card-bg: #1E293B;
-    --im-hover-bg: #334155;
-    --im-border: #334155;
-    --im-nav-bg: rgba(15, 23, 42, 0.95);
-    --im-gradient: linear-gradient(135deg, #0EA5E9 0%, #6366F1 100%);
-}
-[data-theme="light"] {
-    --im-primary-bg: #F8FAFC;
-    --im-secondary-bg: #FFFFFF;
-    --im-accent: #0284C7;
-    --im-accent-hover: #0369A1;
-    --im-text-primary: #0F172A;
-    --im-text-secondary: #475569;
-    --im-text-muted: #94A3B8;
-    --im-card-bg: #FFFFFF;
-    --im-hover-bg: #F1F5F9;
-    --im-border: #E2E8F0;
-    --im-nav-bg: rgba(248, 250, 252, 0.95);
-}
-
-/* ImpactMojo Top Bar */
-.im-topbar {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 9999;
-    background: var(--im-nav-bg, rgba(15, 23, 42, 0.95));
-    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-    border-bottom: 1px solid var(--im-border, #334155);
-    padding: 0.5rem 1rem;
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 0.75rem; flex-wrap: wrap;
-    font-family: 'Inter', sans-serif;
-}
-.im-topbar a { text-decoration: none; }
-.im-topbar-left {
-    display: flex; align-items: center; gap: 0.75rem;
-}
-.im-topbar-home {
-    display: flex; align-items: center; gap: 0.5rem;
-    color: var(--im-text-primary, #F1F5F9);
-    font-weight: 700; font-size: 1rem;
-    background: var(--im-gradient);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    background-clip: text;
-}
-.im-topbar-home svg { width: 24px; height: 24px; flex-shrink: 0; }
-.im-topbar-right {
-    display: flex; align-items: center; gap: 0.5rem;
-}
-.im-premium-btn {
-    background: var(--im-gradient);
-    color: #fff !important;
-    padding: 0.35rem 0.85rem;
-    border-radius: 6px;
-    font-size: 0.8rem;
-    font-weight: 600;
-    display: flex; align-items: center; gap: 0.35rem;
-    transition: opacity 0.2s;
-    -webkit-text-fill-color: #fff;
-}
-.im-browse-btn { display: inline-flex; align-items: center; gap: 0.4rem; font-family: 'Inter', sans-serif; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; color: var(--im-text, #1C1917); background: var(--im-surface, #FFFFFF); border: 1.5px solid var(--im-border, #E2E8F0); padding: 0.5rem 1rem; border-radius: 0.5rem; text-decoration: none; transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease; }
-.im-browse-btn:hover { background: #027AB8; color: #FFFFFF; border-color: var(--im-accent, #0EA5E9); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(14, 165, 233, 0.25); }
-.im-browse-btn svg { width: 14px; height: 14px; }
-@media (prefers-color-scheme: dark) { .im-browse-btn { color: rgba(255,255,255,0.9); background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.18); } .im-browse-btn:hover { background: #027AB8; border-color: var(--im-accent, #0EA5E9); color: #FFFFFF; } }
-.im-premium-btn:hover { opacity: 0.9; }
-.im-premium-btn svg { width: 14px; height: 14px; }
-
-/* Theme Selector - 3 mode */
-.im-theme-selector {
-    display: flex; gap: 2px;
-    background: var(--im-card-bg, #1E293B);
-    border: 1px solid var(--im-border, #334155);
-    border-radius: 8px; padding: 2px;
-}
-.im-theme-btn {
-    background: transparent; border: none;
-    color: var(--im-text-secondary, #94A3B8);
-    padding: 6px; border-radius: 5px; cursor: pointer;
-    transition: all 0.2s; display: flex; align-items: center;
-    justify-content: center; width: 30px; height: 30px;
-}
-.im-theme-btn:hover {
-    background: var(--im-hover-bg, #334155);
-    color: var(--im-text-primary, #F1F5F9);
-}
-.im-theme-btn.active {
-    background: #027AB8;
-    color: #fff;
-}
-.im-theme-btn svg { width: 16px; height: 16px; }
-
-/* Paper Plane */
-.im-paper-plane {
-    position: fixed; top: 15%; right: 8%;
-    width: 120px; height: 120px;
-    opacity: 0.15; z-index: 0;
-    pointer-events: none;
-    animation: im-fly 25s ease-in-out infinite;
-}
-[data-theme="light"] .im-paper-plane { opacity: 0.2; }
-@keyframes im-fly {
-    0%, 100% { transform: translate(0, 0) rotate(0deg); }
-    20% { transform: translate(60px, -40px) rotate(12deg); }
-    40% { transform: translate(120px, 30px) rotate(-8deg); }
-    60% { transform: translate(40px, 60px) rotate(15deg); }
-    80% { transform: translate(-30px, 20px) rotate(-5deg); }
-}
-
-/* ImpactMojo Footer */
-.im-footer {
-    background: var(--im-secondary-bg, #1E293B);
-    border-top: 1px solid var(--im-border, #334155);
-    padding: 2rem 1rem; margin-top: auto;
-    font-family: 'Inter', sans-serif;
-    color: var(--im-text-secondary, #94A3B8);
-}
-.im-footer-content {
-    max-width: 1100px; margin: 0 auto;
-}
-.im-footer-made {
-    text-align: center; margin-bottom: 1.5rem;
-    font-size: 0.9rem; color: var(--im-text-muted, #64748B);
-}
-.im-footer-made a { color: var(--im-accent, #0EA5E9); }
-.im-footer-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 1.5rem; margin-bottom: 1.5rem;
-}
-.im-footer-section h4 {
-    font-family: 'Inter', sans-serif;
-    color: var(--im-text-primary, #F1F5F9);
-    font-size: 0.9rem; margin-bottom: 0.75rem;
-    font-weight: 600;
-}
-.im-footer-section ul { list-style: none; padding: 0; margin: 0; }
-.im-footer-section li { margin-bottom: 0.4rem; }
-.im-footer-section a {
-    color: var(--im-text-secondary, #94A3B8);
-    text-decoration: none; font-size: 0.85rem;
-    transition: color 0.2s;
-}
-.im-footer-section a:hover { color: var(--im-accent, #0EA5E9); }
-.im-footer-bottom {
-    text-align: center; padding-top: 1rem;
-    border-top: 1px solid var(--im-border, #334155);
-    font-size: 0.8rem; color: var(--im-text-muted, #64748B);
-}
-.im-footer-bottom p { margin: 0.25rem 0; }
-.im-footer-bottom a { color: var(--im-accent, #0EA5E9); text-decoration: none; }
-
-/* Mobile Responsive */
-@media (max-width: 768px) {
-    .im-topbar { padding: 0.4rem 0.75rem; gap: 0.5rem; }
-    .im-topbar-home { font-size: 0.85rem; }
-    .im-topbar-home svg { width: 20px; height: 20px; }
-    .im-premium-btn { padding: 0.3rem 0.6rem; font-size: 0.75rem; }
-    .im-theme-btn { width: 26px; height: 26px; padding: 4px; }
-    .im-theme-btn svg { width: 14px; height: 14px; }
-    .im-paper-plane { width: 80px; height: 80px; top: 10%; right: 5%; }
-    .im-footer-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
-}
-@media (max-width: 480px) {
-    .im-footer-grid { grid-template-columns: 1fr; }
-    .im-topbar-home span { display: none; }
-}
-
-/* ImpactMojo Global Font Overrides */
-body { font-family: 'Inter', system-ui, sans-serif !important; }
-h1, h2, h3, h4, h5, h6 { font-family: 'Inter', sans-serif !important; }
-code, pre, .monospace, kbd, samp { font-family: 'JetBrains Mono', monospace !important; }
-/* Phone: the bar carries six controls and ran 100px past the screen, cutting off Premium and the theme buttons. Browse is hidden (the logo goes home), Premium becomes an icon, and the system-theme button goes (light and dark stay), so the bar stays on one row. */
-@media (max-width: 640px) {
-    .im-topbar { flex-wrap: nowrap; }
-    .im-topbar-right { flex: 1 1 0; min-width: 0; flex-wrap: nowrap; justify-content: flex-end; gap: 0.3rem; }
-    .im-browse-btn { display: none !important; }
-    .im-premium-btn { font-size: 0 !important; gap: 0 !important; padding: 0.45rem !important; min-width: 36px; min-height: 36px; justify-content: center; }
-    .im-premium-btn svg { width: 18px; height: 18px; }
-    .im-theme-btn[data-imtheme="system"] { display: none; }
-    .im-theme-btn { width: 34px; height: 34px; }
-    .im-topbar-home, .im-topbar-right .auth-logged-out, .im-topbar-right .auth-logged-in { display: inline-flex; align-items: center; min-height: 36px; }
-    .tab-btn { min-height: 40px; }
-}
-</style>
 <!-- Google Analytics -->
 <script async src="/js/ga-load.js"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('consent','default',{analytics_storage:(function(){try{var v=localStorage.getItem('im-analytics-consent');if(v==='granted'||v==='denied')return v;if(localStorage.getItem('cookieConsent')==='true')return 'granted'}catch(e){}return 'denied'})(),ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('config','G-JRCMEB9TBW');</script>
@@ -655,15 +28,45 @@ code, pre, .monospace, kbd, samp { font-family: 'JetBrains Mono', monospace !imp
 
 <meta name="robots" content="index, follow">
 
-<style>
-/* Body clears fixed im-topbar (added by site-wide audit fix) */
-body { padding-top: 56px; }
-@media (max-width: 768px) { body { padding-top: 52px; } }
-</style>
 <link rel="icon" type="image/png" href="/assets/images/favicon.png">
 <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="/css/site-chrome.css">
+<link rel="stylesheet" href="/css/game-stage.css">
+<link rel="stylesheet" href="/css/game-art.css">
+<style>
+.screen:not(.hidden),.stack{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);align-content:start}
+.intro:not(.hidden){padding-top:clamp(4px,8vh,80px)}
+@media (max-width:999px){.intro:not(.hidden){padding-top:0}}
+.screen>:is(.btn-start,.btn-restart,.btn-story,.btn-primary,.btn){justify-self:start}
+.big{font:700 3rem/1 Amaranth,Inter,sans-serif;font-variant-numeric:tabular-nums}
+.k,.label{font-size:.86rem;font-weight:600;color:var(--ink2);line-height:1.3}.v,.value{font:700 1.5rem/1.15 Amaranth,Inter,sans-serif;font-variant-numeric:tabular-nums}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+
+.story-title{font:700 clamp(2.05rem,2.9vw,2.9rem)/1.1 Amaranth,Inter,sans-serif}.story-subtitle,.subtitle{margin-top:-12px!important;font-size:1.12rem;color:var(--ink2)}.story-narrative{margin:0!important}em{font-style:normal;font-weight:700}
+.btn-enter-market{justify-self:start}
+.lemon-card h3,.lesson-card h3{display:flex;align-items:center;gap:8px;font-size:1.15rem}.lemon-card p{margin-top:8px}.highlight{margin-top:14px;padding:14px 18px;border-radius:12px;background:var(--t-blue)}
+.agent-intros{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding-top:12px;border-top:1px solid var(--hair)}.agent-intro .avatar,.aisha-panel .avatar{display:none}.aname{font-weight:700}.arole{font-size:.9rem;line-height:1.42;color:var(--ink2)}
+.top-bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;padding-bottom:10px;border-bottom:2px solid var(--ink)}.top-bar .value{margin-left:4px;font-size:1.45rem}.top-bar .label{font-size:.95rem}
+#gameScreen:not(.hidden){gap:14px}.insight-banner{display:flex;gap:10px;padding:12px 16px;border-radius:12px;background:var(--t-amber);font-size:.96rem}
+.sellers-grid{display:grid;border-top:0}.seller-card{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 16px;padding:12px 14px;margin:0 -14px;border-radius:12px}.seller-card+.seller-card{border-top:1px solid var(--hair)}
+.seller-card>*{grid-column:1}.seller-header{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px}.seller-avatar{display:none}.seller-info{display:flex;align-items:baseline;gap:8px}.seller-name{font:700 1.2rem/1.2 Amaranth,Inter,sans-serif}.seller-role{font-size:.88rem;color:var(--ink3)}
+.seller-rep{font-size:.84rem;font-weight:700}.seller-rep.good{color:var(--i-green)}.seller-rep.neutral{color:var(--ink3)}.seller-rep.bad{color:var(--i-red)}
+.quality-section{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px}.quality-label{font-size:.9rem;font-weight:600;color:var(--ink2);min-width:7.4rem}.stars{letter-spacing:.06em;font-size:1rem;white-space:nowrap}.claimed{color:var(--i-amber)}.stars.honest{color:var(--i-green)}.stars.inflated{color:var(--i-red)}
+.price-range{font-size:.95rem}.price-range span{font-weight:700;font-variant-numeric:tabular-nums}.seller-pitch{font-size:.92rem;line-height:1.4;color:var(--ink2)}
+.verified-badge{display:inline-flex;align-items:center;gap:4px;font-size:.82rem;font-weight:700;color:var(--i-green)}
+.seller-card>.seller-actions{grid-column:2;grid-row:1/8;align-self:center;display:grid;gap:8px;min-width:128px}.gs-side .seller-actions button{min-height:44px;padding:6px 14px;border:0;border-radius:9px;font-weight:600;line-height:1.2;background:var(--fill);color:var(--onfill)}.gs-side .seller-actions .btn-verify{order:2;background:var(--t-slate);color:var(--ink)}.btn-verify .cost{display:block;font-size:.8rem;font-weight:500}.gs-side .seller-actions .btn-verify:disabled{color:var(--ink3);cursor:default}
+.seller-card.selected{background:var(--t-blue);border-color:transparent}.seller-card.revealed-honest{background:var(--t-green)}.seller-card.revealed-lemon{background:var(--t-red)}
+.true-reveal .reveal-label{font-weight:700;font-size:.92rem}.true-reveal.good .reveal-label{color:var(--i-green)}.true-reveal.bad .reveal-label{color:var(--i-red)}
+.purchase-panel:not(.hidden){order:-1;position:sticky;bottom:0;padding:14px 18px;border-radius:14px;background:var(--t-blue)}.purchase-panel h3{font:700 1.25rem/1.2 Amaranth,Inter,sans-serif}.price-input-row{display:grid;grid-template-columns:1fr auto auto;gap:18px;align-items:center}.price-slider-wrap label{font-size:.92rem;font-weight:600}.price-display{font:700 1.9rem/1 Amaranth,Inter,sans-serif;font-variant-numeric:tabular-nums}.price-display span{margin-left:5px;font:600 .88rem/1 Inter,sans-serif}
+.result-banner{order:-1;padding:14px 18px;border-radius:14px}.result-banner.profit{background:var(--t-green)}.result-banner.loss{background:var(--t-red)}.result-amount{font:700 1.9rem/1.1 Amaranth,Inter,sans-serif}.top-bar{order:-3}#btnNext{order:-1;justify-self:start}
+.aisha-panel{padding-top:12px;border-top:1px solid var(--hair)}.aisha-panel .arole{font-weight:500}.aisha-panel .text{font-size:.96rem}.rational-price{margin-top:4px;font-weight:700}
+.tracker-row{display:grid;grid-template-columns:1fr 1fr;gap:24px}.tracker-bar-row,.rep-row{display:grid;grid-template-columns:2rem 1fr 1.4rem;gap:8px;align-items:center;margin-top:6px;font-size:.88rem}.rep-row{grid-template-columns:4.4rem 1fr 2.8rem}.bar-bg,.rep-bar-bg{height:10px;border-radius:5px;background:var(--track);overflow:hidden}.bar-fill,.rep-bar-fill{height:100%;background:var(--s-blue)}.rep-bar-fill.honest{background:var(--s-green)}.rep-bar-fill.mixed{background:var(--s-amber)}.rep-bar-fill.dishonest{background:var(--s-red)}
+.final-score{font:700 3.2rem/1 Amaranth,Inter,sans-serif}.final-score.positive{color:var(--i-green)}.final-score.negative{color:var(--i-red)}
+.final-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:14px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--hair)}.val{font:700 1.8rem/1.1 Amaranth,Inter,sans-serif}.lbl{font-size:.88rem;font-weight:600;color:var(--ink2)}
+.lesson-item{padding:11px 0;border-bottom:1px solid var(--hair)}.lesson-item strong{display:block}.lesson-card .gs-i{color:var(--link)}
+@media (max-width:480px){.agent-intros{grid-template-columns:1fr;gap:10px}.tracker-row{grid-template-columns:1fr}.price-input-row{grid-template-columns:1fr auto}.price-slider-wrap{grid-column:1/3}.seller-card{gap:3px 10px}.seller-card>.seller-actions{min-width:104px}.quality-label{min-width:0;width:100%}.stars{font-size:.9rem}}
+</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -679,364 +82,36 @@ body { padding-top: 56px; }
   }
 }
 </script>
-<style>
-.back-link{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;color:inherit;text-decoration:none;margin-bottom:12px;transition:opacity .2s}
-.back-link:hover{opacity:1;text-decoration:none}
-</style>
 </head>
-<body>
-<!-- ImpactMojo Top Bar -->
-<div class="im-topbar" id="imTopbar">
-    <div class="im-topbar-left">
-        <a href="../index.html" class="im-topbar-home">
-            <img src="/assets/images/ImpactMojo%20Logo.png" alt="ImpactMojo" width="24" height="24" style="border-radius:4px;">
-            <span>ImpactMojo</span>
-        </a>
-    </div>
-    <div class="im-topbar-right">
-        <a href="/catalog.html" class="im-browse-btn" title="Browse all content"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Browse</a>
-    
-        <a href="../premium.html" class="im-premium-btn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-            Membership
-        </a>
-        <div class="im-theme-selector" aria-label="Theme selection">
-            <button class="im-theme-btn" data-imtheme="system" title="System theme" aria-label="Use system theme">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-            </button>
-            <button class="im-theme-btn" data-imtheme="light" title="Light theme" aria-label="Use light theme">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-            </button>
-            <button class="im-theme-btn" data-imtheme="dark" title="Dark theme" aria-label="Use dark theme">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-            </button>
-        </div>
-    </div>
-</div>
-
-
+<body class="gs">
+<a href="#main-content" class="skip-link">Skip to the game</a>
+<main class="gs-main" id="main-content">
+<div class="gs-view"><div class="gs-scene" data-scene="lemons"></div></div>
+<div class="gs-side" tabindex="-1">
+<p class="gs-bar gs-new" data-keep><a href="/Games/">All simulations</a><b>The Market for Lemons</b></p>
 <!-- ════════════════════════ STORY INTRO SCREEN ═══════════════════ -->
-<div id="storyIntro" class="screen fade-in">
-  <a href="/game-library.html" class="back-link">← Back to Games</a>
-
+<div id="storyIntro" class="screen intro">
   <div class="story-title">The Market for Lemons</div>
   <div class="story-subtitle">A Tale of Hidden Truth</div>
 
-  <div class="pattachitra-frame">
-    <svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
-      <!-- ═══ BACKGROUND: Cream scroll ═══ -->
-      <rect width="800" height="400" fill="#FFFDE7"/>
+  
 
-      <!-- ═══ OUTER ORNAMENTAL BORDER ═══ -->
-      <!-- Top border band -->
-      <rect x="0" y="0" width="800" height="18" fill="#E53935"/>
-      <rect x="0" y="382" width="800" height="18" fill="#E53935"/>
-      <rect x="0" y="0" width="18" height="400" fill="#E53935"/>
-      <rect x="782" y="0" width="18" height="400" fill="#E53935"/>
-      <!-- Inner border line -->
-      <rect x="18" y="18" width="764" height="364" fill="none" stroke="#212121" stroke-width="2"/>
-      <!-- Corner lotus medallions -->
-      <circle cx="18" cy="18" r="12" fill="#F57F17" stroke="#212121" stroke-width="2"/>
-      <circle cx="782" cy="18" r="12" fill="#F57F17" stroke="#212121" stroke-width="2"/>
-      <circle cx="18" cy="382" r="12" fill="#F57F17" stroke="#212121" stroke-width="2"/>
-      <circle cx="782" cy="382" r="12" fill="#F57F17" stroke="#212121" stroke-width="2"/>
-      <!-- Corner lotus petals (top-left) -->
-      <ellipse cx="18" cy="10" rx="4" ry="7" fill="#E53935" stroke="#212121" stroke-width="1"/>
-      <ellipse cx="10" cy="18" rx="7" ry="4" fill="#E53935" stroke="#212121" stroke-width="1"/>
-      <ellipse cx="26" cy="18" rx="7" ry="4" fill="#E53935" stroke="#212121" stroke-width="1"/>
-      <ellipse cx="18" cy="26" rx="4" ry="7" fill="#E53935" stroke="#212121" stroke-width="1"/>
-      <!-- Corner lotus petals (top-right) -->
-      <ellipse cx="782" cy="10" rx="4" ry="7" fill="#E53935" stroke="#212121" stroke-width="1"/>
-      <ellipse cx="774" cy="18" rx="7" ry="4" fill="#E53935" stroke="#212121" stroke-width="1"/>
-      <ellipse cx="790" cy="18" rx="7" ry="4" fill="#E53935" stroke="#212121" stroke-width="1"/>
-      <ellipse cx="782" cy="26" rx="4" ry="7" fill="#E53935" stroke="#212121" stroke-width="1"/>
-
-      <!-- ═══ TOP REGISTER: Decorative floral scroll band ═══ -->
-      <rect x="20" y="20" width="760" height="35" fill="#F57F17" stroke="#212121" stroke-width="2"/>
-      <!-- Repeating lotus chain across top -->
-      <g fill="#E53935" stroke="#212121" stroke-width="1.5">
-        <ellipse cx="60" cy="37" rx="12" ry="8"/><ellipse cx="60" cy="27" rx="5" ry="6"/>
-        <ellipse cx="120" cy="37" rx="12" ry="8"/><ellipse cx="120" cy="27" rx="5" ry="6"/>
-        <ellipse cx="180" cy="37" rx="12" ry="8"/><ellipse cx="180" cy="27" rx="5" ry="6"/>
-        <ellipse cx="240" cy="37" rx="12" ry="8"/><ellipse cx="240" cy="27" rx="5" ry="6"/>
-        <ellipse cx="300" cy="37" rx="12" ry="8"/><ellipse cx="300" cy="27" rx="5" ry="6"/>
-        <ellipse cx="360" cy="37" rx="12" ry="8"/><ellipse cx="360" cy="27" rx="5" ry="6"/>
-        <ellipse cx="420" cy="37" rx="12" ry="8"/><ellipse cx="420" cy="27" rx="5" ry="6"/>
-        <ellipse cx="480" cy="37" rx="12" ry="8"/><ellipse cx="480" cy="27" rx="5" ry="6"/>
-        <ellipse cx="540" cy="37" rx="12" ry="8"/><ellipse cx="540" cy="27" rx="5" ry="6"/>
-        <ellipse cx="600" cy="37" rx="12" ry="8"/><ellipse cx="600" cy="27" rx="5" ry="6"/>
-        <ellipse cx="660" cy="37" rx="12" ry="8"/><ellipse cx="660" cy="27" rx="5" ry="6"/>
-        <ellipse cx="720" cy="37" rx="12" ry="8"/><ellipse cx="720" cy="27" rx="5" ry="6"/>
-      </g>
-      <!-- Vine connecting lotuses -->
-      <path d="M30,37 Q90,25 120,37 Q150,49 180,37 Q210,25 240,37 Q270,49 300,37 Q330,25 360,37 Q390,49 420,37 Q450,25 480,37 Q510,49 540,37 Q570,25 600,37 Q630,49 660,37 Q690,25 720,37 Q750,49 770,37" fill="none" stroke="#2E7D32" stroke-width="1.5"/>
-
-      <!-- ═══ CENTRAL DIVIDING CURTAIN ═══ -->
-      <rect x="394" y="58" width="12" height="282" fill="#212121"/>
-      <!-- Curtain scallops -->
-      <path d="M394,58 Q400,70 406,58" fill="#E53935" stroke="#212121" stroke-width="1.5"/>
-      <path d="M394,80 Q400,92 406,80" fill="#E53935" stroke="#212121" stroke-width="1.5"/>
-      <path d="M394,102 Q400,114 406,102" fill="#E53935" stroke="#212121" stroke-width="1.5"/>
-      <path d="M394,124 Q400,136 406,124" fill="#E53935" stroke="#212121" stroke-width="1.5"/>
-      <path d="M394,146 Q400,158 406,146" fill="#E53935" stroke="#212121" stroke-width="1.5"/>
-      <path d="M394,168 Q400,180 406,168" fill="#E53935" stroke="#212121" stroke-width="1.5"/>
-      <path d="M394,190 Q400,202 406,190" fill="#E53935" stroke="#212121" stroke-width="1.5"/>
-      <path d="M394,212 Q400,224 406,212" fill="#E53935" stroke="#212121" stroke-width="1.5"/>
-      <path d="M394,234 Q400,246 406,234" fill="#E53935" stroke="#212121" stroke-width="1.5"/>
-      <path d="M394,256 Q400,268 406,256" fill="#E53935" stroke="#212121" stroke-width="1.5"/>
-      <path d="M394,278 Q400,290 406,278" fill="#E53935" stroke="#212121" stroke-width="1.5"/>
-      <path d="M394,300 Q400,312 406,300" fill="#E53935" stroke="#212121" stroke-width="1.5"/>
-      <path d="M394,322 Q400,334 406,322" fill="#E53935" stroke="#212121" stroke-width="1.5"/>
-      <!-- Curtain tie-back ornament top -->
-      <circle cx="400" cy="62" r="8" fill="#F57F17" stroke="#212121" stroke-width="2"/>
-      <circle cx="400" cy="62" r="3" fill="#E53935"/>
-      <!-- Curtain tie-back ornament bottom -->
-      <circle cx="400" cy="336" r="8" fill="#F57F17" stroke="#212121" stroke-width="2"/>
-      <circle cx="400" cy="336" r="3" fill="#E53935"/>
-
-      <!-- ═══ LEFT PANEL: SELLER'S SIDE — TRUTH KNOWN ═══ -->
-      <rect x="22" y="58" width="370" height="282" fill="#FFFDE7" stroke="none"/>
-      <!-- Panel label -->
-      <text x="207" y="75" text-anchor="middle" font-family="serif" font-size="13" font-weight="bold" fill="#212121" letter-spacing="2">SELLER'S KNOWLEDGE</text>
-
-      <!-- Seller figure (profile, Pattachitra style) -->
-      <!-- Head -->
-      <circle cx="100" cy="130" r="22" fill="#D4A574" stroke="#212121" stroke-width="2.5"/>
-      <!-- Hair/turban -->
-      <path d="M78,125 Q80,105 100,100 Q120,95 122,125" fill="#E53935" stroke="#212121" stroke-width="2"/>
-      <ellipse cx="100" cy="102" rx="14" ry="5" fill="#F57F17" stroke="#212121" stroke-width="1.5"/>
-      <!-- Turban jewel -->
-      <circle cx="100" cy="102" r="3" fill="#FFFDE7" stroke="#212121" stroke-width="1"/>
-      <!-- Eye (profile style) -->
-      <ellipse cx="108" cy="127" rx="5" ry="3" fill="#FFFDE7" stroke="#212121" stroke-width="1.5"/>
-      <circle cx="110" cy="127" r="2" fill="#212121"/>
-      <!-- Nose -->
-      <path d="M115,130 L120,135 L115,137" fill="none" stroke="#212121" stroke-width="1.5"/>
-      <!-- Lips -->
-      <path d="M110,142 Q115,146 108,145" fill="#C62828" stroke="#212121" stroke-width="1"/>
-      <!-- Earring -->
-      <circle cx="78" cy="135" r="4" fill="#F57F17" stroke="#212121" stroke-width="1"/>
-      <!-- Confident body (arms out, presenting) -->
-      <path d="M85,152 L80,220 Q90,225 100,222 Q110,225 120,220 L115,152 Z" fill="#2E7D32" stroke="#212121" stroke-width="2.5"/>
-      <!-- Dhoti/lungi pattern -->
-      <path d="M80,220 L75,290 Q100,295 125,290 L120,220" fill="#F57F17" stroke="#212121" stroke-width="2"/>
-      <line x1="85" y1="235" x2="115" y2="235" stroke="#212121" stroke-width="1"/>
-      <line x1="87" y1="255" x2="113" y2="255" stroke="#212121" stroke-width="1"/>
-      <line x1="89" y1="275" x2="111" y2="275" stroke="#212121" stroke-width="1"/>
-      <!-- Arms presenting the car -->
-      <path d="M115,165 L165,145 L170,150 L125,175" fill="#D4A574" stroke="#212121" stroke-width="2"/>
-      <path d="M85,165 L55,200 L60,205 L90,175" fill="#D4A574" stroke="#212121" stroke-width="2"/>
-      <!-- Bangles on wrist -->
-      <circle cx="165" cy="147" r="4" fill="#F57F17" stroke="#212121" stroke-width="1.5"/>
-
-      <!-- Beautiful car (true quality known) — shown gleaming -->
-      <g transform="translate(170,120)">
-        <!-- Car body -->
-        <path d="M10,60 L10,40 Q15,10 55,8 L130,8 Q160,10 170,35 L190,40 L190,60 Z" fill="#2E7D32" stroke="#212121" stroke-width="2.5"/>
-        <!-- Car roof -->
-        <path d="M50,8 Q55,-10 90,-12 Q125,-10 130,8" fill="#2E7D32" stroke="#212121" stroke-width="2"/>
-        <!-- Windows -->
-        <path d="M55,5 Q60,-5 88,-7 L88,5 Z" fill="#B3E5FC" stroke="#212121" stroke-width="1.5"/>
-        <path d="M95,5 Q95,-7 120,-5 L125,5 Z" fill="#B3E5FC" stroke="#212121" stroke-width="1.5"/>
-        <!-- Wheels -->
-        <circle cx="45" cy="62" r="14" fill="#212121" stroke="#212121" stroke-width="2"/>
-        <circle cx="45" cy="62" r="7" fill="#F57F17" stroke="#212121" stroke-width="1.5"/>
-        <circle cx="155" cy="62" r="14" fill="#212121" stroke="#212121" stroke-width="2"/>
-        <circle cx="155" cy="62" r="7" fill="#F57F17" stroke="#212121" stroke-width="1.5"/>
-        <!-- Gleam/shine lines -->
-        <line x1="60" y1="-5" x2="65" y2="-15" stroke="#F57F17" stroke-width="1.5"/>
-        <line x1="80" y1="-10" x2="80" y2="-20" stroke="#F57F17" stroke-width="1.5"/>
-        <line x1="100" y1="-5" x2="95" y2="-15" stroke="#F57F17" stroke-width="1.5"/>
-        <!-- Stars showing quality -->
-        <text x="60" y="-20" font-size="14" fill="#F57F17">&#9733;&#9733;&#9733;&#9733;&#9733;</text>
-      </g>
-
-      <!-- Thought bubble: seller knows truth -->
-      <ellipse cx="140" cy="100" rx="30" ry="14" fill="#FFFDE7" stroke="#212121" stroke-width="1.5"/>
-      <text x="140" y="104" text-anchor="middle" font-family="serif" font-size="9" fill="#2E7D32" font-weight="bold">I know!</text>
-      <circle cx="120" cy="112" r="3" fill="#FFFDE7" stroke="#212121" stroke-width="1"/>
-      <circle cx="115" cy="118" r="2" fill="#FFFDE7" stroke="#212121" stroke-width="1"/>
-
-      <!-- Hidden lemons behind the car facade -->
-      <g transform="translate(195,210)">
-        <!-- Lemon 1 -->
-        <ellipse cx="20" cy="20" rx="16" ry="12" fill="#F57F17" stroke="#212121" stroke-width="2"/>
-        <path d="M34,16 Q40,12 38,8" fill="none" stroke="#2E7D32" stroke-width="1.5"/>
-        <ellipse cx="38" cy="7" rx="5" ry="3" fill="#2E7D32" stroke="#212121" stroke-width="1"/>
-        <!-- Lemon 2 peeking -->
-        <ellipse cx="55" cy="28" rx="14" ry="10" fill="#F57F17" stroke="#212121" stroke-width="2"/>
-        <path d="M67,24 Q73,20 71,16" fill="none" stroke="#2E7D32" stroke-width="1.5"/>
-        <ellipse cx="71" cy="15" rx="4" ry="3" fill="#2E7D32" stroke="#212121" stroke-width="1"/>
-        <!-- Lemon 3 -->
-        <ellipse cx="38" cy="45" rx="13" ry="10" fill="#F57F17" stroke="#212121" stroke-width="2"/>
-        <!-- Sneaky eyes on lemons -->
-        <circle cx="16" cy="18" r="2" fill="#212121"/>
-        <circle cx="24" cy="18" r="2" fill="#212121"/>
-        <path d="M18,24 Q20,27 22,24" fill="none" stroke="#212121" stroke-width="1"/>
-        <circle cx="51" cy="26" r="2" fill="#212121"/>
-        <circle cx="59" cy="26" r="2" fill="#212121"/>
-      </g>
-
-      <!-- Label: "True Quality" -->
-      <text x="207" y="310" text-anchor="middle" font-family="serif" font-size="12" font-weight="bold" fill="#2E7D32">True Quality: Visible</text>
-
-      <!-- Decorative paisley on seller's side -->
-      <path d="M30,90 Q35,70 50,75 Q60,80 55,95 Q50,110 30,100 Z" fill="#E53935" stroke="#212121" stroke-width="1.5" opacity=".6"/>
-      <path d="M35,85 Q38,78 45,80 Q48,83 46,90 Q44,97 35,92 Z" fill="#F57F17" stroke="#212121" stroke-width="1"/>
-
-      <!-- ═══ RIGHT PANEL: BUYER'S SIDE — UNCERTAINTY ═══ -->
-      <rect x="408" y="58" width="370" height="282" fill="#FFF8E1" stroke="none"/>
-      <!-- Fog/uncertainty overlay -->
-      <rect x="408" y="58" width="370" height="282" fill="url(#fogGradient)" opacity=".3"/>
-      <defs>
-        <linearGradient id="fogGradient" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#9E9E9E" stop-opacity=".4"/>
-          <stop offset="50%" stop-color="#BDBDBD" stop-opacity=".2"/>
-          <stop offset="100%" stop-color="#9E9E9E" stop-opacity=".4"/>
-        </linearGradient>
-      </defs>
-      <!-- Panel label -->
-      <text x="593" y="75" text-anchor="middle" font-family="serif" font-size="13" font-weight="bold" fill="#212121" letter-spacing="2">BUYER'S UNCERTAINTY</text>
-
-      <!-- Buyer figure (hesitant, scratching head, profile) -->
-      <!-- Head -->
-      <circle cx="500" cy="135" r="22" fill="#D4A574" stroke="#212121" stroke-width="2.5"/>
-      <!-- Hair -->
-      <path d="M478,130 Q480,108 500,105 Q520,108 522,130" fill="#212121" stroke="#212121" stroke-width="2"/>
-      <!-- Worried eye -->
-      <ellipse cx="508" cy="132" rx="5" ry="4" fill="#FFFDE7" stroke="#212121" stroke-width="1.5"/>
-      <circle cx="510" cy="133" r="2" fill="#212121"/>
-      <!-- Worried eyebrow -->
-      <path d="M503,126 Q508,122 513,126" fill="none" stroke="#212121" stroke-width="2"/>
-      <!-- Nose -->
-      <path d="M515,135 L520,140 L515,142" fill="none" stroke="#212121" stroke-width="1.5"/>
-      <!-- Worried mouth -->
-      <path d="M508,150 Q512,147 516,150" fill="none" stroke="#212121" stroke-width="1.5"/>
-      <!-- Body -->
-      <path d="M485,157 L480,225 Q490,230 500,228 Q510,230 520,225 L515,157 Z" fill="#E53935" stroke="#212121" stroke-width="2.5"/>
-      <!-- Kurta pattern -->
-      <line x1="500" y1="160" x2="500" y2="225" stroke="#C62828" stroke-width="1" stroke-dasharray="4,3"/>
-      <!-- Dhoti -->
-      <path d="M480,225 L475,295 Q500,300 525,295 L520,225" fill="#FFFDE7" stroke="#212121" stroke-width="2"/>
-      <line x1="487" y1="245" x2="513" y2="245" stroke="#212121" stroke-width="1"/>
-      <!-- Arms (one scratching head, one palm up wondering) -->
-      <path d="M515,170 L545,150 L555,155 Q540,165 520,180" fill="#D4A574" stroke="#212121" stroke-width="2"/>
-      <path d="M485,175 L455,210 L460,215 L490,185" fill="#D4A574" stroke="#212121" stroke-width="2"/>
-      <!-- Hand scratching head -->
-      <path d="M545,145 L548,138 M548,145 L551,138 M551,145 L554,138" stroke="#D4A574" stroke-width="2"/>
-
-      <!-- Mysterious car shape with question marks -->
-      <g transform="translate(560,120)">
-        <!-- Car silhouette (blurred/uncertain) -->
-        <path d="M10,60 L10,40 Q15,10 55,8 L130,8 Q160,10 170,35 L190,40 L190,60 Z" fill="#9E9E9E" stroke="#212121" stroke-width="2.5" stroke-dasharray="5,3" opacity=".6"/>
-        <path d="M50,8 Q55,-10 90,-12 Q125,-10 130,8" fill="#9E9E9E" stroke="#212121" stroke-width="2" stroke-dasharray="5,3" opacity=".6"/>
-        <!-- Big question marks -->
-        <text x="70" y="40" font-family="serif" font-size="36" font-weight="bold" fill="#E53935" opacity=".8">?</text>
-        <text x="120" y="50" font-family="serif" font-size="28" font-weight="bold" fill="#E53935" opacity=".6">?</text>
-        <text x="40" y="55" font-family="serif" font-size="22" font-weight="bold" fill="#E53935" opacity=".5">?</text>
-        <!-- Unknown quality -->
-        <text x="70" y="-8" font-size="14" fill="#9E9E9E">&#9734;&#9734;&#9734;&#9734;&#9734;</text>
-      </g>
-
-      <!-- Thought bubble: buyer doesn't know -->
-      <ellipse cx="540" cy="108" rx="35" ry="14" fill="#FFFDE7" stroke="#212121" stroke-width="1.5"/>
-      <text x="540" y="112" text-anchor="middle" font-family="serif" font-size="9" fill="#E53935" font-weight="bold">Good or lemon?</text>
-      <circle cx="520" cy="120" r="3" fill="#FFFDE7" stroke="#212121" stroke-width="1"/>
-      <circle cx="515" cy="126" r="2" fill="#FFFDE7" stroke="#212121" stroke-width="1"/>
-
-      <!-- Floating question marks in fog -->
-      <text x="620" y="200" font-family="serif" font-size="24" fill="#9E9E9E" opacity=".4">?</text>
-      <text x="680" y="240" font-family="serif" font-size="18" fill="#9E9E9E" opacity=".3">?</text>
-      <text x="650" y="280" font-family="serif" font-size="20" fill="#9E9E9E" opacity=".35">?</text>
-      <text x="440" y="260" font-family="serif" font-size="16" fill="#9E9E9E" opacity=".3">?</text>
-
-      <!-- Label: "Hidden Information" -->
-      <text x="593" y="310" text-anchor="middle" font-family="serif" font-size="12" font-weight="bold" fill="#E53935">Hidden Information</text>
-
-      <!-- Decorative paisley on buyer's side -->
-      <path d="M750,90 Q745,70 730,75 Q720,80 725,95 Q730,110 750,100 Z" fill="#E53935" stroke="#212121" stroke-width="1.5" opacity=".6"/>
-      <path d="M745,85 Q742,78 735,80 Q732,83 734,90 Q736,97 745,92 Z" fill="#F57F17" stroke="#212121" stroke-width="1"/>
-
-      <!-- ═══ BOTTOM REGISTER: Decorative floral scroll band ═══ -->
-      <rect x="20" y="342" width="760" height="38" fill="#2E7D32" stroke="#212121" stroke-width="2"/>
-      <!-- Repeating flower chain across bottom -->
-      <g fill="#E53935" stroke="#212121" stroke-width="1.5">
-        <circle cx="60" cy="361" r="8"/><circle cx="60" cy="361" r="3" fill="#F57F17"/>
-        <circle cx="120" cy="361" r="8"/><circle cx="120" cy="361" r="3" fill="#F57F17"/>
-        <circle cx="180" cy="361" r="8"/><circle cx="180" cy="361" r="3" fill="#F57F17"/>
-        <circle cx="240" cy="361" r="8"/><circle cx="240" cy="361" r="3" fill="#F57F17"/>
-        <circle cx="300" cy="361" r="8"/><circle cx="300" cy="361" r="3" fill="#F57F17"/>
-        <circle cx="360" cy="361" r="8"/><circle cx="360" cy="361" r="3" fill="#F57F17"/>
-        <circle cx="420" cy="361" r="8"/><circle cx="420" cy="361" r="3" fill="#F57F17"/>
-        <circle cx="480" cy="361" r="8"/><circle cx="480" cy="361" r="3" fill="#F57F17"/>
-        <circle cx="540" cy="361" r="8"/><circle cx="540" cy="361" r="3" fill="#F57F17"/>
-        <circle cx="600" cy="361" r="8"/><circle cx="600" cy="361" r="3" fill="#F57F17"/>
-        <circle cx="660" cy="361" r="8"/><circle cx="660" cy="361" r="3" fill="#F57F17"/>
-        <circle cx="720" cy="361" r="8"/><circle cx="720" cy="361" r="3" fill="#F57F17"/>
-      </g>
-      <!-- Leaf pairs around flowers -->
-      <g fill="#F57F17" stroke="#212121" stroke-width="1">
-        <ellipse cx="45" cy="358" rx="6" ry="3" transform="rotate(-30,45,358)"/>
-        <ellipse cx="75" cy="364" rx="6" ry="3" transform="rotate(30,75,364)"/>
-        <ellipse cx="105" cy="358" rx="6" ry="3" transform="rotate(-30,105,358)"/>
-        <ellipse cx="135" cy="364" rx="6" ry="3" transform="rotate(30,135,364)"/>
-        <ellipse cx="165" cy="358" rx="6" ry="3" transform="rotate(-30,165,358)"/>
-        <ellipse cx="195" cy="364" rx="6" ry="3" transform="rotate(30,195,364)"/>
-        <ellipse cx="225" cy="358" rx="6" ry="3" transform="rotate(-30,225,358)"/>
-        <ellipse cx="255" cy="364" rx="6" ry="3" transform="rotate(30,255,364)"/>
-      </g>
-      <!-- Vine connecting flowers -->
-      <path d="M30,361 Q90,348 120,361 Q150,374 180,361 Q210,348 240,361 Q270,374 300,361 Q330,348 360,361 Q390,374 420,361 Q450,348 480,361 Q510,374 540,361 Q570,348 600,361 Q630,374 660,361 Q690,348 720,361 Q750,374 770,361" fill="none" stroke="#FFFDE7" stroke-width="1" opacity=".5"/>
-
-      <!-- ═══ CENTER MEDALLION: Title over curtain ═══ -->
-      <ellipse cx="400" cy="200" rx="45" ry="22" fill="#F57F17" stroke="#212121" stroke-width="2.5"/>
-      <ellipse cx="400" cy="200" rx="38" ry="17" fill="#E53935" stroke="#212121" stroke-width="1.5"/>
-      <text x="400" y="197" text-anchor="middle" font-family="serif" font-size="9" font-weight="bold" fill="#FFFDE7">Information</text>
-      <text x="400" y="208" text-anchor="middle" font-family="serif" font-size="9" font-weight="bold" fill="#FFFDE7">Asymmetry</text>
-
-      <!-- Small decorative fish (Pattachitra motif) on each side -->
-      <g transform="translate(30,260)">
-        <path d="M0,15 Q15,0 30,15 Q15,30 0,15 Z" fill="#E53935" stroke="#212121" stroke-width="1.5"/>
-        <circle cx="24" cy="14" r="2" fill="#212121"/>
-        <path d="M0,15 L-8,10 M0,15 L-8,20" stroke="#E53935" stroke-width="1.5"/>
-      </g>
-      <g transform="translate(730,260) scale(-1,1)">
-        <path d="M0,15 Q15,0 30,15 Q15,30 0,15 Z" fill="#E53935" stroke="#212121" stroke-width="1.5"/>
-        <circle cx="24" cy="14" r="2" fill="#212121"/>
-        <path d="M0,15 L-8,10 M0,15 L-8,20" stroke="#E53935" stroke-width="1.5"/>
-      </g>
-
-      <!-- Peacock feather eyes (Pattachitra signature) -->
-      <g transform="translate(35,310)">
-        <ellipse cx="12" cy="8" rx="10" ry="7" fill="#2E7D32" stroke="#212121" stroke-width="1.5"/>
-        <ellipse cx="12" cy="8" rx="6" ry="4" fill="#1565C0" stroke="#212121" stroke-width="1"/>
-        <ellipse cx="12" cy="8" rx="3" ry="2" fill="#212121"/>
-      </g>
-      <g transform="translate(735,310)">
-        <ellipse cx="12" cy="8" rx="10" ry="7" fill="#2E7D32" stroke="#212121" stroke-width="1.5"/>
-        <ellipse cx="12" cy="8" rx="6" ry="4" fill="#1565C0" stroke="#212121" stroke-width="1"/>
-        <ellipse cx="12" cy="8" rx="3" ry="2" fill="#212121"/>
-      </g>
-
-    </svg>
-  </div>
-
-  <div class="story-narrative">
+  <div class="story-narrative open">
     "In the used car market of Chennai, every seller knows the truth about their car. But the buyer sees only the surface. When trust breaks down, good cars vanish and only lemons remain. This is <em>Akerlof's paradox</em>."
   </div>
 
-  <button class="btn-enter-market" onclick="showWelcome()">Enter the Market &rarr;</button>
+  <button class="btn btn-enter-market" onclick="showWelcome()">Enter the Market &rarr;</button>
 
 </div>
 
 <!-- ════════════════════════ WELCOME SCREEN ════════════════════════ -->
 <div id="welcome" class="screen hidden">
-  <div class="welcome-icon"><img src="https://cdn.jsdelivr.net/npm/sargam-icons@1.6.7/Icons/Line/si_Warning.svg" width="48" height="48" alt="" class="imx-sargam-icon" style="filter:invert(67%) sepia(74%) saturate(1200%) hue-rotate(2deg) brightness(104%)"></div>
+  
   <h1>The Market for Lemons</h1>
   <p class="subtitle">An Information Asymmetry Game</p>
 
   <div class="lemon-card slide-up">
-    <h3><img src="https://cdn.jsdelivr.net/npm/sargam-icons@1.6.7/Icons/Line/si_Book.svg" width="18" height="18" alt="" class="imx-sargam-icon"> The Lemons Problem (Akerlof, 1970)</h3>
+    <h3><i data-icon="Book"></i> The Lemons Problem (Akerlof, 1970)</h3>
     <p>
       Imagine a used car market. Sellers know if their car is good or a "lemon" (defective), but buyers cannot tell
       the difference just by looking. What happens?
@@ -1053,23 +128,22 @@ body { padding-top: 56px; }
 
   <div class="agent-intros slide-up">
     <div class="agent-intro honest">
-      <div class="avatar"><img src="https://cdn.jsdelivr.net/npm/sargam-icons@1.6.7/Icons/Line/si_User.svg" width="28" height="28" alt="" class="imx-sargam-icon"></div>
+      <div class="avatar"><i data-icon="User"></i></div>
       <div class="aname">Kavitha</div>
       <div class="arole">Honest Seller: invests in quality &amp; certification</div>
     </div>
     <div class="agent-intro lemon">
-      <div class="avatar"><img src="https://cdn.jsdelivr.net/npm/sargam-icons@1.6.7/Icons/Line/si_User.svg" width="28" height="28" alt="" class="imx-sargam-icon"></div>
+      <div class="avatar"><i data-icon="User"></i></div>
       <div class="aname">Mohan</div>
       <div class="arole">Lemon Seller: overstates quality, sells at premium</div>
     </div>
     <div class="agent-intro buyer">
-      <div class="avatar"><img src="https://cdn.jsdelivr.net/npm/sargam-icons@1.6.7/Icons/Line/si_User.svg" width="28" height="28" alt="" class="imx-sargam-icon"></div>
+      <div class="avatar"><i data-icon="User"></i></div>
       <div class="aname">Aisha</div>
       <div class="arole">Skeptical Buyer: shows rational market price</div>
     </div>
   </div>
 
-  <div style="font-size:0.8rem;color:#64748B;margin-top:1rem;">Inspired by Pattachitra art of the scroll-painting traditions of Eastern India</div>
   <button class="btn-primary" onclick="startGame()">Enter the Market</button>
 </div>
 
@@ -1093,7 +167,7 @@ body { padding-top: 56px; }
 
   <!-- Insight banner (shows from round 5+) -->
   <div id="insightBanner" class="insight-banner hidden">
-    <span class="icon"><img src="https://cdn.jsdelivr.net/npm/sargam-icons@1.6.7/Icons/Line/si_Lamp.svg" width="16" height="16" alt="" class="imx-sargam-icon"></span>
+    <span class="icon"><i data-icon="Lamp"></i></span>
     <span id="insightText"></span>
   </div>
 
@@ -1102,7 +176,7 @@ body { padding-top: 56px; }
 
   <!-- Aisha's market analysis -->
   <div class="aisha-panel" id="aishaPanel">
-    <div class="avatar"><img src="https://cdn.jsdelivr.net/npm/sargam-icons@1.6.7/Icons/Line/si_User.svg" width="28" height="28" alt="" class="imx-sargam-icon"></div>
+    <div class="avatar"><i data-icon="User"></i></div>
     <div class="content">
       <div class="aname">Aisha <span class="arole">: Skeptical Buyer</span></div>
       <div class="text" id="aishaText">Analyzing the market...</div>
@@ -1120,7 +194,7 @@ body { padding-top: 56px; }
                oninput="updatePriceDisplay()">
       </div>
       <div class="price-display" id="priceDisplayVal">50<span>tokens</span></div>
-      <button class="btn-buy" id="btnBuy" onclick="executePurchase()">Buy</button>
+      <button class="btn btn-buy" id="btnBuy" onclick="executePurchase()">Buy</button>
     </div>
   </div>
 
@@ -1147,7 +221,13 @@ body { padding-top: 56px; }
 <div id="endScreen" class="screen hidden"></div>
 
 <!-- ════════════════════════ GAME AGENTS ═══════════════════════════ -->
-<script src="../js/game-agents.js"></script>
+</div>
+</main>
+
+<script src="/js/game-shell.js"></script>
+<script src="/js/game-art.js"></script>
+<script src="/js/game-art-lemons.js"></script>
+<script src="/js/game-agents.js"></script>
 <script>
 (function() {
   'use strict';
@@ -1339,11 +419,21 @@ body { padding-top: 56px; }
 
   // ── Render Functions ─────────────────────────────────────────────
 
-  function renderTopBar() {
+  // tells the drawing what happened; the rules never read it back
+      function scene() {
+        if (!window.GameArt || !state.sellers.length) return;
+        GameArt.set({
+          sellers: state.sellers.map(function (s) { return { id: s.id, name: s.name, claim: s.claimedQuality, truth: s.trueQuality }; }),
+          seen: state.sellers.filter(function (s) { return state.phase === 'result' || state.verifiedThisRound[s.id]; }).map(function (s) { return s.id; }),
+          pick: state.selectedSeller || '', lemon: state.totalPurchases ? state.lemonCount / state.totalPurchases : 0
+        });
+      }
+      function renderTopBar() {
     document.getElementById('balanceDisplay').textContent = state.balance;
     document.getElementById('roundDisplay').textContent = state.round + ' / ' + TOTAL_ROUNDS;
     var lemonPct = state.totalPurchases > 0 ? Math.round((state.lemonCount / state.totalPurchases) * 100) : 0;
     document.getElementById('lemonIndex').textContent = lemonPct + '%';
+        scene();
   }
 
   function renderSellers() {
@@ -1536,6 +626,7 @@ body { padding-top: 56px; }
 
     var seller = state.sellers.find(function(s) { return s.id === sellerId; });
     document.getElementById('selectedSellerName').textContent = seller.name;
+        scene();
 
     // Set slider range based on seller
     var slider = document.getElementById('priceSlider');
@@ -1663,259 +754,6 @@ body { padding-top: 56px; }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  // ── End Screen Story Art (Pattachitra) ──────────────────────────
-
-  function getEndArtVictory() {
-    return '<svg viewBox="0 0 800 280" xmlns="http://www.w3.org/2000/svg">' +
-      '<rect width="800" height="280" fill="#FFFDE7"/>' +
-      '<!-- Border -->' +
-      '<rect x="0" y="0" width="800" height="14" fill="#2E7D32"/>' +
-      '<rect x="0" y="266" width="800" height="14" fill="#2E7D32"/>' +
-      '<rect x="0" y="0" width="14" height="280" fill="#2E7D32"/>' +
-      '<rect x="786" y="0" width="14" height="280" fill="#2E7D32"/>' +
-      '<rect x="14" y="14" width="772" height="252" fill="none" stroke="#212121" stroke-width="2"/>' +
-      '<!-- Top lotus band -->' +
-      '<rect x="16" y="16" width="768" height="24" fill="#F57F17" stroke="#212121" stroke-width="1.5"/>' +
-      '<g fill="#2E7D32" stroke="#212121" stroke-width="1">' +
-        '<ellipse cx="60" cy="28" rx="8" ry="5"/><ellipse cx="120" cy="28" rx="8" ry="5"/>' +
-        '<ellipse cx="180" cy="28" rx="8" ry="5"/><ellipse cx="240" cy="28" rx="8" ry="5"/>' +
-        '<ellipse cx="300" cy="28" rx="8" ry="5"/><ellipse cx="360" cy="28" rx="8" ry="5"/>' +
-        '<ellipse cx="420" cy="28" rx="8" ry="5"/><ellipse cx="480" cy="28" rx="8" ry="5"/>' +
-        '<ellipse cx="540" cy="28" rx="8" ry="5"/><ellipse cx="600" cy="28" rx="8" ry="5"/>' +
-        '<ellipse cx="660" cy="28" rx="8" ry="5"/><ellipse cx="720" cy="28" rx="8" ry="5"/>' +
-      '</g>' +
-      '<!-- Title -->' +
-      '<text x="400" y="62" text-anchor="middle" font-family="serif" font-size="14" font-weight="bold" fill="#2E7D32" letter-spacing="3">The Wise Buyer Triumphs</text>' +
-      '<!-- Triumphant buyer figure -->' +
-      '<circle cx="400" cy="105" r="24" fill="#D4A574" stroke="#212121" stroke-width="2.5"/>' +
-      '<path d="M376,100 Q380,78 400,75 Q420,78 424,100" fill="#212121" stroke="#212121" stroke-width="2"/>' +
-      '<ellipse cx="408" cy="102" rx="5" ry="3" fill="#FFFDE7" stroke="#212121" stroke-width="1.5"/>' +
-      '<circle cx="410" cy="102" r="2" fill="#212121"/>' +
-      '<path d="M415,108 L420,112 L415,114" fill="none" stroke="#212121" stroke-width="1.5"/>' +
-      '<path d="M408,120 Q412,124 416,120" fill="none" stroke="#C62828" stroke-width="1.5"/>' +
-      '<!-- Body with victorious pose -->' +
-      '<path d="M384,129 L380,200 Q390,205 400,203 Q410,205 420,200 L416,129 Z" fill="#2E7D32" stroke="#212121" stroke-width="2.5"/>' +
-      '<path d="M380,200 L376,245 Q400,250 424,245 L420,200" fill="#F57F17" stroke="#212121" stroke-width="2"/>' +
-      '<!-- Arms raised in victory -->' +
-      '<path d="M416,145 L450,110 L455,115" fill="none" stroke="#D4A574" stroke-width="3"/>' +
-      '<path d="M384,145 L350,110 L345,115" fill="none" stroke="#D4A574" stroke-width="3"/>' +
-      '<!-- Trophy/tokens in hands -->' +
-      '<circle cx="450" cy="105" r="10" fill="#F57F17" stroke="#212121" stroke-width="2"/>' +
-      '<text x="450" y="109" text-anchor="middle" font-family="serif" font-size="10" fill="#212121" font-weight="bold">&#8377;</text>' +
-      '<circle cx="350" cy="105" r="10" fill="#F57F17" stroke="#212121" stroke-width="2"/>' +
-      '<text x="350" y="109" text-anchor="middle" font-family="serif" font-size="10" fill="#212121" font-weight="bold">&#9733;</text>' +
-      '<!-- Good cars on both sides -->' +
-      '<g transform="translate(80,130)">' +
-        '<path d="M0,50 L0,35 Q5,10 30,8 L80,8 Q100,10 105,30 L115,35 L115,50 Z" fill="#2E7D32" stroke="#212121" stroke-width="2"/>' +
-        '<path d="M28,8 Q32,-5 55,-7 Q78,-5 80,8" fill="#2E7D32" stroke="#212121" stroke-width="1.5"/>' +
-        '<path d="M32,6 Q35,-2 53,-3 L53,6 Z" fill="#B3E5FC" stroke="#212121" stroke-width="1"/>' +
-        '<circle cx="25" cy="52" r="10" fill="#212121"/><circle cx="25" cy="52" r="5" fill="#F57F17"/>' +
-        '<circle cx="92" cy="52" r="10" fill="#212121"/><circle cx="92" cy="52" r="5" fill="#F57F17"/>' +
-        '<text x="40" y="-5" font-size="10" fill="#F57F17">&#9733;&#9733;&#9733;&#9733;&#9733;</text>' +
-      '</g>' +
-      '<g transform="translate(590,130)">' +
-        '<path d="M0,50 L0,35 Q5,10 30,8 L80,8 Q100,10 105,30 L115,35 L115,50 Z" fill="#2E7D32" stroke="#212121" stroke-width="2"/>' +
-        '<path d="M28,8 Q32,-5 55,-7 Q78,-5 80,8" fill="#2E7D32" stroke="#212121" stroke-width="1.5"/>' +
-        '<path d="M32,6 Q35,-2 53,-3 L53,6 Z" fill="#B3E5FC" stroke="#212121" stroke-width="1"/>' +
-        '<circle cx="25" cy="52" r="10" fill="#212121"/><circle cx="25" cy="52" r="5" fill="#F57F17"/>' +
-        '<circle cx="92" cy="52" r="10" fill="#212121"/><circle cx="92" cy="52" r="5" fill="#F57F17"/>' +
-        '<text x="40" y="-5" font-size="10" fill="#F57F17">&#9733;&#9733;&#9733;&#9733;&#9733;</text>' +
-      '</g>' +
-      '<!-- Defeated lemons retreating -->' +
-      '<g transform="translate(140,210)">' +
-        '<ellipse cx="12" cy="10" rx="10" ry="7" fill="#F57F17" stroke="#212121" stroke-width="1.5"/>' +
-        '<circle cx="9" cy="8" r="1.5" fill="#212121"/><circle cx="15" cy="8" r="1.5" fill="#212121"/>' +
-        '<path d="M10,13 Q12,11 14,13" fill="none" stroke="#212121" stroke-width="1"/>' +
-        '<line x1="8" y1="4" x2="5" y2="1" stroke="#212121" stroke-width="1"/>' +
-        '<line x1="16" y1="4" x2="19" y2="1" stroke="#212121" stroke-width="1"/>' +
-      '</g>' +
-      '<g transform="translate(620,215)">' +
-        '<ellipse cx="12" cy="10" rx="10" ry="7" fill="#F57F17" stroke="#212121" stroke-width="1.5"/>' +
-        '<circle cx="9" cy="8" r="1.5" fill="#212121"/><circle cx="15" cy="8" r="1.5" fill="#212121"/>' +
-        '<path d="M10,13 Q12,11 14,13" fill="none" stroke="#212121" stroke-width="1"/>' +
-      '</g>' +
-      '<!-- Peacock feather eyes -->' +
-      '<g transform="translate(30,230)"><ellipse cx="10" cy="6" rx="8" ry="5" fill="#2E7D32" stroke="#212121" stroke-width="1"/><ellipse cx="10" cy="6" rx="4" ry="3" fill="#1565C0"/><ellipse cx="10" cy="6" rx="2" ry="1" fill="#212121"/></g>' +
-      '<g transform="translate(745,230)"><ellipse cx="10" cy="6" rx="8" ry="5" fill="#2E7D32" stroke="#212121" stroke-width="1"/><ellipse cx="10" cy="6" rx="4" ry="3" fill="#1565C0"/><ellipse cx="10" cy="6" rx="2" ry="1" fill="#212121"/></g>' +
-      '<!-- Bottom band -->' +
-      '<rect x="16" y="242" width="768" height="22" fill="#E53935" stroke="#212121" stroke-width="1.5"/>' +
-      '<g fill="#F57F17" stroke="#212121" stroke-width="1">' +
-        '<circle cx="60" cy="253" r="5"/><circle cx="120" cy="253" r="5"/><circle cx="180" cy="253" r="5"/>' +
-        '<circle cx="240" cy="253" r="5"/><circle cx="300" cy="253" r="5"/><circle cx="360" cy="253" r="5"/>' +
-        '<circle cx="420" cy="253" r="5"/><circle cx="480" cy="253" r="5"/><circle cx="540" cy="253" r="5"/>' +
-        '<circle cx="600" cy="253" r="5"/><circle cx="660" cy="253" r="5"/><circle cx="720" cy="253" r="5"/>' +
-      '</g>' +
-    '</svg>';
-  }
-
-  function getEndArtBalanced() {
-    return '<svg viewBox="0 0 800 280" xmlns="http://www.w3.org/2000/svg">' +
-      '<rect width="800" height="280" fill="#FFFDE7"/>' +
-      '<rect x="0" y="0" width="800" height="14" fill="#F57F17"/>' +
-      '<rect x="0" y="266" width="800" height="14" fill="#F57F17"/>' +
-      '<rect x="0" y="0" width="14" height="280" fill="#F57F17"/>' +
-      '<rect x="786" y="0" width="14" height="280" fill="#F57F17"/>' +
-      '<rect x="14" y="14" width="772" height="252" fill="none" stroke="#212121" stroke-width="2"/>' +
-      '<!-- Top band -->' +
-      '<rect x="16" y="16" width="768" height="22" fill="#E53935" stroke="#212121" stroke-width="1.5"/>' +
-      '<g fill="#F57F17" stroke="#212121" stroke-width="1">' +
-        '<ellipse cx="80" cy="27" rx="8" ry="5"/><ellipse cx="160" cy="27" rx="8" ry="5"/>' +
-        '<ellipse cx="240" cy="27" rx="8" ry="5"/><ellipse cx="320" cy="27" rx="8" ry="5"/>' +
-        '<ellipse cx="400" cy="27" rx="8" ry="5"/><ellipse cx="480" cy="27" rx="8" ry="5"/>' +
-        '<ellipse cx="560" cy="27" rx="8" ry="5"/><ellipse cx="640" cy="27" rx="8" ry="5"/>' +
-        '<ellipse cx="720" cy="27" rx="8" ry="5"/>' +
-      '</g>' +
-      '<text x="400" y="58" text-anchor="middle" font-family="serif" font-size="13" font-weight="bold" fill="#F57F17" letter-spacing="3">The Scales of the Market</text>' +
-      '<!-- Balance scale -->' +
-      '<line x1="400" y1="75" x2="400" y2="190" stroke="#212121" stroke-width="3"/>' +
-      '<circle cx="400" cy="75" r="6" fill="#F57F17" stroke="#212121" stroke-width="2"/>' +
-      '<line x1="300" y1="130" x2="500" y2="130" stroke="#212121" stroke-width="3"/>' +
-      '<!-- Left pan: good deals -->' +
-      '<path d="M260,135 Q280,170 300,135" fill="none" stroke="#212121" stroke-width="2"/>' +
-      '<line x1="260" y1="135" x2="300" y2="130" stroke="#212121" stroke-width="1.5"/>' +
-      '<ellipse cx="280" cy="168" rx="28" ry="8" fill="#2E7D32" stroke="#212121" stroke-width="2"/>' +
-      '<g transform="translate(262,145)">' +
-        '<path d="M0,18 L0,12 Q2,3 10,2 L26,2 Q32,3 34,10 L38,12 L38,18 Z" fill="#2E7D32" stroke="#212121" stroke-width="1.5"/>' +
-        '<circle cx="8" cy="19" r="4" fill="#212121"/><circle cx="30" cy="19" r="4" fill="#212121"/>' +
-      '</g>' +
-      '<text x="280" y="195" text-anchor="middle" font-family="serif" font-size="10" fill="#2E7D32" font-weight="bold">Good Deals</text>' +
-      '<!-- Right pan: lemons -->' +
-      '<path d="M460,135 Q480,170 500,135" fill="none" stroke="#212121" stroke-width="2"/>' +
-      '<line x1="460" y1="135" x2="500" y2="130" stroke="#212121" stroke-width="1.5"/>' +
-      '<ellipse cx="480" cy="168" rx="28" ry="8" fill="#E53935" stroke="#212121" stroke-width="2"/>' +
-      '<g transform="translate(465,148)">' +
-        '<ellipse cx="15" cy="12" rx="12" ry="9" fill="#F57F17" stroke="#212121" stroke-width="1.5"/>' +
-        '<circle cx="12" cy="10" r="1.5" fill="#212121"/><circle cx="18" cy="10" r="1.5" fill="#212121"/>' +
-      '</g>' +
-      '<text x="480" y="195" text-anchor="middle" font-family="serif" font-size="10" fill="#E53935" font-weight="bold">Lemons</text>' +
-      '<!-- Buyer figure contemplating -->' +
-      '<circle cx="130" cy="120" r="20" fill="#D4A574" stroke="#212121" stroke-width="2.5"/>' +
-      '<path d="M110,115 Q115,97 130,95 Q145,97 150,115" fill="#212121" stroke="#212121" stroke-width="2"/>' +
-      '<ellipse cx="138" cy="118" rx="4" ry="3" fill="#FFFDE7" stroke="#212121" stroke-width="1.5"/>' +
-      '<circle cx="139" cy="118" r="1.5" fill="#212121"/>' +
-      '<path d="M115,140 L112,200 Q120,205 130,203 Q140,205 148,200 L145,140 Z" fill="#F57F17" stroke="#212121" stroke-width="2"/>' +
-      '<path d="M112,200 L110,240 Q130,245 150,240 L148,200" fill="#FFFDE7" stroke="#212121" stroke-width="2"/>' +
-      '<!-- Hand on chin thinking -->' +
-      '<path d="M145,155 L160,140 L162,143" fill="none" stroke="#D4A574" stroke-width="2.5"/>' +
-      '<!-- Thought cloud -->' +
-      '<ellipse cx="180" cy="95" rx="25" ry="12" fill="#FFFDE7" stroke="#212121" stroke-width="1.5"/>' +
-      '<text x="180" y="99" text-anchor="middle" font-family="serif" font-size="8" fill="#F57F17" font-weight="bold">Hmm...</text>' +
-      '<!-- Kavitha honest seller -->' +
-      '<circle cx="650" cy="120" r="20" fill="#D4A574" stroke="#212121" stroke-width="2.5"/>' +
-      '<path d="M630,115 Q632,97 650,92 Q668,97 670,115" fill="#E53935" stroke="#212121" stroke-width="2"/>' +
-      '<ellipse cx="650" cy="96" rx="12" ry="4" fill="#F57F17" stroke="#212121" stroke-width="1"/>' +
-      '<ellipse cx="658" cy="118" rx="4" ry="3" fill="#FFFDE7" stroke="#212121" stroke-width="1.5"/>' +
-      '<circle cx="659" cy="118" r="1.5" fill="#212121"/>' +
-      '<path d="M635,140 L632,200 Q640,205 650,203 Q660,205 668,200 L665,140 Z" fill="#2E7D32" stroke="#212121" stroke-width="2"/>' +
-      '<path d="M632,200 L630,240 Q650,245 670,240 L668,200" fill="#F57F17" stroke="#212121" stroke-width="2"/>' +
-      '<!-- Decorative paisleys -->' +
-      '<path d="M30,200 Q35,180 48,185 Q55,190 52,205 Q48,218 30,210 Z" fill="#E53935" stroke="#212121" stroke-width="1.5" opacity=".6"/>' +
-      '<path d="M750,200 Q745,180 732,185 Q725,190 728,205 Q732,218 750,210 Z" fill="#E53935" stroke="#212121" stroke-width="1.5" opacity=".6"/>' +
-      '<!-- Bottom band -->' +
-      '<rect x="16" y="242" width="768" height="22" fill="#2E7D32" stroke="#212121" stroke-width="1.5"/>' +
-      '<g fill="#E53935" stroke="#212121" stroke-width="1">' +
-        '<circle cx="80" cy="253" r="5"/><circle cx="160" cy="253" r="5"/><circle cx="240" cy="253" r="5"/>' +
-        '<circle cx="320" cy="253" r="5"/><circle cx="400" cy="253" r="5"/><circle cx="480" cy="253" r="5"/>' +
-        '<circle cx="560" cy="253" r="5"/><circle cx="640" cy="253" r="5"/><circle cx="720" cy="253" r="5"/>' +
-      '</g>' +
-    '</svg>';
-  }
-
-  function getEndArtDefeat(lemonPct) {
-    return '<svg viewBox="0 0 800 280" xmlns="http://www.w3.org/2000/svg">' +
-      '<rect width="800" height="280" fill="#FFFDE7"/>' +
-      '<rect x="0" y="0" width="800" height="14" fill="#E53935"/>' +
-      '<rect x="0" y="266" width="800" height="14" fill="#E53935"/>' +
-      '<rect x="0" y="0" width="14" height="280" fill="#E53935"/>' +
-      '<rect x="786" y="0" width="14" height="280" fill="#E53935"/>' +
-      '<rect x="14" y="14" width="772" height="252" fill="none" stroke="#212121" stroke-width="2"/>' +
-      '<!-- Top band -->' +
-      '<rect x="16" y="16" width="768" height="22" fill="#212121" stroke="#212121" stroke-width="1.5"/>' +
-      '<g fill="#E53935" stroke="#FFFDE7" stroke-width="1">' +
-        '<ellipse cx="80" cy="27" rx="8" ry="5"/><ellipse cx="160" cy="27" rx="8" ry="5"/>' +
-        '<ellipse cx="240" cy="27" rx="8" ry="5"/><ellipse cx="320" cy="27" rx="8" ry="5"/>' +
-        '<ellipse cx="400" cy="27" rx="8" ry="5"/><ellipse cx="480" cy="27" rx="8" ry="5"/>' +
-        '<ellipse cx="560" cy="27" rx="8" ry="5"/><ellipse cx="640" cy="27" rx="8" ry="5"/>' +
-        '<ellipse cx="720" cy="27" rx="8" ry="5"/>' +
-      '</g>' +
-      '<text x="400" y="58" text-anchor="middle" font-family="serif" font-size="14" font-weight="bold" fill="#E53935" letter-spacing="3">The Lemons Prevail</text>' +
-      '<!-- Despairing buyer figure, head down -->' +
-      '<circle cx="400" cy="110" r="22" fill="#D4A574" stroke="#212121" stroke-width="2.5"/>' +
-      '<path d="M378,105 Q382,85 400,82 Q418,85 422,105" fill="#212121" stroke="#212121" stroke-width="2"/>' +
-      '<ellipse cx="408" cy="108" rx="4" ry="3" fill="#FFFDE7" stroke="#212121" stroke-width="1.5"/>' +
-      '<circle cx="409" cy="109" r="1.5" fill="#212121"/>' +
-      '<path d="M406,120 Q410,118 414,120" fill="none" stroke="#212121" stroke-width="1.5"/>' +
-      '<!-- Tear drop -->' +
-      '<path d="M404,114 Q405,118 404,122" fill="none" stroke="#1565C0" stroke-width="1.5"/>' +
-      '<circle cx="404" cy="123" r="2" fill="#1565C0"/>' +
-      '<!-- Body slumped -->' +
-      '<path d="M384,132 L382,205 Q390,210 400,208 Q410,210 418,205 L416,132 Z" fill="#9E9E9E" stroke="#212121" stroke-width="2.5"/>' +
-      '<path d="M382,205 L380,245 Q400,250 420,245 L418,205" fill="#BDBDBD" stroke="#212121" stroke-width="2"/>' +
-      '<!-- Arms hanging down -->' +
-      '<path d="M416,148 L435,200" stroke="#D4A574" stroke-width="2.5"/>' +
-      '<path d="M384,148 L365,200" stroke="#D4A574" stroke-width="2.5"/>' +
-      '<!-- Empty wallet falling -->' +
-      '<rect x="430" y="195" width="18" height="12" rx="2" fill="#9E9E9E" stroke="#212121" stroke-width="1.5" transform="rotate(20,439,201)"/>' +
-      '<!-- Invading lemon army -->' +
-      '<g fill="#F57F17" stroke="#212121" stroke-width="2">' +
-        '<!-- Row 1: big lemons -->' +
-        '<ellipse cx="100" cy="150" rx="22" ry="16"/>' +
-        '<ellipse cx="200" cy="140" rx="20" ry="14"/>' +
-        '<ellipse cx="600" cy="140" rx="20" ry="14"/>' +
-        '<ellipse cx="700" cy="150" rx="22" ry="16"/>' +
-        '<!-- Row 2: medium lemons -->' +
-        '<ellipse cx="150" cy="190" rx="18" ry="13"/>' +
-        '<ellipse cx="260" cy="180" rx="16" ry="12"/>' +
-        '<ellipse cx="540" cy="180" rx="16" ry="12"/>' +
-        '<ellipse cx="650" cy="190" rx="18" ry="13"/>' +
-        '<!-- Row 3: small lemons -->' +
-        '<ellipse cx="80" cy="220" rx="14" ry="10"/>' +
-        '<ellipse cx="310" cy="210" rx="14" ry="10"/>' +
-        '<ellipse cx="490" cy="210" rx="14" ry="10"/>' +
-        '<ellipse cx="720" cy="220" rx="14" ry="10"/>' +
-      '</g>' +
-      '<!-- Evil eyes on lemons -->' +
-      '<g fill="#212121">' +
-        '<circle cx="95" cy="148" r="2"/><circle cx="105" cy="148" r="2"/>' +
-        '<path d="M97,155 Q100,158 103,155" fill="none" stroke="#212121" stroke-width="1"/>' +
-        '<circle cx="195" cy="138" r="2"/><circle cx="205" cy="138" r="2"/>' +
-        '<path d="M197,145 Q200,148 203,145" fill="none" stroke="#212121" stroke-width="1"/>' +
-        '<circle cx="595" cy="138" r="2"/><circle cx="605" cy="138" r="2"/>' +
-        '<path d="M597,145 Q600,148 603,145" fill="none" stroke="#212121" stroke-width="1"/>' +
-        '<circle cx="695" cy="148" r="2"/><circle cx="705" cy="148" r="2"/>' +
-        '<path d="M697,155 Q700,158 703,155" fill="none" stroke="#212121" stroke-width="1"/>' +
-        '<circle cx="145" cy="188" r="1.5"/><circle cx="155" cy="188" r="1.5"/>' +
-        '<circle cx="255" cy="178" r="1.5"/><circle cx="265" cy="178" r="1.5"/>' +
-        '<circle cx="535" cy="178" r="1.5"/><circle cx="545" cy="178" r="1.5"/>' +
-        '<circle cx="645" cy="188" r="1.5"/><circle cx="655" cy="188" r="1.5"/>' +
-      '</g>' +
-      '<!-- Lemon stems/leaves -->' +
-      '<g fill="#2E7D32" stroke="#212121" stroke-width="1">' +
-        '<ellipse cx="118" cy="138" rx="5" ry="3" transform="rotate(-30,118,138)"/>' +
-        '<ellipse cx="216" cy="130" rx="5" ry="3" transform="rotate(-30,216,130)"/>' +
-        '<ellipse cx="584" cy="130" rx="5" ry="3" transform="rotate(30,584,130)"/>' +
-        '<ellipse cx="682" cy="138" rx="5" ry="3" transform="rotate(30,682,138)"/>' +
-      '</g>' +
-      '<!-- Kavitha leaving/fading (honest seller exits market) -->' +
-      '<g opacity=".35">' +
-        '<circle cx="50" cy="120" r="16" fill="#D4A574" stroke="#212121" stroke-width="2"/>' +
-        '<path d="M34,115 Q38,100 50,98 Q62,100 66,115" fill="#E53935" stroke="#212121" stroke-width="1.5"/>' +
-        '<path d="M38,136 L36,180 Q43,183 50,182 Q57,183 64,180 L62,136 Z" fill="#2E7D32" stroke="#212121" stroke-width="2"/>' +
-        '<!-- Arrow showing exit -->' +
-        '<path d="M35,150 L15,150" stroke="#E53935" stroke-width="2" marker-end="none"/>' +
-        '<polygon points="15,145 5,150 15,155" fill="#E53935"/>' +
-      '</g>' +
-      '<text x="50" y="200" text-anchor="middle" font-family="serif" font-size="8" fill="#E53935" opacity=".5">exits</text>' +
-      '<!-- Bottom band -->' +
-      '<rect x="16" y="242" width="768" height="22" fill="#212121" stroke="#212121" stroke-width="1.5"/>' +
-      '<g fill="#F57F17" stroke="#212121" stroke-width="1">' +
-        '<circle cx="80" cy="253" r="5"/><circle cx="160" cy="253" r="5"/><circle cx="240" cy="253" r="5"/>' +
-        '<circle cx="320" cy="253" r="5"/><circle cx="400" cy="253" r="5"/><circle cx="480" cy="253" r="5"/>' +
-        '<circle cx="560" cy="253" r="5"/><circle cx="640" cy="253" r="5"/><circle cx="720" cy="253" r="5"/>' +
-      '</g>' +
-    '</svg>';
-  }
-
   // ── End Screen ───────────────────────────────────────────────────
 
   function showEndScreen() {
@@ -1932,25 +770,8 @@ body { padding-top: 56px; }
 
     var scoreClass = netProfit >= 0 ? 'positive' : 'negative';
     var title = netProfit >= 50 ? 'Market Savvy!' : (netProfit >= 0 ? 'Broke Even' : 'The Lemons Won');
-    var titleIcon = netProfit >= 50 ? IMXIcon('Star', 14) : (netProfit >= 0 ? IMXIcon('Bar_chart', 14) : IMXIcon('Warning', 14));
 
-    var html = '<div class="fade-in" style="max-width:700px;">';
-
-    // ── Pattachitra End Screen Story Art ──
-    html += '<div class="end-story-art">';
-    if (netProfit >= 50) {
-      // VICTORY: Buyer triumphant, balanced market
-      html += getEndArtVictory();
-    } else if (netProfit >= 0) {
-      // BALANCED: Mixed outcome
-      html += getEndArtBalanced();
-    } else {
-      // DEFEAT: Lemons dominate, market collapse
-      html += getEndArtDefeat(lemonPct);
-    }
-    html += '</div>';
-
-    html += '<div style="font-size:48px;margin-bottom:12px;">' + titleIcon + '</div>';
+    var html = '<div class="stack">';
     html += '<h1>' + title + '</h1>';
     html += '<p style="color:var(--text-dim);margin-bottom:8px;">You played ' + TOTAL_ROUNDS + ' rounds of the market for lemons.</p>';
     html += '<div class="final-score ' + scoreClass + '">' + (netProfit >= 0 ? '+' : '') + netProfit + ' tokens</div>';
@@ -2037,61 +858,7 @@ body { padding-top: 56px; }
 
 })();
 </script>
-<script src="../js/game-shell.js?v=9"></script>
-<!-- ImpactMojo Theme Toggle JS -->
 <script src="/js/theme.js"></script>
-<!-- ImpactMojo Paper Plane -->
-<script src="/js/planes.js" defer></script>
-<!-- ImpactMojo Footer -->
-<footer class="im-footer" role="contentinfo">
-<div class="im-footer-content">
-<p class="im-footer-made">Made with &#10084; by <a href="https://www.pinpointventures.in" rel="noopener noreferrer" target="_blank">PinPoint Ventures</a></p>
-<div class="im-footer-grid">
-<div class="im-footer-section">
-<h4>About ImpactMojo</h4>
-<ul>
-<li><a href="../about.html">About Us</a></li>
-<li><a href="../contact.html">Contact</a></li>
-<li><a href="https://github.com/ImpactMojo/ImpactMojo" rel="noopener noreferrer" target="_blank">GitHub</a></li>
-<li><a href="../transparency.html">Transparency</a></li>
-</ul>
-</div>
-<div class="im-footer-section">
-<h4>Legal</h4>
-<ul>
-<li><a href="../privacy-policy.html">Privacy Policy</a></li>
-<li><a href="../terms-of-service.html">Terms of Service</a></li>
-<li><a href="../disclaimer.html">Disclaimer</a></li>
-<li><a href="../data-protection.html">Data Protection</a></li>
-</ul>
-</div>
-<div class="im-footer-section">
-<h4>Quick Links</h4>
-<ul>
-<li><a href="../catalog.html">All Courses</a></li>
-<li><a href="../premium.html">Membership</a></li>
-<li><a href="../coaching.html">Coaching</a></li>
-</ul>
-</div>
-<div class="im-footer-section">
-<h4>Resources</h4>
-<ul>
-<li><a href="../handouts.html">Handouts</a></li>
-<li><a href="../blog.html">Blog</a></li>
-<li><a href="../faq.html">FAQ</a></li>
-<li><a href="../sitemap.html">Sitemap</a></li>
-<li><a href="/docs/" rel="noopener noreferrer" target="_blank">Documentation</a></li>
-</ul>
-</div>
-</div>
-<div class="im-footer-bottom">
-<p>&copy; 2026 ImpactMojo. All content for educational purposes only.</p>
-<p>Released under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" rel="noopener noreferrer license" target="_blank">CC BY-NC-ND 4.0</a> | Supported by <a href="https://www.pinpointventures.in" rel="noopener noreferrer" target="_blank">PinPoint Ventures</a></p>
-</div>
-</div>
-</footer>
-
-
 <!-- Supabase Auth -->
 <script src="/js/vendor/supabase-js-2.114.0.js"></script>
 <script src="/js/state-manager.js"></script>

@@ -21,1254 +21,35 @@
 <meta name="twitter:description" content="Contribute tokens to a shared village well alongside four AI players over ten rounds: experience the free-rider problem at the heart of public goods.">
 <meta name="twitter:image" content="https://www.impactmojo.in/assets/og/games-public-good-game-f870e4dd.jpg">
 <!-- share:end -->
-<!-- ImpactMojo Fonts: Amaranth (h1, h2) + Inter (body and smaller headings) + JetBrains Mono (code); set in js/game-shell.js -->
 <link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="/css/site-chrome.css">
+<link rel="stylesheet" href="/css/game-stage.css">
+<link rel="stylesheet" href="/css/game-art.css">
 <style>
-/* ── Reset & Base ───────────────────────────────────────────── */
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { font-size: 16px; scroll-behavior: smooth; }
-body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  background: #0F172A;
-  color: #E2E8F0;
-  line-height: 1.6;
-  min-height: 100vh;
-  overflow-x: hidden;
-}
-
-/* ── Utility ────────────────────────────────────────────────── */
-.hidden { display: none !important; }
-.fade-in { animation: fadeIn 0.5s ease-out forwards; }
-.fade-up { animation: fadeUp 0.6s ease-out forwards; }
-.scale-in { animation: scaleIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
-
-@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-@keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes scaleIn { from { opacity: 0; transform: scale(0.85); } to { opacity: 1; transform: scale(1); } }
-@keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
-@keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
-@keyframes countUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes slideDown { from { opacity: 0; max-height: 0; } to { opacity: 1; max-height: 800px; } }
-@keyframes spin { to { transform: rotate(360deg); } }
-
-/* ── Layout ─────────────────────────────────────────────────── */
-.container {
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 0 1rem;
-}
-
-/* ── Screen: Welcome ────────────────────────────────────────── */
-#welcome-screen {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 2rem 1rem;
-}
-
-.welcome-header {
-  text-align: center;
-  margin-bottom: 2.5rem;
-}
-
-.welcome-header .tag {
-  display: inline-block;
-  background: linear-gradient(135deg, #F59E0B22, #F59E0B11);
-  border: 1px solid #F59E0B44;
-  color: #F59E0B;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 0.35rem 1rem;
-  border-radius: 100px;
-  margin-bottom: 1rem;
-}
-
-.welcome-header h1 {
-  font-size: clamp(2rem, 5vw, 3.2rem);
-  font-weight: 800;
-  background: linear-gradient(135deg, #F8FAFC, #94A3B8);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  line-height: 1.15;
-  margin-bottom: 1rem;
-}
-
-.welcome-header p {
-  font-size: 1.1rem;
-  color: #94A3B8;
-  max-width: 600px;
-  margin: 0 auto;
-}
-
-.concept-card {
-  background: linear-gradient(135deg, #1E293B, #1a2436);
-  border: 1px solid #334155;
-  border-radius: 16px;
-  padding: 1.75rem;
-  margin-bottom: 2rem;
-  max-width: 700px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.concept-card h3 {
-  color: #F59E0B;
-  font-size: 1rem;
-  font-weight: 600;
-  margin-bottom: 0.75rem;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.concept-card p {
-  color: #CBD5E1;
-  font-size: 0.95rem;
-}
-
-.concept-card .rules {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.75rem;
-  margin-top: 1rem;
-}
-
-.concept-card .rule {
-  background: #0F172A;
-  border-radius: 10px;
-  padding: 0.85rem;
-  text-align: center;
-}
-
-.concept-card .rule .num {
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: #F59E0B;
-}
-
-.concept-card .rule .label {
-  font-size: 0.78rem;
-  color: #94A3B8;
-  margin-top: 0.15rem;
-}
-
-/* Agent cards on welcome */
-.agents-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 1rem;
-  max-width: 900px;
-  margin: 0 auto 2.5rem;
-}
-
-.agent-intro-card {
-  background: #1E293B;
-  border: 1px solid #334155;
-  border-radius: 14px;
-  padding: 1.25rem;
-  transition: transform 0.3s, border-color 0.3s;
-}
-
-.agent-intro-card:hover {
-  transform: translateY(-4px);
-  border-color: #475569;
-}
-
-.agent-intro-card .avatar {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 700;
-  font-size: 1.1rem;
-  color: #0F172A;
-  margin-bottom: 0.75rem;
-}
-
-.agent-intro-card .name {
-  font-weight: 700;
-  font-size: 1.05rem;
-  color: #F8FAFC;
-}
-
-.agent-intro-card .role {
-  font-size: 0.8rem;
-  color: #F59E0B;
-  margin-bottom: 0.1rem;
-}
-
-.agent-intro-card .location {
-  font-size: 0.75rem;
-  color: #64748B;
-  margin-bottom: 0.6rem;
-}
-
-.agent-intro-card .desc {
-  font-size: 0.82rem;
-  color: #94A3B8;
-  line-height: 1.5;
-}
-
-/* Buttons */
-.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  background: linear-gradient(135deg, #F59E0B, #D97706);
-  color: #0F172A;
-  font-weight: 700;
-  font-size: 1.1rem;
-  padding: 0.9rem 2.5rem;
-  border: none;
-  border-radius: 12px;
-  cursor: pointer;
-  transition: transform 0.2s, box-shadow 0.2s;
-  box-shadow: 0 4px 24px #F59E0B33;
-}
-
-.btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 32px #F59E0B44;
-}
-
-.btn-primary:active { transform: translateY(0); }
-
-.btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  background: #1E293B;
-  color: #E2E8F0;
-  font-weight: 600;
-  font-size: 0.95rem;
-  padding: 0.7rem 1.8rem;
-  border: 1px solid #334155;
-  border-radius: 10px;
-  cursor: pointer;
-  transition: background 0.2s, border-color 0.2s;
-}
-
-.btn-secondary:hover {
-  background: #273449;
-  border-color: #475569;
-}
-
-.start-container { text-align: center; }
-
-/* ── Screen: Game ───────────────────────────────────────────── */
-#game-screen {
-  min-height: 100vh;
-  padding-bottom: 2rem;
-}
-
-/* Top bar */
-.top-bar {
-  background: #1E293B;
-  border-bottom: 1px solid #334155;
-  padding: 0.85rem 1rem;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-}
-
-.top-bar-inner {
-  max-width: 960px;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  flex-wrap: wrap;
-}
-
-.top-bar .stat {
-  text-align: center;
-}
-
-.top-bar .stat .label {
-  font-size: 0.7rem;
-  color: #64748B;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-.top-bar .stat .value {
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: #F8FAFC;
-}
-
-.top-bar .stat .value.amber { color: #F59E0B; }
-.top-bar .stat .value.emerald { color: #10B981; }
-
-/* Agent panel */
-.agent-panel {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0.75rem;
-  margin: 1.25rem auto;
-  max-width: 960px;
-  padding: 0 1rem;
-}
-
-.agent-card {
-  background: #1E293B;
-  border: 1px solid #334155;
-  border-radius: 12px;
-  padding: 1rem;
-  text-align: center;
-  transition: border-color 0.3s, box-shadow 0.3s;
-}
-
-.agent-card.highlight {
-  border-color: #F59E0B;
-  box-shadow: 0 0 20px #F59E0B22;
-}
-
-.agent-card .avatar {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 700;
-  font-size: 1rem;
-  color: #0F172A;
-  margin: 0 auto 0.5rem;
-}
-
-.agent-card .name {
-  font-weight: 600;
-  font-size: 0.9rem;
-  color: #F8FAFC;
-}
-
-.agent-card .archetype {
-  font-size: 0.7rem;
-  color: #64748B;
-  margin-bottom: 0.4rem;
-}
-
-.agent-card .last-action {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: #94A3B8;
-  min-height: 1.4em;
-}
-
-.agent-card .earnings {
-  font-size: 0.75rem;
-  color: #64748B;
-  margin-top: 0.25rem;
-}
-
-/* Contribution area */
-.contribution-area {
-  max-width: 600px;
-  margin: 1.5rem auto;
-  padding: 0 1rem;
-}
-
-.contribution-card {
-  background: linear-gradient(135deg, #1E293B, #1a2436);
-  border: 1px solid #334155;
-  border-radius: 16px;
-  padding: 2rem;
-  text-align: center;
-}
-
-.contribution-card h2 {
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: #F8FAFC;
-  margin-bottom: 0.5rem;
-}
-
-.contribution-card .subtitle {
-  font-size: 0.9rem;
-  color: #64748B;
-  margin-bottom: 1.5rem;
-}
-
-.slider-container {
-  position: relative;
-  padding: 0.5rem 0;
-  margin-bottom: 1rem;
-}
-
-.slider-labels {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.75rem;
-  color: #64748B;
-  margin-bottom: 0.5rem;
-}
-
-input[type="range"] {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 100%;
-  height: 8px;
-  border-radius: 4px;
-  background: linear-gradient(90deg, #EF4444, #F59E0B 50%, #10B981);
-  outline: none;
-  cursor: pointer;
-}
-
-input[type="range"]::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: #F8FAFC;
-  border: 3px solid #F59E0B;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
-  cursor: pointer;
-  transition: transform 0.15s;
-}
-
-input[type="range"]::-webkit-slider-thumb:hover {
-  transform: scale(1.15);
-}
-
-input[type="range"]::-moz-range-thumb {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: #F8FAFC;
-  border: 3px solid #F59E0B;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
-  cursor: pointer;
-}
-
-.preview {
-  display: flex;
-  justify-content: center;
-  gap: 2rem;
-  margin: 1.25rem 0;
-}
-
-.preview .item {
-  text-align: center;
-}
-
-.preview .item .amount {
-  font-size: 2rem;
-  font-weight: 800;
-  transition: all 0.15s;
-}
-
-.preview .item .amount.contribute { color: #10B981; }
-.preview .item .amount.keep { color: #F59E0B; }
-
-.preview .item .lbl {
-  font-size: 0.8rem;
-  color: #64748B;
-}
-
-.btn-submit {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  background: linear-gradient(135deg, #10B981, #059669);
-  color: #FFF;
-  font-weight: 700;
-  font-size: 1.05rem;
-  padding: 0.85rem 2.5rem;
-  border: none;
-  border-radius: 12px;
-  cursor: pointer;
-  transition: transform 0.2s, box-shadow 0.2s;
-  box-shadow: 0 4px 20px #10B98133;
-  min-width: 200px;
-}
-
-.btn-submit:hover:not(:disabled) {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 28px #10B98144;
-}
-
-.btn-submit:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.btn-submit.loading::after {
-  content: '';
-  width: 18px;
-  height: 18px;
-  border: 2px solid #fff4;
-  border-top-color: #fff;
-  border-radius: 50%;
-  animation: spin 0.6s linear infinite;
-}
-
-/* Results overlay */
-.results-overlay {
-  position: fixed;
-  inset: 0;
-  background: #0F172Aee;
-  z-index: 200;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1rem;
-}
-
-.results-card {
-  background: #1E293B;
-  border: 1px solid #334155;
-  border-radius: 20px;
-  padding: 2rem;
-  max-width: 560px;
-  width: 100%;
-  max-height: 90vh;
-  overflow-y: auto;
-}
-
-.results-card h2 {
-  text-align: center;
-  font-size: 1.3rem;
-  margin-bottom: 1.25rem;
-  color: #F8FAFC;
-}
-
-.results-pot {
-  text-align: center;
-  margin-bottom: 1.5rem;
-}
-
-.results-pot .flow {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  flex-wrap: wrap;
-}
-
-.results-pot .flow .box {
-  background: #0F172A;
-  border-radius: 12px;
-  padding: 0.8rem 1.2rem;
-  text-align: center;
-}
-
-.results-pot .flow .box .num {
-  font-size: 1.6rem;
-  font-weight: 800;
-  color: #F59E0B;
-}
-
-.results-pot .flow .box .lbl {
-  font-size: 0.72rem;
-  color: #64748B;
-}
-
-.results-pot .flow .arrow {
-  font-size: 1.4rem;
-  color: #475569;
-}
-
-.results-breakdown {
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-  margin-bottom: 1.25rem;
-}
-
-.result-row {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  background: #0F172A;
-  border-radius: 10px;
-  padding: 0.65rem 0.85rem;
-  animation: fadeUp 0.5s ease-out both;
-}
-
-.result-row:nth-child(2) { animation-delay: 0.08s; }
-.result-row:nth-child(3) { animation-delay: 0.16s; }
-.result-row:nth-child(4) { animation-delay: 0.24s; }
-.result-row:nth-child(5) { animation-delay: 0.32s; }
-
-.result-row .avatar-sm {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 700;
-  font-size: 0.8rem;
-  color: #0F172A;
-  flex-shrink: 0;
-}
-
-.result-row .info { flex: 1; }
-.result-row .info .nm { font-weight: 600; font-size: 0.88rem; color: #F8FAFC; }
-.result-row .info .detail { font-size: 0.75rem; color: #64748B; }
-
-.result-row .earned {
-  font-weight: 700;
-  font-size: 1.05rem;
-  color: #10B981;
-}
-
-.results-insight {
-  background: linear-gradient(135deg, #F59E0B11, #F59E0B08);
-  border: 1px solid #F59E0B33;
-  border-radius: 12px;
-  padding: 1rem;
-  margin-bottom: 1.25rem;
-}
-
-.results-insight .title {
-  font-weight: 600;
-  font-size: 0.85rem;
-  color: #F59E0B;
-  margin-bottom: 0.3rem;
-}
-
-.results-insight p {
-  font-size: 0.85rem;
-  color: #CBD5E1;
-  line-height: 1.55;
-}
-
-.results-card .btn-container { text-align: center; }
-
-/* History panel */
-.history-section {
-  max-width: 960px;
-  margin: 1.5rem auto;
-  padding: 0 1rem;
-}
-
-.history-toggle {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  background: none;
-  border: none;
-  color: #94A3B8;
-  font-size: 0.9rem;
-  font-weight: 600;
-  cursor: pointer;
-  padding: 0.5rem 0;
-  transition: color 0.2s;
-}
-
-.history-toggle:hover { color: #F8FAFC; }
-
-.history-toggle .chevron {
-  transition: transform 0.3s;
-  font-size: 0.75rem;
-}
-
-.history-toggle.open .chevron { transform: rotate(180deg); }
-
-.history-table-wrap {
-  overflow-x: auto;
-  margin-top: 0.75rem;
-  animation: slideDown 0.4s ease-out;
-}
-
-.history-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.82rem;
-}
-
-.history-table th {
-  background: #1E293B;
-  color: #94A3B8;
-  font-weight: 600;
-  text-align: center;
-  padding: 0.6rem 0.75rem;
-  border-bottom: 1px solid #334155;
-  white-space: nowrap;
-}
-
-.history-table td {
-  text-align: center;
-  padding: 0.55rem 0.75rem;
-  border-bottom: 1px solid #1E293B;
-  color: #CBD5E1;
-}
-
-.history-table tr:hover td { background: #1E293B44; }
-
-.history-table .high { color: #10B981; font-weight: 600; }
-.history-table .low { color: #EF4444; font-weight: 600; }
-.history-table .mid { color: #F59E0B; font-weight: 600; }
-
-/* ── Screen: End ────────────────────────────────────────────── */
-#end-screen {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 2rem 1rem;
-}
-
-.end-header {
-  text-align: center;
-  margin-bottom: 2rem;
-}
-
-.end-header h1 {
-  font-size: clamp(1.8rem, 4vw, 2.8rem);
-  font-weight: 800;
-  color: #F8FAFC;
-  margin-bottom: 0.5rem;
-}
-
-.end-header p {
-  color: #94A3B8;
-  font-size: 1rem;
-}
-
-.standings {
-  max-width: 560px;
-  margin: 0 auto 2rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.standing-row {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  background: #1E293B;
-  border: 1px solid #334155;
-  border-radius: 14px;
-  padding: 1rem 1.25rem;
-  animation: fadeUp 0.5s ease-out both;
-}
-
-.standing-row:nth-child(1) { animation-delay: 0.1s; }
-.standing-row:nth-child(2) { animation-delay: 0.2s; }
-.standing-row:nth-child(3) { animation-delay: 0.3s; }
-.standing-row:nth-child(4) { animation-delay: 0.4s; }
-.standing-row:nth-child(5) { animation-delay: 0.5s; }
-
-.standing-row.first {
-  border-color: #F59E0B;
-  background: linear-gradient(135deg, #1E293B, #2a2520);
-}
-
-.standing-row .rank {
-  font-size: 1.4rem;
-  font-weight: 800;
-  color: #475569;
-  width: 2rem;
-  text-align: center;
-}
-
-.standing-row.first .rank { color: #F59E0B; }
-
-.standing-row .avatar-sm {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 700;
-  font-size: 0.95rem;
-  color: #0F172A;
-  flex-shrink: 0;
-}
-
-.standing-row .info { flex: 1; }
-.standing-row .info .nm { font-weight: 700; font-size: 1rem; color: #F8FAFC; }
-.standing-row .info .detail { font-size: 0.78rem; color: #64748B; }
-
-.standing-row .total {
-  font-weight: 800;
-  font-size: 1.3rem;
-  color: #10B981;
-}
-
-.standing-row.is-player .nm { color: #F59E0B; }
-
-/* Insights cards */
-.end-insights {
-  max-width: 700px;
-  margin: 0 auto 2rem;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1rem;
-}
-
-.insight-card {
-  background: #1E293B;
-  border: 1px solid #334155;
-  border-radius: 14px;
-  padding: 1.25rem;
-}
-
-.insight-card h3 {
-  font-size: 0.9rem;
-  font-weight: 700;
-  margin-bottom: 0.5rem;
-}
-
-.insight-card h3.red { color: #EF4444; }
-.insight-card h3.emerald { color: #10B981; }
-.insight-card h3.amber { color: #F59E0B; }
-.insight-card h3.blue { color: #3B82F6; }
-
-.insight-card p {
-  font-size: 0.85rem;
-  color: #94A3B8;
-  line-height: 1.55;
-}
-
-.end-actions { text-align: center; }
-
-/* ── Tooltip ────────────────────────────────────────────────── */
-.info-tip {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  background: #334155;
-  color: #94A3B8;
-  font-size: 0.7rem;
-  font-weight: 700;
-  cursor: help;
-  position: relative;
-  vertical-align: middle;
-  margin-left: 4px;
-}
-
-.info-tip .tip-text {
-  display: none;
-  position: absolute;
-  bottom: calc(100% + 8px);
-  left: 50%;
-  transform: translateX(-50%);
-  background: #0F172A;
-  border: 1px solid #334155;
-  border-radius: 10px;
-  padding: 0.75rem;
-  font-size: 0.78rem;
-  font-weight: 400;
-  color: #CBD5E1;
-  width: 240px;
-  line-height: 1.5;
-  z-index: 300;
-  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
-}
-
-.info-tip:hover .tip-text,
-.info-tip:focus .tip-text { display: block; }
-
-/* ── Responsive ─────────────────────────────────────────────── */
-@media (max-width: 700px) {
-  .agent-panel { grid-template-columns: repeat(2, 1fr); }
-  .agents-grid { grid-template-columns: 1fr 1fr; }
-  .concept-card .rules { grid-template-columns: 1fr 1fr; }
-  .end-insights { grid-template-columns: 1fr; }
-  .preview { gap: 1.25rem; }
-  .preview .item .amount { font-size: 1.5rem; }
-  .results-pot .flow { gap: 0.5rem; }
-  .results-pot .flow .box .num { font-size: 1.2rem; }
-}
-
-@media (max-width: 480px) {
-  .agent-panel { grid-template-columns: 1fr 1fr; gap: 0.5rem; }
-  .agents-grid { grid-template-columns: 1fr; }
-  .top-bar-inner { justify-content: center; gap: 1.25rem; }
-}
-
-/* ── Story Screens (Madhubani) ─────────────────────────────── */
-.story-screen {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  background: #0F172A;
-  padding: 2rem 1rem;
-  animation: fadeIn 1s ease-out forwards;
-}
-
-.story-card {
-  background: #1E293B;
-  border: 3px solid #C62828;
-  border-radius: 20px;
-  padding: 2.5rem 2rem;
-  max-width: 860px;
-  width: 100%;
-  text-align: center;
-  box-shadow: 0 0 40px rgba(198,40,40,0.15), 0 0 80px rgba(249,168,37,0.08);
-}
-
-.story-card .story-svg-container {
-  margin: 0 auto 1.5rem;
-  max-width: 800px;
-}
-
-.story-card .story-svg-container svg {
-  width: 100%;
-  height: auto;
-  border-radius: 12px;
-}
-
-.story-card .story-text {
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: 1.15rem;
-  color: #E2E8F0;
-  line-height: 1.8;
-  max-width: 640px;
-  margin: 0 auto 1.5rem;
-  font-style: italic;
-}
-
-.story-card .story-text strong {
-  color: #F9A825;
-  font-style: normal;
-}
-
-.btn-story {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  background: linear-gradient(135deg, #C62828, #E65100);
-  color: #FFF;
-  font-family: Georgia, serif;
-  font-weight: 700;
-  font-size: 1.1rem;
-  padding: 0.9rem 2.5rem;
-  border: none;
-  border-radius: 12px;
-  cursor: pointer;
-  transition: transform 0.2s, box-shadow 0.2s;
-  box-shadow: 0 4px 24px rgba(198,40,40,0.3);
-}
-
-.btn-story:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 32px rgba(198,40,40,0.4);
-}
-
-/* Mid-game story modal */
-.story-modal-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(15,23,42,0.92);
-  z-index: 250;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1rem;
-  animation: fadeIn 0.5s ease-out;
-}
-
-.story-modal {
-  background: #1E293B;
-  border: 3px solid #E65100;
-  border-radius: 20px;
-  padding: 2rem;
-  max-width: 700px;
-  width: 100%;
-  text-align: center;
-  animation: scaleIn 0.5s ease-out;
-}
-
-.story-modal .story-svg-container {
-  margin: 0 auto 1.25rem;
-  max-width: 600px;
-}
-
-.story-modal .story-svg-container svg {
-  width: 100%;
-  height: auto;
-}
-
-.story-modal .story-text {
-  font-family: Georgia, serif;
-  font-size: 1rem;
-  color: #CBD5E1;
-  line-height: 1.7;
-  margin-bottom: 1.25rem;
-  font-style: italic;
-}
-
-/* End story section */
-.end-story-section {
-  max-width: 700px;
-  margin: 0 auto 2.5rem;
-  text-align: center;
-  animation: fadeUp 0.8s ease-out;
-}
-
-.end-story-section .story-svg-container {
-  margin: 0 auto 1.25rem;
-}
-
-.end-story-section .story-svg-container svg {
-  width: 100%;
-  height: auto;
-  border-radius: 12px;
-}
-
-.end-story-section .story-text {
-  font-family: Georgia, serif;
-  font-size: 1.05rem;
-  color: #CBD5E1;
-  line-height: 1.7;
-  font-style: italic;
-  max-width: 600px;
-  margin: 0 auto;
-}
-
-@media (max-width: 700px) {
-  .story-card { padding: 1.5rem 1rem; }
-  .story-card .story-text { font-size: 1rem; }
-  .story-modal { padding: 1.5rem 1rem; }
-}
-
-/* Madhubani SVG art styles */
-.madhubani-art { display: block; margin: 0 auto; }
-.madhubani-art .crosshatch { stroke: #1A1A2E; stroke-width: 1; }
-.madhubani-art .outline { stroke: #1A1A2E; stroke-width: 2.5; fill: none; }
-.madhubani-art .outline-thin { stroke: #1A1A2E; stroke-width: 1.5; fill: none; }
-
-@keyframes fadeInSlow { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: scale(1); } }
-.story-screen .story-card { animation: fadeInSlow 1.2s ease-out forwards; }
-
-.story-title {
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: 1.6rem;
-  font-weight: 700;
-  color: var(--im-ink-warn, #92400E);
-  margin-bottom: 0.5rem;
-  letter-spacing: 0.02em;
-}
-
-/* This page declares one palette and no dark block: in dark mode the site
-   chrome paints the body #0F172A while these tokens stay. The inks above are
-   right on the light surface and about 3:1 on the dark one, so the dark theme
-   takes the brighter pair. */
-@media (prefers-color-scheme: dark){:root{--im-accent:#38BDF8;--im-secondary-accent:#A5B4FC;--im-success:#6EE7B7;}}
-[data-theme="dark"],body.dark-mode,html.dark{--im-accent:#38BDF8;--im-secondary-accent:#A5B4FC;--im-success:#6EE7B7;}
-
-:root{--im-ink-warn:#92400E}
-@media (prefers-color-scheme: dark){:root{--im-ink-warn:#FCD34D}}
-[data-theme="dark"],body.dark-mode,html.dark{--im-ink-warn:#FCD34D}
-.im-series-note{max-width:720px;margin:0 auto 24px;padding:10px 14px;border:1px solid currentColor;border-left-width:4px;border-radius:0 8px 8px 0;font-size:.9rem;line-height:1.55;color:inherit;text-align:left}
-.im-series-note a{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:2px}
-</style>
-<style>
-/* ===== ImpactMojo Design System ===== */
-:root {
-    --im-primary-bg: #0F172A;
-    --im-secondary-bg: #1E293B;
-    --im-accent: #0369A1;
-    --im-accent-hover: #0284C7;
-    --im-secondary-accent: #4F46E5;
-    --im-success: #047857;
-    --im-text-primary: #F1F5F9;
-    --im-text-secondary: #CBD5E1;
-    --im-text-muted: #94A3B8;
-    --im-card-bg: #1E293B;
-    --im-hover-bg: #334155;
-    --im-border: #334155;
-    --im-nav-bg: rgba(15, 23, 42, 0.95);
-    --im-gradient: linear-gradient(135deg, #0EA5E9 0%, #6366F1 100%);
-}
-[data-theme="light"] {
-    --im-primary-bg: #F8FAFC;
-    --im-secondary-bg: #FFFFFF;
-    --im-accent: #0284C7;
-    --im-accent-hover: #0369A1;
-    --im-text-primary: #0F172A;
-    --im-text-secondary: #475569;
-    --im-text-muted: #94A3B8;
-    --im-card-bg: #FFFFFF;
-    --im-hover-bg: #F1F5F9;
-    --im-border: #E2E8F0;
-    --im-nav-bg: rgba(248, 250, 252, 0.95);
-}
-
-/* ImpactMojo Top Bar */
-.im-topbar {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 9999;
-    background: var(--im-nav-bg, rgba(15, 23, 42, 0.95));
-    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-    border-bottom: 1px solid var(--im-border, #334155);
-    padding: 0.5rem 1rem;
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 0.75rem; flex-wrap: wrap;
-    font-family: 'Inter', sans-serif;
-}
-.im-topbar a { text-decoration: none; }
-.im-topbar-left {
-    display: flex; align-items: center; gap: 0.75rem;
-}
-.im-topbar-home {
-    display: flex; align-items: center; gap: 0.5rem;
-    color: var(--im-text-primary, #F1F5F9);
-    font-weight: 700; font-size: 1rem;
-    background: var(--im-gradient);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    background-clip: text;
-}
-.im-topbar-home svg { width: 24px; height: 24px; flex-shrink: 0; }
-.im-topbar-right {
-    display: flex; align-items: center; gap: 0.5rem;
-}
-.im-premium-btn {
-    background: var(--im-gradient);
-    color: #fff !important;
-    padding: 0.35rem 0.85rem;
-    border-radius: 6px;
-    font-size: 0.8rem;
-    font-weight: 600;
-    display: flex; align-items: center; gap: 0.35rem;
-    transition: opacity 0.2s;
-    -webkit-text-fill-color: #fff;
-}
-.im-browse-btn { display: inline-flex; align-items: center; gap: 0.4rem; font-family: 'Inter', sans-serif; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; color: var(--im-text, #1C1917); background: var(--im-surface, #FFFFFF); border: 1.5px solid var(--im-border, #E2E8F0); padding: 0.5rem 1rem; border-radius: 0.5rem; text-decoration: none; transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease; }
-.im-browse-btn:hover { background: #027AB8; color: #FFFFFF; border-color: var(--im-accent, #0EA5E9); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(14, 165, 233, 0.25); }
-.im-browse-btn svg { width: 14px; height: 14px; }
-@media (prefers-color-scheme: dark) { .im-browse-btn { color: rgba(255,255,255,0.9); background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.18); } .im-browse-btn:hover { background: #027AB8; border-color: var(--im-accent, #0EA5E9); color: #FFFFFF; } }
-.im-premium-btn:hover { opacity: 0.9; }
-.im-premium-btn svg { width: 14px; height: 14px; }
-
-/* Theme Selector - 3 mode */
-.im-theme-selector {
-    display: flex; gap: 2px;
-    background: var(--im-card-bg, #1E293B);
-    border: 1px solid var(--im-border, #334155);
-    border-radius: 8px; padding: 2px;
-}
-.im-theme-btn {
-    background: transparent; border: none;
-    color: var(--im-text-secondary, #94A3B8);
-    padding: 6px; border-radius: 5px; cursor: pointer;
-    transition: all 0.2s; display: flex; align-items: center;
-    justify-content: center; width: 30px; height: 30px;
-}
-.im-theme-btn:hover {
-    background: var(--im-hover-bg, #334155);
-    color: var(--im-text-primary, #F1F5F9);
-}
-.im-theme-btn.active {
-    background: #027AB8;
-    color: #fff;
-}
-.im-theme-btn svg { width: 16px; height: 16px; }
-
-/* Paper Plane */
-.im-paper-plane {
-    position: fixed; top: 15%; right: 8%;
-    width: 120px; height: 120px;
-    opacity: 0.15; z-index: 0;
-    pointer-events: none;
-    animation: im-fly 25s ease-in-out infinite;
-}
-[data-theme="light"] .im-paper-plane { opacity: 0.2; }
-@keyframes im-fly {
-    0%, 100% { transform: translate(0, 0) rotate(0deg); }
-    20% { transform: translate(60px, -40px) rotate(12deg); }
-    40% { transform: translate(120px, 30px) rotate(-8deg); }
-    60% { transform: translate(40px, 60px) rotate(15deg); }
-    80% { transform: translate(-30px, 20px) rotate(-5deg); }
-}
-
-/* ImpactMojo Footer */
-.im-footer {
-    background: var(--im-secondary-bg, #1E293B);
-    border-top: 1px solid var(--im-border, #334155);
-    padding: 2rem 1rem; margin-top: auto;
-    font-family: 'Inter', sans-serif;
-    color: var(--im-text-secondary, #94A3B8);
-}
-.im-footer-content {
-    max-width: 1100px; margin: 0 auto;
-}
-.im-footer-made {
-    text-align: center; margin-bottom: 1.5rem;
-    font-size: 0.9rem; color: var(--im-text-muted, #64748B);
-}
-.im-footer-made a { color: var(--im-accent, #0EA5E9); }
-.im-footer-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 1.5rem; margin-bottom: 1.5rem;
-}
-.im-footer-section h4 {
-    font-family: 'Inter', sans-serif;
-    color: var(--im-text-primary, #F1F5F9);
-    font-size: 0.9rem; margin-bottom: 0.75rem;
-    font-weight: 600;
-}
-.im-footer-section ul { list-style: none; padding: 0; margin: 0; }
-.im-footer-section li { margin-bottom: 0.4rem; }
-.im-footer-section a {
-    color: var(--im-text-secondary, #94A3B8);
-    text-decoration: none; font-size: 0.85rem;
-    transition: color 0.2s;
-}
-.im-footer-section a:hover { color: var(--im-accent, #0EA5E9); }
-.im-footer-bottom {
-    text-align: center; padding-top: 1rem;
-    border-top: 1px solid var(--im-border, #334155);
-    font-size: 0.8rem; color: var(--im-text-muted, #64748B);
-}
-.im-footer-bottom p { margin: 0.25rem 0; }
-.im-footer-bottom a { color: var(--im-accent, #0EA5E9); text-decoration: none; }
-
-/* Mobile Responsive */
-@media (max-width: 768px) {
-    .im-topbar { padding: 0.4rem 0.75rem; gap: 0.5rem; }
-    .im-topbar-home { font-size: 0.85rem; }
-    .im-topbar-home svg { width: 20px; height: 20px; }
-    .im-premium-btn { padding: 0.3rem 0.6rem; font-size: 0.75rem; }
-    .im-theme-btn { width: 26px; height: 26px; padding: 4px; }
-    .im-theme-btn svg { width: 14px; height: 14px; }
-    .im-paper-plane { width: 80px; height: 80px; top: 10%; right: 5%; }
-    .im-footer-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
-}
-@media (max-width: 480px) {
-    .im-footer-grid { grid-template-columns: 1fr; }
-    .im-topbar-home span { display: none; }
-}
-
-/* ImpactMojo Global Font Overrides */
-body { font-family: 'Inter', sans-serif !important; }
-h1, h2, h3, h4, h5, h6 { font-family: 'Inter', sans-serif !important; }
-code, pre, .monospace, kbd, samp { font-family: 'JetBrains Mono', monospace !important; }
-/* Phone: the bar carries six controls and ran 100px past the screen, cutting off Premium and the theme buttons. Browse is hidden (the logo goes home), Premium becomes an icon, and the system-theme button goes (light and dark stay), so the bar stays on one row. */
-@media (max-width: 640px) {
-    .im-topbar { flex-wrap: nowrap; }
-    .im-topbar-right { flex: 1 1 0; min-width: 0; flex-wrap: nowrap; justify-content: flex-end; gap: 0.3rem; }
-    .im-browse-btn { display: none !important; }
-    .im-premium-btn { font-size: 0 !important; gap: 0 !important; padding: 0.45rem !important; min-width: 36px; min-height: 36px; justify-content: center; }
-    .im-premium-btn svg { width: 18px; height: 18px; }
-    .im-theme-btn[data-imtheme="system"] { display: none; }
-    .im-theme-btn { width: 34px; height: 34px; }
-    .im-topbar-home, .im-topbar-right .auth-logged-out, .im-topbar-right .auth-logged-in { display: inline-flex; align-items: center; min-height: 36px; }
-    .tab-btn { min-height: 40px; }
-}
+.screen:not(.hidden),.stack{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);align-content:start}
+.intro:not(.hidden){padding-top:clamp(4px,8vh,80px)}
+@media (max-width:999px){.intro:not(.hidden){padding-top:0}}
+.screen>:is(.btn-start,.btn-restart,.btn-story,.btn-primary,.btn){justify-self:start}
+.big{font:700 3rem/1 Amaranth,Inter,sans-serif;font-variant-numeric:tabular-nums}
+.k,.label{font-size:.86rem;font-weight:600;color:var(--ink2);line-height:1.3}.v,.value{font:700 1.5rem/1.15 Amaranth,Inter,sans-serif;font-variant-numeric:tabular-nums}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+
+.welcome-header p,.concept-card p{margin-top:10px}.tag{font-weight:600;color:var(--ink2)}.concept-card h3{font:700 1.4rem/1.2 Amaranth,Inter,sans-serif}
+.rules{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 22px;margin-top:14px;padding:14px 18px;border-radius:14px;background:var(--t-blue)}.rules .num{font:700 1.6rem/1.15 Amaranth,Inter,sans-serif}.rules .label{white-space:nowrap}
+.start-container{position:sticky;bottom:0;padding:12px 0;background:var(--paper)}
+.top-bar-inner{display:flex;justify-content:space-between;gap:6px 18px;padding-bottom:12px;border-bottom:2px solid var(--ink)}
+.contribution-area{order:-1}.top-bar{order:-2}.contribution-card{padding:20px 22px;border-radius:14px;background:var(--t-blue)}.contribution-card .subtitle{margin-top:8px}.contribution-card h2{font-size:1.5rem}
+.info-tip{position:relative;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--paper);color:var(--link);font:700 .9rem/1 Inter,sans-serif;vertical-align:middle;cursor:help}.info-tip::after{content:"";position:absolute;inset:-9px}
+.tip-text{display:none;position:absolute;z-index:5;top:34px;left:50%;translate:-50% 0;width:min(320px,72vw);padding:14px 16px;border-radius:10px;background:var(--ink);color:var(--paper);font:400 .92rem/1.5 Inter,sans-serif;text-align:left}.info-tip:is(:hover,:focus) .tip-text{display:block}
+.slider-labels{display:flex;justify-content:space-between;margin-top:12px;font-size:.92rem;font-weight:600}
+.preview{display:flex;gap:34px;margin:2px 0 14px}.preview .item{display:flex;align-items:baseline;gap:8px}.amount{font:700 2.1rem/1 Amaranth,Inter,sans-serif;font-variant-numeric:tabular-nums}.preview .lbl{font-weight:600}
+.agent-panel{display:grid}.agent-card{display:grid;grid-template-columns:36px minmax(0,1fr) auto;column-gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--hair)}.agent-card .dot{grid-row:1/3}.agent-card .n{font-weight:700;line-height:1.3}.agent-card .r{grid-column:2;grid-row:2;font-size:.9rem;color:var(--ink2)}.last-action{grid-column:3;grid-row:1;text-align:right;font-weight:700}.earnings{grid-column:3;grid-row:2;text-align:right;font-size:.9rem;color:var(--ink2);font-variant-numeric:tabular-nums}
+.history-toggle{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0;border:0;background:none;color:var(--link);font-weight:600!important}.chevron{display:inline-flex;transition:transform .2s}.history-toggle.open .chevron{transform:rotate(180deg)}.history-table-wrap{overflow-x:auto}.high{color:var(--i-green);font-weight:700}.low{color:var(--i-red);font-weight:700}
+#results-overlay h2{font-size:2rem}.flow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px;padding:16px 20px;border-radius:14px;background:var(--t-blue)}.flow>*+*{margin-top:0!important}.flow .num{font:700 1.8rem/1.1 Amaranth,Inter,sans-serif}.flow .lbl{font-size:.9rem;font-weight:600;color:var(--ink2)}
+.results-breakdown{margin-top:10px}.result-row,.standing-row{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--hair)}.info{flex:1;min-width:0}.nm{font-weight:700;line-height:1.3}.detail{font-size:.9rem;color:var(--ink2)}.earned,.total{font:700 1.3rem/1 Amaranth,Inter,sans-serif;font-variant-numeric:tabular-nums}.rank{width:1.2em;font-weight:700;color:var(--ink2)}.is-player{background:var(--t-blue);margin:0 -12px;padding-inline:12px;border-radius:8px}
+.results-insight{margin-top:14px;padding:16px 20px;border-radius:14px;background:var(--t-amber)}.results-insight .title{font-weight:700}.results-insight p{margin-top:4px}.btn-container{position:sticky;bottom:-40px;padding:14px 0;background:var(--paper)}
+.story-text{margin-bottom:22px!important}.end-header p{margin-top:10px}.end-story-section .story-text{margin:0!important}.end-insights{display:grid;gap:20px}.insight-card p{margin-top:4px}
+@media (max-width:480px){.top-bar .label{font-size:.78rem}.top-bar .value{font-size:1.25rem}.rules{gap:8px 14px}.flow{padding:14px}.flow .lbl{font-size:.82rem}.contribution-card{padding:16px}}
 </style>
 <!-- Google Analytics -->
 <script async src="/js/ga-load.js"></script>
@@ -1277,11 +58,6 @@ code, pre, .monospace, kbd, samp { font-family: 'JetBrains Mono', monospace !imp
 
 <meta name="robots" content="index, follow">
 
-<style>
-/* Body clears fixed im-topbar (added by site-wide audit fix) */
-body { padding-top: 56px; }
-@media (max-width: 768px) { body { padding-top: 52px; } }
-</style>
 <link rel="icon" type="image/png" href="/assets/images/favicon.png">
 <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
 <script type="application/ld+json">
@@ -1299,576 +75,27 @@ body { padding-top: 56px; }
   }
 }
 </script>
-<style>
-.back-link{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;color:inherit;text-decoration:none;margin-bottom:12px;transition:opacity .2s}
-#story-intro .back-link, .story-screen .back-link { color:#CBD5E1 !important }
-.back-link:hover{opacity:1;text-decoration:none}
-</style>
 </head>
-<body>
-<!-- ImpactMojo Top Bar -->
-<div class="im-topbar" id="imTopbar">
-    <div class="im-topbar-left">
-        <a href="../index.html" class="im-topbar-home">
-            <img src="/assets/images/ImpactMojo%20Logo.png" alt="ImpactMojo" width="24" height="24" style="border-radius:4px;">
-            <span>ImpactMojo</span>
-        </a>
-    </div>
-    <div class="im-topbar-right">
-        <a href="/catalog.html" class="im-browse-btn" title="Browse all content"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Browse</a>
-    
-        <a href="../premium.html" class="im-premium-btn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-            Membership
-        </a>
-        <div class="im-theme-selector" aria-label="Theme selection">
-            <button class="im-theme-btn" data-imtheme="system" title="System theme" aria-label="Use system theme">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-            </button>
-            <button class="im-theme-btn" data-imtheme="light" title="Light theme" aria-label="Use light theme">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-            </button>
-            <button class="im-theme-btn" data-imtheme="dark" title="Dark theme" aria-label="Use dark theme">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-            </button>
-        </div>
-    </div>
-</div>
-
-
+<body class="gs">
+<a href="#main-content" class="skip-link">Skip to the game</a>
+<main class="gs-main" id="main-content">
+<div class="gs-view"><div class="gs-scene" data-scene="well"></div></div>
+<div class="gs-side" tabindex="-1">
+<p class="gs-bar gs-new" data-keep><a href="/Games/">All simulations</a><b>The Public Good Game</b></p>
 <!-- ═══════════════════════════════════════════════════════════════
-     STORY INTRO SCREEN (Madhubani Art)
+     STORY INTRO SCREEN
      ═══════════════════════════════════════════════════════════════ -->
-<div id="story-intro" class="story-screen">
-  <a href="/game-library.html" class="back-link story-back">← Back to Games</a>
-  <div class="story-card">
-    <div class="story-title">The Village Well</div>
-    <div class="story-svg-container">
-      <svg viewBox="0 0 800 450" class="madhubani-art" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <!-- Crosshatch pattern -->
-          <pattern id="crosshatch" width="8" height="8" patternUnits="userSpaceOnUse">
-            <line x1="0" y1="0" x2="8" y2="8" stroke="#1A1A2E" stroke-width="0.8"/>
-            <line x1="8" y1="0" x2="0" y2="8" stroke="#1A1A2E" stroke-width="0.8"/>
-          </pattern>
-          <!-- Dot pattern -->
-          <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse">
-            <circle cx="3" cy="3" r="1.2" fill="#1A1A2E"/>
-          </pattern>
-          <!-- Zigzag pattern -->
-          <pattern id="zigzag" width="10" height="6" patternUnits="userSpaceOnUse">
-            <polyline points="0,6 5,0 10,6" fill="none" stroke="#1A1A2E" stroke-width="0.8"/>
-          </pattern>
-          <!-- Parallel lines pattern -->
-          <pattern id="hlines" width="6" height="6" patternUnits="userSpaceOnUse">
-            <line x1="0" y1="3" x2="6" y2="3" stroke="#1A1A2E" stroke-width="0.7"/>
-          </pattern>
-          <!-- Vertical lines -->
-          <pattern id="vlines" width="6" height="6" patternUnits="userSpaceOnUse">
-            <line x1="3" y1="0" x2="3" y2="6" stroke="#1A1A2E" stroke-width="0.7"/>
-          </pattern>
-          <!-- Fish scale pattern -->
-          <pattern id="scales" width="12" height="10" patternUnits="userSpaceOnUse">
-            <path d="M0,10 Q6,4 12,10" fill="none" stroke="#1A1A2E" stroke-width="0.6"/>
-            <path d="M-6,5 Q0,-1 6,5" fill="none" stroke="#1A1A2E" stroke-width="0.6"/>
-          </pattern>
-        </defs>
-
-        <!-- OUTER BORDER: Double-line Madhubani border with fish corners -->
-        <rect x="4" y="4" width="792" height="442" rx="4" fill="none" stroke="#1A1A2E" stroke-width="3"/>
-        <rect x="12" y="12" width="776" height="426" rx="3" fill="none" stroke="#C62828" stroke-width="2"/>
-        <rect x="18" y="18" width="764" height="414" rx="2" fill="none" stroke="#1A1A2E" stroke-width="1.5"/>
-        <!-- Border decoration: small repeating motifs along top -->
-        <g id="border-motif">
-          <circle cx="0" cy="0" r="3" fill="#E65100" stroke="#1A1A2E" stroke-width="1"/>
-          <circle cx="0" cy="0" r="1.5" fill="#F9A825"/>
-        </g>
-        <!-- Top border dots -->
-        <use href="#border-motif" x="40" y="9"/>
-        <use href="#border-motif" x="80" y="9"/>
-        <use href="#border-motif" x="120" y="9"/>
-        <use href="#border-motif" x="160" y="9"/>
-        <use href="#border-motif" x="200" y="9"/>
-        <use href="#border-motif" x="240" y="9"/>
-        <use href="#border-motif" x="280" y="9"/>
-        <use href="#border-motif" x="320" y="9"/>
-        <use href="#border-motif" x="360" y="9"/>
-        <use href="#border-motif" x="400" y="9"/>
-        <use href="#border-motif" x="440" y="9"/>
-        <use href="#border-motif" x="480" y="9"/>
-        <use href="#border-motif" x="520" y="9"/>
-        <use href="#border-motif" x="560" y="9"/>
-        <use href="#border-motif" x="600" y="9"/>
-        <use href="#border-motif" x="640" y="9"/>
-        <use href="#border-motif" x="680" y="9"/>
-        <use href="#border-motif" x="720" y="9"/>
-        <use href="#border-motif" x="760" y="9"/>
-        <!-- Bottom border dots -->
-        <use href="#border-motif" x="40" y="441"/>
-        <use href="#border-motif" x="80" y="441"/>
-        <use href="#border-motif" x="120" y="441"/>
-        <use href="#border-motif" x="160" y="441"/>
-        <use href="#border-motif" x="200" y="441"/>
-        <use href="#border-motif" x="240" y="441"/>
-        <use href="#border-motif" x="280" y="441"/>
-        <use href="#border-motif" x="320" y="441"/>
-        <use href="#border-motif" x="360" y="441"/>
-        <use href="#border-motif" x="400" y="441"/>
-        <use href="#border-motif" x="440" y="441"/>
-        <use href="#border-motif" x="480" y="441"/>
-        <use href="#border-motif" x="520" y="441"/>
-        <use href="#border-motif" x="560" y="441"/>
-        <use href="#border-motif" x="600" y="441"/>
-        <use href="#border-motif" x="640" y="441"/>
-        <use href="#border-motif" x="680" y="441"/>
-        <use href="#border-motif" x="720" y="441"/>
-        <use href="#border-motif" x="760" y="441"/>
-
-        <!-- CORNER FISH (Madhubani fish motif) -->
-        <!-- Top-left fish -->
-        <g transform="translate(30,22) scale(0.7)">
-          <ellipse cx="18" cy="12" rx="16" ry="9" fill="#E65100" stroke="#1A1A2E" stroke-width="2"/>
-          <polygon points="34,12 48,4 48,20" fill="#C62828" stroke="#1A1A2E" stroke-width="1.5"/>
-          <circle cx="12" cy="10" r="3" fill="#F9A825" stroke="#1A1A2E" stroke-width="1"/>
-          <circle cx="12" cy="10" r="1.2" fill="#1A1A2E"/>
-          <path d="M20,7 Q24,12 20,17" fill="none" stroke="#1A1A2E" stroke-width="1"/>
-          <path d="M24,6 Q28,12 24,18" fill="none" stroke="#1A1A2E" stroke-width="1"/>
-          <line x1="36" y1="6" x2="44" y2="4" stroke="#1A1A2E" stroke-width="0.8"/>
-          <line x1="36" y1="18" x2="44" y2="20" stroke="#1A1A2E" stroke-width="0.8"/>
-        </g>
-        <!-- Top-right fish -->
-        <g transform="translate(740,22) scale(-0.7,0.7)">
-          <ellipse cx="18" cy="12" rx="16" ry="9" fill="#E65100" stroke="#1A1A2E" stroke-width="2"/>
-          <polygon points="34,12 48,4 48,20" fill="#C62828" stroke="#1A1A2E" stroke-width="1.5"/>
-          <circle cx="12" cy="10" r="3" fill="#F9A825" stroke="#1A1A2E" stroke-width="1"/>
-          <circle cx="12" cy="10" r="1.2" fill="#1A1A2E"/>
-          <path d="M20,7 Q24,12 20,17" fill="none" stroke="#1A1A2E" stroke-width="1"/>
-          <path d="M24,6 Q28,12 24,18" fill="none" stroke="#1A1A2E" stroke-width="1"/>
-        </g>
-        <!-- Bottom-left fish -->
-        <g transform="translate(30,420) scale(0.7,-0.7)">
-          <ellipse cx="18" cy="12" rx="16" ry="9" fill="#1565C0" stroke="#1A1A2E" stroke-width="2"/>
-          <polygon points="34,12 48,4 48,20" fill="#2E7D32" stroke="#1A1A2E" stroke-width="1.5"/>
-          <circle cx="12" cy="10" r="3" fill="#F9A825" stroke="#1A1A2E" stroke-width="1"/>
-          <circle cx="12" cy="10" r="1.2" fill="#1A1A2E"/>
-          <path d="M20,7 Q24,12 20,17" fill="none" stroke="#1A1A2E" stroke-width="1"/>
-        </g>
-        <!-- Bottom-right fish -->
-        <g transform="translate(740,420) scale(-0.7,-0.7)">
-          <ellipse cx="18" cy="12" rx="16" ry="9" fill="#1565C0" stroke="#1A1A2E" stroke-width="2"/>
-          <polygon points="34,12 48,4 48,20" fill="#2E7D32" stroke="#1A1A2E" stroke-width="1.5"/>
-          <circle cx="12" cy="10" r="3" fill="#F9A825" stroke="#1A1A2E" stroke-width="1"/>
-          <circle cx="12" cy="10" r="1.2" fill="#1A1A2E"/>
-          <path d="M20,7 Q24,12 20,17" fill="none" stroke="#1A1A2E" stroke-width="1"/>
-        </g>
-
-        <!-- BACKGROUND: Warm earth tone -->
-        <rect x="20" y="20" width="760" height="410" fill="#FFF8E1" rx="2"/>
-
-        <!-- ===== SUN WITH FACE (top center) ===== -->
-        <g transform="translate(400,65)">
-          <!-- Sun rays -->
-          <g>
-            <line x1="0" y1="-42" x2="0" y2="-55" stroke="#F9A825" stroke-width="3"/>
-            <line x1="30" y1="-30" x2="40" y2="-40" stroke="#F9A825" stroke-width="3"/>
-            <line x1="-30" y1="-30" x2="-40" y2="-40" stroke="#F9A825" stroke-width="3"/>
-            <line x1="42" y1="0" x2="55" y2="0" stroke="#F9A825" stroke-width="3"/>
-            <line x1="-42" y1="0" x2="-55" y2="0" stroke="#F9A825" stroke-width="3"/>
-            <line x1="30" y1="30" x2="40" y2="40" stroke="#F9A825" stroke-width="2.5"/>
-            <line x1="-30" y1="30" x2="-40" y2="40" stroke="#F9A825" stroke-width="2.5"/>
-            <!-- Decorative rays (triangles) -->
-            <polygon points="0,-44 -6,-56 6,-56" fill="#E65100" stroke="#1A1A2E" stroke-width="1"/>
-            <polygon points="32,-32 24,-46 40,-42" fill="#E65100" stroke="#1A1A2E" stroke-width="1"/>
-            <polygon points="-32,-32 -24,-46 -40,-42" fill="#E65100" stroke="#1A1A2E" stroke-width="1"/>
-            <polygon points="44,0 56,-6 56,6" fill="#E65100" stroke="#1A1A2E" stroke-width="1"/>
-            <polygon points="-44,0 -56,-6 -56,6" fill="#E65100" stroke="#1A1A2E" stroke-width="1"/>
-            <!-- Wavy rays -->
-            <path d="M18,-38 Q22,-48 16,-55" fill="none" stroke="#F9A825" stroke-width="2"/>
-            <path d="M-18,-38 Q-22,-48 -16,-55" fill="none" stroke="#F9A825" stroke-width="2"/>
-            <path d="M38,-18 Q48,-22 55,-16" fill="none" stroke="#F9A825" stroke-width="2"/>
-            <path d="M-38,-18 Q-48,-22 -55,-16" fill="none" stroke="#F9A825" stroke-width="2"/>
-          </g>
-          <!-- Sun circle -->
-          <circle cx="0" cy="0" r="35" fill="#F9A825" stroke="#1A1A2E" stroke-width="2.5"/>
-          <circle cx="0" cy="0" r="30" fill="#FFD54F" stroke="#E65100" stroke-width="1.5"/>
-          <circle cx="0" cy="0" r="25" fill="url(#dots)" stroke="none"/>
-          <!-- Sun face -->
-          <ellipse cx="-10" cy="-6" rx="4" ry="5" fill="#1A1A2E"/>
-          <circle cx="-10" cy="-7" r="1.5" fill="#FFF8E1"/>
-          <ellipse cx="10" cy="-6" rx="4" ry="5" fill="#1A1A2E"/>
-          <circle cx="10" cy="-7" r="1.5" fill="#FFF8E1"/>
-          <path d="M-8,8 Q0,16 8,8" fill="none" stroke="#1A1A2E" stroke-width="2" stroke-linecap="round"/>
-          <circle cx="-18" cy="4" r="4" fill="#E65100" opacity="0.5"/>
-          <circle cx="18" cy="4" r="4" fill="#E65100" opacity="0.5"/>
-          <!-- Nose -->
-          <path d="M0,-2 L-3,4 L3,4 Z" fill="none" stroke="#1A1A2E" stroke-width="1.2"/>
-          <!-- Bindi -->
-          <circle cx="0" cy="-14" r="2.5" fill="#C62828" stroke="#1A1A2E" stroke-width="0.8"/>
-        </g>
-
-        <!-- ===== LEFT TREE with crosshatch leaves ===== -->
-        <g transform="translate(90,120)">
-          <!-- Trunk -->
-          <rect x="-8" y="60" width="16" height="120" fill="#8D6E63" stroke="#1A1A2E" stroke-width="2"/>
-          <rect x="-6" y="65" width="12" height="110" fill="url(#vlines)"/>
-          <!-- Branches -->
-          <line x1="0" y1="80" x2="-30" y2="50" stroke="#8D6E63" stroke-width="4"/>
-          <line x1="0" y1="80" x2="30" y2="45" stroke="#8D6E63" stroke-width="4"/>
-          <line x1="0" y1="100" x2="-25" y2="75" stroke="#8D6E63" stroke-width="3"/>
-          <!-- Leaves (large teardrop shapes with crosshatch) -->
-          <path d="M0,10 Q-30,-20 0,-50 Q30,-20 0,10Z" fill="#2E7D32" stroke="#1A1A2E" stroke-width="2"/>
-          <path d="M0,12 Q-26,-16 0,-44 Q26,-16 0,12Z" fill="url(#crosshatch)"/>
-          <!-- Side leaves -->
-          <path d="M-30,30 Q-55,10 -30,-10 Q-10,10 -30,30Z" fill="#2E7D32" stroke="#1A1A2E" stroke-width="2"/>
-          <path d="M-28,26 Q-50,12 -28,-6 Q-12,12 -28,26Z" fill="url(#crosshatch)"/>
-          <path d="M30,25 Q55,5 30,-15 Q10,5 30,25Z" fill="#4CAF50" stroke="#1A1A2E" stroke-width="2"/>
-          <path d="M28,22 Q50,6 28,-12 Q12,6 28,22Z" fill="url(#crosshatch)"/>
-          <!-- Extra leaves cluster -->
-          <path d="M-15,50 Q-35,35 -15,20 Q0,35 -15,50Z" fill="#4CAF50" stroke="#1A1A2E" stroke-width="1.5"/>
-          <path d="M-14,47 Q-32,36 -14,23 Q0,36 -14,47Z" fill="url(#hlines)"/>
-          <path d="M18,45 Q38,30 18,15 Q2,30 18,45Z" fill="#2E7D32" stroke="#1A1A2E" stroke-width="1.5"/>
-          <path d="M17,42 Q34,31 17,18 Q4,31 17,42Z" fill="url(#hlines)"/>
-          <!-- Fruits/flowers on tree -->
-          <circle cx="-20" cy="5" r="5" fill="#C62828" stroke="#1A1A2E" stroke-width="1.5"/>
-          <circle cx="-20" cy="5" r="2" fill="#E65100"/>
-          <circle cx="22" cy="0" r="5" fill="#E65100" stroke="#1A1A2E" stroke-width="1.5"/>
-          <circle cx="22" cy="0" r="2" fill="#F9A825"/>
-          <circle cx="5" cy="-25" r="4" fill="#C62828" stroke="#1A1A2E" stroke-width="1"/>
-          <!-- Root lines -->
-          <path d="M-8,180 Q-20,185 -30,195" fill="none" stroke="#8D6E63" stroke-width="3"/>
-          <path d="M8,180 Q20,185 30,195" fill="none" stroke="#8D6E63" stroke-width="3"/>
-        </g>
-
-        <!-- ===== RIGHT TREE with crosshatch leaves ===== -->
-        <g transform="translate(710,120)">
-          <!-- Trunk -->
-          <rect x="-8" y="60" width="16" height="120" fill="#8D6E63" stroke="#1A1A2E" stroke-width="2"/>
-          <rect x="-6" y="65" width="12" height="110" fill="url(#vlines)"/>
-          <!-- Leaves -->
-          <path d="M0,10 Q-30,-20 0,-50 Q30,-20 0,10Z" fill="#2E7D32" stroke="#1A1A2E" stroke-width="2"/>
-          <path d="M0,12 Q-26,-16 0,-44 Q26,-16 0,12Z" fill="url(#crosshatch)"/>
-          <path d="M-28,28 Q-52,10 -28,-8 Q-8,10 -28,28Z" fill="#4CAF50" stroke="#1A1A2E" stroke-width="2"/>
-          <path d="M-26,24 Q-48,12 -26,-4 Q-10,12 -26,24Z" fill="url(#crosshatch)"/>
-          <path d="M28,25 Q52,7 28,-13 Q8,7 28,25Z" fill="#2E7D32" stroke="#1A1A2E" stroke-width="2"/>
-          <path d="M26,22 Q48,8 26,-10 Q10,8 26,22Z" fill="url(#crosshatch)"/>
-          <path d="M-12,48 Q-30,36 -12,22 Q2,36 -12,48Z" fill="#4CAF50" stroke="#1A1A2E" stroke-width="1.5"/>
-          <path d="M-11,45 Q-28,35 -11,25 Q2,35 -11,45Z" fill="url(#hlines)"/>
-          <!-- Fruits -->
-          <circle cx="-18" cy="6" r="5" fill="#E65100" stroke="#1A1A2E" stroke-width="1.5"/>
-          <circle cx="-18" cy="6" r="2" fill="#F9A825"/>
-          <circle cx="15" cy="-5" r="4" fill="#C62828" stroke="#1A1A2E" stroke-width="1"/>
-          <!-- Roots -->
-          <path d="M-8,180 Q-20,185 -28,195" fill="none" stroke="#8D6E63" stroke-width="3"/>
-          <path d="M8,180 Q20,185 28,195" fill="none" stroke="#8D6E63" stroke-width="3"/>
-        </g>
-
-        <!-- ===== CENTRAL WELL (geometric Madhubani style) ===== -->
-        <g transform="translate(400,230)">
-          <!-- Well base (stone circle) -->
-          <ellipse cx="0" cy="40" rx="65" ry="18" fill="#8D6E63" stroke="#1A1A2E" stroke-width="2.5"/>
-          <ellipse cx="0" cy="40" rx="60" ry="15" fill="url(#scales)"/>
-          <!-- Well wall -->
-          <rect x="-60" y="-15" width="120" height="55" fill="#D4A574" stroke="#1A1A2E" stroke-width="2"/>
-          <rect x="-55" y="-10" width="110" height="45" fill="url(#zigzag)"/>
-          <!-- Stone pattern on well wall -->
-          <line x1="-55" y1="5" x2="55" y2="5" stroke="#1A1A2E" stroke-width="1"/>
-          <line x1="-55" y1="20" x2="55" y2="20" stroke="#1A1A2E" stroke-width="1"/>
-          <line x1="-25" y1="-10" x2="-25" y2="5" stroke="#1A1A2E" stroke-width="0.8"/>
-          <line x1="5" y1="-10" x2="5" y2="5" stroke="#1A1A2E" stroke-width="0.8"/>
-          <line x1="35" y1="-10" x2="35" y2="5" stroke="#1A1A2E" stroke-width="0.8"/>
-          <line x1="-40" y1="5" x2="-40" y2="20" stroke="#1A1A2E" stroke-width="0.8"/>
-          <line x1="-10" y1="5" x2="-10" y2="20" stroke="#1A1A2E" stroke-width="0.8"/>
-          <line x1="20" y1="5" x2="20" y2="20" stroke="#1A1A2E" stroke-width="0.8"/>
-          <line x1="50" y1="5" x2="50" y2="20" stroke="#1A1A2E" stroke-width="0.8"/>
-          <!-- Well opening (top ellipse with water) -->
-          <ellipse cx="0" cy="-15" rx="55" ry="14" fill="#1565C0" stroke="#1A1A2E" stroke-width="2"/>
-          <ellipse cx="0" cy="-15" rx="45" ry="10" fill="#42A5F5" stroke="none"/>
-          <ellipse cx="0" cy="-15" rx="35" ry="7" fill="#64B5F6" stroke="none"/>
-          <!-- Water ripple lines -->
-          <path d="M-25,-16 Q-15,-20 -5,-16 Q5,-12 15,-16 Q25,-20 30,-16" fill="none" stroke="#FFF" stroke-width="0.8" opacity="0.6"/>
-          <!-- Well posts -->
-          <rect x="-50" y="-70" width="8" height="55" fill="#8D6E63" stroke="#1A1A2E" stroke-width="2"/>
-          <rect x="-48" y="-65" width="4" height="46" fill="url(#vlines)"/>
-          <rect x="42" y="-70" width="8" height="55" fill="#8D6E63" stroke="#1A1A2E" stroke-width="2"/>
-          <rect x="44" y="-65" width="4" height="46" fill="url(#vlines)"/>
-          <!-- Cross beam -->
-          <rect x="-52" y="-78" width="104" height="10" fill="#A1887F" stroke="#1A1A2E" stroke-width="2" rx="2"/>
-          <rect x="-48" y="-76" width="96" height="6" fill="url(#hlines)"/>
-          <!-- Decorative triangles on beam -->
-          <polygon points="-30,-78 -25,-84 -20,-78" fill="#C62828" stroke="#1A1A2E" stroke-width="1"/>
-          <polygon points="0,-78 5,-84 10,-78" fill="#E65100" stroke="#1A1A2E" stroke-width="1"/>
-          <polygon points="20,-78 25,-84 30,-78" fill="#C62828" stroke="#1A1A2E" stroke-width="1"/>
-          <!-- Rope -->
-          <line x1="0" y1="-70" x2="0" y2="-30" stroke="#8D6E63" stroke-width="2"/>
-          <!-- Bucket -->
-          <path d="M-8,-30 L-10,-18 L10,-18 L8,-30 Z" fill="#A1887F" stroke="#1A1A2E" stroke-width="1.5"/>
-          <path d="M-8,-30 Q0,-33 8,-30" fill="none" stroke="#1A1A2E" stroke-width="1.5"/>
-          <rect x="-9" y="-20" width="18" height="2" fill="url(#hlines)" stroke="#1A1A2E" stroke-width="0.5"/>
-          <!-- Decorative arch above well -->
-          <path d="M-55,-78 Q0,-110 55,-78" fill="none" stroke="#C62828" stroke-width="2.5"/>
-          <path d="M-50,-78 Q0,-105 50,-78" fill="none" stroke="#E65100" stroke-width="1.5"/>
-          <!-- Dots on arch -->
-          <circle cx="-35" cy="-90" r="2.5" fill="#F9A825" stroke="#1A1A2E" stroke-width="0.8"/>
-          <circle cx="-15" cy="-97" r="2.5" fill="#F9A825" stroke="#1A1A2E" stroke-width="0.8"/>
-          <circle cx="5" cy="-100" r="2.5" fill="#F9A825" stroke="#1A1A2E" stroke-width="0.8"/>
-          <circle cx="25" cy="-97" r="2.5" fill="#F9A825" stroke="#1A1A2E" stroke-width="0.8"/>
-          <circle cx="40" cy="-88" r="2.5" fill="#F9A825" stroke="#1A1A2E" stroke-width="0.8"/>
-        </g>
-
-        <!-- ===== LEFT PEACOCK (Madhubani style — prosperity) ===== -->
-        <g transform="translate(200,260)">
-          <!-- Tail fan -->
-          <g transform="translate(0,-20)">
-            <path d="M-5,0 Q-55,-50 -45,-85" fill="none" stroke="#1565C0" stroke-width="2.5"/>
-            <ellipse cx="-47" cy="-90" rx="9" ry="12" fill="#1565C0" stroke="#1A1A2E" stroke-width="1.2"/>
-            <ellipse cx="-47" cy="-90" rx="6" ry="8" fill="#2E7D32"/>
-            <ellipse cx="-47" cy="-90" rx="3" ry="5" fill="#F9A825"/>
-            <circle cx="-47" cy="-90" r="2" fill="#1A1A2E"/>
-            <path d="M-5,0 Q-25,-65 -10,-95" fill="none" stroke="#1565C0" stroke-width="2.5"/>
-            <ellipse cx="-11" cy="-100" rx="9" ry="12" fill="#1565C0" stroke="#1A1A2E" stroke-width="1.2"/>
-            <ellipse cx="-11" cy="-100" rx="6" ry="8" fill="#4CAF50"/>
-            <ellipse cx="-11" cy="-100" rx="3" ry="5" fill="#F9A825"/>
-            <circle cx="-11" cy="-100" r="2" fill="#1A1A2E"/>
-            <path d="M-5,0 Q15,-65 30,-90" fill="none" stroke="#1565C0" stroke-width="2.5"/>
-            <ellipse cx="32" cy="-95" rx="9" ry="12" fill="#1565C0" stroke="#1A1A2E" stroke-width="1.2"/>
-            <ellipse cx="32" cy="-95" rx="6" ry="8" fill="#2E7D32"/>
-            <ellipse cx="32" cy="-95" rx="3" ry="5" fill="#F9A825"/>
-            <circle cx="32" cy="-95" r="2" fill="#1A1A2E"/>
-            <path d="M-5,0 Q35,-45 50,-75" fill="none" stroke="#1565C0" stroke-width="2.5"/>
-            <ellipse cx="52" cy="-80" rx="9" ry="12" fill="#1565C0" stroke="#1A1A2E" stroke-width="1.2"/>
-            <ellipse cx="52" cy="-80" rx="6" ry="8" fill="#4CAF50"/>
-            <ellipse cx="52" cy="-80" rx="3" ry="5" fill="#F9A825"/>
-            <circle cx="52" cy="-80" r="2" fill="#1A1A2E"/>
-          </g>
-          <!-- Body -->
-          <ellipse cx="0" cy="15" rx="16" ry="20" fill="#1565C0" stroke="#1A1A2E" stroke-width="2.5"/>
-          <ellipse cx="0" cy="15" rx="12" ry="16" fill="url(#scales)"/>
-          <!-- Neck -->
-          <path d="M-4,0 Q-6,-20 0,-35 Q6,-20 4,0" fill="#1565C0" stroke="#1A1A2E" stroke-width="1.5"/>
-          <!-- Head -->
-          <circle cx="0" cy="-40" r="10" fill="#1565C0" stroke="#1A1A2E" stroke-width="2"/>
-          <ellipse cx="-3" cy="-42" rx="2.5" ry="3" fill="#FFF" stroke="#1A1A2E" stroke-width="0.8"/>
-          <circle cx="-3" cy="-42" r="1.2" fill="#1A1A2E"/>
-          <polygon points="0,-38 -10,-36 -1,-34" fill="#F9A825" stroke="#1A1A2E" stroke-width="0.8"/>
-          <!-- Crown -->
-          <line x1="0" y1="-50" x2="-2" y2="-60" stroke="#1565C0" stroke-width="1.5"/>
-          <circle cx="-2" cy="-62" r="2.5" fill="#F9A825" stroke="#1A1A2E" stroke-width="0.6"/>
-          <line x1="0" y1="-50" x2="2" y2="-62" stroke="#1565C0" stroke-width="1.5"/>
-          <circle cx="2" cy="-64" r="2.5" fill="#F9A825" stroke="#1A1A2E" stroke-width="0.6"/>
-          <line x1="0" y1="-50" x2="0" y2="-64" stroke="#1565C0" stroke-width="1.5"/>
-          <circle cx="0" cy="-66" r="2.5" fill="#F9A825" stroke="#1A1A2E" stroke-width="0.6"/>
-          <!-- Legs -->
-          <line x1="-6" y1="33" x2="-10" y2="55" stroke="#8D6E63" stroke-width="2"/>
-          <line x1="6" y1="33" x2="10" y2="55" stroke="#8D6E63" stroke-width="2"/>
-        </g>
-
-        <!-- ===== RIGHT KINGFISHER (water/commons bird) ===== -->
-        <g transform="translate(615,230) scale(-1,1)">
-          <ellipse cx="0" cy="10" rx="16" ry="24" fill="#1565C0" stroke="#1A1A2E" stroke-width="2.5"/>
-          <ellipse cx="0" cy="16" rx="12" ry="16" fill="#FF6F00" stroke="#1A1A2E" stroke-width="1.5"/>
-          <ellipse cx="0" cy="10" rx="12" ry="20" fill="url(#scales)" opacity="0.3"/>
-          <path d="M-14,5 Q-28,15 -22,30" fill="none" stroke="#0D47A1" stroke-width="2.5"/>
-          <path d="M14,5 Q28,15 22,30" fill="none" stroke="#0D47A1" stroke-width="2.5"/>
-          <path d="M-5,-8 Q-4,-20 0,-28 Q4,-20 5,-8" fill="#1565C0" stroke="#1A1A2E" stroke-width="1.5"/>
-          <circle cx="0" cy="-32" r="12" fill="#1565C0" stroke="#1A1A2E" stroke-width="2"/>
-          <ellipse cx="4" cy="-28" rx="5" ry="6" fill="#FFF" opacity="0.7"/>
-          <ellipse cx="5" cy="-33" rx="2.5" ry="3" fill="#FFF" stroke="#1A1A2E" stroke-width="1"/>
-          <circle cx="5.5" cy="-33" r="1.2" fill="#1A1A2E"/>
-          <path d="M10,-32 L30,-33 L10,-29Z" fill="#1A1A1A" stroke="#1A1A2E" stroke-width="1"/>
-          <line x1="-3" y1="-43" x2="-6" y2="-55" stroke="#1565C0" stroke-width="1.5"/>
-          <line x1="0" y1="-44" x2="0" y2="-58" stroke="#0D47A1" stroke-width="1.5"/>
-          <line x1="3" y1="-43" x2="6" y2="-55" stroke="#1565C0" stroke-width="1.5"/>
-          <circle cx="-6" cy="-57" r="2" fill="#F9A825" stroke="#1A1A2E" stroke-width="0.6"/>
-          <circle cx="0" cy="-60" r="2" fill="#F9A825" stroke="#1A1A2E" stroke-width="0.6"/>
-          <circle cx="6" cy="-57" r="2" fill="#F9A825" stroke="#1A1A2E" stroke-width="0.6"/>
-          <path d="M-5,32 L-8,55" fill="none" stroke="#0D47A1" stroke-width="2"/>
-          <path d="M5,32 L8,55" fill="none" stroke="#1565C0" stroke-width="2"/>
-          <line x1="-6" y1="32" x2="-10" y2="50" stroke="#8D6E63" stroke-width="2"/>
-          <line x1="6" y1="32" x2="10" y2="50" stroke="#8D6E63" stroke-width="2"/>
-          <path d="M-16,50 L-10,50 L-4,50" fill="none" stroke="#8D6E63" stroke-width="1.5"/>
-          <path d="M4,50 L10,50 L16,50" fill="none" stroke="#8D6E63" stroke-width="1.5"/>
-        </g>
-
-        <!-- ===== COMMUNITY FIGURES ===== -->
-        <!-- Figure 1 (woman with vessel, left of well) -->
-        <g transform="translate(290,235)">
-          <!-- Body (triangular sari) -->
-          <polygon points="0,-15 -18,45 18,45" fill="#C62828" stroke="#1A1A2E" stroke-width="2"/>
-          <polygon points="0,-12 -15,42 15,42" fill="url(#zigzag)"/>
-          <!-- Sari decoration -->
-          <line x1="-5" y1="0" x2="-12" y2="30" stroke="#F9A825" stroke-width="1.5"/>
-          <line x1="5" y1="0" x2="12" y2="30" stroke="#F9A825" stroke-width="1.5"/>
-          <!-- Head -->
-          <circle cx="0" cy="-22" r="10" fill="#D4A574" stroke="#1A1A2E" stroke-width="2"/>
-          <circle cx="0" cy="-22" r="7" fill="url(#dots)" opacity="0.3"/>
-          <!-- Face -->
-          <circle cx="-3" cy="-23" r="1.5" fill="#1A1A2E"/>
-          <circle cx="4" cy="-23" r="1.5" fill="#1A1A2E"/>
-          <path d="M-2,-18 Q1,-16 4,-18" fill="none" stroke="#1A1A2E" stroke-width="0.8"/>
-          <!-- Hair/dupatta -->
-          <path d="M-10,-22 Q-12,-32 0,-34 Q12,-32 10,-22" fill="#1A1A2E" stroke="none"/>
-          <path d="M10,-22 Q15,-15 18,-5" fill="none" stroke="#C62828" stroke-width="3"/>
-          <!-- Bindi -->
-          <circle cx="0" cy="-28" r="1.5" fill="#C62828"/>
-          <!-- Arm with vessel -->
-          <line x1="-8" y1="-5" x2="-22" y2="5" stroke="#D4A574" stroke-width="2.5"/>
-          <!-- Vessel -->
-          <ellipse cx="-25" cy="10" rx="8" ry="10" fill="#E65100" stroke="#1A1A2E" stroke-width="1.5"/>
-          <ellipse cx="-25" cy="10" rx="6" ry="7" fill="url(#hlines)"/>
-          <ellipse cx="-25" cy="2" rx="6" ry="3" fill="#E65100" stroke="#1A1A2E" stroke-width="1"/>
-          <!-- Feet -->
-          <line x1="-8" y1="45" x2="-10" y2="55" stroke="#D4A574" stroke-width="2"/>
-          <line x1="8" y1="45" x2="10" y2="55" stroke="#D4A574" stroke-width="2"/>
-        </g>
-
-        <!-- Figure 2 (person near well, right side) -->
-        <g transform="translate(510,235)">
-          <!-- Body -->
-          <polygon points="0,-15 -18,45 18,45" fill="#2E7D32" stroke="#1A1A2E" stroke-width="2"/>
-          <polygon points="0,-12 -15,42 15,42" fill="url(#hlines)"/>
-          <!-- Kurta pattern -->
-          <line x1="-3" y1="0" x2="-10" y2="30" stroke="#F9A825" stroke-width="1"/>
-          <line x1="3" y1="0" x2="10" y2="30" stroke="#F9A825" stroke-width="1"/>
-          <!-- Head -->
-          <circle cx="0" cy="-22" r="10" fill="#D4A574" stroke="#1A1A2E" stroke-width="2"/>
-          <circle cx="-3" cy="-23" r="1.5" fill="#1A1A2E"/>
-          <circle cx="4" cy="-23" r="1.5" fill="#1A1A2E"/>
-          <path d="M-2,-18 Q1,-16 4,-18" fill="none" stroke="#1A1A2E" stroke-width="0.8"/>
-          <!-- Turban -->
-          <path d="M-10,-25 Q-12,-35 0,-37 Q12,-35 10,-25" fill="#E65100" stroke="#1A1A2E" stroke-width="1.5"/>
-          <path d="M-8,-28 Q0,-38 8,-28" fill="url(#zigzag)"/>
-          <!-- Arm holding vessel -->
-          <line x1="8" y1="-5" x2="22" y2="5" stroke="#D4A574" stroke-width="2.5"/>
-          <!-- Vessel -->
-          <ellipse cx="26" cy="10" rx="8" ry="10" fill="#F9A825" stroke="#1A1A2E" stroke-width="1.5"/>
-          <ellipse cx="26" cy="10" rx="6" ry="7" fill="url(#scales)"/>
-          <ellipse cx="26" cy="2" rx="6" ry="3" fill="#F9A825" stroke="#1A1A2E" stroke-width="1"/>
-          <!-- Feet -->
-          <line x1="-8" y1="45" x2="-10" y2="55" stroke="#D4A574" stroke-width="2"/>
-          <line x1="8" y1="45" x2="10" y2="55" stroke="#D4A574" stroke-width="2"/>
-        </g>
-
-        <!-- Figure 3 (small, behind well) -->
-        <g transform="translate(360,200) scale(0.7)">
-          <polygon points="0,-15 -16,40 16,40" fill="#E65100" stroke="#1A1A2E" stroke-width="2"/>
-          <polygon points="0,-12 -13,37 13,37" fill="url(#dots)"/>
-          <circle cx="0" cy="-22" r="9" fill="#D4A574" stroke="#1A1A2E" stroke-width="2"/>
-          <circle cx="-3" cy="-23" r="1.2" fill="#1A1A2E"/>
-          <circle cx="3" cy="-23" r="1.2" fill="#1A1A2E"/>
-          <path d="M-8,-25 Q-10,-34 0,-35 Q10,-34 8,-25" fill="#1A1A2E"/>
-        </g>
-
-        <!-- Figure 4 (small, behind well right) -->
-        <g transform="translate(445,205) scale(0.7)">
-          <polygon points="0,-15 -16,40 16,40" fill="#1565C0" stroke="#1A1A2E" stroke-width="2"/>
-          <polygon points="0,-12 -13,37 13,37" fill="url(#zigzag)"/>
-          <circle cx="0" cy="-22" r="9" fill="#D4A574" stroke="#1A1A2E" stroke-width="2"/>
-          <circle cx="-3" cy="-23" r="1.2" fill="#1A1A2E"/>
-          <circle cx="3" cy="-23" r="1.2" fill="#1A1A2E"/>
-          <path d="M-8,-25 Q-10,-34 0,-35 Q10,-34 8,-25" fill="#1565C0" stroke="#1A1A2E" stroke-width="1"/>
-        </g>
-
-        <!-- ===== LOTUS POND (bottom) ===== -->
-        <!-- Pond -->
-        <ellipse cx="400" cy="385" rx="180" ry="30" fill="#1565C0" opacity="0.3" stroke="#1A1A2E" stroke-width="1.5"/>
-        <ellipse cx="400" cy="385" rx="160" ry="22" fill="#42A5F5" opacity="0.3"/>
-        <!-- Water ripples -->
-        <path d="M260,382 Q280,378 300,382 Q320,386 340,382 Q360,378 380,382 Q400,386 420,382 Q440,378 460,382 Q480,386 500,382 Q520,378 540,382" fill="none" stroke="#FFF" stroke-width="0.8" opacity="0.5"/>
-
-        <!-- Lotus 1 (center) -->
-        <g transform="translate(400,375)">
-          <!-- Outer petals -->
-          <ellipse cx="-18" cy="-5" rx="8" ry="16" fill="#F48FB1" stroke="#C62828" stroke-width="1.5" transform="rotate(-30)"/>
-          <ellipse cx="18" cy="-5" rx="8" ry="16" fill="#F48FB1" stroke="#C62828" stroke-width="1.5" transform="rotate(30)"/>
-          <ellipse cx="-10" cy="-8" rx="7" ry="15" fill="#EC407A" stroke="#C62828" stroke-width="1.5" transform="rotate(-15)"/>
-          <ellipse cx="10" cy="-8" rx="7" ry="15" fill="#EC407A" stroke="#C62828" stroke-width="1.5" transform="rotate(15)"/>
-          <!-- Center petals -->
-          <ellipse cx="-4" cy="-10" rx="6" ry="14" fill="#E91E63" stroke="#C62828" stroke-width="1.2" transform="rotate(-5)"/>
-          <ellipse cx="4" cy="-10" rx="6" ry="14" fill="#E91E63" stroke="#C62828" stroke-width="1.2" transform="rotate(5)"/>
-          <!-- Center -->
-          <circle cx="0" cy="-8" r="5" fill="#F9A825" stroke="#1A1A2E" stroke-width="1"/>
-          <circle cx="0" cy="-8" r="3" fill="url(#dots)"/>
-          <!-- Dot decorations on petals -->
-          <circle cx="-6" cy="-18" r="1" fill="#FFF"/>
-          <circle cx="6" cy="-18" r="1" fill="#FFF"/>
-          <circle cx="0" cy="-20" r="1" fill="#FFF"/>
-          <!-- Leaf -->
-          <ellipse cx="-22" cy="5" rx="16" ry="6" fill="#2E7D32" stroke="#1A1A2E" stroke-width="1.2"/>
-          <line x1="-30" y1="5" x2="-14" y2="5" stroke="#1A1A2E" stroke-width="0.6"/>
-          <ellipse cx="24" cy="5" rx="16" ry="6" fill="#4CAF50" stroke="#1A1A2E" stroke-width="1.2"/>
-          <line x1="16" y1="5" x2="32" y2="5" stroke="#1A1A2E" stroke-width="0.6"/>
-        </g>
-
-        <!-- Lotus 2 (left) -->
-        <g transform="translate(320,388) scale(0.7)">
-          <ellipse cx="-15" cy="-5" rx="7" ry="14" fill="#F48FB1" stroke="#C62828" stroke-width="1.5" transform="rotate(-25)"/>
-          <ellipse cx="15" cy="-5" rx="7" ry="14" fill="#F48FB1" stroke="#C62828" stroke-width="1.5" transform="rotate(25)"/>
-          <ellipse cx="-5" cy="-8" rx="6" ry="13" fill="#EC407A" stroke="#C62828" stroke-width="1.2"/>
-          <ellipse cx="5" cy="-8" rx="6" ry="13" fill="#EC407A" stroke="#C62828" stroke-width="1.2"/>
-          <circle cx="0" cy="-6" r="4" fill="#F9A825" stroke="#1A1A2E" stroke-width="1"/>
-          <ellipse cx="-18" cy="5" rx="12" ry="5" fill="#2E7D32" stroke="#1A1A2E" stroke-width="1"/>
-        </g>
-
-        <!-- Lotus 3 (right) -->
-        <g transform="translate(485,388) scale(0.7)">
-          <ellipse cx="-15" cy="-5" rx="7" ry="14" fill="#F48FB1" stroke="#C62828" stroke-width="1.5" transform="rotate(-25)"/>
-          <ellipse cx="15" cy="-5" rx="7" ry="14" fill="#F48FB1" stroke="#C62828" stroke-width="1.5" transform="rotate(25)"/>
-          <ellipse cx="-5" cy="-8" rx="6" ry="13" fill="#E91E63" stroke="#C62828" stroke-width="1.2"/>
-          <ellipse cx="5" cy="-8" rx="6" ry="13" fill="#E91E63" stroke="#C62828" stroke-width="1.2"/>
-          <circle cx="0" cy="-6" r="4" fill="#F9A825" stroke="#1A1A2E" stroke-width="1"/>
-          <ellipse cx="20" cy="5" rx="12" ry="5" fill="#4CAF50" stroke="#1A1A2E" stroke-width="1"/>
-        </g>
-
-        <!-- Lotus buds -->
-        <g transform="translate(260,392)">
-          <path d="M0,0 Q-4,-12 0,-20 Q4,-12 0,0Z" fill="#EC407A" stroke="#C62828" stroke-width="1"/>
-          <line x1="0" y1="0" x2="0" y2="8" stroke="#2E7D32" stroke-width="1.5"/>
-        </g>
-        <g transform="translate(540,390)">
-          <path d="M0,0 Q-4,-12 0,-20 Q4,-12 0,0Z" fill="#F48FB1" stroke="#C62828" stroke-width="1"/>
-          <line x1="0" y1="0" x2="0" y2="8" stroke="#2E7D32" stroke-width="1.5"/>
-        </g>
-
-        <!-- ===== SMALL DECORATIVE ELEMENTS ===== -->
-        <!-- Flying birds -->
-        <path d="M150,60 Q155,55 160,58" fill="none" stroke="#1A1A2E" stroke-width="1.5"/>
-        <path d="M160,58 Q165,55 170,60" fill="none" stroke="#1A1A2E" stroke-width="1.5"/>
-        <path d="M620,50 Q625,45 630,48" fill="none" stroke="#1A1A2E" stroke-width="1.5"/>
-        <path d="M630,48 Q635,45 640,50" fill="none" stroke="#1A1A2E" stroke-width="1.5"/>
-        <path d="M560,70 Q565,65 570,68" fill="none" stroke="#1A1A2E" stroke-width="1.2"/>
-        <path d="M570,68 Q575,65 580,70" fill="none" stroke="#1A1A2E" stroke-width="1.2"/>
-
-        <!-- Small decorative flowers on ground -->
-        <g transform="translate(160,320)">
-          <circle cx="0" cy="0" r="5" fill="#F9A825" stroke="#1A1A2E" stroke-width="1"/>
-          <circle cx="0" cy="-7" r="3" fill="#C62828" stroke="#1A1A2E" stroke-width="0.8"/>
-          <circle cx="0" cy="7" r="3" fill="#C62828" stroke="#1A1A2E" stroke-width="0.8"/>
-          <circle cx="-7" cy="0" r="3" fill="#C62828" stroke="#1A1A2E" stroke-width="0.8"/>
-          <circle cx="7" cy="0" r="3" fill="#C62828" stroke="#1A1A2E" stroke-width="0.8"/>
-        </g>
-        <g transform="translate(640,315)">
-          <circle cx="0" cy="0" r="5" fill="#E65100" stroke="#1A1A2E" stroke-width="1"/>
-          <circle cx="0" cy="-7" r="3" fill="#2E7D32" stroke="#1A1A2E" stroke-width="0.8"/>
-          <circle cx="0" cy="7" r="3" fill="#2E7D32" stroke="#1A1A2E" stroke-width="0.8"/>
-          <circle cx="-7" cy="0" r="3" fill="#2E7D32" stroke="#1A1A2E" stroke-width="0.8"/>
-          <circle cx="7" cy="0" r="3" fill="#2E7D32" stroke="#1A1A2E" stroke-width="0.8"/>
-        </g>
-
-        <!-- Ground line with grass tufts -->
-        <line x1="25" y1="345" x2="775" y2="345" stroke="#2E7D32" stroke-width="1.5" opacity="0.5"/>
-        <path d="M130,345 Q132,335 134,345" fill="none" stroke="#2E7D32" stroke-width="1"/>
-        <path d="M136,345 Q138,338 140,345" fill="none" stroke="#2E7D32" stroke-width="1"/>
-        <path d="M660,345 Q662,335 664,345" fill="none" stroke="#2E7D32" stroke-width="1"/>
-        <path d="M666,345 Q668,338 670,345" fill="none" stroke="#2E7D32" stroke-width="1"/>
-      </svg>
-    </div>
-    <p class="story-text">
+<div id="story-intro" class="screen intro">
+  
+    <h1 class="story-title">The Village Well</h1>
+    
+    <p class="story-text open">
       In the heart of <strong>Bihar</strong>, a village gathers around a shared well.
       Each family must choose whether to contribute to its upkeep or let others bear the cost.
       The well sustains all, but only if all sustain the well.
     </p>
     <button class="btn-story" onclick="beginFromStory()">Begin the Story &rarr;</button>
-  </div>
+  
 </div>
 
 <!-- ═══════════════════════════════════════════════════════════════
@@ -1879,8 +106,8 @@ body { padding-top: 56px; }
 <!-- ═══════════════════════════════════════════════════════════════
      WELCOME SCREEN
      ═══════════════════════════════════════════════════════════════ -->
-<div id="welcome-screen" class="hidden">
-  <div class="container">
+<div id="welcome-screen" class="screen hidden">
+  
     <div class="welcome-header fade-in">
       <div class="tag">Economics Simulation</div>
       <h1>The Public Good Game</h1>
@@ -1890,12 +117,10 @@ body { padding-top: 56px; }
     <aside class="im-series-note" aria-label="The social dilemma series">This game is one of four on the same problem: everyone gains if all cooperate, but each player gains more by free-riding. Play them in this order: <a href="/Games/prisoners-dilemma-game.html">Prisoners&rsquo; Dilemma</a> (two players, repeated), <strong>Public Good Game</strong> (five players and a shared pot, this game), <a href="/Games/cooperation-paradox-game.html">Cooperation Paradox</a> (three countries and a climate deal) and <a href="/Games/commons-crisis-game.html">Commons Crisis</a> (a shared resource that can run out).</aside>
 
 
-    <div class="concept-card fade-up" style="animation-delay:0.15s">
-      <h3>
-        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="#F59E0B" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
-        How It Works
+    <div class="concept-card fade-up">
+      <h3>How It Works
       </h3>
-      <p>Each round, you and 4 AI players each receive <strong style="color:#F59E0B">100 tokens</strong>. Decide how many to contribute to a shared pot. The pot is <strong style="color:#10B981">multiplied by 1.6x</strong> then split equally among all 5 players. Keep what you don't contribute.</p>
+      <p>Each round, you and 4 AI players each receive <strong style="color:var(--i-amber)">100 tokens</strong>. Decide how many to contribute to a shared pot. The pot is <strong style="color:var(--i-green)">multiplied by 1.6x</strong> then split equally among all 5 players. Keep what you don't contribute.</p>
       <div class="rules">
         <div class="rule"><div class="num">10</div><div class="label">Rounds</div></div>
         <div class="rule"><div class="num">5</div><div class="label">Players</div></div>
@@ -1904,20 +129,20 @@ body { padding-top: 56px; }
       </div>
     </div>
 
-    <div id="agents-grid" class="agents-grid">
+    <div id="agents-grid" class="who">
       <!-- filled by JS -->
     </div>
 
-    <div class="start-container fade-up" style="animation-delay:0.5s">
+    <div class="start-container fade-up">
       <button class="btn-primary" onclick="startGame()">Start Game</button>
     </div>
-  </div>
+  
 </div>
 
 <!-- ═══════════════════════════════════════════════════════════════
      GAME SCREEN
      ═══════════════════════════════════════════════════════════════ -->
-<div id="game-screen" class="hidden">
+<div id="game-screen" class="screen hidden">
   <!-- Top bar -->
   <div class="top-bar">
     <div class="top-bar-inner">
@@ -1960,7 +185,7 @@ body { padding-top: 56px; }
           <span>Keep all (0)</span>
           <span>Give all (100)</span>
         </div>
-        <input type="range" id="contribution-slider" min="0" max="100" value="50" oninput="updatePreview()">
+        <input type="range" aria-label="Tokens you put in the public pot" id="contribution-slider" min="0" max="100" value="50" oninput="updatePreview()">
       </div>
 
       <div class="preview">
@@ -1974,7 +199,7 @@ body { padding-top: 56px; }
         </div>
       </div>
 
-      <button class="btn-submit" id="submit-btn" onclick="submitContribution()">
+      <button class="btn" id="submit-btn" onclick="submitContribution()">
         Submit Contribution
       </button>
     </div>
@@ -1983,7 +208,7 @@ body { padding-top: 56px; }
   <!-- History -->
   <div class="history-section" id="history-section" style="display:none">
     <button class="history-toggle" id="history-toggle" onclick="toggleHistory()">
-      <span class="chevron"><img src="https://cdn.jsdelivr.net/npm/sargam-icons@1.6.7/Icons/Line/si_Expand_more.svg" width="16" height="16" alt="" class="imx-sargam-icon" aria-hidden="true"></span> Round History
+      <span class="chevron"><i data-icon="Expand_more"></i></span> Round History
     </button>
     <div id="history-content" class="hidden">
       <div class="history-table-wrap">
@@ -2010,8 +235,8 @@ body { padding-top: 56px; }
 <!-- ═══════════════════════════════════════════════════════════════
      END SCREEN
      ═══════════════════════════════════════════════════════════════ -->
-<div id="end-screen" class="hidden">
-  <div class="container">
+<div id="end-screen" class="screen hidden">
+  
     <div class="end-header fade-in">
       <h1>Game Over</h1>
       <p>10 rounds of the Public Good Game are complete. Here are the results.</p>
@@ -2024,7 +249,7 @@ body { padding-top: 56px; }
       <!-- filled by JS -->
     </div>
 
-    <div class="end-insights fade-up" style="animation-delay:0.5s">
+    <div class="end-insights fade-up">
       <div class="insight-card">
         <h3 class="red">The Free-Rider Problem</h3>
         <p>Arjun consistently contributed less than the group average while still receiving an equal share of the multiplied pot. This is the <strong>free-rider problem</strong>: individuals benefit from public goods without paying their fair share.</p>
@@ -2043,16 +268,16 @@ body { padding-top: 56px; }
       </div>
     </div>
 
-    <div class="end-actions fade-up" style="animation-delay:0.7s">
+    <div class="end-actions fade-up">
       <button class="btn-primary" onclick="resetGame()">Play Again</button>
     </div>
-  </div>
+  
 </div>
 
 <!-- ═══════════════════════════════════════════════════════════════
      RESULTS OVERLAY (shown after each round)
      ═══════════════════════════════════════════════════════════════ -->
-<div id="results-overlay" class="results-overlay hidden">
+<div id="results-overlay" class="over hidden">
   <div class="results-card scale-in" id="results-card">
     <h2 id="results-title">Round 1 Results</h2>
     <div class="results-pot">
@@ -2061,12 +286,12 @@ body { padding-top: 56px; }
           <div class="num" id="res-pot-total">0</div>
           <div class="lbl">Total Pot</div>
         </div>
-        <div class="arrow"><img src="https://cdn.jsdelivr.net/npm/sargam-icons@1.6.7/Icons/Line/si_Arrow_right.svg" width="20" height="20" alt="" class="imx-sargam-icon" aria-hidden="true"></div>
+        <div class="arrow"><i data-icon="Arrow_right"></i></div>
         <div class="box">
           <div class="num" id="res-pot-multiplied">0</div>
           <div class="lbl">After 1.6x</div>
         </div>
-        <div class="arrow"><img src="https://cdn.jsdelivr.net/npm/sargam-icons@1.6.7/Icons/Line/si_Arrow_right.svg" width="20" height="20" alt="" class="imx-sargam-icon" aria-hidden="true"></div>
+        <div class="arrow"><i data-icon="Arrow_right"></i></div>
         <div class="box">
           <div class="num" id="res-share">0</div>
           <div class="lbl">Each Gets</div>
@@ -2092,7 +317,13 @@ body { padding-top: 56px; }
 <!-- ═══════════════════════════════════════════════════════════════
      GAME AGENTS LIBRARY
      ═══════════════════════════════════════════════════════════════ -->
-<script src="../js/game-agents.js"></script>
+</div>
+</main>
+
+<script src="/js/game-shell.js"></script>
+<script src="/js/game-art.js"></script>
+<script src="/js/game-art-well.js"></script>
+<script src="/js/game-agents.js"></script>
 
 <script>
 (function() {
@@ -2114,10 +345,10 @@ body { padding-top: 56px; }
 
   // Agent metadata with colors
   var AGENTS = [
-    { id: 'pg-altruist',     name: 'Meera',  initials: 'M', color: '#8B5CF6', archetype: 'Conditional Cooperator' },
-    { id: 'pg-freerider',    name: 'Arjun',  initials: 'A', color: '#EF4444', archetype: 'Strategic Free-Rider' },
-    { id: 'pg-reciprocator', name: 'Fatima', initials: 'F', color: '#3B82F6', archetype: 'Reciprocator' },
-    { id: 'pg-idealist',     name: 'Ravi',   initials: 'R', color: '#10B981', archetype: 'Unconditional Cooperator' }
+    { id: 'pg-altruist',     name: 'Meera',  initials: 'M', color: 'var(--c-violet)', archetype: 'Conditional Cooperator' },
+    { id: 'pg-freerider',    name: 'Arjun',  initials: 'A', color: 'var(--c-red)', archetype: 'Strategic Free-Rider' },
+    { id: 'pg-reciprocator', name: 'Fatima', initials: 'F', color: 'var(--c-blue)', archetype: 'Reciprocator' },
+    { id: 'pg-idealist',     name: 'Ravi',   initials: 'R', color: 'var(--c-green)', archetype: 'Unconditional Cooperator' }
   ];
 
   var agentsLib = null;
@@ -2156,11 +387,11 @@ body { padding-top: 56px; }
       var desc = rosterAgent ? rosterAgent.personality.description : ag.archetype;
 
       html += '<div class="agent-intro-card fade-up" style="animation-delay:' + (0.2 + i * 0.1) + 's">' +
-        '<div class="avatar" style="background:' + ag.color + '">' + ag.initials + '</div>' +
-        '<div class="name">' + ag.name + '</div>' +
-        '<div class="role">' + role + '</div>' +
-        '<div class="location">' + location + '</div>' +
-        '<div class="desc">' + desc + '</div>' +
+        '<div class="dot" style="background:' + ag.color + '">' + ag.initials + '</div>' +
+        '<div class="n">' + ag.name + '</div>' +
+        '<div class="r">' + role + '</div>' +
+        '<div class="r">' + location + '</div>' +
+        '<div class="d">' + desc + '</div>' +
       '</div>';
     });
     grid.innerHTML = html;
@@ -2187,6 +418,7 @@ body { padding-top: 56px; }
     document.getElementById('welcome-screen').classList.add('hidden');
     document.getElementById('game-screen').classList.remove('hidden');
 
+    scene(-1, null, 55);
     buildAgentPanel();
     buildHistoryHeaders();
     updateTopBar();
@@ -2198,9 +430,9 @@ body { padding-top: 56px; }
     var html = '';
     AGENTS.forEach(function(ag) {
       html += '<div class="agent-card" id="card-' + ag.id + '">' +
-        '<div class="avatar" style="background:' + ag.color + '">' + ag.initials + '</div>' +
-        '<div class="name">' + ag.name + '</div>' +
-        '<div class="archetype">' + ag.archetype + '</div>' +
+        '<div class="dot" style="background:' + ag.color + '">' + ag.initials + '</div>' +
+        '<div class="n">' + ag.name + '</div>' +
+        '<div class="r">' + ag.archetype + '</div>' +
         '<div class="last-action" id="action-' + ag.id + '">--</div>' +
         '<div class="earnings" id="earn-' + ag.id + '">Total: 0</div>' +
       '</div>';
@@ -2338,6 +570,11 @@ body { padding-top: 56px; }
 
   // ── Process Round ──────────────────────────────────────────────
 
+  // tells the drawing what each person gave; the rules never read it back
+  function scene(me, a, avg) {
+    if (window.GameArt) GameArt.set({ me: me, a: AGENTS.map(function(ag) { return a ? a[ag.id] : -1; }), well: avg });
+  }
+
   function processRound(playerContrib, agentContribs) {
     var pot = playerContrib;
     AGENTS.forEach(function(ag) { pot += agentContribs[ag.id]; });
@@ -2370,6 +607,7 @@ body { padding-top: 56px; }
       agentRoundEarnings: agentRoundEarnings
     };
     state.history.push(roundData);
+    scene(playerContrib, agentContribs, pot / NUM_PLAYERS);
 
     // Build agentHistory for API
     var agentActions = {};
@@ -2414,7 +652,7 @@ body { padding-top: 56px; }
     var html = '';
 
     // Player row
-    html += resultRow('#F59E0B', 'Y', 'You', 'Contributed ' + rd.playerContrib + ', kept ' + (100 - rd.playerContrib), rd.playerEarnings);
+    html += resultRow('var(--c-amber)', 'Y', 'You', 'Contributed ' + rd.playerContrib + ', kept ' + (100 - rd.playerContrib), rd.playerEarnings);
 
     AGENTS.forEach(function(ag) {
       var c = rd.agentContribs[ag.id];
@@ -2457,7 +695,7 @@ body { padding-top: 56px; }
 
   function resultRow(color, initial, name, detail, earned) {
     return '<div class="result-row">' +
-      '<div class="avatar-sm" style="background:' + color + '">' + initial + '</div>' +
+      '<div class="dot" style="background:' + color + '">' + initial + '</div>' +
       '<div class="info"><div class="nm">' + name + '</div><div class="detail">' + detail + '</div></div>' +
       '<div class="earned">+' + earned.toFixed(0) + '</div>' +
     '</div>';
@@ -2542,7 +780,7 @@ body { padding-top: 56px; }
 
     // Build standings
     var players = [
-      { name: 'You', id: 'player', earnings: state.playerEarnings, color: '#F59E0B', initials: 'Y', detail: 'Your final score', isPlayer: true }
+      { name: 'You', id: 'player', earnings: state.playerEarnings, color: 'var(--c-amber)', initials: 'Y', detail: 'Your final score', isPlayer: true }
     ];
     AGENTS.forEach(function(ag) {
       players.push({
@@ -2563,7 +801,7 @@ body { padding-top: 56px; }
       var rank = i + 1;
       html += '<div class="standing-row' + (rank === 1 ? ' first' : '') + (p.isPlayer ? ' is-player' : '') + '">' +
         '<div class="rank">' + rank + '</div>' +
-        '<div class="avatar-sm" style="background:' + p.color + '">' + p.initials + '</div>' +
+        '<div class="dot" style="background:' + p.color + '">' + p.initials + '</div>' +
         '<div class="info"><div class="nm">' + p.name + '</div><div class="detail">' + p.detail + '</div></div>' +
         '<div class="total">' + p.earnings.toFixed(0) + '</div>' +
       '</div>';
@@ -2589,87 +827,11 @@ body { padding-top: 56px; }
   // ── Mid-Game Story Modals ───────────────────────────────────────
 
   function showMidGameStory3() {
-    var svg = '<svg viewBox="0 0 600 250" class="madhubani-art" xmlns="http://www.w3.org/2000/svg">' +
-      '<defs>' +
-      '<pattern id="mch" width="8" height="8" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="8" y2="8" stroke="#1A1A2E" stroke-width="0.7"/><line x1="8" y1="0" x2="0" y2="8" stroke="#1A1A2E" stroke-width="0.7"/></pattern>' +
-      '<pattern id="mdots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1" fill="#1A1A2E"/></pattern>' +
-      '<pattern id="mzz" width="10" height="6" patternUnits="userSpaceOnUse"><polyline points="0,6 5,0 10,6" fill="none" stroke="#1A1A2E" stroke-width="0.7"/></pattern>' +
-      '</defs>' +
-      '<rect x="2" y="2" width="596" height="246" fill="#FFF8E1" stroke="#1A1A2E" stroke-width="2.5" rx="3"/>' +
-      '<rect x="6" y="6" width="588" height="238" fill="none" stroke="#C62828" stroke-width="1.5" rx="2"/>' +
-      // Cracked well
-      '<g transform="translate(300,130)">' +
-      '<ellipse cx="0" cy="30" rx="50" ry="14" fill="#8D6E63" stroke="#1A1A2E" stroke-width="2"/>' +
-      '<rect x="-45" y="-15" width="90" height="45" fill="#D4A574" stroke="#1A1A2E" stroke-width="2"/>' +
-      '<rect x="-40" y="-10" width="80" height="35" fill="url(#mzz)"/>' +
-      // Cracks
-      '<path d="M-20,-10 L-25,5 L-18,12 L-22,25" fill="none" stroke="#1A1A2E" stroke-width="2.5" stroke-linecap="round"/>' +
-      '<path d="M-25,5 L-32,10" fill="none" stroke="#1A1A2E" stroke-width="1.5"/>' +
-      '<path d="M15,-5 L18,8 L12,18" fill="none" stroke="#1A1A2E" stroke-width="2" stroke-linecap="round"/>' +
-      // Well opening
-      '<ellipse cx="0" cy="-15" rx="40" ry="10" fill="#1565C0" stroke="#1A1A2E" stroke-width="2"/>' +
-      '<ellipse cx="0" cy="-15" rx="30" ry="7" fill="#42A5F5"/>' +
-      // Posts
-      '<rect x="-38" y="-55" width="6" height="40" fill="#8D6E63" stroke="#1A1A2E" stroke-width="1.5"/>' +
-      '<rect x="32" y="-55" width="6" height="40" fill="#8D6E63" stroke="#1A1A2E" stroke-width="1.5"/>' +
-      '<rect x="-40" y="-60" width="80" height="7" fill="#A1887F" stroke="#1A1A2E" stroke-width="1.5" rx="1"/>' +
-      '</g>' +
-      // Figure walking away (right side)
-      '<g transform="translate(480,130)">' +
-      '<polygon points="0,-12 -14,35 14,35" fill="#EF4444" stroke="#1A1A2E" stroke-width="2"/>' +
-      '<polygon points="0,-10 -12,32 12,32" fill="url(#mch)"/>' +
-      '<circle cx="0" cy="-20" r="8" fill="#D4A574" stroke="#1A1A2E" stroke-width="2"/>' +
-      '<circle cx="-3" cy="-21" r="1.2" fill="#1A1A2E"/>' +
-      '<circle cx="3" cy="-21" r="1.2" fill="#1A1A2E"/>' +
-      '<path d="M-6,-23 Q-8,-30 0,-32 Q8,-30 6,-23" fill="#1A1A2E"/>' +
-      // Walking lines
-      '<line x1="-6" y1="35" x2="-12" y2="48" stroke="#D4A574" stroke-width="2"/>' +
-      '<line x1="6" y1="35" x2="14" y2="48" stroke="#D4A574" stroke-width="2"/>' +
-      // Arrow showing walking away
-      '<path d="M20,0 L40,0" fill="none" stroke="#1A1A2E" stroke-width="1.5" stroke-dasharray="4,3"/>' +
-      '<polygon points="40,-4 48,0 40,4" fill="#1A1A2E"/>' +
-      '</g>' +
-      // Contributing figures (left)
-      '<g transform="translate(130,140)">' +
-      '<polygon points="0,-12 -14,35 14,35" fill="#2E7D32" stroke="#1A1A2E" stroke-width="2"/>' +
-      '<polygon points="0,-10 -12,32 12,32" fill="url(#mdots)"/>' +
-      '<circle cx="0" cy="-20" r="8" fill="#D4A574" stroke="#1A1A2E" stroke-width="2"/>' +
-      '<circle cx="-3" cy="-21" r="1.2" fill="#1A1A2E"/><circle cx="3" cy="-21" r="1.2" fill="#1A1A2E"/>' +
-      '<path d="M-6,-23 Q-8,-30 0,-32 Q8,-30 6,-23" fill="#E65100" stroke="#1A1A2E" stroke-width="1"/>' +
-      '<line x1="8" y1="-5" x2="20" y2="2" stroke="#D4A574" stroke-width="2"/>' +
-      '<ellipse cx="24" cy="6" rx="6" ry="8" fill="#F9A825" stroke="#1A1A2E" stroke-width="1.2"/>' +
-      '</g>' +
-      '<g transform="translate(190,145) scale(0.85)">' +
-      '<polygon points="0,-12 -14,35 14,35" fill="#C62828" stroke="#1A1A2E" stroke-width="2"/>' +
-      '<polygon points="0,-10 -12,32 12,32" fill="url(#mzz)"/>' +
-      '<circle cx="0" cy="-20" r="8" fill="#D4A574" stroke="#1A1A2E" stroke-width="2"/>' +
-      '<circle cx="-3" cy="-21" r="1.2" fill="#1A1A2E"/><circle cx="3" cy="-21" r="1.2" fill="#1A1A2E"/>' +
-      '<path d="M-6,-23 Q-8,-30 0,-32 Q8,-30 6,-23" fill="#1A1A2E"/>' +
-      '<circle cx="0" cy="-27" r="1.2" fill="#C62828"/>' +
-      '</g>' +
-      // Decorative elements
-      '<g transform="translate(80,60)">' +
-      '<circle cx="0" cy="0" r="4" fill="#F9A825" stroke="#1A1A2E" stroke-width="1"/>' +
-      '<circle cx="0" cy="-6" r="2.5" fill="#C62828" stroke="#1A1A2E" stroke-width="0.7"/>' +
-      '<circle cx="6" cy="0" r="2.5" fill="#C62828" stroke="#1A1A2E" stroke-width="0.7"/>' +
-      '<circle cx="0" cy="6" r="2.5" fill="#C62828" stroke="#1A1A2E" stroke-width="0.7"/>' +
-      '<circle cx="-6" cy="0" r="2.5" fill="#C62828" stroke="#1A1A2E" stroke-width="0.7"/>' +
-      '</g>' +
-      '<g transform="translate(520,55)">' +
-      '<circle cx="0" cy="0" r="4" fill="#E65100" stroke="#1A1A2E" stroke-width="1"/>' +
-      '<circle cx="0" cy="-6" r="2.5" fill="#2E7D32" stroke="#1A1A2E" stroke-width="0.7"/>' +
-      '<circle cx="6" cy="0" r="2.5" fill="#2E7D32" stroke="#1A1A2E" stroke-width="0.7"/>' +
-      '<circle cx="0" cy="6" r="2.5" fill="#2E7D32" stroke="#1A1A2E" stroke-width="0.7"/>' +
-      '<circle cx="-6" cy="0" r="2.5" fill="#2E7D32" stroke="#1A1A2E" stroke-width="0.7"/>' +
-      '</g>' +
-      // Ground
-      '<line x1="20" y1="195" x2="580" y2="195" stroke="#2E7D32" stroke-width="1" opacity="0.5"/>' +
-      '</svg>';
+    if (window.GameArt) GameArt.set({ well: 48 });
 
-    var html = '<div class="story-modal-overlay" onclick="event.target===this&&closeMidGameStory()">' +
+    var html = '<div class="over" onclick="event.target===this&&closeMidGameStory()">' +
       '<div class="story-modal">' +
-      '<div class="story-svg-container">' + svg + '</div>' +
-      '<p class="story-text">Some contribute less, hoping others won\'t notice. The well shows its first cracks. Will the community come together, or will neglect take its toll?</p>' +
+      '<p class="story-text open">Some contribute less, hoping others won\'t notice. The well shows its first cracks. Will the community come together, or will neglect take its toll?</p>' +
       '<button class="btn-story" onclick="closeMidGameStory()">Continue &rarr;</button>' +
       '</div></div>';
 
@@ -2687,151 +849,16 @@ body { padding-top: 56px; }
     });
     var avgContrib = Math.round(totalContrib / totalCount);
     var isGood = avgContrib > 50;
+    if (window.GameArt) GameArt.set({ well: isGood ? 76 : 30 });
 
-    var svg;
-    if (isGood) {
-      // Decorated well with good water
-      svg = '<svg viewBox="0 0 600 250" class="madhubani-art" xmlns="http://www.w3.org/2000/svg">' +
-        '<defs>' +
-        '<pattern id="m7ch" width="8" height="8" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="8" y2="8" stroke="#1A1A2E" stroke-width="0.7"/><line x1="8" y1="0" x2="0" y2="8" stroke="#1A1A2E" stroke-width="0.7"/></pattern>' +
-        '<pattern id="m7d" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1" fill="#1A1A2E"/></pattern>' +
-        '<pattern id="m7z" width="10" height="6" patternUnits="userSpaceOnUse"><polyline points="0,6 5,0 10,6" fill="none" stroke="#1A1A2E" stroke-width="0.7"/></pattern>' +
-        '</defs>' +
-        '<rect x="2" y="2" width="596" height="246" fill="#FFF8E1" stroke="#1A1A2E" stroke-width="2.5" rx="3"/>' +
-        '<rect x="6" y="6" width="588" height="238" fill="none" stroke="#2E7D32" stroke-width="1.5" rx="2"/>' +
-        // Beautiful decorated well
-        '<g transform="translate(300,125)">' +
-        '<ellipse cx="0" cy="35" rx="55" ry="16" fill="#8D6E63" stroke="#1A1A2E" stroke-width="2"/>' +
-        '<rect x="-50" y="-15" width="100" height="50" fill="#D4A574" stroke="#1A1A2E" stroke-width="2"/>' +
-        '<rect x="-45" y="-10" width="90" height="40" fill="url(#m7z)"/>' +
-        // Floral decorations on well
-        '<circle cx="-25" cy="5" r="5" fill="#C62828" stroke="#1A1A2E" stroke-width="1"/>' +
-        '<circle cx="-25" cy="5" r="2.5" fill="#F9A825"/>' +
-        '<circle cx="0" cy="5" r="5" fill="#E65100" stroke="#1A1A2E" stroke-width="1"/>' +
-        '<circle cx="0" cy="5" r="2.5" fill="#F9A825"/>' +
-        '<circle cx="25" cy="5" r="5" fill="#C62828" stroke="#1A1A2E" stroke-width="1"/>' +
-        '<circle cx="25" cy="5" r="2.5" fill="#F9A825"/>' +
-        // Well opening with abundant water
-        '<ellipse cx="0" cy="-15" rx="45" ry="12" fill="#1565C0" stroke="#1A1A2E" stroke-width="2"/>' +
-        '<ellipse cx="0" cy="-15" rx="35" ry="8" fill="#42A5F5"/>' +
-        '<ellipse cx="0" cy="-15" rx="25" ry="5" fill="#64B5F6"/>' +
-        '<path d="M-20,-16 Q-10,-20 0,-16 Q10,-12 20,-16" fill="none" stroke="#FFF" stroke-width="1" opacity="0.7"/>' +
-        // Posts and beam
-        '<rect x="-42" y="-58" width="7" height="43" fill="#8D6E63" stroke="#1A1A2E" stroke-width="1.5"/>' +
-        '<rect x="35" y="-58" width="7" height="43" fill="#8D6E63" stroke="#1A1A2E" stroke-width="1.5"/>' +
-        '<rect x="-44" y="-63" width="88" height="7" fill="#A1887F" stroke="#1A1A2E" stroke-width="1.5" rx="1"/>' +
-        // Garland on beam
-        '<path d="M-40,-60 Q-20,-52 0,-60 Q20,-52 40,-60" fill="none" stroke="#F9A825" stroke-width="2"/>' +
-        '<circle cx="-30" cy="-56" r="3" fill="#E65100" stroke="#1A1A2E" stroke-width="0.8"/>' +
-        '<circle cx="-10" cy="-58" r="3" fill="#C62828" stroke="#1A1A2E" stroke-width="0.8"/>' +
-        '<circle cx="10" cy="-58" r="3" fill="#E65100" stroke="#1A1A2E" stroke-width="0.8"/>' +
-        '<circle cx="30" cy="-56" r="3" fill="#C62828" stroke="#1A1A2E" stroke-width="0.8"/>' +
-        '</g>' +
-        // Happy community figures
-        '<g transform="translate(130,140)">' +
-        '<polygon points="0,-12 -14,35 14,35" fill="#C62828" stroke="#1A1A2E" stroke-width="2"/>' +
-        '<polygon points="0,-10 -12,32 12,32" fill="url(#m7d)"/>' +
-        '<circle cx="0" cy="-20" r="8" fill="#D4A574" stroke="#1A1A2E" stroke-width="2"/>' +
-        '<circle cx="-3" cy="-21" r="1.2" fill="#1A1A2E"/><circle cx="3" cy="-21" r="1.2" fill="#1A1A2E"/>' +
-        '<path d="M-3,-17 Q0,-15 3,-17" fill="none" stroke="#1A1A2E" stroke-width="0.8"/>' +
-        '<path d="M-6,-23 Q-8,-30 0,-32 Q8,-30 6,-23" fill="#1A1A2E"/>' +
-        '<circle cx="0" cy="-27" r="1.2" fill="#C62828"/>' +
-        '<line x1="8" y1="-5" x2="22" y2="0" stroke="#D4A574" stroke-width="2"/>' +
-        '<ellipse cx="26" cy="4" rx="6" ry="8" fill="#F9A825" stroke="#1A1A2E" stroke-width="1.2"/>' +
-        '</g>' +
-        '<g transform="translate(470,135)">' +
-        '<polygon points="0,-12 -14,35 14,35" fill="#2E7D32" stroke="#1A1A2E" stroke-width="2"/>' +
-        '<polygon points="0,-10 -12,32 12,32" fill="url(#m7ch)"/>' +
-        '<circle cx="0" cy="-20" r="8" fill="#D4A574" stroke="#1A1A2E" stroke-width="2"/>' +
-        '<circle cx="-3" cy="-21" r="1.2" fill="#1A1A2E"/><circle cx="3" cy="-21" r="1.2" fill="#1A1A2E"/>' +
-        '<path d="M-3,-17 Q0,-15 3,-17" fill="none" stroke="#1A1A2E" stroke-width="0.8"/>' +
-        '<path d="M-6,-23 Q-8,-30 0,-32 Q8,-30 6,-23" fill="#E65100" stroke="#1A1A2E" stroke-width="1"/>' +
-        '<line x1="-8" y1="-5" x2="-22" y2="2" stroke="#D4A574" stroke-width="2"/>' +
-        '<ellipse cx="-26" cy="6" rx="6" ry="8" fill="#E65100" stroke="#1A1A2E" stroke-width="1.2"/>' +
-        '</g>' +
-        // Lotus flowers at bottom
-        '<g transform="translate(200,210) scale(0.6)">' +
-        '<ellipse cx="-12" cy="-4" rx="6" ry="12" fill="#F48FB1" stroke="#C62828" stroke-width="1.2" transform="rotate(-20)"/>' +
-        '<ellipse cx="12" cy="-4" rx="6" ry="12" fill="#F48FB1" stroke="#C62828" stroke-width="1.2" transform="rotate(20)"/>' +
-        '<ellipse cx="0" cy="-6" rx="5" ry="11" fill="#EC407A" stroke="#C62828" stroke-width="1"/>' +
-        '<circle cx="0" cy="-5" r="3" fill="#F9A825" stroke="#1A1A2E" stroke-width="0.8"/>' +
-        '</g>' +
-        '<g transform="translate(400,215) scale(0.6)">' +
-        '<ellipse cx="-12" cy="-4" rx="6" ry="12" fill="#F48FB1" stroke="#C62828" stroke-width="1.2" transform="rotate(-20)"/>' +
-        '<ellipse cx="12" cy="-4" rx="6" ry="12" fill="#F48FB1" stroke="#C62828" stroke-width="1.2" transform="rotate(20)"/>' +
-        '<ellipse cx="0" cy="-6" rx="5" ry="11" fill="#E91E63" stroke="#C62828" stroke-width="1"/>' +
-        '<circle cx="0" cy="-5" r="3" fill="#F9A825" stroke="#1A1A2E" stroke-width="0.8"/>' +
-        '</g>' +
-        // Ground
-        '<line x1="20" y1="195" x2="580" y2="195" stroke="#2E7D32" stroke-width="1" opacity="0.5"/>' +
-        '</svg>';
-    } else {
-      // Crumbling well
-      svg = '<svg viewBox="0 0 600 250" class="madhubani-art" xmlns="http://www.w3.org/2000/svg">' +
-        '<defs>' +
-        '<pattern id="m7ch2" width="8" height="8" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="8" y2="8" stroke="#1A1A2E" stroke-width="0.7"/><line x1="8" y1="0" x2="0" y2="8" stroke="#1A1A2E" stroke-width="0.7"/></pattern>' +
-        '<pattern id="m7d2" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1" fill="#1A1A2E"/></pattern>' +
-        '</defs>' +
-        '<rect x="2" y="2" width="596" height="246" fill="#FFF8E1" stroke="#1A1A2E" stroke-width="2.5" rx="3"/>' +
-        '<rect x="6" y="6" width="588" height="238" fill="none" stroke="#EF4444" stroke-width="1.5" rx="2"/>' +
-        // Crumbling well
-        '<g transform="translate(300,130)">' +
-        '<ellipse cx="0" cy="30" rx="50" ry="14" fill="#8D6E63" stroke="#1A1A2E" stroke-width="2"/>' +
-        '<rect x="-45" y="-15" width="90" height="45" fill="#BCAAA4" stroke="#1A1A2E" stroke-width="2"/>' +
-        // Major cracks
-        '<path d="M-30,-15 L-28,0 L-35,15 L-30,30" fill="none" stroke="#1A1A2E" stroke-width="3" stroke-linecap="round"/>' +
-        '<path d="M-28,0 L-38,5" fill="none" stroke="#1A1A2E" stroke-width="2"/>' +
-        '<path d="M15,-10 L20,5 L14,20 L22,30" fill="none" stroke="#1A1A2E" stroke-width="3" stroke-linecap="round"/>' +
-        '<path d="M20,5 L30,8" fill="none" stroke="#1A1A2E" stroke-width="2"/>' +
-        '<path d="M-5,-15 L-2,0 L-8,15" fill="none" stroke="#1A1A2E" stroke-width="2"/>' +
-        // Fallen stones
-        '<rect x="50" y="20" width="12" height="8" fill="#BCAAA4" stroke="#1A1A2E" stroke-width="1" transform="rotate(15,56,24)"/>' +
-        '<rect x="-60" y="25" width="10" height="7" fill="#BCAAA4" stroke="#1A1A2E" stroke-width="1" transform="rotate(-10,-55,28)"/>' +
-        // Dry well opening
-        '<ellipse cx="0" cy="-15" rx="40" ry="10" fill="#795548" stroke="#1A1A2E" stroke-width="2"/>' +
-        '<ellipse cx="0" cy="-15" rx="30" ry="7" fill="#8D6E63"/>' +
-        // Broken post
-        '<rect x="-38" y="-45" width="6" height="30" fill="#8D6E63" stroke="#1A1A2E" stroke-width="1.5"/>' +
-        '<rect x="32" y="-50" width="6" height="35" fill="#8D6E63" stroke="#1A1A2E" stroke-width="1.5" transform="rotate(8,35,-32)"/>' +
-        // Broken beam
-        '<rect x="-40" y="-50" width="40" height="6" fill="#A1887F" stroke="#1A1A2E" stroke-width="1.5" rx="1"/>' +
-        '<rect x="15" y="-48" width="30" height="6" fill="#A1887F" stroke="#1A1A2E" stroke-width="1.5" rx="1" transform="rotate(12,30,-45)"/>' +
-        '</g>' +
-        // Figures with empty vessels, looking sad
-        '<g transform="translate(140,145)">' +
-        '<polygon points="0,-12 -14,35 14,35" fill="#795548" stroke="#1A1A2E" stroke-width="2"/>' +
-        '<polygon points="0,-10 -12,32 12,32" fill="url(#m7d2)"/>' +
-        '<circle cx="0" cy="-20" r="8" fill="#D4A574" stroke="#1A1A2E" stroke-width="2"/>' +
-        '<circle cx="-3" cy="-21" r="1.2" fill="#1A1A2E"/><circle cx="3" cy="-21" r="1.2" fill="#1A1A2E"/>' +
-        '<path d="M-3,-17 Q0,-14 3,-17" fill="none" stroke="#1A1A2E" stroke-width="0.8"/>' +
-        '<path d="M-6,-23 Q-8,-30 0,-32 Q8,-30 6,-23" fill="#1A1A2E"/>' +
-        // Empty upturned vessel
-        '<ellipse cx="22" cy="30" rx="6" ry="4" fill="#E65100" stroke="#1A1A2E" stroke-width="1" transform="rotate(45,22,30)"/>' +
-        '</g>' +
-        '<g transform="translate(460,140)">' +
-        '<polygon points="0,-12 -14,35 14,35" fill="#9E9E9E" stroke="#1A1A2E" stroke-width="2"/>' +
-        '<polygon points="0,-10 -12,32 12,32" fill="url(#m7ch2)"/>' +
-        '<circle cx="0" cy="-20" r="8" fill="#D4A574" stroke="#1A1A2E" stroke-width="2"/>' +
-        '<circle cx="-3" cy="-21" r="1.2" fill="#1A1A2E"/><circle cx="3" cy="-21" r="1.2" fill="#1A1A2E"/>' +
-        '<path d="M-3,-17 Q0,-14 3,-17" fill="none" stroke="#1A1A2E" stroke-width="0.8"/>' +
-        '<path d="M-6,-23 Q-8,-30 0,-32 Q8,-30 6,-23" fill="#E65100" stroke="#1A1A2E" stroke-width="1"/>' +
-        '</g>' +
-        // Dry ground
-        '<line x1="20" y1="195" x2="580" y2="195" stroke="#8D6E63" stroke-width="1.5"/>' +
-        '<path d="M100,195 L105,205 L110,195" fill="none" stroke="#8D6E63" stroke-width="1"/>' +
-        '<path d="M250,195 L255,203 L260,195" fill="none" stroke="#8D6E63" stroke-width="1"/>' +
-        '<path d="M400,195 L405,205 L410,195" fill="none" stroke="#8D6E63" stroke-width="1"/>' +
-        '</svg>';
-    }
 
     var storyText = isGood
       ? 'The community has come together. The well stands strong, its waters clear and plentiful. Cooperation is bearing fruit, and the final rounds will tell the true tale.'
       : 'Neglect has taken its toll. The well crumbles, its waters dwindling. Without renewed cooperation, the shared resource may fail entirely. There is still time to change course.';
 
-    var html = '<div class="story-modal-overlay" onclick="event.target===this&&closeMidGameStory()">' +
+    var html = '<div class="over" onclick="event.target===this&&closeMidGameStory()">' +
       '<div class="story-modal">' +
-      '<div class="story-svg-container">' + svg + '</div>' +
-      '<p class="story-text">' + storyText + '</p>' +
+      '<p class="story-text open">' + storyText + '</p>' +
       '<button class="btn-story" onclick="closeMidGameStory()">Continue &rarr;</button>' +
       '</div></div>';
 
@@ -2849,349 +876,27 @@ body { padding-top: 56px; }
 
   function generateEndStoryArt() {
     var avg = getPlayerAvgContribution();
+    if (window.GameArt) GameArt.set({ well: avg > 70 ? 90 : avg < 30 ? 6 : 46 });
     var container = document.getElementById('end-story-art');
 
-    var svg, text;
+    var text;
 
     if (avg > 70) {
       // CELEBRATION: Decorated well, abundant water, kingfishers, blooming lotuses
-      svg = buildEndSvgCooperative();
       text = 'The village prospers! Your generosity helped sustain the well through all seasons. The water flows freely, the lotuses bloom, and the peacock dances and the kingfisher dives in celebration. This is what happens when a community chooses cooperation over self-interest.';
     } else if (avg < 30) {
       // DRY: Crumbled well, wilted lotus, empty vessels
-      svg = buildEndSvgFreeRider();
       text = 'The well has run dry. Without your contributions, the shared resource could not sustain itself. The lotuses have wilted, and the villagers carry empty vessels. The tragedy of the commons has played out before your eyes.';
     } else {
       // MIXED: Moderate scene
-      svg = buildEndSvgMixed();
       text = 'The well survives, but barely. Your mixed contributions kept it going, though it shows the strain. Some lotuses bloom while others wilt. The village persists, caught between cooperation and self-interest.';
     }
 
-    container.innerHTML = '<div class="story-svg-container">' + svg + '</div>' +
-      '<p class="story-text">' + text + '</p>';
+    container.innerHTML = '<p class="story-text open">' + text + '</p>';
   }
 
-  function buildEndSvgCooperative() {
-    return '<svg viewBox="0 0 800 350" class="madhubani-art" xmlns="http://www.w3.org/2000/svg">' +
-      '<defs>' +
-      '<pattern id="ech" width="8" height="8" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="8" y2="8" stroke="#1A1A2E" stroke-width="0.7"/><line x1="8" y1="0" x2="0" y2="8" stroke="#1A1A2E" stroke-width="0.7"/></pattern>' +
-      '<pattern id="ed" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1" fill="#1A1A2E"/></pattern>' +
-      '<pattern id="ez" width="10" height="6" patternUnits="userSpaceOnUse"><polyline points="0,6 5,0 10,6" fill="none" stroke="#1A1A2E" stroke-width="0.7"/></pattern>' +
-      '<pattern id="ehl" width="6" height="6" patternUnits="userSpaceOnUse"><line x1="0" y1="3" x2="6" y2="3" stroke="#1A1A2E" stroke-width="0.6"/></pattern>' +
-      '<pattern id="esc" width="12" height="10" patternUnits="userSpaceOnUse"><path d="M0,10 Q6,4 12,10" fill="none" stroke="#1A1A2E" stroke-width="0.5"/></pattern>' +
-      '</defs>' +
-      // Border
-      '<rect x="3" y="3" width="794" height="344" fill="#FFF8E1" stroke="#1A1A2E" stroke-width="2.5" rx="3"/>' +
-      '<rect x="8" y="8" width="784" height="334" fill="none" stroke="#2E7D32" stroke-width="2" rx="2"/>' +
-      '<rect x="12" y="12" width="776" height="326" fill="none" stroke="#F9A825" stroke-width="1" rx="2"/>' +
-      // Decorated well (center)
-      '<g transform="translate(400,165)">' +
-      '<ellipse cx="0" cy="35" rx="55" ry="16" fill="#8D6E63" stroke="#1A1A2E" stroke-width="2"/>' +
-      '<rect x="-50" y="-15" width="100" height="50" fill="#D4A574" stroke="#1A1A2E" stroke-width="2"/>' +
-      '<rect x="-45" y="-10" width="90" height="40" fill="url(#ez)"/>' +
-      // Flower decorations on well
-      '<circle cx="-30" cy="5" r="6" fill="#C62828" stroke="#1A1A2E" stroke-width="1"/><circle cx="-30" cy="5" r="3" fill="#F9A825"/>' +
-      '<circle cx="-10" cy="5" r="6" fill="#E65100" stroke="#1A1A2E" stroke-width="1"/><circle cx="-10" cy="5" r="3" fill="#F9A825"/>' +
-      '<circle cx="10" cy="5" r="6" fill="#C62828" stroke="#1A1A2E" stroke-width="1"/><circle cx="10" cy="5" r="3" fill="#F9A825"/>' +
-      '<circle cx="30" cy="5" r="6" fill="#E65100" stroke="#1A1A2E" stroke-width="1"/><circle cx="30" cy="5" r="3" fill="#F9A825"/>' +
-      // Garland chain between flowers
-      '<path d="M-30,5 Q-20,12 -10,5 Q0,12 10,5 Q20,12 30,5" fill="none" stroke="#F9A825" stroke-width="1.5"/>' +
-      // Water overflowing
-      '<ellipse cx="0" cy="-15" rx="45" ry="12" fill="#1565C0" stroke="#1A1A2E" stroke-width="2"/>' +
-      '<ellipse cx="0" cy="-15" rx="35" ry="8" fill="#42A5F5"/>' +
-      '<ellipse cx="0" cy="-15" rx="25" ry="5" fill="#64B5F6"/>' +
-      '<path d="M-20,-16 Q-10,-20 0,-16 Q10,-12 20,-16" fill="none" stroke="#FFF" stroke-width="1" opacity="0.7"/>' +
-      // Water splashes (overflowing)
-      '<path d="M-45,-5 Q-55,-8 -50,-15" fill="none" stroke="#42A5F5" stroke-width="2"/>' +
-      '<path d="M45,-5 Q55,-8 50,-15" fill="none" stroke="#42A5F5" stroke-width="2"/>' +
-      // Posts and decorated beam
-      '<rect x="-42" y="-58" width="7" height="43" fill="#8D6E63" stroke="#1A1A2E" stroke-width="1.5"/>' +
-      '<rect x="35" y="-58" width="7" height="43" fill="#8D6E63" stroke="#1A1A2E" stroke-width="1.5"/>' +
-      '<rect x="-44" y="-63" width="88" height="7" fill="#A1887F" stroke="#1A1A2E" stroke-width="1.5" rx="1"/>' +
-      // Garland on beam
-      '<path d="M-42,-60 Q-25,-50 0,-60 Q25,-50 42,-60" fill="none" stroke="#C62828" stroke-width="2.5"/>' +
-      '<circle cx="-32" cy="-55" r="3.5" fill="#F9A825" stroke="#1A1A2E" stroke-width="0.8"/>' +
-      '<circle cx="-15" cy="-53" r="3.5" fill="#E65100" stroke="#1A1A2E" stroke-width="0.8"/>' +
-      '<circle cx="0" cy="-55" r="3.5" fill="#C62828" stroke="#1A1A2E" stroke-width="0.8"/>' +
-      '<circle cx="15" cy="-53" r="3.5" fill="#E65100" stroke="#1A1A2E" stroke-width="0.8"/>' +
-      '<circle cx="32" cy="-55" r="3.5" fill="#F9A825" stroke="#1A1A2E" stroke-width="0.8"/>' +
-      // Arch decoration
-      '<path d="M-48,-63 Q0,-90 48,-63" fill="none" stroke="#C62828" stroke-width="2"/>' +
-      '<path d="M-44,-63 Q0,-86 44,-63" fill="none" stroke="#E65100" stroke-width="1.2"/>' +
-      '</g>' +
-      // Women with full vessels (left)
-      '<g transform="translate(200,175)">' +
-      '<polygon points="0,-15 -18,45 18,45" fill="#C62828" stroke="#1A1A2E" stroke-width="2"/>' +
-      '<polygon points="0,-12 -15,42 15,42" fill="url(#ez)"/>' +
-      '<line x1="-4" y1="0" x2="-12" y2="30" stroke="#F9A825" stroke-width="1.5"/>' +
-      '<line x1="4" y1="0" x2="12" y2="30" stroke="#F9A825" stroke-width="1.5"/>' +
-      '<circle cx="0" cy="-22" r="10" fill="#D4A574" stroke="#1A1A2E" stroke-width="2"/>' +
-      '<circle cx="-3" cy="-23" r="1.5" fill="#1A1A2E"/><circle cx="4" cy="-23" r="1.5" fill="#1A1A2E"/>' +
-      '<path d="M-2,-18 Q1,-15 4,-18" fill="none" stroke="#1A1A2E" stroke-width="0.8"/>' +
-      '<path d="M-10,-22 Q-12,-32 0,-34 Q12,-32 10,-22" fill="#1A1A2E"/>' +
-      '<circle cx="0" cy="-28" r="1.5" fill="#C62828"/>' +
-      // Full vessel on head
-      '<ellipse cx="0" cy="-38" rx="9" ry="12" fill="#E65100" stroke="#1A1A2E" stroke-width="1.5"/>' +
-      '<ellipse cx="0" cy="-38" rx="7" ry="9" fill="url(#ehl)"/>' +
-      '<ellipse cx="0" cy="-48" rx="7" ry="3" fill="#42A5F5" stroke="#1A1A2E" stroke-width="1"/>' +
-      '</g>' +
-      // Another woman with vessel (right)
-      '<g transform="translate(600,180)">' +
-      '<polygon points="0,-15 -18,45 18,45" fill="#2E7D32" stroke="#1A1A2E" stroke-width="2"/>' +
-      '<polygon points="0,-12 -15,42 15,42" fill="url(#ed)"/>' +
-      '<circle cx="0" cy="-22" r="10" fill="#D4A574" stroke="#1A1A2E" stroke-width="2"/>' +
-      '<circle cx="-3" cy="-23" r="1.5" fill="#1A1A2E"/><circle cx="4" cy="-23" r="1.5" fill="#1A1A2E"/>' +
-      '<path d="M-2,-18 Q1,-15 4,-18" fill="none" stroke="#1A1A2E" stroke-width="0.8"/>' +
-      '<path d="M-10,-22 Q-12,-32 0,-34 Q12,-32 10,-22" fill="#1A1A2E"/>' +
-      '<circle cx="0" cy="-28" r="1.5" fill="#C62828"/>' +
-      '<ellipse cx="0" cy="-38" rx="9" ry="12" fill="#F9A825" stroke="#1A1A2E" stroke-width="1.5"/>' +
-      '<ellipse cx="0" cy="-38" rx="7" ry="9" fill="url(#esc)"/>' +
-      '<ellipse cx="0" cy="-48" rx="7" ry="3" fill="#42A5F5" stroke="#1A1A2E" stroke-width="1"/>' +
-      '</g>' +
-      // Kingfisher perched by the water (left)
-      '<g transform="translate(110,200)">' +
-      // Body — vivid blue and orange
-      '<ellipse cx="0" cy="5" rx="10" ry="16" fill="#1565C0" stroke="#1A1A2E" stroke-width="1.8"/>' +
-      '<ellipse cx="0" cy="10" rx="8" ry="10" fill="#FF6F00" stroke="#1A1A2E" stroke-width="1"/>' +
-      // Wing
-      '<path d="M-8,0 Q-15,8 -10,18" fill="none" stroke="#0D47A1" stroke-width="2"/>' +
-      '<path d="M8,0 Q15,8 10,18" fill="none" stroke="#0D47A1" stroke-width="2"/>' +
-      // Neck and head
-      '<path d="M-3,-8 Q-2,-16 0,-20 Q2,-16 3,-8" fill="#1565C0"/>' +
-      '<circle cx="0" cy="-24" r="8" fill="#1565C0" stroke="#1A1A2E" stroke-width="1.5"/>' +
-      // White cheek patch
-      '<ellipse cx="3" cy="-22" rx="3" ry="4" fill="#FFF" opacity="0.7"/>' +
-      // Eye
-      '<circle cx="4" cy="-25" r="1.8" fill="#FFF" stroke="#1A1A2E" stroke-width="0.6"/><circle cx="4.5" cy="-25" r="0.7" fill="#1A1A2E"/>' +
-      // Long dagger beak — kingfisher signature
-      '<path d="M7,-24 L22,-25 L7,-22Z" fill="#1A1A1A" stroke="#1A1A2E" stroke-width="0.8"/>' +
-      // Crest feathers
-      '<line x1="-2" y1="-32" x2="-4" y2="-38" stroke="#1565C0" stroke-width="1.2"/>' +
-      '<line x1="0" y1="-32" x2="0" y2="-40" stroke="#0D47A1" stroke-width="1.2"/>' +
-      '<line x1="2" y1="-32" x2="4" y2="-38" stroke="#1565C0" stroke-width="1.2"/>' +
-      // Tail
-      '<path d="M-3,20 L-5,35" fill="none" stroke="#0D47A1" stroke-width="1.8"/>' +
-      '<path d="M3,20 L5,35" fill="none" stroke="#1565C0" stroke-width="1.8"/>' +
-      // Feet on branch
-      '<line x1="-4" y1="20" x2="-6" y2="26" stroke="#5D4037" stroke-width="1.2"/>' +
-      '<line x1="4" y1="20" x2="6" y2="26" stroke="#5D4037" stroke-width="1.2"/>' +
-      '<line x1="-15" y1="26" x2="15" y2="26" stroke="#795548" stroke-width="2.5"/>' +
-      '</g>' +
-      // Blooming lotuses at bottom
-      '<g transform="translate(300,290)">' +
-      '<ellipse cx="-18" cy="5" rx="18" ry="7" fill="#2E7D32" stroke="#1A1A2E" stroke-width="1.2"/>' +
-      '<line x1="-28" y1="5" x2="-8" y2="5" stroke="#1A1A2E" stroke-width="0.5"/>' +
-      '<ellipse cx="22" cy="5" rx="18" ry="7" fill="#4CAF50" stroke="#1A1A2E" stroke-width="1.2"/>' +
-      '<line x1="12" y1="5" x2="32" y2="5" stroke="#1A1A2E" stroke-width="0.5"/>' +
-      '<ellipse cx="-16" cy="-5" rx="7" ry="15" fill="#F48FB1" stroke="#C62828" stroke-width="1.2" transform="rotate(-25)"/>' +
-      '<ellipse cx="16" cy="-5" rx="7" ry="15" fill="#F48FB1" stroke="#C62828" stroke-width="1.2" transform="rotate(25)"/>' +
-      '<ellipse cx="-6" cy="-8" rx="6" ry="14" fill="#EC407A" stroke="#C62828" stroke-width="1"/>' +
-      '<ellipse cx="6" cy="-8" rx="6" ry="14" fill="#E91E63" stroke="#C62828" stroke-width="1"/>' +
-      '<circle cx="0" cy="-7" r="5" fill="#F9A825" stroke="#1A1A2E" stroke-width="1"/>' +
-      '<circle cx="0" cy="-7" r="2.5" fill="url(#ed)"/>' +
-      '</g>' +
-      '<g transform="translate(500,295) scale(0.8)">' +
-      '<ellipse cx="-14" cy="-4" rx="6" ry="13" fill="#F48FB1" stroke="#C62828" stroke-width="1.2" transform="rotate(-20)"/>' +
-      '<ellipse cx="14" cy="-4" rx="6" ry="13" fill="#F48FB1" stroke="#C62828" stroke-width="1.2" transform="rotate(20)"/>' +
-      '<ellipse cx="0" cy="-6" rx="5" ry="12" fill="#EC407A" stroke="#C62828" stroke-width="1"/>' +
-      '<circle cx="0" cy="-5" r="4" fill="#F9A825" stroke="#1A1A2E" stroke-width="0.8"/>' +
-      '<ellipse cx="-16" cy="5" rx="14" ry="5" fill="#2E7D32" stroke="#1A1A2E" stroke-width="1"/>' +
-      '</g>' +
-      // Small sun
-      '<g transform="translate(700,55) scale(0.5)">' +
-      '<circle cx="0" cy="0" r="25" fill="#F9A825" stroke="#1A1A2E" stroke-width="2"/>' +
-      '<circle cx="0" cy="0" r="20" fill="#FFD54F"/>' +
-      '<line x1="0" y1="-30" x2="0" y2="-40" stroke="#F9A825" stroke-width="2.5"/>' +
-      '<line x1="22" y1="-22" x2="30" y2="-30" stroke="#F9A825" stroke-width="2.5"/>' +
-      '<line x1="30" y1="0" x2="40" y2="0" stroke="#F9A825" stroke-width="2.5"/>' +
-      '<line x1="-30" y1="0" x2="-40" y2="0" stroke="#F9A825" stroke-width="2.5"/>' +
-      '<line x1="-22" y1="-22" x2="-30" y2="-30" stroke="#F9A825" stroke-width="2.5"/>' +
-      '<ellipse cx="-7" cy="-4" rx="3" ry="3.5" fill="#1A1A2E"/>' +
-      '<ellipse cx="7" cy="-4" rx="3" ry="3.5" fill="#1A1A2E"/>' +
-      '<path d="M-6,6 Q0,12 6,6" fill="none" stroke="#1A1A2E" stroke-width="1.5"/>' +
-      '</g>' +
-      // Ground and water pond
-      '<ellipse cx="400" cy="310" rx="200" ry="20" fill="#1565C0" opacity="0.15" stroke="none"/>' +
-      '<path d="M220,305 Q260,300 300,305 Q340,310 380,305 Q420,300 460,305 Q500,310 540,305 Q580,300 600,305" fill="none" stroke="#42A5F5" stroke-width="0.8" opacity="0.5"/>' +
-      '</svg>';
-  }
 
-  function buildEndSvgFreeRider() {
-    return '<svg viewBox="0 0 800 350" class="madhubani-art" xmlns="http://www.w3.org/2000/svg">' +
-      '<defs>' +
-      '<pattern id="efch" width="8" height="8" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="8" y2="8" stroke="#1A1A2E" stroke-width="0.7"/><line x1="8" y1="0" x2="0" y2="8" stroke="#1A1A2E" stroke-width="0.7"/></pattern>' +
-      '<pattern id="efd" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1" fill="#1A1A2E"/></pattern>' +
-      '</defs>' +
-      // Border (muted)
-      '<rect x="3" y="3" width="794" height="344" fill="#F5F0E0" stroke="#1A1A2E" stroke-width="2.5" rx="3"/>' +
-      '<rect x="8" y="8" width="784" height="334" fill="none" stroke="#795548" stroke-width="1.5" rx="2"/>' +
-      // Dry crumbled well
-      '<g transform="translate(400,170)">' +
-      '<ellipse cx="0" cy="35" rx="55" ry="14" fill="#795548" stroke="#1A1A2E" stroke-width="2"/>' +
-      '<rect x="-50" y="-15" width="100" height="50" fill="#BCAAA4" stroke="#1A1A2E" stroke-width="2"/>' +
-      // Major cracks everywhere
-      '<path d="M-35,-15 L-30,0 L-38,18 L-32,35" fill="none" stroke="#1A1A2E" stroke-width="3" stroke-linecap="round"/>' +
-      '<path d="M-30,0 L-42,5" fill="none" stroke="#1A1A2E" stroke-width="2"/>' +
-      '<path d="M15,-12 L22,8 L14,25" fill="none" stroke="#1A1A2E" stroke-width="3" stroke-linecap="round"/>' +
-      '<path d="M22,8 L35,12" fill="none" stroke="#1A1A2E" stroke-width="2"/>' +
-      '<path d="M-10,-15 L-6,5 L-14,20 L-8,35" fill="none" stroke="#1A1A2E" stroke-width="2.5"/>' +
-      '<path d="M35,-10 L38,5 L42,20" fill="none" stroke="#1A1A2E" stroke-width="2"/>' +
-      // Fallen stones
-      '<rect x="55" y="15" width="15" height="10" fill="#BCAAA4" stroke="#1A1A2E" stroke-width="1" transform="rotate(20,62,20)"/>' +
-      '<rect x="-70" y="22" width="12" height="8" fill="#BCAAA4" stroke="#1A1A2E" stroke-width="1" transform="rotate(-15,-64,26)"/>' +
-      '<rect x="48" y="30" width="10" height="7" fill="#BCAAA4" stroke="#1A1A2E" stroke-width="1" transform="rotate(35,53,33)"/>' +
-      // Dry well
-      '<ellipse cx="0" cy="-15" rx="40" ry="10" fill="#795548" stroke="#1A1A2E" stroke-width="2"/>' +
-      '<ellipse cx="0" cy="-15" rx="30" ry="7" fill="#8D6E63"/>' +
-      // Dry crack in bottom
-      '<path d="M-10,-15 L-5,-12 L5,-15 L10,-12" fill="none" stroke="#5D4037" stroke-width="1.5"/>' +
-      // Broken posts
-      '<rect x="-38" y="-40" width="6" height="25" fill="#8D6E63" stroke="#1A1A2E" stroke-width="1.5"/>' +
-      '<rect x="32" y="-45" width="6" height="30" fill="#8D6E63" stroke="#1A1A2E" stroke-width="1.5" transform="rotate(15,35,-30)"/>' +
-      // Broken beam pieces
-      '<rect x="-40" y="-45" width="35" height="6" fill="#A1887F" stroke="#1A1A2E" stroke-width="1.5" rx="1"/>' +
-      '<rect x="18" y="-40" width="25" height="5" fill="#A1887F" stroke="#1A1A2E" stroke-width="1" rx="1" transform="rotate(25,30,-38)"/>' +
-      // Dangling broken rope
-      '<path d="M-5,-35 L-3,-25 L-7,-18" fill="none" stroke="#8D6E63" stroke-width="1.5" stroke-dasharray="3,2"/>' +
-      '</g>' +
-      // Sad figures with empty vessels
-      '<g transform="translate(180,185)">' +
-      '<polygon points="0,-15 -18,45 18,45" fill="#795548" stroke="#1A1A2E" stroke-width="2"/>' +
-      '<polygon points="0,-12 -15,42 15,42" fill="url(#efd)"/>' +
-      '<circle cx="0" cy="-22" r="10" fill="#D4A574" stroke="#1A1A2E" stroke-width="2"/>' +
-      '<circle cx="-3" cy="-23" r="1.5" fill="#1A1A2E"/><circle cx="4" cy="-23" r="1.5" fill="#1A1A2E"/>' +
-      '<path d="M-3,-17 Q1,-14 4,-17" fill="none" stroke="#1A1A2E" stroke-width="1"/>' +
-      '<path d="M-10,-22 Q-12,-32 0,-34 Q12,-32 10,-22" fill="#1A1A2E"/>' +
-      // Upside-down empty vessel
-      '<ellipse cx="-20" cy="40" rx="7" ry="5" fill="#E65100" stroke="#1A1A2E" stroke-width="1" transform="rotate(160,-20,40)"/>' +
-      '<ellipse cx="-20" cy="48" rx="5" ry="3" fill="#E65100" stroke="#1A1A2E" stroke-width="0.8"/>' +
-      '</g>' +
-      '<g transform="translate(620,180)">' +
-      '<polygon points="0,-15 -18,45 18,45" fill="#9E9E9E" stroke="#1A1A2E" stroke-width="2"/>' +
-      '<polygon points="0,-12 -15,42 15,42" fill="url(#efch)"/>' +
-      '<circle cx="0" cy="-22" r="10" fill="#D4A574" stroke="#1A1A2E" stroke-width="2"/>' +
-      '<circle cx="-3" cy="-23" r="1.5" fill="#1A1A2E"/><circle cx="4" cy="-23" r="1.5" fill="#1A1A2E"/>' +
-      '<path d="M-3,-17 Q1,-14 4,-17" fill="none" stroke="#1A1A2E" stroke-width="1"/>' +
-      '<path d="M-10,-22 Q-12,-32 0,-34 Q12,-32 10,-22" fill="#795548" stroke="#1A1A2E" stroke-width="1"/>' +
-      // Empty vessel at feet
-      '<ellipse cx="22" cy="42" rx="7" ry="5" fill="#BCAAA4" stroke="#1A1A2E" stroke-width="1"/>' +
-      '</g>' +
-      // Wilted lotus
-      '<g transform="translate(300,295)">' +
-      '<path d="M-8,-5 Q-12,-20 -5,-25" fill="none" stroke="#795548" stroke-width="1.5"/>' +
-      '<path d="M8,-5 Q12,-20 5,-25" fill="none" stroke="#795548" stroke-width="1.5"/>' +
-      '<path d="M0,-5 Q-2,-22 2,-28" fill="none" stroke="#795548" stroke-width="1.5"/>' +
-      '<ellipse cx="-14" cy="3" rx="14" ry="5" fill="#795548" stroke="#1A1A2E" stroke-width="1" opacity="0.7"/>' +
-      '</g>' +
-      '<g transform="translate(500,300)">' +
-      '<path d="M-6,-3 Q-8,-15 -3,-18" fill="none" stroke="#795548" stroke-width="1.2"/>' +
-      '<path d="M6,-3 Q8,-15 3,-18" fill="none" stroke="#795548" stroke-width="1.2"/>' +
-      '<ellipse cx="12" cy="2" rx="12" ry="4" fill="#795548" stroke="#1A1A2E" stroke-width="0.8" opacity="0.6"/>' +
-      '</g>' +
-      // Dry cracked ground
-      '<line x1="50" y1="265" x2="750" y2="265" stroke="#8D6E63" stroke-width="1.5"/>' +
-      '<path d="M150,265 L155,280 L160,265" fill="none" stroke="#8D6E63" stroke-width="1.2"/>' +
-      '<path d="M300,265 L308,280 L316,265" fill="none" stroke="#8D6E63" stroke-width="1.2"/>' +
-      '<path d="M500,265 L507,278 L514,265" fill="none" stroke="#8D6E63" stroke-width="1.2"/>' +
-      '<path d="M650,265 L656,275 L662,265" fill="none" stroke="#8D6E63" stroke-width="1.2"/>' +
-      // Pale sun (no smile)
-      '<g transform="translate(700,60) scale(0.45)">' +
-      '<circle cx="0" cy="0" r="25" fill="#E0C068" stroke="#1A1A2E" stroke-width="2"/>' +
-      '<circle cx="0" cy="0" r="20" fill="#D4B44C"/>' +
-      '<ellipse cx="-7" cy="-4" rx="3" ry="3.5" fill="#1A1A2E"/>' +
-      '<ellipse cx="7" cy="-4" rx="3" ry="3.5" fill="#1A1A2E"/>' +
-      '<path d="M-6,6 Q0,4 6,6" fill="none" stroke="#1A1A2E" stroke-width="1.5"/>' +
-      '</g>' +
-      // Dead tree
-      '<g transform="translate(100,100)">' +
-      '<rect x="-5" y="30" width="10" height="100" fill="#795548" stroke="#1A1A2E" stroke-width="1.5"/>' +
-      '<line x1="0" y1="50" x2="-25" y2="30" stroke="#795548" stroke-width="3"/>' +
-      '<line x1="0" y1="60" x2="20" y2="40" stroke="#795548" stroke-width="3"/>' +
-      '<line x1="0" y1="40" x2="-15" y2="20" stroke="#795548" stroke-width="2.5"/>' +
-      '</g>' +
-      '</svg>';
-  }
 
-  function buildEndSvgMixed() {
-    return '<svg viewBox="0 0 800 350" class="madhubani-art" xmlns="http://www.w3.org/2000/svg">' +
-      '<defs>' +
-      '<pattern id="emch" width="8" height="8" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="8" y2="8" stroke="#1A1A2E" stroke-width="0.7"/><line x1="8" y1="0" x2="0" y2="8" stroke="#1A1A2E" stroke-width="0.7"/></pattern>' +
-      '<pattern id="emd" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1" fill="#1A1A2E"/></pattern>' +
-      '<pattern id="emz" width="10" height="6" patternUnits="userSpaceOnUse"><polyline points="0,6 5,0 10,6" fill="none" stroke="#1A1A2E" stroke-width="0.7"/></pattern>' +
-      '</defs>' +
-      // Border
-      '<rect x="3" y="3" width="794" height="344" fill="#FFF8E1" stroke="#1A1A2E" stroke-width="2.5" rx="3"/>' +
-      '<rect x="8" y="8" width="784" height="334" fill="none" stroke="#F9A825" stroke-width="1.5" rx="2"/>' +
-      // Well with minor cracks but still functional
-      '<g transform="translate(400,170)">' +
-      '<ellipse cx="0" cy="35" rx="55" ry="16" fill="#8D6E63" stroke="#1A1A2E" stroke-width="2"/>' +
-      '<rect x="-50" y="-15" width="100" height="50" fill="#D4A574" stroke="#1A1A2E" stroke-width="2"/>' +
-      '<rect x="-45" y="-10" width="90" height="40" fill="url(#emz)"/>' +
-      // Some cracks
-      '<path d="M-25,-10 L-22,5 L-28,15" fill="none" stroke="#1A1A2E" stroke-width="2" stroke-linecap="round"/>' +
-      '<path d="M20,-5 L24,10" fill="none" stroke="#1A1A2E" stroke-width="1.5"/>' +
-      // Still has some water
-      '<ellipse cx="0" cy="-15" rx="45" ry="12" fill="#1565C0" stroke="#1A1A2E" stroke-width="2"/>' +
-      '<ellipse cx="0" cy="-15" rx="30" ry="7" fill="#42A5F5" opacity="0.7"/>' +
-      // Posts (one slightly tilted)
-      '<rect x="-42" y="-55" width="7" height="40" fill="#8D6E63" stroke="#1A1A2E" stroke-width="1.5"/>' +
-      '<rect x="35" y="-55" width="7" height="40" fill="#8D6E63" stroke="#1A1A2E" stroke-width="1.5" transform="rotate(3,38,-35)"/>' +
-      '<rect x="-44" y="-60" width="88" height="7" fill="#A1887F" stroke="#1A1A2E" stroke-width="1.5" rx="1"/>' +
-      '</g>' +
-      // Figures -- one contributing, one uncertain
-      '<g transform="translate(200,185)">' +
-      '<polygon points="0,-15 -18,45 18,45" fill="#C62828" stroke="#1A1A2E" stroke-width="2"/>' +
-      '<polygon points="0,-12 -15,42 15,42" fill="url(#emz)"/>' +
-      '<circle cx="0" cy="-22" r="10" fill="#D4A574" stroke="#1A1A2E" stroke-width="2"/>' +
-      '<circle cx="-3" cy="-23" r="1.5" fill="#1A1A2E"/><circle cx="4" cy="-23" r="1.5" fill="#1A1A2E"/>' +
-      '<path d="M-10,-22 Q-12,-32 0,-34 Q12,-32 10,-22" fill="#1A1A2E"/>' +
-      '<circle cx="0" cy="-28" r="1.5" fill="#C62828"/>' +
-      '<line x1="8" y1="-5" x2="22" y2="2" stroke="#D4A574" stroke-width="2"/>' +
-      '<ellipse cx="26" cy="6" rx="7" ry="9" fill="#E65100" stroke="#1A1A2E" stroke-width="1.2"/>' +
-      '<ellipse cx="26" cy="6" rx="5" ry="6" fill="url(#emd)"/>' +
-      '</g>' +
-      '<g transform="translate(600,185)">' +
-      '<polygon points="0,-15 -18,45 18,45" fill="#2E7D32" stroke="#1A1A2E" stroke-width="2"/>' +
-      '<polygon points="0,-12 -15,42 15,42" fill="url(#emch)"/>' +
-      '<circle cx="0" cy="-22" r="10" fill="#D4A574" stroke="#1A1A2E" stroke-width="2"/>' +
-      '<circle cx="-3" cy="-23" r="1.5" fill="#1A1A2E"/><circle cx="4" cy="-23" r="1.5" fill="#1A1A2E"/>' +
-      '<path d="M-10,-22 Q-12,-32 0,-34 Q12,-32 10,-22" fill="#E65100" stroke="#1A1A2E" stroke-width="1"/>' +
-      '<line x1="-8" y1="-5" x2="-18" y2="5" stroke="#D4A574" stroke-width="2"/>' +
-      // Half-full vessel
-      '<ellipse cx="-22" cy="10" rx="7" ry="9" fill="#BCAAA4" stroke="#1A1A2E" stroke-width="1.2"/>' +
-      '</g>' +
-      // One blooming lotus, one wilted
-      '<g transform="translate(280,295)">' +
-      '<ellipse cx="-14" cy="-4" rx="6" ry="13" fill="#F48FB1" stroke="#C62828" stroke-width="1.2" transform="rotate(-20)"/>' +
-      '<ellipse cx="14" cy="-4" rx="6" ry="13" fill="#F48FB1" stroke="#C62828" stroke-width="1.2" transform="rotate(20)"/>' +
-      '<ellipse cx="0" cy="-6" rx="5" ry="12" fill="#EC407A" stroke="#C62828" stroke-width="1"/>' +
-      '<circle cx="0" cy="-5" r="4" fill="#F9A825" stroke="#1A1A2E" stroke-width="0.8"/>' +
-      '<ellipse cx="-16" cy="5" rx="14" ry="5" fill="#2E7D32" stroke="#1A1A2E" stroke-width="1"/>' +
-      '</g>' +
-      '<g transform="translate(520,298)">' +
-      '<path d="M-6,-3 Q-10,-18 -4,-22" fill="none" stroke="#795548" stroke-width="1.5"/>' +
-      '<path d="M6,-3 Q10,-18 4,-22" fill="none" stroke="#795548" stroke-width="1.5"/>' +
-      '<ellipse cx="14" cy="2" rx="12" ry="4" fill="#795548" stroke="#1A1A2E" stroke-width="0.8" opacity="0.6"/>' +
-      '</g>' +
-      // Moderate sun
-      '<g transform="translate(700,60) scale(0.45)">' +
-      '<circle cx="0" cy="0" r="25" fill="#F9A825" stroke="#1A1A2E" stroke-width="2"/>' +
-      '<circle cx="0" cy="0" r="20" fill="#FFD54F"/>' +
-      '<line x1="0" y1="-30" x2="0" y2="-38" stroke="#F9A825" stroke-width="2.5"/>' +
-      '<line x1="22" y1="-22" x2="28" y2="-28" stroke="#F9A825" stroke-width="2.5"/>' +
-      '<line x1="30" y1="0" x2="38" y2="0" stroke="#F9A825" stroke-width="2.5"/>' +
-      '<line x1="-30" y1="0" x2="-38" y2="0" stroke="#F9A825" stroke-width="2.5"/>' +
-      '<line x1="-22" y1="-22" x2="-28" y2="-28" stroke="#F9A825" stroke-width="2.5"/>' +
-      '<ellipse cx="-7" cy="-4" rx="3" ry="3.5" fill="#1A1A2E"/>' +
-      '<ellipse cx="7" cy="-4" rx="3" ry="3.5" fill="#1A1A2E"/>' +
-      '<line x1="-5" y1="6" x2="5" y2="6" stroke="#1A1A2E" stroke-width="1.5"/>' +
-      '</g>' +
-      // Ground
-      '<line x1="50" y1="265" x2="750" y2="265" stroke="#2E7D32" stroke-width="1" opacity="0.5"/>' +
-      // Some sparse water
-      '<ellipse cx="400" cy="310" rx="150" ry="15" fill="#1565C0" opacity="0.08"/>' +
-      '</svg>';
-  }
 
   // ── Reset ──────────────────────────────────────────────────────
 
@@ -3205,6 +910,7 @@ body { padding-top: 56px; }
     document.getElementById('story-modal-container').innerHTML = '';
     document.getElementById('end-story-art').innerHTML = '';
     document.getElementById('story-intro').classList.remove('hidden');
+    scene(-1, null, 55);
 
     state.round = 0;
     state.playerEarnings = 0;
@@ -3223,61 +929,7 @@ body { padding-top: 56px; }
 
 })();
 </script>
-<script src="../js/game-shell.js?v=9"></script>
-<!-- ImpactMojo Theme Toggle JS -->
 <script src="/js/theme.js"></script>
-<!-- ImpactMojo Paper Plane -->
-<script src="/js/planes.js" defer></script>
-<!-- ImpactMojo Footer -->
-<footer class="im-footer" role="contentinfo">
-<div class="im-footer-content">
-<p class="im-footer-made">Made with &#10084; by <a href="https://www.pinpointventures.in" rel="noopener noreferrer" target="_blank">PinPoint Ventures</a></p>
-<div class="im-footer-grid">
-<div class="im-footer-section">
-<h4>About ImpactMojo</h4>
-<ul>
-<li><a href="../about.html">About Us</a></li>
-<li><a href="../contact.html">Contact</a></li>
-<li><a href="https://github.com/ImpactMojo/ImpactMojo" rel="noopener noreferrer" target="_blank">GitHub</a></li>
-<li><a href="../transparency.html">Transparency</a></li>
-</ul>
-</div>
-<div class="im-footer-section">
-<h4>Legal</h4>
-<ul>
-<li><a href="../privacy-policy.html">Privacy Policy</a></li>
-<li><a href="../terms-of-service.html">Terms of Service</a></li>
-<li><a href="../disclaimer.html">Disclaimer</a></li>
-<li><a href="../data-protection.html">Data Protection</a></li>
-</ul>
-</div>
-<div class="im-footer-section">
-<h4>Quick Links</h4>
-<ul>
-<li><a href="../catalog.html">All Courses</a></li>
-<li><a href="../premium.html">Membership</a></li>
-<li><a href="../coaching.html">Coaching</a></li>
-</ul>
-</div>
-<div class="im-footer-section">
-<h4>Resources</h4>
-<ul>
-<li><a href="../handouts.html">Handouts</a></li>
-<li><a href="../blog.html">Blog</a></li>
-<li><a href="../faq.html">FAQ</a></li>
-<li><a href="../sitemap.html">Sitemap</a></li>
-<li><a href="/docs/" rel="noopener noreferrer" target="_blank">Documentation</a></li>
-</ul>
-</div>
-</div>
-<div class="im-footer-bottom">
-<p>&copy; 2026 ImpactMojo. All content for educational purposes only.</p>
-<p>Released under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" rel="noopener noreferrer license" target="_blank">CC BY-NC-ND 4.0</a> | Supported by <a href="https://www.pinpointventures.in" rel="noopener noreferrer" target="_blank">PinPoint Ventures</a></p>
-</div>
-</div>
-</footer>
-
-
 <!-- Supabase Auth -->
 <script src="/js/vendor/supabase-js-2.114.0.js"></script>
 <script src="/js/state-manager.js"></script>

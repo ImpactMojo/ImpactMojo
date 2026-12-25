@@ -31,6 +31,52 @@ SIM_GROUPS = [
     ('Evidence, climate and technology', ['counterfactual-game', 'climate-action-game', 'digital-ethics-game']),
 ]
 
+# Games/index.html helps a reader pick one. For each game: the length in rounds
+# (or whatever the game counts in), minutes (10 for up to eight rounds and for
+# the twelve timed puzzles, 20 for more), subject, and what to do with it in
+# twos and with a class. A dash means the game does not suit that company.
+SIM_SUBJECTS = [('together', 'working together'), ('markets', 'markets and choices'), ('home', 'households, health and schools'),
+                ('climate', 'climate and pollution'), ('evidence', 'evidence and technology')]
+SIM_FIT = {
+    'prisoners-dilemma-game': ('10 rounds', 20, 'together',
+        'One of you argues for trading fairly and the other for cheating. Agree on one answer before each round.',
+        'Take a show of hands before each round, and ask one person on each side for a reason.'),
+    'public-good-game': ('10 rounds', 20, 'together', 'Write down your own contribution first, compare, and then enter one number.',
+        'Everyone writes a contribution on paper. Enter the average, and read out the lowest and the highest.'),
+    'cooperation-paradox-game': ('10 rounds', 20, 'together climate', 'Play it twice, investing every time in one game and saving in the other. Compare the two valleys.',
+        'Split the class into three countries. Yours makes the choice and the other two say what they expect of it.'),
+    'commons-crisis-game': ('12 seasons', 20, 'together climate', 'Agree on a catch limit before you start, and see how many seasons it lasts.',
+        'Vote on the catch each season. Stop at the village meeting in season 4 and let the class argue.'),
+    'info-asymmetry-game': ('8 rounds', 10, 'markets', 'One of you speaks for the seller and the other decides whether to buy.',
+        'Ask who would buy at the asking price, then show the inspection and ask again.'),
+    'bidding-wars-game': ('8 auctions', 10, 'markets', 'Each of you writes a bid in secret. Enter the higher one and see whether it paid.',
+        'Collect a bid from every table, enter the highest, and compare it with what the lot was worth.'),
+    'externality-game': ('8 rounds', 10, 'markets climate', 'One of you runs the tannery and the other lives downstream. Settle on a number together.',
+        'Stop after round 4, before the tax begins, and ask the class what they would do about the river.'),
+    'network-effects-game': ('10 rounds', 20, 'markets evidence', 'Before each round, guess how many of the others will join.',
+        'Hands go up to join. Count them, and talk about who waited and why.'),
+    'opportunity-cost-game': ('6 rounds', 10, 'markets', 'Each of you defends one sector, and nobody defends the third. See what happens to it.',
+        'Give each side of the room a sector. They have one minute to ask for money before you divide it.'),
+    'risk-reward-game': ('8 rounds', 10, 'markets', 'Choose without speaking, then compare. The rounds where you differ are the ones to talk about.',
+        'Count hands for the fixed amount and for the wheel in each round, and watch the count move when gains become losses.'),
+    'econ-concepts-game': ('12 timed puzzles', 10, 'markets', 'Take turns, and explain the answer to each other before the next puzzle.',
+        'Teams hold up A, B, C or D. It works as a warm-up or as the last ten minutes of a class.'),
+    'real-middle-india': ('10 rounds', 20, 'home', 'Guess where the household stands before you begin, and check the guess at the end.',
+        'Ask everyone to write down what a middle income is. Then play, and ask who has changed the figure.'),
+    'gender-equity-game': ('8 years', 10, 'home', 'Each of you writes down how the 24 units are spent in your own home before you start.',
+        'Let the class divide the hours from year 4, when the choice becomes theirs, and defend the division.'),
+    'public-health-game': ('10 weeks', 20, 'home', 'One of you speaks for the hospital and the other for prevention. Divide each week\'s money together.',
+        'Give four groups a budget line each. They argue for it every week and you enter what they agree.'),
+    'sel-simulation-game': ('6 rounds for each role', 10, 'home', 'Play the teacher and the parent, one each, and compare what you noticed about the same child.',
+        'Give each group a different role and bring them together to describe the same school.'),
+    'counterfactual-game': ('8 scenarios', 10, 'evidence', 'One of you makes the claim and the other says what else could explain it.',
+        'Each table picks a design before you reveal the score. Ask the table that scored 0 what tempted them.'),
+    'climate-action-game': ('10 decades', 20, 'climate', 'One of you may spend only on cutting emissions and the other only on protecting people.',
+        'Divide the class between the two lists of actions and let them bargain over 100 credits each decade.'),
+    'digital-ethics-game': ('8 scenarios', 10, 'evidence', 'Decide separately, then compare which of the four measures each of you gave up.',
+        'Vote on each scenario. The close votes are the ones worth ten minutes.'),
+}
+
 # (what you make, the tool's name, the Labs file before -lab.html or an address)
 STUDIO = [('Plan a programme','Tools to use before you write the proposal.',[
 ('A theory of change you can draw and print','Theory of Change Studio','toc'),

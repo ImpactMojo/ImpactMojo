@@ -36,6 +36,8 @@ What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](h
 
 - **A top menu that changed from page to page** (#1537). Every page has the same one. The 2026 review is a callout beside it.
 - **Historical charts drawn from invented points** (#1538). Snow, Nightingale, Minard and Du Bois are redrawn from their published figures.
+- **Three simulations with a control that misbehaved** (#1539). The payoff matrix opens in Prisoners' Dilemma, Risk and Reward counts one choice a round, and quick clicks no longer stop the SEL Simulation.
+- **Course posters and reading lists that printed character codes** (#1540). Fifteen posters, two reading lists and the law notes page show the dashes and apostrophes they were meant to.
 
 ## v10.455.0 - December 25, 2026 (Covers, full-width pages and fuller menus)
 

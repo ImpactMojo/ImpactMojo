@@ -21,444 +21,37 @@
 <meta name="twitter:description" content="Allocate a household's 24 daily hours across paid work, care and rest over 8 years: an unpaid care work game showing how policy shapes gender equity.">
 <meta name="twitter:image" content="https://www.impactmojo.in/assets/og/games-gender-equity-game-478db5cc.jpg">
 <!-- share:end -->
-<!-- ImpactMojo Fonts: Amaranth (h1, h2) + Inter (body and smaller headings) + JetBrains Mono (code); set in js/game-shell.js -->
 <link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="/css/site-chrome.css">
+<link rel="stylesheet" href="/css/game-stage.css">
+<link rel="stylesheet" href="/css/game-art.css">
 <style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --bg:#0F172A;--bg2:#1E293B;--bg3:#334155;
-  --red:#C62828;--yellow:#FDD835;--blue:#1565C0;--green:#2E7D32;
-  --red-light:#EF5350;--yellow-light:#FFF176;--blue-light:#42A5F5;--green-light:#66BB6A;
-  --white:#F8FAFC;--muted:#94A3B8;--border:#475569;
-  --radius:14px;
-  --madhubani-red:#C62828;--madhubani-yellow:#FDD835;--madhubani-blue:#1565C0;--madhubani-green:#2E7D32;
-}
-html{font-size:16px}
-body{
-  background:var(--bg);color:var(--white);
-  font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,sans-serif;
-  min-height:100vh;overflow-x:hidden;
-}
-button{cursor:pointer;font-family:inherit;border:none;outline:none}
-a{color:var(--yellow);text-decoration:none}
-a:hover{text-decoration:underline}
+.tabs .screen.active,.stack{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);align-content:start}
+.tabs .intro.active{padding-top:clamp(4px,8vh,80px)}
+@media (max-width:999px){.tabs .intro.active{padding-top:0}}
+.screen>:is(.btn-start,.btn-restart,.btn-story,.btn-primary,.btn){justify-self:start}
+.big{font:700 3rem/1 Amaranth,Inter,sans-serif;font-variant-numeric:tabular-nums}
+.k,.label{font-size:.86rem;font-weight:600;color:var(--ink2);line-height:1.3}.v,.value{font:700 1.5rem/1.15 Amaranth,Inter,sans-serif;font-variant-numeric:tabular-nums}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
 
-.screen{display:none;min-height:100vh;padding:20px;max-width:960px;margin:0 auto}
-.screen.active{display:flex;flex-direction:column;align-items:center}
-
-/* ─── Back Link ─── */
-.back-link{
-  position:fixed;top:16px;left:16px;z-index:100;
-  color:var(--muted);font-size:.85rem;
-  display:flex;align-items:center;gap:6px;
-  text-decoration:none;transition:color .2s;
-}
-.back-link:hover{color:var(--white);text-decoration:none}
-
-/* ─── Welcome Screen ─── */
-#welcome{justify-content:center;text-align:center;gap:24px;padding-top:40px}
-#welcome h1{
-  font-size:2.4rem;font-weight:800;
-  background:linear-gradient(135deg,var(--yellow),var(--red-light));
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
-}
-#welcome .subtitle{font-size:1.05rem;color:var(--muted);max-width:600px;line-height:1.7}
-.intro-box{
-  background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);
-  padding:22px 28px;max-width:640px;text-align:left;line-height:1.7;color:var(--muted);font-size:.93rem;
-}
-.intro-box strong{color:var(--yellow)}
-.intro-box ul{margin:10px 0 0 18px;list-style:disc}
-.intro-box li{margin-bottom:4px}
-
-.btn-primary{
-  background:linear-gradient(135deg,var(--red),#D32F2F);
-  color:#fff;font-size:1.1rem;font-weight:700;
-  padding:16px 48px;border-radius:60px;
-  transition:transform .15s,box-shadow .15s;
-  box-shadow:0 4px 24px rgba(198,40,40,.3);
-}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(198,40,40,.4)}
-
-.btn-next{
-  background:var(--bg3);color:var(--white);font-weight:700;font-size:1rem;
-  padding:14px 40px;border-radius:60px;transition:background .2s;
-}
-.btn-next:hover{background:var(--border)}
-
-.btn-policy{
-  font-weight:700;font-size:.95rem;
-  padding:12px 32px;border-radius:60px;transition:all .2s;
-}
-.btn-accept{background:var(--green);color:#fff}
-.btn-accept:hover{background:#388E3C}
-.btn-reject{background:var(--bg3);color:var(--white);border:1px solid var(--border)}
-.btn-reject:hover{background:var(--border)}
-
-/* ─── Game Screen ─── */
-#game{gap:16px;padding-top:16px}
-.hud{
-  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
-  width:100%;gap:12px;margin-bottom:8px;
-}
-.hud-left{display:flex;align-items:center;gap:12px}
-.hud-right{display:flex;align-items:center;gap:12px;justify-content:flex-end}
-.round-badge{
-  background: #2B3748;border-radius:8px;padding:8px 16px;
-  font-size:.9rem;font-weight:600;color:var(--muted);
-}
-.phase-badge{
-  padding:6px 14px;border-radius:8px;font-weight:700;font-size:.8rem;
-  letter-spacing:1px;text-transform:uppercase;
-}
-.phase-constrained{background:rgba(198,40,40,.2);color:var(--red-light);border:1px solid var(--red)}
-.phase-free{background:rgba(46,125,50,.2);color:var(--green-light);border:1px solid var(--green)}
-
-/* ─── Dashboard ─── */
-.dashboard{
-  display:grid;grid-template-columns:repeat(5,1fr);gap:10px;width:100%;
-}
-.dash-card{
-  background:var(--bg2);border:1px solid var(--border);border-radius:10px;
-  padding:12px 10px;text-align:center;
-}
-.dash-label{font-size:.7rem;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:4px;font-weight:600}
-.dash-value{font-size:1.3rem;font-weight:800;font-variant-numeric:tabular-nums}
-.dash-income .dash-value{color:var(--yellow)}
-.dash-child .dash-value{color:var(--blue-light)}
-.dash-health .dash-value{color:var(--green-light)}
-.dash-career .dash-value{color:#CE93D8}
-.dash-equity .dash-value{color:var(--red-light)}
-
-/* ─── Burnout Meter ─── */
-.burnout-section{width:100%;max-width:600px;margin:4px auto}
-.burnout-label{font-size:.8rem;color:var(--muted);margin-bottom:4px;display:flex;justify-content:space-between}
-.burnout-bar{
-  height:14px;border-radius:7px;background:var(--bg3);overflow:hidden;width:100%;
-}
-.burnout-fill{
-  height:100%;border-radius:7px;transition:width .5s,background .5s;
-}
-
-/* ─── Time Allocation ─── */
-.allocation-section{width:100%;margin:8px 0}
-.allocation-title{font-size:1.1rem;font-weight:700;margin-bottom:4px;text-align:center}
-.allocation-subtitle{font-size:.85rem;color:var(--muted);text-align:center;margin-bottom:12px}
-.time-remaining{
-  text-align:center;font-size:1rem;font-weight:700;margin-bottom:12px;
-  color:var(--yellow);
-}
-.alloc-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
-.alloc-card{
-  background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);
-  padding:16px;display:flex;flex-direction:column;gap:8px;
-}
-.alloc-header{display:flex;justify-content:space-between;align-items:center}
-.alloc-name{font-weight:700;font-size:.95rem}
-.alloc-icon{font-size:1.2rem}
-.alloc-desc{font-size:.78rem;color:var(--muted);line-height:1.4}
-.alloc-slider-row{display:flex;align-items:center;gap:10px}
-.alloc-slider{
-  flex:1;-webkit-appearance:none;appearance:none;height:8px;border-radius:4px;
-  background:var(--bg3);outline:none;
-}
-.alloc-slider::-webkit-slider-thumb{
-  -webkit-appearance:none;appearance:none;width:22px;height:22px;border-radius:50%;
-  cursor:pointer;border:2px solid var(--white);
-}
-.alloc-val{
-  min-width:32px;text-align:center;font-weight:700;font-size:1.05rem;
-  font-variant-numeric:tabular-nums;
-}
-.alloc-locked .alloc-slider{opacity:.5;pointer-events:none}
-.alloc-locked{opacity:.7}
-
-/* Slider thumb colors */
-.slider-paid::-webkit-slider-thumb{background:var(--yellow)}
-.slider-childcare::-webkit-slider-thumb{background:var(--blue-light)}
-.slider-eldercare::-webkit-slider-thumb{background:var(--green-light)}
-.slider-household::-webkit-slider-thumb{background:#FF8A65}
-.slider-education::-webkit-slider-thumb{background:#CE93D8}
-.slider-rest::-webkit-slider-thumb{background:#EF5350}
-
-/* ─── Policy Event ─── */
-#policy-screen{justify-content:center;text-align:center;gap:20px;padding-top:40px}
-.policy-card{
-  background:var(--bg2);border:2px solid var(--yellow);border-radius:var(--radius);
-  padding:28px 32px;max-width:580px;text-align:left;
-}
-.policy-tag{
-  font-size:.75rem;text-transform:uppercase;letter-spacing:1.5px;font-weight:700;
-  color:var(--yellow);margin-bottom:8px;
-}
-.policy-name{font-size:1.3rem;font-weight:800;margin-bottom:10px;color:var(--white)}
-.policy-desc{font-size:.93rem;color:var(--muted);line-height:1.7;margin-bottom:16px}
-.policy-effects{list-style:none;padding:0}
-.policy-effects li{
-  font-size:.88rem;padding:6px 0;color:var(--muted);
-  border-bottom:1px solid rgba(255,255,255,.06);
-}
-.policy-effects li:last-child{border-bottom:none}
-.effect-positive{color:var(--green-light) !important}
-.effect-negative{color:var(--red-light) !important}
-.policy-buttons{display:flex;gap:16px;justify-content:center}
-
-/* ─── Interlude ─── */
-#interlude{justify-content:center;text-align:center;gap:24px;padding-top:30px}
-.interlude-text{
-  font-size:1.05rem;color:var(--muted);max-width:600px;line-height:1.8;font-style:italic;
-}
-.interlude-text strong{color:var(--yellow)}
-
-/* ─── Results Screen ─── */
-#results{justify-content:center;text-align:center;gap:20px;padding-top:30px}
-#results h1{font-size:2rem;font-weight:800}
-.final-score{font-size:3rem;font-weight:800;color:var(--yellow)}
-.final-grade{font-size:1.2rem;color:var(--muted);margin-top:-8px}
-.results-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%;max-width:600px}
-.result-card{
-  background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);
-  padding:16px;text-align:center;
-}
-.result-card .rc-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:6px}
-.result-card .rc-value{font-size:1.4rem;font-weight:800}
-.lessons-box{
-  background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);
-  padding:22px 28px;max-width:640px;text-align:left;line-height:1.7;
-}
-.lessons-box h3{color:var(--yellow);margin-bottom:10px;font-size:1rem}
-.lessons-box p{font-size:.9rem;color:var(--muted);margin-bottom:8px}
-.lessons-box strong{color:var(--white)}
-.community-section{width:100%;max-width:600px}
-.community-section h3{font-size:.95rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}
-.equity-timeline{display:flex;align-items:flex-end;gap:6px;justify-content:center;height:120px}
-.eq-bar{
-  width:40px;border-radius:6px 6px 0 0;transition:height .5s;
-  display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px;
-  font-size:.7rem;font-weight:700;color:var(--white);text-shadow:0 1px 2px rgba(0,0,0,.5);
-}
-
-/* ─── Madhubani Art ─── */
-.madhubani-art{width:100%;max-width:820px;margin:0 auto}
-.madhubani-art svg{width:100%;height:auto;min-height:280px;border-radius:var(--radius)}
-
-/* ─── Responsive ─── */
-@media(max-width:768px){
-  .dashboard{grid-template-columns:repeat(3,1fr)}
-  .alloc-grid{grid-template-columns:1fr}
-  .results-grid{grid-template-columns:repeat(2,1fr)}
-  .hud{grid-template-columns:1fr;text-align:center}
-  .hud-left,.hud-right{justify-content:center}
-}
-@media(max-width:480px){
-  #welcome h1{font-size:1.8rem}
-  .dashboard{grid-template-columns:repeat(2,1fr)}
-  .results-grid{grid-template-columns:1fr}
-  .policy-card{padding:20px 18px}
-  .alloc-card{padding:12px}
-}
-
-/* This page declares one palette and no dark block: in dark mode the site
-   chrome paints the body #0F172A while these tokens stay. The inks above are
-   right on the light surface and about 3:1 on the dark one, so the dark theme
-   takes the brighter pair. */
-@media (prefers-color-scheme: dark){:root{--im-accent:#38BDF8;--im-secondary-accent:#A5B4FC;--im-success:#6EE7B7;}}
-[data-theme="dark"],body.dark-mode,html.dark{--im-accent:#38BDF8;--im-secondary-accent:#A5B4FC;--im-success:#6EE7B7;}
-</style>
-<style>
-/* ===== ImpactMojo Design System ===== */
-:root {
-    --im-primary-bg: #0F172A;
-    --im-secondary-bg: #1E293B;
-    --im-accent: #0369A1;
-    --im-accent-hover: #0284C7;
-    --im-secondary-accent: #4F46E5;
-    --im-success: #047857;
-    --im-text-primary: #F1F5F9;
-    --im-text-secondary: #CBD5E1;
-    --im-text-muted: #94A3B8;
-    --im-card-bg: #1E293B;
-    --im-hover-bg: #334155;
-    --im-border: #334155;
-    --im-nav-bg: rgba(15, 23, 42, 0.95);
-    --im-gradient: linear-gradient(135deg, #0EA5E9 0%, #6366F1 100%);
-}
-[data-theme="light"] {
-    --im-primary-bg: #F8FAFC;
-    --im-secondary-bg: #FFFFFF;
-    --im-accent: #0284C7;
-    --im-accent-hover: #0369A1;
-    --im-text-primary: #0F172A;
-    --im-text-secondary: #475569;
-    --im-text-muted: #94A3B8;
-    --im-card-bg: #FFFFFF;
-    --im-hover-bg: #F1F5F9;
-    --im-border: #E2E8F0;
-    --im-nav-bg: rgba(248, 250, 252, 0.95);
-}
-
-/* ImpactMojo Top Bar */
-.im-topbar {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 9999;
-    background: var(--im-nav-bg, rgba(15, 23, 42, 0.95));
-    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-    border-bottom: 1px solid var(--im-border, #334155);
-    padding: 0.5rem 1rem;
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 0.75rem; flex-wrap: wrap;
-    font-family: 'Inter', sans-serif;
-}
-.im-topbar a { text-decoration: none; }
-.im-topbar-left {
-    display: flex; align-items: center; gap: 0.75rem;
-}
-.im-topbar-home {
-    display: flex; align-items: center; gap: 0.5rem;
-    color: var(--im-text-primary, #F1F5F9);
-    font-weight: 700; font-size: 1rem;
-    background: var(--im-gradient);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    background-clip: text;
-}
-.im-topbar-home svg { width: 24px; height: 24px; flex-shrink: 0; }
-.im-topbar-right {
-    display: flex; align-items: center; gap: 0.5rem;
-}
-.im-premium-btn {
-    background: var(--im-gradient);
-    color: #fff !important;
-    padding: 0.35rem 0.85rem;
-    border-radius: 6px;
-    font-size: 0.8rem;
-    font-weight: 600;
-    display: flex; align-items: center; gap: 0.35rem;
-    transition: opacity 0.2s;
-    -webkit-text-fill-color: #fff;
-}
-.im-browse-btn { display: inline-flex; align-items: center; gap: 0.4rem; font-family: 'Inter', sans-serif; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; color: var(--im-text, #1C1917); background: var(--im-surface, #FFFFFF); border: 1.5px solid var(--im-border, #E2E8F0); padding: 0.5rem 1rem; border-radius: 0.5rem; text-decoration: none; transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease; }
-.im-browse-btn:hover { background: #027AB8; color: #FFFFFF; border-color: var(--im-accent, #0EA5E9); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(14, 165, 233, 0.25); }
-.im-browse-btn svg { width: 14px; height: 14px; }
-@media (prefers-color-scheme: dark) { .im-browse-btn { color: rgba(255,255,255,0.9); background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.18); } .im-browse-btn:hover { background: #027AB8; border-color: var(--im-accent, #0EA5E9); color: #FFFFFF; } }
-.im-premium-btn:hover { opacity: 0.9; }
-.im-premium-btn svg { width: 14px; height: 14px; }
-
-/* Theme Selector - 3 mode */
-.im-theme-selector {
-    display: flex; gap: 2px;
-    background: var(--im-card-bg, #1E293B);
-    border: 1px solid var(--im-border, #334155);
-    border-radius: 8px; padding: 2px;
-}
-.im-theme-btn {
-    background: transparent; border: none;
-    color: var(--im-text-secondary, #94A3B8);
-    padding: 6px; border-radius: 5px; cursor: pointer;
-    transition: all 0.2s; display: flex; align-items: center;
-    justify-content: center; width: 30px; height: 30px;
-}
-.im-theme-btn:hover {
-    background: var(--im-hover-bg, #334155);
-    color: var(--im-text-primary, #F1F5F9);
-}
-.im-theme-btn.active {
-    background: #027AB8;
-    color: #fff;
-}
-.im-theme-btn svg { width: 16px; height: 16px; }
-
-/* Paper Plane */
-.im-paper-plane {
-    position: fixed; top: 15%; right: 8%;
-    width: 120px; height: 120px;
-    opacity: 0.15; z-index: 0;
-    pointer-events: none;
-    animation: im-fly 25s ease-in-out infinite;
-}
-[data-theme="light"] .im-paper-plane { opacity: 0.2; }
-@keyframes im-fly {
-    0%, 100% { transform: translate(0, 0) rotate(0deg); }
-    20% { transform: translate(60px, -40px) rotate(12deg); }
-    40% { transform: translate(120px, 30px) rotate(-8deg); }
-    60% { transform: translate(40px, 60px) rotate(15deg); }
-    80% { transform: translate(-30px, 20px) rotate(-5deg); }
-}
-
-/* ImpactMojo Footer */
-.im-footer {
-    background: var(--im-secondary-bg, #1E293B);
-    border-top: 1px solid var(--im-border, #334155);
-    padding: 2rem 1rem; margin-top: auto;
-    font-family: 'Inter', sans-serif;
-    color: var(--im-text-secondary, #94A3B8);
-}
-.im-footer-content {
-    max-width: 1100px; margin: 0 auto;
-}
-.im-footer-made {
-    text-align: center; margin-bottom: 1.5rem;
-    font-size: 0.9rem; color: var(--im-text-muted, #64748B);
-}
-.im-footer-made a { color: var(--im-accent, #0EA5E9); }
-.im-footer-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 1.5rem; margin-bottom: 1.5rem;
-}
-.im-footer-section h4 {
-    font-family: 'Inter', sans-serif;
-    color: var(--im-text-primary, #F1F5F9);
-    font-size: 0.9rem; margin-bottom: 0.75rem;
-    font-weight: 600;
-}
-.im-footer-section ul { list-style: none; padding: 0; margin: 0; }
-.im-footer-section li { margin-bottom: 0.4rem; }
-.im-footer-section a {
-    color: var(--im-text-secondary, #94A3B8);
-    text-decoration: none; font-size: 0.85rem;
-    transition: color 0.2s;
-}
-.im-footer-section a:hover { color: var(--im-accent, #0EA5E9); }
-.im-footer-bottom {
-    text-align: center; padding-top: 1rem;
-    border-top: 1px solid var(--im-border, #334155);
-    font-size: 0.8rem; color: var(--im-text-muted, #64748B);
-}
-.im-footer-bottom p { margin: 0.25rem 0; }
-.im-footer-bottom a { color: var(--im-accent, #0EA5E9); text-decoration: none; }
-
-/* Mobile Responsive */
-@media (max-width: 768px) {
-    .im-topbar { padding: 0.4rem 0.75rem; gap: 0.5rem; }
-    .im-topbar-home { font-size: 0.85rem; }
-    .im-topbar-home svg { width: 20px; height: 20px; }
-    .im-premium-btn { padding: 0.3rem 0.6rem; font-size: 0.75rem; }
-    .im-theme-btn { width: 26px; height: 26px; padding: 4px; }
-    .im-theme-btn svg { width: 14px; height: 14px; }
-    .im-paper-plane { width: 80px; height: 80px; top: 10%; right: 5%; }
-    .im-footer-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
-}
-@media (max-width: 480px) {
-    .im-footer-grid { grid-template-columns: 1fr; }
-    .im-topbar-home span { display: none; }
-}
-
-/* ImpactMojo Global Font Overrides */
-body { font-family: 'Inter', sans-serif !important; }
-h1, h2, h3, h4, h5, h6 { font-family: 'Inter', sans-serif !important; }
-code, pre, .monospace, kbd, samp { font-family: 'JetBrains Mono', monospace !important; }
-/* Phone: the bar carries six controls and ran 100px past the screen, cutting off Premium and the theme buttons. Browse is hidden (the logo goes home), Premium becomes an icon, and the system-theme button goes (light and dark stay), so the bar stays on one row. */
-@media (max-width: 640px) {
-    .im-topbar { flex-wrap: nowrap; }
-    .im-topbar-right { flex: 1 1 0; min-width: 0; flex-wrap: nowrap; justify-content: flex-end; gap: 0.3rem; }
-    .im-browse-btn { display: none !important; }
-    .im-premium-btn { font-size: 0 !important; gap: 0 !important; padding: 0.45rem !important; min-width: 36px; min-height: 36px; justify-content: center; }
-    .im-premium-btn svg { width: 18px; height: 18px; }
-    .im-theme-btn[data-imtheme="system"] { display: none; }
-    .im-theme-btn { width: 34px; height: 34px; }
-    .im-topbar-home, .im-topbar-right .auth-logged-out, .im-topbar-right .auth-logged-in { display: inline-flex; align-items: center; min-height: 36px; }
-    .tab-btn { min-height: 40px; }
-}
+.subtitle{font-size:1.1rem;color:var(--ink2)}.intro-box{line-height:1.5}.intro-box ul{margin:6px 0 0;columns:2;column-gap:26px}.intro-box li{break-inside:avoid}.intro-box br{display:none}.intro-box ul+br+strong{display:inline-block;margin-top:12px}
+.hud{align-items:center}.round-badge{font:700 1.5rem/1.1 Amaranth,Inter,sans-serif}.phase-badge{display:inline-block;padding:5px 12px;border-radius:8px;font-weight:700;font-size:.92rem}.phase-constrained{background:var(--t-amber);color:var(--i-amber)}.phase-free{background:var(--t-green);color:var(--i-green)}.hud-right{display:none}
+.tabs #game.active{gap:14px}.dashboard{display:grid;grid-template-columns:repeat(5,auto);justify-content:space-between;gap:10px 12px}.dash-label{font-size:.82rem;font-weight:600;color:var(--ink2);line-height:1.25}.dash-value{font:700 1.7rem/1.1 Amaranth,Inter,sans-serif;font-variant-numeric:tabular-nums}
+.dash-income .dash-value{color:var(--i-amber)}.dash-child .dash-value{color:var(--i-blue)}.dash-health .dash-value{color:var(--i-green)}.dash-career .dash-value{color:var(--i-violet)}.dash-equity .dash-value{color:var(--i-red)}
+.burnout-label{display:flex;justify-content:space-between;font-size:.92rem;font-weight:600;color:var(--ink2)}.burnout-bar{height:10px;margin-top:4px;border-radius:5px;background:var(--track);overflow:hidden}.burnout-fill{height:100%;transition:width .5s cubic-bezier(.23,1,.32,1)}
+.allocation-title{font:700 1.4rem/1.15 Amaranth,Inter,sans-serif}.allocation-subtitle{margin-top:3px;font-size:.98rem;color:var(--ink2)}.time-remaining{margin-top:6px;font-weight:700}.time-remaining span{font:700 1.35rem/1 Amaranth,Inter,sans-serif}
+.alloc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 26px;margin-top:10px}.alloc-name{font-weight:700}.alloc-desc{font-size:.86rem;line-height:1.4;color:var(--ink3)}.alloc-slider-row{display:grid;grid-template-columns:1fr 2rem;gap:12px;align-items:center}.alloc-val{font:700 1.45rem/1 Amaranth,Inter,sans-serif;text-align:right;font-variant-numeric:tabular-nums}
+.gs-main .slider-paid{--c:var(--s-amber)}.gs-main .slider-childcare{--c:var(--s-blue)}.gs-main .slider-eldercare{--c:var(--s-green)}.gs-main .slider-household{--c:var(--s-red)}.gs-main .slider-education{--c:var(--s-violet)}.gs-main .slider-rest{--c:var(--s-sky)}
+.alloc-locked input[type=range]{opacity:.7}
+#confirmBtn{opacity:1!important;position:sticky;bottom:12px;z-index:2}#game>:is(.hud,.dashboard,.burnout-section){order:-2}#roundSummary{order:-1}#summaryText{padding:16px 18px;border-radius:14px;background:var(--t-blue)}#summaryText br{display:inline}#summaryText em{font-style:normal}#roundSummary .btn-next{margin-top:12px}
+.policy-card{display:grid;gap:10px}.policy-tag{font-weight:700;color:var(--link)}.policy-name{font:700 2rem/1.12 Amaranth,Inter,sans-serif}.policy-desc{font-size:1.06rem}.gs-side .policy-effects{list-style:none;padding:0;border-top:1px solid var(--hair)}.gs-side .policy-effects li{margin:0;padding:10px 0;border-bottom:1px solid var(--hair);font-weight:600}.effect-positive{color:var(--i-green)}.effect-negative{color:var(--i-red)}
+.policy-buttons{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.interlude-text strong{color:var(--link)}#interlude .btn-next{justify-self:start}
+.final-score{font:700 4rem/1 Amaranth,Inter,sans-serif;color:var(--link)}.final-grade{margin-top:-8px;font-weight:700;font-size:1.12rem}
+.results-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 18px;padding:14px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--hair)}.rc-label{font-size:.88rem;font-weight:600;color:var(--ink2)}.rc-value{font:700 1.7rem/1.1 Amaranth,Inter,sans-serif;font-variant-numeric:tabular-nums}
+.equity-timeline{display:flex;gap:8px;align-items:flex-end;height:124px;margin-top:10px}.eq-bar{flex:1;display:grid;place-items:end center;padding-bottom:3px;border-radius:6px 6px 0 0;color:#fff;font-size:.8rem;font-weight:700;min-height:22px}
+.lessons-box h3{font-size:1.2rem}.lessons-box p{margin-top:8px}
+@media (max-width:480px){.alloc-grid{grid-template-columns:1fr}.dashboard{grid-template-columns:repeat(3,auto)}.intro-box ul{columns:1}.results-grid{grid-template-columns:1fr 1fr}.policy-buttons{grid-template-columns:1fr}}
 </style>
 <!-- Google Analytics -->
 <script async src="/js/ga-load.js"></script>
@@ -467,11 +60,6 @@ code, pre, .monospace, kbd, samp { font-family: 'JetBrains Mono', monospace !imp
 
 <meta name="robots" content="index, follow">
 
-<style>
-/* Body clears fixed im-topbar (added by site-wide audit fix) */
-body { padding-top: 56px; }
-@media (max-width: 768px) { body { padding-top: 52px; } }
-</style>
 <link rel="icon" type="image/png" href="/assets/images/favicon.png">
 <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
 <script type="application/ld+json">
@@ -490,239 +78,15 @@ body { padding-top: 56px; }
 }
 </script>
 </head>
-<body>
-<!-- ImpactMojo Top Bar -->
-<div class="im-topbar" id="imTopbar">
-    <div class="im-topbar-left">
-        <a href="../index.html" class="im-topbar-home">
-            <img src="/assets/images/ImpactMojo%20Logo.png" alt="ImpactMojo" width="24" height="24" style="border-radius:4px;">
-            <span>ImpactMojo</span>
-        </a>
-    </div>
-    <div class="im-topbar-right">
-        <a href="/catalog.html" class="im-browse-btn" title="Browse all content"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Browse</a>
-    
-        <a href="../premium.html" class="im-premium-btn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-            Membership
-        </a>
-        <div class="im-theme-selector" aria-label="Theme selection">
-            <button class="im-theme-btn" data-imtheme="system" title="System theme" aria-label="Use system theme">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-            </button>
-            <button class="im-theme-btn" data-imtheme="light" title="Light theme" aria-label="Use light theme">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-            </button>
-            <button class="im-theme-btn" data-imtheme="dark" title="Dark theme" aria-label="Use dark theme">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-            </button>
-        </div>
-    </div>
-</div>
-
-
-<a href="/game-library.html" class="back-link">&#8592; Back to Games</a>
-
+<body class="gs tabs">
+<a href="#main-content" class="skip-link">Skip to the game</a>
+<main class="gs-main" id="main-content">
+<div class="gs-view"><div class="gs-scene" data-scene="care"></div></div>
+<div class="gs-side" tabindex="-1">
+<p class="gs-bar gs-new" data-keep><a href="/Games/">All simulations</a><b>The Care Economy Challenge</b></p>
 <!-- ════════════ WELCOME SCREEN ════════════ -->
 <div id="welcome" class="screen active">
-  <div class="madhubani-art">
-    <svg viewBox="0 0 800 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Madhubani art showing women in daily activities with decorative borders">
-      <rect width="800" height="420" fill="#0F172A"/>
-      <!-- Decorative border -->
-      <rect x="6" y="6" width="788" height="408" rx="10" fill="none" stroke="#C62828" stroke-width="3"/>
-      <rect x="12" y="12" width="776" height="396" rx="8" fill="none" stroke="#FDD835" stroke-width="1.5"/>
-      <!-- Fish border pattern - top -->
-      <g fill="none" stroke="#1565C0" stroke-width="1.5">
-        <path d="M60 20 Q70 12 80 20 Q70 28 60 20Z"/><circle cx="76" cy="18" r="1.5" fill="#1565C0"/>
-        <path d="M160 20 Q170 12 180 20 Q170 28 160 20Z"/><circle cx="176" cy="18" r="1.5" fill="#1565C0"/>
-        <path d="M260 20 Q270 12 280 20 Q270 28 260 20Z"/><circle cx="276" cy="18" r="1.5" fill="#1565C0"/>
-        <path d="M360 20 Q370 12 380 20 Q370 28 360 20Z"/><circle cx="376" cy="18" r="1.5" fill="#1565C0"/>
-        <path d="M460 20 Q470 12 480 20 Q470 28 460 20Z"/><circle cx="476" cy="18" r="1.5" fill="#1565C0"/>
-        <path d="M560 20 Q570 12 580 20 Q570 28 560 20Z"/><circle cx="576" cy="18" r="1.5" fill="#1565C0"/>
-        <path d="M660 20 Q670 12 680 20 Q670 28 660 20Z"/><circle cx="676" cy="18" r="1.5" fill="#1565C0"/>
-      </g>
-      <!-- Lotus border - bottom -->
-      <g fill="var(--madhubani-red)" stroke="#111" stroke-width="1">
-        <path d="M100 400 Q110 385 120 400 Q110 390 100 400Z"/>
-        <path d="M112 400 Q122 382 132 400 Q122 388 112 400Z"/>
-        <path d="M250 400 Q260 385 270 400 Q260 390 250 400Z"/>
-        <path d="M262 400 Q272 382 282 400 Q272 388 262 400Z"/>
-        <path d="M400 400 Q410 385 420 400 Q410 390 400 400Z"/>
-        <path d="M412 400 Q422 382 432 400 Q422 388 412 400Z"/>
-        <path d="M550 400 Q560 385 570 400 Q560 390 550 400Z"/>
-        <path d="M562 400 Q572 382 582 400 Q572 388 562 400Z"/>
-        <path d="M700 400 Q710 385 720 400 Q710 390 700 400Z"/>
-        <path d="M712 400 Q722 382 732 400 Q722 388 712 400Z"/>
-      </g>
-      <!-- Woman cooking (left) — Madhubani style -->
-      <g transform="translate(110,110)">
-        <!-- Triangular sari body -->
-        <polygon points="40,-10 15,150 65,150" fill="#C62828" stroke="#111" stroke-width="2"/>
-        <!-- Sari border decoration -->
-        <line x1="27" y1="70" x2="53" y2="70" stroke="#FDD835" stroke-width="1.5"/>
-        <line x1="21" y1="120" x2="59" y2="120" stroke="#FDD835" stroke-width="1"/>
-        <!-- Pallu drape -->
-        <path d="M50,-5 Q70,20 65,60" fill="none" stroke="#FDD835" stroke-width="2"/>
-        <!-- Neck -->
-        <rect x="35" y="-22" width="10" height="14" fill="#D4A574" stroke="#111" stroke-width="1.5"/>
-        <!-- Head (oval, profile-leaning) -->
-        <ellipse cx="40" cy="-38" rx="14" ry="17" fill="#D4A574" stroke="#111" stroke-width="2"/>
-        <!-- Madhubani fish-eyes (almond shaped) -->
-        <ellipse cx="35" cy="-40" rx="4" ry="2.5" fill="#FFF" stroke="#111" stroke-width="1.2"/>
-        <circle cx="35" cy="-40" r="1.2" fill="#111"/>
-        <ellipse cx="46" cy="-40" rx="4" ry="2.5" fill="#FFF" stroke="#111" stroke-width="1.2"/>
-        <circle cx="46" cy="-40" r="1.2" fill="#111"/>
-        <!-- Nose and lips -->
-        <path d="M40,-36 L42,-33" fill="none" stroke="#111" stroke-width="1"/>
-        <path d="M37,-30 Q40,-28 43,-30" fill="#C62828" stroke="#111" stroke-width="0.8"/>
-        <!-- Hair (ornate bun) -->
-        <path d="M26,-38 Q24,-58 40,-60 Q56,-58 54,-38" fill="#111" stroke="#111" stroke-width="2"/>
-        <circle cx="56" cy="-48" r="6" fill="#111" stroke="#111" stroke-width="1"/>
-        <!-- Hair flower -->
-        <circle cx="56" cy="-48" r="3" fill="#C62828"/><circle cx="56" cy="-48" r="1.5" fill="#FDD835"/>
-        <!-- Bindi -->
-        <circle cx="40" cy="-50" r="2" fill="#C62828"/>
-        <!-- Arms (curved, graceful) -->
-        <path d="M25,10 Q5,30 10,60" fill="none" stroke="#D4A574" stroke-width="4"/>
-        <path d="M55,10 Q75,30 70,60" fill="none" stroke="#D4A574" stroke-width="4"/>
-        <!-- Cooking pot -->
-        <ellipse cx="40" cy="155" rx="32" ry="10" fill="#1565C0" stroke="#111" stroke-width="2"/>
-        <path d="M8,155 Q8,180 40,180 Q72,180 72,155" fill="#1565C0" stroke="#111" stroke-width="2"/>
-        <!-- Fire under pot -->
-        <path d="M25,185 Q30,175 35,185 Q40,172 45,185 Q50,175 55,185" fill="#FDD835" stroke="#C62828" stroke-width="1.2"/>
-        <!-- Dots on sari (Madhubani pattern) -->
-        <circle cx="35" cy="40" r="2" fill="#FDD835"/><circle cx="45" cy="45" r="2" fill="#FDD835"/>
-        <circle cx="33" cy="60" r="2" fill="#FDD835"/><circle cx="47" cy="55" r="2" fill="#FDD835"/>
-        <circle cx="30" cy="90" r="2" fill="#FDD835"/><circle cx="50" cy="85" r="2" fill="#FDD835"/>
-      </g>
-      <!-- Woman farming (center) — Madhubani style -->
-      <g transform="translate(340,105)">
-        <!-- Triangular sari body -->
-        <polygon points="40,-10 12,155 68,155" fill="#2E7D32" stroke="#111" stroke-width="2"/>
-        <line x1="26" y1="70" x2="54" y2="70" stroke="#FDD835" stroke-width="1.5"/>
-        <line x1="19" y1="120" x2="61" y2="120" stroke="#FDD835" stroke-width="1"/>
-        <!-- Pallu -->
-        <path d="M50,-5 Q72,25 68,65" fill="none" stroke="#FDD835" stroke-width="2"/>
-        <!-- Neck -->
-        <rect x="35" y="-22" width="10" height="14" fill="#D4A574" stroke="#111" stroke-width="1.5"/>
-        <!-- Head -->
-        <ellipse cx="40" cy="-38" rx="14" ry="17" fill="#D4A574" stroke="#111" stroke-width="2"/>
-        <!-- Madhubani almond eyes -->
-        <ellipse cx="35" cy="-40" rx="4" ry="2.5" fill="#FFF" stroke="#111" stroke-width="1.2"/>
-        <circle cx="35" cy="-40" r="1.2" fill="#111"/>
-        <ellipse cx="46" cy="-40" rx="4" ry="2.5" fill="#FFF" stroke="#111" stroke-width="1.2"/>
-        <circle cx="46" cy="-40" r="1.2" fill="#111"/>
-        <path d="M40,-36 L42,-33" fill="none" stroke="#111" stroke-width="1"/>
-        <path d="M37,-30 Q40,-28 43,-30" fill="#C62828" stroke="#111" stroke-width="0.8"/>
-        <!-- Hair with plait -->
-        <path d="M26,-38 Q24,-58 40,-60 Q56,-58 54,-38" fill="#111" stroke="#111" stroke-width="2"/>
-        <path d="M40,-60 Q38,-70 40,-80" stroke="#111" stroke-width="3" fill="none"/>
-        <circle cx="40" cy="-82" r="2.5" fill="#FDD835" stroke="#111" stroke-width="0.8"/>
-        <!-- Arms holding hoe -->
-        <path d="M25,10 Q0,25 -10,50" fill="none" stroke="#D4A574" stroke-width="4"/>
-        <path d="M55,10 Q80,5 95,0" fill="none" stroke="#D4A574" stroke-width="4"/>
-        <!-- Farming hoe -->
-        <line x1="95" y1="0" x2="105" y2="-20" stroke="#8B4513" stroke-width="3"/>
-        <path d="M100,-20 Q110,-30 115,-15" fill="none" stroke="#555" stroke-width="2.5"/>
-        <!-- Crops growing -->
-        <g fill="#2E7D32" stroke="#111" stroke-width="1">
-          <path d="M5,165 Q10,145 15,165 Q10,150 5,165Z"/>
-          <line x1="10" y1="165" x2="10" y2="175" stroke="#2E7D32" stroke-width="1.5"/>
-          <path d="M25,165 Q30,140 35,165 Q30,148 25,165Z"/>
-          <line x1="30" y1="165" x2="30" y2="175" stroke="#2E7D32" stroke-width="1.5"/>
-          <path d="M50,165 Q55,145 60,165 Q55,150 50,165Z"/>
-          <line x1="55" y1="165" x2="55" y2="175" stroke="#2E7D32" stroke-width="1.5"/>
-          <path d="M70,165 Q75,140 80,165 Q75,148 70,165Z"/>
-          <line x1="75" y1="165" x2="75" y2="175" stroke="#2E7D32" stroke-width="1.5"/>
-        </g>
-        <line x1="-5" y1="175" x2="95" y2="175" stroke="#8B4513" stroke-width="2"/>
-        <!-- Sari dots -->
-        <circle cx="36" cy="40" r="2" fill="#FDD835"/><circle cx="44" cy="50" r="2" fill="#FDD835"/>
-        <circle cx="32" cy="80" r="2" fill="#FDD835"/><circle cx="48" cy="75" r="2" fill="#FDD835"/>
-      </g>
-      <!-- Woman teaching (right) — Madhubani style -->
-      <g transform="translate(570,110)">
-        <!-- Triangular sari body -->
-        <polygon points="40,-10 15,150 65,150" fill="#1565C0" stroke="#111" stroke-width="2"/>
-        <line x1="27" y1="70" x2="53" y2="70" stroke="#FDD835" stroke-width="1.5"/>
-        <line x1="21" y1="120" x2="59" y2="120" stroke="#FDD835" stroke-width="1"/>
-        <!-- Pallu -->
-        <path d="M50,-5 Q70,20 65,60" fill="none" stroke="#FDD835" stroke-width="2"/>
-        <!-- Neck -->
-        <rect x="35" y="-22" width="10" height="14" fill="#D4A574" stroke="#111" stroke-width="1.5"/>
-        <!-- Head -->
-        <ellipse cx="40" cy="-38" rx="14" ry="17" fill="#D4A574" stroke="#111" stroke-width="2"/>
-        <!-- Almond eyes -->
-        <ellipse cx="35" cy="-40" rx="4" ry="2.5" fill="#FFF" stroke="#111" stroke-width="1.2"/>
-        <circle cx="35" cy="-40" r="1.2" fill="#111"/>
-        <ellipse cx="46" cy="-40" rx="4" ry="2.5" fill="#FFF" stroke="#111" stroke-width="1.2"/>
-        <circle cx="46" cy="-40" r="1.2" fill="#111"/>
-        <path d="M40,-36 L42,-33" fill="none" stroke="#111" stroke-width="1"/>
-        <path d="M37,-30 Q40,-28 43,-30" fill="#C62828" stroke="#111" stroke-width="0.8"/>
-        <!-- Hair with bun -->
-        <path d="M26,-38 Q24,-58 40,-60 Q56,-58 54,-38" fill="#111" stroke="#111" stroke-width="2"/>
-        <circle cx="28" cy="-52" r="6" fill="#111" stroke="#111" stroke-width="1"/>
-        <!-- Bindi -->
-        <circle cx="40" cy="-50" r="2.5" fill="#C62828"/>
-        <!-- Hair flower -->
-        <circle cx="28" cy="-52" r="3" fill="#FDD835"/><circle cx="28" cy="-52" r="1.5" fill="#C62828"/>
-        <!-- Arm pointing at board -->
-        <path d="M55,10 Q85,0 100,5" fill="none" stroke="#D4A574" stroke-width="4"/>
-        <!-- Arm holding book -->
-        <path d="M25,10 Q10,30 15,55" fill="none" stroke="#D4A574" stroke-width="4"/>
-        <!-- Blackboard -->
-        <rect x="90" y="-15" width="65" height="50" rx="3" fill="#2E7D32" stroke="#111" stroke-width="2"/>
-        <text x="100" y="8" fill="#FFFFFF" font-size="11" font-weight="bold">A B C</text>
-        <text x="105" y="24" fill="#FFFFFF" font-size="10">1+1=2</text>
-        <!-- Child figure (Madhubani style) -->
-        <g transform="translate(-5,110)">
-          <ellipse cx="20" cy="-10" rx="8" ry="10" fill="#D4A574" stroke="#111" stroke-width="1.5"/>
-          <ellipse cx="17" cy="-11" rx="2.5" ry="1.5" fill="#FFF" stroke="#111" stroke-width="0.8"/>
-          <circle cx="17" cy="-11" r="0.7" fill="#111"/>
-          <ellipse cx="24" cy="-11" rx="2.5" ry="1.5" fill="#FFF" stroke="#111" stroke-width="0.8"/>
-          <circle cx="24" cy="-11" r="0.7" fill="#111"/>
-          <polygon points="20,2 10,50 30,50" fill="#C62828" stroke="#111" stroke-width="1.5"/>
-        </g>
-        <!-- Sari dots -->
-        <circle cx="36" cy="40" r="2" fill="#FDD835"/><circle cx="44" cy="45" r="2" fill="#FDD835"/>
-        <circle cx="33" cy="80" r="2" fill="#FDD835"/><circle cx="47" cy="75" r="2" fill="#FDD835"/>
-      </g>
-      <!-- Decorative parrot motif (left side) -->
-      <g transform="translate(25,170)">
-        <ellipse cx="25" cy="30" rx="8" ry="12" fill="#2E7D32" stroke="#111" stroke-width="1.5"/>
-        <circle cx="25" cy="18" r="6" fill="#2E7D32" stroke="#111" stroke-width="1.5"/>
-        <circle cx="27" cy="17" r="1.5" fill="#FFF"/><circle cx="27.5" cy="17" r="0.6" fill="#111"/>
-        <path d="M30,17 Q35,14 34,19 Q32,20 30,18Z" fill="#C62828" stroke="#111" stroke-width="0.8"/>
-        <ellipse cx="25" cy="22" rx="4" ry="1.5" fill="none" stroke="#E91E63" stroke-width="1"/>
-        <path d="M22,42 Q20,60 18,72" fill="none" stroke="#1B5E20" stroke-width="1.5"/>
-        <path d="M28,42 Q26,62 25,72" fill="none" stroke="#2E7D32" stroke-width="1.5"/>
-      </g>
-      <!-- Decorative parrot motif (right side, mirrored) -->
-      <g transform="translate(735,170) scale(-1,1)">
-        <ellipse cx="25" cy="30" rx="8" ry="12" fill="#2E7D32" stroke="#111" stroke-width="1.5"/>
-        <circle cx="25" cy="18" r="6" fill="#2E7D32" stroke="#111" stroke-width="1.5"/>
-        <circle cx="27" cy="17" r="1.5" fill="#FFF"/><circle cx="27.5" cy="17" r="0.6" fill="#111"/>
-        <path d="M30,17 Q35,14 34,19 Q32,20 30,18Z" fill="#C62828" stroke="#111" stroke-width="0.8"/>
-        <ellipse cx="25" cy="22" rx="4" ry="1.5" fill="none" stroke="#E91E63" stroke-width="1"/>
-        <path d="M22,42 Q20,60 18,72" fill="none" stroke="#1B5E20" stroke-width="1.5"/>
-        <path d="M28,42 Q26,62 25,72" fill="none" stroke="#2E7D32" stroke-width="1.5"/>
-      </g>
-      <!-- Sun motif -->
-      <g transform="translate(400,50)">
-        <circle cx="0" cy="0" r="16" fill="#FDD835" stroke="#C62828" stroke-width="2"/>
-        <g stroke="#FDD835" stroke-width="2">
-          <line x1="0" y1="-20" x2="0" y2="-28"/>
-          <line x1="14" y1="-14" x2="20" y2="-20"/>
-          <line x1="20" y1="0" x2="28" y2="0"/>
-          <line x1="14" y1="14" x2="20" y2="20"/>
-          <line x1="0" y1="20" x2="0" y2="28"/>
-          <line x1="-14" y1="14" x2="-20" y2="20"/>
-          <line x1="-20" y1="0" x2="-28" y2="0"/>
-          <line x1="-14" y1="-14" x2="-20" y2="-20"/>
-        </g>
-      </g>
-    </svg>
-  </div>
+  
 
   <h1>The Care Economy Challenge</h1>
   <p class="subtitle">Experience the invisible burden of unpaid care work and discover how policy choices shape gender equity outcomes.</p>
@@ -750,7 +114,7 @@ body { padding-top: 56px; }
     <div class="hud-left">
       <div class="round-badge" id="roundBadge">Year 1 / 8</div>
     </div>
-    <div style="text-align:center">
+    <div>
       <span class="phase-badge" id="phaseBadge">Constrained</span>
     </div>
     <div class="hud-right"></div>
@@ -768,7 +132,7 @@ body { padding-top: 56px; }
   <!-- Burnout -->
   <div class="burnout-section">
     <div class="burnout-label"><span>Burnout</span><span id="burnoutPct">0%</span></div>
-    <div class="burnout-bar"><div class="burnout-fill" id="burnoutFill" style="width:0%;background:#66BB6A"></div></div>
+    <div class="burnout-bar"><div class="burnout-fill" id="burnoutFill" style="width:0%;background:var(--c-green)"></div></div>
   </div>
 
   <!-- Allocation -->
@@ -779,35 +143,35 @@ body { padding-top: 56px; }
     <div class="alloc-grid" id="allocGrid"></div>
   </div>
 
-  <button class="btn-primary" id="confirmBtn" onclick="confirmAllocation()" style="margin-top:16px">Confirm Allocation</button>
+  <button class="btn-primary" id="confirmBtn" onclick="confirmAllocation()">Confirm Allocation</button>
 
   <!-- Round Summary -->
-  <div id="roundSummary" style="display:none;width:100%;text-align:center;margin-top:12px">
-    <div class="intro-box" id="summaryText" style="margin:0 auto 16px"></div>
+  <div id="roundSummary" style="display:none;width:100%">
+    <div class="intro-box" id="summaryText"></div>
     <button class="btn-next" onclick="nextRound()">Next Year</button>
   </div>
 </div>
 
 <!-- ════════════ POLICY EVENT SCREEN ════════════ -->
 <div id="policy-screen" class="screen">
-  <h2 style="color:var(--yellow);font-size:1.4rem">Policy Proposal</h2>
+  <h2>Policy Proposal</h2>
   <div class="policy-card" id="policyCard"></div>
   <div class="policy-buttons">
-    <button class="btn-policy btn-accept" onclick="policyDecision(true)">Accept Policy</button>
-    <button class="btn-policy btn-reject" onclick="policyDecision(false)">Reject Policy</button>
+    <button class="btn btn-policy" onclick="policyDecision(true)">Accept Policy</button>
+    <button class="btn btn-secondary btn-policy" onclick="policyDecision(false)">Reject Policy</button>
   </div>
 </div>
 
 <!-- ════════════ INTERLUDE SCREEN ════════════ -->
 <div id="interlude" class="screen">
-  <div class="madhubani-art" id="interludeArt"></div>
-  <p class="interlude-text" id="interludeText"></p>
+  
+  <p class="interlude-text open" id="interludeText"></p>
   <button class="btn-next" onclick="continueFromInterlude()">Continue</button>
 </div>
 
 <!-- ════════════ RESULTS SCREEN ════════════ -->
 <div id="results" class="screen">
-  <div class="madhubani-art" id="endArt"></div>
+  
   <h1>Challenge Complete</h1>
   <div class="final-score" id="finalScore">0</div>
   <div class="final-grade" id="finalGrade"></div>
@@ -821,12 +185,17 @@ body { padding-top: 56px; }
 
   <div class="lessons-box" id="lessonsBox"></div>
 
-  <div style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center">
+  <div class="acts">
     <button class="btn-primary" onclick="location.reload()">Play Again</button>
-    <a href="/game-library.html" class="btn-next" style="display:inline-flex;align-items:center;text-decoration:none">Back to Games</a>
+    <a href="/Games/" class="btn btn-secondary">Back to Games</a>
   </div>
 </div>
+</div>
+</main>
 
+<script src="/js/game-shell.js"></script>
+<script src="/js/game-art.js"></script>
+<script src="/js/game-art-care.js"></script>
 <script>
 /* ═══════════════════════════════════════════
    THE CARE ECONOMY CHALLENGE — Game Logic
@@ -837,12 +206,12 @@ const TIME_UNITS = 24;
 const CONSTRAINED_ROUNDS = 3; // Rounds 1-3 are pre-set
 
 const ACTIVITIES = [
-  { id:'paid',       name:'Paid Work',      icon:'&#128176;', desc:'Earns income and advances your career level.', color:'var(--yellow)', sliderClass:'slider-paid' },
-  { id:'childcare',  name:'Childcare',      icon:'&#128118;', desc:'Nurturing children improves their wellbeing score.', color:'var(--blue-light)', sliderClass:'slider-childcare' },
-  { id:'eldercare',  name:'Eldercare',      icon:'&#129491;', desc:'Caring for elderly family members affects family health.', color:'var(--green-light)', sliderClass:'slider-eldercare' },
-  { id:'household',  name:'Household Work', icon:'&#127869;', desc:'Cooking, cleaning, and maintaining the home.', color:'#FF8A65', sliderClass:'slider-household' },
-  { id:'education',  name:'Education',      icon:'&#128218;', desc:'Skill-building increases future earning potential.', color:'#CE93D8', sliderClass:'slider-education' },
-  { id:'rest',       name:'Rest & Self-Care',icon:'&#128150;', desc:'Prevents burnout. Too little rest degrades health.', color:'#EF5350', sliderClass:'slider-rest' },
+  { id:'paid',       name:'Paid Work',      desc:'Earns income and advances your career level.', color:'var(--i-amber)', sliderClass:'slider-paid' },
+  { id:'childcare',  name:'Childcare',      desc:'Nurturing children improves their wellbeing score.', color:'var(--i-blue)', sliderClass:'slider-childcare' },
+  { id:'eldercare',  name:'Eldercare',      desc:'Caring for elderly family members affects family health.', color:'var(--i-green)', sliderClass:'slider-eldercare' },
+  { id:'household',  name:'Household Work', desc:'Cooking, cleaning, and maintaining the home.', color:'var(--i-red)', sliderClass:'slider-household' },
+  { id:'education',  name:'Education',      desc:'Skill-building increases future earning potential.', color:'var(--i-violet)', sliderClass:'slider-education' },
+  { id:'rest',       name:'Rest & Self-Care',desc:'Prevents burnout. Too little rest degrades health.', color:'var(--i-blue)', sliderClass:'slider-rest' },
 ];
 
 // Default constrained allocations (reflecting systemic inequality)
@@ -900,11 +269,9 @@ const POLICIES = [
 const INTERLUDES = {
   3: {
     text: '<strong>A turning point.</strong> For three years, your time was dictated by tradition and necessity. The cooking, the caregiving, the endless household tasks, all essential, all unpaid, all invisible in economic measures. Now, imagine you could redesign how time is shared. What would change?',
-    svg: 'interlude-mid'
   },
   6: {
     text: '<strong>The community is shifting.</strong> Your choices are rippling outward. Neighbors are watching. Some families have adopted shared caregiving. Others resist change. The policies you supported (or rejected) are starting to show measurable effects on everyone\'s wellbeing.',
-    svg: 'interlude-late'
   }
 };
 
@@ -982,11 +349,10 @@ function buildSliders(locked) {
     card.innerHTML = `
       <div class="alloc-header">
         <span class="alloc-name">${act.name}</span>
-        <span class="alloc-icon">${act.icon}</span>
       </div>
       <div class="alloc-desc">${act.desc}</div>
       <div class="alloc-slider-row">
-        <input type="range" min="0" max="24" value="${val}" class="alloc-slider ${act.sliderClass}"
+        <input type="range" min="0" max="24" value="${val}" class="alloc-slider ${act.sliderClass}" aria-label="${act.name}"
                data-id="${act.id}" ${locked ? 'disabled' : ''} oninput="onSliderChange(this)">
         <span class="alloc-val" id="val-${act.id}" style="color:${act.color}">${val}</span>
       </div>
@@ -997,6 +363,12 @@ function buildSliders(locked) {
   updateTimeRemaining();
 }
 
+// tells the drawing what happened; the rules never read it back
+function scene() {
+  if (!window.GameArt) return;
+  const a = document.querySelector('.alloc-slider') ? getAllocations() : state.allocHistory[state.allocHistory.length - 1];
+  GameArt.set({ a: a, eq: state.equityIndex, burn: state.burnout, pol: Object.assign({}, state.policiesActive) });
+}
 function getAllocations() {
   const allocs = {};
   document.querySelectorAll('.alloc-slider').forEach(s => {
@@ -1019,6 +391,7 @@ function updateTimeRemaining() {
   const btn = document.getElementById('confirmBtn');
   btn.disabled = left !== 0;
   btn.style.opacity = left !== 0 ? '.5' : '1';
+  scene();
 }
 
 function onSliderChange(slider) {
@@ -1101,7 +474,7 @@ function confirmAllocation() {
 
   updateDashboard();
   updateBurnout();
-
+  scene();
   // Show summary
   document.getElementById('confirmBtn').style.display = 'none';
   const summary = document.getElementById('roundSummary');
@@ -1147,14 +520,6 @@ function showInterlude(afterRound) {
   const data = INTERLUDES[afterRound];
   document.getElementById('interludeText').innerHTML = data.text;
 
-  // Generate interlude art
-  const artContainer = document.getElementById('interludeArt');
-  if (afterRound === 3) {
-    artContainer.innerHTML = generateInterludeArtMid();
-  } else {
-    artContainer.innerHTML = generateInterludeArtLate();
-  }
-
   showScreen('interlude');
 }
 
@@ -1194,7 +559,7 @@ function policyDecision(accept) {
     state.pendingPolicy.apply(state);
   }
   state.pendingPolicy = null;
-
+  scene();
   if (state.round > TOTAL_ROUNDS) {
     showResults();
   } else {
@@ -1217,9 +582,9 @@ function updateBurnout() {
   document.getElementById('burnoutPct').textContent = pct + '%';
   const fill = document.getElementById('burnoutFill');
   fill.style.width = pct + '%';
-  if (pct > 70) fill.style.background = '#EF5350';
-  else if (pct > 40) fill.style.background = '#FFA726';
-  else fill.style.background = '#66BB6A';
+  if (pct > 70) fill.style.background = 'var(--s-red)';
+  else if (pct > 40) fill.style.background = 'var(--s-amber)';
+  else fill.style.background = 'var(--s-green)';
 }
 
 function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
@@ -1252,7 +617,7 @@ function showResults() {
     { label:'Total Income', value:state.income, color:'var(--yellow)' },
     { label:'Child Wellbeing', value:state.childWellbeing, color:'var(--blue-light)' },
     { label:'Health', value:state.health, color:'var(--green-light)' },
-    { label:'Career Level', value:state.career.toFixed(1), color:'#CE93D8' },
+    { label:'Career Level', value:state.career.toFixed(1), color:'var(--i-violet)' },
     { label:'Equity Index', value:state.equityIndex, color:'var(--red-light)' },
     { label:'Burnout', value:state.burnout + '%', color: state.burnout > 50 ? 'var(--red-light)' : 'var(--green-light)' },
   ];
@@ -1268,7 +633,7 @@ function showResults() {
   const maxEq = Math.max(...state.equityHistory, 1);
   timeline.innerHTML = state.equityHistory.map((eq, i) => {
     const h = Math.max(10, (eq / 100) * 110);
-    const color = eq > 60 ? 'var(--green)' : eq > 35 ? 'var(--yellow)' : 'var(--red)';
+    const color = eq > 60 ? 'var(--c-green)' : eq > 35 ? 'var(--c-amber)' : 'var(--c-red)';
     return `<div class="eq-bar" style="height:${h}px;background:${color}">Y${i+1}</div>`;
   }).join('');
 
@@ -1289,235 +654,14 @@ function showResults() {
   lessons += '<p><strong>Individual choices are constrained by systems.</strong> The first three years showed how social norms pre-determine time allocation. Real freedom requires structural change: parental leave, childcare infrastructure, and equal pay.</p>';
   lessonsBox.innerHTML = lessons;
 
-  // End art
-  document.getElementById('endArt').innerHTML = generateEndArt(score);
-
   showScreen('results');
 }
 
-// ── Madhubani Art Generators ──
-function generateInterludeArtMid() {
-  return `<svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Madhubani art showing a woman at a crossroads between tradition and change">
-    <rect width="800" height="300" fill="#0F172A"/>
-    <rect x="6" y="6" width="788" height="288" rx="10" fill="none" stroke="#C62828" stroke-width="3"/>
-    <rect x="12" y="12" width="776" height="276" rx="8" fill="none" stroke="#FDD835" stroke-width="1.5"/>
-    <!-- Lotus row top -->
-    <g fill="#C62828" stroke="#111" stroke-width="1">
-      ${[80,180,280,380,480,580,680].map(x => `
-        <path d="M${x} 20 Q${x+8} 8 ${x+16} 20 Q${x+8} 12 ${x} 20Z"/>
-      `).join('')}
-    </g>
-    <!-- Central figure - woman breaking chains -->
-    <g transform="translate(350,60)">
-      <circle cx="50" cy="30" r="22" fill="#FDD835" stroke="#111" stroke-width="3"/>
-      <circle cx="44" cy="27" r="2" fill="#111"/><circle cx="56" cy="27" r="2" fill="#111"/>
-      <path d="M44 35 Q50 40 56 35" fill="none" stroke="#111" stroke-width="1.5"/>
-      <circle cx="50" cy="15" r="2.5" fill="#C62828"/>
-      <path d="M30 30 Q28 8 50 10 Q72 8 70 30" fill="#111" stroke="#111" stroke-width="2"/>
-      <path d="M36 52 L36 150 Q50 162 64 150 L64 52" fill="#C62828" stroke="#111" stroke-width="2.5"/>
-      <path d="M36 52 L64 52" stroke="#FDD835" stroke-width="2.5"/>
-      <!-- Arms raised -->
-      <line x1="36" y1="65" x2="10" y2="45" stroke="#111" stroke-width="3"/>
-      <line x1="64" y1="65" x2="90" y2="45" stroke="#111" stroke-width="3"/>
-      <!-- Broken chain left -->
-      <g stroke="#94A3B8" stroke-width="2" fill="none">
-        <path d="M10 45 Q0 40 -5 48 Q-10 56 0 55"/>
-        <path d="M-8 50 Q-18 45 -20 55"/>
-      </g>
-      <!-- Broken chain right -->
-      <g stroke="#94A3B8" stroke-width="2" fill="none">
-        <path d="M90 45 Q100 40 105 48 Q110 56 100 55"/>
-        <path d="M108 50 Q118 45 120 55"/>
-      </g>
-    </g>
-    <!-- Left: traditional scene (faded) -->
-    <g transform="translate(60,80)" opacity="0.5">
-      <rect x="0" y="0" width="140" height="100" rx="8" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="4,4"/>
-      <text x="70" y="40" text-anchor="middle" fill="#94A3B8" font-size="11">Traditional</text>
-      <text x="70" y="58" text-anchor="middle" fill="#94A3B8" font-size="11">Time Allocation</text>
-      <text x="70" y="80" text-anchor="middle" fill="#94A3B8" font-size="9">Fixed Roles</text>
-    </g>
-    <!-- Right: new possibility -->
-    <g transform="translate(580,80)">
-      <rect x="0" y="0" width="140" height="100" rx="8" fill="none" stroke="#FDD835" stroke-width="1.5"/>
-      <text x="70" y="40" text-anchor="middle" fill="#FDD835" font-size="11" font-weight="bold">Redesigned</text>
-      <text x="70" y="58" text-anchor="middle" fill="#FDD835" font-size="11" font-weight="bold">Time Allocation</text>
-      <text x="70" y="80" text-anchor="middle" fill="#2E7D32" font-size="9">Your Choice</text>
-    </g>
-    <!-- Arrow -->
-    <line x1="250" y1="140" x2="560" y2="140" stroke="#FDD835" stroke-width="2" stroke-dasharray="6,4"/>
-    <polygon points="560,134 575,140 560,146" fill="#FDD835"/>
-    <!-- Fish border bottom -->
-    <g fill="none" stroke="#1565C0" stroke-width="1.5">
-      ${[80,180,280,380,480,580,680].map(x => `
-        <path d="M${x} 280 Q${x+10} 272 ${x+20} 280 Q${x+10} 288 ${x} 280Z"/>
-        <circle cx="${x+16}" cy="278" r="1.5" fill="#1565C0"/>
-      `).join('')}
-    </g>
-  </svg>`;
-}
 
-function generateInterludeArtLate() {
-  return `<svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Madhubani art showing community transformation">
-    <rect width="800" height="300" fill="#0F172A"/>
-    <rect x="6" y="6" width="788" height="288" rx="10" fill="none" stroke="#2E7D32" stroke-width="3"/>
-    <rect x="12" y="12" width="776" height="276" rx="8" fill="none" stroke="#FDD835" stroke-width="1.5"/>
-    <!-- Tree of life (center) -->
-    <g transform="translate(350,240)">
-      <rect x="40" y="-10" width="20" height="60" fill="#8B4513" stroke="#111" stroke-width="2"/>
-      <!-- Branches -->
-      <path d="M50 -10 Q20 -60 10 -80" fill="none" stroke="#8B4513" stroke-width="3"/>
-      <path d="M50 -10 Q80 -60 90 -80" fill="none" stroke="#8B4513" stroke-width="3"/>
-      <path d="M50 -30 Q30 -50 15 -55" fill="none" stroke="#8B4513" stroke-width="2"/>
-      <path d="M50 -30 Q70 -50 85 -55" fill="none" stroke="#8B4513" stroke-width="2"/>
-      <path d="M50 -20 Q50 -90 50 -100" fill="none" stroke="#8B4513" stroke-width="3"/>
-      <!-- Leaves/circles (Madhubani style) -->
-      <g fill="#2E7D32" stroke="#111" stroke-width="1.5">
-        <circle cx="10" cy="-80" r="14"/><circle cx="90" cy="-80" r="14"/>
-        <circle cx="15" cy="-55" r="12"/><circle cx="85" cy="-55" r="12"/>
-        <circle cx="50" cy="-100" r="16"/>
-        <circle cx="30" cy="-90" r="10"/><circle cx="70" cy="-90" r="10"/>
-      </g>
-      <!-- Fruits (representing outcomes) -->
-      <circle cx="10" cy="-80" r="5" fill="#C62828" stroke="#111" stroke-width="1"/>
-      <circle cx="90" cy="-80" r="5" fill="#FDD835" stroke="#111" stroke-width="1"/>
-      <circle cx="50" cy="-100" r="6" fill="#1565C0" stroke="#111" stroke-width="1"/>
-      <circle cx="30" cy="-90" r="4" fill="#FDD835" stroke="#111" stroke-width="1"/>
-      <circle cx="70" cy="-90" r="4" fill="#C62828" stroke="#111" stroke-width="1"/>
-    </g>
-    <!-- People gathered around tree -->
-    <g transform="translate(180,160)">
-      ${[0,40,80].map((x,i) => `
-        <circle cx="${x+15}" cy="55" r="10" fill="#FDD835" stroke="#111" stroke-width="2"/>
-        <path d="M${x+8} 65 L${x+8} 95 Q${x+15} 100 ${x+22} 95 L${x+22} 65" fill="${['#C62828','#1565C0','#2E7D32'][i]}" stroke="#111" stroke-width="1.5"/>
-      `).join('')}
-    </g>
-    <g transform="translate(470,160)">
-      ${[0,40,80].map((x,i) => `
-        <circle cx="${x+15}" cy="55" r="10" fill="#FDD835" stroke="#111" stroke-width="2"/>
-        <path d="M${x+8} 65 L${x+8} 95 Q${x+15} 100 ${x+22} 95 L${x+22} 65" fill="${['#2E7D32','#C62828','#1565C0'][i]}" stroke="#111" stroke-width="1.5"/>
-      `).join('')}
-    </g>
-    <!-- Decorative border elements -->
-    <g fill="none" stroke="#FDD835" stroke-width="1.5">
-      ${[60,160,260,540,640,740].map(x => `
-        <path d="M${x} 22 Q${x+8} 14 ${x+16} 22 Q${x+8} 14 ${x} 22Z"/>
-        <path d="M${x} 22 Q${x+8} 30 ${x+16} 22"/>
-      `).join('')}
-    </g>
-  </svg>`;
-}
 
-function generateEndArt(score) {
-  const isGood = score >= 300;
-  const bloom = isGood ? '#2E7D32' : '#C62828';
-  return `<svg viewBox="0 0 800 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Madhubani art reflecting game outcomes">
-    <rect width="800" height="280" fill="#0F172A"/>
-    <rect x="6" y="6" width="788" height="268" rx="10" fill="none" stroke="${bloom}" stroke-width="3"/>
-    <rect x="12" y="12" width="776" height="256" rx="8" fill="none" stroke="#FDD835" stroke-width="1.5"/>
-    <!-- Sun (outcome dependent) -->
-    <g transform="translate(400,80)">
-      <circle cx="0" cy="0" r="30" fill="#FDD835" stroke="${bloom}" stroke-width="3"/>
-      <g stroke="#FDD835" stroke-width="2.5">
-        ${Array.from({length:12}, (_,i) => {
-          const angle = i * 30 * Math.PI / 180;
-          const x1 = Math.cos(angle) * 35, y1 = Math.sin(angle) * 35;
-          const x2 = Math.cos(angle) * 50, y2 = Math.sin(angle) * 50;
-          return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
-        }).join('')}
-      </g>
-      ${isGood ? '<path d="M-10 5 Q0 15 10 5" fill="none" stroke="#111" stroke-width="2"/>' : '<path d="M-10 10 Q0 2 10 10" fill="none" stroke="#111" stroke-width="2"/>'}
-      <circle cx="-8" cy="-5" r="3" fill="#111"/><circle cx="8" cy="-5" r="3" fill="#111"/>
-    </g>
-    <!-- Lotus flowers at bottom -->
-    <g transform="translate(100,180)">
-      ${[0,150,300,450].map(x => `
-        <g transform="translate(${x},0)">
-          <path d="M25 60 Q30 30 35 60" fill="${bloom}" stroke="#111" stroke-width="1.5"/>
-          <path d="M20 60 Q25 25 30 60" fill="#C62828" stroke="#111" stroke-width="1.5"/>
-          <path d="M30 60 Q35 25 40 60" fill="#C62828" stroke="#111" stroke-width="1.5"/>
-          <path d="M15 60 Q20 35 25 60" fill="${isGood ? '#FDD835' : '#475569'}" stroke="#111" stroke-width="1"/>
-          <path d="M35 60 Q40 35 45 60" fill="${isGood ? '#FDD835' : '#475569'}" stroke="#111" stroke-width="1"/>
-          <ellipse cx="30" cy="62" rx="20" ry="6" fill="#1565C0" stroke="#111" stroke-width="1.5"/>
-        </g>
-      `).join('')}
-    </g>
-    <!-- Peacock feather eyes -->
-    <g fill="none" stroke-width="1.5">
-      ${[50,750].map(x => `
-        <g transform="translate(${x},140)">
-          <ellipse cx="0" cy="0" rx="15" ry="25" stroke="#2E7D32" fill="rgba(46,125,50,0.3)"/>
-          <ellipse cx="0" cy="0" rx="8" ry="14" stroke="#1565C0" fill="rgba(21,101,192,0.3)"/>
-          <circle cx="0" cy="0" r="5" fill="#FDD835" stroke="#111"/>
-        </g>
-      `).join('')}
-    </g>
-    <!-- Fish border top -->
-    <g fill="none" stroke="#1565C0" stroke-width="1.5">
-      ${[80,180,280,380,480,580,680].map(x => `
-        <path d="M${x} 20 Q${x+10} 12 ${x+20} 20 Q${x+10} 28 ${x} 20Z"/>
-        <circle cx="${x+16}" cy="18" r="1.5" fill="#1565C0"/>
-      `).join('')}
-    </g>
-  </svg>`;
-}
 
 </script>
-<script src="../js/game-shell.js?v=9"></script>
-<!-- ImpactMojo Theme Toggle JS -->
 <script src="/js/theme.js"></script>
-<!-- ImpactMojo Paper Plane -->
-<script src="/js/planes.js" defer></script>
-<!-- ImpactMojo Footer -->
-<footer class="im-footer" role="contentinfo">
-<div class="im-footer-content">
-<p class="im-footer-made">Made with &#10084; by <a href="https://www.pinpointventures.in" rel="noopener noreferrer" target="_blank">PinPoint Ventures</a></p>
-<div class="im-footer-grid">
-<div class="im-footer-section">
-<h4>About ImpactMojo</h4>
-<ul>
-<li><a href="../about.html">About Us</a></li>
-<li><a href="../contact.html">Contact</a></li>
-<li><a href="https://github.com/ImpactMojo/ImpactMojo" rel="noopener noreferrer" target="_blank">GitHub</a></li>
-<li><a href="../transparency.html">Transparency</a></li>
-</ul>
-</div>
-<div class="im-footer-section">
-<h4>Legal</h4>
-<ul>
-<li><a href="../privacy-policy.html">Privacy Policy</a></li>
-<li><a href="../terms-of-service.html">Terms of Service</a></li>
-<li><a href="../disclaimer.html">Disclaimer</a></li>
-<li><a href="../data-protection.html">Data Protection</a></li>
-</ul>
-</div>
-<div class="im-footer-section">
-<h4>Quick Links</h4>
-<ul>
-<li><a href="../catalog.html">All Courses</a></li>
-<li><a href="../premium.html">Membership</a></li>
-<li><a href="../coaching.html">Coaching</a></li>
-</ul>
-</div>
-<div class="im-footer-section">
-<h4>Resources</h4>
-<ul>
-<li><a href="../handouts.html">Handouts</a></li>
-<li><a href="../blog.html">Blog</a></li>
-<li><a href="../faq.html">FAQ</a></li>
-<li><a href="../sitemap.html">Sitemap</a></li>
-<li><a href="/docs/" rel="noopener noreferrer" target="_blank">Documentation</a></li>
-</ul>
-</div>
-</div>
-<div class="im-footer-bottom">
-<p>&copy; 2026 ImpactMojo. All content for educational purposes only.</p>
-<p>Released under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" rel="noopener noreferrer license" target="_blank">CC BY-NC-ND 4.0</a> | Supported by <a href="https://www.pinpointventures.in" rel="noopener noreferrer" target="_blank">PinPoint Ventures</a></p>
-</div>
-</div>
-</footer>
-
-
 <!-- Supabase Auth -->
 <script src="/js/vendor/supabase-js-2.114.0.js"></script>
 <script src="/js/state-manager.js"></script>

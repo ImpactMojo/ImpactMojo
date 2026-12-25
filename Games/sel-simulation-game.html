@@ -27,199 +27,37 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('consent','default',{analytics_storage:(function(){try{var v=localStorage.getItem('im-analytics-consent');if(v==='granted'||v==='denied')return v;if(localStorage.getItem('cookieConsent')==='true')return 'granted'}catch(e){}return 'denied'})(),ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('config','G-JRCMEB9TBW');</script>
 <link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="/css/site-chrome.css">
+<link rel="stylesheet" href="/css/game-stage.css">
+<link rel="stylesheet" href="/css/game-art.css">
 <style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --bg:#0F172A;--bg2:#1E293B;--bg3:#334155;
-  --text:#F1F5F9;--text2:#CBD5E1;--text3:#94A3B8;
-  --pink:#EC4899;--pink-dim:#DB2777;--pink-glow:rgba(236,72,153,.35);
-  --teal:#2DD4BF;--teal-dim:#14B8A6;--teal-glow:rgba(45,212,191,.35);
-  --indigo:#6366F1;--indigo-glow:rgba(99,102,241,.35);
-  --amber:#F59E0B;--amber-glow:rgba(245,158,11,.3);
-  --violet:#8B5CF6;--violet-dim:#7C3AED;--violet-glow:rgba(139,92,246,.35);
-  --green:#10B981;--green-glow:rgba(16,185,129,.3);
-  --red:#EF4444;--red-glow:rgba(239,68,68,.3);
-  --radius:14px;--transition:.3s ease;
-}
-[data-theme="light"]{
-  --bg:#FFFFFF;--bg2:#F8FAFC;--bg3:#E2E8F0;
-  --text:#0F172A;--text2:#475569;--text3:#64748B;
-}
-html{font-size:16px;scroll-behavior:smooth}
-body{
-  font-family:'Inter','Segoe UI',-apple-system,sans-serif;
-  background:var(--bg);color:var(--text);
-  min-height:100vh;line-height:1.6;
-  background-image:radial-gradient(circle at 20% 30%,var(--pink-glow) 0%,transparent 40%),radial-gradient(circle at 80% 70%,var(--teal-glow) 0%,transparent 40%);
-  background-attachment:fixed;
-}
-button{cursor:pointer;font-family:inherit;border:none;outline:none;font-weight:600}
-a{color:var(--teal);text-decoration:none}
-a:hover{text-decoration:underline}
-h1,h2,h3,h4{font-family:'Inter',sans-serif;line-height:1.3}
+.tabs .screen.active,.stack{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);align-content:start}
+.tabs .intro.active{padding-top:clamp(4px,8vh,80px)}
+@media (max-width:999px){.tabs .intro.active{padding-top:0}}
+.screen>:is(.btn-start,.btn-restart,.btn-story,.btn-primary,.btn){justify-self:start}
+.big{font:700 3rem/1 Amaranth,Inter,sans-serif;font-variant-numeric:tabular-nums}
+.k,.label{font-size:.86rem;font-weight:600;color:var(--ink2);line-height:1.3}.v,.value{font:700 1.5rem/1.15 Amaranth,Inter,sans-serif;font-variant-numeric:tabular-nums}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
 
-.app{max-width:920px;margin:0 auto;padding:20px 16px 60px}
-.screen{display:none;animation:fadeIn .5s ease}
-.screen.active{display:block}
-@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-
-.back-link{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;color:var(--text3);margin-bottom:14px}
-.back-link:hover{color:var(--teal)}
-
-.welcome-header{text-align:center;padding:24px 0 8px}
-.welcome-header h1{
-  font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800;
-  background:linear-gradient(135deg,var(--pink),var(--teal));
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
-}
-.welcome-header .subtitle{color:var(--text2);font-size:1.05rem;margin-top:8px;max-width:640px;margin-left:auto;margin-right:auto}
-
-.card{background:var(--bg2);border-radius:var(--radius);padding:22px 24px;margin-bottom:18px;border:1px solid var(--bg3);box-shadow:0 4px 18px rgba(0,0,0,.08)}
-.card h2{font-size:1.2rem;margin-bottom:10px;color:var(--text)}
-.card p,.card li{color:var(--text2);font-size:.97rem}
-.card ul{padding-left:20px;margin-top:6px}
-.card li{margin-bottom:5px}
-.h-pink{color:var(--pink);font-weight:700}
-.h-teal{color:var(--teal);font-weight:700}
-.h-indigo{color:var(--im-ink-info, #4F46E5);font-weight:700}
-.h-amber{color:var(--im-ink-warn, #92400E);font-weight:700}
-.h-green{color:var(--im-ink-good, #047857);font-weight:700}
-.h-red{color:var(--im-ink-bad, #991B1B);font-weight:700}
-
-/* Mode picker */
-.modes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:18px}
-.mode-card{background:var(--bg2);border:2px solid var(--bg3);border-radius:var(--radius);padding:18px;cursor:pointer;transition:var(--transition);text-align:left}
-.mode-card:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(0,0,0,.18)}
-.mode-card.teacher{border-left:5px solid var(--pink)}
-.mode-card.teacher:hover{border-color:var(--pink);box-shadow:0 8px 28px var(--pink-glow)}
-.mode-card.designer{border-left:5px solid var(--indigo)}
-.mode-card.designer:hover{border-color:var(--im-ink-info, #4F46E5);box-shadow:0 8px 28px var(--indigo-glow)}
-.mode-card.evaluator{border-left:5px solid var(--teal)}
-.mode-card.evaluator:hover{border-color:var(--teal);box-shadow:0 8px 28px var(--teal-glow)}
-.mode-card.student{border-left:5px solid var(--amber)}
-.mode-card.student:hover{border-color:var(--im-ink-warn, #92400E);box-shadow:0 8px 28px var(--amber-glow)}
-.mode-card.parent{border-left:5px solid var(--violet)}
-.mode-card.parent:hover{border-color:var(--violet);box-shadow:0 8px 28px var(--violet-glow)}
-.mode-icon{font-size:2.2rem;margin-bottom:8px;display:block}
-.mode-title{font-size:1.1rem;font-weight:700;margin-bottom:6px}
-.mode-subtitle{font-size:.85rem;color:var(--text3);font-style:italic;margin-bottom:8px}
-.mode-desc{font-size:.9rem;color:var(--text2);line-height:1.55}
-.mode-meta{margin-top:10px;font-size:.78rem;color:var(--text3);display:flex;gap:12px;flex-wrap:wrap}
-.mode-meta span{display:inline-flex;align-items:center;gap:4px}
-
-/* Game UI */
-.top-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px}
-.round-badge{background:var(--bg2);border:1px solid var(--bg3);border-radius:20px;padding:6px 16px;font-weight:700;font-size:.9rem}
-.progress-dots{display:flex;gap:6px;align-items:center}
-.progress-dot{width:10px;height:10px;border-radius:50%;background:var(--bg3);transition:var(--transition)}
-.progress-dot.done{background:var(--teal)}
-.progress-dot.current{background:var(--pink);box-shadow:0 0 10px var(--pink-glow)}
-
-.scores-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}
-.score-card{background:var(--bg2);border-radius:10px;padding:10px 8px;text-align:center;border:1px solid var(--bg3)}
-.score-card .sc-name{font-size:.7rem;color:var(--text3);font-weight:600;text-transform:uppercase;letter-spacing:.6px}
-.score-card .sc-score{font-size:1.4rem;font-weight:800;margin-top:3px;font-family:'Inter',sans-serif}
-.score-card.m1 .sc-score{color:var(--pink)}
-.score-card.m2 .sc-score{color:var(--teal)}
-.score-card.m3 .sc-score{color:var(--im-ink-info, #4F46E5)}
-.score-card.m4 .sc-score{color:var(--im-ink-warn, #92400E)}
-.score-card.m5 .sc-score{color:var(--violet)}
-
-.scenario-card{background:var(--bg2);border-radius:var(--radius);padding:24px;margin-bottom:16px;border:1px solid var(--bg3);border-left:5px solid var(--pink)}
-.scenario-card.teacher{border-left-color:var(--pink)}
-.scenario-card.designer{border-left-color:var(--im-ink-info, #4F46E5)}
-.scenario-card.evaluator{border-left-color:var(--teal)}
-.scenario-card.student{border-left-color:var(--im-ink-warn, #92400E)}
-.scenario-card.parent{border-left-color:var(--violet)}
-.scenario-icon{font-size:1.8rem;margin-bottom:8px;display:block}
-.scenario-title{font-size:1.15rem;font-weight:700;color:var(--text);margin-bottom:8px;font-family:'Inter',sans-serif}
-.scenario-context{font-size:.95rem;color:var(--text2);line-height:1.7}
-
-.choice-section{margin:16px 0}
-.choice-prompt{font-size:.95rem;color:var(--text2);margin-bottom:12px;text-align:center;font-weight:600}
-.choice-grid{display:flex;flex-direction:column;gap:10px}
-.btn-choice{
-  width:100%;padding:14px 18px;text-align:left;border-radius:var(--radius);
-  font-size:.92rem;font-weight:500;color:var(--text);background:var(--bg);
-  border:2px solid var(--bg3);transition:var(--transition);line-height:1.5;
-}
-.btn-choice:hover{border-color:var(--pink);background:rgba(236,72,153,.06);transform:translateX(4px)}
-.btn-choice:disabled{opacity:.4;cursor:not-allowed;transform:none!important}
-.btn-choice .ch-label{font-weight:700;color:var(--pink);display:block;margin-bottom:4px;font-size:.95rem}
-.designer .btn-choice:hover{border-color:var(--im-ink-info, #4F46E5);background:rgba(99,102,241,.06)}
-.designer .btn-choice .ch-label{color:var(--im-ink-info, #4F46E5)}
-.evaluator .btn-choice:hover{border-color:var(--teal);background:rgba(45,212,191,.08)}
-.evaluator .btn-choice .ch-label{color:var(--teal)}
-.student .btn-choice:hover{border-color:var(--im-ink-warn, #92400E);background:rgba(245,158,11,.08)}
-.student .btn-choice .ch-label{color:var(--im-ink-warn, #92400E)}
-.parent .btn-choice:hover{border-color:var(--violet);background:rgba(139,92,246,.08)}
-.parent .btn-choice .ch-label{color:var(--violet)}
-
-.reveal-area{margin:16px 0;min-height:60px}
-.consequence-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
-.consequence-card{background:var(--bg2);border-radius:10px;padding:10px;text-align:center;border:2px solid var(--bg3);opacity:0;transform:scale(0.85);transition:var(--transition)}
-.consequence-card.shown{opacity:1;transform:scale(1)}
-.consequence-card .cq-name{font-size:.7rem;color:var(--text3);font-weight:600;text-transform:uppercase}
-.consequence-card .cq-change{font-size:1.2rem;font-weight:800;margin:4px 0;font-family:'Inter',sans-serif}
-.consequence-card .cq-change.positive{color:var(--im-ink-good, #047857)}
-.consequence-card .cq-change.negative{color:var(--im-ink-bad, #991B1B)}
-.consequence-card .cq-change.neutral{color:var(--im-ink-warn, #92400E)}
-
-.round-insight{background:var(--bg2);border-radius:10px;padding:14px 18px;margin-top:14px;border-left:4px solid var(--teal);font-size:.9rem;color:var(--text2);opacity:0;transition:opacity .5s;line-height:1.65}
-.round-insight.visible{opacity:1}
-.round-insight strong{color:var(--text)}
-.round-insight .evidence-tag{display:inline-block;background:rgba(45,212,191,.15);color:var(--teal);padding:2px 8px;border-radius:6px;font-size:.72rem;font-weight:700;margin-right:6px;text-transform:uppercase;letter-spacing:.5px}
-
-.btn-next{display:block;width:100%;padding:14px;margin-top:16px;font-size:1rem;font-weight:700;color:#fff;border-radius:var(--radius);background:var(--bg3);transition:var(--transition)}
-.btn-next:hover{background:var(--teal)}
-.btn-start{display:block;width:100%;padding:14px;margin-top:18px;font-size:1.05rem;font-weight:700;color:#fff;border-radius:var(--radius);background:linear-gradient(135deg,var(--pink),var(--teal));transition:var(--transition);box-shadow:0 4px 20px var(--pink-glow)}
-.btn-start:hover{transform:translateY(-2px);box-shadow:0 6px 28px var(--pink-glow)}
-
-/* End screen */
-.end-card{background:var(--bg2);border-radius:var(--radius);padding:28px;margin-bottom:18px;border:1px solid var(--bg3);text-align:center}
-.end-card h2{font-size:1.6rem;background:linear-gradient(135deg,var(--pink),var(--teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:10px}
-.end-archetype{font-size:1.05rem;color:var(--text);margin:10px 0;padding:12px;background:rgba(45,212,191,.08);border-radius:8px;border-left:3px solid var(--teal)}
-.end-archetype strong{color:var(--teal)}
-
-.bar-chart{display:flex;align-items:flex-end;gap:12px;height:140px;margin:18px 0;padding:0 20px}
-.bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px}
-.bar{width:100%;max-width:60px;border-radius:8px 8px 0 0;transition:height .8s cubic-bezier(.4,0,.2,1);min-height:6px}
-.bar.b1{background:linear-gradient(180deg,var(--pink),var(--pink-dim))}
-.bar.b2{background:linear-gradient(180deg,var(--teal),var(--teal-dim))}
-.bar.b3{background:linear-gradient(180deg,var(--indigo),#4F46E5)}
-.bar.b4{background:linear-gradient(180deg,var(--amber),#D97706)}
-.bar.b5{background:linear-gradient(180deg,var(--violet),var(--violet-dim))}
-.bar-label{font-size:.75rem;color:var(--text3);font-weight:600;text-align:center}
-.bar-value{font-size:1rem;font-weight:800;color:var(--text);font-family:'Inter',sans-serif}
-
-.action-row{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
-.action-row .btn-action{flex:1;min-width:140px;padding:12px;background:var(--bg);border:2px solid var(--bg3);color:var(--text);border-radius:10px;transition:var(--transition);font-size:.9rem}
-.action-row .btn-action:hover{border-color:var(--teal);background:rgba(45,212,191,.06)}
-
-.evidence-note{font-size:.78rem;color:var(--text3);font-style:italic;margin-top:8px;padding-top:8px;border-top:1px dashed var(--bg3)}
-
-/* Warli illustration */
-.warli-art{display:flex;justify-content:center;padding:20px 0}
-.warli-art svg{width:100%;max-width:520px;height:auto;filter:drop-shadow(0 4px 18px var(--pink-glow))}
-
-@media (max-width:640px){
-  .scores-row{grid-template-columns:repeat(2,1fr)}
-  .consequence-grid{grid-template-columns:repeat(2,1fr)}
-  .modes-grid{grid-template-columns:1fr}
-  .bar-chart{padding:0 10px;gap:8px}
-}
-
-/* This page declares one palette and no dark block: in dark mode the site
-   chrome paints the body #0F172A while these tokens stay. The inks above are
-   right on the light surface and about 3:1 on the dark one, so the dark theme
-   takes the brighter pair. */
-@media (prefers-color-scheme: dark){:root{--green:#6EE7B7;--indigo:#A5B4FC;--red:#FCA5A5;}}
-[data-theme="dark"],body.dark-mode,html.dark{--green:#6EE7B7;--indigo:#A5B4FC;--red:#FCA5A5;}
-
-/* Ink, not fill: the saturated token stays for backgrounds. */
-:root{--im-ink-bad:#991B1B;--im-ink-good:#047857;--im-ink-info:#4F46E5;--im-ink-warn:#92400E;}
-@media (prefers-color-scheme: dark){:root{--im-ink-bad:#FCA5A5;--im-ink-good:#6EE7B7;--im-ink-info:#A5B4FC;--im-ink-warn:#FCD34D;}}
-[data-theme="dark"],body.dark-mode,html.dark{--im-ink-bad:#FCA5A5;--im-ink-good:#6EE7B7;--im-ink-info:#A5B4FC;--im-ink-warn:#FCD34D;}
+html[data-theme=dark] [data-scene=school] .ga-dusk{opacity:.5}
+.subtitle{margin-top:10px!important;font-size:1.1rem;color:var(--ink2)}[class^="h-"]{font-weight:700}
+.card h2{font:700 1.4rem/1.2 Amaranth,Inter,sans-serif;margin-top:8px}.card h2+*{margin-top:8px}.card ul{display:grid;gap:10px;margin:14px 0 0;padding:0;list-style:none}.card li{padding-top:10px;border-top:1px solid var(--hair)}
+.go{position:sticky;bottom:0;z-index:2;padding:12px 0;background:var(--paper)}
+.modes-grid{display:grid;border-top:2px solid var(--ink)}
+.mode-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:baseline;width:100%;padding:16px 10px;border:0;border-bottom:1px solid var(--hair);border-radius:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:background-color .15s ease-out}.mode-card:hover{background:var(--t-blue)}.mode-card:active{background:var(--t-slate)}
+.mode-title{font:700 1.3rem/1.2 Amaranth,Inter,sans-serif;color:var(--i-blue)}.mode-subtitle{grid-column:1/3;font-weight:600}.mode-desc{grid-column:1/3;font-size:.95rem;line-height:1.5;color:var(--ink2)}.mode-meta{grid-column:2;grid-row:1;display:flex;gap:12px;font-size:.88rem;font-weight:600;color:var(--ink2);white-space:nowrap}
+.switch{justify-self:start;display:inline-flex;align-items:center;min-height:44px;margin:-10px 0 -14px;font-weight:600;color:var(--i-blue)}
+.top-bar{display:flex;justify-content:space-between;align-items:center;gap:14px;font-weight:700}.progress-dots{display:flex;gap:6px}.progress-dot{width:26px;height:8px;border-radius:4px;background:var(--track)}.progress-dot.done{background:var(--c-green)}.progress-dot.current{background:var(--c-blue)}
+.scores-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:12px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--hair)}.sc-name{font-size:.88rem;font-weight:600;color:var(--ink2);overflow-wrap:anywhere}.sc-score{font:700 1.7rem/1.1 Amaranth,Inter,sans-serif;font-variant-numeric:tabular-nums}
+.scenario-title{font:700 1.5rem/1.2 Amaranth,Inter,sans-serif}.scenario-context{margin-top:8px!important}.choice-prompt+*{margin-top:0}.choice-prompt{font-weight:700;margin-bottom:10px}.choice-grid{display:grid;gap:10px}
+.btn-choice{display:grid;gap:4px;width:100%;min-height:52px;padding:13px 16px;border:2px solid var(--strong);border-radius:12px;background:var(--paper);color:var(--ink2);font:inherit;font-size:.97rem;line-height:1.4;text-align:left;cursor:pointer;transition:border-color .15s ease-out,background-color .15s ease-out}.btn-choice:hover{border-color:var(--c-blue)}.btn-choice:active{background:var(--t-blue)}.ch-label{font-weight:700;color:var(--ink)}
+/* after a choice the screen keeps the one that was made and gives its room to what followed */
+.btn-choice.picked{border-color:var(--c-blue);background:var(--t-blue);cursor:default}.btn-choice:disabled:not(.picked){display:none}#game:has(.consequence-grid) .scenario-context{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.reveal-area:empty{display:none}.reveal-area{display:grid;gap:16px}.consequence-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.cq-name{font-size:.88rem;font-weight:600;color:var(--ink2);overflow-wrap:anywhere}.cq-change{font:700 1.8rem/1.1 Amaranth,Inter,sans-serif;font-variant-numeric:tabular-nums}.positive{color:var(--i-green)}.negative{color:var(--i-red)}
+.round-insight{padding:16px 20px;border-radius:14px;background:var(--t-amber)}.evidence-tag{display:block;margin-bottom:4px;font-size:.88rem;font-weight:700;color:var(--i-amber)}
+.end-card{display:grid;gap:16px}.end-card h2{font:700 2.1rem/1.15 Amaranth,Inter,sans-serif}.bar-chart{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;height:210px;border-bottom:0}.bar-wrap{display:flex;flex-direction:column;justify-content:flex-end;height:100%;min-height:0}.bar{flex:none;border-radius:8px 8px 0 0;background:var(--c-blue);transition:height .25s ease-out;max-height:calc(100% - 64px)}.b2{background:var(--c-green)}.b3{background:var(--c-amber)}.b4{background:var(--c-violet)}.bar-value{font:700 1.4rem/1.3 Amaranth,Inter,sans-serif;font-variant-numeric:tabular-nums}.bar-label{min-height:2.7em;padding-top:6px;border-top:2px solid var(--ink);font-size:.88rem;font-weight:600;line-height:1.25;overflow-wrap:anywhere}
+.end-archetype{padding:16px 20px;border-radius:14px;background:var(--t-blue)}.end-archetype strong{font:700 1.3rem/1.3 Amaranth,Inter,sans-serif}#endEvidence p{margin-top:8px}
+.action-row{display:flex;flex-wrap:wrap;gap:12px}.btn-action:not(:first-child){background:none;color:var(--i-blue);box-shadow:inset 0 0 0 2px var(--strong)}
+@media (max-width:480px){.sc-name,.cq-name,.bar-label{font-size:.8rem}.scores-row,.consequence-grid{gap:8px}.mode-meta{grid-column:1/3;grid-row:auto}.mode-title{grid-column:1/3}}
 </style>
 <link href="/assets/images/favicon.png" rel="icon" type="image/png">
 <script type="application/ld+json">
@@ -238,10 +76,13 @@ h1,h2,h3,h4{font-family:'Inter',sans-serif;line-height:1.3}
 }
 </script>
 </head>
-<body>
+<body class="gs tabs">
+<a href="#main-content" class="skip-link">Skip to the game</a>
+<main class="gs-main" id="main-content">
+<div class="gs-view"><div class="gs-scene" data-scene="school"></div></div>
+<div class="gs-side" tabindex="-1">
+<p class="gs-bar gs-new" data-keep><a href="/Games/">All simulations</a><b>SEL Simulation</b></p>
 <div class="app">
-
-<a href="/game-library.html" class="back-link">← All Games</a>
 
 <!-- WELCOME -->
 <div class="screen active" id="welcome">
@@ -250,76 +91,7 @@ h1,h2,h3,h4{font-family:'Inter',sans-serif;line-height:1.3}
     <p class="subtitle">Step into Social-Emotional Learning from five sides. The same child, the same school, the same home. Different chairs. Different choices. Different consequences.</p>
   </div>
 
-  <div class="warli-art">
-    <svg viewBox="0 0 520 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <!-- Warli-inspired figures in a circle representing community/classroom -->
-      <g stroke="#EC4899" stroke-width="2.2" fill="none" stroke-linecap="round">
-        <!-- Sun -->
-        <circle cx="260" cy="40" r="14" stroke="#F59E0B" fill="rgba(245,158,11,0.15)"/>
-        <g stroke="#F59E0B">
-          <line x1="260" y1="14" x2="260" y2="6"/>
-          <line x1="260" y1="74" x2="260" y2="66" stroke-opacity="0"/>
-          <line x1="234" y1="40" x2="226" y2="40"/>
-          <line x1="294" y1="40" x2="286" y2="40"/>
-          <line x1="240" y1="20" x2="234" y2="14"/>
-          <line x1="280" y1="20" x2="286" y2="14"/>
-        </g>
-        <!-- Teacher figure (center, larger) -->
-        <g transform="translate(260,110)">
-          <circle r="9" stroke="#EC4899" fill="rgba(236,72,153,0.15)"/>
-          <line x1="0" y1="9" x2="0" y2="40"/>
-          <line x1="0" y1="18" x2="-14" y2="28"/>
-          <line x1="0" y1="18" x2="14" y2="28"/>
-          <line x1="0" y1="40" x2="-10" y2="62"/>
-          <line x1="0" y1="40" x2="10" y2="62"/>
-        </g>
-        <!-- Student figures (small, surrounding) -->
-        <g stroke="#2DD4BF">
-          <g transform="translate(180,140)"><circle r="6" fill="rgba(45,212,191,0.15)"/><line x1="0" y1="6" x2="0" y2="26"/><line x1="0" y1="12" x2="-8" y2="20"/><line x1="0" y1="12" x2="8" y2="20"/><line x1="0" y1="26" x2="-6" y2="40"/><line x1="0" y1="26" x2="6" y2="40"/></g>
-          <g transform="translate(220,150)"><circle r="6" fill="rgba(45,212,191,0.15)"/><line x1="0" y1="6" x2="0" y2="26"/><line x1="0" y1="12" x2="-8" y2="20"/><line x1="0" y1="12" x2="8" y2="20"/><line x1="0" y1="26" x2="-6" y2="40"/><line x1="0" y1="26" x2="6" y2="40"/></g>
-          <g transform="translate(300,150)"><circle r="6" fill="rgba(45,212,191,0.15)"/><line x1="0" y1="6" x2="0" y2="26"/><line x1="0" y1="12" x2="-8" y2="20"/><line x1="0" y1="12" x2="8" y2="20"/><line x1="0" y1="26" x2="-6" y2="40"/><line x1="0" y1="26" x2="6" y2="40"/></g>
-          <g transform="translate(340,140)"><circle r="6" fill="rgba(45,212,191,0.15)"/><line x1="0" y1="6" x2="0" y2="26"/><line x1="0" y1="12" x2="-8" y2="20"/><line x1="0" y1="12" x2="8" y2="20"/><line x1="0" y1="26" x2="-6" y2="40"/><line x1="0" y1="26" x2="6" y2="40"/></g>
-        </g>
-        <!-- Parent figure (left, holding child's hand) -->
-        <g stroke="#8B5CF6">
-          <g transform="translate(120,110)">
-            <circle r="8" fill="rgba(139,92,246,0.15)"/>
-            <line x1="0" y1="8" x2="0" y2="38"/>
-            <line x1="0" y1="16" x2="-12" y2="26"/>
-            <line x1="0" y1="16" x2="12" y2="32"/>
-            <line x1="0" y1="38" x2="-9" y2="58"/>
-            <line x1="0" y1="38" x2="9" y2="58"/>
-            <!-- holding child's hand -->
-            <line x1="12" y1="32" x2="32" y2="38" stroke-dasharray="2 2"/>
-          </g>
-        </g>
-        <!-- Parent figure (right, second parent) -->
-        <g stroke="#8B5CF6">
-          <g transform="translate(400,112)">
-            <circle r="8" fill="rgba(139,92,246,0.15)"/>
-            <line x1="0" y1="8" x2="0" y2="38"/>
-            <line x1="0" y1="16" x2="-12" y2="28"/>
-            <line x1="0" y1="16" x2="12" y2="26"/>
-            <line x1="0" y1="38" x2="-9" y2="58"/>
-            <line x1="0" y1="38" x2="9" y2="58"/>
-          </g>
-        </g>
-        <!-- Ground line -->
-        <line x1="60" y1="190" x2="460" y2="190" stroke="#94A3B8" stroke-width="1.5"/>
-        <!-- Sapling -->
-        <g transform="translate(100,170)" stroke="#10B981">
-          <line x1="0" y1="20" x2="0" y2="0"/>
-          <path d="M0,8 Q-10,2 -14,-6" fill="none"/>
-          <path d="M0,8 Q10,2 14,-6" fill="none"/>
-        </g>
-        <g transform="translate(420,170)" stroke="#10B981">
-          <line x1="0" y1="20" x2="0" y2="0"/>
-          <path d="M0,8 Q-10,2 -14,-6" fill="none"/>
-          <path d="M0,8 Q10,2 14,-6" fill="none"/>
-        </g>
-      </g>
-    </svg>
-  </div>
+  
 
   <div class="card">
     <h2>What is this game?</h2>
@@ -329,7 +101,7 @@ h1,h2,h3,h4{font-family:'Inter',sans-serif;line-height:1.3}
       <li><span class="h-indigo">Program Designer</span>: you have ₹40 lakh and one academic year. What do you build?</li>
       <li><span class="h-teal">Evaluator</span>: the NGO needs an impact study. What design can actually tell you?</li>
       <li><span class="h-amber">Student</span>: a Class 7 child finding a way through school, family, and self. What strategies stick?</li>
-      <li><span style="color:var(--violet);font-weight:700">Parent</span>: the under-discussed role. Your child comes home upset. A teacher calls with a complaint. Your own bad day spills over. What you do at home shapes SEL more than any curriculum.</li>
+      <li><span>Parent</span>: the under-discussed role. Your child comes home upset. A teacher calls with a complaint. Your own bad day spills over. What you do at home shapes SEL more than any curriculum.</li>
     </ul>
   </div>
 
@@ -338,7 +110,7 @@ h1,h2,h3,h4{font-family:'Inter',sans-serif;line-height:1.3}
     <p>Each mode tracks four outcomes, and they trade against each other. There's no perfect score. The point is to feel the tradeoffs the evidence shows, and to leave with a clearer sense of <span class="h-teal">what your priorities are</span>.</p>
   </div>
 
-  <button class="btn-start" onclick="goToModes()">Choose a Mode →</button>
+  <div class="go"><button class="btn-start" onclick="goToModes()">Choose a Mode →</button></div>
 </div>
 
 <!-- MODE PICKER -->
@@ -350,7 +122,6 @@ h1,h2,h3,h4{font-family:'Inter',sans-serif;line-height:1.3}
 
   <div class="modes-grid">
     <button class="mode-card teacher" onclick="startMode('teacher')">
-      <span class="mode-icon" style="font-family:Inter,sans-serif;font-size:1.4rem;font-weight:800;color:var(--pink)">T</span>
       <div class="mode-title">Teacher: Classroom Decisions</div>
       <div class="mode-subtitle">Six dilemmas. Real children. Hard tradeoffs.</div>
       <p class="mode-desc">A Class 6 in a government school. A withdrawn child, a fight between students, a parent who thinks SEL is "soft," a high-stakes exam week. Your choices show what happens to learning, wellbeing, equity, and trust.</p>
@@ -358,7 +129,6 @@ h1,h2,h3,h4{font-family:'Inter',sans-serif;line-height:1.3}
     </button>
 
     <button class="mode-card designer" onclick="startMode('designer')">
-      <span class="mode-icon" style="font-family:Inter,sans-serif;font-size:1.4rem;font-weight:800;color:var(--indigo)">D</span>
       <div class="mode-title">Program Designer: ₹40 Lakh</div>
       <div class="mode-subtitle">One year. 12 schools. Limited budget.</div>
       <p class="mode-desc">You're designing an SEL program for a district. Curriculum, teacher training, measurement, parent engagement: every rupee allocated to one is a rupee not spent on another. The post-trial review shows what the evidence base actually predicts.</p>
@@ -366,7 +136,6 @@ h1,h2,h3,h4{font-family:'Inter',sans-serif;line-height:1.3}
     </button>
 
     <button class="mode-card evaluator" onclick="startMode('evaluator')">
-      <span class="mode-icon" style="font-family:Inter,sans-serif;font-size:1.4rem;font-weight:800;color:var(--teal)">E</span>
       <div class="mode-title">Evaluator: What Can You Know?</div>
       <div class="mode-subtitle">A small NGO. A big claim. Your job: test it.</div>
       <p class="mode-desc">The NGO wants to prove SEL improves attendance, learning, and mental health. You pick the design: RCT, quasi-experimental, mixed-methods, developmental. The game shows what each design can and cannot tell you about cause, mechanism, and transfer.</p>
@@ -374,7 +143,6 @@ h1,h2,h3,h4{font-family:'Inter',sans-serif;line-height:1.3}
     </button>
 
     <button class="mode-card student" onclick="startMode('student')">
-      <span class="mode-icon" style="font-family:Inter,sans-serif;font-size:1.4rem;font-weight:800;color:var(--amber)">S</span>
       <div class="mode-title">Student: A Year in Class 7</div>
       <div class="mode-subtitle">Anika, 12. Migrant family. Hindi-medium school.</div>
       <p class="mode-desc">You play Anika across a school year: a friendship that breaks, an unfair teacher, an exam panic, a parent who doesn't speak the school's language. Strategies build the SEL competencies the field cares about (CASEL's five, SEE Learning's ethical dimension, WHO life skills), or don't. See how childhood SEL is shaped less by curriculum than by daily moments.</p>
@@ -382,7 +150,6 @@ h1,h2,h3,h4{font-family:'Inter',sans-serif;line-height:1.3}
     </button>
 
     <button class="mode-card parent" onclick="startMode('parent')">
-      <span class="mode-icon" style="font-family:Inter,sans-serif;font-size:1.4rem;font-weight:800;color:var(--violet)">P</span>
       <div class="mode-title">Parent: Home Is the First Classroom</div>
       <div class="mode-subtitle">Your daughter is 11. Boards loom for her elder sister. You work.</div>
       <p class="mode-desc">A withdrawn child at dinner. A teacher complaint about your son. A daughter pressured by exams. A bad day where you snap. Indian SEL evidence consistently identifies <em>parent behaviour at home</em> as a larger predictor of child outcomes than any school programme. NEP 2020 explicitly invites parents into SEL, but most parents are not sure how.</p>
@@ -390,7 +157,7 @@ h1,h2,h3,h4{font-family:'Inter',sans-serif;line-height:1.3}
     </button>
   </div>
 
-  <div class="card" style="margin-top:18px">
+  <div class="card">
     <h2>Why five modes?</h2>
     <p>SEL in India has been written about almost entirely from one chair at a time: either teacher voice, or NGO design, or evaluation methods, or child experience, or (most rarely) parental practice. Sitting in all five reveals where they pull together (when a teacher's care matches a child's experience, when parents reinforce what school teaches) and where they pull apart (when an evaluator finds "no effect" on a measure a child considers irrelevant, or when school SEL collapses because parents are skeptical).</p>
     <p class="evidence-note"><strong>A note on frameworks.</strong> CASEL is the most cited, but it is one of several. Indian implementations draw also from <strong>SEE Learning</strong> (which adds an explicit ethical/compassion dimension and is used by Delhi's Vidya &amp; Child schools and the Dalai Lama Centre's India work), the <strong>WHO Life Skills framework</strong> (which under-girds NCERT's Adolescence Education Programme and most state-board life-skills curricula), Delhi government's <strong>Happiness Curriculum</strong> (classes Nursery–8, focused on mindfulness, gratitude, and reflection) and <strong>Entrepreneurship Mindset Curriculum / EMC</strong> (classes 9–12, focused on agency, problem-solving, self-confidence), and Indian indigenous traditions (Tagore's Santiniketan, Krishnamurti, Aurobindo, Gandhi's Nai Talim). <strong>NEP 2020</strong> draws on all of these, including its teacher-side provisions: NPST (National Professional Standards for Teachers), the 50-hour CPD mandate, 4-year integrated B.Ed., and teacher autonomy in classroom decisions. The game blends scenarios from all of these traditions.</p>
@@ -398,8 +165,7 @@ h1,h2,h3,h4{font-family:'Inter',sans-serif;line-height:1.3}
 </div>
 
 <!-- GAME SCREEN -->
-<div class="screen" id="game">
-  <a href="#" class="back-link" onclick="goToModes();return false;">← Switch mode</a>
+<div class="screen" id="game"><a href="#" class="switch gs-new" onclick="goToModes();return false;">Switch mode</a>
   <div class="top-bar">
     <div class="round-badge" id="roundBadge">Round 1 of 6</div>
     <div class="progress-dots" id="progressDots"></div>
@@ -408,7 +174,6 @@ h1,h2,h3,h4{font-family:'Inter',sans-serif;line-height:1.3}
   <div class="scores-row" id="scoresRow"></div>
 
   <div class="scenario-card" id="scenarioCard">
-    <span class="scenario-icon" id="scenarioIcon"></span>
     <h2 class="scenario-title" id="scenarioTitle"></h2>
     <p class="scenario-context" id="scenarioContext"></p>
   </div>
@@ -418,22 +183,22 @@ h1,h2,h3,h4{font-family:'Inter',sans-serif;line-height:1.3}
     <div class="choice-grid" id="choiceGrid"></div>
   </div>
 
-  <div class="reveal-area" id="revealArea"></div>
+  <div class="reveal-area" id="revealArea" role="status"></div>
 </div>
 
 <!-- END SCREEN -->
 <div class="screen" id="end">
   <div class="end-card">
     <h2 id="endTitle">Year complete</h2>
-    <p id="endSubtitle" style="color:var(--text2);margin-bottom:12px"></p>
+    <p id="endSubtitle"></p>
     <div class="bar-chart" id="finalChart"></div>
     <div class="end-archetype" id="endArchetype"></div>
-    <p id="endReflection" style="color:var(--text2);font-size:.95rem;margin-top:14px;line-height:1.7"></p>
+    <p id="endReflection"></p>
   </div>
 
   <div class="card">
     <h2>What the evidence shows</h2>
-    <div id="endEvidence" style="color:var(--text2);font-size:.93rem;line-height:1.75"></div>
+    <div id="endEvidence"></div>
   </div>
 
   <div class="action-row">
@@ -444,7 +209,12 @@ h1,h2,h3,h4{font-family:'Inter',sans-serif;line-height:1.3}
 </div>
 
 </div>
+</div>
+</main>
 
+<script src="/js/game-shell.js"></script>
+<script src="/js/game-art.js"></script>
+<script src="/js/game-art-school.js"></script>
 <script>
 // ─────────────────────────────────────────────────────────────
 // SEL Simulation Game — 4 modes, evidence-grounded scenarios
@@ -457,7 +227,7 @@ const MODES = {
     startScores: [50,50,50,50],
     rounds: [
       {
-        icon:'', title:'The child who stopped talking',
+        title:'The child who stopped talking',
         context:'It is week 3. Rohan, 11, used to answer first. For five days he has not spoken once, not even at recess. His marks have not slipped. No teacher has flagged him. You notice during silent reading.',
         choices:[
           {label:'A) Call him out gently in class','sub':'Ask him a question warmly to show you see him.','impact':[+2,-4,-1,-3],
@@ -471,7 +241,7 @@ const MODES = {
         ]
       },
       {
-        icon:'', title:'The fight at lunch',
+        title:'The fight at lunch',
         context:'Two boys, both Class 6, both your students. Arman pushed Vikram. Vikram fell. Both are now in your room with the head teacher. Arman is from a Muslim family in a school where 90% of children are Hindu. Vikram\'s family is a major school donor.',
         choices:[
           {label:'A) Punish both equally','sub':'Same detention. Stay neutral. Don\'t take sides.','impact':[-2,-4,-6,-3],
@@ -485,7 +255,7 @@ const MODES = {
         ]
       },
       {
-        icon:'', title:'The parent who thinks SEL is "wasted time"',
+        title:'The parent who thinks SEL is "wasted time"',
         context:'Rohan\'s father comes to school. "Why is my son drawing feelings instead of doing maths? This soft-skill nonsense. My child needs marks, not therapy." He is angry, polite, and not entirely wrong about the pressure.',
         choices:[
           {label:'A) Defend SEL: show him the research','sub':'Pull out the NEP 2020 page. Cite CASEL. Be firm.','impact':[0,-1,-2,-4],
@@ -499,7 +269,7 @@ const MODES = {
         ]
       },
       {
-        icon:'', title:'Exam week: the system bears down',
+        title:'Exam week: the system bears down',
         context:'Board prep starts Monday. Headmaster sends a circular: "All co-curricular activities, including SEL period, suspended till exams." Your Class 6 has not done SEL for three weeks already. Two children have been visibly more anxious. You have one period.',
         choices:[
           {label:'A) Comply. Use the period for revision.','sub':'Pick your battles. The exam matters most.','impact':[+2,-5,-2,-1],
@@ -513,7 +283,7 @@ const MODES = {
         ]
       },
       {
-        icon:'', title:'The new girl from the migrant family',
+        title:'The new girl from the migrant family',
         context:'Mid-term, Anika joins. Father works construction; family moved from rural Bihar. She speaks halting Hindi (her first language is Bhojpuri), no English. Class 6 has already formed friend groups. Three girls have begun mimicking her accent.',
         choices:[
           {label:'A) Pair her with the top student as buddy','sub':'Smart kid will catch her up academically.','impact':[+1,-1,-1,0],
@@ -527,7 +297,7 @@ const MODES = {
         ]
       },
       {
-        icon:'', title:'The school year ends',
+        title:'The school year ends',
         context:'It is May. Final week. The exam results are mixed. Your class did marginally better than last year on board prep, slightly worse than the class next door (which had no SEL period). The headmaster asks: "Was it worth it?"',
         choices:[
           {label:'A) Cite the marginal gain: claim the win','sub':'"Yes. See, we did slightly better than last year."','impact':[+1,0,0,+1],
@@ -550,7 +320,7 @@ const MODES = {
     ],
     endEvidence:`
       <p><strong>What the SEL teacher-evidence base actually shows (India, 2015–2024):</strong></p>
-      <ul style="padding-left:20px;margin-top:6px">
+      <ul>
         <li><strong>Sustained 50–70 hour/year SEL programs</strong> show small but real academic gains (Durlak 2011 / CASEL meta; replicated in Indian Sangati pilots and Delhi Happiness Curriculum cohorts).</li>
         <li><strong>Restorative practice</strong> shows the largest effect sizes for behavior outcomes, but is the hardest to scale.</li>
         <li><strong>"Trusted adult" relationships</strong> are the single most replicated protective factor for adolescent mental health in India.</li>
@@ -558,7 +328,7 @@ const MODES = {
         <li><strong>NEP 2020's teacher-side provisions matter directly</strong>. The National Professional Standards for Teachers (NPST), the 50-hour annual CPD mandate, and the move to a 4-year integrated B.Ed. are all designed to make sustained teacher capacity possible. The standards exist; the budgets and accountability for actually delivering CPD are still uneven.</li>
         <li><strong>The hardest part is sustaining teacher capacity over years, more than writing curriculum.</strong> No framework (CASEL, SEE, WHO Life Skills, Happiness Curriculum, EMC) solves this alone.</li>
       </ul>
-      <p style="margin-top:10px">Continue: <a href="/courses/sel/">SEL flagship course</a> · <a href="/DeepDives/sel-evaluation-india.html">SEL Evaluation in India deep dive</a></p>
+      <p>Continue: <a href="/courses/sel/">SEL flagship course</a> · <a href="/DeepDives/sel-evaluation-india.html">SEL Evaluation in India deep dive</a></p>
     `
   },
 
@@ -568,7 +338,7 @@ const MODES = {
     startScores: [0,0,0,0],
     rounds: [
       {
-        icon:'', title:'Year 1 budget: ₹40 lakh, 12 schools',
+        title:'Year 1 budget: ₹40 lakh, 12 schools',
         context:'The state government has offered to co-fund SEL in 12 government schools (~3,000 children). You have ₹40 lakh from a foundation and one school year. First call: how to split the budget.',
         choices:[
           {label:'A) Heavy on curriculum (₹20L) + light training','sub':'Buy/adapt a known curriculum. Quick teacher orientation.','impact':[+8,+3,-3,+2],
@@ -582,7 +352,7 @@ const MODES = {
         ]
       },
       {
-        icon:'', title:'Build, buy, or adapt curriculum?',
+        title:'Build, buy, or adapt curriculum?',
         context:'Four options on the table: build from scratch (12 months), license a CASEL-aligned global curriculum (immediate, ~₹4L), bring in SEE Learning materials from Emory University (immediate, modest cost, India-translated), or adapt the SCERT well-being modules / NCERT Adolescence Education Programme already approved by the state (free, lower quality, government-aligned).',
         choices:[
           {label:'A) Build from scratch: contextual','sub':'Hire 2 writers. 12 months. Bespoke for your kids.','impact':[-3,+5,-2,+1],
@@ -596,7 +366,7 @@ const MODES = {
         ]
       },
       {
-        icon:'', title:'Who delivers SEL? The teacher question.',
+        title:'Who delivers SEL? The teacher question.',
         context:'Three delivery models being considered: (1) train existing class teachers to deliver SEL during a dedicated period, (2) hire external SEL facilitators who rotate across schools, (3) train one teacher per school as "SEL champion."',
         choices:[
           {label:'A) Train ALL class teachers','sub':'Deep training for ~40 teachers across 12 schools.','impact':[+5,+7,+8,+5],
@@ -610,7 +380,7 @@ const MODES = {
         ]
       },
       {
-        icon:'', title:'How will you know it worked?',
+        title:'How will you know it worked?',
         context:'The funder wants evidence of impact at year-end. You have ~₹5L for measurement. Choose your design.',
         choices:[
           {label:'A) RCT with control schools','sub':'12 treatment, 12 control. Pre-post measures. Independent evaluator.','impact':[-2,+2,-1,+9],
@@ -624,7 +394,7 @@ const MODES = {
         ]
       },
       {
-        icon:'', title:'Parent and community engagement?',
+        title:'Parent and community engagement?',
         context:'You have ₹3L left. Parent engagement is recommended by every SEL framework. But Indian parent-engagement in government schools has poor attendance rates and limited evidence base. What do you fund?',
         choices:[
           {label:'A) Skip it: focus budget on school','sub':'Parent engagement is hard to do well; redirect funds.','impact':[+2,+1,-2,0],
@@ -638,7 +408,7 @@ const MODES = {
         ]
       },
       {
-        icon:'', title:'Year 2 question: what would you scale?',
+        title:'Year 2 question: what would you scale?',
         context:'End of year 1. The state government is interested in scaling, but they will only fund what\'s working. Where do you point them?',
         choices:[
           {label:'A) Scale the curriculum and program brand','sub':'"Take our model to 200 schools."','impact':[+9,+1,-3,+2],
@@ -660,7 +430,7 @@ const MODES = {
     ],
     endEvidence:`
       <p><strong>What the SEL program-design evidence base shows:</strong></p>
-      <ul style="padding-left:20px;margin-top:6px">
+      <ul>
         <li><strong>SAFE</strong> (Sequenced, Active, Focused, Explicit) implementation, Durlak\'s consistent finding from the CASEL evidence base, matters more than program brand.</li>
         <li><strong>Frame choice matters operationally, not magically.</strong> CASEL is well-validated globally but is a US framework; SEE Learning adds ethical/compassion dimensions that travel better cross-culturally; WHO Life Skills is what most Indian state curricula are already aligned with; Delhi\'s Happiness Curriculum and EMC are state-system-integrated. Strong designs choose the frame that fits the local system, not the most-cited one.</li>
         <li><strong>Teacher-training intensity</strong> is the most replicated predictor of program effect size. NEP 2020\'s 50-hour CPD mandate creates a policy floor for this, but only if state implementations fund and track it. NPST (National Professional Standards for Teachers) gives you a competency framework to design CPD against.</li>
@@ -668,7 +438,7 @@ const MODES = {
         <li><strong>State-system integration</strong> beats parallel NGO delivery for sustainability. NEP 2020 makes this more viable now than at any prior point. The Delhi government Happiness Curriculum + EMC pair is the largest functioning example.</li>
         <li><strong>Parent engagement via existing frontline workers</strong> (ASHA/Anganwadi) is the newest evidence-strong scaling mechanism.</li>
       </ul>
-      <p style="margin-top:10px">Continue: <a href="/courses/sel/">SEL flagship course</a> · <a href="/Labs/teacher-evidence-lab.html">Teacher Evidence Explorer</a> · <a href="/courses/livelihoods/">Livelihoods Course</a></p>
+      <p>Continue: <a href="/courses/sel/">SEL flagship course</a> · <a href="/Labs/teacher-evidence-lab.html">Teacher Evidence Explorer</a> · <a href="/courses/livelihoods/">Livelihoods Course</a></p>
     `
   },
 
@@ -678,7 +448,7 @@ const MODES = {
     startScores: [0,0,0,0],
     rounds: [
       {
-        icon:'', title:'The brief: "Prove our SEL program works"',
+        title:'The brief: "Prove our SEL program works"',
         context:'A medium-sized NGO runs an SEL program in 30 government schools across two districts in Karnataka. Three years in. Funder needs evidence for renewal. They have ₹15 lakh and 9 months. First decision: what is the question?',
         choices:[
           {label:'A) "Does the program improve learning outcomes?"','sub':'Test scores. Reading. Math. Boards.','impact':[+5,+2,+5,+1],
@@ -692,7 +462,7 @@ const MODES = {
         ]
       },
       {
-        icon:'', title:'Design: counterfactual question',
+        title:'Design: counterfactual question',
         context:'You\'ve picked your question. Now: what comparison? The program is already running in 30 schools. The challenge of evaluation: what would have happened without it.',
         choices:[
           {label:'A) Cluster RCT: randomise schools','sub':'Half schools get program, half wait-listed.','impact':[+9,+4,-4,+5],
@@ -706,7 +476,7 @@ const MODES = {
         ]
       },
       {
-        icon:'', title:'What do you measure?',
+        title:'What do you measure?',
         context:'You need instruments. The team is debating: standardized scales (CASEL-aligned, validated), India-adapted scales (ACER, NCERT), program-developed scales (closely matched to curriculum), or behavioral observations.',
         choices:[
           {label:'A) Standardized CASEL-aligned scales','sub':'Global validity. Comparability to other studies.','impact':[+7,+3,+4,+4],
@@ -720,7 +490,7 @@ const MODES = {
         ]
       },
       {
-        icon:'', title:'Who do you listen to?',
+        title:'Who do you listen to?',
         context:'The quantitative measurement plan is set. The mixed-methods strand: who do you interview, observe, and listen to?',
         choices:[
           {label:'A) Teachers only: they implement','sub':'Focus groups with program teachers across schools.','impact':[+4,+4,+7,+3],
@@ -734,7 +504,7 @@ const MODES = {
         ]
       },
       {
-        icon:'', title:'When the finding is mixed',
+        title:'When the finding is mixed',
         context:'Your data is back. Quantitative: weak positive on self-awareness (p=0.09); null on regulation; positive trend on peer relationships. Qualitative: detailed stories of individual transformation; weaker stories of class-level change. The funder wants a one-page summary.',
         choices:[
           {label:'A) Lead with the positive quantitative + the strong stories','sub':'Headline: "Promising effects on social-emotional competencies"','impact':[-3,-1,+5,-3],
@@ -748,7 +518,7 @@ const MODES = {
         ]
       },
       {
-        icon:'', title:'The renewal conversation',
+        title:'The renewal conversation',
         context:'Six weeks after submission. The funder calls. "We\'re considering not renewing. Your findings weren\'t strong enough." You know, based on the implementation findings, that with two more years the effects would compound. What do you say?',
         choices:[
           {label:'A) Defend the findings: push back','sub':'"You\'re reading them wrong. Here\'s why."','impact':[+3,+1,-2,+1],
@@ -771,14 +541,14 @@ const MODES = {
     ],
     endEvidence:`
       <p><strong>What the SEL-evaluation evidence base shows about evaluating SEL:</strong></p>
-      <ul style="padding-left:20px;margin-top:6px">
+      <ul>
         <li><strong>One-year SEL impact evaluations</strong> are systematically underpowered to detect academic effects. Plan multi-year or measure proximal outcomes.</li>
         <li><strong>Instrument adaptation</strong> is harder than instrument selection. Budget for it.</li>
         <li><strong>Mixed-methods designs</strong> are now the field consensus default. Pure quant misses mechanism; pure qual misses scale.</li>
         <li><strong>Honest reporting of nulls and mixed findings</strong> is methodologically central, and the most common practice gap.</li>
         <li><strong>Implementation evaluation</strong> is more useful than impact evaluation in years 1–3 of any program.</li>
       </ul>
-      <p style="margin-top:10px">Continue: <a href="/DeepDives/sel-evaluation-india.html">SEL Evaluation in India: Deep Dive</a> · <a href="/Labs/mel-lab.html">MEL Studio</a> · <a href="/Labs/teacher-evidence-lab.html">Teacher Evidence Explorer</a></p>
+      <p>Continue: <a href="/DeepDives/sel-evaluation-india.html">SEL Evaluation in India: Deep Dive</a> · <a href="/Labs/mel-lab.html">MEL Studio</a> · <a href="/Labs/teacher-evidence-lab.html">Teacher Evidence Explorer</a></p>
     `
   },
 
@@ -788,7 +558,7 @@ const MODES = {
     startScores: [40,40,40,40],
     rounds: [
       {
-        icon:'', title:'Episode 1: The first week',
+        title:'Episode 1: The first week',
         context:'You\'re Anika, 12. New school. The girls in your class are speaking faster than you understand. One of them, Priya, repeated something you said in Hindi and the others laughed. You don\'t know if they were laughing at you or with you.',
         choices:[
           {label:'A) Smile and laugh along','sub':'Don\'t make a scene. Fit in.','impact':[-3,+1,+1,-2],
@@ -802,7 +572,7 @@ const MODES = {
         ]
       },
       {
-        icon:'', title:'Episode 2: The unfair grade',
+        title:'Episode 2: The unfair grade',
         context:'You wrote a story for class. You\'re proud of it. The teacher returned it: 6/10, no comments. Vikram, who copied half his story from a movie scene, got 8/10. You feel something hot in your chest.',
         choices:[
           {label:'A) Tell everyone: protest loudly','sub':'The injustice is the point.','impact':[+2,-3,-1,0],
@@ -816,7 +586,7 @@ const MODES = {
         ]
       },
       {
-        icon:'', title:'Episode 3: The friendship that broke',
+        title:'Episode 3: The friendship that broke',
         context:'Reena was your first friend in this school. Today she said in front of three others, "Anika is weird, na?" and they all laughed. After class she came to you and said, "I was joking. Don\'t take it seriously."',
         choices:[
           {label:'A) Accept the apology: move on','sub':'Don\'t lose the friendship. It\'s the only one you have.','impact':[+1,+2,+2,-1],
@@ -830,7 +600,7 @@ const MODES = {
         ]
       },
       {
-        icon:'', title:'Episode 4: Exam panic',
+        title:'Episode 4: Exam panic',
         context:'Maths exam tomorrow. You\'ve studied, but your stomach is in knots. Your hands keep shaking. Your mother says, "You\'re being dramatic. Just sleep." You don\'t know how to sleep when your heart is racing.',
         choices:[
           {label:'A) Force yourself to sleep: try to ignore the feeling','sub':'Mother knows best. Just push through.','impact':[-1,-3,-1,0],
@@ -844,7 +614,7 @@ const MODES = {
         ]
       },
       {
-        icon:'', title:'Episode 5: The conversation with your father',
+        title:'Episode 5: The conversation with your father',
         context:'Your father came home tired. He saw your maths score (62/100) and said, "You\'re wasting our money. Your brother got 80 at your age." You worked harder than your brother. The unfairness sits in your throat.',
         choices:[
           {label:'A) Stay quiet: accept the comparison','sub':'Don\'t fight back. He\'s tired.','impact':[-3,-1,0,-2],
@@ -858,7 +628,7 @@ const MODES = {
         ]
       },
       {
-        icon:'', title:'Episode 6: Year-end',
+        title:'Episode 6: Year-end',
         context:'It\'s May. School year ends next week. You sit on the steps of your building. You think about everything that happened. Priya stopped laughing at you somewhere around January. Reena and you are friends, real ones now, after a hard conversation. Your father said "well done" twice this year. You don\'t feel the same as you did in June.',
         choices:[
           {label:'A) Write it all down: keep a record','sub':'Process by reflecting on the year.','impact':[+7,+4,+2,+5],
@@ -881,14 +651,14 @@ const MODES = {
     ],
     endEvidence:`
       <p><strong>What the childhood SEL evidence base shows about development:</strong></p>
-      <ul style="padding-left:20px;margin-top:6px">
+      <ul>
         <li><strong>SEL competencies develop unevenly</strong>. Children can be strong in self-awareness and weak in regulation, or vice versa. CASEL\'s 5-competency model is interactive, not sequential.</li>
         <li><strong>The "trusted adult"</strong> (a teacher, parent, neighbour, relative who listens) is the single most replicated protective factor across Indian and global adolescent research.</li>
         <li><strong>Naming feelings reduces their intensity</strong> (Lieberman et al. 2007; replicated cross-culturally). The skill is learnable; it\'s rarely taught directly.</li>
         <li><strong>Reflective writing, co-regulation, and goal-setting</strong> are the three most evidence-strong childhood SEL practices that can be built into routine without specialised curricula.</li>
         <li><strong>SEL gains from childhood compound into adolescence and adulthood</strong>. Heckman\'s longitudinal work shows the returns continue into the 30s.</li>
       </ul>
-      <p style="margin-top:10px">Continue: <a href="/courses/sel/">SEL flagship course</a> · <a href="/DeepDives/sel-evaluation-india.html">SEL Evaluation in India</a> · <a href="/blog/knowing-what-you-want.html">Blog: Knowing What You Want</a></p>
+      <p>Continue: <a href="/courses/sel/">SEL flagship course</a> · <a href="/DeepDives/sel-evaluation-india.html">SEL Evaluation in India</a> · <a href="/blog/knowing-what-you-want.html">Blog: Knowing What You Want</a></p>
     `
   },
 
@@ -898,7 +668,7 @@ const MODES = {
     startScores: [50,50,50,50],
     rounds: [
       {
-        icon:'', title:'Round 1: The dinner that went quiet',
+        title:'Round 1: The dinner that went quiet',
         context:'Your daughter, Meera (11), used to chatter through dinner. For six evenings she has been monosyllabic. Her marks are fine. No teacher has called. You don\'t know why. Tonight she sat down, ate quickly, asked to leave.',
         choices:[
           {label:'A) Ask her directly: "What is going on with you?"','sub':'Warm, but interrogating. You want answers.','impact':[-2,-1,-3,-1],
@@ -912,7 +682,7 @@ const MODES = {
         ]
       },
       {
-        icon:'', title:'Round 2: The teacher complaint',
+        title:'Round 2: The teacher complaint',
         context:'Class teacher of your son Arjun (8) calls. "He won\'t sit still, he interrupts, he draws when I\'m teaching. I\'ve warned him three times this week. You need to do something at home."',
         choices:[
           {label:'A) Punish him at home: be consistent with school','sub':'Take away screen time. Lecture him. School must be respected.','impact':[-3,-3,-4,-2],
@@ -926,7 +696,7 @@ const MODES = {
         ]
       },
       {
-        icon:'', title:'Round 3: The friend who turned',
+        title:'Round 3: The friend who turned',
         context:'Meera comes home crying. Her best friend Riya, with whom she has played for three years, has started excluding her at recess and mocking her clothes ("village style"). Meera says, "I don\'t want to go to school tomorrow."',
         choices:[
           {label:'A) Tell her to find new friends: Riya isn\'t worth it','sub':'Move on. There are other girls.','impact':[-2,-3,-3,-2],
@@ -940,7 +710,7 @@ const MODES = {
         ]
       },
       {
-        icon:'', title:'Round 4: The day you snapped',
+        title:'Round 4: The day you snapped',
         context:'You came home from work after a brutal day. The kids are loud. The kitchen is a mess. You snap: "Can you ALL just be quiet for ONE minute?" Both children go silent. Meera puts her head down. Arjun looks scared. You realise they are watching you.',
         choices:[
           {label:'A) Carry on as if nothing happened','sub':'They\'ll forget. Move on.','impact':[-3,-2,-3,-5],
@@ -954,7 +724,7 @@ const MODES = {
         ]
       },
       {
-        icon:'', title:'Round 5: The school SEL programme arrives',
+        title:'Round 5: The school SEL programme arrives',
         context:'Meera\'s school has started a daily 30-minute "social-emotional learning" period under NEP 2020. The first parent-engagement note has arrived: it asks families to share feelings at dinner using a "feelings wheel." Your husband mutters "wasted time." Meera says she likes it. You\'re not sure.',
         choices:[
           {label:'A) Skip it: it\'s not your style, not your culture','sub':'The school can do its job. We have our way.','impact':[-1,-2,-1,-2],
@@ -968,7 +738,7 @@ const MODES = {
         ]
       },
       {
-        icon:'', title:'Round 6: Boards. Your elder daughter.',
+        title:'Round 6: Boards. Your elder daughter.',
         context:'Your elder daughter Tara (15) is in Class 10. Board exams are 4 months away. She\'s been crying at night about pressure. Last night she mentioned that a girl in her class has been cutting herself. She said "I don\'t know how she does it." You don\'t know what she meant.',
         choices:[
           {label:'A) Reduce pressure: "Beta, marks don\'t define you. Just do your best."','sub':'Take the heat off. She knows you love her.','impact':[+3,+3,+4,+2],
@@ -991,7 +761,7 @@ const MODES = {
     ],
     endEvidence:`
       <p><strong>What the Indian parenting + SEL evidence base shows:</strong></p>
-      <ul style="padding-left:20px;margin-top:6px">
+      <ul>
         <li><strong>Parent behaviour at home is a larger predictor of child SEL outcomes than any school programme</strong> (multiple Indian studies; Belfield 2015 global meta).</li>
         <li><strong>Repair after rupture</strong> is the single most modelled-and-replicated parental SEL behaviour. The child learns regulation by watching it, not by being lectured.</li>
         <li><strong>NEP 2020 explicitly invites parents into SEL</strong> through SMC mandates and parent-engagement guidance, but provides limited operational support. Most Indian parents do not know how to engage even when they want to.</li>
@@ -999,11 +769,17 @@ const MODES = {
         <li><strong>Adolescent distress around exam pressure</strong> requires both reduced pressure and reachable professional support. India\'s helplines (iCall: +91-9152987821; Vandrevala Foundation: 1860-2662-345; MANAS: 14416) are 24x7 and confidential.</li>
         <li><strong>The "trusted adult"</strong> remains the single most replicated protective factor for adolescent mental health, and at home, that adult is almost always a parent.</li>
       </ul>
-      <p style="margin-top:10px">Continue: <a href="/courses/sel/">SEL flagship course</a> · <a href="/DeepDives/sel-evaluation-india.html">SEL Evaluation in India</a> · <a href="/blog/knowing-what-you-want.html">Blog: Knowing What You Want</a></p>
+      <p>Continue: <a href="/courses/sel/">SEL flagship course</a> · <a href="/DeepDives/sel-evaluation-india.html">SEL Evaluation in India</a> · <a href="/blog/knowing-what-you-want.html">Blog: Knowing What You Want</a></p>
     `
   }
 };
 
+// tells the drawing who is being played, how far the year has gone and how the four outcomes stand; the rules never read it back
+function scene(n){
+  if(!window.GameArt) return;
+  const from = MODES[currentMode].startScores[0], mean = scores.reduce((a,b)=>a+b,0)/scores.length;
+  GameArt.set({ mode: currentMode, n: n, g: Math.max(0, Math.min(1, (mean - from) / 24 + (from ? .3 : .1))) });
+}
 let currentMode = null;
 let roundIdx = 0;
 let scores = [];
@@ -1032,6 +808,7 @@ function startMode(modeKey){
 function restartCurrent(){startMode(currentMode);}
 
 function renderRound(){
+  scene(roundIdx);
   const mode = MODES[currentMode];
   const r = mode.rounds[roundIdx];
   document.getElementById('roundBadge').textContent = `Round ${roundIdx+1} of ${mode.rounds.length}`;
@@ -1049,7 +826,7 @@ function renderRound(){
   renderScores();
 
   // Scenario
-  document.getElementById('scenarioIcon').textContent = r.icon;
+  
   document.getElementById('scenarioTitle').textContent = r.title;
   document.getElementById('scenarioContext').textContent = r.context;
 
@@ -1087,7 +864,7 @@ function handleChoice(idx){
   const c = r.choices[idx];
 
   // Disable all buttons
-  document.querySelectorAll('.btn-choice').forEach(b=>b.disabled=true);
+  document.querySelectorAll('.btn-choice').forEach((b,i)=>{ b.disabled=true; b.classList.toggle('picked', i===idx); });
 
   // Apply impact
   c.impact.forEach((delta, i) => {
@@ -1105,7 +882,7 @@ function handleChoice(idx){
   html += '</div>';
   html += `<div class="round-insight">${c.insight}</div>`;
   const isLast = roundIdx === mode.rounds.length - 1;
-  html += `<button class="btn-next" onclick="${isLast ? 'showEnd()' : 'nextRound()'}">${isLast ? 'See your year →' : 'Next round →'}</button>`;
+  html += `<div class="go"><button class="btn-next" onclick="${isLast ? 'showEnd()' : 'nextRound()'}">${isLast ? 'See your year →' : 'Next round →'}</button></div>`;
   rev.innerHTML = html;
 
   // Animate consequence cards
@@ -1114,10 +891,11 @@ function handleChoice(idx){
       setTimeout(() => c.classList.add('shown'), i * 100);
     });
     setTimeout(() => {
-      document.querySelector('.round-insight').classList.add('visible');
+      const seen = document.querySelector('.round-insight'); if(seen) seen.classList.add('visible');
     }, 500);
   }, 100);
 
+  scene(roundIdx);
   // Update scores
   renderScores();
 }
@@ -1167,7 +945,6 @@ function showEnd(){
 
 </script>
 
-<script src="../js/game-shell.js?v=9"></script>
 <!-- ImpactMojo Theme Toggle JS (canonical; replaces the old single-key impactmojo-theme reader) -->
 <script src="/js/theme.js"></script>
 <script src="/js/translate-sarvam.js" defer></script>

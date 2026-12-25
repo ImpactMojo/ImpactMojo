@@ -18,8 +18,10 @@ the other way round. So when a Studio stops asking for a plan, rerunning this
 takes its name out of the sentence about export on both Studio pages.
 
 The pictures in assets/images/landing/games/ are drawn by
-scripts/landing/sims/render.mjs from scenes.mjs, 2:1; a new game needs a scene
-there, named after its file.
+scripts/landing/sims/render.mjs, 2:1, from the scene each game shows
+(js/game-art-<scene>.js); a new game needs a line there and in SIM_FIT.
+The decision at the top of Games/index.html uses the numbers in
+Games/commons-crisis-game.html, and the build stops if they change there.
 """
 import hashlib
 import html
@@ -138,30 +140,51 @@ def page(path, name, title, desc, og, body, scripts=(), inline="", css=()):
 def simulations():
     disk = {p.stem for p in (ROOT / "Games").glob("*.html")} - {"index"}
     used = [k for _, l in T.SIM_GROUPS for k in l]
-    need(disk == set(T.SIMS) == set(used) and len(used) == len(disk),
-         "Games/ and the words disagree: %s" % sorted(disk ^ set(T.SIMS) | set(T.SIMS) ^ set(used)))
+    need(disk == set(T.SIMS) == set(used) == set(T.SIM_FIT) and len(used) == len(disk),
+         "Games/ and the words disagree: %s" % sorted(disk ^ set(T.SIMS) | set(T.SIMS) ^ set(used) | set(T.SIMS) ^ set(T.SIM_FIT)))
     need(len(disk) == COUNTS["game-simulations"], "counts.json game-simulations is not %d" % len(disk))
+    need(all(set(f[2].split()) <= {k for k, _ in T.SIM_SUBJECTS} for f in T.SIM_FIT.values()), "a game has an unknown subject")
+    rules = read("Games/commons-crisis-game.html")
+    for r in ("var TOTAL_ROUNDS = 12;", "var MAX_RESOURCE = 1000;", "var REGEN_RATE = 0.10;", "var MAX_EXTRACTION = 100;",
+              "MAX_EXTRACTION * (0.7 + Math.random() * 0.2)", "MAX_EXTRACTION * (0.4 + Math.random() * 0.1)",
+              "sustainablePerPerson * (0.7 + Math.random() * 0.3)", "var karthikBase = 30;"):
+        need(r in rules, "Commons Crisis no longer has %r, so the season on Games/index.html is out of date" % r)
 
-    def card(k):
+    def row(k):
         q, n = T.SIMS[k]
-        return ('<li><a href="/Games/%s.html">%s<b>%s</b><span>%s</span></a></li>'
-                % (k, picture("assets/images/landing/games/%s.webp" % k, "art"), e(q), e(n)))
-    out = ['<section class="hero"><h1>Simulations</h1>',
-           '<p class="lede">%s games that put you in charge and let you live with the result. Play one alone in a few '
-           'minutes, or put it on a projector and argue about it with a class.</p>' % Words(len(disk)),
-           '<p class="note">They are free and open without an account. For something shorter, the '
-           '<a href="/game-library.html">Game Library</a> has %d puzzles.</p></section>'
-           % (COUNTS["games"] - len(disk))]
+        length, mins, subj, two, room = T.SIM_FIT[k]
+        return ('<li data-k="%s" data-t="%d" data-s="%s" data-r="%s" data-2="%s" data-c="%s"><a href="/Games/%s.html"><b>%s</b><span>%s</span></a></li>'
+                % (k, mins, subj, e(length), e(two), e(room), k, e(q), e(n)))
+    lists = []
     for i, (name, keys) in enumerate(T.SIM_GROUPS):
-        tag, cls = ("ol", "gal four") if i == 0 else ("ul", "gal four" if len(keys) % 4 == 3 else "gal")
-        out.append('<h2>%s</h2>' % e(name))
-        if i == 0:
-            out.append('<p class="note">Everyone gains if all cooperate, and each player gains more by not cooperating. '
-                       'Play these in order: two players, then five, then nations, then a sea that can run out.</p>')
-        out.append('<%s class="%s">\n%s\n</%s>' % (tag, cls, "\n".join(card(k) for k in keys), tag))
+        tag = "ol" if i == 0 else "ul"
+        note = ('<p>Everyone gains if all cooperate, and each player gains more by not cooperating. '
+                'Play these in order: two players, then five, then nations, then a sea that can run out.</p>') if i == 0 else ""
+        lists.append('<section><h3>%s</h3>%s<%s>\n%s\n</%s></section>' % (e(name), note, tag, "\n".join(row(k) for k in keys), tag))
+    first = T.SIM_GROUPS[0][1][0]
+    q, n = T.SIMS[first]
+    length, mins, _, _, room = T.SIM_FIT[first]
+    opt = lambda l: "".join('<option value="%s">%s</option>' % o for o in l)
+    take = "".join('<button type="button" data-n="%d">%s</button>' % (v, t) for v, t in ((0, "None"), (30, "30 fish"), (60, "60 fish"), (100, "100 fish")))
+    body = f"""<section class="hero sea"><div class="sea-say"><h1>Simulations</h1>
+<p class="lede">{Words(len(disk))} games that put you in charge and let you live with the result. Play one alone in a few minutes, or put it on a projector and argue about it with a class.</p>
+<div class="turn" id="turn"><p class="ques" id="ques">Five families share one sea with 1,000 fish in it. The number left in the water grows by a tenth each season. How many does your family take?</p>
+<div class="takes" role="group" aria-labelledby="ques" hidden>{take}</div>
+<p class="told" id="told" role="status"></p>
+<p class="go"><a class="btn" href="/Games/commons-crisis-game.html">Play all twelve seasons</a><button type="button" class="next" id="later" hidden>See season twelve</button></p></div></div>
+<div class="sea-view" data-scene="commons"><noscript><img src="/assets/images/landing/games/commons-crisis-game.webp" width="960" height="480" alt="Five fishing boats with their nets in a shared sea."></noscript></div></section>
+<h2>Find one to play</h2>
+<form class="wish" id="wish" hidden><label>I have <select id="wt"><option value="">any amount of time</option><option value="10">about 10 minutes</option><option value="20">about 20 minutes</option></select></label> <label>to play <select id="ww"><option value="1">on my own</option><option value="2">with one other person</option><option value="c" selected>with a class and one screen</option></select></label> <label>and talk about <select id="ws"><option value="">anything</option>{opt(T.SIM_SUBJECTS)}</select></label></form>
+<div class="play-one"><div class="big-one" id="one"><a class="view" id="oneView" href="/Games/{first}.html" tabindex="-1" aria-hidden="true"><img id="oneImg" src="/assets/images/landing/games/{first}.webp" width="960" height="480" alt="" loading="lazy"></a>
+<div class="tell"><div><h3 id="oneName">{e(n)}</h3><p class="ques" id="oneQ">{e(q)}</p></div><div><p id="oneTip">{e(room)}</p><p class="note" id="oneLen">{e(length)}, about {mins} minutes. Free, without an account.</p>
+<p class="go"><a class="btn" id="oneGo" href="/Games/{first}.html">Play</a><button type="button" class="next" id="another" hidden>Show me another</button></p></div></div></div>
+<div class="all-of"><p class="cnt" id="fits" role="status"></p><div class="cols">
+{chr(10).join(lists)}</div></div></div>
+<p class="cont wide">For something shorter, the <a href="/game-library.html">Game Library</a> has {COUNTS["games"] - len(disk)} puzzles.</p>"""
     d = ("%s games you play in the browser, each built around one idea from economics or development practice. "
          "You make the choices and watch the consequences." % Words(len(disk)))
-    return page("Games/index.html", "Simulations", "Simulations | ImpactMojo", d, ("Simulations | ImpactMojo", d), "\n".join(out))
+    return page("Games/index.html", "Simulations", "Simulations | ImpactMojo", d, ("Simulations | ImpactMojo", d), body,
+                ("/js/game-art.js", "/js/game-art-commons.js", "/js/simulations.js"), css=("/css/game-art.css",))
 
 
 # ---------- game library ----------
