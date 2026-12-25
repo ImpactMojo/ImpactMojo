@@ -125,7 +125,7 @@ def shell_css():
 
 def clean(h):
     # Interactive blocks and scripts never reach paper.
-    h = re.sub(r"<script\b.*?</script>", "", h, flags=re.S | re.I)
+    h = re.sub(r"<script\b.*?</script[^>]*>", "", h, flags=re.S | re.I)
     h = re.sub(r"<button\b.*?</button>", "", h, flags=re.S | re.I)
     # Site-relative assets resolve against the live site when printed.
     h = re.sub(r'(src|href)="/(?!/)', r'\1="https://www.impactmojo.in/', h)
