@@ -207,6 +207,9 @@ def clean_title(t):
     t = re.sub(r"\s+[|–—-]\s+(?:ImpactMojo|Learning Loops)\b.*$", "", t, flags=re.I)
     t = re.sub(r"\s+\|\s+[^|]{1,40}$", "", t) if " | " in t else t
     t = re.sub(r":\s*Course Notes \(PDF\)$", "", t)
+    # The card prints the kind of page above the title already.
+    t = re.sub(r"\s+\((?:reading companion|interactive companion|case challenge|Deep Dive|Data Note"
+               r"|law guide|Pro Studio|workshop handout|The Long View|admin)\)$", "", t)
     return t.strip() or "ImpactMojo"
 
 
