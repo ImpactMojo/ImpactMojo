@@ -49,9 +49,9 @@ We collect very little data. We don't sell it. We don't use it for advertising. 
 
 We use:
 - **Theme preference cookies**: to remember if you chose dark mode
-- **Google Analytics**: to understand overall usage patterns (how many people visit, which pages are popular). This data is anonymous.
+- **Google Analytics**, only if you accept it: to understand overall usage patterns (how many people visit, which pages are popular). Its cookies hold a random identifier for your browser. It does not tell us your name.
 
-If you want to opt out of Google Analytics, install the [Google Analytics Opt-out Browser Add-on](https://tools.google.com/dlpage/gaoptout).
+Google Analytics is not loaded unless you press Accept on the cookie notice. To change your answer, use **Cookie settings** at the foot of the home page and most other pages. Changing to Decline deletes the Google Analytics cookies.
 
 ---
 
@@ -61,7 +61,7 @@ We use three external services:
 
 | Service | What it does | What data it sees |
 |---------|-------------|-------------------|
-| **Google Analytics** | Website usage analytics | Anonymous page visit data |
+| **Google Analytics** | Website usage analytics | Pages visited, device type and a random identifier, only if you accept |
 | **Formspree** | Processes contact form submissions | Your name, email, and message when you fill in a contact form |
 
 ---
