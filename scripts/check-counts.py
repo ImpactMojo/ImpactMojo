@@ -496,6 +496,15 @@ def cross_line_tile_hits(prev, line, nxt, counts):
                            int(m.group(2)), expected)
 
 
+HOME_TILES = {
+    "Flagship courses": "flagship-courses", "101 Series": "foundational-courses",
+    "Practice Packs": "practice-packs", "Free Studio": "labs", "Pro Studio": "premium-tools",
+    "Law guides": "law-guides", "Simulations": "game-simulations", "Data Room": "data-explorers",
+    "By the numbers": "by-the-numbers", "Dataverse": "dataverse",
+    "Reading companions": "reading-companions", "Deep Dives": "deep-dives",
+}
+
+
 def main(argv):
     fix = "--fix" in argv
     wiki_dir = None
@@ -565,6 +574,17 @@ def main(argv):
                     )
         if fix and changed:
             path.write_text("".join(lines), encoding="utf-8")
+
+    # The homepage tiles put the label first (<span class="h-name">Pro Studio
+    # </span><span class="h-num">9</span>), which the patterns above do not read.
+    # They still said 11 Pro Studio tools after two became free.
+    if not wiki_dir:
+        home = (ROOT / "index.html").read_text(encoding="utf-8")
+        tiles = dict(re.findall(r'class="h-name">([^<]+)</span><span class="h-num">(\d+)<', home))
+        for name, key in HOME_TILES.items():
+            if tiles.pop(name, None) != str(counts[key]):
+                failures.append(f"index.html: the {name} tile should say {counts[key]} ({key})")
+        failures += [f"index.html: the {name} tile is not in HOME_TILES" for name in tiles]
 
     if fix:
         print(f"--fix rewrote {fixed} drifted number(s) across {scanned} files. "

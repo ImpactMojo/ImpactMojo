@@ -182,7 +182,7 @@ COLORS = ["cyan", "green", "amber", "indigo", "red"]
 GROUP_LEAD = {
     "Learn": "Courses and practice, from a short primer to a multi-module course.",
     "Tools": "Browser tools for the work itself: plans, frameworks, analyses, documents.",
-    "Data": "Official Indian data, explored in the browser and listed by source.",
+    "Data": "Charts to explore, figures to quote, and a guide to datasets, papers and tools.",
     "Read": "Companions to books, curated readings and printable notes.",
     "Membership": "What is paid, what is free, and everything on the site in one list.",
 }

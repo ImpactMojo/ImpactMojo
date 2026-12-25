@@ -229,9 +229,9 @@
       ['/law-guides/', 'Law guides', 'Indian laws for the social sector'],
       ['/libraries.html', 'Libraries', 'Every collection in one place']]],
     ['Data', [
-      ['/explorers.html', 'Data Room', 'Explorers built on official data'],
+      ['/explorers.html', 'Data Room', 'Charts you can explore and quote'],
       ['/by-the-numbers/', 'By the numbers', 'One figure at a time, with the working'],
-      ['/dataverse.html', 'Dataverse', 'Data sources, listed and described'],
+      ['/dataverse.html', 'Dataverse', 'Datasets, papers and tools from around the world'],
       ['/field-radio.html', 'Field Radio', 'Short audio notes on development practice'],
       ['/field-talkies.html', 'Field Talkies', 'Video explainers on the hard parts of practice'],
       ['/live-projects.html', 'Related projects', 'Our data sites and reading libraries']]],
