@@ -38,7 +38,12 @@ TASKS = [
     ("Write to a funder", "fundraising-basics"), ("Handle personal data lawfully", "data-protection-dpdp"),
     ("Protect people from harm by staff", "safeguarding-psea"), ("Read a government budget", "public-finance-budgeting"),
 ]
-KINDS = [("quiz", "With self-check drills"), ("charts", "With interactive charts"), ("glossary", "With a glossary")]
+KINDS = [("charts", "With charts"), ("exercise", "With an exercise to do"), ("glossary", "With a glossary")]
+# Read from the slides themselves. The marks kept in data/decks.json until December
+# 2026 gave charts to 11 courses and drills to 15 that had none.
+HEADING = re.compile(r'class="(?:section-label|slide-title[^"]*|section-title[^"]*)"[^>]*>([^<]*)<')
+MARKS = {"exercise": re.compile(r"^exercise|worked exercise|self-check|test yourself|\bdrill$", re.I),
+         "glossary": re.compile(r"glossary|key terms|terms used", re.I)}
 PIC = "/assets/images/landing/slide-mel-basics-28.webp"
 
 
@@ -58,11 +63,14 @@ def build(head):
         return re.sub(r"\s*101$", "", d["title"])
 
     def item(s):
-        d, f = decks[s], decks[s]["features"]
+        d, deck = decks[s], read(decks[s]["url"][1:])
+        heads = [text(h).strip() for h in HEADING.findall(deck)]
+        found = {k: any(r.search(h) for h in heads) for k, r in MARKS.items()}
+        found["charts"] = "<canvas" in deck
         also = "".join('<a href="/101-courses/%s/%s.html" aria-label="%s: %s">%s</a>' % (folder, s, label, esc(name(d)), label)
                        for folder, label in (("poster", "Outline"), ("practice", "Practice"))
                        if (ROOT / "101-courses" / folder / (s + ".html")).exists())
-        has = " ".join(k for k, on in (("quiz", f["quiz"]), ("charts", f["interactiveCharts"]), ("glossary", f["glossary"])) if on)
+        has = " ".join(k for k, _ in KINDS if found[k])
         return ('<li class="deck"%s><a href="%s"><b>%s</b><span>%s</span></a>%s</li>\n'
                 % (' data-has="%s"' % has if has else "", d["url"], esc(name(d)), esc(d["desc"]),
                    '<div class="also">%s</div>' % also if also else ""))

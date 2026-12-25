@@ -89,7 +89,7 @@ def hours():
     """The range of hours the course pages give for themselves."""
     found = []
     for k, _ in COURSES:
-        p = ROOT / "courses" / k / "index.html"
+        p = ROOT / "courses" / k / ("powerbi.html" if k == "powerBI" else "index.html")
         m = p.exists() and re.search(r"About (\d+) hours", re.sub(r"<[^>]+>", "", p.read_text()))
         if m:
             found.append(int(m[1]))
