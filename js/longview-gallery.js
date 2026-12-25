@@ -172,7 +172,7 @@
     var pic = $('#' + id), kin = $$('.pic').filter(function (p) { return !p.hidden || p.id === id; }), i = kin.indexOf(pic);
     $('.v-title', box).textContent = c.title; $('.v-room', box).textContent = $('h2', pic.closest('.room')).textContent;
     $('.v-cannot', box).textContent = c.cannot; $('.v-source', box).textContent = c.source;
-    var ul = $('.v-links', box), seen = {}; ul.textContent = ''; c.links.forEach(function (l) { if (!/^(https?:\/\/|\/|#)/.test(l.u || '') || seen[l.u]) return; seen[l.u] = 1; var li = document.createElement('li'), a = document.createElement('a'); a.href = l.u; a.target = '_blank'; a.rel = 'noopener'; a.textContent = l.t; li.appendChild(a); ul.appendChild(li); });
+    var ul = $('.v-links', box), seen = {}; ul.textContent = ''; c.links.forEach(function (l) { if (!/^(https:\/\/|\/)/.test(l.u || '') || seen[l.u]) return; seen[l.u] = 1; var li = document.createElement('li'), a = document.createElement('a'); a.href = l.u.indexOf('https://') === 0 ? 'https://' + l.u.slice(8) : '/' + l.u.replace(/^\/+/, ''); a.target = '_blank'; a.rel = 'noopener'; a.textContent = l.t; li.appendChild(a); ul.appendChild(li); });
     $('.v-table', box).open = false; $('.v-rows', box).textContent = '';
     var fs = $('.v-files', box); fs.textContent = ''; c.files.forEach(function (f) { var a = document.createElement('a'); a.href = '/data/longview/' + encodeURIComponent(f) + '.json'; a.download = ''; a.textContent = f + '.json'; fs.appendChild(a); });
     var bA = $('.v-before', box), bB = $('.v-after', box), pA = kin[i - 1], pB = kin[i + 1];

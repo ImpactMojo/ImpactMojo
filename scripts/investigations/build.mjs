@@ -15,7 +15,7 @@ const put=(p,s)=>{let old='';try{old=fs.readFileSync(R+p,'utf8')}catch{}
 const cases=[...c1,...c2], CONTACT='/contact.html?topic=DataDive';
 const orig=s=>{try{return fs.readFileSync(R+`DataNotes/${s}.html`,'utf8')}catch{return ''}};
 const day=d=>{const [y,m,x]=d.split('-');return `${+x} ${['January','February','March','April','May','June','July','August','September','October','November','December'][m-1]} ${y}`};
-const text=s=>String(s).replace(/<[^>]*>/g,'').replace(/[<>]/g,'');
+const text=s=>String(s).split('<').map((x,i)=>i?x.slice(x.indexOf('>')+1):x).join('');
 function clip(s){ if(s.length<=160) return s; const m=s.match(/[^.]+\.(?=\s|$)/g)||[]; let o=''; for(const x of m){ if((o+x).length>165) break; o+=x;} return (o||s.slice(0,157).replace(/\s\S*$/,'')+'…').trim(); }
 function head(o){
   const u=`https://www.impactmojo.in/datanotes/${o.path}`, img=o.img||(orig('index').match(/og:image" content="([^"]+)/)||[])[1]||'https://www.impactmojo.in/assets/images/ImpactMojo%20Logo.png', t=esc(o.title+' | ImpactMojo'), d=esc(o.desc);
