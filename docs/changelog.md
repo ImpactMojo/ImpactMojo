@@ -24,7 +24,7 @@ What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](h
 
 ### Fixed
 
-- **Crosswords in the Game Library** (#1521): typing moved to the wrong square in some puzzles.
+- **Crosswords in the Game Library** (#1521): typing stopped at any square another word had already filled. All nine crosswords can now be finished from the keyboard.
 - **Site search and tool counts** (#1522): search described several section pages as they were months ago, and the number of Studio tools differed from page to page.
 
 ## v10.453.0 - December 26, 2026 (Counts, repeated entries and the CSR card corrected)
