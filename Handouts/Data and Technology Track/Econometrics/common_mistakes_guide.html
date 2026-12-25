@@ -149,6 +149,7 @@
         }
         
         .code-example {
+            white-space: pre-wrap;
             background: #2c3e50;
             color: white;
             padding: 12px;
@@ -634,13 +635,14 @@ body { padding-top: 56px; }
                     <div class="interpretation-grid">
                         <div class="interpretation-card wrong">
                             <h5><svg class="hi-emoji" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Wrong</h5>
-                            <p>"The regression shows that education <em>causes</em> a 7.8% increase in income."</p>
+                            <p>"The regression shows that a year of education <em>causes</em> a 5.7% increase in wages."</p>
                             <p><em>Problem: Ignores ability bias, family background, and selection.</em></p>
                         </div>
                         
                         <div class="interpretation-card right">
                             <h5><svg class="hi-emoji" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 12 10 17 19 8"/><circle cx="12" cy="12" r="10"/></svg> Right</h5>
-                            <p>"Education is <em>associated</em> with 7.8% higher income. If we could eliminate ability bias and other confounders, this might represent a causal effect."</p>
+                            <p>"Among regular wage workers in India in 2018-19, one more year of education goes with a wage about 5.7% higher (coefficient 0.055, N = 38,996). The survey does not measure ability or family background, so this is not an estimate of what a year of schooling would do."</p>
+<p><em>Figures: <a href="https://docs.iza.org/dp15002.pdf" rel="noopener noreferrer" target="_blank">Chen, Kanjilal-Bhaduri and Pastore, IZA Discussion Paper 15002 (January 2022), Table 2</a>.</em></p>
                         </div>
                     </div>
                     
@@ -690,7 +692,7 @@ body { padding-top: 56px; }
                         </tbody>
                     </table></div>
                     
-                    <div class="code-example">
+                    <div class="code-example" tabindex="0" role="region" aria-label="Code example, scrolls sideways">
 * Stata: Converting log coefficients correctly
 display "Percentage change: " (exp(0.08) - 1)*100  // 8.33%
 display "For binary variable: " (exp(0.5) - 1)*100  // 64.9%
@@ -825,7 +827,7 @@ display "For binary variable: " (exp(0.5) - 1)*100  // 64.9%
                         </ul>
                     </div>
                     
-                    <div class="code-example">
+                    <div class="code-example" tabindex="0" role="region" aria-label="Code example, scrolls sideways">
 * Stata: Multiple testing correction
 reg outcome treat1 treat2 treat3 controls
 test treat1 treat2 treat3, mtest(bonferroni)
@@ -873,7 +875,7 @@ p.adjust(p_values, method = "bonferroni")
                         </label></div>
                     </div>
                     
-                    <div class="code-example">
+                    <div class="code-example" tabindex="0" role="region" aria-label="Code example, scrolls sideways">
 * Stata: Comprehensive diagnostics
 reg y x controls
 predict resid, residuals
@@ -1030,11 +1032,13 @@ outlierTest(model)   # Outliers
                         </label></div>
                     </div>
                     
-                    <div class="code-example">
+                    <div class="code-example" tabindex="0" role="region" aria-label="Code example, scrolls sideways">
 * Stata: Event study for pre-trends testing
-gen rel_time = year - first_treat_year
-reg outcome i.rel_time##i.treated i.year i.district
-test 1.rel_time#1.treated 2.rel_time#1.treated // Test pre-trends
+* Shift event time by 10, because Stata factor variables cannot be negative
+gen rel_shift = year - first_treat_year + 10
+replace rel_shift = 9 if missing(first_treat_year)   // never treated
+reghdfe outcome ib9.rel_shift, absorb(district year) vce(cluster district)
+test 7.rel_shift 8.rel_shift   // pre-trends: 3 and 2 years before
 
 # R: Event study
 library(fixest)
@@ -1065,7 +1069,7 @@ iplot(model)
                     <div class="solution-box">
                         <h5>RDD best practices</h5>
                         <ul>
-                            <li>Use optimal bandwidth selection (Imbens-Kalyanaraman)</li>
+                            <li>Use a data-driven bandwidth (the MSE-optimal default in rdrobust)</li>
                             <li>Show results for multiple bandwidths</li>
                             <li>Test for manipulation around cutoff (McCrary test)</li>
                             <li>Check covariate balance at cutoff</li>
@@ -1073,17 +1077,20 @@ iplot(model)
                         </ul>
                     </div>
                     
-                    <div class="code-example">
+                    <div class="code-example" tabindex="0" role="region" aria-label="Code example, scrolls sideways">
 * Stata: Proper RDD analysis
 rdrobust outcome running_var, c(cutoff)
-rdrobust outcome running_var, c(cutoff) h(5 10 15)  // Multiple bandwidths
-rddensity running_var, c(cutoff)  // McCrary test
+foreach bw in 5 10 15 {
+    rdrobust outcome running_var, c(cutoff) h(`bw')   // one bandwidth at a time
+}
+rddensity running_var, c(cutoff)  // Cattaneo-Jansson-Ma density test, same purpose as McCrary
 
 # R: Proper RDD analysis
 library(rdrobust)
 rdrobust(outcome, running_var, c = cutoff)
 rdplot(outcome, running_var, c = cutoff)
-rddensity(running_var, c = cutoff)
+library(rddensity)
+summary(rddensity(running_var, c = cutoff))
                     </div>
                 </div>
             </div>
@@ -1113,7 +1120,7 @@ rddensity(running_var, c = cutoff)
                         </ul>
                     </div>
                     
-                    <div class="code-example">
+                    <div class="code-example" tabindex="0" role="region" aria-label="Code example, scrolls sideways">
 * Stata: Professional table output
 eststo clear
 reg outcome treatment controls
@@ -1176,13 +1183,13 @@ stargazer(model1, model2,
             <h5><svg class="hi-emoji" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> Final advice: The credibility checklist</h5>
             <p>Before submitting any econometric analysis, ask yourself:</p>
             <ul>
-                <li><strong>Would I bet my career on this identification strategy?</strong></li>
+                <li><strong>What would have to be true for this estimate to be wrong?</strong></li>
                 <li><strong>Have I been honest about what I can and cannot conclude?</strong></li>
                 <li><strong>Would my results survive peer review by a skeptical economist?</strong></li>
                 <li><strong>Are my results robust to reasonable alternative specifications?</strong></li>
                 <li><strong>Do my results make economic sense?</strong></li>
             </ul>
-            <p>If you can't answer "yes" to all these questions, keep working on your analysis.</p>
+            <p>If any answer troubles you, keep working on your analysis.</p>
         </div>
         
         <div class="print-note">

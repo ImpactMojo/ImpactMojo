@@ -284,6 +284,8 @@
         }
         
         .code-block {
+            white-space: pre;
+            overflow-x: auto;
             background: #f8f9fa;
             border: 1px solid #e9ecef;
             border-radius: 5px;
@@ -677,7 +679,7 @@ body { padding-top: 56px; }
                 
                 <p><strong>Average Treatment Effect (ATE):</strong> δ = E[Y₁ᵢ - Y₀ᵢ] = E[Y₁ᵢ] - E[Y₀ᵢ]</p>
                 
-                <p><strong>Naive Comparison:</strong> E[Y|T=1] - E[Y|T=0] = ATE + Selection Bias</p>
+                <p><strong>Naive Comparison:</strong> E[Y|T=1] - E[Y|T=0] = ATT + Selection Bias, where ATT is the average effect on the treated</p>
             </div>
         </div>
         
@@ -892,29 +894,28 @@ body { padding-top: 56px; }
             <div class="interpretation-box">
                 <h4><svg class="hi-emoji" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4c4-2 8-2 10 1c2-3 6-3 10-1v15c-4-2-8-2-10 1c-2-3-6-3-10-1z"/><path d="M12 5v15"/></svg> From coefficients to causal claims</h4>
                 
-                <p><strong>Example Regression Output:</strong></p>
-                
-                <div class="code-block">
-Dependent Variable: Log Monthly Income (Rs.)
+                <p><strong>A published regression: regular wage workers in India, PLFS 2018-19</strong></p>
+<div class="code-block" tabindex="0" role="region" aria-label="Regression output, scrolls sideways">
+Dependent variable: log of monthly wage
 
-Variables:                Coefficient    Std Error    p-value
-Education (years)           0.078         0.012       < 0.001
-Age                        0.045         0.008       < 0.001  
-Age²                      -0.0004        0.0001      < 0.001
-Female                    -0.234         0.045       < 0.001
-Rural                     -0.156         0.038       < 0.001
-Experience (years)         0.032         0.009       < 0.001
+Variable                              Coefficient    Std error
+Years of education                       0.055         0.001
+Rural                                   -0.190         0.012
+Female (never married)                  -0.285         0.016
+Public sector (against private)          0.410         0.007
+Household size                          -0.014         0.001
 
-N = 8,543    R² = 0.42    F-statistic = 524.3
-                </div>
-                
-                <p><strong>Interpretation:</strong></p>
-                <ul>
-                    <li><strong>Education coefficient (0.078):</strong> One additional year of education is associated with a 7.8% increase in income, holding other variables constant</li>
-                    <li><strong>Causal interpretation:</strong> IF all confounders are controlled, this represents the causal effect of education</li>
-                    <li><strong>Magnitude:</strong> Moving from 8 to 12 years of education (4 years) predicts about 37% higher income: exp(4 × 0.078) - 1</li>
-                    <li><strong>Significance:</strong> Result is statistically significant, but is it economically meaningful?</li>
-                </ul>
+N = 38,996    Adjusted R² = 0.421    All p < 0.01
+</div>
+<p><em>Source: <a href="https://docs.iza.org/dp15002.pdf" rel="noopener noreferrer" target="_blank">Chen, Kanjilal-Bhaduri and Pastore, IZA Discussion Paper 15002 (January 2022), Table 2</a>. The model also controls for age, marital status, religion, social group and household type. The years of education figure comes from a version that enters schooling as a number of years. The other rows come from the version that enters it as levels. The gender row compares never-married women with never-married men, because the model has separate terms for married women.</em></p>
+<p><strong>Interpretation:</strong></p>
+<ul>
+<li><strong>Education (0.055):</strong> one more year of education goes with a wage about 5.7% higher, holding the other variables constant: exp(0.055) - 1</li>
+<li><strong>Magnitude:</strong> four more years, from 8 to 12, go with a wage about 25% higher: exp(4 × 0.055) - 1</li>
+<li><strong>Gender (-0.285):</strong> exp(-0.285) - 1 is about -25%. Reading the coefficient as "28.5% less" overstates the gap.</li>
+<li><strong>Causal reading:</strong> this would be the effect of education only if every confounder were controlled. The survey has no measure of ability or of parents’ schooling, so it is not.</li>
+<li><strong>Significance:</strong> with 38,996 workers almost everything is statistically significant. Ask how large each figure is.</li>
+</ul>
             </div>
             
             <div class="warning-box">
@@ -987,7 +988,7 @@ N = 8,543    R² = 0.42    F-statistic = 524.3
                             <td><strong>Regression Discontinuity</strong></td>
                             <td>Arbitrary assignment thresholds</td>
                             <td>No manipulation of running variable</td>
-                            <td>Scholarship eligibility based on test scores</td>
+                            <td>Close elections: parties that just won against parties that just lost</td>
                         </tr>
                         <tr>
                             <td><strong>Fixed Effects</strong></td>

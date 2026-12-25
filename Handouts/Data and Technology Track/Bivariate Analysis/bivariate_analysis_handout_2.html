@@ -222,6 +222,7 @@
         }
         
         .code-block {
+            white-space: pre-wrap;
             background: #2c3e50;
             color: #ecf0f1;
             padding: 15px;
@@ -545,26 +546,20 @@ body { padding-top: 56px; }
             <div class="survey-story">
                 <h4><svg class="hi-emoji" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> The sampling design matters: NFHS clustering effects</h4>
                 
-                <p><strong>The Problem:</strong> Analyzing child immunization rates by state using NFHS-style survey data (illustrative)</p>
-                
-                <p><strong>Naive Approach:</strong></p>
-                <ul>
-                    <li>Treat all 230,000 children as independent observations</li>
-                    <li>Standard t-test for state comparisons</li>
-                    <li>Result: Nearly all state differences "highly significant" (p < 0.001)</li>
-                </ul>
-                
-                <p><strong>Survey-Aware Approach:</strong></p>
-                <ul>
-                    <li>Account for two-stage clustering (PSU → household → child)</li>
-                    <li>Apply sampling weights for population representation</li>
-                    <li>Calculate design-based standard errors</li>
-                    <li>Result: Much larger confidence intervals, fewer "significant" differences</li>
-                </ul>
-                
-                <p><strong>The Impact:</strong> Design-corrected standard errors are larger, often by a wide margin. What seemed like strong evidence became much more uncertain.</p>
-                
-                <p><em>Ignoring survey design doesn't just affect statistical precision - it can lead to completely wrong policy conclusions.</em></p>
+                <p><strong>The question:</strong> how precisely does NFHS-5 (2019-21) measure child stunting in India? The survey measured the height of 206,407 children under five, and 35.5% of them were stunted.</p>
+<p><strong>If every child had been drawn independently:</strong></p>
+<ul>
+<li>The standard error would be √(0.355 × 0.645 ÷ 206,407), or 0.11 percentage points</li>
+<li>The sample would carry the information of 206,407 separate draws</li>
+</ul>
+<p><strong>With the survey design taken into account:</strong></p>
+<ul>
+<li>Fieldwork covered 30,198 clusters (villages and urban blocks), with about 7 measured children in each. Children in one cluster share a health worker, a water source and a local economy.</li>
+<li>The published standard error is 0.2 percentage points, and the published design factor (DEFT) is 1.538</li>
+<li>The design effect is 1.538² = 2.37, so the sample carries the information of about 87,000 independent children</li>
+</ul>
+<p><strong>What it changes:</strong> the estimate stays at 35.5%, and its confidence interval is one and a half times as wide. For all India this hardly matters. For a single district, or a small group within a state, it often decides whether a difference can be claimed.</p>
+<p><em>Source: NFHS-5 India report, Appendix on estimates of sampling errors (IIPS and ICF, 2021).</em></p>
             </div>
             
             <h3>Understanding design effects</h3>
@@ -575,7 +570,7 @@ body { padding-top: 56px; }
                     <li><strong>DEFF = 1:</strong> Survey design is as efficient as simple random sampling</li>
                     <li><strong>DEFF > 1:</strong> Survey design reduces precision (most common)</li>
                     <li><strong>DEFF < 1:</strong> Survey design improves precision (rare, due to stratification)</li>
-                    <li><strong>Typical values:</strong> 1.5-3.0 for household surveys, higher for rare outcomes</li>
+                    <li><strong>Typical values:</strong> 1.5-3.0 for household surveys, and higher where clusters are large or very alike</li>
                 </ul>
             </div>
             
@@ -584,7 +579,7 @@ body { padding-top: 56px; }
                     <h5><svg class="hi-emoji" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> Clustering effects</h5>
                     <p><strong>Cause:</strong> Observations within clusters are more similar than random</p>
                     <p><strong>Impact:</strong> Reduces effective sample size, inflates standard errors</p>
-                    <p><strong>Solution:</strong> Design-based standard errors, finite population correction</p>
+                    <p><strong>Solution:</strong> Design-based (cluster-robust) standard errors, or a multilevel model</p>
                 </div>
                 
                 <div class="method-card">
@@ -612,100 +607,61 @@ body { padding-top: 56px; }
             <div class="exercise-box">
                 <h4><svg class="hi-emoji" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="20" x2="6" y2="14"/><line x1="12" y1="20" x2="12" y2="6"/><line x1="18" y1="20" x2="18" y2="10"/></svg> Problem set: Survey design impact assessment (15 minutes)</h4>
                 
-                <p><strong>Scenario:</strong> Comparing child stunting rates between urban and rural areas using NFHS-style survey data (illustrative figures, not NFHS-5 estimates)</p>
-                
-                <div class="code-block">
-Sample Data: Child Stunting Analysis
-• Total children (12-59 months): 185,000
-• Urban sample: 65,000 children, 35% stunted
-• Rural sample: 120,000 children, 42% stunted
-• Design: 2-stage clustering, 707 PSUs
-• Average cluster size: 261 children
-• Intracluster correlation (ICC): 0.15 for stunting
-                </div>
-                
-                <h5>Problem 1: Naive vs. design-based analysis (8 minutes)</h5>
-                
-                <p><strong>Calculate both approaches:</strong></p>
-                
-                <div class="im-tscroll" role="region" aria-label="Table, scrolls sideways" tabindex="0"><table>
-                    <tr>
-                        <th>Approach</th>
-                        <th>Urban % (SE)</th>
-                        <th>Rural % (SE)</th>
-                        <th>Difference (SE)</th>
-                        <th>95% CI</th>
-                        <th>p-value</th>
-                    </tr>
-                    <tr>
-                        <td><strong>Naive (ignore design)</strong></td>
-                        <td>35% (±____)</td>
-                        <td>42% (±____)</td>
-                        <td>7% (±____)</td>
-                        <td>_____ to _____</td>
-                        <td>_____</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Design-based</strong></td>
-                        <td>35% (±____)</td>
-                        <td>42% (±____)</td>
-                        <td>7% (±____)</td>
-                        <td>_____ to _____</td>
-                        <td>_____</td>
-                    </tr>
-                </table></div>
-                
-                <div class="code-block">
-# Standard error calculations:
+                <p><strong>Scenario:</strong> comparing child stunting in urban and rural India with the published figures of NFHS-5.</p>
+<div class="code-block">
+NFHS-5 (2019-21), children under five, stunted
+• Urban: 30.1% of 41,434 children, design factor (DEFT) 1.607
+• Rural: 37.3% of 164,973 children, design factor (DEFT) 1.534
+• DEFT is the square root of the design effect (DEFF)
+• About 30,198 clusters, so about 7 measured children per cluster
+</div>
+<h5>Problem 1: Naive and design-based analysis (8 minutes)</h5>
+<p><strong>Calculate both:</strong></p>
+<div class="im-tscroll" role="region" aria-label="Table, scrolls sideways" tabindex="0"><table>
+<tr><th scope="col">Approach</th><th scope="col">Urban % (SE)</th><th scope="col">Rural % (SE)</th><th scope="col">Difference (SE)</th><th scope="col">95% CI</th><th scope="col">z</th></tr>
+<tr><td><strong>Naive (ignores the design)</strong></td><td>30.1 (____)</td><td>37.3 (____)</td><td>7.2 (____)</td><td>_____ to _____</td><td>_____</td></tr>
+<tr><td><strong>Design-based</strong></td><td>30.1 (____)</td><td>37.3 (____)</td><td>7.2 (____)</td><td>_____ to _____</td><td>_____</td></tr>
+</table></div>
+<div class="code-block">
+# Naive SE of a proportion = sqrt(p*(1-p)/n)
+# Design-based SE          = naive SE × DEFT
+# DEFF                     = DEFT²
+# DEFF is about 1 + (children per cluster - 1) × ICC
 
-# Naive SE for proportion = sqrt(p*(1-p)/n)
-# Design-based SE ≈ Naive SE × sqrt(DEFF)
-# DEFF ≈ 1 + (cluster_size - 1) × ICC
-# DEFF = 1 + (261 - 1) × 0.15 = 40
-
-# For difference in proportions:
+# For a difference between two groups:
 # SE_diff = sqrt(SE_urban² + SE_rural²)
-                </div>
-                
-                <p><strong>Interpretation Questions:</strong></p>
-                <ul>
-                    <li>How much larger are the design-based standard errors?</li>
-                    <li>Does the urban-rural difference remain statistically significant?</li>
-                    <li>What is the design effect (DEFF) for this analysis?</li>
-                    <li>How would this affect sample size planning for future surveys?</li>
-                </ul>
-                
-                <h5>Problem 2: Subgroup analysis planning (7 minutes)</h5>
-                
-                <p><strong>Research Question:</strong> How does the urban-rural stunting gap vary by wealth quintile?</p>
-                
-                <div class="im-tscroll" role="region" aria-label="Table, scrolls sideways" tabindex="0"><table>
-                    <tr>
-                        <th>Wealth Quintile</th>
-                        <th>Effective Sample Size</th>
-                        <th>Expected SE (%)</th>
-                        <th>Minimum Detectable Difference</th>
-                    </tr>
-                    <tr>
-                        <td>Poorest (Q1)</td>
-                        <td>_____ (37,000 ÷ DEFF)</td>
-                        <td>_____</td>
-                        <td>_____ % points</td>
-                    </tr>
-                    <tr>
-                        <td>Richest (Q5)</td>
-                        <td>_____ (37,000 ÷ DEFF)</td>
-                        <td>_____</td>
-                        <td>_____ % points</td>
-                    </tr>
-                </table></div>
-                
-                <p><strong>Design Questions:</strong></p>
-                <ul>
-                    <li>Which quintiles have adequate power for detecting 5% point differences?</li>
-                    <li>How would you adjust for multiple comparisons across 5 quintiles?</li>
-                    <li>What alternative analysis strategies would you consider?</li>
-                </ul>
+</div>
+<p><strong>Questions:</strong></p>
+<ul>
+<li>How much larger are the design-based standard errors?</li>
+<li>Does the urban-rural difference remain statistically significant?</li>
+<li>What intracluster correlation (ICC) does a design effect of 2.37 imply, with 6.8 children per cluster?</li>
+<li>A new survey wants the precision of 1,000 independent children. How many should it measure under this design?</li>
+</ul>
+<h5>Answers</h5>
+<p><strong>Standard errors.</strong> Naive: urban 0.23, rural 0.12, difference 0.26 points, 95% CI 6.7 to 7.7, z = 28. Design-based: urban 0.36, rural 0.18, difference 0.41 points, 95% CI 6.4 to 8.0, z = 18.</p>
+<p><strong>Reading them.</strong> The design-based errors are 1.5 to 1.6 times larger. The gap stays far beyond chance under both, because the sample is very large.</p>
+<p><strong>ICC.</strong> (2.37 − 1) ÷ (6.8 − 1) = 0.24. The published design effect also includes the effect of the sampling weights, so the true clustering is a little lower.</p>
+<p><strong>Sample size.</strong> 1,000 × 2.37, or about 2,370 children.</p>
+<h5>Problem 2: Subgroup analysis planning (7 minutes)</h5>
+<p><strong>Research question:</strong> how small a gap could NFHS-5 detect between two equal halves of one wealth quintile?</p>
+<div class="im-tscroll" role="region" aria-label="Table, scrolls sideways" tabindex="0"><table>
+<tr><th scope="col">Wealth quintile</th><th scope="col">Children measured</th><th scope="col">Stunted</th><th scope="col">Effective sample</th><th scope="col">Minimum detectable difference</th></tr>
+<tr><td>Poorest</td><td>55,721</td><td>46.1%</td><td>_____ (÷ 2.37)</td><td>_____ points</td></tr>
+<tr><td>Richest</td><td>27,241</td><td>22.9%</td><td>_____ (÷ 2.37)</td><td>_____ points</td></tr>
+</table></div>
+<p>Use 2.8 × SE of the difference, which gives 80% power at the 5% level.</p>
+<p><strong>Design questions:</strong></p>
+<ul>
+<li>Which quintile could show a gap of 5 points? Which could show a gap of 1 point?</li>
+<li>How would you allow for testing all five quintiles?</li>
+<li>The urban share is small in the poorest quintile and large in the richest. What does that do to an urban-rural comparison inside each one?</li>
+</ul>
+<h5>Answers</h5>
+<p><strong>Poorest.</strong> Effective sample about 23,500, so 11,750 in each half. SE of the difference = √(2 × 0.461 × 0.539 ÷ 11,750) = 0.65 points, and the minimum detectable difference is 1.8 points.</p>
+<p><strong>Richest.</strong> Effective sample about 11,500, so 5,750 in each half. SE = 0.78 points, minimum detectable difference 2.2 points.</p>
+<p><strong>So</strong> both can show 5 points and neither can show 1 point. For five tests, Bonferroni sets α at 0.01, which raises the multiplier from 2.8 to 3.4. Unequal halves lower the power further, because the smaller group sets the standard error.</p>
+<p><em>Source: NFHS-5 India report (IIPS and ICF, 2021) and DHS Program STATcompiler.</em></p>
             </div>
         </div>
         
@@ -772,92 +728,38 @@ Sample Data: Child Stunting Analysis
             <div class="exercise-box">
                 <h4><svg class="hi-emoji" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 1 1-5.7 5.7L3 18l3 3 6-6a4 4 0 0 0 5.7-5.7l-3 3-3-3z"/></svg> Problem set: Robust analysis methods (15 minutes)</h4>
                 
-                <p><strong>Dataset:</strong> Household expenditure data with known distributional challenges</p>
-                
-                <div class="code-block">
-Household Monthly Expenditure by Education Level:
-• No Education: n=2,500, median=₹8,500, mean=₹12,400, SD=₹18,200
-• Primary: n=1,800, median=₹11,200, mean=₹15,800, SD=₹22,100  
-• Secondary: n=2,200, median=₹15,600, mean=₹21,300, SD=₹28,900
-• Higher: n=1,500, median=₹28,400, mean=₹42,600, SD=₹45,300
-
-Distribution characteristics:
-• Highly right-skewed (many poor households, few very rich)
-• Increasing variance with education level
-• 5% extreme outliers (>3 SD from group mean)
-                </div>
-                
-                <h5>Problem 1: Assumption checking (5 minutes)</h5>
-                
-                <p><strong>Identify violations:</strong></p>
-                <div class="im-tscroll" role="region" aria-label="Table, scrolls sideways" tabindex="0"><table>
-                    <tr>
-                        <th>Assumption</th>
-                        <th>Evidence</th>
-                        <th>Violated?</th>
-                        <th>Severity</th>
-                    </tr>
-                    <tr>
-                        <td>Normality</td>
-                        <td>Mean >> Median in all groups</td>
-                        <td>Y/N</td>
-                        <td>Mild/Moderate/Severe</td>
-                    </tr>
-                    <tr>
-                        <td>Equal variances</td>
-                        <td>SD ranges from ₹18K to ₹45K</td>
-                        <td>Y/N</td>
-                        <td>Mild/Moderate/Severe</td>
-                    </tr>
-                    <tr>
-                        <td>No outliers</td>
-                        <td>5% extreme values identified</td>
-                        <td>Y/N</td>
-                        <td>Mild/Moderate/Severe</td>
-                    </tr>
-                </table></div>
-                
-                <h5>Problem 2: Method comparison (10 minutes)</h5>
-                
-                <p><strong>Compare four analytical approaches:</strong></p>
-                
-                <div class="im-tscroll" role="region" aria-label="Table, scrolls sideways" tabindex="0"><table>
-                    <tr>
-                        <th>Method</th>
-                        <th>Test Statistic</th>
-                        <th>p-value</th>
-                        <th>Effect Size</th>
-                        <th>Recommendation</th>
-                    </tr>
-                    <tr>
-                        <td>Standard ANOVA (means)</td>
-                        <td>F = 375.7</td>
-                        <td>< 0.001</td>
-                        <td>η² = 0.12</td>
-                        <td>Use/Don't use</td>
-                    </tr>
-                    <tr>
-                        <td>Welch ANOVA (unequal var)</td>
-                        <td>F = 228.9</td>
-                        <td>< 0.001</td>
-                        <td>η² = 0.12</td>
-                        <td>Use/Don't use</td>
-                    </tr>
-                    <tr>
-                        <td>Kruskal-Wallis (medians)</td>
-                        <td>H = 1,847</td>
-                        <td>< 0.001</td>
-                        <td>η² = 0.23</td>
-                        <td>Use/Don't use</td>
-                    </tr>
-                    <tr>
-                        <td>Bootstrap ANOVA</td>
-                        <td>F = 375.7</td>
-                        <td>< 0.001</td>
-                        <td>Bootstrap CI</td>
-                        <td>Use/Don't use</td>
-                    </tr>
-                </table></div>
+                <p><strong>Dataset:</strong> the share of women aged 15 and above who use any kind of tobacco, in 715 districts (NFHS-6, 2023-24), grouped by region. The file is <a href="/data/practice/nfhs6-districts.csv" download>nfhs6-districts.csv</a>, column <code>tobacco_women</code>.</p>
+<div class="im-tscroll" role="region" aria-label="Table, scrolls sideways" tabindex="0"><table>
+<tr><th scope="col">Region</th><th scope="col">Districts</th><th scope="col">Median</th><th scope="col">Mean</th><th scope="col">SD</th></tr>
+<tr><td>North</td><td>136</td><td>2.4</td><td>3.5</td><td>3.6</td></tr>
+<tr><td>Central</td><td>154</td><td>11.2</td><td>12.7</td><td>8.5</td></tr>
+<tr><td>East</td><td>115</td><td>8.2</td><td>11.7</td><td>9.2</td></tr>
+<tr><td>Northeast</td><td>100</td><td>18.3</td><td>25.5</td><td>17.6</td></tr>
+<tr><td>West</td><td>74</td><td>7.5</td><td>8.6</td><td>4.8</td></tr>
+<tr><td>South</td><td>136</td><td>5.6</td><td>6.4</td><td>6.9</td></tr>
+</table></div>
+<p>All figures are percentages of women. Skewness runs from 0.8 to 5.0 across the six regions.</p>
+<h5>Problem 1: Assumption checking (5 minutes)</h5>
+<p><strong>Identify violations:</strong></p>
+<div class="im-tscroll" role="region" aria-label="Table, scrolls sideways" tabindex="0"><table>
+<tr><th scope="col">Assumption</th><th scope="col">Evidence</th><th scope="col">Violated?</th><th scope="col">Severity</th></tr>
+<tr><td>Normality</td><td>Mean above median in all six regions</td><td>Y/N</td><td>Mild/Moderate/Severe</td></tr>
+<tr><td>Equal variances</td><td>SD from 3.6 to 17.6; Levene W = 24.6, p &lt; 0.001</td><td>Y/N</td><td>Mild/Moderate/Severe</td></tr>
+<tr><td>Independence</td><td>Neighbouring districts share habits and markets</td><td>Y/N</td><td>Mild/Moderate/Severe</td></tr>
+</table></div>
+<h5>Problem 2: Method comparison (10 minutes)</h5>
+<p><strong>Compare four approaches to the same question:</strong></p>
+<div class="im-tscroll" role="region" aria-label="Table, scrolls sideways" tabindex="0"><table>
+<tr><th scope="col">Method</th><th scope="col">Result</th><th scope="col">p-value</th><th scope="col">Effect size</th><th scope="col">Recommendation</th></tr>
+<tr><td>Standard ANOVA (means)</td><td>F(5, 709) = 75.6</td><td>&lt; 0.001</td><td>η² = 0.35</td><td>Use/Don't use</td></tr>
+<tr><td>Welch ANOVA (unequal variances)</td><td>F = 69.2</td><td>&lt; 0.001</td><td>η² = 0.35</td><td>Use/Don't use</td></tr>
+<tr><td>Kruskal-Wallis (ranks)</td><td>H = 303.8</td><td>&lt; 0.001</td><td>ε² = 0.42</td><td>Use/Don't use</td></tr>
+<tr><td>Bootstrap, Northeast minus North</td><td>22.0 points</td><td>95% CI 18.5 to 25.6</td><td>Difference in means</td><td>Use/Don't use</td></tr>
+</table></div>
+<h5>Answers</h5>
+<p><strong>Violations.</strong> Normality fails moderately to severely, and equal variances fail severely, since the largest SD is five times the smallest. Independence also fails, and none of the four methods repairs that.</p>
+<p><strong>Methods.</strong> All four agree that regions differ. Welch or the bootstrap fits a question about average use. Kruskal-Wallis answers a question about ranks. It compares medians only when the groups have the same shape, which they do not here.</p>
+<p><strong>The interval says most.</strong> Women’s tobacco use in the Northeast is 18 to 26 points higher than in the North. The bootstrap interval for the difference in medians is 13.9 to 18.2 points, lower because Mizoram (64% on average) and Tripura (49%) pull the Northeast mean up.</p>
                 
                 <div class="best-practice">
                     <p><strong><svg class="hi-emoji" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 12 10 17 19 8"/><circle cx="12" cy="12" r="10"/></svg> Decision Framework:</strong></p>
@@ -927,7 +829,7 @@ Distribution characteristics:
                 
                 <p><strong><svg class="hi-emoji" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> Development-Specific Considerations:</strong></p>
                 <ul>
-                    <li><strong>Small effects matter:</strong> 5% improvement in child mortality is huge</li>
+                    <li><strong>Small effects matter:</strong> a 5% fall in child deaths is a small effect in the table above and a large one in lives</li>
                     <li><strong>Cost considerations:</strong> Expensive interventions need larger effects</li>
                     <li><strong>Equity focus:</strong> Effects on marginalized groups may be more important</li>
                     <li><strong>Scalability:</strong> Small effects across millions of people = large impact</li>
@@ -937,69 +839,41 @@ Distribution characteristics:
             <div class="exercise-box">
                 <h4><svg class="hi-emoji" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0zM6 21h12"/></svg> Effect size interpretation exercise (10 minutes)</h4>
                 
-                <p><strong>Scenario:</strong> Evaluating the relationship between mother's education and child vaccination</p>
-                
-                <div class="code-block">
-Analysis Results:
-• Sample: 45,000 children from NFHS-5
-• Mother's education: 0-20 years of schooling
-• Child vaccination: Complete schedule by age 2 (Yes/No)
-
-Statistical Results:
-• Point-biserial correlation: r = 0.31 (p < 0.001)
-• Logistic regression: OR = 1.18 per year of education
-• Effect size (Cohen's d): 0.67
-• Variance explained: R² = 0.096 (9.6%)
-
-Practical Results:
-• No education: 58% fully vaccinated
-• Primary (5 years): 71% fully vaccinated  
-• Secondary (10 years): 81% fully vaccinated
-• Higher (15 years): 89% fully vaccinated
-                </div>
-                
-                <p><strong>Multi-Dimensional Interpretation:</strong></p>
-                
-                <div class="im-tscroll" role="region" aria-label="Table, scrolls sideways" tabindex="0"><table>
-                    <tr>
-                        <th>Perspective</th>
-                        <th>Metric</th>
-                        <th>Value</th>
-                        <th>Interpretation</th>
-                    </tr>
-                    <tr>
-                        <td>Statistical</td>
-                        <td>Correlation (r)</td>
-                        <td>0.31</td>
-                        <td>_____ (Small/Medium/Large)</td>
-                    </tr>
-                    <tr>
-                        <td>Clinical</td>
-                        <td>Rate difference</td>
-                        <td>31 percentage points</td>
-                        <td>_____ (Meaningful/Not meaningful)</td>
-                    </tr>
-                    <tr>
-                        <td>Policy</td>
-                        <td>Number needed to treat</td>
-                        <td>_____ (1/0.31)</td>
-                        <td>_____ mothers need education for 1 additional vaccination</td>
-                    </tr>
-                    <tr>
-                        <td>Explanatory</td>
-                        <td>Variance explained</td>
-                        <td>9.6%</td>
-                        <td>_____ % of vaccination differences explained</td>
-                    </tr>
-                </table></div>
-                
-                <p><strong>Integration Questions:</strong></p>
-                <ol>
-                    <li>Is a 31 percentage point difference between no education and higher education practically significant for public health?</li>
-                    <li>How would you communicate the 9.6% variance explained to policymakers?</li>
-                    <li>What other factors might explain the remaining 90.4% of variance?</li>
-                    <li>Would you recommend education interventions based on these results?</li>
-                </ol>
+                <p><strong>Scenario:</strong> how large is the link between a mother's schooling and her child's stunting in NFHS-5?</p>
+<div class="im-tscroll" role="region" aria-label="Table, scrolls sideways" tabindex="0"><table>
+<tr><th scope="col">Mother's schooling</th><th scope="col">Children (weighted)</th><th scope="col">Stunted</th></tr>
+<tr><td>None</td><td>42,116</td><td>46.3%</td></tr>
+<tr><td>Primary</td><td>24,677</td><td>41.6%</td></tr>
+<tr><td>Secondary</td><td>102,706</td><td>33.3%</td></tr>
+<tr><td>Higher</td><td>31,031</td><td>23.0%</td></tr>
+</table></div>
+<div class="code-block">
+Test of the 4 × 2 table: χ² = 4,884 with 3 degrees of freedom, p < 0.001
+Cramer's V = 0.156
+No schooling against higher education:
+  difference 23.3 percentage points, Cohen's h = 0.50
+</div>
+<p><strong>Four readings of one result:</strong></p>
+<div class="im-tscroll" role="region" aria-label="Table, scrolls sideways" tabindex="0"><table>
+<tr><th scope="col">Perspective</th><th scope="col">Metric</th><th scope="col">Value</th><th scope="col">Interpretation</th></tr>
+<tr><td>Statistical</td><td>Cramer's V</td><td>0.156</td><td>_____ (Small/Medium/Large)</td></tr>
+<tr><td>Two extreme groups</td><td>Cohen's h</td><td>0.50</td><td>_____ (Small/Medium/Large)</td></tr>
+<tr><td>Public health</td><td>Rate difference</td><td>23.3 points</td><td>_____ (Meaningful/Not meaningful)</td></tr>
+<tr><td>Explanatory</td><td>V²</td><td>_____</td><td>_____ % of the variation in stunting status</td></tr>
+</table></div>
+<p><strong>Questions:</strong></p>
+<ol>
+<li>V calls the link small and h calls it medium. Why do they differ?</li>
+<li>Is a gap of 23.3 points large enough to matter for public health?</li>
+<li>One child fewer stunted for every 1 ÷ 0.233 = 4.3 mothers educated to a higher level: what would have to be true for that sentence to hold?</li>
+<li>What else differs between mothers with no schooling and mothers with higher education?</li>
+</ol>
+<h5>Answers</h5>
+<p><strong>1.</strong> V describes the whole table, where half the mothers have secondary schooling and sit near the average. h compares only the two ends.</p>
+<p><strong>2.</strong> Yes. In the lowest group the rate is twice the rate in the highest group.</p>
+<p><strong>3.</strong> Schooling would have to cause the whole gap. Schooled mothers also live in richer households, more often in towns, and had better nutrition as girls, so part of the gap belongs to those things. V² is 0.024, or 2.4%.</p>
+<p><strong>4.</strong> Household wealth, mother’s own height, age at first birth, sanitation, and state of residence.</p>
+<p><em>Source: NFHS-5 (2019-21), DHS Program STATcompiler, weighted counts. The test ignores clustering, so the true χ² is lower.</em></p>
             </div>
         </div>
         
@@ -1029,7 +903,7 @@ Practical Results:
                 </tr>
                 <tr>
                     <td><strong>Bonferroni</strong></td>
-                    <td>Independent tests, conservative approach</td>
+                    <td>Any set of tests, conservative approach</td>
                     <td>α/m (m = number of tests)</td>
                     <td>Simple but overly conservative</td>
                 </tr>
@@ -1056,53 +930,25 @@ Practical Results:
             <div class="exercise-box">
                 <h4><svg class="hi-emoji" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> Multiple comparisons challenge (10 minutes)</h4>
                 
-                <p><strong>Scenario:</strong> Testing immunization rate differences across 28 Indian states</p>
-                
-                <div class="code-block">
-Research Question: Which states have significantly different immunization rates?
-• Number of pairwise comparisons: 28 × 27 ÷ 2 = 378 tests
-• Significance level: α = 0.05
-• Results: 89 comparisons showed p < 0.05
-
-Without adjustment: 89 "significant" differences
-With Bonferroni: α = 0.05/378 = 0.00013, only 12 remain significant
-With FDR (q = 0.05): 34 remain significant
-                </div>
-                
-                <p><strong>Strategic Decisions:</strong></p>
-                
-                <div class="im-tscroll" role="region" aria-label="Table, scrolls sideways" tabindex="0"><table>
-                    <tr>
-                        <th>Approach</th>
-                        <th>Significant Differences</th>
-                        <th>Interpretation</th>
-                        <th>Recommendation</th>
-                    </tr>
-                    <tr>
-                        <td>No adjustment</td>
-                        <td>89</td>
-                        <td>About one in four state pairs differ significantly</td>
-                        <td>Use/Don't use</td>
-                    </tr>
-                    <tr>
-                        <td>Bonferroni</td>
-                        <td>12</td>
-                        <td>Only extreme differences are significant</td>
-                        <td>Use/Don't use</td>
-                    </tr>
-                    <tr>
-                        <td>FDR control</td>
-                        <td>34</td>
-                        <td>Balance between discovery and false positives</td>
-                        <td>Use/Don't use</td>
-                    </tr>
-                    <tr>
-                        <td>Effect size focus</td>
-                        <td>Focus on magnitude, not p-values</td>
-                        <td>Emphasize practical significance</td>
-                        <td>Use/Don't use</td>
-                    </tr>
-                </table></div>
+                <p><strong>Scenario:</strong> which Indian states differ in full vaccination of children aged 12 to 23 months? Take the district rates of NFHS-6 (2023-24) for the 25 states and territories with at least ten districts, and compare every pair with a Welch t-test.</p>
+<div class="code-block">
+Number of pairs: 25 × 24 ÷ 2 = 300 tests
+Expected false positives at α = 0.05 if no state differed: 15
+Lowest district average:  Nagaland, 71.1%
+Highest district average: Odisha, 92.0%
+</div>
+<p><strong>Results under four rules:</strong></p>
+<div class="im-tscroll" role="region" aria-label="Table, scrolls sideways" tabindex="0"><table>
+<tr><th scope="col">Approach</th><th scope="col">Pairs called different</th><th scope="col">Rule</th><th scope="col">Recommendation</th></tr>
+<tr><td>No adjustment</td><td>133 of 300</td><td>p &lt; 0.05</td><td>Use/Don't use</td></tr>
+<tr><td>Bonferroni</td><td>32</td><td>p &lt; 0.05 ÷ 300 = 0.00017</td><td>Use/Don't use</td></tr>
+<tr><td>Holm</td><td>35</td><td>Step-down from 0.05 ÷ 300</td><td>Use/Don't use</td></tr>
+<tr><td>False discovery rate (Benjamini-Hochberg, 5%)</td><td>107</td><td>Expected share of false findings held to 5%</td><td>Use/Don't use</td></tr>
+</table></div>
+<h5>Answers</h5>
+<p><strong>Which rule?</strong> For choosing states to look at more closely, the false discovery rate fits: about 5 of its 107 findings may be false, and it keeps most of the real ones. For a published claim that one named state is behind another, use Holm, which is never weaker than Bonferroni.</p>
+<p><strong>What the count leaves out.</strong> Maharashtra and Uttar Pradesh differ by 3.6 points and pass the unadjusted test, because each has many districts. Delhi and Nagaland differ by 10.3 points and do not. Report the gap and its interval first.</p>
+<p><em>Computed from <a href="/data/practice/nfhs6-districts.csv" download>nfhs6-districts.csv</a>.</em></p>
                 
                 <p><strong>Alternative Strategies:</strong></p>
                 <ul>
@@ -1178,7 +1024,7 @@ With FDR (q = 0.05): 34 remain significant
             <p><strong>Effect Size Calculators:</strong></p>
             <ul>
                 <li><strong>Online tools:</strong> Effect size calculators for various tests</li>
-                <li><strong>R packages:</strong> effectsize, cohen.d, eta.squared</li>
+                <li><strong>R packages:</strong> effectsize, effsize, lsr</li>
                 <li><strong>Interpretation guides:</strong> Field-specific effect size conventions</li>
             </ul>
             
@@ -1194,7 +1040,7 @@ With FDR (q = 0.05): 34 remain significant
         <div class="print-note">
             <p><em>This handout is part of the ImpactMojo 101 Knowledge Series</em><br>
             <strong>Licensed under CC BY-NC-ND 4.0</strong> • Free to use with attribution • www.impactmojo.in</p>
-            <p>For survey analysis code templates, robust method tutorials, and effect size interpretation guides, visit the ImpactMojo platform.</p>
+            
         </div>
     </div>
 
