@@ -42,7 +42,7 @@ Three one-on-one services are offered, each with a listed price and a sliding-sc
 Beyond the one-on-one sessions, Coaching offers **three-day intensive workshops**: a deep dive into any ImpactMojo course topic, for teams or individuals wanting comprehensive training in a specific area.
 
 - **Duration:** 3 days (6 hours/day).
-- **Price:** **₹6,000** (sliding scale: **₹3,000 – ₹8,000**).
+- **Price:** **₹12,000** for the whole team, up to six people, or **₹15,000** for the advanced workshop with a smaller group. If that is out of reach, write what your budget can manage in the request form.
 - **Topics:** pick from any of the platform's 101-course topics on the page, from Development Economics 101 and Gender Studies 101 to MEAL 101, Econometrics 101, and Data Feminism 101.
 
 ---
