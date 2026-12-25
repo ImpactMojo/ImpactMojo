@@ -221,12 +221,18 @@
       ['/101-courses/', '101 Series', '84 short courses, each a slide deck'],
       ['/code/', 'Code School', 'R, Python and SQL in your browser'],
       ['/practice-packs/', 'Practice Packs', 'Worked exercises by topic'],
+      ['/fundamentals/', 'Concept explorers', 'The Wheel of Power, the Power Cube and nine more'],
+      ['/theories/', 'Theories of Development', 'Twelve arguments about how development happens'],
       ['/Games/', 'Simulations', 'Play out a policy or a programme'],
-      ['/game-library.html', 'Game Library', 'Classroom games and activities']]],
+      ['/game-library.html', 'Game Library', 'Classroom games and activities'],
+      ['/challenges.html', 'Case challenges', 'Practice cases with a scoring guide'],
+      ['/skills-profiler.html', 'Skills Profiler', 'A free check of what you know, in 40 questions']]],
     ['Tools', [
       ['/Labs/', 'Free Studio', 'Browser tools for the work itself'],
       ['/premium-tools/', 'Pro Studio', 'Research tools, exports with Membership'],
       ['/law-guides/', 'Law guides', 'Indian laws for the social sector'],
+      ['/survey-instruments.html', 'Survey instruments', 'Tested scales, with what to check before use'],
+      ['/bct-repository.html', 'NudgeKit', '203 behaviour change techniques'],
       ['/libraries.html', 'Libraries', 'Every collection in one place']]],
     ['Data', [
       ['/explorers.html', 'Data Room', 'Charts you can explore and quote'],
@@ -234,15 +240,25 @@
       ['/dataverse.html', 'Dataverse', 'Datasets, papers and tools from around the world'],
       ['/field-radio.html', 'Field Radio', 'Short audio notes on development practice'],
       ['/field-talkies.html', 'Field Talkies', 'Video explainers on the hard parts of practice'],
+      ['/the-long-view.html', 'The Long View', 'Charts drawn by hand from cited evidence'],
+      ['/scheme-tracker.html', 'Scheme Tracker', 'What was announced, beside what the audit found'],
+      ['/DataNotes/', 'Data Notes', 'Short investigations built from public data'],
       ['/live-projects.html', 'Related projects', 'Our data sites and reading libraries']]],
     ['Read', [
       ['/BookSummaries/', 'Reading Companions', 'Companions to key books'],
       ['/DeepDives/', 'Deep Dives', 'Curated readings on one question'],
       ['/handouts.html', 'Handouts', 'Printable notes by track'],
+      ['/impactlex/', 'ImpactLex', 'A dictionary of development terms'],
+      ['/timelines/', 'Timelines', 'Histories of theory, policy and methods'],
+      ['/specials/marginalia/', 'Marginalia', 'Cartoon essays on development work'],
+      ['/research-to-action/', 'Research to Action', 'Posters on asking and answering better questions'],
       ['/blog.html', 'Blog', 'Essays and updates'],
       ['/blog/impactmojo-2026-year-in-review.html', '2026 Year in Review', 'What ImpactMojo built this year']]],
     ['Membership', [
       ['/premium.html', 'Plans', 'What Membership adds'],
+      ['/workshops.html', 'Team workshops', 'Three-day workshops for organisations'],
+      ['/events.html', 'Webinars', 'Small live sessions and clinics'],
+      ['/coaching.html', 'Coaching', 'One-to-one help with research and careers'],
       ['/walkthrough.html', 'Site walkthrough', 'A slide tour of the whole site'],
       ['/brochure', 'Brochure (PDF)', 'One sheet to print, fold and share'],
       ['/updates#whats-new', 'What&rsquo;s new', 'Recent additions and changes']]]
@@ -251,16 +267,20 @@
     ['Learn', [
       ['/courses/', 'Flagship courses'], ['/101-courses/', '101 Series'], ['/code/', 'Code School'],
       ['/practice-packs/', 'Practice Packs'], ['/Games/', 'Simulations'], ['/game-library.html', 'Game Library'],
+      ['/fundamentals/', 'Concept explorers'], ['/theories/', 'Theories of Development'], ['/challenges.html', 'Case challenges'], ['/skills-profiler.html', 'Skills Profiler'],
       ['/teach.html', 'Teach with ImpactMojo'], ['/facilitator-kits/', 'Facilitator Kits'],
       ['/teaching-principles.html', 'Teaching Principles']]],
     ['Tools', [
       ['/Labs/', 'Free Studio'], ['/premium-tools/', 'Pro Studio'], ['/law-guides/', 'Law guides'],
-      ['/law-guides/development-law-docket.html', 'Law Docket'], ['/libraries.html', 'Libraries'], ['/products.html', 'Products']]],
+      ['/law-guides/development-law-docket.html', 'Law Docket'], ['/survey-instruments.html', 'Survey instruments'], ['/bct-repository.html', 'NudgeKit'],
+      ['/libraries.html', 'Libraries'], ['/products.html', 'Products']]],
     ['Data', [
-      ['/explorers.html', 'Data Room'], ['/by-the-numbers/', 'By the numbers'], ['/dataverse.html', 'Dataverse'], ['/fundamentals/', 'Fundamentals'],
+      ['/explorers.html', 'Data Room'], ['/by-the-numbers/', 'By the numbers'], ['/dataverse.html', 'Dataverse'],
+      ['/the-long-view.html', 'The Long View'], ['/scheme-tracker.html', 'Scheme Tracker'], ['/DataNotes/', 'Data Notes'],
       ['/field-radio.html', 'Field Radio'], ['/field-talkies.html', 'Field Talkies'], ['/live-projects.html', 'Related projects']]],
     ['Read', [
       ['/BookSummaries/', 'Reading Companions'], ['/DeepDives/', 'Deep Dives'], ['/handouts.html', 'Handouts'],
+      ['/impactlex/', 'ImpactLex'], ['/timelines/', 'Timelines'], ['/specials/marginalia/', 'Marginalia'], ['/research-to-action/', 'Research to Action'],
       ['/blog.html', 'Blog'], ['/blog/impactmojo-2026-year-in-review.html', '2026 Year in Review'], ['/dojos.html', 'Dojos &amp; Practice']]],
     ['ImpactMojo', [
       ['/about.html', 'About'], ['/walkthrough.html', 'Site walkthrough'], ['/premium.html', 'Membership'], ['/brochure', 'Brochure (PDF)'],
@@ -269,6 +289,7 @@
     ['Get involved', [
       ['/community/', 'Community'], ['/partnerships.html', 'Partnerships'],
       ['/contribute.html', 'Contribute'], ['/support.html', 'Support us'],
+      ['/workshops.html', 'Team workshops'], ['/events.html', 'Webinars'], ['/coaching.html', 'Coaching'],
       ['https://github.com/ImpactMojo/ImpactMojo', 'GitHub']]],
     ['Help', [
       ['/contact.html', 'Contact'], ['/faq.html', 'FAQ'], ['/sitemap.html', 'Sitemap'],
@@ -307,20 +328,26 @@
   var SHEET = [
     ['Learn', [
       ['Courses', [['/courses/', 'Flagship courses'], ['/101-courses/', '101 Series'], ['/code/', 'Code School'], ['/practice-packs/', 'Practice Packs']]],
-      ['Games', [['/Games/', 'Simulations'], ['/game-library.html', 'Game Library']]],
+      ['Concepts', [['/fundamentals/', 'Concept explorers'], ['/theories/', 'Theories of Development']]],
+      ['Games and practice', [['/Games/', 'Simulations'], ['/game-library.html', 'Game Library'], ['/challenges.html', 'Case challenges'], ['/skills-profiler.html', 'Skills Profiler']]],
       ['Teaching', [['/teach.html', 'Teach with ImpactMojo', 'Run a course or workshop with our material'], ['/facilitator-kits/', 'Facilitator Kits', 'Workshop kits you can edit and run yourself'], ['/teaching-principles.html', 'Teaching Principles', 'How every course, Studio and game is designed']]]]],
     ['Tools', [
       ['Studios and products', [['/Labs/', 'Free Studio'], ['/premium-tools/', 'Pro Studio'], ['/products.html', 'Products', 'Everything you can buy, in one place']]],
       ['Law', [['/law-guides/', 'Law guides'], ['/law-guides/development-law-docket.html', 'Law Docket', 'Court judgments that changed development work']]],
-      ['/libraries.html', 'Libraries']]],
+      ['Research libraries', [['/survey-instruments.html', 'Survey instruments'], ['/bct-repository.html', 'NudgeKit'], ['/libraries.html', 'Libraries']]]]],
     ['Data', [
-      ['/explorers.html', 'Data Room'], ['/by-the-numbers/', 'By the numbers'], ['/dataverse.html', 'Dataverse'], ['/fundamentals/', 'Fundamentals', 'Development frameworks, made interactive'], ['/field-radio.html', 'Field Radio', 'Short audio notes on development practice'], ['/field-talkies.html', 'Field Talkies', 'Video explainers on the hard parts of practice']]],
+      ['/explorers.html', 'Data Room'], ['/by-the-numbers/', 'By the numbers'], ['/dataverse.html', 'Dataverse'],
+      ['Charts and investigations', [['/the-long-view.html', 'The Long View'], ['/scheme-tracker.html', 'Scheme Tracker'], ['/DataNotes/', 'Data Notes']]],
+      ['/field-radio.html', 'Field Radio', 'Short audio notes on development practice'], ['/field-talkies.html', 'Field Talkies', 'Video explainers on the hard parts of practice']]],
     ['Read', [
-      ['/BookSummaries/', 'Reading Companions'], ['/DeepDives/', 'Deep Dives'], ['/handouts.html', 'Handouts'],
-      ['/blog.html', 'Blog'], ['/blog/impactmojo-2026-year-in-review.html', '2026 Year in Review', 'What ImpactMojo built this year'], ['/dojos.html', 'Dojos &amp; Practice', '90-minute skill sessions, in person and online']]],
+      ['Books and readings', [['/BookSummaries/', 'Reading Companions'], ['/DeepDives/', 'Deep Dives'], ['/impactlex/', 'ImpactLex']]],
+      ['Print and history', [['/handouts.html', 'Handouts'], ['/timelines/', 'Timelines'], ['/research-to-action/', 'Research to Action']]],
+      ['Blog and essays', [['/blog.html', 'Blog'], ['/specials/marginalia/', 'Marginalia'], ['/blog/impactmojo-2026-year-in-review.html', '2026 Year in Review', 'What ImpactMojo built this year']]],
+      ['/dojos.html', 'Dojos &amp; Practice', '90-minute skill sessions, in person and online']]],
     ['ImpactMojo', [
       ['About us', [['/about.html', 'About', 'Who we are and why ImpactMojo exists'], ['/walkthrough.html', 'Site walkthrough', 'A slide tour of the whole site'], ['/impact-dashboard.html', 'Impact', 'What learners have done with what they learned'], ['/testimonials.html', 'Testimonials', 'What learners say about ImpactMojo'], ['/transparency.html', 'Transparency', 'Our numbers, methods and revenue'], ['/known-issues.html', 'Known issues', 'Every bug we know about, open and fixed']]],
       ['Membership and updates', [['/premium.html', 'Membership', 'What Membership adds'], ['/brochure', 'Brochure (PDF)', 'One sheet to print, fold and share'], ['/updates#whats-new', 'What&rsquo;s new'], ['/roadmap.html', 'Roadmap', 'What we are building next']]],
+      ['Work with us', [['/workshops.html', 'Team workshops'], ['/events.html', 'Webinars'], ['/coaching.html', 'Coaching']]],
       ['Get involved', [['/community/', 'Community', 'Practitioners on WhatsApp and Discord'], ['/partnerships.html', 'Partnerships', 'Who we work with, and how to partner'], ['/contribute.html', 'Contribute', 'Propose a free course of your own'], ['/support.html', 'Support us', 'Pay what you can to keep the site free'], ['https://github.com/ImpactMojo/ImpactMojo', 'GitHub', 'The open-source code behind the site']]]]],
     ['Help &amp; legal', [
       ['Help', [['/contact.html', 'Contact', 'Questions about courses, workshops or partnerships'], ['/faq.html', 'FAQ', 'Answers on courses, certificates and accounts'], ['/verify-certificate.html', 'Verify a certificate', 'Check that a certificate number is real'], ['/accessibility.html', 'Accessibility', 'Our standard, and how to report a barrier'], ['/sitemap.html', 'Sitemap', 'Every page, in one filterable map']]],
@@ -424,7 +451,7 @@
       return '<div class="im-sc-dd">' +
         '<button class="im-sc-dd-btn" type="button" aria-expanded="false" aria-controls="' + id + '"' +
           (cur === g[0] ? ' data-current="true"' : '') + '>' + g[0] + I.chev + '</button>' +
-        '<ul class="im-sc-dd-panel" id="' + id + '" hidden>' + items + '</ul></div>';
+        '<ul class="im-sc-dd-panel' + (g[1].length > 6 ? ' im-sc-dd-two' : '') + '" id="' + id + '" hidden>' + items + '</ul></div>';
     }).join('') + '<a class="im-sc-top" href="' + SITE + '/products.html"' +
       (cur === 'Products' ? ' data-current="true" aria-current="page"' : '') + '>Products</a>';
   }
@@ -464,6 +491,7 @@
 '.im-sc-dd-btn .im-sc-i{width:13px;height:13px;transition:transform .15s}',
 '.im-sc-dd-btn[aria-expanded="true"] .im-sc-i{transform:rotate(180deg)}',
 '.im-sc-dd-panel{position:absolute;top:calc(100% + 6px);left:-6px;min-width:280px;margin:0;padding:6px;list-style:none;background:var(--sc-solid);border:1px solid var(--sc-bd);border-radius:12px;box-shadow:0 12px 32px rgba(15,23,42,.14);z-index:10000}',
+'.im-sc-dd-two{display:grid;grid-template-columns:1fr 1fr;width:min(600px,calc(100vw - 40px))}',
 '.im-sc-dd-panel[hidden]{display:none}',
 '.im-sc-dd-panel a{display:flex;flex-direction:column;gap:2px;padding:9px 12px;border-radius:8px;color:var(--sc-fg);text-decoration:none}',
 '.im-sc-dd-panel a b{font-weight:600;font-size:14px}',

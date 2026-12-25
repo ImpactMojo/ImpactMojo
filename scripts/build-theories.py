@@ -324,6 +324,7 @@ def page_shell(title, description, keywords, og_title, og_desc, path, body, scri
 </script>
 
 <script src="{stamp('/js/site-chrome.js')}" defer></script>
+<script src="/js/planes.js" defer></script>
 {scripts}
 </body>
 </html>

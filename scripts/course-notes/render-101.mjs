@@ -31,7 +31,7 @@ const server = http.createServer((req, res) => {
 const base = `http://localhost:${server.address().port}`;
 
 const SLIDES = process.env.SLIDES_DIR || path.join(ROOT, "build/slides");
-const decode = (t) => String(t).replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+const decode = (t) => String(t).replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&rsquo;/g, "’").replace(/&lsquo;/g, "‘").replace(/&ndash;/g, "–");
 const SCALE = 0.56, MARGIN = { top: "8mm", bottom: "12mm", left: "9mm", right: "9mm" };
 // Printable height 297 - 20 = 277 mm = 1047 px at 96 dpi; in layout px that is 1047 / SCALE.
 const SHEET = Math.floor(1047 / SCALE) - 8;

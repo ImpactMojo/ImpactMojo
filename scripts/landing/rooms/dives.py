@@ -3,7 +3,7 @@ import re
 
 from .lib import E, ROOT, art, fail, img, js, load, plain, text_of
 
-COLOURS = ["#7a1f2b", "#20484a", "#33363d", "#2f5d43", "#1d3f58"]
+COLOURS = ["#1e3a8a", "#5b21b6", "#1e293b", "#075985", "#3730a3"]
 MONTHS = "January February March April May June July August September October November December".split()
 KEEP_CAPS = {"India", "Indian", "India's", "South", "Asia", "NFHS-6", "AI", "SEL", "UHC", "Global"}
 
@@ -37,7 +37,7 @@ def cover(d, colour):
     for y, kind in sorted((i["year"], i["kind"]) for i in d["items"] if i["year"]):
         x = round((24 + (max(y, 1950) - 1950) / 77 * 352) / 11)
         stack[x] = stack.get(x, 0) + 1
-        fill = "#e9b44c" if kind in ("paper", "book") else "#fffaf0" if kind == "dataset" else "#c3d3da"
+        fill = "#fbbf24" if kind in ("paper", "book") else "#ffffff" if kind == "dataset" else "#a5c8f5"
         dots += f'<circle cx="{x * 11}" cy="{222 - (stack[x] - 1) * 11}" r="4.6" fill="{fill}"/>'
     lines = [""]
     for w in d["question"].split():
@@ -47,10 +47,10 @@ def cover(d, colour):
     fs = 33 if len(lines) < 4 else 29
     text = "".join(f'<tspan x="24" dy="{0 if i == 0 else fs * 1.08:.0f}">{E(x)}</tspan>' for i, x in enumerate(lines))
     return (f'<svg viewBox="0 0 400 260"><rect width="400" height="260" fill="{colour}"/>'
-            f'<text x="24" y="{fs + 14}" font-size="{fs}" font-weight="700" fill="#fffaf0">{text}</text>'
-            f'<path d="M24 230H376" stroke="#fffaf0" stroke-opacity=".5"/>{dots}'
-            f'<text class="an" x="24" y="246" font-size="10.5" fill="#fffaf0">1950</text>'
-            f'<text class="an" x="376" y="246" text-anchor="end" font-size="10.5" fill="#fffaf0">2026</text></svg>')
+            f'<text x="24" y="{fs + 14}" font-size="{fs}" font-weight="700" fill="#ffffff">{text}</text>'
+            f'<path d="M24 230H376" stroke="#ffffff" stroke-opacity=".5"/>{dots}'
+            f'<text class="an" x="24" y="246" font-size="10.5" fill="#ffffff">1950</text>'
+            f'<text class="an" x="376" y="246" text-anchor="end" font-size="10.5" fill="#ffffff">2026</text></svg>')
 
 
 def date(s):

@@ -26,6 +26,7 @@ ROOT = HERE.parents[1]
 sys.path[:0] = [str(HERE), str(ROOT / "scripts" / "brochure")]
 import motifs  # noqa: E402
 import roadmap_art  # noqa: E402
+from sargam import tile  # noqa: E402
 import updates_items  # noqa: E402
 
 START, END = "<!-- landing:start -->", "<!-- landing:end -->"
@@ -52,7 +53,7 @@ def month_name(m):
 def calendar_picture():
     """March 2027 as the Fieldwork Planner draws it: work days, Id-ul-Fitr and Holi."""
     page = (ROOT / "Labs/fieldwork-planner-lab.html").read_text()
-    s = ('<svg viewBox="0 0 400 260" aria-hidden="true" focusable="false"><rect width="400" height="260" fill="#e8efe9"/>'
+    s = ('<svg viewBox="0 0 400 260" aria-hidden="true" focusable="false"><rect width="400" height="260" fill="#eef2f6"/>'
          '<text x="24" y="42" font-size="22" font-weight="700" fill="#16181b">March 2027</text>')
     off = datetime.date(2027, 3, 1).weekday()
     holidays = [int(d) for d in re.findall(r"\['2027-03-(\d\d)','[^']+',1,1\]", page)]
@@ -63,16 +64,15 @@ def calendar_picture():
         x, y = 24 + (k % 7) * 51, 58 + (k // 7) * 38
         hol = d in holidays
         work = 4 <= d <= 20 and k % 7 != 6
-        fill = "#c2410c" if hol else "#1f5c4a" if work else "#fffdf8"
-        ink = "#fffdf8" if hol or work else "#5b616b"
+        fill = "#7c3aed" if hol else "#1d4ed8" if work else "#ffffff"
+        ink = "#ffffff" if hol or work else "#475569"
         s += (f'<rect x="{x}" y="{y}" width="46" height="33" fill="{fill}"/>'
               f'<text x="{x + 8}" y="{y + 21}" font-size="14" fill="{ink}">{d}</text>')
     return s + "</svg>"
 
 
 def leads():
-    llms = motifs.svg("llms").replace('viewBox="0 0 100 100"',
-                                      'viewBox="0 12 100 76" preserveAspectRatio="xMidYMid slice" focusable="false"')
+    llms = tile(*motifs.M["llms"], box="0 0 200 130", rx=0)
     return [
         ("Visualization Cookbook", "Pick a chart by the question you are asking, see it drawn, then copy the recipe.",
          "/premium-tools/viz-cookbook.html",

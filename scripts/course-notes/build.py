@@ -137,8 +137,9 @@ def plain(t):
 
 
 def bare_title(t):
-    """'Module 3: Indicator Design' -> 'Indicator Design'."""
-    return re.sub(r"^\s*module\s+\d+\s*[:.\-]\s*", "", t or "", flags=re.I).strip()
+    """'Module 3: Indicator Design' -> 'Indicator Design'. Titles and intros are stored with
+    HTML entities, so they are decoded here and escaped once when the page is written."""
+    return re.sub(r"^\s*module\s+\d+\s*[:.\-]\s*", "", html.unescape(t or ""), flags=re.I).strip()
 
 
 def drop_repeated_heading(h, title, n):
@@ -159,7 +160,7 @@ def build(course_id, out_dir, css):
     toc = "".join("<li>%s</li>" % html.escape(bare_title(r["module_title"]) or "Module %d" % r["module_number"]) for r in rows)
     mods = []
     for r in rows:
-        intro = ('<p class="module-intro">%s</p>' % html.escape(r["module_intro"])) if r.get("module_intro") else ""
+        intro = ('<p class="module-intro">%s</p>' % html.escape(html.unescape(r["module_intro"]))) if r.get("module_intro") else ""
         t = bare_title(r["module_title"])
         body = drop_repeated_heading(clean(r["content_html"] or ""), t, r["module_number"])
         mods.append('<section class="notes-module"><h2 class="module-title">Module %d: %s</h2>%s%s</section>'
