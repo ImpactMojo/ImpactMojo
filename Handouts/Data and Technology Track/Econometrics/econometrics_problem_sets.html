@@ -126,6 +126,7 @@
         }
         
         .code-example {
+            white-space: pre-wrap;
             background: #2c3e50;
             color: white;
             padding: 15px;
@@ -590,7 +591,7 @@ body { padding-top: 56px; }
         
         <div class="data-description">
             <h4><svg class="hi-emoji" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="20" x2="6" y2="14"/><line x1="12" y1="20" x2="12" y2="6"/><line x1="18" y1="20" x2="18" y2="10"/></svg> About these problem sets</h4>
-            <p>These problems use realistic scenarios based on major Indian development datasets and policy interventions. Each problem set builds skills progressively, from basic regression to advanced causal inference methods.</p>
+            <p><strong>The variables, sample sizes and expected results below are invented for practice. They are not estimates from IHDS, MGNREGA or any other real data, and the .dta files named in the code are not supplied.</strong> Each problem set builds skills progressively, from basic regression to advanced causal inference methods.</p>
             
             <p><strong>Datasets Referenced:</strong></p>
             <ul>
@@ -857,7 +858,7 @@ first_stage <- lm(education ~ distance_school + age + I(age^2) +
 summary(first_stage)
 
 # F-test for weak instruments
-first_stage_f <- summary(first_stage)$fstatistic[1]
+first_stage_f <- summary(first_stage)$coefficients["distance_school", "t value"]^2
 print(paste("First stage F-statistic:", round(first_stage_f, 2)))
 
 # Reduced form
@@ -891,7 +892,7 @@ stargazer(ols_model, iv_model, type = "text")
                     <h5>Economic interpretation</h5>
                     <p><strong>LATE Interpretation:</strong> For students induced to get more education by being closer to school, the return is 12.4% per year, higher than OLS suggests.</p>
                     
-                    <p><strong>Why IV > OLS?</strong> Ability bias was negative. High-ability students may choose lower-paying but personally fulfilling careers, while marginal students induced by proximity get higher returns.</p>
+                    <p><strong>Why IV > OLS?</strong> Ability bias alone would make OLS too high. An IV estimate above OLS usually points to measurement error in schooling, which pulls OLS down, or to higher returns for the students whose schooling depends on distance (the LATE).</p>
                 </div>
                 
                 <div class="warning-box">
@@ -994,8 +995,8 @@ xtset district_code year
 
 * Manual 2x2 DiD (Phase 1 vs Phase 3, 2005 vs 2007)
 preserve
-keep if (phase1 == 1 | phase1 == 0) & (year == 2005 | year == 2007)
-table phase1 year, contents(mean log_wage)
+keep if inlist(first_year_mgnrega, 2006, 2008) & inlist(year, 2005, 2007)
+table phase1 year, statistic(mean log_wage)
 restore
 
 * Basic DiD regression
@@ -1006,16 +1007,12 @@ reghdfe log_wage mgnrega rainfall, absorb(district_code year) cluster(district_c
 
 * Event study
 gen years_since_mgnrega = year - first_year_mgnrega
-forval i = -2/2 {
-    gen mgnrega_`i' = (years_since_mgnrega == `i')
-}
-
-reghdfe log_wage mgnrega_-2 mgnrega_-1 mgnrega_0 mgnrega_1 mgnrega_2, ///
+gen rel_shift = years_since_mgnrega + 10   // 9 is the year before treatment
+reghdfe log_wage ib9.rel_shift, ///
     absorb(district_code year) cluster(district_code)
 
 * Test for pre-trends
-test mgnrega_-2 = 0
-test mgnrega_-1 = 0
+test 8.rel_shift = 0
                     </div>
                     
                     <div class="code-example" tabindex="0" role="region" aria-label="Code example, scrolls sideways">

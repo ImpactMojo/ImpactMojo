@@ -149,6 +149,7 @@
         }
         
         .code-example {
+            white-space: pre-wrap;
             background: #2c3e50;
             color: white;
             padding: 12px;
@@ -690,7 +691,7 @@ body { padding-top: 56px; }
                         </tbody>
                     </table></div>
                     
-                    <div class="code-example">
+                    <div class="code-example" tabindex="0" role="region" aria-label="Code example, scrolls sideways">
 * Stata: Converting log coefficients correctly
 display "Percentage change: " (exp(0.08) - 1)*100  // 8.33%
 display "For binary variable: " (exp(0.5) - 1)*100  // 64.9%
@@ -825,7 +826,7 @@ display "For binary variable: " (exp(0.5) - 1)*100  // 64.9%
                         </ul>
                     </div>
                     
-                    <div class="code-example">
+                    <div class="code-example" tabindex="0" role="region" aria-label="Code example, scrolls sideways">
 * Stata: Multiple testing correction
 reg outcome treat1 treat2 treat3 controls
 test treat1 treat2 treat3, mtest(bonferroni)
@@ -873,7 +874,7 @@ p.adjust(p_values, method = "bonferroni")
                         </label></div>
                     </div>
                     
-                    <div class="code-example">
+                    <div class="code-example" tabindex="0" role="region" aria-label="Code example, scrolls sideways">
 * Stata: Comprehensive diagnostics
 reg y x controls
 predict resid, residuals
@@ -1030,11 +1031,13 @@ outlierTest(model)   # Outliers
                         </label></div>
                     </div>
                     
-                    <div class="code-example">
+                    <div class="code-example" tabindex="0" role="region" aria-label="Code example, scrolls sideways">
 * Stata: Event study for pre-trends testing
-gen rel_time = year - first_treat_year
-reg outcome i.rel_time##i.treated i.year i.district
-test 1.rel_time#1.treated 2.rel_time#1.treated // Test pre-trends
+* Shift event time by 10, because Stata factor variables cannot be negative
+gen rel_shift = year - first_treat_year + 10
+replace rel_shift = 9 if missing(first_treat_year)   // never treated
+reghdfe outcome ib9.rel_shift, absorb(district year) vce(cluster district)
+test 7.rel_shift 8.rel_shift   // pre-trends: 3 and 2 years before
 
 # R: Event study
 library(fixest)
@@ -1073,10 +1076,12 @@ iplot(model)
                         </ul>
                     </div>
                     
-                    <div class="code-example">
+                    <div class="code-example" tabindex="0" role="region" aria-label="Code example, scrolls sideways">
 * Stata: Proper RDD analysis
 rdrobust outcome running_var, c(cutoff)
-rdrobust outcome running_var, c(cutoff) h(5 10 15)  // Multiple bandwidths
+foreach bw in 5 10 15 {
+    rdrobust outcome running_var, c(cutoff) h(`bw')   // one bandwidth at a time
+}
 rddensity running_var, c(cutoff)  // McCrary test
 
 # R: Proper RDD analysis
@@ -1113,7 +1118,7 @@ rddensity(running_var, c = cutoff)
                         </ul>
                     </div>
                     
-                    <div class="code-example">
+                    <div class="code-example" tabindex="0" role="region" aria-label="Code example, scrolls sideways">
 * Stata: Professional table output
 eststo clear
 reg outcome treatment controls

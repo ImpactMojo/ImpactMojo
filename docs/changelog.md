@@ -2,6 +2,16 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.452.0 - December 25, 2026 (Serious errors in the handouts corrected)
+
+### Fixed
+
+- **Serious errors in 60 handouts corrected** (#1517). Law and figures that had gone out of date are brought to December 2026, among them the 2026 change to the transgender persons Act, the repeal of MGNREGA, the 107th constitutional amendment and the World Bank's 2023-24 poverty estimates.
+- **Wrong statements in the handouts** (#1517). The RTI application template no longer asks for a reason, the oleum gas leak case is cited for what it decided, and food grown for the family is no longer described as outside GDP.
+- **Invented practice figures are labelled as invented** (#1517). Several sheets credited made-up numbers to NFHS, the NSS or IHDS.
+- **Exercises that could not be done** (#1517). Missing numbers and answers are added to the development economics, care economy and decent work sheets, and the statistics and Stata code that did not work are fixed.
+- **Code and data that ran together** (#1517). On 17 sheets, code, survey data and worked figures appeared as one unbroken paragraph. Each line now has its own line.
+
 ## v10.451.0 - December 25, 2026 (Links to DevData Practice at its new address)
 
 ### Changed
