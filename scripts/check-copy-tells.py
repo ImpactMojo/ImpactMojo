@@ -85,6 +85,7 @@ RX = re.compile("|".join(PHRASES), re.I)
 
 # (path, phrase as it appears) -> reason
 EXEMPT = {
+    ("DeepDives/index.html", "Unlocking the Potential"): "title of a cited BCG report",
     ("courses/sel/readings.html", "Unlocking the Power"): "the published title of Brackett (2019), Permission to Feel, cited as a reading",
     ("101-courses/climate-essentials.html", "is not just"): "inside a quotation",
     ("blog/from-learner-to-leader.html", "Not just 'because the donor wants it' but"): "a learner's testimonial",

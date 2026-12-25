@@ -3,13 +3,14 @@
 the handouts pages from the site's own data.
 
   python3 scripts/landing/build_rooms.py          write the pages
+  python3 scripts/landing/build_rooms.py --only DeepDives/index.html   write one page
   python3 scripts/landing/build_rooms.py --check  fail if a page or a picture is stale
   python3 scripts/landing/build_rooms.py --art    print every drawn picture as JSON,
                                                   for scripts/landing/draw_rooms.mjs
 
 After adding a companion, a Deep Dive or a handout: add it to its data file
 (data/reading-companions.json, data/deep-dives.json, data/handouts-cards.json),
-run this, then node scripts/landing/draw_rooms.mjs for its picture.
+run this, then node scripts/landing/draw_rooms.mjs for its picture (Deep Dives have none).
 By the numbers is written by scripts/by-the-numbers/build.py."""
 import json
 import sys
@@ -40,7 +41,7 @@ def build():
     main, js, p, ld = dives.build()
     pics += p
     f = "DeepDives/index.html"
-    out[f] = page(f, main, js + "\n" + scripts(f, [f"{n} defer" for n in ACCOUNT[1:]] + TRANSLATE), ld)
+    out[f] = page(f, main, js + "\n" + scripts(f, [f"{n} defer" for n in ACCOUNT[1:]] + TRANSLATE), ld, ["/css/landing-dives.css"])
     main, js, p = handouts.build()
     pics += p
     out["handouts.html"] = page("handouts.html", main, js + "\n" + scripts("handouts.html", ["/js/auto-refresh.js defer"] + ACCOUNT + TRANSLATE))
@@ -63,6 +64,11 @@ def main():
                  f"{sorted(want ^ have)[0]}. Run node scripts/landing/draw_rooms.mjs")
         print(f"PASS - {len(out)} files and {len(pics)} pictures are current")
         return
+    if "--only" in sys.argv:
+        only = sys.argv[sys.argv.index("--only") + 1]
+        if only not in out:
+            fail(f"{only} is not written by this script")
+        out, missing = {only: out[only]}, []
     for f, text in out.items():
         (ROOT / f).write_text(text, encoding="utf-8")
         print(f"{f}: {len(text.encode()):,} bytes")

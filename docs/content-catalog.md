@@ -498,7 +498,7 @@ Eleven browser tools for research and evaluation work. Five builders are free to
 
 | Resource | Description | Access |
 |----------|-------------|--------|
-| **ImpactLex** | 494 development terms dictionary (PWA, hosted on ImpactMojo) | Free: [Browse](/impactlex/) |
+| **ImpactLex** | 567 development terms dictionary (PWA, hosted on ImpactMojo) | Free: [Browse](/impactlex/) |
 | **FieldCases** | 208 curated development cases from 117 countries | Free |
 | **NudgeKit** | 203 behaviour change techniques (BCTs) with South Asian context | Free: [Browse](/bct-repository) |
 | **Dataverse** | 373 data tools, APIs, and datasets | Free: [Browse](/dataverse.html) |
@@ -534,7 +534,7 @@ Eleven browser tools for research and evaluation work. Five builders are free to
 | Dataverse entries | 335 |
 | FieldCases | 208 (117 countries) |
 | DevDiscourses entries | 500+ |
-| ImpactLex terms | 494 |
+| ImpactLex terms | 567 |
 | NudgeKit BCTs | 203 |
 | NotebookLM study companions | 23 |
 | Languages supported | 6 (English, Hindi, Tamil, Bengali, Telugu, Marathi) |

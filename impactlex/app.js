@@ -117,10 +117,13 @@
 
   /* How an entry came to exist, read off the record and never inferred.
    *
-   * Measured over the 494 terms in the committed snapshot on 2026-09-23:
-   *   335 published, 159 still `seed`
-   *   226 drafted by a model (groq or gemini), 268 written by hand
-   *    34 carry a source; 460 do not
+   * Measured over the 567 terms in the committed snapshot on 2026-12-25:
+   *   335 published, 232 still `seed`
+   *   299 drafted by a model, 268 written by hand
+   *   127 carry a source there; reviewed.json supplies one for 400 entries
+   *
+   * `aiProvider: 'model'` marks an entry a language model drafted and nobody
+   * has edited. The older values, groq and gemini, were edited afterwards.
    *
    * All three used to look the same to a reader. A dictionary that a
    * practitioner quotes from should say which of its entries a person has
@@ -143,7 +146,7 @@
     unreviewed: { label: 'Not yet reviewed', test: (t) => !provenanceOf(t).reviewed },
     sourced: { label: 'With a source', test: (t) => provenanceOf(t).sourced },
     checked: { label: 'Checked against a source', test: (t) => provenanceOf(t).checked },
-    new: { label: 'Added in July 2026', test: (t) => String(t.createdAt || '').startsWith('2026-07') },
+    new: { label: 'Added since July 2026', test: (t) => String(t.createdAt || '') >= '2026-07' },
   };
 
   // The lines the full entry prints under "How this entry was written".
@@ -156,9 +159,11 @@
       ...(prov.checked
         ? [['ok', `Definition checked against the source cited above on ${escapeHtml(String(t.checkedAt))}.`]]
         : []),
-      prov.aiDrafted
-        ? ['warn', `First draft written by a language model (${escapeHtml(String(t.aiProvider))}), then edited.`]
-        : ['ok', 'Written by hand.'],
+      !prov.aiDrafted
+        ? ['ok', 'Written by hand.']
+        : t.aiProvider === 'model' && !prov.reviewed
+          ? ['warn', 'Drafted by a language model. No person has reviewed it yet.']
+          : ['warn', `First draft written by a language model${t.aiProvider === 'model' ? '' : ` (${escapeHtml(String(t.aiProvider))})`}, then edited.`],
       prov.sourced
         ? ['ok', 'Carries a citation, listed above.']
         : ['warn', 'No citation. Check it against a primary source before quoting it.'],

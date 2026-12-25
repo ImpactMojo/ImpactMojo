@@ -1,10 +1,12 @@
 #!/usr/bin/env node
 // Draws the blog covers in covers.mjs to assets/images/blog/<slug>/cover.jpg, and writes their alt text
-// onto the cards in blog.html.
+// onto the cards in blog.html. It also puts ?v=<hash of the picture> on every cover address, in blog.html and
+// in the posts, so a reader who has the old picture gets the new one.
 //   CHROME=/path/to/chrome node scripts/blog-covers/render.mjs [slug ...]
 // Needs playwright. The font is the one in the posts' figures.
 import { createRequire } from 'node:module';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { covers, tint } from './covers.mjs';
 import { W, H, defs } from './kit.mjs';
 const require = createRequire(import.meta.url);
@@ -28,3 +30,9 @@ const file = `${root}blog.html`;
 let html = readFileSync(file, 'utf8');
 for (const [slug, c] of Object.entries(covers)) html = html.replace(new RegExp(`(<img[^>]*blog/${slug}/cover\\.jpg[^>]*? alt=")[^"]*"`), (_, a) => `${a}${c.alt}"`);
 writeFileSync(file, html);
+for (const f of ['blog.html', ...readdirSync(root + 'blog').filter(n => n.endsWith('.html')).map(n => 'blog/' + n)]) {
+  const before = readFileSync(root + f, 'utf8');
+  const after = before.replace(/(src="[^"]*?)(assets\/images\/blog\/[^"\/]+\/cover\.jpg)(?:\?v=\w*)?"/g, (m, a, path) => existsSync(root + path)
+    ? `${a}${path}?v=${createHash('md5').update(readFileSync(root + path)).digest('hex').slice(0, 8)}"` : m);
+  if (after !== before) writeFileSync(root + f, after);
+}

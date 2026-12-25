@@ -68,10 +68,10 @@ def img(pic, cls, w, h, lazy=True, alt=""):
     return f'<img class="{cls}" src="/{pic["file"]}" alt="{E(alt)}" width="{w}" height="{h}"{load_} decoding="async">'
 
 
-DROP_CSS = r'(?:/css/(?:fonts|site-chrome|plain-hero|impact-bold|landing|landing-rooms)\.css|/assets/css/booksummary-dark\.css|https://cdnjs\.cloudflare\.com/ajax/libs/intro\.js/[^"]*|https://fonts\.googleapis\.com/[^"]*)'
+DROP_CSS = r'(?:/css/(?:fonts|site-chrome|plain-hero|impact-bold|landing|landing-rooms|landing-dives)\.css|/assets/css/booksummary-dark\.css|https://cdnjs\.cloudflare\.com/ajax/libs/intro\.js/[^"]*|https://fonts\.googleapis\.com/[^"]*)'
 
 
-def head(page, ld=None):
+def head(page, ld=None, extra=()):
     """The page's own head, with its old stylesheets out and the shared ones in.
     Title, share block, analytics and icons are left exactly as they are."""
     text = (ROOT / page).read_text(encoding="utf-8")
@@ -91,7 +91,7 @@ def head(page, ld=None):
             fail(f"{page}: expected one JSON-LD block, found {n}")
     root_page = "/" not in page
     css = [("/css/fonts.css", root_page), ("/css/site-chrome.css", root_page),
-           ("/css/landing.css", True), ("/css/landing-rooms.css", True)]
+           ("/css/landing.css", True), ("/css/landing-rooms.css", True)] + [(p, True) for p in extra]
     links = "\n".join(f'<link rel="stylesheet" href="{p}{"?v=" + stamp(p) if s else ""}">' for p, s in css)
     h = re.sub(r"\s*</head>", f"\n{links}\n</head>", h)
     return re.sub(r"\n\s*\n+", "\n", h)
@@ -115,9 +115,9 @@ def share():
     return m
 
 
-def page(path, main, after, ld=None):
+def page(path, main, after, ld=None, extra=()):
     out = f"""<!DOCTYPE html>
-{head(path, ld)}
+{head(path, ld, extra)}
 <body class="lp">
 <main class="page" id="main-content">
 {main.strip()}

@@ -11,7 +11,7 @@ This page documents how educational content is structured in ImpactMojo, for con
 | Free Studio tools | 35 | HTML/JS workbenches | Free |
 | Learning Games | 135 | 18 simulations + 117 puzzles | Free |
 | Pro Studio tools | 11 | On the main site, under /premium-tools/ | Paid tiers; five are free to use and charge only for export |
-| ImpactLex | 494 terms | PWA dictionary | Free |
+| ImpactLex | 567 terms | PWA dictionary | Free |
 | Dev Case Studies | 208 | Curated library | Free |
 | DevDiscourses | 500+ | Curated papers/books | Free |
 | Handouts | 84 | HTML pages | Free |
