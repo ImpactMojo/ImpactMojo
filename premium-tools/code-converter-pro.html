@@ -139,7 +139,7 @@ body { font-family: var(--font-main); background: var(--bg-primary); color: var(
 
 /* Editor Panels */
 .editor-container {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+  display: grid; grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr); gap: 0;
   min-height: 420px; border-bottom: 1px solid var(--border-soft);
 }
 .panel { display: flex; flex-direction: column; }
@@ -149,7 +149,7 @@ body { font-family: var(--font-main); background: var(--bg-primary); color: var(
 }
 .panel-header span { font-family: var(--font-heading); font-size: 0.85rem; font-weight: 700; color: var(--accent-blue); }
 .panel-actions { display: flex; gap: 6px; align-items: center; }
-.cc-pro-pill { display: inline-flex; align-items: center; gap: .25rem; background: linear-gradient(135deg,#F59E0B,#EF4444); color: #fff; font-weight: 700; font-size: .6rem; text-transform: uppercase; letter-spacing: .4px; padding: .12rem .45rem; border-radius: 5px; }
+.panel-header .cc-pro-pill { display: inline-flex; align-items: center; background: #B91C1C; color: #fff; font-family: inherit; font-weight: 700; font-size: .72rem; padding: .15rem .5rem; border-radius: 5px; }
 .panel-actions button {
   background: transparent; color: var(--text-secondary); border: 1px solid var(--border-soft);
   padding: 4px 10px; border-radius: var(--radius); cursor: pointer;
@@ -188,11 +188,11 @@ body { font-family: var(--font-main); background: var(--bg-primary); color: var(
 .snippet-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
 .snippet-card {
   background: var(--bg-panel); border: 1px solid var(--border-soft); border-radius: var(--radius);
-  padding: 12px 14px; cursor: pointer; transition: all 0.2s;
+  padding: 12px 14px; cursor: pointer; transition: all 0.2s; text-align: left; font: inherit;
 }
 .snippet-card:hover { border-color: var(--accent-gold); transform: translateY(-1px); }
-.snippet-card h4 { color: var(--accent-gold); font-size: 0.85rem; margin-bottom: 4px; }
-.snippet-card p { color: var(--text-secondary); font-size: 0.75rem; }
+.snippet-card strong { display: block; color: var(--accent-gold); font-size: 0.85rem; margin-bottom: 4px; }
+.snippet-card span { color: var(--text-secondary); font-size: 0.75rem; }
 
 /* Reference Table */
 .ref-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
@@ -228,7 +228,8 @@ body { font-family: var(--font-main); background: var(--bg-primary); color: var(
 
 /* Mobile */
 @media (max-width: 768px) {
-  .editor-container { grid-template-columns: 1fr; }
+  .editor-container { grid-template-columns: minmax(0, 1fr); }
+  .code-area { min-height: 220px; }
   .divider { width: 100%; height: 1px; }
   .topbar h1 { font-size: 1rem; }
   .selector-row { gap: 8px; }
@@ -420,6 +421,7 @@ body { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !i
 h1, h2, h3, h4, h5, h6 { font-family: 'Inter', sans-serif !important; }
 code, pre, .monospace, kbd, samp { font-family: 'JetBrains Mono', monospace !important; }
 /* Comments in the output panel: #6a6a8a is 3.4:1 on the dark panel. */
+body.dark-mode .code-display .fn, [data-theme="dark"] .code-display .fn, html.dark .code-display .fn { color: #5EEAD4; }
 body.dark-mode .code-display .cmt, [data-theme="dark"] .code-display .cmt, html.dark .code-display .cmt { color: #94A3B8; }
 /* The browse button's dark look was tied to the OS preference only; the site's own dark theme kept its white ground under the dark-theme link ink. */
 body.dark-mode .im-browse-btn, [data-theme="dark"] .im-browse-btn { color: rgba(255,255,255,0.9); background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.18); }
@@ -563,7 +565,7 @@ body.dark-mode .badge, [data-theme="dark"] .badge, html.dark .badge { background
     <div class="panel-header">
       <span id="tgtLabel">Output (Python)</span>
       <div class="panel-actions">
-        <span class="cc-pro-pill" title="Exporting needs a paid plan">★ Paid plan</span>
+        <span class="cc-pro-pill" title="Exporting needs a paid plan">Paid plan</span>
         <button onclick="copyOutput()">Copy</button>
         <button onclick="downloadOutput()">Download</button>
       </div>
@@ -607,155 +609,318 @@ body.dark-mode .badge, [data-theme="dark"] .badge, html.dark .badge { background
 var LANG_NAMES = { r: 'R', stata: 'Stata', python: 'Python', spss: 'SPSS' };
 var LANG_EXT = { r: '.R', stata: '.do', python: '.py', spss: '.sps' };
 
-var RULES = [
-  {
-    name: 'data_import',
-    patterns: {
-      r: /^(\w+)\s*<-\s*read\.csv\(["'](.+?)["']\)/,
-      stata: /^import\s+delimited\s+(?:using\s+)?["']?(.+?)["']?(?:,.*)?$/i,
-      python: /^(\w+)\s*=\s*pd\.read_csv\(["'](.+?)["']\)/,
-      spss: /^GET\s+FILE\s*=?\s*["'](.+?)["']/i
-    },
-    convert: function(m, src, tgt) {
-      var varName, fileName;
-      if (src === 'r') { varName = m[1]; fileName = m[2]; }
-      else if (src === 'stata') { varName = 'df'; fileName = m[1]; }
-      else if (src === 'python') { varName = m[1]; fileName = m[2]; }
-      else { varName = 'df'; fileName = m[1]; }
-      var templates = {
-        r: varName + ' <- read.csv("' + fileName + '")',
-        stata: 'import delimited using "' + fileName + '", clear',
-        python: varName + ' = pd.read_csv("' + fileName + '")',
-        spss: 'GET FILE = "' + fileName + '".'
-      };
-      return templates[tgt];
+/* CC-CORE-START: parse(src) gives an operation, emit(tgt) writes it. Tested by scripts/test-code-converter.mjs */
+var CC = (function () {
+  var V = '[A-Za-z_][\\w.]*', FN = { log: 1, log10: 1, exp: 1, sqrt: 1, abs: 1 };
+  function rx(s, f) { return new RegExp('^' + s.replace(/~V/g, V).replace(/ /g, '\\s*') + '$', f || ''); }
+  function no(why) { return { op: 'no', why: why }; }
+  function words(s) { return s.trim().split(/\s+/); }
+  function quoted(s) { var l = s.match(/["']([^"']+)["']/g); return l ? l.map(function (x) { return x.slice(1, -1); }) : []; }
+  function kind(f) { var m = f.toLowerCase().match(/\.(csv|sav|dta)$/); return m ? m[1] : null; }
+
+  /* One statement per entry, whatever the language does with line breaks. */
+  function split(code, src) {
+    var out = [], buf = '', depth = 0;
+    code.replace(/\r/g, '').split('\n').forEach(function (raw) {
+      var line = raw.trim();
+      if (!buf && (!line || isComment(line, src))) { out.push(line); return; }
+      if (src === 'stata') {
+        line = line.replace(/\s+\/\/(?!\/).*$/, '');
+        if (/\/\/\/.*$/.test(line)) { buf += line.replace(/\s*\/\/\/.*$/, '') + ' '; return; }
+        out.push((buf + line).trim()); buf = ''; return;
+      }
+      if (src === 'spss') {
+        buf += line + ' ';
+        if (/\.$/.test(line)) { out.push(buf.trim().replace(/\s*\.$/, '')); buf = ''; }
+        return;
+      }
+      line = line.replace(/\s+#[^"']*$/, '');
+      buf += (buf ? ' ' : '') + line;
+      depth = 0;
+      buf.replace(/"[^"]*"|'[^']*'/g, '').replace(/[()\[\]{}]/g, function (c) { depth += '([{'.indexOf(c) > -1 ? 1 : -1; return c; });
+      if (depth <= 0 && !/(<-|=|~|\+|\\)$/.test(buf)) { out.push(buf.trim()); buf = ''; }
+    });
+    if (buf.trim()) out.push(src === 'spss' ? buf.trim().replace(/\s*\.$/, '') : buf.trim());
+    return out;
+  }
+  function isComment(s, src) { return src === 'r' || src === 'python' ? s[0] === '#' : s[0] === '*' || (src === 'stata' && s.slice(0, 2) === '//'); }
+
+  /* Expressions become tokens with bare variable names. Anything unknown is refused. */
+  function expr(s, src, data) {
+    if (src === 'r' || src === 'python') {
+      s = s.replace(new RegExp('\\b' + data + '\\$(' + V + ')', 'g'), '$1').replace(new RegExp('\\b' + data + '\\[["\'](' + V + ')["\']\\]', 'g'), '$1').replace(/\bnp\./g, '');
     }
-  },
-  {
-    name: 'descriptive',
-    patterns: {
-      r: /^summary\((\w+)\)/,
-      stata: /^summarize(?:\s+(\w+))?/i,
-      python: /^(?:print\()?(\w+)\.describe\(\)\)?/,
-      spss: /^DESCRIPTIVES\s+(?:VARIABLES\s*=\s*)?(.+?)(?:\s*\/|\.)/i
-    },
-    convert: function(m, src, tgt) {
-      var v = m[1] || 'df';
-      return { r: 'summary(' + v + ')', stata: 'summarize ' + v, python: 'print(' + v + '.describe())', spss: 'DESCRIPTIVES VARIABLES = ' + v + '.' }[tgt];
+    s = s.replace(/\*\*/g, '^');
+    if (src === 'spss') s = s.replace(/<>|~=|\bNE\b/gi, '!=').replace(/\bAND\b/gi, '&').replace(/\bOR\b/gi, '|').replace(/([^<>!=])=(?!=)/g, '$1==');
+    if (src === 'stata') s = s.replace(/~=/g, '!=');
+    var t = s.match(/"[^"]*"|'[^']*'|\d*\.?\d+|[A-Za-z_][\w.]*|==|!=|<=|>=|\S/g) || [], out = [];
+    for (var i = 0; i < t.length; i++) {
+      var x = t[i], call = t[i + 1] === '(';
+      if (/^[A-Za-z_]/.test(x)) {
+        if (!call) { out.push({ v: x }); continue; }
+        var f = x.toLowerCase(); f = { ln: 'log', lg10: 'log10' }[f] || f;
+        if (!FN[f]) return null;
+        out.push({ f: f });
+      } else if (/^["'\d.]/.test(x) || /^(==|!=|<=|>=|[<>+\-*\/^&|()])$/.test(x)) out.push({ s: x });
+      else return null;
     }
-  },
-  {
-    name: 'regression',
-    patterns: {
-      r: /^(\w+)\s*<-\s*lm\((\w+)\s*~\s*(.+?),\s*data\s*=\s*(\w+)\)/,
-      stata: /^reg(?:ress)?\s+(\w+)\s+(.+)/i,
-      python: /^(\w+)\s*=\s*sm\.OLS\((\w+)\[["'](\w+)["']\],\s*sm\.add_constant\((\w+)\[["'](.+?)["']\]\)\)\.fit\(\)/,
-      spss: /^REGRESSION\s+\/DEPENDENT\s+(\w+)\s+\/METHOD\s*=\s*ENTER\s+(.+?)(?:\.)/i
-    },
-    convert: function(m, src, tgt) {
-      var dv, ivs, data, mdl;
-      if (src === 'r') { mdl = m[1]; dv = m[2]; ivs = m[3].trim().split(/\s*\+\s*/); data = m[4]; }
-      else if (src === 'stata') { dv = m[1]; ivs = m[2].trim().split(/\s+/); data = 'df'; mdl = 'model'; }
-      else if (src === 'python') { mdl = m[1]; dv = m[3]; ivs = m[5].split(/["'],\s*["']/); data = m[4] || m[2]; }
-      else { dv = m[1]; ivs = m[2].trim().split(/\s+/); data = 'df'; mdl = 'model'; }
-      var t = {
-        r: mdl + ' <- lm(' + dv + ' ~ ' + ivs.join(' + ') + ', data = ' + data + ')\nsummary(' + mdl + ')',
-        stata: 'reg ' + dv + ' ' + ivs.join(' '),
-        python: mdl + ' = sm.OLS(' + data + '["' + dv + '"], sm.add_constant(' + data + '["' + ivs.join('", "') + '"])).fit()\nprint(' + mdl + '.summary())',
-        spss: 'REGRESSION\n  /DEPENDENT ' + dv + '\n  /METHOD = ENTER ' + ivs.join(' ') + '.'
-      };
-      return t[tgt];
+    while (out.length > 2 && out[0].s === '(' && shut(out) === out.length - 1) out = out.slice(1, -1);
+    return out.length ? out : null;
+  }
+  function shut(ex) { for (var i = 0, d = 0; i < ex.length; i++) { if (ex[i].s === '(') d++; if (ex[i].s === ')' && !--d) return i; } return -1; }
+  function has(ex, re) { return ex.some(function (k) { return k.s && re.test(k.s); }); }
+  function show(ex, tgt, data, leaf) {
+    if ((tgt === 'python' || tgt === 'stata') && has(ex, /^(==|!=|<=|>=|[<>])$/)) {
+      var parts = [[]], ops = [], d = 0;
+      ex.forEach(function (k) { if (k.s === '(') d++; if (k.s === ')') d--; if (!d && /^[&|]$/.test(k.s || '')) { ops.push(k.s); parts.push([]); } else parts[parts.length - 1].push(k); });
+      if (ops.length || !leaf) return parts.map(function (p, i) {
+        var t;
+        if (p[0].s === '(' && shut(p) === p.length - 1 && has(p, /^[&|]$/)) t = '(' + show(p.slice(1, -1), tgt, data) + ')';
+        else {
+          while (p.length > 2 && p[0].s === '(' && shut(p) === p.length - 1) p = p.slice(1, -1);
+          var b = tgt === 'stata' && p.length === 3 && /^>=?$/.test(p[1].s || '') && p[0].v;
+          t = show(p, tgt, data, true) + (b ? ' & !missing(' + b + ')' : '');
+          if (tgt === 'python' ? ops.length : b && ops.indexOf('|') > -1) t = '(' + t + ')';
+        }
+        return t + (ops[i] ? ' ' + ops[i] + ' ' : '');
+      }).join('');
     }
-  },
-  {
-    name: 'ttest',
-    patterns: {
-      r: /^t\.test\((\w+)\s*~\s*(\w+),\s*data\s*=\s*(\w+)\)/,
-      stata: /^ttest\s+(\w+),\s*by\((\w+)\)/i,
-      python: /^(?:stat,\s*p\s*=\s*)?(?:stats\.)?ttest_ind\((.+?),\s*(.+?)\)/,
-      spss: /^T-TEST\s+GROUPS\s*=\s*(\w+).*\/VARIABLES\s*=\s*(\w+)/i
-    },
-    convert: function(m, src, tgt) {
-      var testVar, groupVar, data;
-      if (src === 'r') { testVar = m[1]; groupVar = m[2]; data = m[3]; }
-      else if (src === 'stata') { testVar = m[1]; groupVar = m[2]; data = 'df'; }
-      else if (src === 'python') { testVar = 'outcome'; groupVar = 'group'; data = 'df'; }
-      else { groupVar = m[1]; testVar = m[2]; data = 'df'; }
-      return {
-        r: 't.test(' + testVar + ' ~ ' + groupVar + ', data = ' + data + ')',
-        stata: 'ttest ' + testVar + ', by(' + groupVar + ')',
-        python: 'stat, p = stats.ttest_ind(\n    ' + data + '[' + data + '["' + groupVar + '"] == 0]["' + testVar + '"],\n    ' + data + '[' + data + '["' + groupVar + '"] == 1]["' + testVar + '"]\n)',
-        spss: 'T-TEST GROUPS = ' + groupVar + '(0 1)\n  /VARIABLES = ' + testVar + '.'
-      }[tgt];
+    var fn = { python: { log: 'np.log', log10: 'np.log10', exp: 'np.exp', sqrt: 'np.sqrt', abs: 'np.abs' }, spss: { log: 'LN', log10: 'LG10', exp: 'EXP', sqrt: 'SQRT', abs: 'ABS' } }[tgt] || {};
+    var op = { python: { '^': '**' }, spss: { '^': '**', '==': '=', '!=': '<>', '&': 'AND', '|': 'OR' } }[tgt] || {};
+    var s = '';
+    ex.forEach(function (k, i) {
+      var p = ex[i - 1], x = k.f ? fn[k.f] || k.f : k.v ? (tgt === 'r' ? data + '$' + k.v : tgt === 'python' ? data + '["' + k.v + '"]' : k.v) : op[k.s] || k.s;
+      var unary = k.s === '-' && (!p || (p.s && p.s !== ')' && !/^["'\d.]/.test(p.s)));
+      var bin = k.s && /^(==|!=|<=|>=|[<>+\-*\/&|])$/.test(k.s) && !unary;
+      s += bin ? ' ' + x + ' ' : x;
+    });
+    return s;
+  }
+
+  function terms(list, src) {
+    var r = [];
+    for (var i = 0; i < list.length; i++) {
+      var x = list[i].trim(), m = x.match(src === 'stata' ? /^i\.([A-Za-z_]\w*)$/ : /^(?:factor|as\.factor|C)\(([A-Za-z_][\w.]*)\)$/);
+      if (m) { r.push({ v: m[1], cat: true }); continue; }
+      x = x.replace(/^c\./, '');
+      if (!new RegExp('^' + V + '$').test(x)) return null;
+      r.push({ v: x });
     }
-  },
-  {
-    name: 'correlation',
-    patterns: {
-      r: /^cor\((\w+)\[,\s*c\(["'](.+?)["']\)\]\)/,
-      stata: /^(?:pwcorr|correlate)\s+(.+)/i,
-      python: /^(\w+)\[?\[?["']?(.+?)["']?\]?\]?\.corr\(\)/,
-      spss: /^CORRELATIONS\s+\/VARIABLES\s*=\s*(.+?)(?:\.)/i
-    },
-    convert: function(m, src, tgt) {
-      var vars, data;
-      if (src === 'r') { data = m[1]; vars = m[2].split(/["'],\s*["']/); }
-      else if (src === 'stata') { vars = m[1].trim().split(/\s+/); data = 'df'; }
-      else if (src === 'python') { data = m[1]; vars = m[2].split(/["'],\s*["']/); }
-      else { vars = m[1].trim().split(/\s+/); data = 'df'; }
-      return {
-        r: 'cor(' + data + '[, c("' + vars.join('", "') + '")])',
-        stata: 'correlate ' + vars.join(' '),
-        python: 'print(' + data + '[["' + vars.join('", "') + '"]].corr())',
-        spss: 'CORRELATIONS\n  /VARIABLES = ' + vars.join(' ') + '.'
-      }[tgt];
+    return r;
+  }
+  function model(op, name, y, list, src, data, robust) {
+    var xs = terms(list, src);
+    return xs ? { op: op, model: name, y: y, xs: xs, data: data, robust: robust } : no('interactions and transformed terms are not handled');
+  }
+
+  function parse(s, src, models) {
+    var m, q;
+    if (isComment(s, src)) return { op: 'comment', text: s.replace(/^[#*\/]+\s*/, '').replace(src === 'spss' ? /\.$/ : /\s+$/, '') };
+    if (src === 'r') {
+      if (/^(library|require)\(/.test(s)) return { op: 'skip' };
+      if ((m = s.match(rx('(~V) <- (?:utils::)?read[._]csv\\( (["\'].+?["\']) .*\\)')))) return { op: 'load', data: m[1], file: quoted(m[2])[0] };
+      if ((m = s.match(rx('(~V) <- (?:haven::)?read_(?:sav|dta)\\( (["\'].+?["\']) \\)')))) return { op: 'load', data: m[1], file: quoted(m[2])[0] };
+      if ((m = s.match(rx('(?:print\\()?summary\\( (~V) \\)\\)?')))) return models[m[1]] ? { op: 'results', model: m[1] } : { op: 'describe', data: m[1], vars: [] };
+      if ((m = s.match(rx('summary\\( (\\w+)\\$(~V) \\)')))) return { op: 'describe', data: m[1], vars: [m[2]] };
+      if ((m = s.match(rx('summary\\( (~V)\\[ , c\\((.+)\\) \\] \\)')))) return { op: 'describe', data: m[1], vars: quoted(m[2]) };
+      if ((m = s.match(rx('(~V) <- lm\\( (~V) ~ (.+?) , data = (~V) \\)')))) return model('ols', m[1], m[2], m[3].split('+'), src, m[4]);
+      if ((m = s.match(rx('(~V) <- glm\\( (~V) ~ (.+?) , (.+)\\)')))) {
+        q = m[4].match(/data\s*=\s*([A-Za-z_][\w.]*)/);
+        if (!q || !/family\s*=\s*["']?binomial(\(\s*\)|\(\s*(link\s*=\s*)?["']?logit["']?\s*\))?["']?\s*(,|$)/.test(m[4])) return no('only glm with family = binomial and the logit link is handled');
+        return model('logit', m[1], m[2], m[3].split('+'), src, q[1]);
+      }
+      if ((m = s.match(rx('t\\.test\\( (~V) ~ (~V) , data = (~V) (?:, var\\.equal = (TRUE|T|FALSE|F) )?\\)')))) return { op: 'ttest', y: m[1], g: m[2], data: m[3], equal: /^T/.test(m[4] || '') };
+      if ((m = s.match(rx('cor\\( (~V)\\[ , c\\((.+?)\\) \\] (?:, use = ["\'](.+?)["\'] )?\\)')))) return { op: 'corr', data: m[1], vars: quoted(m[2]), list: !/^pairwise/.test(m[3] || '') };
+      if ((m = s.match(rx('table\\( (\\w+)\\$(~V) , (\\w+)\\$(~V) \\)')))) return { op: 'cross', data: m[1], a: m[2], b: m[4] };
+      if ((m = s.match(rx('table\\( (\\w+)\\$(~V) \\)')))) return { op: 'freq', data: m[1], v: m[2] };
+      if ((m = s.match(rx('aggregate\\( (~V) ~ (~V) , data = (~V) , (?:FUN = )?mean \\)')))) return { op: 'means', y: m[1], g: m[2], data: m[3] };
+      if ((m = s.match(rx('names\\((~V)\\)\\[ names\\(\\1\\) == ["\'](.+?)["\'] \\] <- ["\'](.+?)["\']')))) return { op: 'rename', data: m[1], from: m[2], to: m[3] };
+      if ((m = s.match(rx('(~V) <- subset\\( (~V) , (.+)\\)')))) return keep(m[1], m[2], m[3].replace(/,\s*select\s*=.*/, '\u0000'), src);
+      if ((m = s.match(rx('(~V) <- (~V)\\[ (.+?) , \\]')))) return keep(m[1], m[2], m[3], src);
+      if ((m = s.match(rx('(\\w+)\\$(~V) <- (.+)')))) return newvar(m[1], m[2], m[3], src);
     }
-  },
-  {
-    name: 'variable_r',
-    patterns: {
-      r: /^(\w+)\$(\w+)\s*<-\s*(.+)/,
-      stata: /^gen(?:erate)?\s+(\w+)\s*=\s*(.+)/i,
-      python: /^(\w+)\[["'](\w+)["']\]\s*=\s*(.+)/,
-      spss: /^COMPUTE\s+(\w+)\s*=\s*(.+)\./i
-    },
-    convert: function(m, src, tgt) {
-      var data, varN, expr;
-      if (src === 'r') { data = m[1]; varN = m[2]; expr = m[3]; }
-      else if (src === 'stata') { varN = m[1]; expr = m[2]; data = 'df'; }
-      else if (src === 'python') { data = m[1]; varN = m[2]; expr = m[3]; }
-      else { varN = m[1]; expr = m[2]; data = 'df'; }
-      return {
-        r: data + '$' + varN + ' <- ' + expr,
-        stata: 'gen ' + varN + ' = ' + expr,
-        python: data + '["' + varN + '"] = ' + expr,
-        spss: 'COMPUTE ' + varN + ' = ' + expr + '.\nEXECUTE.'
-      }[tgt];
+    if (src === 'python') {
+      if (/^(import|from)\s/.test(s)) return { op: 'skip' };
+      if ((m = s.match(rx('(~V) = pd\\.read_(?:csv|stata|spss)\\( (["\'].+?["\']) .*\\)')))) return { op: 'load', data: m[1], file: quoted(m[2])[0] };
+      if ((m = s.match(rx('print\\( ?(.+)\\)')))) s = m[1].trim();
+      if ((m = s.match(rx('(~V)\\.summary\\(\\)')))) return { op: 'results', model: m[1] };
+      if ((m = s.match(/^(\w+)\.describe\(\)$/))) return { op: 'describe', data: m[1], vars: [] };
+      if ((m = s.match(/^(\w+)(\[.+\])\.describe\(\)$/))) return { op: 'describe', data: m[1], vars: quoted(m[2]) };
+      if ((m = s.match(/^(\w+)\s*=\s*smf\.(ols|logit)\(\s*(?:formula\s*=\s*)?["'](\w+)\s*~\s*(.+?)["']\s*,\s*(?:data\s*=\s*)?(\w+)\s*\)\.fit\((.*)\)$/))) {
+        if (m[6] && !/^\s*cov_type\s*=\s*["']HC1["']\s*$/.test(m[6])) return no('only plain or HC1 standard errors are handled');
+        return model(m[2], m[1], m[3], m[4].split('+'), src, m[5], !!m[6]);
+      }
+      if ((m = s.match(/^(\w+)\s*=\s*sm\.OLS\(\s*(\w+)\[["'](\w+)["']\]\s*,\s*sm\.add_constant\(\s*\2(\[.+\])\s*\)\s*(?:,\s*missing\s*=\s*["']drop["']\s*)?\)\.fit\(\)$/))) return model('ols', m[1], m[3], quoted(m[4]), src, m[2]);
+      if ((m = s.match(/^(?:\w+\s*,\s*\w+\s*=\s*)?(?:stats\.)?ttest_ind\(\s*(\w+)\[\1\[["'](\w+)["']\]\s*==\s*[^\]]+\]\[["'](\w+)["']\](?:\.dropna\(\))?\s*,\s*\1\[\1\[["']\2["']\]\s*==\s*[^\]]+\]\[["']\3["']\](?:\.dropna\(\))?\s*(?:,\s*equal_var\s*=\s*(True|False)\s*)?\)$/))) return { op: 'ttest', data: m[1], g: m[2], y: m[3], equal: m[4] !== 'False' };
+      if ((m = s.match(/^(\w+)\[(\[.+\])\](\.dropna\(\))?\.corr\(\)$/))) return { op: 'corr', data: m[1], vars: quoted(m[2]), list: !!m[3] };
+      if ((m = s.match(/^pd\.crosstab\(\s*(\w+)\[["'](\w+)["']\]\s*,\s*\1\[["'](\w+)["']\]\s*\)$/))) return { op: 'cross', data: m[1], a: m[2], b: m[3] };
+      if ((m = s.match(/^(\w+)\[["'](\w+)["']\]\.value_counts\(\)$/))) return { op: 'freq', data: m[1], v: m[2] };
+      if ((m = s.match(/^(\w+)\.groupby\(["'](\w+)["']\)\[["'](\w+)["']\]\.mean\(\)$/))) return { op: 'means', data: m[1], g: m[2], y: m[3] };
+      if ((m = s.match(/^(\w+)\s*=\s*\1\.rename\(\s*columns\s*=\s*\{\s*["'](\w+)["']\s*:\s*["'](\w+)["']\s*\}\s*\)$/))) return { op: 'rename', data: m[1], from: m[2], to: m[3] };
+      if ((m = s.match(/^(\w+)\[["'](\w+)["']\]\s*=\s*(.+)$/))) return newvar(m[1], m[2], m[3], src);
+      if ((m = s.match(/^(\w+)\s*=\s*(\w+)\[([^"'\[].*)\]$/))) return keep(m[1], m[2], m[3], src);
     }
-  },
-  {
-    name: 'crosstab',
-    patterns: {
-      r: /^table\((\w+)\$(\w+),\s*(\w+)\$(\w+)\)/,
-      stata: /^tab(?:ulate)?\s+(\w+)\s+(\w+)/i,
-      python: /^pd\.crosstab\((\w+)\[["'](\w+)["']\],\s*(\w+)\[["'](\w+)["']\]\)/,
-      spss: /^CROSSTABS\s+\/TABLES\s*=\s*(\w+)\s+BY\s+(\w+)/i
-    },
-    convert: function(m, src, tgt) {
-      var data, v1, v2;
-      if (src === 'r') { data = m[1]; v1 = m[2]; v2 = m[4]; }
-      else if (src === 'stata') { v1 = m[1]; v2 = m[2]; data = 'df'; }
-      else if (src === 'python') { data = m[1]; v1 = m[2]; v2 = m[4]; }
-      else { v1 = m[1]; v2 = m[2]; data = 'df'; }
-      return {
-        r: 'table(' + data + '$' + v1 + ', ' + data + '$' + v2 + ')',
-        stata: 'tab ' + v1 + ' ' + v2,
-        python: 'pd.crosstab(' + data + '["' + v1 + '"], ' + data + '["' + v2 + '"])',
-        spss: 'CROSSTABS\n  /TABLES = ' + v1 + ' BY ' + v2 + '.'
-      }[tgt];
+    if (src === 'stata') {
+      if (/^(clear(\s+all)?|set\s+more\s+off|version\s+[\d.]+)$/i.test(s)) return { op: 'skip' };
+      if ((m = s.match(/^(?:import\s+(?:delimited|spss)|insheet|use)\s+(?:using\s+)?"?([^",]+?)"?\s*(?:,.*)?$/i))) return { op: 'load', data: 'df', file: m[1] };
+      if ((m = s.match(/^su(?:m|mm|mma|mmar|mmari|mmariz|mmarize)?(?:\s+([\w\s]+?))?\s*(,\s*d(etail)?)?$/))) return { op: 'describe', data: 'df', vars: m[1] ? words(m[1]) : [] };
+      if ((m = s.match(/^(reg|regr|regress|logit)\s+(\w+)\s+([^,]+?)\s*(?:,\s*(.+))?$/))) {
+        if (m[4] && !/^(r|robust|vce\(r(obust)?\))$/.test(m[4].trim())) return no('the option "' + m[4].trim() + '" is not handled');
+        if (/\s(if|in)\s/.test(' ' + m[3] + ' ')) return no('if and in conditions are not handled on a model; use keep if first');
+        return model(m[1] === 'logit' ? 'logit' : 'ols', 'model', m[2], words(m[3]), src, 'df', !!m[4]);
+      }
+      if ((m = s.match(/^ttest\s+(\w+)\s*,\s*by\(\s*(\w+)\s*\)\s*(unequal)?$/))) return { op: 'ttest', y: m[1], g: m[2], data: 'df', equal: !m[3] };
+      if ((m = s.match(/^(pwcorr|cor(?:r|re|rel|rela|relat|relate)?)\s+([\w\s]+)$/))) return { op: 'corr', data: 'df', vars: words(m[2]), list: m[1] !== 'pwcorr' };
+      if ((m = s.match(/^ta(?:b|bu|bul|bula|bulat|bulate)?\s+(\w+)\s+(\w+)$/))) return { op: 'cross', data: 'df', a: m[1], b: m[2] };
+      if ((m = s.match(/^ta(?:b|bu|bul|bula|bulat|bulate)?\s+(\w+)$/))) return { op: 'freq', data: 'df', v: m[1] };
+      if ((m = s.match(/^tabstat\s+(\w+)\s*,\s*by\(\s*(\w+)\s*\)\s*(?:s(?:tatistics|tats|tat)?\(\s*mean\s*\))?$/))) return { op: 'means', data: 'df', y: m[1], g: m[2] };
+      if ((m = s.match(/^ren(?:a|am|ame)?\s+(\w+)\s+(\w+)$/))) return { op: 'rename', data: 'df', from: m[1], to: m[2] };
+      if ((m = s.match(/^keep\s+if\s+(.+)$/))) return keep('df', 'df', m[1], src);
+      if ((m = s.match(/^g(?:e|en|ene|ener|enera|enerat|enerate)?\s+(?:byte\s+|int\s+|long\s+|float\s+|double\s+)?(\w+)\s*=\s*(.+)$/))) return newvar('df', m[1], m[2], src);
+    }
+    if (src === 'spss') {
+      if (/^(EXECUTE|EXE|DATASET\s.+|SET\s.+)$/i.test(s)) return { op: 'skip' };
+      if ((m = s.match(/^GET\s+(?:STATA\s+)?FILE\s*=?\s*["'](.+?)["']/i))) return { op: 'load', data: 'df', file: m[1] };
+      if ((m = s.match(/^DESCRIPTIVES\s+(?:VARIABLES\s*=?\s*)?([\w\s]+?)\s*(?:\/.*)?$/i))) return { op: 'describe', data: 'df', vars: /^ALL$/i.test(m[1]) ? [] : words(m[1]) };
+      if ((m = s.match(/^REGRESSION\s.*?\/?DEPENDENT\s*=?\s*(\w+)\s*\/METHOD\s*=?\s*ENTER\s+([\w\s]+)$/i))) return model('ols', 'model', m[1], words(m[2]), src, 'df');
+      if ((m = s.match(/^LOGISTIC\s+REGRESSION\s+(?:VARIABLES\s*=?\s*)?(\w+)\s*\/METHOD\s*=?\s*ENTER\s+([\w\s]+)$/i))) return model('logit', 'model', m[1], words(m[2]), src, 'df');
+      if ((m = s.match(/^T-TEST\s+GROUPS\s*=?\s*(\w+)\s*(?:\(.*?\))?\s*\/VARIABLES\s*=?\s*(\w+)$/i))) return { op: 'ttest', g: m[1], y: m[2], data: 'df', equal: true, both: true };
+      if ((m = s.match(/^CORRELATIONS\s*\/?VARIABLES\s*=?\s*([\w\s]+?)\s*(?:\/MISSING\s*=?\s*(LISTWISE|PAIRWISE))?$/i))) return { op: 'corr', data: 'df', vars: words(m[1]), list: /^L/i.test(m[2] || '') };
+      if ((m = s.match(/^CROSSTABS\s*\/?TABLES\s*=?\s*(\w+)\s+BY\s+(\w+)$/i))) return { op: 'cross', data: 'df', a: m[1], b: m[2] };
+      if ((m = s.match(/^FREQUENCIES\s+(?:VARIABLES\s*=?\s*)?(\w+)$/i))) return { op: 'freq', data: 'df', v: m[1] };
+      if ((m = s.match(/^MEANS\s+(?:TABLES\s*=?\s*)?(\w+)\s+BY\s+(\w+)\s*(?:\/CELLS\s*=?\s*MEAN)?$/i))) return { op: 'means', data: 'df', y: m[1], g: m[2] };
+      if ((m = s.match(/^RENAME\s+VARIABLES\s*\(?\s*(\w+)\s*=\s*(\w+)\s*\)?$/i))) return { op: 'rename', data: 'df', from: m[1], to: m[2] };
+      if ((m = s.match(/^SELECT\s+IF\s+(.+)$/i))) return keep('df', 'df', m[1], src);
+      if ((m = s.match(/^COMPUTE\s+(\w+)\s*=\s*(.+)$/i))) return newvar('df', m[1], m[2], src);
+    }
+    return no('');
+  }
+  function newvar(data, name, e, src) {
+    var x = expr(e, src, data);
+    return !x ? no('this expression is not handled') : has(x, /^(==|!=|<=|>=|[<>&|])$/) ? no('new variables built from a condition are not handled') : { op: 'newvar', data: data, name: name, x: x };
+  }
+  function keep(to, from, e, src) {
+    var x = to === from ? expr(e, src, from) : null;
+    return x && has(x, /^(==|!=|<=|>=|[<>])$/) ? { op: 'keep', data: to, x: x, src: src } : no(to === from ? 'this condition is not handled' : 'a second dataset is not handled');
+  }
+
+  function c(tgt, t) { return tgt === 'stata' ? '* ' + t : tgt === 'spss' ? '* ' + t.replace(/\.\s*$/, '') + '.' : '# ' + t; }
+  function list(v) { return v.map(function (x) { return '"' + x + '"'; }).join(', '); }
+
+  function emit(o, tgt, st) {
+    var d = o.data, r = tgt === 'r', p = tgt === 'python', s = tgt === 'stata', use = st.use;
+    switch (o.op) {
+      case 'comment': return c(tgt, o.text);
+      case 'skip': return null;
+      case 'load':
+        var k = kind(o.file), f = '"' + o.file + '"';
+        if (!k) return no('only .csv, .dta and .sav files are handled');
+        if (r) return d + ' <- ' + { csv: 'read.csv', dta: 'haven::read_dta', sav: 'haven::read_sav' }[k] + '(' + f + ')';
+        if (p) { use.pd = 1; return d + ' = pd.' + { csv: 'read_csv', dta: 'read_stata', sav: 'read_spss' }[k] + '(' + f + ')'; }
+        if (s) return { csv: 'import delimited using ', dta: 'use ', sav: 'import spss using ' }[k] + f + ', clear';
+        return k === 'csv' ? no('SPSS needs every variable listed to read a CSV. File > Import Data > CSV writes that command for you') : k === 'dta' ? 'GET STATA FILE=' + f + '.' : 'GET FILE=' + f + '.';
+      case 'describe':
+        if (r) return !o.vars.length ? 'summary(' + d + ')' : o.vars.length === 1 ? 'summary(' + d + '$' + o.vars[0] + ')' : 'summary(' + d + '[, c(' + list(o.vars) + ')])';
+        if (p) return 'print(' + d + (o.vars.length ? '[[' + list(o.vars) + ']]' : '') + '.describe())';
+        return s ? ('summarize ' + o.vars.join(' ')).trim() : 'DESCRIPTIVES VARIABLES=' + (o.vars.length ? o.vars.join(' ') : 'ALL') + '.';
+      case 'results':
+        return r ? 'summary(' + o.model + ')' : p ? 'print(' + o.model + '.summary())' : null;
+      case 'ols': case 'logit':
+        var cat = o.xs.some(function (x) { return x.cat; }), w = o.op === 'ols';
+        var names = o.xs.map(function (x) { return x.cat ? (r ? 'factor(' + x.v + ')' : p ? 'C(' + x.v + ')' : 'i.' + x.v) : x.v; });
+        var tail = st.src === 'stata' || st.src === 'spss';
+        if (r) {
+          var l = o.model + ' <- ' + (w ? 'lm(' : 'glm(') + o.y + ' ~ ' + names.join(' + ') + ', data = ' + d + (w ? '' : ', family = binomial') + ')';
+          if (o.robust && !w) return no('robust standard errors on a logit are not handled for R');
+          return l + (o.robust ? '\nlmtest::coeftest(' + o.model + ', vcov = sandwich::vcovHC(' + o.model + ', type = "HC1"))' : tail ? '\nsummary(' + o.model + ')' : '');
+        }
+        if (p) { use.smf = 1; return o.model + ' = smf.' + o.op + '("' + o.y + ' ~ ' + names.join(' + ') + '", data=' + d + ').fit(' + (o.robust ? 'cov_type="HC1"' : '') + ')' + (tail ? '\nprint(' + o.model + '.summary())' : ''); }
+        if (s) return (w ? 'regress ' : 'logit ') + o.y + ' ' + names.join(' ') + (o.robust ? ', vce(robust)' : '');
+        if (cat) return no('SPSS needs a dummy variable for each category first');
+        if (o.robust) return no('this SPSS command has no robust standard errors');
+        var xs = o.xs.map(function (x) { return x.v; }).join(' ');
+        return w ? 'REGRESSION\n  /DEPENDENT ' + o.y + '\n  /METHOD=ENTER ' + xs + '.' : 'LOGISTIC REGRESSION VARIABLES ' + o.y + '\n  /METHOD=ENTER ' + xs + '.';
+      case 'ttest':
+        if (o.both) st.notes.push('SPSS prints the t-test both ways. This is the row that assumes equal variances.');
+        if (r) return 't.test(' + o.y + ' ~ ' + o.g + ', data = ' + d + (o.equal ? ', var.equal = TRUE' : '') + ')';
+        if (p) { use.stats = 1; return 'groups = [g["' + o.y + '"].dropna() for _, g in ' + d + '.groupby("' + o.g + '")]\nprint(stats.ttest_ind(*groups, equal_var=' + (o.equal ? 'True' : 'False') + '))'; }
+        if (s) return 'ttest ' + o.y + ', by(' + o.g + ')' + (o.equal ? '' : ' unequal');
+        st.notes.push('Change 0 and 1 to the two codes in ' + o.g + '. Read the row for ' + (o.equal ? 'equal variances assumed.' : 'equal variances not assumed.'));
+        return 'T-TEST GROUPS=' + o.g + '(0 1)\n  /VARIABLES=' + o.y + '.';
+      case 'corr':
+        if (r) return 'cor(' + d + '[, c(' + list(o.vars) + ')], use = "' + (o.list ? 'complete.obs' : 'pairwise.complete.obs') + '")';
+        if (p) return 'print(' + d + '[[' + list(o.vars) + ']]' + (o.list ? '.dropna()' : '') + '.corr())';
+        return s ? (o.list ? 'correlate ' : 'pwcorr ') + o.vars.join(' ') : 'CORRELATIONS\n  /VARIABLES=' + o.vars.join(' ') + '\n  /MISSING=' + (o.list ? 'LISTWISE' : 'PAIRWISE') + '.';
+      case 'cross':
+        if (p) use.pd = 1;
+        return r ? 'table(' + d + '$' + o.a + ', ' + d + '$' + o.b + ')' : p ? 'print(pd.crosstab(' + d + '["' + o.a + '"], ' + d + '["' + o.b + '"]))' : s ? 'tabulate ' + o.a + ' ' + o.b : 'CROSSTABS\n  /TABLES=' + o.a + ' BY ' + o.b + '.';
+      case 'freq':
+        return r ? 'table(' + d + '$' + o.v + ')' : p ? 'print(' + d + '["' + o.v + '"].value_counts())' : s ? 'tabulate ' + o.v : 'FREQUENCIES VARIABLES=' + o.v + '.';
+      case 'means':
+        return r ? 'aggregate(' + o.y + ' ~ ' + o.g + ', data = ' + d + ', FUN = mean)' : p ? 'print(' + d + '.groupby("' + o.g + '")["' + o.y + '"].mean())' : s ? 'tabstat ' + o.y + ', by(' + o.g + ') statistics(mean)' : 'MEANS TABLES=' + o.y + ' BY ' + o.g + '\n  /CELLS=MEAN.';
+      case 'rename':
+        return r ? 'names(' + d + ')[names(' + d + ') == "' + o.from + '"] <- "' + o.to + '"' : p ? d + ' = ' + d + '.rename(columns={"' + o.from + '": "' + o.to + '"})' : s ? 'rename ' + o.from + ' ' + o.to : 'RENAME VARIABLES (' + o.from + ' = ' + o.to + ').';
+      case 'newvar':
+        if (p && o.x.some(function (x) { return x.f; })) use.np = 1;
+        var e = show(o.x, tgt, d);
+        return r ? d + '$' + o.name + ' <- ' + e : p ? d + '["' + o.name + '"] = ' + e : s ? 'generate ' + o.name + ' = ' + e : 'COMPUTE ' + o.name + ' = ' + e + '.\nEXECUTE.';
+      case 'keep':
+        var big = [];
+        o.x.forEach(function (x, i) { if (x.s === '>' || x.s === '>=') { var b = o.x[i - 1]; if (b && b.v && big.indexOf(b.v) < 0) big.push(b.v); } });
+        if (big.length && o.src === 'stata') st.notes.push('Stata counts a missing ' + big.join(' or ') + ' as very large and keeps it. The line below drops it.');
+        var keeps = { python: 1, stata: 1 };
+        if (has(o.x, /^!=$/) && !keeps[o.src] !== !keeps[tgt]) st.notes.push('With "not equal", ' + (keeps[tgt] ? 'this line keeps rows where the value is missing. Your original dropped them.' : 'this line drops rows where the value is missing. Your original kept them.'));
+        if (p && o.x.some(function (x) { return x.f; })) use.np = 1;
+        var q = show(o.x, tgt, d);
+        if (r) return d + ' <- subset(' + d + ', ' + show(o.x, 'plain', d) + ')';
+        if (p) return d + ' = ' + d + '[' + q + ']';
+        if (s) return 'keep if ' + q;
+        return 'SELECT IF (' + q + ').\nEXECUTE.';
     }
   }
-];
+
+  function convert(code, src, tgt) {
+    var st = { use: {}, notes: [], src: src }, models = {}, seen = {}, body = [], done = 0, left = 0;
+    split(code, src).forEach(function (s) {
+      if (!s) { if (body.length && body[body.length - 1] !== '') body.push(''); return; }
+      var o = parse(s, src, models);
+      if (o.model && o.op !== 'results') models[o.model] = 1;
+      if (o.data) seen[o.data] = 1;
+      var x = o.op === 'no' ? o : emit(o, tgt, st);
+      if (x === null) return;
+      if (x.op === 'no') { left++; body.push(c(tgt, 'NOT CONVERTED' + (x.why ? ' (' + x.why + ')' : '') + ': ' + s)); return; }
+      if (o.op !== 'comment') done++;
+      st.notes.forEach(function (n) { body.push(c(tgt, n)); }); st.notes = [];
+      body.push(x);
+    });
+    if (Object.keys(seen).length > 1 && (tgt === 'stata' || tgt === 'spss')) body.unshift(c(tgt, 'Your code uses more than one dataset. Open each one before the lines that need it.'));
+    var h = [], u = st.use;
+    if (tgt === 'python') {
+      if (u.pd) h.push('import pandas as pd'); if (u.np) h.push('import numpy as np');
+      if (u.smf) h.push('import statsmodels.formula.api as smf'); if (u.stats) h.push('from scipy import stats');
+      if (h.length) h.push('');
+    }
+    return { code: h.concat(body).join('\n').replace(/\n+$/, '') + '\n', done: done, left: left };
+  }
+
+  /* One pass, so a highlighted word is never matched again. Returns [class, text]
+     pairs, which the page writes as text and never as HTML. */
+  function paint(code, lang) {
+    var com = lang === 'stata' || lang === 'spss' ? '^\\*.*$' : '#.*$';
+    var kw = 'library|import|from|as|for|in|print|summary|regress|logit|summarize|tabulate|tabstat|correlate|pwcorr|ttest|generate|rename|keep|use|clear|GET|DATA|STATA|FILE|COMPUTE|EXECUTE|REGRESSION|LOGISTIC|DESCRIPTIVES|CORRELATIONS|CROSSTABS|FREQUENCIES|MEANS|SELECT|IF|T-TEST|VARIABLES|TABLES|DEPENDENT|METHOD|ENTER|BY';
+    var re = new RegExp('(' + com + ')|("[^"\\n]*")|\\b(' + kw + ')\\b|([A-Za-z_][\\w.]*)(?=\\()', 'gm');
+    var out = [], at = 0, m;
+    while ((m = re.exec(code))) {
+      if (m.index > at) out.push(['', code.slice(at, m.index)]);
+      out.push([m[1] ? 'cmt' : m[2] ? 'str' : m[3] ? 'kw' : 'fn', m[0]]);
+      at = m.index + m[0].length;
+    }
+    if (at < code.length) out.push(['', code.slice(at)]);
+    return out;
+  }
+  return { convert: convert, paint: paint };
+})();
+/* CC-CORE-END */
 
 /* ===== Snippets ===== */
 var SNIPPETS = [
@@ -773,78 +938,41 @@ var SNIPPETS = [
 
 /* ===== Reference ===== */
 var REF = [
-  ['Data Import', 'read.csv("f.csv")', 'import delimited "f.csv"', 'pd.read_csv("f.csv")', 'GET FILE = "f.csv".'],
-  ['Descriptives', 'summary(df)', 'summarize', 'df.describe()', 'DESCRIPTIVES VARIABLES = ALL.'],
-  ['Regression', 'lm(y ~ x, data=df)', 'reg y x', 'sm.OLS(y, X).fit()', 'REGRESSION /DEPENDENT y /METHOD=ENTER x.'],
-  ['T-Test', 't.test(y ~ g, data=df)', 'ttest y, by(g)', 'ttest_ind(g0, g1)', 'T-TEST GROUPS=g /VARIABLES=y.'],
-  ['Correlation', 'cor(df[,c("a","b")])', 'correlate a b', 'df[["a","b"]].corr()', 'CORRELATIONS /VARIABLES=a b.'],
-  ['New Variable', 'df$z <- expr', 'gen z = expr', 'df["z"] = expr', 'COMPUTE z = expr.'],
-  ['Crosstab', 'table(df$a, df$b)', 'tab a b', 'pd.crosstab(df["a"],df["b"])', 'CROSSTABS /TABLES=a BY b.'],
-  ['Frequency', 'table(df$x)', 'tab x', 'df["x"].value_counts()', 'FREQUENCIES VARIABLES=x.']
+  ['Read a CSV', 'df <- read.csv("f.csv")', 'import delimited using "f.csv", clear', 'df = pd.read_csv("f.csv")', 'File > Import Data > CSV'],
+  ['Summarise', 'summary(df)', 'summarize', 'df.describe()', 'DESCRIPTIVES VARIABLES=ALL.'],
+  ['Count values', 'table(df$x)', 'tabulate x', 'df["x"].value_counts()', 'FREQUENCIES VARIABLES=x.'],
+  ['Cross-tabulate', 'table(df$a, df$b)', 'tabulate a b', 'pd.crosstab(df["a"], df["b"])', 'CROSSTABS /TABLES=a BY b.'],
+  ['Mean by group', 'aggregate(y ~ g, data = df, FUN = mean)', 'tabstat y, by(g)', 'df.groupby("g")["y"].mean()', 'MEANS TABLES=y BY g /CELLS=MEAN.'],
+  ['Linear regression', 'lm(y ~ x, data = df)', 'regress y x', 'smf.ols("y ~ x", data=df).fit()', 'REGRESSION /DEPENDENT y /METHOD=ENTER x.'],
+  ['Logit', 'glm(y ~ x, data = df, family = binomial)', 'logit y x', 'smf.logit("y ~ x", data=df).fit()', 'LOGISTIC REGRESSION VARIABLES y /METHOD=ENTER x.'],
+  ['t-test, equal variances', 't.test(y ~ g, data = df, var.equal = TRUE)', 'ttest y, by(g)', 'stats.ttest_ind(a, b)', 'T-TEST GROUPS=g(0 1) /VARIABLES=y.'],
+  ['t-test, unequal variances', 't.test(y ~ g, data = df)', 'ttest y, by(g) unequal', 'stats.ttest_ind(a, b, equal_var=False)', 'T-TEST GROUPS=g(0 1) /VARIABLES=y.'],
+  ['Correlation', 'cor(df[, c("a", "b")], use = "complete.obs")', 'correlate a b', 'df[["a", "b"]].dropna().corr()', 'CORRELATIONS /VARIABLES=a b /MISSING=LISTWISE.'],
+  ['New variable', 'df$z <- log(df$x)', 'generate z = log(x)', 'df["z"] = np.log(df["x"])', 'COMPUTE z = LN(x).'],
+  ['Keep some rows', 'df <- subset(df, age > 18)', 'keep if age > 18 & !missing(age)', 'df = df[df["age"] > 18]', 'SELECT IF (age > 18).'],
+  ['Rename', 'names(df)[names(df) == "a"] <- "b"', 'rename a b', 'df = df.rename(columns={"a": "b"})', 'RENAME VARIABLES (a = b).']
 ];
 
-/* ===== Conversion Engine ===== */
-function convertLine(line, src, tgt) {
-  var trimmed = line.trim();
-  if (!trimmed) return '';
-  if (trimmed.startsWith('#') || trimmed.startsWith('//') || trimmed.startsWith('*')) {
-    return '# ' + trimmed.replace(/^[#/*]+\s*/, '');
-  }
-  for (var i = 0; i < RULES.length; i++) {
-    var rule = RULES[i];
-    var pat = rule.patterns[src];
-    if (!pat) continue;
-    var m = trimmed.match(pat);
-    if (m) {
-      return rule.convert(m, src, tgt);
-    }
-  }
-  return '# [no conversion rule] ' + trimmed;
-}
-
-function addImportHeader(tgt) {
-  var headers = {
-    r: '# R script\nlibrary(tidyverse)\n',
-    stata: '* Stata do-file\nclear all\nset more off\n',
-    python: '# Python script\nimport pandas as pd\nimport numpy as np\nimport statsmodels.api as sm\nfrom scipy import stats\n',
-    spss: '* SPSS Syntax.\nSET PRINTBACK = ON.\n'
-  };
-  return headers[tgt] || '';
-}
-
+/* ===== Conversion ===== */
+var rawOutput = '';
 function convertCode() {
   var src = document.getElementById('srcLang').value;
   var tgt = document.getElementById('tgtLang').value;
   var code = document.getElementById('srcCode').value;
   if (src === tgt) { setStatus('Source and target languages are the same.'); return; }
   if (!code.trim()) { setStatus('Enter source code first.'); return; }
-
-  var lines = code.split('\n');
-  var output = addImportHeader(tgt) + '\n';
-  var converted = 0, skipped = 0;
-  for (var i = 0; i < lines.length; i++) {
-    var result = convertLine(lines[i], src, tgt);
-    if (result.indexOf('[no conversion rule]') === -1 && result.trim()) converted++;
-    else if (result.indexOf('[no conversion rule]') !== -1) skipped++;
-    output += result + '\n';
-  }
-  rawOutput = output;
-  renderHighlighted(output, tgt);
-  setStatus('Converted ' + converted + ' line(s). ' + (skipped > 0 ? skipped + ' line(s) unmatched.' : 'All lines matched.'));
-  document.getElementById('lineCount').textContent = 'Lines: ' + lines.length;
-}
-
-var rawOutput = '';
-
-function renderHighlighted(code, lang) {
-  var el = document.getElementById('outDisplay');
-  var escaped = code.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  // Basic syntax highlighting
-  escaped = escaped.replace(/(#.*|\/\/.*|\*.*)/g, '<span class="cmt">$1</span>');
-  escaped = escaped.replace(/\b(library|import|from|set|clear|gen|reg|tab|summarize|print|COMPUTE|EXECUTE|REGRESSION|DESCRIPTIVES|CORRELATIONS|CROSSTABS|T-TEST|GET|FREQUENCIES)\b/g, '<span class="kw">$1</span>');
-  escaped = escaped.replace(/\b(read\.csv|read_csv|lm|summary|OLS|fit|add_constant|ttest_ind|crosstab|describe|corr|value_counts|t\.test|cor|table|log)\b/g, '<span class="fn">$1</span>');
-  escaped = escaped.replace(/"([^"]*)"/g, '"<span class="str">$1</span>"');
-  el.innerHTML = escaped;
+  var res = CC.convert(code, src, tgt);
+  rawOutput = res.code;
+  var view = document.getElementById('outDisplay');
+  view.textContent = '';
+  CC.paint(res.code, tgt).forEach(function (t) {
+    var el = document.createElement('span');
+    if (t[0]) el.className = t[0];
+    el.textContent = t[1];
+    view.appendChild(el);
+  });
+  setStatus((res.done === 1 ? '1 statement' : res.done + ' statements') + ' converted' + (res.left ? ', ' + res.left + ' left for you. Look for NOT CONVERTED.' : '.'));
+  document.getElementById('lineCount').textContent = 'Lines: ' + code.split('\n').length;
 }
 
 /* ===== UI Functions ===== */
@@ -922,10 +1050,11 @@ function loadSnippet(idx) {
   // Populate snippets
   var grid = document.getElementById('snippetGrid');
   SNIPPETS.forEach(function(s, i) {
-    var card = document.createElement('div');
+    var card = document.createElement('button');
+    card.type = 'button';
     card.className = 'snippet-card';
     card.onclick = function() { loadSnippet(i); };
-    card.innerHTML = '<h4>' + s.title + '</h4><p>' + s.cat + ' &middot; ' + LANG_NAMES[s.lang] + '</p>';
+    card.innerHTML = '<strong>' + s.title + '</strong><span>' + s.cat + ' &middot; ' + LANG_NAMES[s.lang] + '</span>';
     grid.appendChild(card);
   });
 

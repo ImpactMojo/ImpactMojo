@@ -3,1267 +3,219 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Visualization Cookbook (DevData Practice) | ImpactMojo</title>
+  <title>Visualization Cookbook | ImpactMojo</title>
 <!-- share:start -->
 <link rel="canonical" href="https://www.impactmojo.in/premium-tools/viz-cookbook.html">
-<meta name="description" content="Interactive chart picker for 36 development economics datasets. Pick your question, dataset, and get ready-to-use Python visualization code.">
+<meta name="description" content="63 charts for survey and programme data, each with its picture and the Python that draws it. Pick the question you have and read the code.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ImpactMojo">
-<meta property="og:title" content="Visualization Cookbook | DevData Practice">
-<meta property="og:description" content="Interactive chart picker for 36 development economics datasets. Pick your question, dataset, and get ready-to-use Python visualization code.">
+<meta property="og:title" content="Visualization Cookbook">
+<meta property="og:description" content="63 charts for survey and programme data, each with its picture and the Python that draws it. Pick the question you have and read the code.">
 <meta property="og:url" content="https://www.impactmojo.in/premium-tools/viz-cookbook.html">
 <meta property="og:image" content="https://www.impactmojo.in/assets/og/premium-tools-viz-cookbook-2886cf5f.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Visualization Cookbook, Pro Studio, ImpactMojo">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Visualization Cookbook | DevData Practice">
-<meta name="twitter:description" content="Interactive chart picker for 36 development economics datasets. Pick your question, dataset, and get ready-to-use Python visualization code.">
+<meta name="twitter:title" content="Visualization Cookbook">
+<meta name="twitter:description" content="63 charts for survey and programme data, each with its picture and the Python that draws it. Pick the question you have and read the code.">
 <meta name="twitter:image" content="https://www.impactmojo.in/assets/og/premium-tools-viz-cookbook-2886cf5f.jpg">
 <!-- share:end -->
   <link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="/css/site-chrome.css">
   <style>
-    :root {
-      --primary-bg:#FFFFFF;--secondary-bg:#F8FAFC;--accent-color:#0369A1;--accent-hover:#0284C7;
-      --secondary-accent:#4F46E5;--success-color:#047857;--warning-color:#92400E;--danger-color:#991B1B;
-      --text-primary:#0F172A;--text-secondary:#475569;--text-muted:#5B6B7F;
-      --card-bg:#FFFFFF;--hover-bg:#F1F5F9;--border-color:#E2E8F0;--code-bg:#F1F5F9;
-      --gradient-primary:linear-gradient(135deg,#0EA5E9 0%,#6366F1 100%);
-      --nav-bg:rgba(255,255,255,0.95);--nav-text:#0F172A;
-      --shadow-sm:0 1px 3px rgba(0,0,0,0.12);--shadow-md:0 4px 6px rgba(0,0,0,0.07);
-      --shadow-lg:0 10px 15px rgba(0,0,0,0.1);--radius:12px;--radius-sm:8px;
-    }
-    body.dark-mode {
-      --primary-bg:#0F172A;--secondary-bg:#1E293B;--text-primary:#F1F5F9;--text-secondary:#94A3B8;
-      --text-muted:#94A3B8;--card-bg:#1E293B;--hover-bg:#334155;--border-color:#334155;
-      --code-bg:#1E293B;--nav-bg:rgba(15,23,42,0.95);--nav-text:#F1F5F9;
-      --shadow-sm:0 1px 2px rgba(0,0,0,0.05);--shadow-md:0 4px 6px rgba(0,0,0,0.1);
-      --shadow-lg:0 10px 25px rgba(0,0,0,0.2);
-    }
-    *{margin:0;padding:0;box-sizing:border-box}
-    body{font-family:'Inter',-apple-system,sans-serif;background:var(--primary-bg);color:var(--text-primary);line-height:1.7;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
-    html{scroll-behavior:smooth}
-    ::-webkit-scrollbar{width:8px}::-webkit-scrollbar-track{background:var(--primary-bg)}::-webkit-scrollbar-thumb{background:var(--border-color);border-radius:4px}
-    .container{max-width:1200px;margin:0 auto;padding:0 1.5rem}
-
-    /* NAV */
-    nav{position:sticky;top:0;z-index:1000;background:var(--nav-bg);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border-color);padding:0 1.5rem}
-    .nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:64px}
-    .logo{font-family:'Poppins',sans-serif;font-weight:700;font-size:1.1rem;color:var(--text-primary);text-decoration:none}
-    .logo span{background:var(--gradient-primary);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-    .nav-right{display:flex;align-items:center;gap:24px}
-    .nav-links{display:flex;gap:24px;list-style:none}
-    .nav-links a{color:var(--text-secondary);text-decoration:none;font-size:.85rem;font-weight:500;transition:color .2s;text-transform:uppercase;letter-spacing:.02em}
-    .nav-links a:hover{color:var(--accent-color)}
-    .theme-selector{display:flex;gap:4px;background:var(--secondary-bg);border:1px solid var(--border-color);border-radius:10px;padding:3px}
-    .theme-btn{width:34px;height:34px;border:none;border-radius:8px;background:transparent;cursor:pointer;font-size:.9rem;display:flex;align-items:center;justify-content:center;transition:all .2s;color:var(--text-muted)}
-    .theme-btn:hover{background:var(--hover-bg)}.theme-btn.active{background: #0A7AAD;color:#fff;box-shadow:var(--shadow-sm)}
-
-    /* HERO */
-    .hero{position:relative;padding:80px 0 48px;text-align:center;overflow:hidden}
-    .hero::before{content:'';position:absolute;top:-200px;left:50%;transform:translateX(-50%);width:700px;height:700px;background:radial-gradient(circle,rgba(99,102,241,.08) 0%,transparent 70%);pointer-events:none}
-    body.dark-mode .hero::before{background:radial-gradient(circle,rgba(99,102,241,.12) 0%,transparent 70%)}
-    .hero h1{font-family:'Poppins',sans-serif;font-size:clamp(2rem,4vw,3rem);font-weight:800;letter-spacing:-.03em;line-height:1.15;margin-bottom:16px}
-    .hero h1 .gradient-text{background:var(--gradient-primary);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-    .hero p{font-size:1.05rem;color:var(--text-secondary);max-width:640px;margin:0 auto 28px;line-height:1.8}
-
-    /* PRINCIPLES BAR */
-    .principles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:48px}
-    .principle{background:var(--card-bg);border:1px solid var(--border-color);border-radius:var(--radius-sm);padding:20px;text-align:center}
-    .principle-icon{font-size:1.5rem;margin-bottom:8px}
-    .principle h4{font-family:'Poppins',sans-serif;font-size:.85rem;font-weight:700;margin-bottom:6px}
-    .principle p{font-size:.78rem;color:var(--text-secondary);line-height:1.5}
-
-    /* FILTERS */
-    .filter-bar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:32px;align-items:center}
-    .filter-bar select,.filter-bar input{
-      background:var(--card-bg);color:var(--text-primary);border:1px solid var(--border-color);
-      border-radius:var(--radius-sm);padding:10px 14px;font-size:.85rem;font-family:'Inter',sans-serif;
-      min-width:180px;cursor:pointer;transition:border-color .2s;outline:none;
-    }
-    .filter-bar select:focus,.filter-bar input:focus{border-color:var(--accent-color)}
-    .filter-bar select option{background:var(--card-bg);color:var(--text-primary)}
-    .filter-count{font-size:.85rem;color:var(--text-muted);margin-left:auto;white-space:nowrap}
-
-    /* RECIPE CARDS */
-    .recipe-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(360px, 100%),1fr));gap:20px;margin-bottom:48px}
-    .recipe-card{background:var(--card-bg);border:1px solid var(--border-color);border-radius:var(--radius);overflow:hidden;transition:all .25s;box-shadow:var(--shadow-sm)}
-    .recipe-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:var(--accent-color)}
-    .recipe-header{padding:20px 20px 12px;display:flex;gap:12px;align-items:flex-start}
-    .chart-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
-    .recipe-header h3{font-family:'Poppins',sans-serif;font-size:.95rem;font-weight:700;line-height:1.3}
-    .recipe-badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
-    .badge{display:inline-block;padding:2px 8px;border-radius:4px;font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.03em}
-    .badge-dataset{background:rgba(14,165,233,.12);color:var(--accent-color)}
-    .badge-chart{background:rgba(99,102,241,.12);color:var(--secondary-accent)}
-    .badge-question{background:rgba(16,185,129,.12);color:var(--im-ink-good, #047857)}
-    .recipe-body{padding:0 20px 16px}
-    .recipe-body .insight{font-size:.82rem;color:var(--text-secondary);margin-bottom:10px;line-height:1.5}
-    .recipe-body .vars{font-size:.75rem;color:var(--text-muted);margin-bottom:10px}
-    .recipe-body .vars code{font-family:'JetBrains Mono',monospace;background:var(--code-bg);padding:1px 5px;border-radius:3px;font-size:.72rem}
-    .recipe-tip{font-size:.76rem;color:var(--im-ink-warn, #92400E);padding:8px 12px;background:rgba(245,158,11,.06);border-radius:6px;margin-bottom:10px;line-height:1.5}
-    .recipe-tip::before{content:'Design tip: ';font-weight:700}
-    .code-toggle{display:flex;align-items:center;gap:6px;background:none;border:1px solid var(--border-color);border-radius:6px;padding:6px 12px;font-size:.78rem;color:var(--text-secondary);cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s;width:100%}
-    .code-toggle:hover{border-color:var(--accent-color);color:var(--accent-color)}
-    .code-toggle svg{width:14px;height:14px;transition:transform .2s}
-    .code-toggle.open svg{transform:rotate(90deg)}
-    .code-block{display:none;margin-top:10px;position:relative}
-    .code-block.open{display:block}
-    .code-block pre{background:var(--code-bg);border:1px solid var(--border-color);border-radius:8px;padding:14px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:.75rem;line-height:1.6;color:var(--text-primary)}
-    .copy-btn{position:absolute;top:8px;right:8px;background:var(--card-bg);border:1px solid var(--border-color);border-radius:6px;padding:4px 10px;font-size:.7rem;cursor:pointer;color: #617592;font-family:'Inter',sans-serif;transition:all .2s}
-    .copy-btn:hover{border-color:var(--accent-color);color:var(--accent-color)}
-
-    /* CHART TYPE GUIDE */
-    .guide-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:32px}
-    .guide-card{background:var(--card-bg);border:1px solid var(--border-color);border-radius:var(--radius-sm);padding:20px;transition:all .2s}
-    .guide-card:hover{border-color:var(--accent-color)}
-    .guide-card h4{font-family:'Poppins',sans-serif;font-size:.9rem;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:8px}
-    .guide-card p{font-size:.8rem;color:var(--text-secondary);margin-bottom:8px;line-height:1.5}
-    .guide-card .when{font-size:.75rem;color:var(--text-muted);line-height:1.4}
-    .guide-card .when strong{color:var(--im-ink-good, #047857)}
-    .guide-card .avoid{font-size:.75rem;color:var(--im-ink-bad, #991B1B);margin-top:4px;line-height:1.4}
-
-    section{padding:3rem 0}
-    .section-alt{background:var(--secondary-bg);transition:background .3s}
-    .section-header{text-align:center;margin-bottom:36px}
-    .section-header h2{font-family:'Poppins',sans-serif;font-size:2rem;font-weight:700;letter-spacing:-.02em;margin-bottom:10px}
-    .section-header p{color:var(--text-secondary);font-size:1rem;max-width:600px;margin:0 auto}
-    .empty-state{text-align:center;padding:60px 20px;color:var(--text-muted);font-size:.95rem}
-
-    footer{border-top:1px solid var(--border-color);padding:2rem 0;text-align:center}
-    footer p{font-size:.8rem;color:var(--text-muted)}
-    footer a{color:var(--accent-color);text-decoration:none}
-
-    @media(max-width:768px){
-      .recipe-grid{grid-template-columns:1fr}
-      .filter-bar{flex-direction:column}
-      .filter-bar select,.filter-bar input{width:100%;min-width:auto}
-      .filter-count{margin-left:0;margin-top:4px}
-      .principles{grid-template-columns:1fr 1fr}
-    }
-  .pro-pill{display:inline-flex;align-items:center;gap:.2rem;background:linear-gradient(135deg,#F59E0B,#EF4444);color:#fff;font-weight:700;font-size:.6rem;text-transform:uppercase;letter-spacing:.4px;padding:.1rem .4rem;border-radius:5px;vertical-align:middle;}
-.freemium-note{margin:1rem auto 0;max-width:640px;display:inline-flex;align-items:center;gap:.5rem;flex-wrap:wrap;justify-content:center;padding:.55rem .85rem;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.3);border-radius:8px;font-size:.85rem;color:var(--text-secondary);}
-.freemium-note a{color:#F59E0B;font-weight:700;text-decoration:none;}
-
-/* This page declares one palette and no dark block: in dark mode the site
-   chrome paints the body #0F172A while these tokens stay. The inks above are
-   right on the light surface and about 3:1 on the dark one, so the dark theme
-   takes the brighter pair. */
-@media (prefers-color-scheme: dark){:root{--accent-color:#38BDF8;--danger-color:#FCA5A5;--secondary-accent:#A5B4FC;--success-color:#6EE7B7;--warning-color:#FCD34D;}}
-[data-theme="dark"],body.dark-mode,html.dark{--accent-color:#38BDF8;--danger-color:#FCA5A5;--secondary-accent:#A5B4FC;--success-color:#6EE7B7;--warning-color:#FCD34D;}
-
-/* Ink, not fill: the saturated token stays for backgrounds. */
-:root{--im-ink-bad:#991B1B;--im-ink-good:#047857;--im-ink-warn:#92400E;}
-@media (prefers-color-scheme: dark){:root{--im-ink-bad:#FCA5A5;--im-ink-good:#6EE7B7;--im-ink-warn:#FCD34D;}}
-[data-theme="dark"],body.dark-mode,html.dark{--im-ink-bad:#FCA5A5;--im-ink-good:#6EE7B7;--im-ink-warn:#FCD34D;}
-/* Theme-scoped contrast corrections. The pairs below resolve to
-   different colours per theme, so no single value clears WCAG AA in
-   both: a near-white ground needs a dark ink and a near-slate ground
-   a light one. Light values sit on the rules themselves; these carry
-   the dark ones, for the unstamped default and for either explicit
-   choice. Enforced by scripts/check-theme-contrast.py. */
-@media (prefers-color-scheme: dark) { body:not(.light-mode):not([data-theme="light"]) .copy-btn { color: #8593A7; } }
-body.dark-mode .copy-btn, [data-theme="dark"] .copy-btn, html.dark .copy-btn { color: #8593A7; }
+*{box-sizing:border-box}
+:root{--c-bg:#FFFFFF;--c-ink:#0F172A;--c-soft:#475569;--c-line:#CBD5E1;--c-hair:#E2E8F0;--c-link:#075985;--c-fill:#0369A1;--c-code:#F1F5F9;--c-mark:#E0F2FE}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c-bg:#0F172A;--c-ink:#F1F5F9;--c-soft:#B6C2D1;--c-line:#475569;--c-hair:#334155;--c-link:#7DD3FC;--c-code:#1E293B;--c-mark:#0C4A6E}}
+html[data-theme="dark"],html.dark{--c-bg:#0F172A;--c-ink:#F1F5F9;--c-soft:#B6C2D1;--c-line:#475569;--c-hair:#334155;--c-link:#7DD3FC;--c-code:#1E293B;--c-mark:#0C4A6E}
+body{margin:0;background:var(--c-bg);color:var(--c-ink);font:400 16px/1.6 'Inter',system-ui,sans-serif}
+.ck{max-width:1200px;margin:0 auto;padding:28px 20px 64px}
+.ck h1{font:700 clamp(30px,4.4vw,44px)/1.12 'Amaranth','Inter',sans-serif;margin:0 0 10px}
+.ck h2{font:700 24px/1.25 'Amaranth','Inter',sans-serif;margin:0 0 6px}
+.ck-lede{max-width:62ch;font-size:18px;margin:0 0 8px}
+.ck-note{max-width:70ch;color:var(--c-soft);font-size:15px;margin:0}
+.ck a{color:var(--c-link)}
+.ck-find{border-top:2px solid var(--c-ink);margin-top:28px;padding-top:16px}
+.ck-qs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding:0;border:0}
+.ck-qs legend{font-weight:600;margin-bottom:8px;padding:0}
+.ck-qs button{font:500 15px/1.2 'Inter',sans-serif;color:var(--c-ink);background:none;border:1px solid var(--c-line);border-radius:4px;padding:10px 12px;min-height:42px;cursor:pointer}
+.ck-qs button[aria-pressed="true"]{background:var(--c-fill);border-color:var(--c-fill);color:#fff}
+.ck-row{display:grid;grid-template-columns:1.4fr 1fr 1fr auto;gap:10px 14px;align-items:end}
+.ck-row label{display:block;font-size:14px;color:var(--c-soft)}
+.ck-row input,.ck-row select{display:block;width:100%;margin-top:4px;min-height:44px;padding:8px 10px;font:400 16px 'Inter',sans-serif;color:var(--c-ink);background:var(--c-bg);border:1px solid var(--c-line);border-radius:4px}
+.ck-count{font-size:15px;color:var(--c-soft);margin:0;padding-bottom:10px;white-space:nowrap}
+.ck-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 26px;list-style:none;margin:24px 0 0;padding:0}
+.ck-item[hidden],.ck-none[hidden]{display:none}
+.ck-item button{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.ck-pic{display:block;background:#fff;border:1px solid var(--c-hair);aspect-ratio:4/3;padding:10px}
+.ck-pic img{display:block;width:100%;height:100%;object-fit:contain}
+.ck-item button:hover .ck-pic{border-color:var(--c-fill)}
+.ck-t{display:block;font:600 17px/1.35 'Inter',sans-serif;margin:12px 0 4px}
+.ck-item button:hover .ck-t{text-decoration:underline}
+.ck-s{display:block;font-size:15px;line-height:1.5;color:var(--c-soft)}
+.ck-m{display:block;font-size:14px;color:var(--c-soft);margin-top:8px}
+.ck-more{display:block;margin:32px auto 0;font:600 16px/1.2 'Inter',sans-serif;color:#fff;background:var(--c-fill);border:0;border-radius:4px;padding:14px 22px;min-height:48px;cursor:pointer}.ck-more[hidden]{display:none}
+.ck :focus-visible,.ck-dlg :focus-visible{outline:3px solid #38BDF8;outline-offset:3px}
+.ck-guide{border-top:2px solid var(--c-ink);margin-top:56px;padding-top:18px}
+.ck-guide dl{margin:18px 0 0}
+.ck-guide dl div{display:grid;grid-template-columns:130px 1fr 1fr;gap:4px 24px;border-top:1px solid var(--c-hair);padding:12px 0}
+.ck-guide dt{font-weight:600}.ck-guide dd{margin:0;font-size:15px}
+.ck-dlg{width:min(1080px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);padding:0;border:1px solid var(--c-line);border-radius:6px;background:var(--c-bg);color:var(--c-ink);overflow:auto}
+.ck-dlg::backdrop{background:rgba(15,23,42,.7)}
+.ck-top{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--c-bg);border-bottom:1px solid var(--c-hair);padding:12px 20px}
+.ck-top h2{font:700 20px/1.3 'Amaranth','Inter',sans-serif;margin:0}
+.ck-dlg .ck-b{font:600 15px/1.2 'Inter',sans-serif;min-height:42px;padding:9px 14px;border-radius:4px;border:1px solid var(--c-line);background:none;color:var(--c-ink);cursor:pointer;flex:none}
+.ck-dlg .ck-copy{background:var(--c-fill);border-color:var(--c-fill);color:#fff}
+.ck-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;padding:20px}
+.ck-two>div{min-width:0}
+.ck-two img{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--c-hair);padding:10px}
+.ck-two h3{font:600 15px/1.4 'Inter',sans-serif;margin:16px 0 2px}.ck-two p{margin:0;font-size:15px}
+.ck-two code{font:400 13.5px/1.6 ui-monospace,'JetBrains Mono',monospace}
+.ck-two pre{margin:0 0 12px;padding:14px;background:var(--c-code);overflow:auto;max-height:52vh;border-radius:4px}
+@media (max-width:900px){.ck-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ck-row{grid-template-columns:1fr 1fr}.ck-row .ck-w{grid-column:1/-1}.ck-count{padding:0;grid-column:1/-1}.ck-two{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.ck{padding:20px 16px 48px}.ck-lede{font-size:17px}.ck-grid{grid-template-columns:minmax(0,1fr);gap:30px}.ck-qs button{padding:9px 10px;font-size:14.5px}.ck-guide dl div{grid-template-columns:1fr}.ck-two{padding:14px}.ck-top{padding:10px 14px}}
 </style>
 <link href="/assets/images/favicon.png" rel="icon" type="image/png">
 <!-- Google tag (gtag.js) -->
 <script async src="/js/ga-load.js"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('consent','default',{analytics_storage:(function(){try{var v=localStorage.getItem('im-analytics-consent');if(v==='granted'||v==='denied')return v;if(localStorage.getItem('cookieConsent')==='true')return 'granted'}catch(e){}return 'denied'})(),ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('config','G-JRCMEB9TBW');</script>
-<link rel="stylesheet" href="/css/premium-shell.css?v=2efff7d8">
 </head>
-<body class="pt">
-
-<nav>
-  <div class="nav-inner">
-    <a href="devdata-practice.html" class="logo">Dev<span>Data</span></a>
-    <div class="nav-right">
-      <ul class="nav-links">
-        <li><a href="/" title="Back to ImpactMojo">&#8592; ImpactMojo</a></li>
-        <li><a href="devdata-practice.html#datasets">Datasets</a></li>
-        <li><a href="devdata-practice.html#documentation">Docs</a></li>
-        <li><a href="devdata-practice.html#exercises">Exercises</a></li>
-        <li><a href="viz-cookbook.html" style="color:var(--accent-color)">Charts</a></li>
-      </ul>
-      <div class="theme-selector">
-        <button class="theme-btn" onclick="setTheme('light')" title="Light">&#9788;</button>
-        <button class="theme-btn active" onclick="setTheme('dark')" title="Dark">&#9790;</button>
-      </div>
-    </div>
-  </div>
-</nav>
-
-<section class="hero">
-  <div class="container">
-    <h1>Visualization <span class="gradient-text">Cookbook</span></h1>
-    <p>
-      Pick your question, choose a dataset, get production-ready Python code.
-      Every recipe is designed around the story your data tells.
-    </p>
-    <div class="freemium-note"><span class="pro-pill">&#9733; Paid plan</span> Browsing recipes is free. Copying the Python code needs a paid plan. <a href="/premium.html#detail-professional">Upgrade &rarr;</a></div>
-  </div>
-</section>
-
-<!-- DESIGN PRINCIPLES (inspired by Chartosaur's DAL framework) -->
-<div class="container">
-  <div class="principles">
-    <div class="principle">
-      <div class="principle-icon">&#9881;</div>
-      <h4>Message First</h4>
-      <p>Start with the question you're answering, not the chart type. The visualization follows the insight.</p>
-    </div>
-    <div class="principle">
-      <div class="principle-icon">&#9986;</div>
-      <h4>Data-to-Ink</h4>
-      <p>Every pixel should earn its place. Remove gridlines, borders, and colours that don't carry meaning.</p>
-    </div>
-    <div class="principle">
-      <div class="principle-icon">&#9875;</div>
-      <h4>Anchor in Context</h4>
-      <p>Numbers without context are noise. Show benchmarks, thresholds, or comparisons that make the data meaningful.</p>
-    </div>
-    <div class="principle">
-      <div class="principle-icon">&#9783;</div>
-      <h4>Sometimes a Table</h4>
-      <p>If your audience needs exact values or your data has &lt;5 items, a clean table often beats any chart.</p>
-    </div>
-  </div>
+<body>
+<main class="ck" id="main">
+<h1>Visualization Cookbook</h1>
+<p class="ck-lede">63 charts for survey and programme data, each with the Python that draws it. Find the one that answers your question, then change the column names to yours.</p>
+<p class="ck-note">The data in the pictures is simulated and comes from <a href="/premium-tools/devdata-practice.html">DevData Practice</a>, so you can run every recipe before you try it on your own survey. Reading the recipes and the code is free. The copy button is part of the <a href="/premium.html#detail-professional">Professional plan</a>.</p>
+<section class="ck-find" aria-label="Find a chart">
+<fieldset class="ck-qs"><legend>What do you want to know?</legend><button type="button" data-v="" aria-pressed="true">Show all</button><button type="button" data-v="compare" aria-pressed="false">How do groups compare?</button><button type="button" data-v="relate" aria-pressed="false">Are two things related?</button><button type="button" data-v="compose" aria-pressed="false">What is it made of?</button><button type="button" data-v="trend" aria-pressed="false">How does it change over time?</button><button type="button" data-v="distribute" aria-pressed="false">How is it spread out?</button></fieldset>
+<div class="ck-row">
+<label class="ck-w">Search<input type="search" id="ckSearch" placeholder="wage, stunting, trust" autocomplete="off"></label>
+<label>Dataset<select id="ckSet"><option value="">All datasets</option><option value="advocacy_rights">Advocacy and rights</option><option value="agri_value_chain">Agri value chain</option><option value="agriculture">Agriculture</option><option value="aid_effectiveness">Aid effectiveness</option><option value="animal_welfare">Animal welfare</option><option value="behaviour_change">Behaviour change</option><option value="care_economy">Care economy</option><option value="climate_resilience">Climate resilience</option><option value="community_development">Community development</option><option value="cost_effectiveness">Cost-effectiveness</option><option value="decent_work">Decent work</option><option value="digital_access">Digital access</option><option value="education">Education</option><option value="environmental_justice">Environmental justice</option><option value="gender_programme">Gender programme</option><option value="girls_education">Girls&#x27; education</option><option value="governance">Governance</option><option value="health_nutrition">Health and nutrition</option><option value="household_survey">Household survey</option><option value="humanitarian">Humanitarian</option><option value="intersectionality">Intersectionality</option><option value="labor_market">Labour market</option><option value="livelihoods">Livelihoods</option><option value="media_development">Media development</option><option value="microfinance">Microfinance</option><option value="ngo_finance">NGO finance</option><option value="panel_data">Panel data</option><option value="targeting">Poverty targeting</option><option value="public_health">Public health</option><option value="rct_experiment">Randomised trial</option><option value="social_protection">Social protection</option><option value="social_emotional_learning">Social-emotional learning</option><option value="field_survey_quality">Survey quality</option><option value="irt_assessment">Test items</option><option value="trade_markets">Trade and markets</option><option value="wash">Water and sanitation</option></select></label>
+<label>Chart<select id="ckChart"><option value="">All charts</option><option value="area">Area</option><option value="bar">Bar</option><option value="box">Box plot</option><option value="density">Density</option><option value="heatmap">Heatmap</option><option value="histogram">Histogram</option><option value="line">Line</option><option value="lollipop">Lollipop</option><option value="paired_bar">Paired bar</option><option value="scatter">Scatter</option><option value="stacked_bar">Stacked bar</option><option value="violin">Violin</option></select></label>
+<p class="ck-count" id="ckCount" role="status">63 charts</p>
 </div>
-
-<!-- FILTERS -->
-<section>
-  <div class="container">
-    <div class="filter-bar">
-      <select id="filterQuestion" onchange="render()" aria-label="Filter by question">
-        <option value="">All Questions</option>
-        <option value="compare">How do groups compare?</option>
-        <option value="distribute">How is it distributed?</option>
-        <option value="relate">How are things related?</option>
-        <option value="compose">What are the parts of the whole?</option>
-        <option value="trend">How does it change over time?</option>
-        <option value="spatial">Where is it happening?</option>
-      </select>
-      <select id="filterDataset" onchange="render()" aria-label="Filter by dataset">
-        <option value="">All Datasets</option>
-      </select>
-      <select id="filterChart" onchange="render()" aria-label="Filter by chart type">
-        <option value="">All Chart Types</option>
-        <option value="bar">Bar</option>
-        <option value="histogram">Histogram</option>
-        <option value="box">Box Plot</option>
-        <option value="scatter">Scatter</option>
-        <option value="line">Line</option>
-        <option value="heatmap">Heatmap</option>
-        <option value="stacked_bar">Stacked Bar</option>
-        <option value="violin">Violin</option>
-        <option value="lollipop">Lollipop / Dot</option>
-        <option value="density">Density</option>
-        <option value="paired_bar">Paired Bar</option>
-        <option value="table">Table</option>
-        <option value="area">Area</option>
-        <option value="bubble">Bubble</option>
-      </select>
-      <input type="text" id="filterSearch" placeholder="Search recipes..." oninput="render()">
-      <span class="filter-count" id="filterCount"></span>
-    </div>
-    <div class="recipe-grid" id="recipeGrid"></div>
-    <div class="empty-state" id="emptyState" style="display:none">No recipes match your filters. Try broadening your search.</div>
-  </div>
+<ul class="ck-grid">
+<li class="ck-item" id="consumption-inequality-across-wealth-quintiles" data-q="compare" data-d="household_survey" data-c="box" data-k="household_id relationship monthly_pce_usd"><button type="button" aria-haspopup="dialog"><span class="ck-pic"><img src="/assets/images/cookbook/consumption-inequality-across-wealth-quintiles.webp" alt="" width="692" height="517" loading="lazy" decoding="async"></span><span class="ck-t">Consumption inequality across wealth quintiles</span><span class="ck-s">The spread of consumption is far wider in the top fifth than in the others, which is the long right tail of a log-normal distribution.</span><span class="ck-m">Box plot, Household survey</span></button></li>
+<li class="ck-item" id="consumption-distribution-log-normal-shape" data-q="distribute" data-d="household_survey" data-c="histogram" data-k="monthly_pce_usd"><button type="button" aria-haspopup="dialog"><span class="ck-pic"><img src="/assets/images/cookbook/consumption-distribution-log-normal-shape.webp" alt="" width="692" height="517" loading="lazy" decoding="async"></span><span class="ck-t">Consumption distribution: log-normal shape</span><span class="ck-s">Consumption per person is log-normal: most households are at the lower end and a long tail runs to the right.</span><span class="ck-m">Histogram, Household survey</span></button></li>
+<li class="ck-item" id="asset-ownership-rates-by-urban-rural" data-q="compare" data-d="household_survey" data-c="paired_bar" data-k="urban owns_mobile_phone owns_tv owns_refrigerator owns_solar_panel"><button type="button" aria-haspopup="dialog"><span class="ck-pic"><img src="/assets/images/cookbook/asset-ownership-rates-by-urban-rural.webp" alt="" width="860" height="425" loading="lazy" decoding="async"></span><span class="ck-t">Asset ownership rates by urban/rural</span><span class="ck-s">Urban households own more of every asset here, and the gap is widest for a television.</span><span class="ck-m">Paired bar, Household survey</span></button></li>
+<li class="ck-item" id="treatment-effect-by-arm-with-confidence-intervals" data-q="compare" data-d="rct_experiment" data-c="lollipop" data-k="treatment_arm baseline_consumption_usd endline_consumption_usd"><button type="button" aria-haspopup="dialog"><span class="ck-pic"><img src="/assets/images/cookbook/treatment-effect-by-arm-with-confidence-intervals.webp" alt="" width="693" height="517" loading="lazy" decoding="async"></span><span class="ck-t">Treatment effect by arm with confidence intervals</span><span class="ck-s">Each treatment arm grows faster than the control group, and cash plus training grows the most.</span><span class="ck-m">Lollipop, Randomised trial</span></button></li>
+<li class="ck-item" id="attrition-patterns-by-treatment-arm" data-q="compose" data-d="rct_experiment" data-c="stacked_bar" data-k="treatment_arm attrited"><button type="button" aria-haspopup="dialog"><span class="ck-pic"><img src="/assets/images/cookbook/attrition-patterns-by-treatment-arm.webp" alt="" width="693" height="517" loading="lazy" decoding="async"></span><span class="ck-t">Attrition patterns by treatment arm</span><span class="ck-s">If one arm loses more people than another, the groups stop being comparable. Check that here before reading any result.</span><span class="ck-m">Stacked bar, Randomised trial</span></button></li>
+<li class="ck-item" id="compliance-and-outcome-the-intuition-for-iv" data-q="compare" data-d="rct_experiment" data-c="paired_bar" data-k="treatment_arm actually_treated baseline_consumption_usd endline_consumption_usd"><button type="button" aria-haspopup="dialog"><span class="ck-pic"><img src="/assets/images/cookbook/compliance-and-outcome-the-intuition-for-iv.webp" alt="" width="692" height="517" loading="lazy" decoding="async"></span><span class="ck-t">Compliance and outcome: the intuition for IV</span><span class="ck-s">Within each arm only the people who took up the programme gain. The intention-to-treat effect averages them with the people who did not, so it is smaller than the effect on compliers.</span><span class="ck-m">Paired bar, Randomised trial</span></button></li>
+<li class="ck-item" id="gdp-growth-trajectories-across-countries" data-q="trend" data-d="panel_data" data-c="line" data-k="year gdp_per_capita_usd country"><button type="button" aria-haspopup="dialog"><span class="ck-pic"><img src="/assets/images/cookbook/gdp-growth-trajectories-across-countries.webp" alt="" width="692" height="517" loading="lazy" decoding="async"></span><span class="ck-t">GDP growth trajectories across countries</span><span class="ck-s">GDP per person rises over 25 years in most countries, with a visible fall in 2020.</span><span class="ck-m">Line, Panel data</span></button></li>
+<li class="ck-item" id="development-indicator-correlation-matrix" data-q="relate" data-d="panel_data" data-c="heatmap" data-k="gdp_per_capita_usd life_expectancy adult_literacy_pct infant_mortality_per_1000"><button type="button" aria-haspopup="dialog"><span class="ck-pic"><img src="/assets/images/cookbook/development-indicator-correlation-matrix.webp" alt="" width="688" height="517" loading="lazy" decoding="async"></span><span class="ck-t">Development indicator correlation matrix</span><span class="ck-s">Income, life expectancy and literacy move together, and infant mortality moves against all three.</span><span class="ck-m">Heatmap, Panel data</span></button></li>
+<li class="ck-item" id="crop-yield-distribution-by-crop-type" data-q="compare" data-d="agriculture" data-c="violin" data-k="crop harvest_kg plot_size_acres"><button type="button" aria-haspopup="dialog"><span class="ck-pic"><img src="/assets/images/cookbook/crop-yield-distribution-by-crop-type.webp" alt="" width="693" height="517" loading="lazy" decoding="async"></span><span class="ck-t">Crop yield distribution by crop type</span><span class="ck-s">Cassava has the highest median yield and groundnuts the lowest. Compare a crop with itself across farms, because a kilogram of cassava is mostly water.</span><span class="ck-m">Violin, Agriculture</span></button></li>
+<li class="ck-item" id="fertiliser-use-vs-yield-diminishing-returns" data-q="relate" data-d="agriculture" data-c="scatter" data-k="fertilizer_kg plot_size_acres harvest_kg"><button type="button" aria-haspopup="dialog"><span class="ck-pic"><img src="/assets/images/cookbook/fertiliser-use-vs-yield-diminishing-returns.webp" alt="" width="692" height="517" loading="lazy" decoding="async"></span><span class="ck-t">Fertiliser use vs yield: diminishing returns</span><span class="ck-s">Median yield rises with fertiliser, and each further kilogram adds less.</span><span class="ck-m">Scatter, Agriculture</span></button></li>
+<li class="ck-item" id="input-adoption-rates-by-extension-contact" data-q="compare" data-d="agriculture" data-c="bar" data-k="extension_contact improved_seed fertilizer_kg irrigation"><button type="button" aria-haspopup="dialog"><span class="ck-pic"><img src="/assets/images/cookbook/input-adoption-rates-by-extension-contact.webp" alt="" width="860" height="425" loading="lazy" decoding="async"></span><span class="ck-t">Input adoption rates by extension contact</span><span class="ck-s">Plots visited by an extension worker use slightly more fertiliser and improved seed. The differences are small, and the visits were not randomised.</span><span class="ck-m">Bar, Agriculture</span></button></li>
+<li class="ck-item" id="stunting-haz-2-prevalence-by-district" data-q="compare" data-d="health_nutrition" data-c="bar" data-k="district height_for_age_z"><button type="button" aria-haspopup="dialog"><span class="ck-pic"><img src="/assets/images/cookbook/stunting-haz-2-prevalence-by-district.webp" alt="" width="693" height="517" loading="lazy" decoding="async"></span><span class="ck-t">Stunting (HAZ &lt; -2) prevalence by district</span><span class="ck-s">The fifteen districts with the highest share of children whose height for age is more than two standard deviations below the WHO median.</span><span class="ck-m">Bar, Health and nutrition</span></button></li>
+<li class="ck-item" id="height-for-age-z-score-distribution-vs-who-reference" data-q="distribute" data-d="health_nutrition" data-c="density" data-k="height_for_age_z"><button type="button" aria-haspopup="dialog"><span class="ck-pic"><img src="/assets/images/cookbook/height-for-age-z-score-distribution-vs-who-reference.webp" alt="" width="693" height="517" loading="lazy" decoding="async"></span><span class="ck-t">Height-for-age Z-score distribution vs WHO reference</span><span class="ck-s">The observed curve sits to the left of the WHO reference, so children in this dataset are shorter for their age than the reference population.</span><span class="ck-m">Density, Health and nutrition</span></button></li>
+<li class="ck-item" id="vaccination-coverage-by-vaccine" data-q="compare" data-d="health_nutrition" data-c="lollipop" data-k="child_age_months bcg_vaccine dpt1_vaccine dpt3_vaccine measles_vaccine fully_vaccinated"><button type="button" aria-haspopup="dialog"><span class="ck-pic"><img src="/assets/images/cookbook/vaccination-coverage-by-vaccine.webp" alt="" width="693" height="517" loading="lazy" decoding="async"></span><span class="ck-t">Vaccination coverage by vaccine</span><span class="ck-s">Coverage falls between the first and third DPT doses. That fall is dropout: children the service reached once and then lost.</span><span class="ck-m">Lollipop, Health and nutrition</span></button></li>
+<li class="ck-item" id="test-score-distributions-by-school-type" data-q="compare" data-d="education" data-c="violin" data-k="school_id school_type math_score"><button type="button" aria-haspopup="dialog"><span class="ck-pic"><img src="/assets/images/cookbook/test-score-distributions-by-school-type.webp" alt="" width="693" height="517" loading="lazy" decoding="async"></span><span class="ck-t">Test score distributions by school type</span><span class="ck-s">Private schools score higher on average. The chart cannot say whether that is teaching or the pupils they admit, so control for ses_score before drawing a conclusion.</span><span class="ck-m">Violin, Education</span></button></li>
+<li class="ck-item" id="pupil-teacher-ratio-vs-test-scores" data-q="relate" data-d="education" data-c="scatter" data-k="school_id pupil_teacher_ratio math_score"><button type="button" aria-haspopup="dialog"><span class="ck-pic"><img src="/assets/images/cookbook/pupil-teacher-ratio-vs-test-scores.webp" alt="" width="692" height="517" loading="lazy" decoding="async"></span><span class="ck-t">Pupil-teacher ratio vs test scores</span><span class="ck-s">There is almost no relationship. Class size was not built into the scores in this dataset, so the flat line is the right answer.</span><span class="ck-m">Scatter, Education</span></button></li>
+<li class="ck-item" id="wage-distributions-formal-vs-informal" data-q="compare" data-d="labor_market" data-c="density" data-k="monthly_wage_usd formal_sector"><button type="button" aria-haspopup="dialog"><span class="ck-pic"><img src="/assets/images/cookbook/wage-distributions-formal-vs-informal.webp" alt="" width="692" height="517" loading="lazy" decoding="async"></span><span class="ck-t">Wage distributions: formal vs informal</span><span class="ck-s">The median wage in formal work is well above the median in informal work, though the two distributions overlap.</span><span class="ck-m">Density, Labour market</span></button></li>
+<li class="ck-item" id="employment-composition-by-sector-and-gender" data-q="compose" data-d="labor_market" data-c="stacked_bar" data-k="female sector"><button type="button" aria-haspopup="dialog"><span class="ck-pic"><img src="/assets/images/cookbook/employment-composition-by-sector-and-gender.webp" alt="" width="860" height="535" loading="lazy" decoding="async"></span><span class="ck-t">Employment composition by sector and gender</span><span class="ck-s">Women and men have almost the same mix of sectors, because sector was drawn without regard to sex in this dataset. Real labour force surveys usually show segregation.</span><span class="ck-m">Stacked bar, Labour market</span></button></li>
+<li class="ck-item" id="loan-size-distribution-by-lending-model" data-q="compare" data-d="microfinance" data-c="box" data-k="individual_lending loan_amount_usd"><button type="button" aria-haspopup="dialog"><span class="ck-pic"><img src="/assets/images/cookbook/loan-size-distribution-by-lending-model.webp" alt="" width="693" height="517" loading="lazy" decoding="async"></span><span class="ck-t">Loan size distribution by lending model</span><span class="ck-s">Group and individual loans have similar medians here, and both have a long tail of large loans.</span><span class="ck-m">Box plot, Microfinance</span></button></li>
+<li class="ck-item" id="repayment-rate-over-loan-cycle" data-q="trend" data-d="microfinance" data-c="line" data-k="cycle_number repayment_rate"><button type="button" aria-haspopup="dialog"><span class="ck-pic"><img src="/assets/images/cookbook/repayment-rate-over-loan-cycle.webp" alt="" width="693" height="517" loading="lazy" decoding="async"></span><span class="ck-t">Repayment rate over loan cycle</span><span class="ck-s">Repayment hardly changes with the loan cycle here, and the band widens because few borrowers reach the later cycles.</span><span class="ck-m">Line, Microfinance</span></button></li>
+<li class="ck-item" id="inclusion-and-exclusion-errors-by-threshold" data-q="relate" data-d="targeting" data-c="line" data-k="pmt_predicted_pce_usd truly_poor"><button type="button" aria-haspopup="dialog"><span class="ck-pic"><img src="/assets/images/cookbook/inclusion-and-exclusion-errors-by-threshold.webp" alt="" width="692" height="517" loading="lazy" decoding="async"></span><span class="ck-t">Inclusion and exclusion errors by threshold</span><span class="ck-s">Raising the cut-off reaches more poor households and lets in more who are not poor. No cut-off removes both errors.</span><span class="ck-m">Line, Poverty targeting</span></button></li>
+<li class="ck-item" id="commodity-price-trends-across-markets" data-q="trend" data-d="trade_markets" data-c="line" data-k="week price_per_kg_usd commodity market"><button type="button" aria-haspopup="dialog"><span class="ck-pic"><img src="/assets/images/cookbook/commodity-price-trends-across-markets.webp" alt="" width="693" height="517" loading="lazy" decoding="async"></span><span class="ck-t">Commodity price trends across markets</span><span class="ck-s">Maize prices in eight markets rise and fall together, which is what you expect when the markets are linked by trade.</span><span class="ck-m">Line, Trade and markets</span></button></li>
+<li class="ck-item" id="womens-decision-making-power-by-domain" data-q="compare" data-d="gender_programme" data-c="bar" data-k="decides_own_healthcare decides_large_purchases decides_visits_family decides_children_education decides_own_earnings"><button type="button" aria-haspopup="dialog"><span class="ck-pic"><img src="/assets/images/cookbook/womens-decision-making-power-by-domain.webp" alt="" width="693" height="517" loading="lazy" decoding="async"></span><span class="ck-t">Women&#x27;s decision-making power by domain</span><span class="ck-s">Women have the least say over large purchases and the most over their own earnings.</span><span class="ck-m">Bar, Gender programme</span></button></li>
+<li class="ck-item" id="violence-reported-and-help-sought" data-q="compare" data-d="gender_programme" data-c="paired_bar" data-k="reported_physical_gbv reported_emotional_gbv reported_economic_gbv sought_help_gbv"><button type="button" aria-haspopup="dialog"><span class="ck-pic"><img src="/assets/images/cookbook/violence-reported-and-help-sought.webp" alt="" width="692" height="517" loading="lazy" decoding="async"></span><span class="ck-t">Violence reported and help sought</span><span class="ck-s">About one in five women who reported any form of violence sought help.</span><span class="ck-m">Paired bar, Gender programme</span></button></li>
+<li class="ck-item" id="enrolment-by-age" data-q="trend" data-d="girls_education" data-c="line" data-k="age enrolled"><button type="button" aria-haspopup="dialog"><span class="ck-pic"><img src="/assets/images/cookbook/enrolment-by-age.webp" alt="" width="693" height="517" loading="lazy" decoding="async"></span><span class="ck-t">Enrolment by age</span><span class="ck-s">Enrolment is flat across ages here, at about 80 per cent. Many real surveys show a fall in the early teens, so this is a useful check on what you expected to see.</span><span class="ck-m">Line, Girls&#x27; education</span></button></li>
+<li class="ck-item" id="barriers-to-education" data-q="compose" data-d="girls_education" data-c="stacked_bar" data-k="barrier_cost barrier_household_chores barrier_distance barrier_marriage barrier_pregnancy"><button type="button" aria-haspopup="dialog"><span class="ck-pic"><img src="/assets/images/cookbook/barriers-to-education.webp" alt="" width="692" height="517" loading="lazy" decoding="async"></span><span class="ck-t">Barriers to education</span><span class="ck-s">Cost is the barrier named most often, followed by household chores and distance.</span><span class="ck-m">Stacked bar, Girls&#x27; education</span></button></li>
+<li class="ck-item" id="climate-shock-frequency-by-type" data-q="compare" data-d="climate_resilience" data-c="bar" data-k="experienced_drought experienced_flood experienced_cyclone"><button type="button" aria-haspopup="dialog"><span class="ck-pic"><img src="/assets/images/cookbook/climate-shock-frequency-by-type.webp" alt="" width="692" height="517" loading="lazy" decoding="async"></span><span class="ck-t">Climate shock frequency by type</span><span class="ck-s">Drought is the shock households report most, followed by flood and cyclone.</span><span class="ck-m">Bar, Climate resilience</span></button></li>
+<li class="ck-item" id="rima-resilience-index-components" data-q="compose" data-d="climate_resilience" data-c="stacked_bar" data-k="absorptive_capacity adaptive_capacity transformative_capacity"><button type="button" aria-haspopup="dialog"><span class="ck-pic"><img src="/assets/images/cookbook/rima-resilience-index-components.webp" alt="" width="692" height="517" loading="lazy" decoding="async"></span><span class="ck-t">RIMA resilience index components</span><span class="ck-s">Adaptive capacity is the lowest of the three parts of the resilience index here.</span><span class="ck-m">Stacked bar, Climate resilience</span></button></li>
+<li class="ck-item" id="price-margins-along-the-value-chain" data-q="compare" data-d="agri_value_chain" data-c="box" data-k="chain_node price_per_kg_usd commodity"><button type="button" aria-haspopup="dialog"><span class="ck-pic"><img src="/assets/images/cookbook/price-margins-along-the-value-chain.webp" alt="" width="693" height="517" loading="lazy" decoding="async"></span><span class="ck-t">Price margins along the value chain</span><span class="ck-s">The median price rises at each step from producer to retailer.</span><span class="ck-m">Box plot, Agri value chain</span></button></li>
+<li class="ck-item" id="body-condition-scores-by-species" data-q="compare" data-d="animal_welfare" data-c="violin" data-k="animal_type body_condition_score"><button type="button" aria-haspopup="dialog"><span class="ck-pic"><img src="/assets/images/cookbook/body-condition-scores-by-species.webp" alt="" width="693" height="517" loading="lazy" decoding="async"></span><span class="ck-t">Body condition scores by species</span><span class="ck-s">Body condition is similar across species, with a median near 2.8 on a five-point scale.</span><span class="ck-m">Violin, Animal welfare</span></button></li>
+<li class="ck-item" id="disease-prevalence-by-country" data-q="compare" data-d="public_health" data-c="heatmap" data-k="country malaria_rdt_positive tb_ever_diagnosed hiv_positive"><button type="button" aria-haspopup="dialog"><span class="ck-pic"><img src="/assets/images/cookbook/disease-prevalence-by-country.webp" alt="" width="656" height="517" loading="lazy" decoding="async"></span><span class="ck-t">Disease prevalence by country</span><span class="ck-s">A heatmap lets you compare three diseases across countries at once. The differences here are mostly sampling noise.</span><span class="ck-m">Heatmap, Public health</span></button></li>
+<li class="ck-item" id="food-consumption-score-distribution" data-q="distribute" data-d="livelihoods" data-c="histogram" data-k="food_consumption_score"><button type="button" aria-haspopup="dialog"><span class="ck-pic"><img src="/assets/images/cookbook/food-consumption-score-distribution.webp" alt="" width="693" height="517" loading="lazy" decoding="async"></span><span class="ck-t">Food Consumption Score distribution</span><span class="ck-s">Scores up to 21 count as poor food consumption, 21.5 to 35 as borderline and above 35 as acceptable. Most households here are above both lines.</span><span class="ck-m">Histogram, Livelihoods</span></button></li>
+<li class="ck-item" id="main-source-of-income" data-q="compose" data-d="livelihoods" data-c="bar" data-k="primary_income_source"><button type="button" aria-haspopup="dialog"><span class="ck-pic"><img src="/assets/images/cookbook/main-source-of-income.webp" alt="" width="693" height="517" loading="lazy" decoding="async"></span><span class="ck-t">Main source of income</span><span class="ck-s">Crop farming is the most common main source of income, followed by casual labour.</span><span class="ck-m">Bar, Livelihoods</span></button></li>
+<li class="ck-item" id="rights-awareness-and-seeking-resolution" data-q="relate" data-d="advocacy_rights" data-c="line" data-k="rights_awareness_score experienced_dispute sought_resolution"><button type="button" aria-haspopup="dialog"><span class="ck-pic"><img src="/assets/images/cookbook/rights-awareness-and-seeking-resolution.webp" alt="" width="690" height="517" loading="lazy" decoding="async"></span><span class="ck-t">Rights awareness and seeking resolution</span><span class="ck-s">Among people with a dispute, those who know more about their rights are only slightly more likely to seek a resolution. Cost, distance and fear are recorded as barriers.</span><span class="ck-m">Line, Advocacy and rights</span></button></li>
+<li class="ck-item" id="jmp-water-ladder-distribution" data-q="compose" data-d="wash" data-c="stacked_bar" data-k="jmp_water_service_level"><button type="button" aria-haspopup="dialog"><span class="ck-pic"><img src="/assets/images/cookbook/jmp-water-ladder-distribution.webp" alt="" width="693" height="517" loading="lazy" decoding="async"></span><span class="ck-t">JMP water ladder distribution</span><span class="ck-s">The JMP ladder has five rungs, from surface water to safely managed. Basic service is the most common rung here.</span><span class="ck-m">Stacked bar, Water and sanitation</span></button></li>
+<li class="ck-item" id="water-quality-and-child-diarrhoea" data-q="compare" data-d="wash" data-c="bar" data-k="ecoli_risk_category child_diarrhea_2wk"><button type="button" aria-haspopup="dialog"><span class="ck-pic"><img src="/assets/images/cookbook/water-quality-and-child-diarrhoea.webp" alt="" width="693" height="517" loading="lazy" decoding="async"></span><span class="ck-t">Water quality and child diarrhoea</span><span class="ck-s">Diarrhoea is almost as common in the low risk group as in the high risk group. The dataset has only a weak link between the two, so do not expect a dose-response curve.</span><span class="ck-m">Bar, Water and sanitation</span></button></li>
+<li class="ck-item" id="severity-of-need-by-displacement-status" data-q="compare" data-d="humanitarian" data-c="heatmap" data-k="displacement_status need_food need_shelter need_health need_wash need_protection need_education need_livelihoods"><button type="button" aria-haspopup="dialog"><span class="ck-pic"><img src="/assets/images/cookbook/severity-of-need-by-displacement-status.webp" alt="" width="636" height="516" loading="lazy" decoding="async"></span><span class="ck-t">Severity of need by displacement status</span><span class="ck-s">Refugees, internally displaced people and returnees report more severe need than host communities in every sector, and food is the most severe.</span><span class="ck-m">Heatmap, Humanitarian</span></button></li>
+<li class="ck-item" id="transfer-size-by-programme-type" data-q="compare" data-d="social_protection" data-c="box" data-k="programme_type monthly_transfer_usd"><button type="button" aria-haspopup="dialog"><span class="ck-pic"><img src="/assets/images/cookbook/transfer-size-by-programme-type.webp" alt="" width="693" height="517" loading="lazy" decoding="async"></span><span class="ck-t">Transfer size by programme type</span><span class="ck-s">Cash plus and public works pay the largest monthly transfers, and school feeding the smallest.</span><span class="ck-m">Box plot, Social protection</span></button></li>
+<li class="ck-item" id="institutional-trust-across-dimensions" data-q="compare" data-d="governance" data-c="bar" data-k="trust_local_govt trust_national_govt trust_judiciary trust_police"><button type="button" aria-haspopup="dialog"><span class="ck-pic"><img src="/assets/images/cookbook/institutional-trust-across-dimensions.webp" alt="" width="693" height="517" loading="lazy" decoding="async"></span><span class="ck-t">Institutional trust across dimensions</span><span class="ck-s">People trust NGOs most and the police least.</span><span class="ck-m">Bar, Governance</span></button></li>
+<li class="ck-item" id="knowledge-attitude-and-practice" data-q="compare" data-d="behaviour_change" data-c="paired_bar" data-k="knowledge_score attitude_score practice_score"><button type="button" aria-haspopup="dialog"><span class="ck-pic"><img src="/assets/images/cookbook/knowledge-attitude-and-practice.webp" alt="" width="693" height="517" loading="lazy" decoding="async"></span><span class="ck-t">Knowledge, attitude and practice</span><span class="ck-s">Practice scores are lower than knowledge and attitude scores, which are close to each other. Knowing what to do is not enough by itself.</span><span class="ck-m">Paired bar, Behaviour change</span></button></li>
+<li class="ck-item" id="campaign-dose-response-curve" data-q="relate" data-d="behaviour_change" data-c="line" data-k="campaign_doses practice_score"><button type="button" aria-haspopup="dialog"><span class="ck-pic"><img src="/assets/images/cookbook/campaign-dose-response-curve.webp" alt="" width="693" height="517" loading="lazy" decoding="async"></span><span class="ck-t">Campaign dose-response curve</span><span class="ck-s">The mean practice score rises steadily with each further campaign contact.</span><span class="ck-m">Line, Behaviour change</span></button></li>
+<li class="ck-item" id="cost-per-beneficiary-by-sector" data-q="compare" data-d="cost_effectiveness" data-c="box" data-k="sector cost_per_beneficiary_usd"><button type="button" aria-haspopup="dialog"><span class="ck-pic"><img src="/assets/images/cookbook/cost-per-beneficiary-by-sector.webp" alt="" width="693" height="516" loading="lazy" decoding="async"></span><span class="ck-t">Cost per beneficiary by sector</span><span class="ck-s">Median costs are close together across sectors, and the spread within each sector is much larger.</span><span class="ck-m">Box plot, Cost-effectiveness</span></button></li>
+<li class="ck-item" id="effect-size-vs-cost-the-cost-effectiveness-frontier" data-q="relate" data-d="cost_effectiveness" data-c="scatter" data-k="cost_per_beneficiary_usd effect_size sector"><button type="button" aria-haspopup="dialog"><span class="ck-pic"><img src="/assets/images/cookbook/effect-size-vs-cost-the-cost-effectiveness-frontier.webp" alt="" width="695" height="517" loading="lazy" decoding="async"></span><span class="ck-t">Effect size vs cost: the cost-effectiveness frontier</span><span class="ck-s">Each point is a programme. The ones at the top left get the largest effect for the least money.</span><span class="ck-m">Scatter, Cost-effectiveness</span></button></li>
+<li class="ck-item" id="gender-wage-gap-by-sector" data-q="compare" data-d="decent_work" data-c="paired_bar" data-k="sector female monthly_earnings_usd"><button type="button" aria-haspopup="dialog"><span class="ck-pic"><img src="/assets/images/cookbook/gender-wage-gap-by-sector.webp" alt="" width="860" height="425" loading="lazy" decoding="async"></span><span class="ck-t">Gender wage gap by sector</span><span class="ck-s">Women earn less than men in every sector.</span><span class="ck-m">Paired bar, Decent work</span></button></li>
+<li class="ck-item" id="social-protection-coverage-formal-vs-informal" data-q="compare" data-d="decent_work" data-c="heatmap" data-k="employment_status has_written_contract has_social_security has_health_insurance"><button type="button" aria-haspopup="dialog"><span class="ck-pic"><img src="/assets/images/cookbook/social-protection-coverage-formal-vs-informal.webp" alt="" width="662" height="517" loading="lazy" decoding="async"></span><span class="ck-t">Social protection coverage: formal vs informal</span><span class="ck-s">Cover is far higher in formal wage work than in any other kind. It is still not universal: about half of formal workers have a pension.</span><span class="ck-m">Heatmap, Decent work</span></button></li>
+<li class="ck-item" id="gender-care-gap-hours-per-day" data-q="compare" data-d="care_economy" data-c="paired_bar" data-k="female paid_work_hours unpaid_care_hours domestic_work_hours leisure_hours"><button type="button" aria-haspopup="dialog"><span class="ck-pic"><img src="/assets/images/cookbook/gender-care-gap-hours-per-day.webp" alt="" width="860" height="534" loading="lazy" decoding="async"></span><span class="ck-t">Gender care gap: hours per day</span><span class="ck-s">Women spend more than three times as long as men on unpaid care.</span><span class="ck-m">Paired bar, Care economy</span></button></li>
+<li class="ck-item" id="time-poverty-by-wealth-quintile-and-gender" data-q="relate" data-d="care_economy" data-c="bar" data-k="wealth_quintile female time_poor"><button type="button" aria-haspopup="dialog"><span class="ck-pic"><img src="/assets/images/cookbook/time-poverty-by-wealth-quintile-and-gender.webp" alt="" width="860" height="534" loading="lazy" decoding="async"></span><span class="ck-t">Time poverty by wealth quintile and gender</span><span class="ck-s">About three in ten women are time poor in every wealth group, against fewer than one in ten men.</span><span class="ck-m">Bar, Care economy</span></button></li>
+<li class="ck-item" id="income-by-caste-and-sex" data-q="compare" data-d="intersectionality" data-c="bar" data-k="caste_category female monthly_income_usd"><button type="button" aria-haspopup="dialog"><span class="ck-pic"><img src="/assets/images/cookbook/income-by-caste-and-sex.webp" alt="" width="860" height="426" loading="lazy" decoding="async"></span><span class="ck-t">Income by caste and sex</span><span class="ck-s">Scheduled Caste and Scheduled Tribe women have the lowest median incomes, lower than either caste or sex alone would suggest.</span><span class="ck-m">Bar, Intersectionality</span></button></li>
+<li class="ck-item" id="discrimination-experience-by-identity" data-q="compare" data-d="intersectionality" data-c="bar" data-k="caste_category experienced_discrimination"><button type="button" aria-haspopup="dialog"><span class="ck-pic"><img src="/assets/images/cookbook/discrimination-experience-by-identity.webp" alt="" width="693" height="517" loading="lazy" decoding="async"></span><span class="ck-t">Discrimination experience by identity</span><span class="ck-s">Scheduled Caste and Scheduled Tribe respondents report discrimination more often than the other two groups.</span><span class="ck-m">Bar, Intersectionality</span></button></li>
+<li class="ck-item" id="pm2-5-exposure-by-wealth" data-q="relate" data-d="environmental_justice" data-c="scatter" data-k="wealth_quintile air_quality_pm25"><button type="button" aria-haspopup="dialog"><span class="ck-pic"><img src="/assets/images/cookbook/pm2-5-exposure-by-wealth.webp" alt="" width="693" height="517" loading="lazy" decoding="async"></span><span class="ck-t">PM2.5 exposure by wealth</span><span class="ck-s">Poorer households breathe dirtier air, and even the richest fifth is far above the guideline.</span><span class="ck-m">Scatter, Environmental justice</span></button></li>
+<li class="ck-item" id="health-outcomes-by-cooking-fuel-type" data-q="compare" data-d="environmental_justice" data-c="bar" data-k="cooking_fuel_type respiratory_illness_12m"><button type="button" aria-haspopup="dialog"><span class="ck-pic"><img src="/assets/images/cookbook/health-outcomes-by-cooking-fuel-type.webp" alt="" width="692" height="517" loading="lazy" decoding="async"></span><span class="ck-t">Health outcomes by cooking fuel type</span><span class="ck-s">Respiratory illness is more common with solid fuels such as charcoal and firewood than with electricity or LPG.</span><span class="ck-m">Bar, Environmental justice</span></button></li>
+<li class="ck-item" id="bonding-vs-bridging-social-capital" data-q="relate" data-d="community_development" data-c="scatter" data-k="bonding_social_capital_score bridging_social_capital_score"><button type="button" aria-haspopup="dialog"><span class="ck-pic"><img src="/assets/images/cookbook/bonding-vs-bridging-social-capital.webp" alt="" width="693" height="517" loading="lazy" decoding="async"></span><span class="ck-t">Bonding vs bridging social capital</span><span class="ck-s">Bonding ties are within a group and bridging ties reach outside it. The two are only weakly related here, so a community can be strong in one and weak in the other.</span><span class="ck-m">Scatter, Community development</span></button></li>
+<li class="ck-item" id="digital-literacy-skills-hierarchy" data-q="compare" data-d="digital_access" data-c="bar" data-k="can_make_call can_send_sms can_use_internet can_use_social_media can_use_email can_do_online_banking can_use_govt_services_online"><button type="button" aria-haspopup="dialog"><span class="ck-pic"><img src="/assets/images/cookbook/digital-literacy-skills-hierarchy.webp" alt="" width="693" height="517" loading="lazy" decoding="async"></span><span class="ck-t">Digital literacy skills hierarchy</span><span class="ck-s">Each skill is rarer than the one before: about four in five people can make a call, and about one in seven can use a government service online.</span><span class="ck-m">Bar, Digital access</span></button></li>
+<li class="ck-item" id="gender-digital-divide-across-age-groups" data-q="compare" data-d="digital_access" data-c="line" data-k="age female digital_literacy_score"><button type="button" aria-haspopup="dialog"><span class="ck-pic"><img src="/assets/images/cookbook/gender-digital-divide-across-age-groups.webp" alt="" width="693" height="517" loading="lazy" decoding="async"></span><span class="ck-t">Gender digital divide across age groups</span><span class="ck-s">Men score a little higher than women at every age, and scores fall slowly with age.</span><span class="ck-m">Line, Digital access</span></button></li>
+<li class="ck-item" id="social-emotional-learning-scores-programme-vs-control" data-q="compare" data-d="social_emotional_learning" data-c="paired_bar" data-k="in_sel_programme self_awareness self_management social_awareness relationship_skills responsible_decision_making"><button type="button" aria-haspopup="dialog"><span class="ck-pic"><img src="/assets/images/cookbook/social-emotional-learning-scores-programme-vs-control.webp" alt="" width="860" height="426" loading="lazy" decoding="async"></span><span class="ck-t">Social-emotional learning scores: programme vs control</span><span class="ck-s">Pupils in the programme score higher in all five domains, by about 0.2 points on a five-point scale.</span><span class="ck-m">Paired bar, Social-emotional learning</span></button></li>
+<li class="ck-item" id="budget-composition-by-org-type" data-q="compose" data-d="ngo_finance" data-c="stacked_bar" data-k="org_type personnel_pct programme_activities_pct admin_pct"><button type="button" aria-haspopup="dialog"><span class="ck-pic"><img src="/assets/images/cookbook/budget-composition-by-org-type.webp" alt="" width="860" height="425" loading="lazy" decoding="async"></span><span class="ck-t">Budget composition by org type</span><span class="ck-s">Staff costs take about 36 per cent of spending in every type of organisation here. International NGOs spend more on administration, 18 per cent against 14 to 16.</span><span class="ck-m">Stacked bar, NGO finance</span></button></li>
+<li class="ck-item" id="oda-trends-by-donor-over-time" data-q="trend" data-d="aid_effectiveness" data-c="area" data-k="year oda_amount_usd donor_country"><button type="button" aria-haspopup="dialog"><span class="ck-pic"><img src="/assets/images/cookbook/oda-trends-by-donor-over-time.webp" alt="" width="860" height="426" loading="lazy" decoding="async"></span><span class="ck-t">ODA trends by donor over time</span><span class="ck-s">Aid from the five largest donors, year by year. The total moves with one or two of them.</span><span class="ck-m">Area, Aid effectiveness</span></button></li>
+<li class="ck-item" id="paris-declaration-compliance-heatmap" data-q="relate" data-d="aid_effectiveness" data-c="heatmap" data-k="donor_country country_ownership_score alignment_with_national_plan uses_country_systems"><button type="button" aria-haspopup="dialog"><span class="ck-pic"><img src="/assets/images/cookbook/paris-declaration-compliance-heatmap.webp" alt="" width="653" height="517" loading="lazy" decoding="async"></span><span class="ck-t">Paris Declaration compliance heatmap</span><span class="ck-s">Donors differ little here, because the scores were drawn from the same distribution for all of them. Check whether a pattern is larger than the noise before you rank anybody.</span><span class="ck-m">Heatmap, Aid effectiveness</span></button></li>
+<li class="ck-item" id="media-consumption-by-age-group" data-q="compare" data-d="media_development" data-c="stacked_bar" data-k="age radio_hours tv_hours social_media_hours"><button type="button" aria-haspopup="dialog"><span class="ck-pic"><img src="/assets/images/cookbook/media-consumption-by-age-group.webp" alt="" width="693" height="517" loading="lazy" decoding="async"></span><span class="ck-t">Media consumption by age group</span><span class="ck-s">Social media use falls sharply with age and radio use rises. Television changes much less.</span><span class="ck-m">Stacked bar, Media development</span></button></li>
+<li class="ck-item" id="item-characteristic-curves" data-q="relate" data-d="irt_assessment" data-c="line" data-k="theta item_1 item_5 item_15 item_30"><button type="button" aria-haspopup="dialog"><span class="ck-pic"><img src="/assets/images/cookbook/item-characteristic-curves.webp" alt="" width="693" height="517" loading="lazy" decoding="async"></span><span class="ck-t">Item characteristic curves</span><span class="ck-s">Each line shows how the chance of a right answer rises with ability. Item 1 is easy and item 30 is hard.</span><span class="ck-m">Line, Test items</span></button></li>
+<li class="ck-item" id="ability-by-years-of-education" data-q="compare" data-d="irt_assessment" data-c="violin" data-k="education_years theta"><button type="button" aria-haspopup="dialog"><span class="ck-pic"><img src="/assets/images/cookbook/ability-by-years-of-education.webp" alt="" width="693" height="517" loading="lazy" decoding="async"></span><span class="ck-t">Ability by years of education</span><span class="ck-s">Latent ability rises with years of education, and the groups still overlap widely.</span><span class="ck-m">Violin, Test items</span></button></li>
+<li class="ck-item" id="interview-duration-finding-the-enumerators-to-check" data-q="compare" data-d="field_survey_quality" data-c="histogram" data-k="enumerator_id interview_duration_min"><button type="button" aria-haspopup="dialog"><span class="ck-pic"><img src="/assets/images/cookbook/interview-duration-finding-the-enumerators-to-check.webp" alt="" width="692" height="517" loading="lazy" decoding="async"></span><span class="ck-t">Interview duration: finding the enumerators to check</span><span class="ck-s">Most enumerators have a median interview of about 33 minutes. A separate cluster sits near 10 minutes, and those are the ones to check first.</span><span class="ck-m">Histogram, Survey quality</span></button></li>
+<li class="ck-item" id="distance-and-straightlining-two-signals-of-fabrication" data-q="relate" data-d="field_survey_quality" data-c="scatter" data-k="enumerator_id distance_from_cluster_center_km straightlining_score interview_duration_min"><button type="button" aria-haspopup="dialog"><span class="ck-pic"><img src="/assets/images/cookbook/distance-and-straightlining-two-signals-of-fabrication.webp" alt="" width="676" height="517" loading="lazy" decoding="async"></span><span class="ck-t">Distance and straightlining: two signals of fabrication</span><span class="ck-s">The enumerators with short interviews are also far from their cluster and give flat answers. Three weak signals agree.</span><span class="ck-m">Scatter, Survey quality</span></button></li>
+</ul>
+<button type="button" class="ck-more" id="ckMore" hidden>Show all 63 charts</button>
+<p class="ck-none" id="ckNone" hidden>No chart matches. Clear the search or choose another question.</p>
 </section>
-
-<!-- CHART TYPE GUIDE -->
-<section class="section-alt" id="guide">
-  <div class="container">
-    <div class="section-header">
-      <h2>Chart Type Guide</h2>
-      <p>When to use each chart, and when not to. Inspired by the Chartosaur principles.</p>
-    </div>
-    <div class="guide-grid">
-      <div class="guide-card">
-        <h4>&#9642; Bar Chart</h4>
-        <p>Compare values across categories. The workhorse of data viz.</p>
-        <div class="when"><strong>Use when:</strong> Comparing &le;15 categories on one measure. Horizontal bars for long labels.</div>
-        <div class="avoid">Avoid: 3D bars, excessive categories, missing zero baseline.</div>
-      </div>
-      <div class="guide-card">
-        <h4>&#9646; Histogram</h4>
-        <p>Show the shape of a single continuous variable's distribution.</p>
-        <div class="when"><strong>Use when:</strong> You want to see skewness, outliers, or modality. Choose bin widths carefully.</div>
-        <div class="avoid">Avoid: Too few bins (hides shape) or too many (noise). Don't use for categories.</div>
-      </div>
-      <div class="guide-card">
-        <h4>&#9744; Box Plot</h4>
-        <p>Compare distributions across groups: shows median, IQR, and outliers.</p>
-        <div class="when"><strong>Use when:</strong> Comparing spread and central tendency across 3&ndash;12 groups.</div>
-        <div class="avoid">Avoid: When your audience doesn't know how to read box plots. Consider violin or jitter instead.</div>
-      </div>
-      <div class="guide-card">
-        <h4>&#9679; Scatter Plot</h4>
-        <p>Reveal relationships between two continuous variables.</p>
-        <div class="when"><strong>Use when:</strong> Exploring correlation, clusters, or outliers. Add trend line for emphasis.</div>
-        <div class="avoid">Avoid: Overplotting (&gt;5k points without transparency). Consider hex bins or density instead.</div>
-      </div>
-      <div class="guide-card">
-        <h4>&#9135; Line Chart</h4>
-        <p>Show trends over a continuous, ordered dimension (usually time).</p>
-        <div class="when"><strong>Use when:</strong> Data has a natural order. Limit to 4&ndash;5 lines max.</div>
-        <div class="avoid">Avoid: Connecting categorical data or unordered groups. Don't truncate y-axis for trend charts.</div>
-      </div>
-      <div class="guide-card">
-        <h4>&#9632; Heatmap</h4>
-        <p>Show patterns in matrices: correlation tables, cross-tabs, or time grids.</p>
-        <div class="when"><strong>Use when:</strong> You have two categorical/ordinal axes and a continuous fill value.</div>
-        <div class="avoid">Avoid: More than ~20 items per axis. Use diverging colour scales for correlation.</div>
-      </div>
-      <div class="guide-card">
-        <h4>&#9636; Stacked Bar</h4>
-        <p>Show composition: how parts sum to a whole.</p>
-        <div class="when"><strong>Use when:</strong> Showing shares across &le;5 categories. Use 100% stacking for share comparison.</div>
-        <div class="avoid">Avoid: Too many segments (&gt;5). Hard to compare middle segments: put the key one at the base.</div>
-      </div>
-      <div class="guide-card">
-        <h4>&#9827; Violin Plot</h4>
-        <p>Like box plots but show the full distribution shape via kernel density.</p>
-        <div class="when"><strong>Use when:</strong> Distributions are bimodal or otherwise non-normal. Half-violins + jitter is powerful.</div>
-        <div class="avoid">Avoid: When groups are small (n &lt; 30). KDE can be misleading with small samples.</div>
-      </div>
-      <div class="guide-card">
-        <h4>&#8943; Lollipop / Dot Plot</h4>
-        <p>Like bar charts but with less ink. Great for rankings.</p>
-        <div class="when"><strong>Use when:</strong> Ranking items, showing gaps to a target, or before/after comparisons.</div>
-        <div class="avoid">Avoid: When your audience expects bars. Lollipops work best for data-savvy viewers.</div>
-      </div>
-      <div class="guide-card">
-        <h4>&#9783; Table</h4>
-        <p>Sometimes the most honest, readable format. Don't force a chart.</p>
-        <div class="when"><strong>Use when:</strong> &le;5 rows, exact values matter, or your data tells multiple stories at once.</div>
-        <div class="avoid">Avoid: Large tables (&gt;20 rows) without highlighting. Use conditional formatting or sparklines.</div>
-      </div>
-    </div>
-  </div>
+<section class="ck-guide" id="guide">
+<h2>Which chart to use</h2>
+<p class="ck-note">Decide what you want to say first, and pick the chart that says it. Give the reader something to compare each number with, such as a target, a threshold or last year. The advice draws on <a href="https://www.chartosaur.com/playbook" target="_blank" rel="noopener">Chartosaur's Present with Data Playbook</a>.</p>
+<dl><div><dt>Bar</dt><dd>You are comparing up to about 15 categories on one measure.</dd><dd>Start the axis at zero. Turn the bars sideways when the labels are long.</dd></div><div><dt>Histogram</dt><dd>You want to see the shape of one variable: its skew, its outliers, whether it has two peaks.</dd><dd>Try several bin widths. Too few hide the shape and too many show noise.</dd></div><div><dt>Box plot</dt><dd>You are comparing the spread of 3 to 12 groups.</dd><dd>Say in the caption what the box and the line mean. Many readers have never been told.</dd></div><div><dt>Scatter</dt><dd>You are looking at how two measured variables move together.</dd><dd>Make the points see-through once there are thousands of them.</dd></div><div><dt>Line</dt><dd>The horizontal axis has a natural order, usually time.</dd><dd>Keep to four or five lines, and label each at its end.</dd></div><div><dt>Heatmap</dt><dd>You have two sets of categories and a number in every cell.</dd><dd>Keep each side under about 20 items. Use a two-colour scale for correlations.</dd></div><div><dt>Stacked bar</dt><dd>You are showing shares of a whole, with five parts or fewer.</dd><dd>Put the part that matters at the base, where it can be compared.</dd></div><div><dt>Violin</dt><dd>The groups have unusual shapes, such as two peaks.</dd><dd>Avoid it for groups under about 30, where the smooth curve is mostly guesswork.</dd></div><div><dt>Lollipop</dt><dd>You are ranking many items, or showing the gap to a target.</dd><dd>It is a bar chart with less ink, so the zero rule still holds.</dd></div><div><dt>Table</dt><dd>You have five rows or fewer, or the reader needs the exact figures.</dd><dd>Line up the decimals and shade the row you are talking about.</dd></div></dl>
 </section>
-
-<footer>
-  <div class="container">
-    <p><a href="devdata-practice.html">DevData Practice</a>: 36 generators, 840k+ rows, 1,300+ variables.<br>
-    Design principles inspired by <a href="https://www.chartosaur.com/playbook" target="_blank">Chartosaur's Present with Data Playbook</a>.</p>
-  </div>
-</footer>
-
+</main>
+<dialog class="ck-dlg" id="ckDialog" aria-labelledby="ckName">
+<div class="ck-top"><h2 id="ckName">Recipe</h2><button type="button" class="ck-b" id="ckClose">Close</button></div>
+<div class="ck-two"><div><img id="ckImg" src="/assets/images/cookbook/consumption-inequality-across-wealth-quintiles.webp" alt="" width="692" height="517" loading="lazy">
+<h3>What it shows</h3><p id="ckShows"></p><h3>When you draw it</h3><p id="ckTip"></p><h3>Columns it uses</h3><p><code id="ckCols"></code> from <code id="ckFile"></code></p></div>
+<div><pre tabindex="0" aria-label="Python code"><code id="ckCode"></code></pre><button type="button" class="ck-b ck-copy" id="ckCopy">Copy the code</button></div></div>
+</dialog>
 <script>
-// ── Chart type metadata ──
-const CHART_META = {
-  bar:        {icon:'&#9642;',color:'#0EA5E9',label:'Bar'},
-  histogram:  {icon:'&#9646;',color:'#6366F1',label:'Histogram'},
-  box:        {icon:'&#9744;',color:'#8B5CF6',label:'Box Plot'},
-  scatter:    {icon:'&#9679;',color:'#F59E0B',label:'Scatter'},
-  line:       {icon:'&#9135;',color:'#10B981',label:'Line'},
-  heatmap:    {icon:'&#9632;',color:'#EF4444',label:'Heatmap'},
-  stacked_bar:{icon:'&#9636;',color:'#6366F1',label:'Stacked Bar'},
-  violin:     {icon:'&#9827;',color:'#EC4899',label:'Violin'},
-  lollipop:   {icon:'&#8943;',color:'#F59E0B',label:'Lollipop'},
-  density:    {icon:'&#8776;',color:'#3B82F6',label:'Density'},
-  paired_bar: {icon:'&#8644;',color:'#14B8A6',label:'Paired Bar'},
-  table:      {icon:'&#9783;',color:'#64748B',label:'Table'},
-  area:       {icon:'&#9650;',color:'#10B981',label:'Area'},
-  bubble:     {icon:'&#9711;',color:'#F97316',label:'Bubble'},
-};
-const Q_LABELS = {compare:'Compare',distribute:'Distribute',relate:'Relate',compose:'Compose',trend:'Trend',spatial:'Spatial'};
-
-// ── Dataset display names ──
-const DS_NAMES = {
-  household_survey:'Household Survey',rct_experiment:'RCT Experiment',panel_data:'Panel Data',
-  agriculture:'Agriculture',health_nutrition:'Health & Nutrition',education:'Education',
-  labor_market:'Labour Market',microfinance:'Microfinance',targeting:'PMT Targeting',
-  trade_markets:'Trade & Markets',gender_programme:'Gender Programme',girls_education:"Girls' Education",
-  climate_resilience:'Climate Resilience',agri_value_chain:'Agri Value Chain',animal_welfare:'Animal Welfare',
-  public_health:'Public Health',livelihoods:'Livelihoods',advocacy_rights:'Advocacy & Rights',
-  wash:'WASH',humanitarian:'Humanitarian',social_protection:'Social Protection',governance:'Governance',
-  behaviour_change:'Behaviour Change',cost_effectiveness:'Cost-Effectiveness',decent_work:'Decent Work',
-  care_economy:'Care Economy',intersectionality:'Intersectionality',environmental_justice:'Environmental Justice',
-  community_development:'Community Development',digital_access:'Digital Access',
-  social_emotional_learning:'Social-Emotional Learning',ngo_finance:'NGO Finance',
-  aid_effectiveness:'Aid Effectiveness',media_development:'Media Development',
-  irt_assessment:'IRT Assessment',field_survey_quality:'Survey Quality',
-};
-
-// ── Visualization recipes ──
-const RECIPES = [
-// ─── HOUSEHOLD SURVEY ───
-{dataset:'household_survey',title:'Consumption inequality across wealth quintiles',question:'compare',chartType:'box',
- vars:['wealth_quintile','consumption_per_capita'],
- insight:'Reveals how consumption spread widens dramatically in the top quintile, a hallmark of developing-country inequality.',
- tip:'Always start y-axis at zero. Label the median values directly on each box.',
- code:`df = pd.read_csv('output/household_survey.csv')
-sns.boxplot(data=df, x='wealth_quintile', y='consumption_per_capita',
-            palette='viridis', order=[1,2,3,4,5])
-plt.xlabel('Wealth Quintile')
-plt.ylabel('Consumption per Capita (USD/month)')
-plt.title('Consumption Distribution by Wealth Group')
-plt.tight_layout(); plt.show()`},
-{dataset:'household_survey',title:'Income distribution: log-normal shape',question:'distribute',chartType:'histogram',
- vars:['household_income'],
- insight:'Income follows a log-normal distribution. Most households cluster at the bottom with a long right tail.',
- tip:'Use log scale or log-transform for a clearer shape. Annotate the median vs mean to show skewness.',
- code:`df = pd.read_csv('output/household_survey.csv')
-plt.hist(df['household_income'].dropna(), bins=50, edgecolor='white', alpha=0.8)
-plt.axvline(df['household_income'].median(), color='red', ls='--', label='Median')
-plt.axvline(df['household_income'].mean(), color='orange', ls='--', label='Mean')
-plt.xlabel('Household Income (USD)'); plt.ylabel('Count')
-plt.title('Income Distribution'); plt.legend()
-plt.tight_layout(); plt.show()`},
-{dataset:'household_survey',title:'Asset ownership rates by urban/rural',question:'compare',chartType:'paired_bar',
- vars:['urban_rural','has_electricity','has_mobile_phone','has_improved_water'],
- insight:'Urban-rural gaps in asset ownership reveal infrastructure inequality more clearly than income alone.',
- tip:'Order bars by the size of the gap, not alphabetically. Use a minimal colour pair (blue/grey).',
- code:`df = pd.read_csv('output/household_survey.csv')
-assets = ['has_electricity','has_mobile_phone','has_improved_water']
-grouped = df.groupby('urban_rural')[assets].mean().T
-grouped.plot(kind='barh', figsize=(8,4))
-plt.xlabel('Ownership Rate'); plt.title('Asset Ownership: Urban vs Rural')
-plt.tight_layout(); plt.show()`},
-
-// ─── RCT EXPERIMENT ───
-{dataset:'rct_experiment',title:'Treatment effect by arm with confidence intervals',question:'compare',chartType:'lollipop',
- vars:['treatment_arm','outcome_score'],
- insight:'Visualise point estimates with CIs. Which arms have statistically significant effects?',
- tip:'Sort by effect size. Add a vertical reference line at zero (null effect). Grey out non-significant arms.',
- code:`df = pd.read_csv('output/rct_experiment.csv')
-means = df.groupby('treatment_arm')['outcome_score'].agg(['mean','sem']).reset_index()
-means['ci'] = means['sem'] * 1.96
-plt.errorbar(means['mean'], means['treatment_arm'], xerr=means['ci'],
-             fmt='o', capsize=4, color='#6366F1')
-plt.axvline(0, color='grey', ls=':', alpha=0.5)
-plt.xlabel('Outcome Score'); plt.title('Treatment Effects by Arm')
-plt.tight_layout(); plt.show()`},
-{dataset:'rct_experiment',title:'Attrition patterns by treatment arm',question:'compose',chartType:'stacked_bar',
- vars:['treatment_arm','attrited'],
- insight:'Differential attrition across arms threatens internal validity. Check balance here.',
- tip:'Use a two-colour scheme (stayed/attrited). Annotate percentages on each segment.',
- code:`df = pd.read_csv('output/rct_experiment.csv')
-ct = pd.crosstab(df['treatment_arm'], df['attrited'], normalize='index')
-ct.plot(kind='bar', stacked=True, color=['#10B981','#EF4444'])
-plt.ylabel('Proportion'); plt.title('Attrition Rate by Treatment Arm')
-plt.legend(['Stayed','Attrited']); plt.xticks(rotation=0)
-plt.tight_layout(); plt.show()`},
-{dataset:'rct_experiment',title:'Compliance vs outcome: IV intuition',question:'relate',chartType:'scatter',
- vars:['compliance','outcome_score','treatment_arm'],
- insight:'The compliance-outcome relationship gives intuition for LATE estimation. Non-compliers blur ITT.',
- tip:'Use colour for treatment arm. Add separate trend lines per arm to show differential slopes.',
- code:`df = pd.read_csv('output/rct_experiment.csv')
-sns.scatterplot(data=df, x='compliance', y='outcome_score',
-                hue='treatment_arm', alpha=0.4, s=15)
-plt.title('Compliance vs Outcome by Arm')
-plt.tight_layout(); plt.show()`},
-
-// ─── PANEL DATA ───
-{dataset:'panel_data',title:'GDP growth trajectories across countries',question:'trend',chartType:'line',
- vars:['year','gdp_per_capita','country'],
- insight:'Line charts reveal convergence, divergence, and growth shocks across countries over 25 years.',
- tip:'Highlight 2-3 countries of interest, grey out the rest. Add recession shading for context.',
- code:`df = pd.read_csv('output/panel_data.csv')
-for c in df['country'].unique()[:5]:
-    sub = df[df['country']==c]
-    plt.plot(sub['year'], sub['gdp_per_capita'], label=c, alpha=0.8)
-plt.xlabel('Year'); plt.ylabel('GDP per Capita (USD)')
-plt.title('GDP Trajectories'); plt.legend(fontsize=7)
-plt.tight_layout(); plt.show()`},
-{dataset:'panel_data',title:'Development indicator correlation matrix',question:'relate',chartType:'heatmap',
- vars:['gdp_per_capita','life_expectancy','literacy_rate','infant_mortality'],
- insight:'Heatmap reveals which development indicators move together, and which don\'t.',
- tip:'Use a diverging colour scale (red-white-blue). Annotate cells with r values. Mask the diagonal.',
- code:`df = pd.read_csv('output/panel_data.csv')
-cols = ['gdp_per_capita','life_expectancy','literacy_rate','infant_mortality_rate']
-corr = df[cols].corr()
-sns.heatmap(corr, annot=True, fmt='.2f', cmap='RdBu_r',
-            center=0, vmin=-1, vmax=1)
-plt.title('Development Indicator Correlations')
-plt.tight_layout(); plt.show()`},
-
-// ─── AGRICULTURE ───
-{dataset:'agriculture',title:'Crop yield distribution by crop type',question:'compare',chartType:'violin',
- vars:['crop_type','yield_kg_per_hectare'],
- insight:'Violin plots reveal that yield distributions are often bimodal, reflecting irrigated vs rainfed farming.',
- tip:'Add a box plot inside the violin. Order crops by median yield.',
- code:`df = pd.read_csv('output/agriculture.csv')
-sns.violinplot(data=df, x='crop_type', y='yield_kg_per_hectare',
-               inner='box', palette='Set2')
-plt.xticks(rotation=45, ha='right')
-plt.ylabel('Yield (kg/ha)'); plt.title('Yield Distribution by Crop')
-plt.tight_layout(); plt.show()`},
-{dataset:'agriculture',title:'Fertiliser use vs yield: diminishing returns',question:'relate',chartType:'scatter',
- vars:['fertilizer_kg_per_hectare','yield_kg_per_hectare'],
- insight:'Shows the classic agronomic production function. Returns diminish at higher fertiliser rates.',
- tip:'Add a LOWESS or polynomial trend line to show the non-linear relationship. Use alpha for density.',
- code:`df = pd.read_csv('output/agriculture.csv')
-sns.regplot(data=df, x='fertilizer_kg_per_hectare', y='yield_kg_per_hectare',
-            lowess=True, scatter_kws={'alpha':0.2,'s':8}, line_kws={'color':'red'})
-plt.xlabel('Fertiliser (kg/ha)'); plt.ylabel('Yield (kg/ha)')
-plt.title('Fertiliser-Yield Relationship'); plt.tight_layout(); plt.show()`},
-{dataset:'agriculture',title:'Input adoption rates by wealth quintile',question:'compare',chartType:'bar',
- vars:['wealth_quintile','uses_improved_seed','uses_fertilizer','has_irrigation'],
- insight:'Adoption of modern inputs rises sharply with wealth, a key constraint for smallholders.',
- tip:'Use horizontal grouped bars. Add a benchmark line if there is a target adoption rate.',
- code:`df = pd.read_csv('output/agriculture.csv')
-inputs = ['uses_improved_seed','uses_fertilizer','has_irrigation']
-rates = df.groupby('wealth_quintile')[inputs].mean()
-rates.plot(kind='bar', figsize=(8,4))
-plt.ylabel('Adoption Rate'); plt.title('Input Adoption by Wealth Quintile')
-plt.xticks(rotation=0); plt.legend(loc='upper left')
-plt.tight_layout(); plt.show()`},
-
-// ─── HEALTH & NUTRITION ───
-{dataset:'health_nutrition',title:'Stunting (HAZ < -2) prevalence by district',question:'compare',chartType:'bar',
- vars:['district','height_for_age_z'],
- insight:'District-level stunting rates reveal geographic inequality in child malnutrition.',
- tip:'Sort bars by prevalence (worst first). Add WHO threshold line. Use a single strong colour.',
- code:`df = pd.read_csv('output/health_nutrition.csv')
-df['stunted'] = (df['height_for_age_z'] < -2).astype(int)
-prev = df.groupby('district')['stunted'].mean().sort_values(ascending=False).head(15)
-prev.plot(kind='barh', color='#EF4444')
-plt.xlabel('Stunting Prevalence'); plt.title('Top 15 Districts by Stunting Rate')
-plt.tight_layout(); plt.show()`},
-{dataset:'health_nutrition',title:'Height-for-age Z-score distribution vs WHO reference',question:'distribute',chartType:'density',
- vars:['height_for_age_z'],
- insight:'Comparing the observed HAZ distribution against the WHO standard (N(0,1)) reveals the leftward shift typical of developing countries.',
- tip:'Overlay the WHO reference curve in grey. Shade the area below -2 SD to highlight stunting.',
- code:`df = pd.read_csv('output/health_nutrition.csv')
-import scipy.stats as stats
-x = np.linspace(-5, 5, 200)
-plt.fill_between(x, stats.norm.pdf(x), alpha=0.15, color='grey', label='WHO reference')
-df['height_for_age_z'].plot(kind='density', color='#EF4444', lw=2, label='Observed')
-plt.axvline(-2, color='red', ls=':', alpha=0.5, label='Stunting threshold')
-plt.xlabel('HAZ'); plt.title('HAZ Distribution vs WHO Reference')
-plt.legend(); plt.tight_layout(); plt.show()`},
-{dataset:'health_nutrition',title:'Vaccination coverage by antigen',question:'compare',chartType:'lollipop',
- vars:['bcg_vaccinated','dpt3_vaccinated','measles_vaccinated','fully_immunized'],
- insight:'Dropout between BCG (birth) and DPT3/measles reveals health system reach vs follow-through.',
- tip:'Order antigens by schedule timing. Highlight the dropout gap between first and last dose.',
- code:`df = pd.read_csv('output/health_nutrition.csv')
-antigens = ['bcg_vaccinated','dpt3_vaccinated','measles_vaccinated','fully_immunized']
-rates = df[antigens].mean()
-plt.hlines(y=rates.index, xmin=0, xmax=rates.values, color='#0EA5E9', lw=2)
-plt.plot(rates.values, rates.index, 'o', color='#0EA5E9', markersize=8)
-plt.xlabel('Coverage Rate'); plt.title('Vaccination Coverage by Antigen')
-plt.tight_layout(); plt.show()`},
-
-// ─── EDUCATION ───
-{dataset:'education',title:'Test score distributions by school type',question:'compare',chartType:'violin',
- vars:['school_type','avg_math_score'],
- insight:'Private vs public school score gaps. But is it selection or quality?',
- tip:'Add individual data points (jitter) inside the violin to show sample sizes.',
- code:`df = pd.read_csv('output/education.csv')
-sns.violinplot(data=df, x='school_type', y='avg_math_score', inner='stick', palette='muted')
-plt.ylabel('Average Math Score'); plt.title('Math Scores by School Type')
-plt.tight_layout(); plt.show()`},
-{dataset:'education',title:'Pupil-teacher ratio vs test scores',question:'relate',chartType:'scatter',
- vars:['pupil_teacher_ratio','avg_math_score'],
- insight:'Classic education production function. Do smaller classes help? The relationship is often weaker than expected.',
- tip:'Use bubble size for school enrollment. Add a regression line with confidence band.',
- code:`df = pd.read_csv('output/education.csv')
-sns.regplot(data=df, x='pupil_teacher_ratio', y='avg_math_score',
-            scatter_kws={'alpha':0.3,'s':15}, line_kws={'color':'red'})
-plt.xlabel('Pupil-Teacher Ratio'); plt.ylabel('Avg Math Score')
-plt.title('Class Size vs Achievement'); plt.tight_layout(); plt.show()`},
-
-// ─── LABOUR MARKET ───
-{dataset:'labor_market',title:'Wage distributions: formal vs informal',question:'compare',chartType:'density',
- vars:['monthly_wage_usd','is_formal'],
- insight:'The bimodal wage structure between formal and informal sectors is a defining feature of developing labour markets.',
- tip:'Use overlapping density curves with transparency. Add vertical lines at median for each group.',
- code:`df = pd.read_csv('output/labor_market.csv')
-for label, sub in df.groupby('is_formal'):
-    sub['monthly_wage_usd'].plot(kind='density', label='Formal' if label else 'Informal', lw=2)
-plt.xlabel('Monthly Wage (USD)'); plt.xlim(0, df['monthly_wage_usd'].quantile(0.95))
-plt.title('Wage Distribution: Formal vs Informal')
-plt.legend(); plt.tight_layout(); plt.show()`},
-{dataset:'labor_market',title:'Employment composition by sector and gender',question:'compose',chartType:'stacked_bar',
- vars:['gender','sector'],
- insight:'Occupational segregation: women concentrated in certain sectors, men in others.',
- tip:'Use a colour palette where each sector is distinct. Keep to ≤6 sectors (group the rest as "other").',
- code:`df = pd.read_csv('output/labor_market.csv')
-ct = pd.crosstab(df['gender'], df['sector'], normalize='index')
-ct.plot(kind='bar', stacked=True, figsize=(8,5), colormap='Set3')
-plt.ylabel('Share'); plt.title('Employment Composition by Gender')
-plt.xticks(rotation=0); plt.legend(bbox_to_anchor=(1.05,1), fontsize=7)
-plt.tight_layout(); plt.show()`},
-
-// ─── MICROFINANCE ───
-{dataset:'microfinance',title:'Loan size distribution by lending model',question:'compare',chartType:'box',
- vars:['lending_model','loan_amount_usd'],
- insight:'Group loans tend to be smaller and less variable; individual loans have wider range and bigger outliers.',
- tip:'Show the mean as a diamond marker alongside the median line. Log-scale y-axis if range is wide.',
- code:`df = pd.read_csv('output/microfinance.csv')
-sns.boxplot(data=df, x='lending_model', y='loan_amount_usd', palette='Set2', showmeans=True)
-plt.ylabel('Loan Amount (USD)'); plt.title('Loan Size by Lending Model')
-plt.tight_layout(); plt.show()`},
-{dataset:'microfinance',title:'Repayment rate over loan cycle',question:'trend',chartType:'line',
- vars:['loan_cycle','repayment_rate'],
- insight:'Repayment improves with loan cycle, a key finding in microfinance (selection + learning effects).',
- tip:'Add a shaded confidence band around the mean line. Mark the first-loan dropout rate.',
- code:`df = pd.read_csv('output/microfinance.csv')
-by_cycle = df.groupby('loan_cycle')['repayment_rate'].agg(['mean','sem']).reset_index()
-plt.fill_between(by_cycle['loan_cycle'], by_cycle['mean']-1.96*by_cycle['sem'],
-                 by_cycle['mean']+1.96*by_cycle['sem'], alpha=0.2)
-plt.plot(by_cycle['loan_cycle'], by_cycle['mean'], 'o-', color='#6366F1')
-plt.xlabel('Loan Cycle'); plt.ylabel('Repayment Rate')
-plt.title('Repayment Improves with Experience'); plt.tight_layout(); plt.show()`},
-
-// ─── TARGETING ───
-{dataset:'targeting',title:'Inclusion and exclusion errors by threshold',question:'relate',chartType:'line',
- vars:['pmt_score','actual_poor','predicted_poor'],
- insight:'The trade-off between inclusion error (giving to non-poor) and exclusion error (missing the poor) at different PMT thresholds.',
- tip:'Plot both error curves on the same axes. Mark the optimal threshold where they cross.',
- code:`df = pd.read_csv('output/targeting.csv')
-thresholds = np.linspace(df['pmt_score'].quantile(0.1), df['pmt_score'].quantile(0.9), 50)
-incl, excl = [], []
-for t in thresholds:
-    pred = df['pmt_score'] < t
-    incl.append((pred & ~df['actual_poor']).mean())
-    excl.append((~pred & df['actual_poor']).mean())
-plt.plot(thresholds, incl, label='Inclusion Error', color='#F59E0B')
-plt.plot(thresholds, excl, label='Exclusion Error', color='#EF4444')
-plt.xlabel('PMT Threshold'); plt.ylabel('Error Rate')
-plt.title('Targeting Error Trade-off'); plt.legend()
-plt.tight_layout(); plt.show()`},
-
-// ─── TRADE & MARKETS ───
-{dataset:'trade_markets',title:'Commodity price trends across markets',question:'trend',chartType:'line',
- vars:['week','price','commodity','market_id'],
- insight:'Price co-movement across markets tests market integration (law of one price).',
- tip:'Highlight one commodity and grey out the rest. Add a seasonal decomposition if weekly data.',
- code:`df = pd.read_csv('output/trade_markets.csv')
-commodity = df['commodity'].unique()[0]
-sub = df[df['commodity']==commodity]
-for m in sub['market_id'].unique()[:8]:
-    ms = sub[sub['market_id']==m]
-    plt.plot(ms['week'], ms['price'], alpha=0.4, lw=1)
-plt.xlabel('Week'); plt.ylabel('Price (local currency)')
-plt.title(f'{commodity}: Price Trends Across Markets')
-plt.tight_layout(); plt.show()`},
-
-// ─── GENDER PROGRAMME ───
-{dataset:'gender_programme',title:'Women\'s decision-making power by domain',question:'compare',chartType:'bar',
- vars:['decides_own_health','decides_major_purchases','decides_visit_family'],
- insight:'Decision-making autonomy varies by domain. Women often have more say over daily matters than large purchases.',
- tip:'Use horizontal bars sorted by rate. A consistent colour for all bars focuses attention on differences.',
- code:`df = pd.read_csv('output/gender_programme.csv')
-domains = ['decides_own_health','decides_major_purchases','decides_visit_family']
-rates = df[domains].mean().sort_values()
-rates.plot(kind='barh', color='#6366F1')
-plt.xlabel('Proportion with Decision-Making Power')
-plt.title("Women's Decision-Making by Domain")
-plt.tight_layout(); plt.show()`},
-{dataset:'gender_programme',title:'GBV prevalence by type and reporting',question:'compare',chartType:'paired_bar',
- vars:['experienced_physical_violence','experienced_emotional_violence','reported_gbv'],
- insight:'The gap between GBV experience and reporting rates reveals the extent of underreporting.',
- tip:'Use muted colours for experience, a bright accent for reporting. Annotate the gap.',
- code:`df = pd.read_csv('output/gender_programme.csv')
-types = ['experienced_physical_violence','experienced_emotional_violence']
-rates = df[types].mean()
-report = df.loc[df[types].any(axis=1), 'reported_gbv'].mean() if 'reported_gbv' in df.columns else 0
-plt.bar(range(len(rates)), rates.values, color='#EF4444', alpha=0.7, label='Experienced')
-plt.title('GBV Prevalence vs Reporting')
-plt.xticks(range(len(rates)), ['Physical','Emotional']); plt.ylabel('Rate')
-plt.tight_layout(); plt.show()`},
-
-// ─── GIRLS' EDUCATION ───
-{dataset:'girls_education',title:'Enrolment by age: the dropout cliff',question:'trend',chartType:'line',
- vars:['age','enrolled_in_school'],
- insight:'Enrolment rates are high for young girls but drop sharply at puberty (age 12-14), the "dropout cliff".',
- tip:'Add a shaded region at puberty age. Annotate the steepest drop point.',
- code:`df = pd.read_csv('output/girls_education.csv')
-by_age = df.groupby('age')['enrolled_in_school'].mean()
-plt.plot(by_age.index, by_age.values, 'o-', color='#6366F1', lw=2)
-plt.axvspan(12, 14, alpha=0.1, color='red', label='Puberty window')
-plt.xlabel('Age'); plt.ylabel('Enrolment Rate')
-plt.title("Girls' Enrolment by Age"); plt.legend()
-plt.tight_layout(); plt.show()`},
-{dataset:'girls_education',title:'Barriers to education: stacked composition',question:'compose',chartType:'stacked_bar',
- vars:['barrier_distance','barrier_cost','barrier_safety','barrier_menstruation'],
- insight:'Cost and distance dominate, but menstruation-related barriers are underappreciated.',
- tip:'Order segments by prevalence. Use colours that are accessible to colour-blind viewers.',
- code:`df = pd.read_csv('output/girls_education.csv')
-barriers = ['barrier_distance','barrier_cost','barrier_safety','barrier_menstruation']
-rates = df[barriers].mean().sort_values(ascending=False)
-rates.plot(kind='barh', color=['#EF4444','#F59E0B','#6366F1','#EC4899'])
-plt.xlabel('Prevalence Rate'); plt.title('Barriers to Girls\\' Education')
-plt.tight_layout(); plt.show()`},
-
-// ─── CLIMATE RESILIENCE ───
-{dataset:'climate_resilience',title:'Climate shock frequency by type',question:'compare',chartType:'bar',
- vars:['experienced_drought','experienced_flood','experienced_cyclone'],
- insight:'Which shocks are most common? Drought dominates in most contexts, but flood damage may be higher per event.',
- tip:'Add a secondary axis for average damage/loss per event to show severity alongside frequency.',
- code:`df = pd.read_csv('output/climate_resilience.csv')
-shocks = ['experienced_drought','experienced_flood','experienced_cyclone']
-rates = df[shocks].mean().sort_values(ascending=False)
-rates.plot(kind='bar', color='#F59E0B')
-plt.ylabel('Proportion Experiencing Shock')
-plt.title('Climate Shock Prevalence'); plt.xticks(rotation=0)
-plt.tight_layout(); plt.show()`},
-{dataset:'climate_resilience',title:'RIMA resilience index components',question:'compose',chartType:'stacked_bar',
- vars:['absorptive_capacity','adaptive_capacity','transformative_capacity'],
- insight:'Which dimension drives overall resilience? Decomposing the RIMA index reveals capacity gaps.',
- tip:'Normalise to 100% to focus on composition rather than levels. Use muted, distinct colours.',
- code:`df = pd.read_csv('output/climate_resilience.csv')
-comps = ['absorptive_capacity_score','adaptive_capacity_score','transformative_capacity_score']
-avail = [c for c in comps if c in df.columns]
-if avail:
-    df[avail].mean().plot(kind='bar', color=['#0EA5E9','#10B981','#6366F1'])
-    plt.ylabel('Score'); plt.title('RIMA Resilience Components')
-    plt.xticks(rotation=15); plt.tight_layout(); plt.show()`},
-
-// ─── AGRI VALUE CHAIN ───
-{dataset:'agri_value_chain',title:'Price margins along the value chain',question:'compare',chartType:'box',
- vars:['value_chain_stage','price_per_kg_usd'],
- insight:'Price increases from farm gate to retail. The margin captured at each stage reveals power dynamics.',
- tip:'Order stages from farm → wholesale → retail. Add horizontal connector lines between medians.',
- code:`df = pd.read_csv('output/agri_value_chain.csv')
-order = ['farm_gate','aggregator','processor','wholesaler','retailer']
-avail = [s for s in order if s in df['value_chain_stage'].unique()]
-sns.boxplot(data=df[df['value_chain_stage'].isin(avail)],
-            x='value_chain_stage', y='price_per_kg_usd', order=avail, palette='YlOrRd')
-plt.xlabel('Stage'); plt.ylabel('Price (USD/kg)')
-plt.title('Price Progression Along Value Chain')
-plt.tight_layout(); plt.show()`},
-
-// ─── ANIMAL WELFARE ───
-{dataset:'animal_welfare',title:'Body condition scores by species',question:'compare',chartType:'violin',
- vars:['animal_species','body_condition_score'],
- insight:'BCS distributions reveal species-level welfare differences and identify at-risk populations.',
- tip:'Add a horizontal line at BCS=2 (underweight threshold). Show the proportion below threshold.',
- code:`df = pd.read_csv('output/animal_welfare.csv')
-sns.violinplot(data=df, x='animal_species', y='body_condition_score', inner='box', palette='coolwarm')
-plt.axhline(2, color='red', ls=':', alpha=0.5, label='Underweight threshold')
-plt.ylabel('Body Condition Score'); plt.title('BCS by Species')
-plt.legend(); plt.tight_layout(); plt.show()`},
-
-// ─── PUBLIC HEALTH ───
-{dataset:'public_health',title:'Disease prevalence by district',question:'compare',chartType:'heatmap',
- vars:['district','malaria_positive','tb_positive','hiv_positive'],
- insight:'A disease prevalence heatmap reveals geographic clustering and co-morbidity hotspots.',
- tip:'Normalise by district population. Use a sequential colour scale (white→red). Sort by total burden.',
- code:`df = pd.read_csv('output/public_health.csv')
-diseases = [c for c in ['malaria_positive','tb_positive','hiv_positive'] if c in df.columns]
-prev = df.groupby('district')[diseases].mean()
-sns.heatmap(prev.T, cmap='YlOrRd', annot=True, fmt='.2f', linewidths=0.5)
-plt.title('Disease Prevalence by District')
-plt.tight_layout(); plt.show()`},
-
-// ─── LIVELIHOODS ───
-{dataset:'livelihoods',title:'Food Consumption Score distribution',question:'distribute',chartType:'histogram',
- vars:['food_consumption_score'],
- insight:'FCS thresholds (0-21 poor, 21.5-35 borderline, >35 acceptable) segment food security status.',
- tip:'Add vertical lines at thresholds (21, 35). Shade the zones with traffic light colours.',
- code:`df = pd.read_csv('output/livelihoods.csv')
-plt.hist(df['food_consumption_score'].dropna(), bins=40, edgecolor='white', alpha=0.8, color='#6366F1')
-plt.axvline(21, color='red', ls='--', label='Poor threshold')
-plt.axvline(35, color='orange', ls='--', label='Borderline threshold')
-plt.xlabel('FCS'); plt.ylabel('Count')
-plt.title('Food Consumption Score Distribution'); plt.legend()
-plt.tight_layout(); plt.show()`},
-{dataset:'livelihoods',title:'Income sources composition',question:'compose',chartType:'stacked_bar',
- vars:['income_agriculture','income_wage','income_business','income_transfers'],
- insight:'Diversification matters. Households relying on a single source are more vulnerable.',
- tip:'Normalise to 100%. Sort by share of the most volatile source.',
- code:`df = pd.read_csv('output/livelihoods.csv')
-sources = [c for c in ['income_agriculture','income_wage','income_business','income_transfers'] if c in df.columns]
-if sources:
-    totals = df[sources].mean()
-    totals.plot(kind='pie', autopct='%1.0f%%', colors=['#10B981','#0EA5E9','#F59E0B','#6366F1'])
-    plt.ylabel(''); plt.title('Average Income Composition')
-    plt.tight_layout(); plt.show()`},
-
-// ─── ADVOCACY & RIGHTS ───
-{dataset:'advocacy_rights',title:'Legal awareness vs access to justice',question:'relate',chartType:'scatter',
- vars:['legal_awareness_score','accessed_justice'],
- insight:'Higher awareness doesn\'t always translate to access. Structural barriers (cost, distance, bias) intervene.',
- tip:'Use colour for gender or caste to reveal intersectional barriers. Add a LOWESS line.',
- code:`df = pd.read_csv('output/advocacy_rights.csv')
-sns.regplot(data=df, x='legal_awareness_score', y='accessed_justice',
-            logistic=True, scatter_kws={'alpha':0.1,'s':5}, line_kws={'color':'red'})
-plt.xlabel('Legal Awareness Score'); plt.ylabel('Accessed Justice')
-plt.title('Awareness vs Access to Justice')
-plt.tight_layout(); plt.show()`},
-
-// ─── WASH ───
-{dataset:'wash',title:'JMP water ladder distribution',question:'compose',chartType:'stacked_bar',
- vars:['water_source_jmp_level'],
- insight:'The JMP ladder (unimproved → basic → safely managed) is the global standard for tracking WASH progress.',
- tip:'Order bars from lowest to highest rung. Use the official JMP colour scheme if available.',
- code:`df = pd.read_csv('output/wash.csv')
-counts = df['water_source_jmp_level'].value_counts(normalize=True)
-counts.plot(kind='bar', color='#0EA5E9')
-plt.ylabel('Proportion'); plt.title('JMP Water Ladder Distribution')
-plt.xticks(rotation=30, ha='right')
-plt.tight_layout(); plt.show()`},
-{dataset:'wash',title:'Water quality vs diarrhea incidence',question:'relate',chartType:'scatter',
- vars:['e_coli_per_100ml','diarrhea_under5_2weeks'],
- insight:'The dose-response between contamination and diarrhea follows a clear threshold pattern.',
- tip:'Log-scale the x-axis (E. coli counts are highly skewed). Add WHO guideline threshold line.',
- code:`df = pd.read_csv('output/wash.csv')
-col_ecoli = [c for c in df.columns if 'coli' in c.lower()][0] if any('coli' in c.lower() for c in df.columns) else None
-col_diarr = [c for c in df.columns if 'diarr' in c.lower()][0] if any('diarr' in c.lower() for c in df.columns) else None
-if col_ecoli and col_diarr:
-    sns.regplot(data=df, x=col_ecoli, y=col_diarr, logistic=True, scatter_kws={'alpha':0.1,'s':5})
-    plt.xlabel('E. coli (CFU/100ml)'); plt.ylabel('Diarrhea prevalence')
-    plt.title('Water Quality vs Diarrhea'); plt.tight_layout(); plt.show()`},
-
-// ─── HUMANITARIAN ───
-{dataset:'humanitarian',title:'Needs severity distribution by sector',question:'compare',chartType:'heatmap',
- vars:['sector','severity_score'],
- insight:'Cross-sector severity matrix identifies multi-sectoral needs and geographic hotspots.',
- tip:'Use a 1-5 severity colour scale matching OCHA standards. Sort by worst-off district.',
- code:`df = pd.read_csv('output/humanitarian.csv')
-severity_cols = [c for c in df.columns if 'severity' in c or 'need' in c][:5]
-if severity_cols:
-    corr = df[severity_cols].corr()
-    sns.heatmap(corr, annot=True, fmt='.2f', cmap='YlOrRd', center=0)
-    plt.title('Needs Severity Correlation'); plt.tight_layout(); plt.show()`},
-
-// ─── SOCIAL PROTECTION ───
-{dataset:'social_protection',title:'Transfer amount adequacy vs poverty line',question:'compare',chartType:'box',
- vars:['wealth_quintile','transfer_amount_usd'],
- insight:'Are transfers adequate? Comparing transfer size to the poverty line reveals the poverty gap coverage.',
- tip:'Add a horizontal line for the national poverty line. Show the proportion covered.',
- code:`df = pd.read_csv('output/social_protection.csv')
-sns.boxplot(data=df, x='wealth_quintile', y='transfer_amount_usd', palette='viridis')
-plt.ylabel('Monthly Transfer (USD)')
-plt.title('Transfer Adequacy by Wealth Quintile')
-plt.tight_layout(); plt.show()`},
-
-// ─── GOVERNANCE ───
-{dataset:'governance',title:'Institutional trust across dimensions',question:'compare',chartType:'bar',
- vars:['trust_local_govt','trust_national_govt','trust_judiciary','trust_police'],
- insight:'Trust varies sharply across institutions. Police and judiciary often score lowest.',
- tip:'Use a horizontal bar sorted by trust level. Add the neutral midpoint (3/5) as a reference line.',
- code:`df = pd.read_csv('output/governance.csv')
-trust_cols = [c for c in df.columns if c.startswith('trust_')][:6]
-means = df[trust_cols].mean().sort_values()
-means.plot(kind='barh', color='#6366F1')
-plt.xlabel('Mean Trust Score'); plt.title('Trust in Institutions')
-plt.tight_layout(); plt.show()`},
-
-// ─── BEHAVIOUR CHANGE ───
-{dataset:'behaviour_change',title:'KAP cascade: knowledge > attitude > practice',question:'compare',chartType:'paired_bar',
- vars:['knowledge_score','attitude_score','practice_score'],
- insight:'The KAP cascade always drops: people know more than they believe in, and believe more than they practice.',
- tip:'Use three bars of decreasing intensity. Annotate the drop percentage between each stage.',
- code:`df = pd.read_csv('output/behaviour_change.csv')
-means = df[['knowledge_score','attitude_score','practice_score']].mean()
-colors = ['#10B981','#0EA5E9','#6366F1']
-plt.bar(range(3), means.values, color=colors, width=0.6)
-plt.xticks(range(3), ['Knowledge','Attitude','Practice'])
-plt.ylabel('Mean Score (0-10)'); plt.title('KAP Cascade')
-for i,v in enumerate(means): plt.text(i, v+0.1, f'{v:.1f}', ha='center', fontweight='bold')
-plt.tight_layout(); plt.show()`},
-{dataset:'behaviour_change',title:'Campaign dose-response curve',question:'relate',chartType:'line',
- vars:['campaign_doses','practice_score'],
- insight:'More campaign exposures yield higher practice scores, but with diminishing returns.',
- tip:'Show means with error bars at each dose. Mark the "saturation point" where additional doses add little.',
- code:`df = pd.read_csv('output/behaviour_change.csv')
-by_dose = df.groupby('campaign_doses')['practice_score'].agg(['mean','sem']).reset_index()
-plt.errorbar(by_dose['campaign_doses'], by_dose['mean'], yerr=1.96*by_dose['sem'],
-             fmt='o-', color='#6366F1', capsize=3)
-plt.xlabel('Campaign Doses'); plt.ylabel('Practice Score')
-plt.title('Dose-Response: Campaign Exposure vs Practice')
-plt.tight_layout(); plt.show()`},
-
-// ─── COST-EFFECTIVENESS ───
-{dataset:'cost_effectiveness',title:'Cost per beneficiary by sector',question:'compare',chartType:'box',
- vars:['sector','cost_per_beneficiary_usd'],
- insight:'Health interventions tend to be cheapest per head; education and livelihoods more expensive.',
- tip:'Use log scale for y-axis (costs span orders of magnitude). Sort sectors by median.',
- code:`df = pd.read_csv('output/cost_effectiveness.csv')
-order = df.groupby('sector')['cost_per_beneficiary_usd'].median().sort_values().index
-sns.boxplot(data=df, x='sector', y='cost_per_beneficiary_usd', order=order, palette='Set2')
-plt.yscale('log'); plt.ylabel('Cost per Beneficiary (USD, log)')
-plt.xticks(rotation=30, ha='right')
-plt.title('Unit Costs by Sector'); plt.tight_layout(); plt.show()`},
-{dataset:'cost_effectiveness',title:'Effect size vs cost: CEA frontier',question:'relate',chartType:'scatter',
- vars:['cost_per_beneficiary_usd','effect_size','sector'],
- insight:'The cost-effectiveness frontier shows which programmes deliver the most impact per dollar.',
- tip:'Colour by sector. Label outliers. Draw a frontier line connecting the most efficient programmes.',
- code:`df = pd.read_csv('output/cost_effectiveness.csv')
-sns.scatterplot(data=df, x='cost_per_beneficiary_usd', y='effect_size',
-                hue='sector', alpha=0.5, s=30)
-plt.xlabel('Cost per Beneficiary (USD)'); plt.ylabel('Effect Size')
-plt.title('Cost-Effectiveness Frontier')
-plt.legend(fontsize=7, bbox_to_anchor=(1.05,1))
-plt.tight_layout(); plt.show()`},
-
-// ─── DECENT WORK ───
-{dataset:'decent_work',title:'Gender wage gap by sector',question:'compare',chartType:'paired_bar',
- vars:['sector','gender','monthly_earnings_usd'],
- insight:'The gender pay gap varies by sector. It is widest in professional services, narrowest in agriculture.',
- tip:'Show the gap percentage above each pair. Sort by gap size for impact.',
- code:`df = pd.read_csv('output/decent_work.csv')
-gap = df.groupby(['sector','gender'])['monthly_earnings_usd'].median().unstack()
-if 'male' in gap.columns and 'female' in gap.columns:
-    gap.plot(kind='bar', figsize=(10,5))
-    plt.ylabel('Median Monthly Earnings (USD)')
-    plt.title('Gender Pay Gap by Sector'); plt.xticks(rotation=30, ha='right')
-    plt.tight_layout(); plt.show()`},
-{dataset:'decent_work',title:'Social protection coverage: formal vs informal',question:'compare',chartType:'heatmap',
- vars:['employment_status','has_written_contract','has_social_security','has_health_insurance'],
- insight:'Formal workers have near-universal protection; informal workers have almost none.',
- tip:'Use a binary heatmap (dark=covered, light=not). This is more like a table with colour, and that is fine.',
- code:`df = pd.read_csv('output/decent_work.csv')
-prot = ['has_written_contract','has_social_security','has_health_insurance','has_pension']
-avail = [c for c in prot if c in df.columns]
-coverage = df.groupby('employment_status')[avail].mean()
-sns.heatmap(coverage, annot=True, fmt='.1%', cmap='YlGn', linewidths=1)
-plt.title('Social Protection Coverage by Employment Status')
-plt.tight_layout(); plt.show()`},
-
-// ─── CARE ECONOMY ───
-{dataset:'care_economy',title:'Gender care gap: hours per day',question:'compare',chartType:'paired_bar',
- vars:['gender','unpaid_care_hours','paid_work_hours','domestic_work_hours'],
- insight:'Women spend ~3.4x more time on unpaid care. This is the core care economy finding.',
- tip:'Use horizontal paired bars. Place men and women side-by-side to make the gap obvious.',
- code:`df = pd.read_csv('output/care_economy.csv')
-time_cols = ['paid_work_hours','unpaid_care_hours','domestic_work_hours','leisure_hours']
-avail = [c for c in time_cols if c in df.columns]
-by_gender = df.groupby('gender')[avail].mean()
-by_gender.plot(kind='barh', figsize=(8,5))
-plt.xlabel('Hours per Day'); plt.title('Time Use by Gender')
-plt.legend(fontsize=8); plt.tight_layout(); plt.show()`},
-{dataset:'care_economy',title:'Time poverty by wealth quintile and gender',question:'relate',chartType:'bar',
- vars:['wealth_quintile','gender','time_poor'],
- insight:'Time poverty is highest among poor women, an intersectional burden of care and work.',
- tip:'Use a grouped bar (gender within quintile). Add the overall average as a reference line.',
- code:`df = pd.read_csv('output/care_economy.csv')
-tp = df.groupby(['wealth_quintile','gender'])['time_poor'].mean().unstack()
-tp.plot(kind='bar', figsize=(8,5), color=['#EC4899','#0EA5E9'])
-plt.ylabel('Time Poverty Rate'); plt.title('Time Poverty by Wealth & Gender')
-plt.xticks(rotation=0); plt.tight_layout(); plt.show()`},
-
-// ─── INTERSECTIONALITY ───
-{dataset:'intersectionality',title:'Income by intersectional group: multiplicative penalty',question:'compare',chartType:'bar',
- vars:['caste_category','gender','has_disability','monthly_income_usd'],
- insight:'The intersectional penalty: SC + female + disability yields far less income than any single axis predicts.',
- tip:'Show the "expected" additive penalty vs actual. The gap between them IS the intersectional effect.',
- code:`df = pd.read_csv('output/intersectionality.csv')
-groups = df.groupby(['caste_category','gender'])['monthly_income_usd'].median().unstack()
-groups.plot(kind='bar', figsize=(10,5))
-plt.ylabel('Median Monthly Income (USD)')
-plt.title('Income by Caste & Gender'); plt.xticks(rotation=0)
-plt.tight_layout(); plt.show()`},
-{dataset:'intersectionality',title:'Discrimination experience by identity',question:'compare',chartType:'bar',
- vars:['caste_category','experienced_discrimination'],
- insight:'Discrimination rates vary by identity. SC/ST groups report much higher rates.',
- tip:'Sort by rate. Add error bars (bootstrap CI) to show statistical significance.',
- code:`df = pd.read_csv('output/intersectionality.csv')
-disc = df.groupby('caste_category')['experienced_discrimination'].mean().sort_values(ascending=False)
-disc.plot(kind='barh', color='#EF4444')
-plt.xlabel('Proportion Experiencing Discrimination')
-plt.title('Discrimination by Caste Category')
-plt.tight_layout(); plt.show()`},
-
-// ─── ENVIRONMENTAL JUSTICE ───
-{dataset:'environmental_justice',title:'PM2.5 exposure by wealth: environmental injustice',question:'relate',chartType:'scatter',
- vars:['wealth_quintile','air_quality_pm25'],
- insight:'Poorer households breathe dirtier air, a core environmental justice finding.',
- tip:'Add WHO guideline (15 μg/m³) as a horizontal line. Colour by urban/rural.',
- code:`df = pd.read_csv('output/environmental_justice.csv')
-sns.boxplot(data=df, x='wealth_quintile', y='air_quality_pm25', palette='YlOrRd')
-plt.axhline(15, color='green', ls='--', label='WHO guideline')
-plt.ylabel('PM2.5 (μg/m³)'); plt.xlabel('Wealth Quintile')
-plt.title('Air Quality by Wealth Group'); plt.legend()
-plt.tight_layout(); plt.show()`},
-{dataset:'environmental_justice',title:'Health outcomes by cooking fuel type',question:'compare',chartType:'bar',
- vars:['cooking_fuel_type','respiratory_illness_12m'],
- insight:'Firewood and dung fuels cause dramatically higher respiratory illness. This is the indoor air pollution crisis.',
- tip:'Order fuels from dirtiest to cleanest. Use a gradient colour scale matching pollution level.',
- code:`df = pd.read_csv('output/environmental_justice.csv')
-by_fuel = df.groupby('cooking_fuel_type')['respiratory_illness_12m'].mean().sort_values(ascending=False)
-by_fuel.plot(kind='barh', color='#EF4444')
-plt.xlabel('Respiratory Illness Rate (12m)')
-plt.title('Respiratory Illness by Cooking Fuel')
-plt.tight_layout(); plt.show()`},
-
-// ─── COMMUNITY DEVELOPMENT ───
-{dataset:'community_development',title:'Bonding vs bridging social capital',question:'relate',chartType:'scatter',
- vars:['bonding_social_capital_score','bridging_social_capital_score'],
- insight:'High bonding + low bridging = insular communities. The ideal is both.',
- tip:'Add quadrant lines at the medians. Label each quadrant with its social capital type.',
- code:`df = pd.read_csv('output/community_development.csv')
-plt.scatter(df['bonding_social_capital_score'], df['bridging_social_capital_score'],
-            alpha=0.2, s=10, color='#6366F1')
-plt.axhline(df['bridging_social_capital_score'].median(), color='grey', ls=':')
-plt.axvline(df['bonding_social_capital_score'].median(), color='grey', ls=':')
-plt.xlabel('Bonding Social Capital'); plt.ylabel('Bridging Social Capital')
-plt.title('Social Capital Mapping'); plt.tight_layout(); plt.show()`},
-
-// ─── DIGITAL ACCESS ───
-{dataset:'digital_access',title:'Digital literacy skills hierarchy',question:'compare',chartType:'bar',
- vars:['can_make_call','can_send_sms','can_use_internet','can_use_social_media','can_verify_info','can_use_govt_services_online'],
- insight:'Digital skills are hierarchical: nearly everyone can call, but few can use e-government.',
- tip:'Use a waterfall or descending bar to emphasise the drop-off at each skill level.',
- code:`df = pd.read_csv('output/digital_access.csv')
-skills = ['can_make_call','can_send_sms','can_use_internet','can_use_social_media',
-          'can_verify_info','can_use_govt_services_online']
-avail = [s for s in skills if s in df.columns]
-rates = df[avail].mean()
-plt.bar(range(len(rates)), rates.values, color='#0EA5E9')
-plt.xticks(range(len(rates)), [s.replace('can_','').replace('_',' ').title() for s in avail], rotation=30, ha='right')
-plt.ylabel('Proficiency Rate'); plt.title('Digital Skills Hierarchy')
-plt.tight_layout(); plt.show()`},
-{dataset:'digital_access',title:'Gender digital divide across age groups',question:'compare',chartType:'line',
- vars:['age_group','gender','digital_literacy_score'],
- insight:'The gender digital divide is widest among older adults and narrowest among urban youth.',
- tip:'Use two lines (M/F) with confidence bands. Highlight the convergence point if visible.',
- code:`df = pd.read_csv('output/digital_access.csv')
-bins = [15,25,35,45,55,65,100]
-labels = ['15-24','25-34','35-44','45-54','55-64','65+']
-df['age_bin'] = pd.cut(df['age'], bins=bins, labels=labels, right=False)
-by_ag = df.groupby(['age_bin','gender'])['digital_literacy_score'].mean().unstack()
-by_ag.plot(marker='o', lw=2)
-plt.xlabel('Age Group'); plt.ylabel('Digital Literacy Score')
-plt.title('Gender Digital Divide by Age'); plt.legend()
-plt.tight_layout(); plt.show()`},
-
-// ─── SOCIAL-EMOTIONAL LEARNING ───
-{dataset:'social_emotional_learning',title:'CASEL domain scores: programme vs control',question:'compare',chartType:'paired_bar',
- vars:['in_sel_programme','self_awareness','self_management','social_awareness','relationship_skills','responsible_decision_making'],
- insight:'SEL programmes improve all five domains, with largest gains in self-management and social awareness.',
- tip:'Use paired bars (programme/control) for each domain. Annotate effect sizes (Cohen\'s d).',
- code:`df = pd.read_csv('output/social_emotional_learning.csv')
-domains = ['self_awareness','self_management','social_awareness','relationship_skills','responsible_decision_making']
-avail = [d for d in domains if d in df.columns]
-by_prog = df.groupby('in_sel_programme')[avail].mean()
-by_prog.T.plot(kind='bar', figsize=(10,5), color=['#94A3B8','#6366F1'])
-plt.ylabel('Mean Score (1-5)'); plt.title('SEL Domain Scores: Programme vs Control')
-plt.legend(['Control','Programme']); plt.xticks(rotation=20, ha='right')
-plt.tight_layout(); plt.show()`},
-
-// ─── NGO FINANCE ───
-{dataset:'ngo_finance',title:'Budget composition by org type',question:'compose',chartType:'stacked_bar',
- vars:['org_type','personnel_pct','programme_activities_pct','admin_pct'],
- insight:'The "overhead debate": do lower admin costs mean better programmes? Not necessarily.',
- tip:'Use 100% stacked bars. Add a benchmark line at common donor cap (e.g., 15% admin).',
- code:`df = pd.read_csv('output/ngo_finance.csv')
-comps = ['personnel_pct','programme_activities_pct','admin_pct','indirect_cost_pct']
-avail = [c for c in comps if c in df.columns]
-by_org = df.groupby('org_type')[avail].mean()
-by_org.plot(kind='bar', stacked=True, figsize=(10,5), colormap='Set2')
-plt.ylabel('Budget Share'); plt.title('Budget Composition by Org Type')
-plt.xticks(rotation=20, ha='right'); plt.legend(fontsize=7)
-plt.tight_layout(); plt.show()`},
-
-// ─── AID EFFECTIVENESS ───
-{dataset:'aid_effectiveness',title:'ODA trends by donor over time',question:'trend',chartType:'area',
- vars:['year','oda_amount_usd','donor_country'],
- insight:'Stacked area reveals which donors dominate and how aid volumes shift over time.',
- tip:'Group small donors as "Other". Use pastel colours to avoid visual overload.',
- code:`df = pd.read_csv('output/aid_effectiveness.csv')
-by_yr = df.groupby(['year','donor_country'])['oda_amount_usd'].sum().unstack(fill_value=0)
-top5 = by_yr.sum().nlargest(5).index
-by_yr[top5].plot(kind='area', stacked=True, figsize=(10,5), alpha=0.7)
-plt.ylabel('ODA Amount (USD)'); plt.title('ODA Trends by Top 5 Donors')
-plt.legend(fontsize=7); plt.tight_layout(); plt.show()`},
-{dataset:'aid_effectiveness',title:'Paris Declaration compliance heatmap',question:'relate',chartType:'heatmap',
- vars:['donor_country','country_ownership_score','alignment_with_national_plan','uses_country_systems'],
- insight:'Which donors best align with Paris principles? Multilaterals often score higher than bilaterals.',
- tip:'Use a sequential green scale. Sort donors by average compliance.',
- code:`df = pd.read_csv('output/aid_effectiveness.csv')
-paris = ['country_ownership_score','alignment_with_national_plan','uses_country_systems']
-avail = [c for c in paris if c in df.columns]
-if avail:
-    by_donor = df.groupby('donor_country')[avail].mean()
-    top = by_donor.head(12)
-    sns.heatmap(top, annot=True, fmt='.2f', cmap='YlGn', linewidths=0.5)
-    plt.title('Paris Declaration Compliance by Donor')
-    plt.tight_layout(); plt.show()`},
-
-// ─── MEDIA DEVELOPMENT ───
-{dataset:'media_development',title:'Media consumption by age group',question:'compare',chartType:'stacked_bar',
- vars:['age_group','radio_hours','tv_hours','social_media_hours'],
- insight:'Youth lean digital; older adults lean radio/TV. Knowing the media mix guides campaign channel choice.',
- tip:'Normalise to total hours for composition view. Use intuitive colours (radio=yellow, TV=blue, social=purple).',
- code:`df = pd.read_csv('output/media_development.csv')
-bins = [15,25,35,45,55,65,100]
-labels = ['15-24','25-34','35-44','45-54','55-64','65+']
-df['age_bin'] = pd.cut(df['age'], bins=bins, labels=labels, right=False)
-media = ['radio_hours','tv_hours','social_media_hours']
-avail = [m for m in media if m in df.columns]
-by_age = df.groupby('age_bin')[avail].mean()
-by_age.plot(kind='bar', stacked=True, color=['#F59E0B','#0EA5E9','#6366F1'])
-plt.ylabel('Hours per Week'); plt.title('Media Consumption by Age')
-plt.xticks(rotation=0); plt.tight_layout(); plt.show()`},
-
-// ─── IRT ASSESSMENT ───
-{dataset:'irt_assessment',title:'Item Characteristic Curves: 3PL model',question:'relate',chartType:'line',
- vars:['theta','item_1','item_5','item_15','item_30'],
- insight:'ICCs show how item difficulty, discrimination, and guessing shape response probability at each ability level.',
- tip:'Plot 4-5 items with varying difficulty. Show the guessing floor (c parameter) as a horizontal asymptote.',
- code:`df = pd.read_csv('output/irt_assessment.csv')
-theta = np.linspace(-3, 3, 100)
-# Example: plot empirical ICC for item_1
-for item in ['item_1','item_10','item_20','item_30']:
-    bins = pd.cut(df['theta'], bins=20)
-    emp = df.groupby(bins)[item].mean()
-    plt.plot(range(len(emp)), emp.values, label=item, lw=2)
-plt.xlabel('Ability (theta bins)'); plt.ylabel('P(correct)')
-plt.title('Empirical Item Characteristic Curves')
-plt.legend(); plt.tight_layout(); plt.show()`},
-{dataset:'irt_assessment',title:'Theta distribution by education level',question:'compare',chartType:'violin',
- vars:['education_level','theta'],
- insight:'Latent ability (theta) is driven by education, and the model recovers this relationship.',
- tip:'Add a box plot inside each violin. Mark the overall mean with a horizontal line.',
- code:`df = pd.read_csv('output/irt_assessment.csv')
-sns.violinplot(data=df, x='education_level', y='theta', inner='box', palette='muted')
-plt.xlabel('Education Level'); plt.ylabel('Theta (Latent Ability)')
-plt.title('Ability Distribution by Education')
-plt.tight_layout(); plt.show()`},
-
-// ─── FIELD SURVEY QUALITY ───
-{dataset:'field_survey_quality',title:'Interview duration: normal vs fabricating enumerators',question:'compare',chartType:'density',
- vars:['interview_duration_min','is_fabricator'],
- insight:'Fabricating enumerators cluster at very short durations (~10 min vs ~33 min), a strong detection signal.',
- tip:'Overlay two density curves. Add a vertical threshold line where you\'d flag for review.',
- code:`df = pd.read_csv('output/field_survey_quality.csv')
-# Flag fabricators by short duration + high straightlining
-for label in [0, 1]:
-    sub = df[df.get('is_fabricator', df['interview_duration_min'] < 15) == label] if 'is_fabricator' in df.columns else df
-    if 'is_fabricator' in df.columns:
-        sub = df[df['is_fabricator']==label]
-        sub['interview_duration_min'].dropna().plot(kind='density', label='Fabricator' if label else 'Normal', lw=2)
-plt.xlabel('Interview Duration (min)'); plt.title('Duration: Normal vs Fabricators')
-plt.legend(); plt.tight_layout(); plt.show()`},
-{dataset:'field_survey_quality',title:'GPS distance from cluster center: fraud detection',question:'relate',chartType:'scatter',
- vars:['gps_distance_from_cluster_center_km','straightlining_score'],
- insight:'Fabricators are often far from their assigned cluster AND have high straightlining. Two signals combined.',
- tip:'Use colour intensity for interview duration (short=red). This creates a 3-variable fraud signature.',
- code:`df = pd.read_csv('output/field_survey_quality.csv')
-dist_col = [c for c in df.columns if 'distance' in c and 'cluster' in c]
-if dist_col:
-    plt.scatter(df[dist_col[0]], df['straightlining_score'],
-                c=df['interview_duration_min'], cmap='RdYlGn', alpha=0.3, s=10)
-    plt.colorbar(label='Duration (min)')
-    plt.xlabel('Distance from Cluster Center (km)')
-    plt.ylabel('Straightlining Score')
-    plt.title('Fraud Detection: GPS + Response Patterns')
-    plt.tight_layout(); plt.show()`},
-];
-
-// ── Populate dataset dropdown ──
-const dsSelect = document.getElementById('filterDataset');
-const sortedDS = Object.keys(DS_NAMES).sort((a,b) => DS_NAMES[a].localeCompare(DS_NAMES[b]));
-sortedDS.forEach(k => {
-  const opt = document.createElement('option');
-  opt.value = k; opt.textContent = DS_NAMES[k];
-  dsSelect.appendChild(opt);
-});
-
-// ── Render recipes ──
-function render() {
-  const qFilter = document.getElementById('filterQuestion').value;
-  const dsFilter = document.getElementById('filterDataset').value;
-  const ctFilter = document.getElementById('filterChart').value;
-  const search = document.getElementById('filterSearch').value.toLowerCase().trim();
-
-  const filtered = RECIPES.filter(r => {
-    if (qFilter && r.question !== qFilter) return false;
-    if (dsFilter && r.dataset !== dsFilter) return false;
-    if (ctFilter && r.chartType !== ctFilter) return false;
-    if (search && !r.title.toLowerCase().includes(search) &&
-        !r.insight.toLowerCase().includes(search) &&
-        !r.dataset.toLowerCase().includes(search) &&
-        !r.vars.some(v => v.toLowerCase().includes(search))) return false;
-    return true;
-  });
-
-  const grid = document.getElementById('recipeGrid');
-  const empty = document.getElementById('emptyState');
-  const count = document.getElementById('filterCount');
-
-  count.textContent = `${filtered.length} of ${RECIPES.length} recipes`;
-
-  if (filtered.length === 0) {
-    grid.innerHTML = '';
-    empty.style.display = 'block';
-    return;
-  }
-  empty.style.display = 'none';
-
-  grid.innerHTML = filtered.map((r, i) => {
-    const cm = CHART_META[r.chartType] || {icon:'?',color:'#999',label:r.chartType};
-    const varsHtml = r.vars.map(v => `<code>${v}</code>`).join(' ');
-    return `
-    <div class="recipe-card">
-      <div class="recipe-header">
-        <div class="chart-icon" style="background:${cm.color}22;color:${cm.color}">${cm.icon}</div>
-        <div>
-          <h3>${r.title}</h3>
-          <div class="recipe-badges">
-            <span class="badge badge-dataset">${DS_NAMES[r.dataset]||r.dataset}</span>
-            <span class="badge badge-chart">${cm.label}</span>
-            <span class="badge badge-question">${Q_LABELS[r.question]||r.question}</span>
-          </div>
-        </div>
-      </div>
-      <div class="recipe-body">
-        <div class="insight">${r.insight}</div>
-        <div class="vars">${varsHtml}</div>
-        <div class="recipe-tip">${r.tip}</div>
-        <button class="code-toggle" onclick="toggleCode(this, ${i})">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
-          Show Python code
-        </button>
-        <div class="code-block" id="code-${i}">
-          <button class="copy-btn" onclick="copyCode(${i})">Copy <span class="pro-pill">&#9733; Paid plan</span></button>
-          <pre>import pandas as pd\nimport numpy as np\nimport seaborn as sns\nimport matplotlib.pyplot as plt\n\n${escapeHtml(r.code)}</pre>
-        </div>
-      </div>
-    </div>`;
-  }).join('');
-}
-
-function escapeHtml(s) {
-  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-}
-
-function toggleCode(btn, i) {
-  const block = document.getElementById('code-'+i);
-  btn.classList.toggle('open');
-  block.classList.toggle('open');
-  btn.innerHTML = block.classList.contains('open')
-    ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg> Hide Python code'
-    : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg> Show Python code';
-}
-
-function copyCode(i) {
-  if (!requirePremium()) return; // browsing is free, copying code is Premium
-  const pre = document.getElementById('code-'+i).querySelector('pre');
-  navigator.clipboard.writeText(pre.textContent).then(() => {
-    const btn = document.getElementById('code-'+i).querySelector('.copy-btn');
-    btn.textContent = 'Copied!';
-    setTimeout(() => btn.textContent = 'Copy', 1500);
-  });
-}
-
-// ── Theme ──
-function setTheme(t) {
-  document.body.classList.toggle('dark-mode', t === 'dark');
-  document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
-  event.target.closest('.theme-btn').classList.add('active');
-  localStorage.setItem('theme', t);
-}
 (function(){
-  const saved = localStorage.getItem('theme');
-  if (saved === 'light') {
-    document.body.classList.remove('dark-mode');
-    document.querySelectorAll('.theme-btn')[0].classList.add('active');
-    document.querySelectorAll('.theme-btn')[1].classList.remove('active');
-  } else {
-    document.body.classList.add('dark-mode');
+  var items=[].slice.call(document.querySelectorAll('.ck-item')),q='',$=function(i){return document.getElementById(i)};
+  var s=$('ckSearch'),d=$('ckSet'),c=$('ckChart'),count=$('ckCount'),none=$('ckNone'),dlg=$('ckDialog'),data=null,open=null,all=false,more=$('ckMore');
+  function draw(){
+    var t=s.value.toLowerCase().trim(),n=0;
+    items.forEach(function(x){
+      var ok=(!q||x.dataset.q===q)&&(!d.value||x.dataset.d===d.value)&&(!c.value||x.dataset.c===c.value)&&(!t||x.textContent.toLowerCase().indexOf(t)>=0||x.dataset.k.indexOf(t)>=0);
+      if(ok)n++;x.hidden=!ok||(!all&&!q&&!t&&!d.value&&!c.value&&n>12);
+    });
+    more.hidden=all||!!(q||t||d.value||c.value);
+    count.textContent=n+' of '+items.length+' charts';none.hidden=n>0;
   }
+  [].forEach.call(document.querySelectorAll('.ck-qs button'),function(b){b.addEventListener('click',function(){
+    q=b.dataset.v;[].forEach.call(document.querySelectorAll('.ck-qs button'),function(o){o.setAttribute('aria-pressed',o===b)});draw();});});
+  more.addEventListener('click',function(){all=true;draw();items[12].querySelector('button').focus()});
+  s.addEventListener('input',draw);d.addEventListener('change',draw);c.addEventListener('change',draw);
+  function get(){return data?Promise.resolve(data):fetch('/data/viz-cookbook.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){data=j;return j})}
+  function show(id){
+    var li=document.getElementById(id);if(!li||!li.classList.contains('ck-item'))return;
+    get().then(function(j){
+      var r=j.filter(function(x){return x.id===id})[0];if(!r)return;open=r;
+      $('ckName').textContent=r.title;var im=$('ckImg');im.src=li.querySelector('img').getAttribute('src');im.alt=r.title;im.width=r.size[0];im.height=r.size[1];
+      $('ckShows').textContent=r.shows;$('ckTip').textContent=r.tip;$('ckCols').textContent=r.columns.join(', ');$('ckFile').textContent=r.dataset+'.csv';
+      $('ckCode').textContent=code(r);$('ckCopy').firstChild.textContent='Copy the code';
+      if(!dlg.open)dlg.showModal();dlg.scrollTop=0;history.replaceState(null,'','#'+id);
+    }).catch(function(){location.hash='';count.textContent='The code did not load. Check your connection and try again.'});
+  }
+  function code(r){return 'import pandas as pd\nimport numpy as np\nimport seaborn as sns\nimport matplotlib.pyplot as plt\n\n'+r.code}
+  items.forEach(function(x){x.querySelector('button').addEventListener('click',function(){show(x.id)})});
+  $('ckClose').addEventListener('click',function(){dlg.close()});
+  dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+  dlg.addEventListener('close',function(){history.replaceState(null,'',location.pathname+location.search)});
+  $('ckCopy').addEventListener('click',function(){
+    if(!open)return;
+    if(!window.TOOL_PREMIUM)dlg.close(); // a modal dialog would sit on top of the plan notice
+    if(!requirePremium())return;
+    var b=this;navigator.clipboard.writeText(code(open)).then(function(){b.firstChild.textContent='Copied'});
+  });
+  if(location.hash)show(location.hash.slice(1));
+  window.addEventListener('hashchange',function(){if(location.hash)show(location.hash.slice(1))});
+  draw();
 })();
-
-// Initial render
-render();
 </script>
 <!-- ImpactMojo auth + premium (Pro Studio freemium gate) -->
 <script src="/js/vendor/supabase-js-2.114.0.js"></script>

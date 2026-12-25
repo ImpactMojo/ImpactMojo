@@ -34,11 +34,11 @@
     'rq-builder':         '/premium-tools/rq-builder.html',
     // Professional tier
     'advisory-board-pro': '/premium-tools/advisory-board-pro.html',
-    'vaniscribe':         'https://vaniscribe.netlify.app/',
-    'devdata-practice':   'https://impactmojo-devdata-pro.netlify.app/',
-    'viz-cookbook':        'https://impactmojo-devdata-pro.netlify.app/charts.html',
+    'vaniscribe':         '/premium-tools/vaniscribe.html',
+    'devdata-practice':   '/premium-tools/devdata-practice.html',
+    'viz-cookbook':        '/premium-tools/viz-cookbook.html',
     'devecon-toolkit':    'https://impactmojo-devecon-toolkit.netlify.app/',
-    'field-notes-pro':    'https://impactmojo-field-notes-pro.netlify.app/',
+    'field-notes-pro':    '/premium-tools/field-notes.html',
     'qual-insights-lab':  '/premium-tools/qual-insights-lab.html',
     'code-converter-pro': '/premium-tools/code-converter-pro.html',
     // Former Workshop Pro templates: the current versions are on this site, and

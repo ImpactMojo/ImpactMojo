@@ -19,6 +19,32 @@ What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](h
 - **Wrong and outdated statements in the law guides** (#1514). The FCRA guide gave 15 days to report changes where the rule gives 45, and asked for quarterly publication of receipts, which ended in July 2022. The child protection guide treated police checks on staff as optional. The land guide missed consent provisions in the Forest Rights Act. The NGO guide missed the 85 per cent rule on applying income, and stated imprisonment for a company law default that now carries only a fine.
 - **Judgments found in site search now open at the judgment** (#1514). They used to open at the top of the docket, and half of them could not be found.
 
+## v10.449.0 - December 25, 2026 (The Visualization Cookbook, with the charts in it)
+
+### For Learners
+
+- **Visualization Cookbook**: 63 charts for survey and programme data. You now see each chart before you open its recipe, and can pick one by the question you are asking.
+
+### Fixed
+
+- **Chart recipes that did not run** (#1510). Thirty-four of the 63 recipes in the Visualization Cookbook stopped with an error when copied into Python. All 63 now run on the practice datasets they name, and each is shown with the chart it draws. The page is also about a third of its earlier length on a phone.
+- **Catalogue entry for the cookbook** (#1510). It promised code in R and Excel. The recipes are in Python, and the entry now says so.
+- **Statistical Code Converter** (#1513). Its first example turned into Python that stopped with an error, and some output had stray characters in it. The conversions between R, Stata, Python and SPSS are rewritten, and the results are tested. A line it cannot convert is now marked with the reason, and the output says where two packages would give different answers from the same command, as with the default t-test in R and Stata.
+
+## v10.448.1 - December 25, 2026 (Two more sites on Related projects)
+
+### For Learners
+
+- **Dev Case Studies and DevData Practice** are now on the Related projects page and in its menu, with pictures.
+
+### Changed
+
+- The Related projects page opens with what each site lets you do, and calls the conglomerates site Indian Industrial Conglomerates.
+
+### Fixed
+
+- **The pictures on the Related projects page now change as you scroll (#1508).** They stayed on one site whenever the pointer was over the list.
+
 ## v10.448.0 - December 25, 2026 (What we collect, stated exactly)
 
 ### Changed
