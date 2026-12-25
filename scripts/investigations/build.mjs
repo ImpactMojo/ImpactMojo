@@ -18,7 +18,7 @@ const day=d=>{const [y,m,x]=d.split('-');return `${+x} ${['January','February','
 const text=s=>String(s).replace(/<[^>]+>/g,'');
 function clip(s){ if(s.length<=160) return s; const m=s.match(/[^.]+\.(?=\s|$)/g)||[]; let o=''; for(const x of m){ if((o+x).length>165) break; o+=x;} return (o||s.slice(0,157).replace(/\s\S*$/,'')+'…').trim(); }
 function head(o){
-  const u=`https://www.impactmojo.in/datanotes/${o.path}`, img=o.img||'https://www.impactmojo.in/assets/og/datanotes-index-a0c55391.jpg', t=esc(o.title+' | ImpactMojo'), d=esc(o.desc);
+  const u=`https://www.impactmojo.in/datanotes/${o.path}`, img=o.img||(orig('index').match(/og:image" content="([^"]+)/)||[])[1]||'https://www.impactmojo.in/assets/images/ImpactMojo%20Logo.png', t=esc(o.title+' | ImpactMojo'), d=esc(o.desc);
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
