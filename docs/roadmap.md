@@ -10,7 +10,7 @@ Nothing is in progress that you would notice on the site. The Planned list below
 
 These were previously listed as planned or in progress, and are now live. Each names the page, so you can check rather than take our word for it.
 
-- **BookSummaries expansion**: the interactive reading companion library has grown to **194 companions** across development economics, statistics, research methods, communication, leadership, and productivity. ([#272](https://github.com/ImpactMojo/ImpactMojo/issues/272))
+- **BookSummaries expansion**: the interactive reading companion library has grown to **191 companions** across development economics, statistics, research methods, communication, leadership, and productivity. ([#272](https://github.com/ImpactMojo/ImpactMojo/issues/272))
 - **Native 101 deck migration**: all **84 foundational course decks** are now self-hosted HTML with ~100 slides each, interactive charts, and keyboard/touch navigation. No third-party presentation embeds remain.
 - **Every page in five Indian languages**: use the language menu on any page to read it in Hindi, Tamil, Bengali, Marathi or Telugu, the 101 decks, Handouts and Deep Dives included. The menus, the homepage and the flagship course pages use translations we have checked. The rest is machine translation, which is readable but not reviewed. If you spot an error, tell us and we will save the corrected wording. ([#29](https://github.com/ImpactMojo/ImpactMojo/issues/29))
 - **Survey Instrument Library**: 26 validated scales and modules to adapt, on mental health, food security, empowerment and more. ([/survey-instruments.html](/survey-instruments.html))

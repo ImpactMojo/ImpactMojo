@@ -79,12 +79,12 @@ def csr_need():
     year = "2022-23"
     col = "csr_expenditure_2022_23"
     rows = json.loads((ROOT / "data" / "csr-india.json").read_text(encoding="utf-8"))
-    csr = {key(r["state_ut"]): r for r in rows["series"]["state"]["rows"]}
+    csr = {key(r["state_ut"].rstrip("*")): r for r in rows["series"]["ls_state"]["rows"]}
     mpi = {key(r["state"]): r for r in read_csv(DATA / "niti-mpi-2023.csv")}
     pop = {key(r["state"]): int(r["persons_1_oct_2022"]) for r in read_csv(DATA / "population-2022-10.csv")}
 
     total = csr["total"][col]
-    unassigned_keys = ("pan india", "pan india (other centralized funds)", "nec/not mentioned")
+    unassigned_keys = ("pan india", "other centralized funds", "nec/not mentioned")
     unassigned = sum(csr[k][col] for k in unassigned_keys)
     parts = sum(r[col] for k, r in csr.items() if k != "total")
     if abs(parts - total) > 1:
@@ -141,9 +141,9 @@ def csr_need():
               f"\"PAN India\" or with no state named, and is outside every figure here. A project is "
               f"counted in the state the company reported for it."),
         sources=[
-            dict(name="Ministry of Corporate Affairs, State/UT-wise CSR expenditure 2018-19 to 2022-23",
-                 detail="Open Government Data Platform, resource 80f3abf8-7c91-4966-a37f-8c7b0aae92e9, 2022-23 column",
-                 url="https://www.data.gov.in/"),
+            dict(name="Ministry of Corporate Affairs, reply to Lok Sabha Unstarred Question 161, 20 July 2026",
+                 detail="Annexure I, State/UT-wise CSR expenditure, 2022-23 column, data updated to 31 March 2026",
+                 url="https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU161_1zCBRl.pdf?source=lsapps"),
             dict(name="NITI Aayog, National Multidimensional Poverty Index: A Progress Review 2023",
                  detail="Overview of States and UTs, p. 36; MPI from NFHS-5 (2019-21)",
                  url="https://www.niti.gov.in/sites/default/files/2023-08/India-National-Multidimentional-Poverty-Index-2023.pdf"),
@@ -158,7 +158,7 @@ def csr_need():
             "States are ranked by NITI Aayog's multidimensional poverty index (MPI) for 2019-21, and where two share an MPI at the three decimals NITI prints, by the share of people who are poor (the headcount ratio)."
             + (f" That decides {', '.join(ties)}." if ties else ""),
             "The five-state figures pool spending and population across the five, so a small state does not count as much as a large one.",
-            f"The {crore(unassigned)} recorded as \"PAN India\", \"PAN India (Other Centralized Funds)\" or \"NEC/Not Mentioned\" is not assigned to any state and is left out. Spreading it by population would raise every state by the same amount per resident and change none of the ranks.",
+            f"The {crore(unassigned)} recorded as \"PAN India\", \"Other Centralized Funds\" or \"NEC/Not Mentioned\" is not assigned to any state and is left out. Spreading it by population would raise every state by the same amount per resident and change none of the ranks.",
             "The CSR Explorer divides by the 2011 census, the last count taken, so its per-resident figures run higher than these for fast-growing states.",
             "The ministry records the state the company reported for each project. A company headquartered in Mumbai can report national work as Maharashtra's, so part of the gap measures where companies are based."],
         columns=["State", "MPI 2019-21", "CSR 2022-23 (₹ crore)", "Population, 1 Oct 2022", "CSR per resident"],

@@ -188,7 +188,7 @@ Entries are organized by topic and tagged for easy browsing.
 
 Dataverse is your starting point for development data. It includes:
 
-- **347 datasets, tools, and APIs** from sources like the World Bank, DHS, NFHS, NSSO, and more
+- **344 datasets, tools, and APIs** from sources like the World Bank, DHS, NFHS, NSSO, and more
 - **APIs** for programmatic data access
 - **Tools** for data analysis and visualization
 - **MCP servers** for AI-assisted development research
@@ -203,7 +203,7 @@ Resources cover poverty, health, education, gender, governance, climate, and mor
 
 Interactive reading companions that go far beyond a summary. Each BookSummary offers chapter-by-chapter navigation, evidence explorers, data playgrounds with interactive simulators, programme comparison tools, concept glossaries, and AI-powered Q&A. Currently available under Specials. See the [Reading Companions Guide](book-summaries-guide.md) for full details.
 
-**Current entries: 194 reading companions** spanning development economics (Poor Economics, Why Nations Fail, Development as Freedom, Debraj Ray), econometrics and statistics (Gujarati, Naked Statistics, Learning Statistics with R), data visualization (Tufte, Storytelling with Data, The Truthful Art), research methods, communication, leadership, and productivity. See the full list in the [Content Catalog](content-catalog.md).
+**Current entries: 191 reading companions** spanning development economics (Poor Economics, Why Nations Fail, Development as Freedom, Debraj Ray), econometrics and statistics (Gujarati, Naked Statistics, Learning Statistics with R), data visualization (Tufte, Storytelling with Data, The Truthful Art), research methods, communication, leadership, and productivity. See the full list in the [Content Catalog](content-catalog.md).
 
 ---
 
@@ -248,7 +248,7 @@ ImpactMojo has a **Model Context Protocol (MCP) server** that lets any AI assist
 **11 tools available:**
 - `search_content`, Full-text search across all 700+ content items
 - `lookup_bct` / `search_bcts` / `list_bct_categories`, 203 BCT techniques with South Asian context and case studies
-- `browse_dataverse` / `search_dataverse`, 347 tools, datasets, APIs
+- `browse_dataverse` / `search_dataverse`, 344 tools, datasets, APIs
 - `list_challenges` / `get_challenge`, Practice exercises with rubrics
 - `list_courses`, 23 flagship and 84 foundational courses
 - `get_game_info`, 18 simulation games with AI agent personas

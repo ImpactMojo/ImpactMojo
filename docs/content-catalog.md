@@ -34,9 +34,9 @@ Deep, multi-module courses with 8–16 modules each, interactive lexicons, South
 
 ---
 
-## Reading companions (194)
+## Reading companions (191)
 
-Interactive reading companions: deep, chapter-by-chapter explorations with data tools and AI-powered Q&A. The list below shows 57 of the 194; the full set is on the Book Summaries page. See the [Reading Companions Guide](book-summaries-guide.md) for full details.
+Interactive reading companions: deep, chapter-by-chapter explorations with data tools and AI-powered Q&A. The list below shows 57 of the 191; the full set is on the Book Summaries page. See the [Reading Companions Guide](book-summaries-guide.md) for full details.
 
 | # | Reading Companion | Link |
 |---|----------------|------|
@@ -501,7 +501,7 @@ Thirteen browser tools for research and evaluation work. Seven builders are free
 | **ImpactLex** | 494 development terms dictionary (PWA, hosted on ImpactMojo) | Free: [Browse](/impactlex/) |
 | **FieldCases** | 208 curated development cases from 117 countries | Free |
 | **NudgeKit** | 203 behaviour change techniques (BCTs) with South Asian context | Free: [Browse](/bct-repository) |
-| **Dataverse** | 347 data tools, APIs, and datasets | Free: [Browse](/dataverse.html) |
+| **Dataverse** | 344 data tools, APIs, and datasets | Free: [Browse](/dataverse.html) |
 | **DevDiscourses** | 500+ curated research papers and books | Free |
 | **PolicyDhara** | Indian policy tracking and analysis | Free: [Browse](https://policydhara.impactmojo.in/) |
 | **NotebookLM Study Companions** | 23 AI study companion notebooks | Free |

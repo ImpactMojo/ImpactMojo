@@ -172,7 +172,8 @@
   // The Data Room explorers sit at the site root, so they are listed by name
   // (the set linked from explorers.html).
   var EXPLORERS = ['aishe', 'aqi', 'aser', 'castes', 'cities', 'crime', 'csr', 'eci', 'energy', 'fiscal', 'hpi',
-    'ihds', 'justice', 'mgnrega', 'migration', 'nas', 'nfhs-state', 'nfhs', 'nhts', 'plfs', 'scheme-tracker', 'udise'];
+    'ihds', 'justice', 'mgnrega', 'migration', 'nas', 'nfhs-state', 'nfhs', 'nhts', 'plfs', 'scheme-tracker', 'udise',
+    'neet', 'datacentres', 'districts', 'ipt'];
   function section() {
     if (GUEST) return null; // its paths are not this site's
     for (var i = 0; i < SECTIONS.length; i++) {

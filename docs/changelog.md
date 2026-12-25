@@ -2,6 +2,21 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.453.0 - December 26, 2026 (Counts, repeated entries and the CSR card corrected)
+
+### Changed
+
+- **The Data menu lists every explorer.** Young people not in work or study, data centres, district history and the persecution tracker were missing from it.
+
+### Fixed
+
+- **Counts that disagreed with the library** (#1519). The Livelihoods course has 17 modules and its page said 15. The courses page said 284 modules in all, and the total is 297. The number of courses, the data explorers in each group and the reading companions in each subject are corrected too.
+- **Repeated entries** (#1519). Three books each had two companions, and three datasets were listed twice. The fuller companion stays, the old address leads to it, and the library now counts 191 companions and 344 Dataverse entries.
+- **A misleading note on 22 courses about saved answers** (#1519). It said nothing was stored. Your answers to the module questions are not saved. The course does remember which modules you have finished.
+- **The CSR card in By the numbers** (#1519) now uses the figures the government gave the Lok Sabha on 20 July 2026, the same ones the CSR explorer uses.
+- **Two claims in the handouts now carry their sources** (#1519): women's attendance at Kerala's planning assemblies, and the 2011 order that closed Tiruppur's dyeing units.
+- **The learner stories post** (#1519) says again that its three people are real, with names and details changed.
+
 ## v10.452.0 - December 25, 2026 (The handouts, corrected and moved to published data)
 
 ### For Learners
