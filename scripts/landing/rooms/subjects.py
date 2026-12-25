@@ -16,7 +16,7 @@ from .lib import ROOT, load, plain
 # hashtag, group, pattern
 VOCAB = [
     ("india", "places", r"\bindia|indian|\bnso\b"),
-    ("southasia", "places", r"south.asia|bangladesh|nepal|pakistan"),
+    ("southasia", "places", r"south.asia|bangladesh|nepal|pakistan|sri.lanka|bhutan|maldives|afghanistan"),
     ("census", "people", r"census"),
     ("surveys", "people", r"\bsurveys?\b|microdata|\bdhs\b|nfhs|plfs"),
     ("population", "people", r"population|demograph"),
@@ -83,7 +83,7 @@ def entries():
             out.append(dict(id=i["id"], name=i["name"], about=plain(i["description"]), url=i["url"], source=i["source"],
                             tags=tags or (["coding"] if soft else ["evidence"]),
                             kind="tool" if soft else "data" if i["type"] in DATA_TYPES else "read", free=bool(i["free"])))
-    return sorted(out, key=lambda x: (x["kind"] != "data", "india" not in x["tags"], x["name"].lower(), x["id"]))
+    return sorted(out, key=lambda x: (x["kind"] != "data", not {"india", "southasia"} & set(x["tags"]), x["name"].lower(), x["id"]))
 
 
 def pairs(items):

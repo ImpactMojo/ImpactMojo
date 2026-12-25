@@ -70,9 +70,9 @@ def build():
 <details class="narrow"><summary>More ways to narrow the list</summary><div class="find">
 <select id="dcat" aria-label="Category"><option value="">All categories</option></select>
 <select id="dtype" aria-label="Type"><option value="">All types</option></select>
-<select id="dsort" aria-label="Sort"><option value="">India first</option><option value="new">Newest first</option><option value="az">A to Z</option></select>
+<select id="dsort" aria-label="Sort"><option value="">South Asia first</option><option value="new">Newest first</option><option value="az">A to Z</option></select>
 <label class="tick"><input type="checkbox" id="dfree"> Free only</label></div></details>
-<p class="cnt"><span id="dcnt" aria-live="polite">{total} entries, India first</span> <button type="button" class="lnk" id="dclear" hidden>Clear</button></p>
+<p class="cnt"><span id="dcnt" aria-live="polite">{total} entries, South Asia first</span> <button type="button" class="lnk" id="dclear" hidden>Clear</button></p>
 <ul class="ents" id="ents">
 {chr(10).join(entry(x) for x in items[:FIRST])}
 </ul>

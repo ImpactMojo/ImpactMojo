@@ -14,6 +14,7 @@ What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](h
 - **Game Library**: a puzzle you can play on the page, and 117 more by subject, kind and level.
 - **Free Studio**: forty tools listed by what you leave with, and a sample size worked out as you choose. Exporting is free in all of them.
 - **Pro Studio**: what each of the nine tools gives you free, and what needs a plan.
+- **Dataverse**: 29 more sources, most of them from Bangladesh, Nepal, Pakistan, Sri Lanka, Bhutan, the Maldives and Afghanistan.
 - **Data Room, By the numbers and Dataverse**: explorers, cards and outside sources, each with a figure or a picture to start from.
 - **Reading companions, Deep Dives and handouts**: shelves with covers, evidence laid out by question, and sheets sorted by the job they do.
 - **What is new and the Roadmap**: what was added month by month, and a form to ask for something.

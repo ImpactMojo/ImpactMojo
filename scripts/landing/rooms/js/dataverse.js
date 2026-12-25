@@ -64,7 +64,7 @@
   }
   function draw() {
     var R = found(), narrowed = kind || cat.value || type.value || free.checked || picked.length || q.value.trim();
-    I('dcnt').textContent = !narrowed ? R.length + ' entries' + (sort.value ? '' : ', India first') : R.length ? R.length + (R.length === 1 ? ' entry' : ' entries')
+    I('dcnt').textContent = !narrowed ? R.length + ' entries' + (sort.value ? '' : ', South Asia first') : R.length ? R.length + (R.length === 1 ? ' entry' : ' entries')
       : 'Nothing matches all of that. Take one hashtag off, or try a shorter word.';
     I('dclear').hidden = !(narrowed || sort.value);
     I('ents').innerHTML = R.slice(0, limit).map(row).join('');
