@@ -2,6 +2,14 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.451.0 - December 25, 2026 (Links to DevData Practice at its new address)
+
+### Changed
+
+- **DevData Practice links on the causal inference course and the MEL lab** open its new address, devdata.impactmojo.in.
+- **The Data sites menu on the sister sites** now lists Dev Case Studies and DevData Practice.
+- **The privacy policy uses the current name of Indian Industrial Conglomerates**, which used to be called Adani and Ambani.
+
 ## v10.450.0 - December 25, 2026 (The law guides, checked and rebuilt)
 
 ### For Learners

@@ -1425,3 +1425,7 @@ attribution matches what every other explorer here already does.
 ## Session 2026-12-25 (what the policies say is collected)
 - Checked against the code and the database: every row in `auth.sessions` holds an IP address and browser, `guard.mjs` keys rate limits on a hashed IP, and phone is optional everywhere except `build-circles.html`. The policies and both English guides now say so. Never describe IP addresses as anonymized.
 - Left for the owner: the 26-month analytics retention figure and the translated guides. The owner chose 18 for the children's age in `docs/privacy-guide.md`, matching the policy.
+
+## Session 2026-12-25 (DevData Practice links and saving credits)
+- The three old DevData Practice links are changed and the bar with Dev Case Studies and DevData Practice is copied to the eight sister sites. Old `varnasr.github.io/dev-case-studies/` links remain on this site.
+- The owner asked for batched publishing to save credits. Every Netlify site in the 20:00 run costs 15 credits if it has a new build, so a menu-only change to a sister site should wait and travel with that site's next real change.
