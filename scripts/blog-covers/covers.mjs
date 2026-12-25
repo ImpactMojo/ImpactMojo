@@ -4,6 +4,7 @@
 const W = 1200, H = 660;
 let seed = 7;
 const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const setSeed = n => { seed = n; };
 const range = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
 const T = (x, y, s, t, o = {}) => `<text x="${x}" y="${y}" font-size="${s}" font-weight="${o.w || 800}" fill="${o.f || '#fff'}" text-anchor="${o.a || 'start'}" letter-spacing="${o.ls ?? (s > 90 ? -s * 0.035 : 0)}"${o.x || ''}>${t}</text>`;
 const R = (x, y, w, h, f, r = 0, x2 = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${x2}/>`;
@@ -288,4 +289,5 @@ export const covers = {
   },
 };
 
+export { W, H, T, R, C, P, L, G, flower, range, rnd, setSeed };
 export const svg = slug => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="'Bricolage Grotesque', sans-serif">${covers[slug].draw()}</svg>`;

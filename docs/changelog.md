@@ -2,6 +2,17 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.442.0 - December 25, 2026 (All the blog covers in one style)
+
+### Changed
+
+- **Covers for thirty-two older blog posts**, drawn in the style of the new ones, so every card on the blog page belongs to one set.
+
+### Fixed
+
+- **Wrong titles on three blog cards** (#1500). MEAL Demystified, Learning by Doing and Why ImpactMojo Exists now carry the titles and summaries of their own posts.
+- **Statistics without context in the 2026 review** (#1501). The five figures now follow the paragraph on the Data Room, with whose figures they are and what each one means for a programme or a study.
+
 ## v10.441.0 - December 25, 2026 (Studios keep names exactly as typed)
 
 ### Changed
