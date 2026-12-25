@@ -1047,6 +1047,10 @@ jobs:
       - name: Check every blog card has a picture
         run: python3 scripts/check-blog-covers.py
 
+      # Each figure's alt text and caption live beside its drawing, and a post can drift from them.
+      - name: Check blog figures match their drawings
+        run: node scripts/blog-figures/place.mjs --check
+
       # A spec overwrites its deck on build. 44 decks were edited as HTML after
       # their spec was written, so a rebuild would have undone the fact-check.
       # Every spec must build its deck exactly or be frozen with a reason.

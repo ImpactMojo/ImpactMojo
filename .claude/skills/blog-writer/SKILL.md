@@ -1,11 +1,11 @@
 ---
 name: blog-writer
-description: Create new blog posts for impactmojo.in/blog with proper HTML template, napkin illustrations, blog.html card, and cross-references. Use when the user asks to write a blog post, add a blog entry, or create content for the blog.
+description: Create new blog posts for impactmojo.in/blog with proper HTML template, figures, blog.html card, and cross-references. Use when the user asks to write a blog post, add a blog entry, or create content for the blog.
 ---
 
 # Blog Writer Skill
 
-Create fully-formatted blog posts for ImpactMojo following the established template, illustration conventions, and cross-referencing requirements.
+Create fully-formatted blog posts for ImpactMojo following the established template, figure conventions, and cross-referencing requirements.
 
 ## When to Use
 
@@ -58,28 +58,18 @@ Create `blog/{slug}.html` using kebab-case naming.
         <div class="article-content">
             <!-- Blog content here -->
 
-            <!-- Illustration 1 (after ~30% of content) -->
+            <!-- Figure 1 (after ~30% of content). place.mjs fills in the size, alt text and caption -->
             <figure class="article-illustration">
-                <img src="../assets/images/blog/{slug}/illustration-1.png"
-                     alt="{Description}"
-                     onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-                <div style="display:none; padding: 3rem; background: var(--secondary-bg); border-radius: 12px;">
-                    [Illustration 1: {Description}]
-                </div>
-                <figcaption>{Caption}</figcaption>
+                <img loading="lazy" src="../assets/images/blog/{slug}/figure-1.webp" alt="">
+                <figcaption></figcaption>
             </figure>
 
             <!-- More content -->
 
-            <!-- Illustration 2 (after ~70% of content) -->
+            <!-- Figure 2 (after ~70% of content). place.mjs fills in the size, alt text and caption -->
             <figure class="article-illustration">
-                <img src="../assets/images/blog/{slug}/illustration-2.png"
-                     alt="{Description}"
-                     onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-                <div style="display:none; padding: 3rem; background: var(--secondary-bg); border-radius: 12px;">
-                    [Illustration 2: {Description}]
-                </div>
-                <figcaption>{Caption}</figcaption>
+                <img loading="lazy" src="../assets/images/blog/{slug}/figure-2.webp" alt="">
+                <figcaption></figcaption>
             </figure>
         </div>
         <!-- Share + Newsletter CTA + Related posts (copy from existing) -->
@@ -104,8 +94,8 @@ Create `blog/{slug}.html` using kebab-case naming.
 After creating the blog post file:
 
 1. **Add card to `blog.html`** — insert `<article class="blog-card">` with correct `data-category` and `data-tags`
-2. **Create illustration directory** — `mkdir -p assets/images/blog/{slug}/`
-3. **Generate napkin illustrations** — use napkin-ai skill to create 2 illustrations, save as `illustration-1.png` and `illustration-2.png`
+2. **Draw the cover** with `scripts/blog-covers/` (see `.claude/rules/testing.md` item 57)
+3. **Draw the figures** in `scripts/blog-figures/figures.mjs`, from facts in the post, then run `render.mjs {slug}` and `place.mjs` (item 57)
 4. **Add to search index** — add entry to `data/search-index.json`:
    ```json
    {"id": "BLOG{NNN}", "title": "...", "description": "...", "type": "blog", "category": "...", "url": "/blog/{slug}.html", "tags": [...]}
@@ -125,6 +115,6 @@ After creating the blog post file:
 ## Best Practices
 
 - Copy CSS and structural elements from the most recent blog post to ensure consistency
-- Always include the onerror fallback for illustrations
+- A figure carries its whole content in its alt text, and is readable at 360px wide
 - Set 2 related posts at the bottom linking to thematically relevant existing posts
 - Date format in meta: `YYYY-MM-DD`, display format: `Month DD, YYYY`
