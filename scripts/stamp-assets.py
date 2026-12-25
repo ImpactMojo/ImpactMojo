@@ -61,6 +61,10 @@ PAGE_GLOBS = [
     # The law guides were rebuilt on 25 December 2026. Their markup and
     # lg-shared.css changed together, so an old cached copy leaves them unstyled.
     "law-guides/*.html",
+    # Two section pages written by scripts/landing/build_games_studios.py, which
+    # puts the same stamps on them (game-library.html and Labs/ are above).
+    "Games/index.html",
+    "premium-tools/index.html",
 ]
 
 # Known gap, deliberately not closed here: BookSummaries (186 pages), blog (39),
