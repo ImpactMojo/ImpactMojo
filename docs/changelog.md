@@ -2,7 +2,7 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
-## v10.439.0 - December 25, 2026 (A read through the whole site)
+## v10.440.0 - December 25, 2026 (A read through the whole site)
 
 ### Changed
 
@@ -18,7 +18,7 @@ What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](h
 - **Advisory Board and account help chat** (#1493): the AI provider key a visitor enters in the Advisory Board is now encrypted before their browser keeps it, and the help chat on the account page shows a message exactly as it was typed.
 - **Pages that were hard to read on a phone** (#1490): two econometrics companions, the timelines, peer review, the theories, the handouts and the Deep Dives list.
 
-## v10.438.0 - December 25, 2026 (Blog covers, and a better layout on phones)
+## v10.439.0 - December 25, 2026 (Blog covers, and a better layout on phones)
 
 ### For Learners
 
@@ -39,6 +39,16 @@ What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](h
 - **Blog posts without a cover, and a wrong picture** (#1484). The picture in "Learning by Doing" showed learning retention percentages that the post itself says are a myth. It now shows a finding the post cites.
 - **Pages cramped and very long on a phone** (#1485). Blog posts, the 2026 roadmap post, What's New, Products, Practice Packs, the Dataverse, Membership, Transparency and Coaching have a phone layout with wider text and shorter cards. The Products page is a little over half its former height.
 - **What's New icons that did not draw, and an old count of data explorers** (#1486). The roadmap now lists the Survey Instrument Library as shipped.
+
+## v10.438.0 - December 25, 2026 (ImpactLex in 2026)
+
+### For Learners
+
+- **ImpactLex** - The dictionary's page now says what changed this year: 109 new terms and 400 entries checked against a named source. A new filter shows the terms added in July.
+
+### Added
+
+- **A box on the ImpactLex page about the year's work.** It removes itself on 1 February 2027. `scripts/check-impactlex.py` compares its four figures and the terms it links with the data.
 
 ## v10.437.0 - December 24, 2026 (Equations in seven 101 decks)
 
