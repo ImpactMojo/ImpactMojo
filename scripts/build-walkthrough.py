@@ -141,6 +141,10 @@ def link_ok(href):
     p = href.split("#")[0].split("?")[0]
     if p in ("", "/"):
         return True
+    # An address that _redirects sends to another site, such as /brochure.
+    rows = [r.split() for r in (ROOT / "_redirects").read_text(encoding="utf-8").splitlines()]
+    if any(len(r) > 1 and r[0] == p and r[1].startswith("https://") for r in rows):
+        return True
     cand = [ROOT / p.lstrip("/")]
     if p.endswith("/"):
         cand = [ROOT / p.lstrip("/") / "index.html"]
@@ -286,7 +290,7 @@ def slides():
     S.append(dict(label="The menu", title="Five groups at the top of every page", blocks=[
         dict(t="table", head=["Group", "What is in it"],
              rows=[[f"<strong>{E(g)}</strong>", ", ".join(a(h, E(l)) for h, l, _ in ls)] for g, ls in MENU]),
-        dict(t="body", cls="sm", html="The footer of every page lists the rest: About, the full catalogue, the roadmap, "
+        dict(t="body", cls="sm", html="The footer of every page lists the rest: About, the brochure, the roadmap, "
                                      "community, partnerships, help and the legal pages.")]))
     for i, (g, ls) in enumerate(MENU):
         S.append(group_slide(i, g, ls))
@@ -359,7 +363,7 @@ def slides():
 
     S.append(dict(type="end", eyebrow="Start anywhere", headline="Everything above is one click from the header",
                   byline="A tour of everything on ImpactMojo.",
-                  ctas=[dict(label="Go to the homepage", href="/"), dict(label="Full catalogue", href="/catalog.html"),
+                  ctas=[dict(label="Go to the homepage", href="/"), dict(label="Download the brochure", href="/brochure"),
                         dict(label="Membership", href="/premium.html")],
                   meta=["CC BY-NC-ND 4.0", "Free forever", "ImpactMojo"]))
     for s in S:

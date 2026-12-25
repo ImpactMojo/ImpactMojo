@@ -2,7 +2,9 @@
 """Write the ImpactMojo brochure: one A4 sheet, printed on both sides, folded in three.
 
 Every count comes from data/counts.json or is counted in the site's own files
-at build time. Nothing here is served; the PDF is a file to hand out.
+at build time. The PDF is downloads/impactmojo-brochure.pdf in Supabase Storage,
+and /brochure in _redirects points at it. After a count changes, build and print
+it again and upload it over the old file, because nothing compares the two.
 
 Usage:
   python3 scripts/brochure/build.py OUT_DIR    write OUT_DIR/brochure.html
