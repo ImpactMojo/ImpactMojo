@@ -2,15 +2,20 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
-## v10.445.0 - December 25, 2026 (Clear diagrams inside the blog posts)
-
-### Changed
-
-- **Related projects** no longer lists JanVayu.
+## v10.446.0 - December 25, 2026 (Clear diagrams inside the blog posts)
 
 ### Fixed
 
 - **Diagrams inside thirty-one older blog posts** (#1505). All sixty-three are redrawn in one style, with text large enough to read on a phone and content that matches the post. Each now has a full description for readers who use a screen reader.
+
+## v10.445.0 - December 25, 2026 (One design across the data sites, and a cookie choice)
+
+### Changed
+
+- **Analytics on five data sites now waits for the reader's choice.** Climate Emissions, Development Indicators, SDG Progress, How India Lives, and Adani and Ambani show the same Accept or Decline notice as this site. Google Analytics is not downloaded unless the reader accepts, and Cookie settings, in the Aa panel of the top bar, changes the choice later. PolicyDhara has no Google Analytics.
+- **Related projects is a new page.** It lists only the sites ImpactMojo runs on its own addresses, each with a picture of the site, what it holds and where its figures come from. Projects that live elsewhere have been taken off it.
+- **The data sites and libraries share one design.** How India Lives, PolicyDhara, Adani and Ambani and Development Discourses now have the same paper, type, header and icon as Climate Emissions, Development Indicators and SDG Progress. Development Discourses also has the ImpactMojo top bar.
+- **Text no longer sits in half the page** on How India Lives and on Adani and Ambani when the window is wide.
 
 ## v10.444.0 - December 25, 2026 (One top bar across the family of sites)
 
