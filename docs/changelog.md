@@ -10,6 +10,10 @@ What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](h
 
 ## v10.441.0 - December 25, 2026 (Studios keep names exactly as typed)
 
+### Changed
+
+- **2026 Year in Review linked from the Read menu.** The blog post is now in the header dropdown, footer and mobile menu. Temporary seasonal link, to be removed in January 2027.
+
 ### Fixed
 
 - **Names with quotation marks, brackets or backslashes in the Studios** (#1494). Risk Mitigation, Policy Analysis, Stakeholder Mapping and Livelihoods Value Chain now show and save them exactly as typed. Six other Studios and four shared scripts had the same kind of code tidied.

@@ -216,7 +216,8 @@
       ['/BookSummaries/', 'Reading Companions', 'Companions to key books'],
       ['/DeepDives/', 'Deep Dives', 'Curated readings on one question'],
       ['/handouts.html', 'Handouts', 'Printable notes by track'],
-      ['/blog.html', 'Blog', 'Essays and updates']]],
+      ['/blog.html', 'Blog', 'Essays and updates'],
+      ['/blog/impactmojo-2026-year-in-review.html', '2026 Year in Review', 'What ImpactMojo built this year']]],
     ['Membership', [
       ['/premium.html', 'Plans', 'What Membership adds'],
       ['/walkthrough.html', 'Site walkthrough', 'A slide tour of the whole site'],
@@ -237,7 +238,7 @@
       ['/field-radio.html', 'Field Radio'], ['/field-talkies.html', 'Field Talkies'], ['/live-projects.html', 'Related projects']]],
     ['Read', [
       ['/BookSummaries/', 'Reading Companions'], ['/DeepDives/', 'Deep Dives'], ['/handouts.html', 'Handouts'],
-      ['/blog.html', 'Blog'], ['/dojos.html', 'Dojos &amp; Practice']]],
+      ['/blog.html', 'Blog'], ['/blog/impactmojo-2026-year-in-review.html', '2026 Year in Review'], ['/dojos.html', 'Dojos &amp; Practice']]],
     ['ImpactMojo', [
       ['/about.html', 'About'], ['/walkthrough.html', 'Site walkthrough'], ['/premium.html', 'Membership'], ['/catalog.html', 'Full catalogue'],
       ['/updates#whats-new', 'What&rsquo;s new'], ['/impact-dashboard.html', 'Impact'], ['/testimonials.html', 'Testimonials'],
@@ -293,7 +294,7 @@
       ['/explorers.html', 'Data Room'], ['/by-the-numbers/', 'By the numbers'], ['/dataverse.html', 'Dataverse'], ['/fundamentals/', 'Fundamentals', 'Development frameworks, made interactive'], ['/field-radio.html', 'Field Radio', 'Short audio notes on development practice'], ['/field-talkies.html', 'Field Talkies', 'Video explainers on the hard parts of practice']]],
     ['Read', [
       ['/BookSummaries/', 'Reading Companions'], ['/DeepDives/', 'Deep Dives'], ['/handouts.html', 'Handouts'],
-      ['/blog.html', 'Blog'], ['/dojos.html', 'Dojos &amp; Practice', '90-minute skill sessions, in person and online']]],
+      ['/blog.html', 'Blog'], ['/blog/impactmojo-2026-year-in-review.html', '2026 Year in Review', 'What ImpactMojo built this year'], ['/dojos.html', 'Dojos &amp; Practice', '90-minute skill sessions, in person and online']]],
     ['ImpactMojo', [
       ['About us', [['/about.html', 'About', 'Who we are and why ImpactMojo exists'], ['/walkthrough.html', 'Site walkthrough', 'A slide tour of the whole site'], ['/impact-dashboard.html', 'Impact', 'What learners have done with what they learned'], ['/testimonials.html', 'Testimonials', 'What learners say about ImpactMojo'], ['/transparency.html', 'Transparency', 'Our numbers, methods and revenue'], ['/known-issues.html', 'Known issues', 'Every bug we know about, open and fixed']]],
       ['Membership and updates', [['/premium.html', 'Membership', 'What Membership adds'], ['/catalog.html', 'Full catalogue'], ['/updates#whats-new', 'What&rsquo;s new'], ['/updates#roadmap', 'Roadmap', 'What we are building next']]],
