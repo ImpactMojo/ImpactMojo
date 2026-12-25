@@ -2,6 +2,17 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.449.0 - December 25, 2026 (The Visualization Cookbook, with the charts in it)
+
+### For Learners
+
+- **Visualization Cookbook**: 63 charts for survey and programme data. You now see each chart before you open its recipe, and can pick one by the question you are asking.
+
+### Fixed
+
+- **Chart recipes that did not run** (#1510). Thirty-four of the 63 recipes in the Visualization Cookbook stopped with an error when copied into Python. All 63 now run on the practice datasets they name, and each is shown with the chart it draws. The page is also about a third of its earlier length on a phone.
+- **Catalogue entry for the cookbook** (#1510). It promised code in R and Excel. The recipes are in Python, and the entry now says so.
+
 ## v10.447.0 - December 25, 2026 (What the cookie choice does, in writing)
 
 ### Changed
