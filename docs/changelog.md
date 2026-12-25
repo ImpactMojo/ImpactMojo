@@ -2,6 +2,23 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.450.0 - December 25, 2026 (The law guides, checked and rebuilt)
+
+### For Learners
+
+- **The FCRA for the Social Sector** and the seven other law guides are corrected to 25 December 2026. Each opens with the steps to take, and every point opens to the section or rule behind it.
+- **Development Law Docket** now holds 121 judgments, twelve of them new, with search, topics and a chart of which rulings still stand.
+
+### Changed
+
+- **The law guides landing page starts from what has happened to you**: a foreign donor, a complaint at work, a child's disclosure, an eviction. It also lists the dates coming up and what changed recently.
+- **Twelve judgments added to the docket**, among them the ruling of 18 November 2026 that a gram sabha's consent is mandatory when land in a Scheduled Area is acquired under the 2013 Act.
+
+### Fixed
+
+- **Wrong and outdated statements in the law guides** (#1514). The FCRA guide gave 15 days to report changes where the rule gives 45, and asked for quarterly publication of receipts, which ended in July 2022. The child protection guide treated police checks on staff as optional. The land guide missed consent provisions in the Forest Rights Act. The NGO guide missed the 85 per cent rule on applying income, and stated imprisonment for a company law default that now carries only a fine.
+- **Judgments found in site search now open at the judgment** (#1514). They used to open at the top of the docket, and half of them could not be found.
+
 ## v10.447.0 - December 25, 2026 (What the cookie choice does, in writing)
 
 ### Changed

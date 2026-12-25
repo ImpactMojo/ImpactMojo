@@ -77,6 +77,9 @@ what an entry that *is* here can be taken to stand for. The page renders it
 under *"How these entries were checked"*, beside the Supreme-Court-only scope
 line.
 
+Since 25 December 2026 the docket page no longer draws either list. Both were
+empty. If one is filled again, the page needs a place to show it.
+
 The right-to-food litigation sat in `excluded` while two of its orders were
 live on the same page, because the note was written when the docket had neither
 and nobody moved it when they went in. `scripts/check-judgments.py` now fails
@@ -100,8 +103,17 @@ dataset as verified case law.
 
 ## Coverage, stated plainly
 
-Supreme Court of India only. High Court and tribunal decisions are not here,
-and district and trial courts are absent from the underlying corpus entirely.
+Mostly the Supreme Court of India, with a few entries from High Courts, the
+National Green Tribunal and a State consumer commission. The page names the
+courts from the data. District and trial court decisions are left out, because
+they bind only the parties before them.
+
+The docket page draws one closed row per judgment, twenty at a time. A row's
+`id` is the judgment's id, and `openHash()` opens the row an address names, so
+never rename an id: site search, the law guides and other pages link to it.
+`scripts/build-law-guide-cases.py` also writes the docket's rows in
+`data/search-index.json`. Until 25 December 2026 those were typed by hand and
+covered 61 of 121 judgments.
 
 ## Related
 

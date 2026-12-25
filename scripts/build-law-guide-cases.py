@@ -58,24 +58,24 @@ def render(guide_stem, cases):
             note = ('<p class="lg-case-note"><strong>%s.</strong> %s</p>'
                     % (esc(STATUS_LABEL.get(j['status'], j['status']).capitalize()),
                        esc(j['status_note'])))
+        # One closed row per case: a guide can carry nine, and in full they ran
+        # to a third of the page on a phone.
         rows.append(
-            '<article class="lg-case">'
-            f'<h3 class="lg-case-name">{esc(j["case"])}</h3>'
-            f'<p class="lg-case-meta">{esc(j["court"])} &middot; {esc(j["decided"] or j["year"])} '
-            f'&middot; <span class="lg-case-status s-{esc(j["status"])}">'
-            f'{esc(STATUS_LABEL.get(j["status"], j["status"]))}</span></p>'
-            f'<p><strong>Held.</strong> {esc(j["holding"])}</p>'
-            f'<p class="lg-case-changed"><strong>What changed.</strong> {esc(j["what_changed"])}</p>'
+            f'<details class="lg-row lg-case"><summary><span>{esc(j["case"])}'
+            f'<small>{esc(j["court"])}, {esc(j["decided"] or j["year"])}. '
+            f'{esc(STATUS_LABEL.get(j["status"], j["status"]).capitalize())}</small></span></summary>'
+            '<div class="lg-row-body">'
+            f'<p><strong>What changed.</strong> {esc(j["what_changed"])}</p>'
+            f'<p><strong>What the court held.</strong> {esc(j["holding"])}</p>'
             f'{note}'
             f'<p><a href="{esc(j["source_url"])}" rel="noopener noreferrer" target="_blank">'
-            'Read the judgment</a></p>'
-            '</article>')
+            'Read the judgment</a></p></div></details>')
 
     if rows:
         body = (
-            '<p>The judgments below are the ones that changed what this law requires in '
-            'practice. Summaries are editorial orientation, not legal advice; the '
-            'linked judgment is what is authoritative.</p>' + ''.join(rows))
+            '<p>These judgments changed what this law requires in practice. The entries are '
+            'summaries, so read the linked judgment before you rely on one.</p>'
+            '<div class="lg-rows">' + ''.join(rows) + '</div>')
     else:
         # Say what the docket holds, not what the courts have done. This used to
         # read "that is the finding ... this statute has not yet produced the kind
@@ -91,13 +91,52 @@ def render(guide_stem, cases):
 
     return (
         f'{START}\n'
-        '    <section class="lg-section lg-cases">\n'
+        '    <section class="lg-section lg-cases" id="judgments">\n'
         '      <h2 class="lg-section-title">Judgments that shaped this law</h2>\n'
         f'      {body}\n'
         '      <p class="lg-cases-more"><a href="/law-guides/development-law-docket.html">'
-        'See the full Development Law Docket &rarr;</a></p>\n'
+        'See every judgment in the Development Law Docket</a></p>\n'
         '    </section>\n'
         f'    {END}')
+
+
+def search_rows(judgments):
+    """Site-search rows for the docket, one per judgment.
+
+    Written by hand until 25 December 2026, when 61 of 121 judgments had a row
+    and the rest could not be found by search.
+    """
+    out = []
+    for j in judgments:
+        d = j['holding']
+        if len(d) > 360:
+            cut = [m.end() for m in re.finditer(r'(?<=[a-z0-9)%])\.(?=\s+[A-Z])', d) if 80 < m.end() <= 360]
+            d = d[:cut[-1]] if cut else d[:d.rindex(' ', 0, 340)].rstrip(',;') + '...'
+        out.append({'id': 'judgment-' + j['id'], 'title': j['case'], 'description': d,
+                    'type': 'law-guide', 'category': 'Development Law Docket',
+                    'url': '/law-guides/development-law-docket.html#' + j['id'],
+                    'tags': list(j.get('themes', [])) + ['judgment', str(j['year'])]})
+    return out
+
+
+def sync_search(judgments, check):
+    """Replace the docket's rows in data/search-index.json. True if it changed."""
+    path = ROOT / 'data' / 'search-index.json'
+    src = path.read_text(encoding='utf-8')
+    doc = json.loads(src)
+    items = doc if isinstance(doc, list) else doc['items']
+    old = [x for x in items if x['id'].startswith('judgment-')]
+    new = search_rows(judgments)
+    if old == new:
+        return False
+    if not check:
+        at = next((i for i, x in enumerate(items) if x['id'].startswith('judgment-')), len(items))
+        keep_before = [x for x in items[:at]]
+        keep_after = [x for x in items[at:] if not x['id'].startswith('judgment-')]
+        items[:] = keep_before + new + keep_after
+        path.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + ('\n' if src.endswith('\n') else ''),
+                        encoding='utf-8')
+    return True
 
 
 def main():
@@ -118,6 +157,8 @@ def main():
         return 1
 
     drifted, written = [], []
+    if sync_search(doc['judgments'], args.check):
+        (drifted if args.check else written).append('data/search-index.json')
     for p in targets:
         block = render(p.stem, by_guide.get(p.stem, []))
         src = p.read_text(encoding='utf-8')
@@ -138,7 +179,7 @@ def main():
 
     if args.check:
         if drifted:
-            print('FAIL - these guides no longer match data/judgments.json:')
+            print('FAIL - these files no longer match data/judgments.json:')
             for n in drifted:
                 print('  ' + n)
             print('\nRun: python3 scripts/build-law-guide-cases.py')
@@ -148,8 +189,8 @@ def main():
 
     for w in written:
         print('  updated ' + w)
-    print('PASS - %d guide(s) rendered, %d unchanged.'
-          % (len(written), len(targets) - len(written)))
+    print('PASS - %d file(s) written, %d guide(s) unchanged.'
+          % (len(written), len(targets) - sum(w.startswith(tuple(p.name for p in targets)) for w in written)))
     return 0
 
 
