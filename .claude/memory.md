@@ -1421,3 +1421,7 @@ attribution matches what every other explorer here already does.
 ## Session 2026-12-25 (privacy policy and withdrawing consent)
 - The privacy policy, data protection page and `docs/privacy-guide.md` now describe the Accept or Decline choice, at the owner's request. Decline deletes the Google Analytics cookies (`analyticsOff` in `js/site-chrome.js`).
 - Left for the owner: the five translated privacy guides still say the data is anonymous and point to the opt-out add-on; the data protection page gives 26 months for analytics data, which was not checked against the setting in Google Analytics; nothing was checked against the DPDP Act.
+
+## Session 2026-12-25 (what the policies say is collected)
+- Checked against the code and the database: every row in `auth.sessions` holds an IP address and browser, `guard.mjs` keys rate limits on a hashed IP, and phone is optional everywhere except `build-circles.html`. The policies and both English guides now say so. Never describe IP addresses as anonymized.
+- Left for the owner: the 26-month analytics retention figure, the translated guides, and the children's age (`docs/privacy-guide.md` says 13, the policy says 18).

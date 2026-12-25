@@ -33,9 +33,10 @@ The DPDPA is India's data protection law: it gives you rights over your personal
 | **Name** | When you create an account | To personalise your experience and issue certificates |
 | **Email address** | When you create an account or contact us | To communicate with you and send updates |
 | **Organisation** (optional) | If you tell us | To understand our user base |
+| **Phone number** (optional) | If you give one at sign-up, in your account settings or on a form. Build Circles is the one sign-up that needs a WhatsApp number | To arrange workshops and give support |
 | **Course progress** | As you use the platform (logged-in users) | To track your learning and issue certificates |
-| **Browser and device info** | Automatically when you visit | To ensure the site works on your device |
-| **IP address** (anonymised) | Automatically when you visit | For security and aggregate analytics |
+| **IP address and browser type** | Automatically when you visit, sign in or send a form | To deliver pages, keep accounts secure and prevent abuse |
+| **Pages visited and time spent** | Only if you accept analytics cookies | To see which pages are useful |
 
 ---
 
@@ -58,7 +59,7 @@ The DPDPA is India's data protection law: it gives you rights over your personal
 ## Data Retention
 
 - **Account data**: kept as long as your account is active. Deleted when you request account deletion.
-- **Analytics data**: anonymous and aggregated. Not tied to your identity.
+- **Analytics data**: collected only if you accept. Google Analytics uses a random identifier and does not tell us your name.
 - **Contact form submissions**: kept for as long as needed to respond and follow up.
 - **Payment records**: kept as required by Indian tax and financial regulations.
 
@@ -66,12 +67,13 @@ The DPDPA is India's data protection law: it gives you rights over your personal
 
 ## Third-Party Data Processors
 
-We use three external services that process some data on our behalf:
+These external services process some data on our behalf:
 
 | Service | Purpose | Data they see |
 |---------|---------|--------------|
-| **Google Analytics** | Usage analytics | Anonymous browsing data |
-| **Formspree** | Contact form processing | Name, email, message |
+| **Google Analytics** | Usage analytics | Pages visited, device type and a random identifier, only if you accept |
+| **Netlify** | Website hosting and form processing | IP address, browser type and what you write in a form |
+| **Supabase** | Accounts and database | Name, email, a phone number if you give one, learning progress, and the IP address and browser used when you sign in |
 
 We don't share personal data with any other third parties.
 

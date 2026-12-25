@@ -15,12 +15,14 @@ We collect very little data. We don't sell it. We don't use it for advertising. 
 ### Information you give us voluntarily
 - **Name and email**: when you create an account
 - **Organisation**: if you tell us where you work (optional)
+- **Phone number**: only if you choose to give one, at sign-up, in your account settings or on a form. We use it to arrange workshops and to help you when you ask for support, and you can remove it in your account settings. Build Circles is the one sign-up that needs a WhatsApp number, because the circles run on WhatsApp
 - **Feedback and messages**: when you contact us or fill in a form
 
 ### Information collected automatically
-- **Browser type and operating system**, so we can make the site work well across devices
-- **Pages visited and time spent**, so we can understand which content is most useful
-- **IP address**: anonymised; we don't track your physical location
+- **IP address, browser type and operating system**: your browser sends these to our host on every visit so that the page can be delivered. They are also recorded when you sign in, to help keep accounts secure, and may be recorded with a form you send. We use the IP address to limit repeated requests
+
+### Information collected only if you accept analytics
+- **Pages visited, time spent and the website you came from**, so we can understand which content is most useful
 
 ---
 
@@ -57,12 +59,13 @@ Google Analytics is not loaded unless you press Accept on the cookie notice. To 
 
 ## Third-Party Services
 
-We use three external services:
+We use these external services:
 
 | Service | What it does | What data it sees |
 |---------|-------------|-------------------|
 | **Google Analytics** | Website usage analytics | Pages visited, device type and a random identifier, only if you accept |
-| **Formspree** | Processes contact form submissions | Your name, email, and message when you fill in a contact form |
+| **Netlify** | Hosts the website and processes forms | Your IP address and browser type, and whatever you write in a form |
+| **Supabase** | Runs accounts and the database | Your name, email, a phone number if you give one, learning progress, and the IP address and browser used when you sign in |
 
 ---
 
