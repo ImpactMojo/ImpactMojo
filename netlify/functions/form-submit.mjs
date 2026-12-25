@@ -54,6 +54,7 @@ const ALLOWED_FORMS = new Set([
   "team-request",
   "quote-request",
   "demo-request",
+  "roadmap-request",
 ]);
 
 const MAX_FIELDS = 40;
