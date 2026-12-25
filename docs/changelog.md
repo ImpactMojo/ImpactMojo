@@ -31,7 +31,7 @@ What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](h
 - **Catalogue entry for the cookbook** (#1510). It promised code in R and Excel. The recipes are in Python, and the entry now says so.
 - **Statistical Code Converter** (#1513). Its first example turned into Python that stopped with an error, and some output had stray characters in it. The conversions between R, Stata, Python and SPSS are rewritten, and the results are tested. A line it cannot convert is now marked with the reason, and the output says where two packages would give different answers from the same command, as with the default t-test in R and Stata.
 
-## v10.448.0 - December 25, 2026 (Two more sites on Related projects)
+## v10.448.1 - December 25, 2026 (Two more sites on Related projects)
 
 ### For Learners
 
@@ -44,6 +44,15 @@ What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](h
 ### Fixed
 
 - **The pictures on the Related projects page now change as you scroll (#1508).** They stayed on one site whenever the pointer was over the list.
+
+## v10.448.0 - December 25, 2026 (What we collect, stated exactly)
+
+### Changed
+
+- **The privacy policy separates what every visit sends from what analytics collects.** Pages visited and time spent are collected only after Accept. The policy no longer calls IP addresses anonymized: hosting, sign-in and forms use the address as it is.
+- **The policy says when a phone number is collected.** It is optional at sign-up and on forms, and can be removed in account settings. Only Build Circles needs a WhatsApp number, because the circles run on WhatsApp.
+- **The data protection page and the two English guides say the same**, and the guides now name Netlify and Supabase in place of a form service the site no longer uses.
+- **The privacy guide now gives 18 as the age below which we do not knowingly collect data**, as the privacy policy does. It said 13.
 
 ## v10.447.0 - December 25, 2026 (What the cookie choice does, in writing)
 
