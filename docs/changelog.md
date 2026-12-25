@@ -2,6 +2,31 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.454.0 - December 26, 2026 (Section pages rebuilt)
+
+### For Learners
+
+- **Flagship courses**: sorted by subject, with the hours each one takes and three reading orders to choose from.
+- **The 101 Series**: find a short course by the job you have in front of you, or by whether it has charts, an exercise or a glossary.
+- **Code School**: the courses by the question you want your data to answer.
+- **Practice Packs**: see the document each pack leaves you with before you start.
+- **Simulations**: each game now opens with the choice you will have to make.
+- **Game Library**: a puzzle you can play on the page, and 117 more by subject, kind and level.
+- **Free Studio**: forty tools listed by what you leave with, and a sample size worked out as you choose. Exporting is free in all of them.
+- **Pro Studio**: what each of the nine tools gives you free, and what needs a plan.
+- **Data Room, By the numbers and Dataverse**: explorers, cards and outside sources, each with a figure or a picture to start from.
+- **Reading companions, Deep Dives and handouts**: shelves with covers, evidence laid out by question, and sheets sorted by the job they do.
+- **What is new and the Roadmap**: what was added month by month, and a form to ask for something.
+
+### Changed
+
+- **Chart Selector and DevData Practice are listed under Free Studio.** Both are free in full. Free Studio now has 40 tools and Pro Studio has nine.
+
+### Fixed
+
+- **Crosswords in the Game Library** (#1521): typing moved to the wrong square in some puzzles.
+- **Site search and tool counts** (#1522): search described several section pages as they were months ago, and the number of Studio tools differed from page to page.
+
 ## v10.453.0 - December 26, 2026 (Counts, repeated entries and the CSR card corrected)
 
 ### For Learners
