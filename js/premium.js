@@ -80,7 +80,6 @@
                 'Everything in Learner',
                 'All 18 Practice Packs in full',
                 'Export from the Research Question Builder and the ToR Builder',
-                'Export from four Studios, including Sampling Design',
                 'A public portfolio page for your certificates',
                 'The moderated Discord community'
             ],

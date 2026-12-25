@@ -4,6 +4,10 @@ What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](h
 
 ## v10.453.0 - December 26, 2026 (Counts, repeated entries and the CSR card corrected)
 
+### For Learners
+
+- **Free downloads from four Studios**: the Sampling Design Studio, the RCT Readiness Diagnostic, the Disability-inclusive MEL Studio and the Urban Boundaries Studio now let you keep your finished work without a paid plan. Facilitator mode in the Sampling Design Studio is free too.
+
 ### Changed
 
 - **The Data menu lists every explorer.** Young people not in work or study, data centres, district history and the persecution tracker were missing from it.
