@@ -2,6 +2,20 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.448.0 - December 25, 2026 (Two more sites on Related projects)
+
+### For Learners
+
+- **Dev Case Studies and DevData Practice** are now on the Related projects page and in its menu, with pictures.
+
+### Changed
+
+- The Related projects page opens with what each site lets you do, and calls the conglomerates site Indian Industrial Conglomerates.
+
+### Fixed
+
+- **The pictures on the Related projects page now change as you scroll (#1508).** They stayed on one site whenever the pointer was over the list.
+
 ## v10.447.0 - December 25, 2026 (What the cookie choice does, in writing)
 
 ### Changed
