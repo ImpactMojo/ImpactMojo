@@ -191,6 +191,14 @@ The owner writes plainly, as a journalist or a professor does, and asked why the
 
 ## Session Log
 
+### Session 2026-12-24 — Survey only, no changes
+- Reviewed December activity: 34 commits, 14 PRs merged since Dec 1. Platform at 107 courses, 37 studios, 25 data explorers, 347 Dataverse entries.
+- 6 explorers have no retrieval date in explorer-freshness.json (castes, datacentres, districts, NAS, NHTS, UDISE).
+- Repo confirmed moved from Varnasr/ImpactMojo to ImpactMojo/ImpactMojo. Future sessions should use the new name for API access.
+- Dependabot alert #149 (critical) is open on GitHub.
+- Climate TRACE work from earlier in this session (PRs #287, #290, #1428) is fully merged: changelog v10.404.0, search-index, sitemap and memory all updated.
+- All health checks pass: counts consistent (131 files), search index valid (1,773 entries, 1,053 sitemap pages covered).
+
 ### Session 2026-12-01 — Climate TRACE India data update and design alignment
 - Updated Climate TRACE India data from 2022 to 2024 (full) + 2025 (preliminary) via API v6
 - Expanded dashboard from 6 to all 10 Climate TRACE sectors; added year toggle for 2024/2025
