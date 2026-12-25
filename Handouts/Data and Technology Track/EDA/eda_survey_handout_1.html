@@ -654,36 +654,37 @@ body { padding-top: 56px; }
             <div class="exercise-box">
                 <h4><svg class="hi-emoji" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg> Hands-on exercise: NFHS-5 data quality check (20 minutes)</h4>
                 
-                <p><strong>Dataset:</strong> NFHS-5 Women's File Sample (10,000 observations)</p>
+                <p><strong>Dataset:</strong> the NFHS-5 women's file, IAIR7EFL, with 724,115 women. Registration at dhsprogram.com is free, and access has to be approved, so apply before the workshop. On a slow computer, read only the variables below.</p>
                 
                 <div class="data-sample">
-Sample Dataset Structure:
-Variables: 1,247 variables for 10,000 women
-Key Variables for Exercise:
+Variables for this exercise:
 • v001: Cluster number
 • v002: Household number  
-• v005: Women's individual sample weight
+• v005: Women's individual sample weight (divide by 1,000,000 before use)
 • v012: Current age of respondent
 • v106: Highest educational level
 • v130: Religion
 • v190: Wealth index combined
 • v201: Total children ever born
 • v445: Women's BMI (stored ×100, so 2150 = 21.50)
-• v453: Hemoglobin level (g/dl)
+• v453: Hemoglobin level (stored ×10, so 120 = 12.0 g/dl)
                 </div>
                 
                 <h5>Step 1: Basic data overview (5 minutes)</h5>
                 <div class="code-block" tabindex="0" role="region" aria-label="Code example, scrolls sideways">
 # R code examples - adapt for your software
 # Load and examine data structure
-data <- read.csv("nfhs5_women_sample.csv")
+library(haven)
+vars <- c("v001","v002","v005","v012","v025","v106","v130","v190","v201","v445","v453")
+data <- read_dta("IAIR7EFL.DTA", col_select = all_of(vars))
 dim(data)  # Dimensions
 str(data)  # Structure
 summary(data)  # Basic summary
 
 # Python equivalent
 import pandas as pd
-data = pd.read_csv("nfhs5_women_sample.csv")
+vars = ["v001","v002","v005","v012","v025","v106","v130","v190","v201","v445","v453"]
+data = pd.read_stata("IAIR7EFL.DTA", columns=vars, convert_categoricals=False)
 data.shape
 data.info()
 data.describe()
@@ -691,7 +692,7 @@ data.describe()
                 
                 <p><strong>Questions to Answer:</strong></p>
                 <ul>
-                    <li>How many women and variables in the dataset? _____</li>
+                    <li>How many women are in the file, and does the count match the 724,115 in the report? _____</li>
                     <li>What's the age range of respondents? _____ to _____ years</li>
                     <li>How many variables have missing data? _____</li>
                 </ul>
@@ -742,7 +743,7 @@ missing_pct = (missing_summary / len(data)) * 100
                     </tr>
                     <tr>
                         <td>Hemoglobin (v453)</td>
-                        <td>40-200 g/L</td>
+                        <td>4.0-20.0 g/dl (40-200 as stored)</td>
                         <td>_____%</td>
                         <td>Y/N</td>
                     </tr>
@@ -823,9 +824,9 @@ missing_pct = (missing_summary / len(data)) * 100
                 <p><strong>Scenario:</strong> Analyzing women's nutritional status using BMI data from NFHS-5</p>
                 
                 <div class="code-block" tabindex="0" role="region" aria-label="Code example, scrolls sideways">
-Sample Data for Analysis:
-• Variable: v445 (BMI in kg/m²)
-• Sample size: 10,000 women with BMI measurements
+Data for the analysis:
+• Variable: v445 (BMI in kg/m², stored ×100)
+• Women with a valid BMI: about 6.6 lakh, after leaving out pregnant women and those who gave birth in the last two months
 • Sampling weight: v005 (women's individual weight)
 • Age groups: 15-19, 20-29, 30-39, 40-49
 
@@ -873,18 +874,22 @@ BMI Categories (WHO Standards):
                 </table></div>
                 
                 <p><strong>Interpretation:</strong> Why might weighted and unweighted estimates differ?</p>
+<h5>Answers</h5>
+<p>Check your weighted results against the published ones: 18.7% thin (BMI below 18.5), 57.3% normal, 24.0% overweight or obese, 6.4% obese. If your figures are off by more than a tenth of a point, look first for pregnant women left in the sample and for the codes 9998 and 9999 counted as real values.</p>
+
                 
                 <h5>Problem 2: Distribution analysis (5 minutes)</h5>
                 <div class="code-block" tabindex="0" role="region" aria-label="Code example, scrolls sideways">
 # R code for distribution analysis
 # Calculate percentiles
-quantile(data$v445, probs = c(0.05, 0.10, 0.25, 0.50, 0.75, 0.90, 0.95), na.rm = T)
+data$bmi <- ifelse(data$v445 >= 9990, NA, data$v445 / 100)
+quantile(data$bmi, probs = c(0.05, 0.10, 0.25, 0.50, 0.75, 0.90, 0.95), na.rm = T)
 
 # Check for outliers (values beyond Q1-1.5*IQR or Q3+1.5*IQR)
-Q1 <- quantile(data$v445, 0.25, na.rm = T)
-Q3 <- quantile(data$v445, 0.75, na.rm = T)
+Q1 <- quantile(data$bmi, 0.25, na.rm = T)
+Q3 <- quantile(data$bmi, 0.75, na.rm = T)
 IQR <- Q3 - Q1
-outliers <- data$v445 < (Q1 - 1.5*IQR) | data$v445 > (Q3 + 1.5*IQR)
+outliers <- data$bmi < (Q1 - 1.5*IQR) | data$bmi > (Q3 + 1.5*IQR)
                 </div>
                 
                 <p><strong>Questions to Answer:</strong></p>
@@ -909,6 +914,17 @@ outliers <- data$v445 < (Q1 - 1.5*IQR) | data$v445 > (Q3 + 1.5*IQR)
                     <li>Which age group has the highest median BMI?</li>
                     <li>Are there any concerning patterns (e.g., high underweight rates)?</li>
                 </ul>
+<div class="im-tscroll" role="region" aria-label="Table, scrolls sideways" tabindex="0"><table>
+<tr><th scope="col">Published check, NFHS-5</th><th scope="col">Thin (%)</th><th scope="col">Overweight or obese (%)</th></tr>
+<tr><td>Age 15 to 19</td><td>39.7</td><td>5.4</td></tr>
+<tr><td>Age 20 to 29</td><td>21.2</td><td>16.9</td></tr>
+<tr><td>Age 30 to 39</td><td>11.4</td><td>32.0</td></tr>
+<tr><td>Age 40 to 49</td><td>9.3</td><td>36.9</td></tr>
+<tr><td>Poorest fifth</td><td>28.0</td><td>Work it out</td></tr>
+<tr><td>Richest fifth</td><td>10.4</td><td>Work it out</td></tr>
+</table></div>
+<p>Thinness falls with age and excess weight rises, so a single average for all women hides both problems.</p>
+
             </div>
         </div>
         
@@ -1007,7 +1023,9 @@ outliers <- data$v445 < (Q1 - 1.5*IQR) | data$v445 > (Q3 + 1.5*IQR)
                     </tr>
                 </table></div>
                 
-                <p><strong>Analysis Question:</strong> If weighted and unweighted estimates differ substantially (>5 percentage points), what does this tell you about the sampling design and the importance of using weights?</p>
+                <h5>Answers</h5>
+<p>Your table should be close to this one. Urban residence 24.6% unweighted, 32.0% weighted. Higher education 13.7% and 15.1%. Poorest fifth 20.6% and 18.5%. NFHS samples every district, so small and rural districts supply more women than their share of the population. The weights bring the sample back into proportion.</p>
+<p><strong>Analysis Question:</strong> If weighted and unweighted estimates differ substantially (>5 percentage points), what does this tell you about the sampling design and the importance of using weights?</p>
             </div>
         </div>
         
@@ -1066,7 +1084,7 @@ outliers <- data$v445 < (Q1 - 1.5*IQR) | data$v445 > (Q3 + 1.5*IQR)
             
             <p><strong>Next Steps in ImpactMojo:</strong></p>
             <ul>
-                <li><strong>EDA for Survey Data 102:</strong> Advanced visualization and quality assessment</li>
+                
                 <li><strong>Bivariate Analysis 101:</strong> Relationships between variables</li>
                 <li><strong>Multivariate Analysis 101:</strong> Complex modeling with survey data</li>
                 <li><strong>Data Feminism 101:</strong> Critical approaches to survey data analysis</li>

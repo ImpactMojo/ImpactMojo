@@ -703,7 +703,7 @@ body { padding-top: 56px; }
                     <h5>Key diagnostic tests</h5>
                     <ul>
                         <li><strong>Weak IV Test:</strong> F-stat in first stage > 10 (Staiger-Stock rule of thumb; compare with Stock-Yogo critical values)</li>
-                        <li><strong>Overidentification:</strong> Hansen J-test (p > 0.05 for valid instruments)</li>
+                        <li><strong>Overidentification:</strong> Hansen J-test (a small p-value is evidence against the instruments; a large one does not prove them valid)</li>
                         <li><strong>Endogeneity Test:</strong> Hausman test (compare OLS vs IV)</li>
                     </ul>
                     <div class="code-snippet">Stata: ivregress 2sls y (x = iv) z, first<br>R: ivreg(y ~ x + z | iv + z, data)</div>
@@ -723,19 +723,19 @@ body { padding-top: 56px; }
                     
                     <div class="formula-card">
                         <h4>Regression specification</h4>
-                        <div class="formula">Y_{it} = β₀ + β₁Treat_i + β₂Post_t + β₃(Treat×Post) + X_{it} + ε_{it}</div>
+                        <div class="formula">Yᵢₜ = β₀ + β₁Treatᵢ + β₂Postₜ + β₃(Treatᵢ×Postₜ) + γXᵢₜ + εᵢₜ</div>
                         <div class="interpretation">β₃ is the DiD estimate</div>
                     </div>
                     
                     <div class="formula-card">
                         <h4>With fixed effects</h4>
-                        <div class="formula">Y_{it} = α_i + λ_t + β(Treat×Post) + X_{it} + ε_{it}</div>
+                        <div class="formula">Yᵢₜ = αᵢ + λₜ + β(Treatᵢ×Postₜ) + γXᵢₜ + εᵢₜ</div>
                         <div class="interpretation">α_i = unit FE, λ_t = time FE</div>
                     </div>
                     
                     <div class="formula-card">
                         <h4>Event study</h4>
-                        <div class="formula">Y_{it} = α_i + λ_t + Σₖ βₖD_{i,t+k} + X_{it} + ε_{it}</div>
+                        <div class="formula">Yᵢₜ = αᵢ + λₜ + Σₖ βₖ·1{t − Eᵢ = k} + γXᵢₜ + εᵢₜ, leaving out k = −1</div>
                         <div class="interpretation">βₖ = effect k periods relative to treatment</div>
                     </div>
                 </div>
@@ -819,7 +819,7 @@ body { padding-top: 56px; }
                 <div class="formula-grid">
                     <div class="formula-card">
                         <h4>One-way fixed effects</h4>
-                        <div class="formula">Y_{it} = α_i + βX_{it} + ε_{it}</div>
+                        <div class="formula">Yᵢₜ = αᵢ + βXᵢₜ + εᵢₜ</div>
                         <div class="interpretation">α_i = individual-specific effect</div>
                     </div>
                     

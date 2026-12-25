@@ -582,7 +582,7 @@ body { padding-top: 56px; }
     
     <div class="output-box">
         <strong>Sample Output:</strong><br>
-        Correlation between Education and Income: 0.67<br>
+        Women’s schooling and child stunting, 715 districts: -0.59<br>
         (Values closer to +1 or -1 indicate stronger relationships)
     </div>
     
@@ -598,11 +598,11 @@ body { padding-top: 56px; }
     
     <div class="output-box">
         <strong>Key Output Values:</strong><br>
-        F-statistic: 12.45<br>
-        P-value: 0.0003<br>
-        F critical: 3.89<br>
+        F-statistic: 25.8<br>
+        P-value: below 0.001<br>
+        F critical: 2.23<br>
         <br>
-        <strong>Interpretation:</strong> Since F > F critical and p < 0.05, groups differ significantly
+        <strong>Interpretation:</strong> F is above F critical and p is below 0.05, so mean stunting differs between regions
     </div>
     
     <h3>Regression in Excel</h3>
@@ -636,7 +636,7 @@ body { padding-top: 56px; }
         <h4>Essential R packages for development research:</h4>
         <div class="code-box">
 install.packages(c("tidyverse", "corrplot", "car", "broom", 
-                   "stargazer", "ggplot2", "dplyr"))
+                   "stargazer", "sandwich", "lmtest", "readr"))
         </div>
     </div>
     
@@ -644,7 +644,7 @@ install.packages(c("tidyverse", "corrplot", "car", "broom",
     <div class="code-box">
 <strong># Import data</strong><br>
 library(readr)<br>
-data <- read_csv("rural_education.csv")<br><br>
+data <- read_csv("nfhs6-districts.csv")<br><br>
 
 <strong># Basic data exploration</strong><br>
 summary(data)<br>
@@ -659,12 +659,12 @@ colSums(is.na(data))
     <h3>Correlation analysis in R</h3>
     <div class="code-box">
 <strong># Correlation matrix</strong><br>
-cor_matrix <- cor(data[,c("enrollment", "distance", "income", "education")], 
+cor_matrix <- cor(data[,c("stunted", "schooling10_women", "anc4", "thin_women")], 
                   use = "complete.obs")<br>
 print(cor_matrix)<br><br>
 
 <strong># Test significance</strong><br>
-cor.test(data$enrollment, data$distance)<br><br>
+cor.test(data$stunted, data$schooling10_women)<br><br>
 
 <strong># Visual correlation matrix</strong><br>
 library(corrplot)<br>
@@ -673,17 +673,17 @@ corrplot(cor_matrix, method = "circle", type = "upper")
     
     <div class="output-box">
 <strong>Sample Output:</strong><br>
-        enrollment  distance    income education<br>
-enrollment      1.00     -0.58      0.34      0.47<br>
-distance       -0.58      1.00     -0.12     -0.23<br>
-income          0.34     -0.12      1.00      0.56<br>
-education       0.47     -0.23      0.56      1.00
+<span style="white-space:pre;display:block;overflow-x:auto" tabindex="0" role="region" aria-label="Correlation matrix, scrolls sideways">           stunted   school     anc4     thin
+stunted       1.00    -0.59    -0.30     0.59
+school       -0.59     1.00     0.48    -0.57
+anc4         -0.30     0.48     1.00    -0.19
+thin          0.59    -0.57    -0.19     1.00</span>(school = schooling10_women, thin = thin_women)
     </div>
     
     <h3>ANOVA in R</h3>
     <div class="code-box">
 <strong># One-way ANOVA</strong><br>
-model_aov <- aov(enrollment ~ distance_category, data = data)<br>
+model_aov <- aov(stunted ~ region, data = data)<br>
 summary(model_aov)<br><br>
 
 <strong># Check assumptions</strong><br>
@@ -697,7 +697,7 @@ TukeyHSD(model_aov)
     <h3>Regression analysis in R</h3>
     <div class="code-box">
 <strong># Multiple linear regression</strong><br>
-model <- lm(enrollment ~ distance + income + education + gender, data = data)<br>
+model <- lm(stunted ~ schooling10_women + anc4 + thin_women + hygienic, data = data)<br>
 summary(model)<br><br>
 
 <strong># Assumption checking</strong><br>
@@ -731,52 +731,57 @@ coeftest(model, vcov = vcovHC(model, type = "HC1"))
     <h3>Basic Stata commands</h3>
     <div class="code-box">
 <strong>* Data import and exploration</strong><br>
-import delimited "rural_education.csv", clear<br>
+import delimited "nfhs6-districts.csv", clear<br>
 describe<br>
 summarize<br>
 list in 1/10<br><br>
 
 <strong>* Check missing data</strong><br>
 misstable summarize<br>
+ssc install mdesc<br>
 mdesc
     </div>
     
     <h3>Correlation analysis</h3>
     <div class="code-box">
 <strong>* Correlation matrix</strong><br>
-correlate enrollment distance income education<br><br>
+correlate stunted schooling10_women anc4 thin_women<br><br>
 
 <strong>* Significance tests</strong><br>
-pwcorr enrollment distance income education, sig<br><br>
+pwcorr stunted schooling10_women anc4 thin_women, sig<br><br>
 
 <strong>* Visual correlation</strong><br>
-graph matrix enrollment distance income education
+graph matrix stunted schooling10_women anc4 thin_women
     </div>
     
     <h3>ANOVA in Stata</h3>
     <div class="code-box">
 <strong>* One-way ANOVA</strong><br>
-oneway enrollment distance_category, tabulate<br><br>
+encode region, gen(reg)<br>
+oneway stunted reg, tabulate<br><br>
 
 <strong>* Two-way ANOVA</strong><br>
-anova enrollment distance_category gender distance_category#gender<br><br>
+gen high_school = schooling10_women &gt;= 45.2   // 45.2 is the median<br>
+anova stunted reg high_school reg#high_school<br><br>
 
 <strong>* Post-hoc comparisons</strong><br>
-oneway enrollment distance_category, bonferroni
+oneway stunted reg, bonferroni
     </div>
     
     <h3>Regression analysis</h3>
     <div class="code-box">
 <strong>* Multiple regression</strong><br>
-regress enrollment distance income education gender<br><br>
+regress stunted schooling10_women anc4 thin_women hygienic<br><br>
 
 <strong>* Robust standard errors</strong><br>
-regress enrollment distance income education gender, robust<br><br>
+regress stunted schooling10_women anc4 thin_women hygienic, robust<br><br>
 
 <strong>* Clustered standard errors</strong><br>
-regress enrollment distance income education gender, cluster(village_id)<br><br>
+encode state, gen(st)<br>
+regress stunted schooling10_women anc4 thin_women hygienic, vce(cluster st)<br><br>
 
 <strong>* Diagnostic tests</strong><br>
+quietly regress stunted schooling10_women anc4 thin_women hygienic   // the tests need ordinary standard errors<br>
 estat hettest  // Test for heteroscedasticity<br>
 estat vif      // Check multicollinearity<br>
 predict residuals, residuals<br>
@@ -903,10 +908,10 @@ histogram residuals, normal  // Check normality
         <div class="column">
             <h4>Solutions:</h4>
             <ul>
-                <li>Check sample size (need n>30)</li>
+                <li>Check the sample size. Small samples need closer attention to outliers and to the shape of the data.</li>
                 <li>Create scatterplot to check linearity</li>
                 <li>Try Spearman correlation</li>
-                <li>Remove or investigate outliers</li>
+                <li>Investigate outliers, and report the results with and without them</li>
             </ul>
         </div>
     </div>
@@ -971,9 +976,9 @@ histogram residuals, normal  // Check normality
     <div class="code-box">
 YYYY-MM-DD_ProjectName_AnalysisType_Version<br><br>
 Examples:<br>
-2024-03-15_RuralEducation_Correlation_v1.R<br>
-2024-03-16_RuralEducation_Regression_v2.do<br>
-2024-03-17_RuralEducation_Results_Final.xlsx
+2024-03-15_DistrictStunting_Correlation_v1.R<br>
+2024-03-16_DistrictStunting_Regression_v2.do<br>
+2024-03-17_DistrictStunting_Results_Final.xlsx
     </div>
 </div>
 
@@ -1024,7 +1029,7 @@ Examples:<br>
     
     <div class="tip-box">
         <h4>Practice dataset suggestion:</h4>
-        <p>Start with a simple dataset like the World Bank's World Development Indicators or your country's census data. Pick 3-4 variables that interest you and work through all three analytical methods.</p>
+        <p>The code on this sheet uses <a href="/data/practice/nfhs6-districts.csv" download>nfhs6-districts.csv</a>, 22 indicators for 715 Indian districts from NFHS-6 (2023-24). The World Bank's World Development Indicators are another good start. Pick 3-4 variables that interest you and work through all three analytical methods.</p>
     </div>
 </div>
 

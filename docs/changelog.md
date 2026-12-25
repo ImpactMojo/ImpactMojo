@@ -2,14 +2,23 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
-## v10.452.0 - December 25, 2026 (Serious errors in the handouts corrected)
+## v10.452.0 - December 25, 2026 (The handouts, corrected and moved to published data)
+
+### For Learners
+
+- **Handouts with published figures**: the statistics, econometrics and data sheets now use NFHS-6 district rates, Lok Sabha results and published studies, with answers to the exercises.
+
+### Added
+
+- **A practice file of 715 districts** with 22 indicators from NFHS-6 (2023-24), for the statistics exercises. Two smaller files hold tap water by state and the 2019 and 2024 Lok Sabha results used in the regression discontinuity sheet.
 
 ### Fixed
 
-- **Serious errors in 60 handouts corrected** (#1517). Law and figures that had gone out of date are brought to December 2026, among them the 2026 change to the transgender persons Act, the repeal of MGNREGA, the 107th constitutional amendment and the World Bank's 2023-24 poverty estimates.
+- **Out-of-date law and figures in the handouts** (#1517). They are brought to December 2026, among them the 2026 change to the transgender persons Act, the repeal of MGNREGA, the 107th constitutional amendment and the World Bank's 2023-24 poverty estimates.
 - **Wrong statements in the handouts** (#1517). The RTI application template no longer asks for a reason, the oleum gas leak case is cited for what it decided, and food grown for the family is no longer described as outside GDP.
-- **Invented practice figures are labelled as invented** (#1517). Several sheets credited made-up numbers to NFHS, the NSS or IHDS.
-- **Exercises that could not be done** (#1517). Missing numbers and answers are added to the development economics, care economy and decent work sheets, and the statistics and Stata code that did not work are fixed.
+- **Made-up figures, families and case studies replaced** (#1517). Several sheets credited made-up numbers to NFHS, the NSS or IHDS. They now carry published figures and documented cases, each with its source.
+- **Exercises that could not be done** (#1517). Missing numbers and answers are added, and the statistics, R and Stata code is corrected.
+- **Smaller errors across the handouts** (#1517). Another 333 points of wording, dates, references and layout are settled.
 - **Code and data that ran together** (#1517). On 17 sheets, code, survey data and worked figures appeared as one unbroken paragraph. Each line now has its own line.
 
 ## v10.451.0 - December 25, 2026 (Links to DevData Practice at its new address)

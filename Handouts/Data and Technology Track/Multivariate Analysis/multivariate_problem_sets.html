@@ -442,649 +442,378 @@ body { padding-top: 56px; }
 
 
 <h1>Multivariate analysis problem sets</h1>
-<p style="text-align: center; font-style: italic; margin-bottom: 25px;">
-    Practical exercises using South Asian development data
-</p>
-
+<p style="text-align: center; font-style: italic; margin-bottom: 25px;">Practical exercises on published South Asian data</p>
 <div class="instructions">
-    <p><strong>The data and results on this page are invented for practice. They describe no real survey, trial or place, so do not cite them.</strong></p>
 <h2>Instructions for all problem sets</h2>
-    <ul>
-        <li><strong>Show your work:</strong> Include calculations, reasoning, and interpretation steps</li>
-        <li><strong>Use context:</strong> Relate findings back to development implications</li>
-        <li><strong>State assumptions:</strong> Note any statistical assumptions you're making</li>
-        <li><strong>Interpret results:</strong> Don't just calculate - explain what results mean</li>
-        <li><strong>Consider limitations:</strong> What are the constraints of your analysis?</li>
-    </ul>
+<ul>
+<li><strong>Show your work:</strong> include calculations, reasoning and interpretation.</li>
+<li><strong>Use the context:</strong> say what a finding would mean for a programme or a policy.</li>
+<li><strong>State assumptions:</strong> note what each test needs in order to be valid.</li>
+<li><strong>Mind the unit:</strong> in set 1 a row is a district, in set 2 a child, in set 3 a province or a wealth group.</li>
+<li><strong>Consider limitations:</strong> say what the data cannot tell you.</li>
+</ul>
+
+<p><strong>Where the data come from.</strong> Set 1 uses the NFHS-6 (2023-24) district fact sheets; the district file is <a href="/data/practice/nfhs6-districts.csv">free to download</a>. Set 2 uses Banerjee, Duflo, Glennerster and Kothari, "Improving immunisation coverage in rural India", <em>BMJ</em> 2010;340:c2220. Set 3 uses the Pakistan Demographic and Health Survey 2017-18.</p>
 </div>
 
-<div class="section-divider">
-    <h2>Problem set 1: Rural health outcomes in India</h2>
-</div>
-
+<div class="section-divider"><h2>Problem set 1: Child stunting in three Indian states</h2></div>
 <div class="problem-set problem-set-1">
-    <div class="scenario">
-        <h3>Scenario</h3>
-        <p>You are analyzing factors affecting child health outcomes in rural Indian villages. You have collected data from 120 villages across three states (Uttar Pradesh, Bihar, Rajasthan) on various health, economic, and infrastructure indicators.</p>
-    </div>
-    
-    <div class="data-table">
-        <h4>Sample data summary (n=120 villages)</h4>
-        <div class="im-tscroll" role="region" aria-label="Table, scrolls sideways" tabindex="0"><table>
-            <tr>
-                <th>Variable</th>
-                <th>Mean</th>
-                <th>Std Dev</th>
-                <th>Range</th>
-            </tr>
-            <tr>
-                <td>Child malnutrition rate (%)</td>
-                <td>32.4</td>
-                <td>12.8</td>
-                <td>8.5 - 58.2</td>
-            </tr>
-            <tr>
-                <td>Distance to health center (km)</td>
-                <td>8.7</td>
-                <td>5.2</td>
-                <td>1.2 - 24.8</td>
-            </tr>
-            <tr>
-                <td>Maternal literacy rate (%)</td>
-                <td>45.3</td>
-                <td>18.6</td>
-                <td>12.0 - 82.0</td>
-            </tr>
-            <tr>
-                <td>Household income (₹/month)</td>
-                <td>8,450</td>
-                <td>3,200</td>
-                <td>2,100 - 18,900</td>
-            </tr>
-            <tr>
-                <td>Access to clean water (%)</td>
-                <td>67.8</td>
-                <td>22.4</td>
-                <td>15.0 - 95.0</td>
-            </tr>
-        </table></div>
-    </div>
-    
-    <div class="question-box">
-        <h3>Part A: Correlation analysis</h3>
-        <p>Calculate and interpret correlations between child malnutrition rate and each predictor variable.</p>
-        
-        <h4>Given correlation coefficients:</h4>
-        <ul>
-            <li>Malnutrition vs. Distance to health center: r = 0.68</li>
-            <li>Malnutrition vs. Maternal literacy: r = -0.74</li>
-            <li>Malnutrition vs. Household income: r = -0.52</li>
-            <li>Malnutrition vs. Clean water access: r = -0.61</li>
-        </ul>
-        
-        <h4>Questions:</h4>
-        <ol>
-            <li>Which variable has the strongest relationship with malnutrition? Interpret this correlation.</li>
-            <li>Which correlations are statistically significant at α = 0.05? (Critical value for n=120: r = ±0.18)</li>
-            <li>What do the negative correlations tell us about these relationships?</li>
-            <li>Can we conclude that improving maternal literacy will directly reduce malnutrition? Why or why not?</li>
-        </ol>
-    </div>
-    
-    <div class="work-space">
-        <h4>Your analysis for part A:</h4>
-        <p><strong>1. Strongest relationship:</strong></p>
-        <div class="fill-line"></div>
-        <div class="fill-line"></div>
-        <p><strong>2. Statistical significance:</strong></p>
-        <div class="fill-line"></div>
-        <div class="fill-line"></div>
-        <p><strong>3. Negative correlations interpretation:</strong></p>
-        <div class="fill-line"></div>
-        <div class="fill-line"></div>
-        <p><strong>4. Causation discussion:</strong></p>
-        <div class="fill-line"></div>
-        <div class="fill-line"></div>
-    </div>
-    
-    <div class="question-box">
-        <h3>Part B: ANOVA analysis</h3>
-        <p>Compare malnutrition rates across the three states using ANOVA.</p>
-        
-        <h4>State-wise malnutrition data:</h4>
-        <div class="im-tscroll" role="region" aria-label="Table, scrolls sideways" tabindex="0"><table>
-            <tr>
-                <th>State</th>
-                <th>n (villages)</th>
-                <th>Mean malnutrition (%)</th>
-                <th>Std Dev</th>
-            </tr>
-            <tr>
-                <td>Uttar Pradesh</td>
-                <td>45</td>
-                <td>38.2</td>
-                <td>11.4</td>
-            </tr>
-            <tr>
-                <td>Bihar</td>
-                <td>42</td>
-                <td>35.8</td>
-                <td>13.2</td>
-            </tr>
-            <tr>
-                <td>Rajasthan</td>
-                <td>33</td>
-                <td>25.1</td>
-                <td>10.8</td>
-            </tr>
-        </table></div>
-        
-        <h4>ANOVA results:</h4>
-        <ul>
-            <li>F-statistic: 12.47</li>
-            <li>p-value: < 0.001</li>
-            <li>Critical F-value (α = 0.05): 3.07</li>
-        </ul>
-        
-        <h4>Questions:</h4>
-        <ol>
-            <li>State the null and alternative hypotheses for this ANOVA.</li>
-            <li>What is your conclusion based on the F-statistic and p-value?</li>
-            <li>Which state has the highest malnutrition rate? What might explain this difference?</li>
-            <li>What post-hoc test would you recommend to determine which states differ significantly?</li>
-        </ol>
-    </div>
-    
-    <div class="work-space">
-        <h4>Your analysis for part B:</h4>
-        <p><strong>1. Hypotheses:</strong></p>
-        <p>H₀: <div class="fill-line"></div></p>
-        <p>H₁: <div class="fill-line"></div></p>
-        <p><strong>2. Conclusion:</strong></p>
-        <div class="fill-line"></div>
-        <div class="fill-line"></div>
-        <p><strong>3. State comparison:</strong></p>
-        <div class="fill-line"></div>
-        <div class="fill-line"></div>
-        <p><strong>4. Post-hoc test recommendation:</strong></p>
-        <div class="fill-line"></div>
-    </div>
-    
-    <div class="question-box">
-        <h3>Part C: Regression analysis</h3>
-        <p>Build a multiple regression model to predict malnutrition rates.</p>
-        
-        <h4>Regression results:</h4>
-        <p><strong>Model:</strong> Malnutrition = β₀ + β₁(Distance) + β₂(Maternal_Lit) + β₃(Income) + β₄(Clean_Water)</p>
-        
-        <div class="im-tscroll" role="region" aria-label="Table, scrolls sideways" tabindex="0"><table>
-            <tr>
-                <th>Variable</th>
-                <th>Coefficient</th>
-                <th>Std Error</th>
-                <th>t-value</th>
-                <th>p-value</th>
-            </tr>
-            <tr>
-                <td>Intercept</td>
-                <td>52.34</td>
-                <td>4.28</td>
-                <td>12.23</td>
-                <td>< 0.001</td>
-            </tr>
-            <tr>
-                <td>Distance to health center</td>
-                <td>1.24</td>
-                <td>0.18</td>
-                <td>6.89</td>
-                <td>< 0.001</td>
-            </tr>
-            <tr>
-                <td>Maternal literacy</td>
-                <td>-0.31</td>
-                <td>0.06</td>
-                <td>-5.17</td>
-                <td>< 0.001</td>
-            </tr>
-            <tr>
-                <td>Household income (₹1000s)</td>
-                <td>-0.89</td>
-                <td>0.24</td>
-                <td>-3.71</td>
-                <td>< 0.001</td>
-            </tr>
-            <tr>
-                <td>Clean water access</td>
-                <td>-0.15</td>
-                <td>0.04</td>
-                <td>-3.75</td>
-                <td>< 0.001</td>
-            </tr>
-        </table></div>
-        
-        <p><strong>Model Statistics:</strong> R² = 0.682, Adjusted R² = 0.671, F = 61.8, p < 0.001</p>
-        
-        <h4>Questions:</h4>
-        <ol>
-            <li>Interpret the coefficient for maternal literacy. What does -0.31 mean in practical terms?</li>
-            <li>What percentage of variance in malnutrition is explained by this model?</li>
-            <li>Predict the malnutrition rate for a village with: Distance = 5km, Maternal literacy = 60%, Income = ₹10,000, Clean water = 80%</li>
-            <li>Which variable has the largest impact on malnutrition? Justify your answer.</li>
-        </ol>
-    </div>
-    
-    <div class="calculation-space">
-        <h4>Your analysis for part C:</h4>
-        <p><strong>1. Maternal literacy coefficient interpretation:</strong></p>
-        
-        
-        <p><strong>2. Variance explained:</strong></p>
-        
-        
-        <p><strong>3. Prediction calculation:</strong></p>
-        <p>Malnutrition = 52.34 + 1.24(5) + (-0.31)(60) + (-0.89)(10) + (-0.15)(80)</p>
-        <p>= 52.34 + ____ + ____ + ____ + ____</p>
-        <p>= _____%</p>
-        
-        <p><strong>4. Largest impact variable:</strong></p>
-        
-        
-    </div>
+<div class="scenario"><h3>Scenario</h3>
+<p>You are studying why some districts have more stunted children than others. You have NFHS-6 figures for all 146 districts of Uttar Pradesh, Bihar and Rajasthan. Each district counts once, whatever its population.</p></div>
+<div class="data-table"><h4>Data summary (146 districts)</h4>
+<div class="im-tscroll" role="region" aria-label="Table, scrolls sideways" tabindex="0"><table>
+<tr><th scope="col">Variable</th><th scope="col">Mean</th><th scope="col">Std dev</th><th scope="col">Range</th></tr>
+<tr><td>Children under five who are stunted (%)</td><td>32.5</td><td>6.9</td><td>18.2 to 45.8</td></tr>
+<tr><td>Women aged 15 to 49 with 10 or more years of schooling (%)</td><td>38.2</td><td>9.9</td><td>15.4 to 58.8</td></tr>
+<tr><td>Mothers who had four or more antenatal visits (%)</td><td>49.5</td><td>13.6</td><td>17.8 to 85.2</td></tr>
+<tr><td>Women aged 20 to 24 married before 18 (%)</td><td>22.2</td><td>12.0</td><td>4.3 to 57.1</td></tr>
+<tr><td>Women aged 15 to 49 with low body mass index (%)</td><td>25.2</td><td>5.5</td><td>15.4 to 48.2</td></tr>
+</table></div>
+</div>
+<div class="question-box">
+<h3>Part A: Correlation analysis</h3>
+<p>These are the correlations between stunting and each of the other four variables.</p>
+<h4>Correlation coefficients:</h4>
+<ul>
+<li>Stunting and women's schooling: r = -0.53</li>
+<li>Stunting and low body mass index in women: r = 0.52</li>
+<li>Stunting and child marriage: r = 0.41</li>
+<li>Stunting and antenatal care: r = -0.28</li>
+</ul>
+<h4>Questions:</h4>
+<ol>
+<li>Which variable has the strongest linear association with stunting? Interpret the coefficient.</li>
+<li>Which correlations are statistically significant at α = 0.05? (Critical value for n = 146: r = ±0.16.)</li>
+<li>What does a negative correlation tell you here?</li>
+<li>Can we conclude that raising women's schooling in a district would reduce stunting? Why, or why not?</li>
+</ol>
+</div>
+<div class="work-space">
+<h4>Your analysis for part A:</h4>
+<p><strong>1. Strongest association:</strong></p>
+<div class="fill-line"></div>
+<div class="fill-line"></div>
+<p><strong>2. Statistical significance:</strong></p>
+<div class="fill-line"></div>
+<div class="fill-line"></div>
+<p><strong>3. Negative correlations:</strong></p>
+<div class="fill-line"></div>
+<div class="fill-line"></div>
+<p><strong>4. Causation:</strong></p>
+<div class="fill-line"></div>
+<div class="fill-line"></div>
+</div>
+<div class="question-box">
+<h3>Part B: ANOVA</h3>
+<p>Compare mean district stunting across the three states.</p>
+<h4>Stunting by state:</h4>
+<div class="im-tscroll" role="region" aria-label="Table, scrolls sideways" tabindex="0"><table>
+<tr><th scope="col">State</th><th scope="col">Districts</th><th scope="col">Mean stunting (%)</th><th scope="col">Std dev</th></tr>
+<tr><td>Bihar</td><td>38</td><td>35.9</td><td>5.6</td></tr>
+<tr><td>Uttar Pradesh</td><td>75</td><td>31.6</td><td>6.3</td></tr>
+<tr><td>Rajasthan</td><td>33</td><td>30.6</td><td>8.0</td></tr>
+</table></div>
+<h4>ANOVA results:</h4>
+<ul>
+<li>F(2, 143) = 7.12</li>
+<li>p = 0.001</li>
+<li>Critical F (α = 0.05): 3.06</li>
+<li>η² = 0.09</li>
+</ul>
+<h4>Questions:</h4>
+<ol>
+<li>State the null and alternative hypotheses.</li>
+<li>What do you conclude from the F statistic and the p-value?</li>
+<li>Which state has the highest mean? How large is the gap beside the spread of districts inside each state?</li>
+<li>Which post-hoc test would show which states differ?</li>
+<li>NFHS-6 reached every district in these states. What, then, is the wider population that the p-value refers to?</li>
+</ol>
+</div>
+<div class="work-space">
+<h4>Your analysis for part B:</h4>
+<p><strong>1. Hypotheses (H₀ and H₁):</strong></p>
+<div class="fill-line"></div>
+<div class="fill-line"></div>
+<p><strong>2. Conclusion:</strong></p>
+<div class="fill-line"></div>
+<div class="fill-line"></div>
+<p><strong>3. State comparison:</strong></p>
+<div class="fill-line"></div>
+<div class="fill-line"></div>
+<p><strong>4. Post-hoc test:</strong></p>
+<div class="fill-line"></div>
+<div class="fill-line"></div>
+<p><strong>5. What the p-value refers to:</strong></p>
+<div class="fill-line"></div>
+<div class="fill-line"></div>
+</div>
+<div class="question-box">
+<h3>Part C: Regression</h3>
+<p>Now put the four variables into one model.</p>
+<p><strong>Model:</strong> Stunting = β₀ + β₁(Schooling) + β₂(Antenatal care) + β₃(Child marriage) + β₄(Low BMI) + error</p>
+<div class="im-tscroll" role="region" aria-label="Table, scrolls sideways" tabindex="0"><table>
+<tr><th scope="col">Variable</th><th scope="col">Coefficient</th><th scope="col">Std error</th><th scope="col">t</th><th scope="col">p-value</th></tr>
+<tr><td>Intercept</td><td>34.05</td><td>4.74</td><td>7.19</td><td>< 0.001</td></tr>
+<tr><td>Women's schooling</td><td>-0.205</td><td>0.065</td><td>-3.15</td><td>0.002</td></tr>
+<tr><td>Antenatal care</td><td>-0.105</td><td>0.036</td><td>-2.93</td><td>0.004</td></tr>
+<tr><td>Child marriage</td><td>-0.018</td><td>0.053</td><td>-0.34</td><td>0.74</td></tr>
+<tr><td>Low body mass index</td><td>0.470</td><td>0.100</td><td>4.70</td><td>< 0.001</td></tr>
+</table></div>
+<p><strong>Model statistics:</strong> R² = 0.397, adjusted R² = 0.380, F(4, 141) = 23.2, p &lt; 0.001, n = 146</p>
+<h4>Questions:</h4>
+<ol>
+<li>Interpret the coefficient on women's schooling.</li>
+<li>How much of the variation in district stunting does the model account for?</li>
+<li>Predict stunting for a district with schooling 50%, antenatal care 60%, child marriage 15% and low BMI 20%.</li>
+<li>Child marriage has a correlation of 0.41 with stunting and a coefficient close to zero. How can both be true?</li>
+<li>Which variable matters most? Use the standard deviations in the summary table to compare them.</li>
+</ol>
+</div>
+<div class="calculation-space"><h4>Your analysis for part C:</h4>
+<p><strong>1. Schooling coefficient:</strong></p>
+<p><strong>2. Variation accounted for:</strong></p>
+<p><strong>3. Prediction:</strong></p>
+<p>Stunting = 34.05 + (-0.205)(50) + (-0.105)(60) + (-0.018)(15) + (0.470)(20)</p>
+<p>= 34.05 + ____ + ____ + ____ + ____</p>
+<p>= _____%</p>
+<p><strong>4. Correlation and coefficient:</strong></p>
+<p><strong>5. Largest contribution (coefficient × standard deviation):</strong></p>
+</div>
 </div>
 
 <div class="page-break"></div>
-
-<div class="section-divider">
-    <h2>Problem set 2: Agricultural productivity in Bangladesh</h2>
-</div>
-
+<div class="section-divider"><h2>Problem set 2: An immunisation trial in Udaipur</h2></div>
 <div class="problem-set problem-set-2">
-    <div class="scenario">
-        <h3>Scenario</h3>
-        <p>You are evaluating the effectiveness of different agricultural interventions in Bangladesh. A randomized controlled trial was conducted with 300 farmers across 4 treatment groups over 2 growing seasons. Your task is to analyze which interventions are most effective and identify factors that predict adoption success.</p>
-    </div>
-    
-    <div class="data-table">
-        <h4>Treatment groups and results</h4>
-        <div class="im-tscroll" role="region" aria-label="Table, scrolls sideways" tabindex="0"><table>
-            <tr>
-                <th>Treatment Group</th>
-                <th>n</th>
-                <th>Mean Yield (kg/hectare)</th>
-                <th>Std Dev</th>
-                <th>Adoption Rate (%)</th>
-            </tr>
-            <tr>
-                <td>Control (Traditional methods)</td>
-                <td>75</td>
-                <td>2,340</td>
-                <td>420</td>
-                <td>-</td>
-            </tr>
-            <tr>
-                <td>Improved seeds only</td>
-                <td>75</td>
-                <td>2,780</td>
-                <td>380</td>
-                <td>68</td>
-            </tr>
-            <tr>
-                <td>Extension training only</td>
-                <td>75</td>
-                <td>2,650</td>
-                <td>450</td>
-                <td>72</td>
-            </tr>
-            <tr>
-                <td>Seeds + Training combination</td>
-                <td>75</td>
-                <td>3,120</td>
-                <td>390</td>
-                <td>84</td>
-            </tr>
-        </table></div>
-    </div>
-    
-    <div class="question-box">
-        <h3>Part A: Method selection and design</h3>
-        <p>Before conducting analysis, you need to determine the most appropriate statistical methods.</p>
-        
-        <h4>Questions:</h4>
-        <ol>
-            <li>What statistical method would you use to compare yields across the four treatment groups? Justify your choice.</li>
-            <li>List three assumptions you need to check before conducting this analysis.</li>
-            <li>If you wanted to examine the relationship between farmer education (years) and adoption rate, what method would you use?</li>
-            <li>Design a regression model to predict crop yield. What variables would you include and why?</li>
-        </ol>
-    </div>
-    
-    <div class="work-space">
-        <h4>Your method selection analysis:</h4>
-        <p><strong>1. Method for comparing yields:</strong></p>
-        <div class="fill-line"></div>
-        <div class="fill-line"></div>
-        <p><strong>2. Statistical assumptions to check:</strong></p>
-        <div class="fill-line"></div>
-        <div class="fill-line"></div>
-        <div class="fill-line"></div>
-        <p><strong>3. Method for education-adoption relationship:</strong></p>
-        <div class="fill-line"></div>
-        <p><strong>4. Regression model design:</strong></p>
-        <div class="fill-line"></div>
-        <div class="fill-line"></div>
-    </div>
-    
-    <div class="question-box">
-        <h3>Part B: ANOVA and interpretation</h3>
-        <p>Analyze the yield differences across treatment groups.</p>
-        
-        <h4>ANOVA results:</h4>
-        <ul>
-            <li>F-statistic: 46.32</li>
-            <li>p-value: < 0.001</li>
-            <li>Effect size (η²): 0.319</li>
-        </ul>
-        
-        <h4>Tukey's HSD post-hoc results (p-values):</h4>
-        <div class="im-tscroll" role="region" aria-label="Table, scrolls sideways" tabindex="0"><table>
-            <tr>
-                <th>Comparison</th>
-                <th>Mean Difference</th>
-                <th>p-value</th>
-            </tr>
-            <tr>
-                <td>Control vs. Seeds only</td>
-                <td>440</td>
-                <td>< 0.001</td>
-            </tr>
-            <tr>
-                <td>Control vs. Training only</td>
-                <td>310</td>
-                <td>< 0.001</td>
-            </tr>
-            <tr>
-                <td>Control vs. Seeds + Training</td>
-                <td>780</td>
-                <td>< 0.001</td>
-            </tr>
-            <tr>
-                <td>Seeds only vs. Training only</td>
-                <td>130</td>
-                <td>0.215</td>
-            </tr>
-            <tr>
-                <td>Seeds only vs. Seeds + Training</td>
-                <td>340</td>
-                <td>< 0.001</td>
-            </tr>
-            <tr>
-                <td>Training only vs. Seeds + Training</td>
-                <td>470</td>
-                <td>< 0.001</td>
-            </tr>
-        </table></div>
-        
-        <h4>Questions:</h4>
-        <ol>
-            <li>Interpret the F-statistic and what it tells us about treatment effectiveness.</li>
-            <li>Which treatment groups differ significantly from the control? What are the practical implications?</li>
-            <li>Is there a significant difference between "Seeds only" and "Training only"? What does this suggest?</li>
-            <li>Calculate the effect size of the combined treatment compared to control. Is this a meaningful difference?</li>
-        </ol>
-    </div>
-    
-    <div class="answer-space">
-        <h4>Your interpretation:</h4>
-        <p><strong>1. F-statistic interpretation:</strong></p>
-        
-        <p><strong>2. Significant differences from control:</strong></p>
-        
-        <p><strong>3. Seeds vs. Training comparison:</strong></p>
-        
-        <p><strong>4. Combined treatment effect size:</strong></p>
-        <p>Effect size = (3120 - 2340) / pooled SD = _____ / _____ = _____</p>
-    </div>
-    
-    <div class="question-box">
-        <h3>Part C: Multiple factor analysis</h3>
-        <p>You have additional data on farmer characteristics and environmental factors.</p>
-        
-        <h4>Additional variables:</h4>
-        <ul>
-            <li>Farmer education (years): Mean = 6.2, SD = 3.4</li>
-            <li>Farm size (hectares): Mean = 1.8, SD = 0.9</li>
-            <li>Rainfall during season (mm): Mean = 1,245, SD = 180</li>
-            <li>Soil quality index (1-10): Mean = 6.8, SD = 1.2</li>
-        </ul>
-        
-        <h4>Correlation matrix with yield:</h4>
-        <div class="im-tscroll" role="region" aria-label="Table, scrolls sideways" tabindex="0"><table>
-            <tr>
-                <th>Variable</th>
-                <th>Correlation with Yield</th>
-                <th>p-value</th>
-            </tr>
-            <tr>
-                <td>Farmer education</td>
-                <td>0.45</td>
-                <td>< 0.001</td>
-            </tr>
-            <tr>
-                <td>Farm size</td>
-                <td>0.23</td>
-                <td>0.008</td>
-            </tr>
-            <tr>
-                <td>Rainfall</td>
-                <td>0.67</td>
-                <td>< 0.001</td>
-            </tr>
-            <tr>
-                <td>Soil quality</td>
-                <td>0.52</td>
-                <td>< 0.001</td>
-            </tr>
-        </table></div>
-        
-        <h4>Questions:</h4>
-        <ol>
-            <li>Which environmental factor has the strongest relationship with yield? Is this relationship practically meaningful?</li>
-            <li>If you were to build a comprehensive regression model, what would be your top 3 predictor variables?</li>
-            <li>How might you test for interactions between treatment type and farmer education?</li>
-            <li>What are the policy implications of these correlations for agricultural extension programs?</li>
-        </ol>
-    </div>
-    
-    <div class="work-space">
-        <h4>Your analysis:</h4>
-        <p><strong>1. Strongest environmental factor:</strong></p>
-        <div class="fill-line"></div>
-        <div class="fill-line"></div>
-        <p><strong>2. Top 3 predictors for regression model:</strong></p>
-        <div class="fill-line"></div>
-        <div class="fill-line"></div>
-        <div class="fill-line"></div>
-        <p><strong>3. Testing treatment × education interaction:</strong></p>
-        <div class="fill-line"></div>
-        <div class="fill-line"></div>
-        <p><strong>4. Policy implications:</strong></p>
-        <div class="fill-line"></div>
-        <div class="fill-line"></div>
-        <div class="fill-line"></div>
-    </div>
+<div class="scenario"><h3>Scenario</h3>
+<p>In the study villages of rural Udaipur, Rajasthan, fewer than 2% of children aged 1 to 3 were fully immunised when this trial began. Researchers and the organisation Seva Mandir allocated 134 villages at random to three groups. In 30 villages a reliable monthly immunisation camp was held. In another 30 the same camp also gave parents 1 kg of raw lentils for each immunisation and a set of metal plates on completion. The other 74 villages were controls. About 18 months later, interviewers recorded the immunisation status of children aged 1 to 3.</p></div>
+<div class="data-table"><h4>Children fully immunised at the end of the trial</h4>
+<div class="im-tscroll" role="region" aria-label="Table, scrolls sideways" tabindex="0"><table>
+<tr><th scope="col">Group</th><th scope="col">Villages</th><th scope="col">Children surveyed</th><th scope="col">Fully immunised</th><th scope="col">Share (published 95% CI)</th></tr>
+<tr><td>Control</td><td>74</td><td>860</td><td>50</td><td>6% (3 to 9)</td></tr>
+<tr><td>Reliable camp</td><td>30</td><td>379</td><td>68</td><td>18% (11 to 23)</td></tr>
+<tr><td>Reliable camp with lentils and plates</td><td>30</td><td>382</td><td>148</td><td>39% (30 to 47)</td></tr>
+</table></div>
+</div>
+<div class="question-box">
+<h3>Part A: Choosing a method</h3>
+<ol>
+<li>The outcome is yes or no for each child. Which test compares the three groups if you ignore the villages for now? Why would a one-way ANOVA on the yes/no outcome be a second choice?</li>
+<li>Villages were allocated, and children were measured. What does this do to the standard errors?</li>
+<li>Which three comparisons answer the questions "does a reliable camp help?", "does a camp with incentives help?" and "do the incentives add anything to the camp?"</li>
+<li>Why did the researchers allocate villages and not individual children?</li>
+</ol>
+</div>
+<div class="work-space">
+<h4>Your answers for part A:</h4>
+<p><strong>1. Test and reason:</strong></p>
+<div class="fill-line"></div>
+<div class="fill-line"></div>
+<p><strong>2. Effect of clustering:</strong></p>
+<div class="fill-line"></div>
+<div class="fill-line"></div>
+<p><strong>3. The three comparisons:</strong></p>
+<div class="fill-line"></div>
+<div class="fill-line"></div>
+<p><strong>4. Why villages:</strong></p>
+<div class="fill-line"></div>
+<div class="fill-line"></div>
+</div>
+<div class="question-box">
+<h3>Part B: Testing and measuring the effect</h3>
+<h4>Results if every child is treated as independent:</h4>
+<ul>
+<li>χ² = 210.0 with 2 degrees of freedom, p &lt; 0.001</li>
+<li>Cramér's V = 0.36</li>
+</ul>
+<div class="im-tscroll" role="region" aria-label="Table, scrolls sideways" tabindex="0"><table>
+<tr><th scope="col">Comparison</th><th scope="col">Difference in share</th><th scope="col">Relative risk (published 95% CI)</th></tr>
+<tr><td>Camp against control</td><td>0.12</td><td>3.1 (2.0 to 4.2)</td></tr>
+<tr><td>Camp with incentives against control</td><td>0.33</td><td>6.7 (4.5 to 8.8)</td></tr>
+<tr><td>Camp with incentives against camp alone</td><td>0.21</td><td>2.2 (1.5 to 2.8)</td></tr>
+</table></div>
+<h4>Questions:</h4>
+<ol>
+<li>Compute the three shares and the three differences from the counts. Check them against the tables.</li>
+<li>The relative risk for camps with incentives is 6.7 and the difference is 33 percentage points. Which would you put first in a note to a health secretary, and why?</li>
+<li>How many children must live in a village with a camp and incentives for one more child to be fully immunised? (Divide 1 by the difference.)</li>
+<li>The correlation between children of the same village was 0.28 at baseline, and about 12 children were surveyed per village. Compute the design effect, 1 + (12 - 1) × 0.28, and the factor by which a naive standard error is too small (its square root).</li>
+</ol>
+</div>
+<div class="work-space">
+<h4>Your answers for part B:</h4>
+<p><strong>1. Shares and differences:</strong></p>
+<div class="fill-line"></div>
+<div class="fill-line"></div>
+<p><strong>2. Which figure first:</strong></p>
+<div class="fill-line"></div>
+<div class="fill-line"></div>
+<p><strong>3. Children per additional immunisation:</strong></p>
+<div class="fill-line"></div>
+<div class="fill-line"></div>
+<p><strong>4. Design effect:</strong></p>
+<div class="fill-line"></div>
+<div class="fill-line"></div>
+</div>
+<div class="question-box">
+<h3>Part C: Cost and explanation</h3>
+<div class="im-tscroll" role="region" aria-label="Table, scrolls sideways" tabindex="0"><table>
+<tr><th scope="col">Approach</th><th scope="col">Cost per fully immunised child (₹)</th></tr>
+<tr><td>Reliable camp</td><td>2,202</td></tr>
+<tr><td>Reliable camp with lentils and plates</td><td>1,102</td></tr>
+</table></div>
+<h4>Questions:</h4>
+<ol>
+<li>Giving things away made each fully immunised child cheaper. How is that possible? (A nurse is paid for the day whether five children come or fifty.)</li>
+<li>At least one immunisation had been given to 78% of children in camp villages and 74% in incentive villages. Full immunisation was 18% and 39%. What does this suggest about where the incentive works?</li>
+<li>In villages neighbouring the incentive camps, 20% of children were fully immunised, against 6% in the control villages. What might explain this, and what does it do to the comparison with control villages if families travel?</li>
+<li>Name two reasons the same result might not hold in a district where 80% of children are already fully immunised.</li>
+</ol>
+</div>
+<div class="work-space">
+<h4>Your answers for part C:</h4>
+<p><strong>1. Cost:</strong></p>
+<div class="fill-line"></div>
+<div class="fill-line"></div>
+<p><strong>2. First and last doses:</strong></p>
+<div class="fill-line"></div>
+<div class="fill-line"></div>
+<p><strong>3. Neighbouring villages:</strong></p>
+<div class="fill-line"></div>
+<div class="fill-line"></div>
+<p><strong>4. Where it might not hold:</strong></p>
+<div class="fill-line"></div>
+<div class="fill-line"></div>
+</div>
 </div>
 
 <div class="page-break"></div>
-
-<div class="section-divider">
-    <h2>Problem set 3: Urban water access in Pakistan</h2>
-</div>
-
+<div class="section-divider"><h2>Problem set 3: Water and sanitation in Pakistan</h2></div>
 <div class="problem-set problem-set-3">
-    <div class="scenario">
-        <h3>Scenario</h3>
-        <p>You are conducting a comprehensive study of water access inequality in Pakistani cities. You have data from 85 urban areas with information on infrastructure investment, governance quality, population demographics, and water service delivery outcomes. Your goal is to identify the key drivers of water access equity.</p>
-    </div>
-    
-    <div class="question-box">
-        <h3>Part A: Research design challenge</h3>
-        <p>You need to design an appropriate analytical strategy for this complex policy question.</p>
-        
-        <h4>Available variables:</h4>
-        <ul>
-            <li><strong>Dependent variables:</strong> Overall water access (%), Water access for low-income households (%)</li>
-            <li><strong>Infrastructure:</strong> Per capita water investment (PKR), Infrastructure age (years)</li>
-            <li><strong>Governance:</strong> Transparency index (1-10), Corruption perception (1-10)</li>
-            <li><strong>Demographics:</strong> Population size, Population density, Urban poverty rate (%)</li>
-            <li><strong>Geographic:</strong> Province (Punjab, Sindh, KPK, Balochistan), Rainfall (mm/year)</li>
-        </ul>
-        
-        <h4>Your task:</h4>
-        <p>Design a complete analytical strategy using all three methods (correlation, ANOVA, regression) to answer: <em>"What factors best explain water access inequality in Pakistani cities?"</em></p>
-        
-        <div class="work-space">
-            <h4>Your research design:</h4>
-            <p><strong>Step 1 - Correlation Analysis Plan:</strong></p>
-            <div class="fill-line"></div>
-            <div class="fill-line"></div>
-            <div class="fill-line"></div>
-            
-            <p><strong>Step 2 - ANOVA Analysis Plan:</strong></p>
-            <div class="fill-line"></div>
-            <div class="fill-line"></div>
-            <div class="fill-line"></div>
-            
-            <p><strong>Step 3 - Regression Analysis Plan:</strong></p>
-            <div class="fill-line"></div>
-            <div class="fill-line"></div>
-            <div class="fill-line"></div>
-            
-            <p><strong>Expected Outcomes & Policy Implications:</strong></p>
-            <div class="fill-line"></div>
-            <div class="fill-line"></div>
-            <div class="fill-line"></div>
-        </div>
-    </div>
-    
-    <div class="question-box">
-        <h3>Part B: Data interpretation challenge</h3>
-        <p>You receive the following results from your analysis. Interpret the findings and make policy recommendations.</p>
-        
-        <h4>Key findings:</h4>
-        <ul>
-            <li><strong>Strongest correlation:</strong> Transparency index vs. overall water access (r = 0.78)</li>
-            <li><strong>ANOVA result:</strong> Significant differences in water access across provinces (F = 12.4, p < 0.001)</li>
-            <li><strong>Regression R²:</strong> Model explains 69% of variance in water access equity</li>
-            <li><strong>Top predictors:</strong> Transparency (β = 4.2), Infrastructure investment (β = 0.003), Urban poverty (β = -0.8)</li>
-        </ul>
-        
-        <h4>Provincial means:</h4>
-        <div class="im-tscroll" role="region" aria-label="Table, scrolls sideways" tabindex="0"><table>
-            <tr>
-                <th>Province</th>
-                <th>Overall Access (%)</th>
-                <th>Low-income Access (%)</th>
-                <th>Equity Gap</th>
-            </tr>
-            <tr>
-                <td>Punjab</td>
-                <td>78</td>
-                <td>65</td>
-                <td>13</td>
-            </tr>
-            <tr>
-                <td>Sindh</td>
-                <td>72</td>
-                <td>54</td>
-                <td>18</td>
-            </tr>
-            <tr>
-                <td>KPK</td>
-                <td>69</td>
-                <td>58</td>
-                <td>11</td>
-            </tr>
-            <tr>
-                <td>Balochistan</td>
-                <td>45</td>
-                <td>28</td>
-                <td>17</td>
-            </tr>
-        </table></div>
-        
-        <h4>Critical thinking questions:</h4>
-        <ol>
-            <li>What story do these results tell about water access in Pakistan?</li>
-            <li>Why might transparency be more important than infrastructure investment?</li>
-            <li>How would you explain the provincial differences to a policy maker?</li>
-            <li>What are three specific, evidence-based policy recommendations?</li>
-            <li>What additional data would strengthen your analysis?</li>
-        </ol>
-    </div>
-    
-    <div class="answer-space">
-        <h4>Your policy analysis:</h4>
-        <p><strong>1. Overall story:</strong></p>
-        
-        
-        <p><strong>2. Transparency vs. infrastructure:</strong></p>
-        
-        
-        <p><strong>3. Provincial differences explanation:</strong></p>
-        
-        
-        <p><strong>4. Three policy recommendations:</strong></p>
-        <p>a) </p>
-        <p>b) </p>
-        <p>c) </p>
-        
-        <p><strong>5. Additional data needed:</strong></p>
-        
-        
-    </div>
+<div class="scenario"><h3>Scenario</h3>
+<p>You advise on water and sanitation in Pakistan. The Demographic and Health Survey of 2017-18 gives the share of people with at least a basic service. A basic water service is an improved source with a round trip of 30 minutes or less. A basic sanitation service is an improved toilet that the household does not share.</p></div>
+<div class="data-table"><h4>Share of people with a basic service, 2017-18 (%)</h4>
+<div class="im-tscroll" role="region" aria-label="Table, scrolls sideways" tabindex="0"><table>
+<tr><th scope="col">Province</th><th scope="col">Improved water source</th><th scope="col">Basic water</th><th scope="col">Basic sanitation</th></tr>
+<tr><td>Punjab</td><td>99.5</td><td>96.3</td><td>76.6</td></tr>
+<tr><td>Sindh</td><td>95.9</td><td>89.3</td><td>61.0</td></tr>
+<tr><td>Khyber Pakhtunkhwa</td><td>87.5</td><td>84.5</td><td>71.3</td></tr>
+<tr><td>Balochistan</td><td>90.9</td><td>77.8</td><td>67.8</td></tr>
+</table></div>
+<div class="im-tscroll" role="region" aria-label="Table, scrolls sideways" tabindex="0"><table>
+<tr><th scope="col">Household wealth</th><th scope="col">Basic water</th><th scope="col">Basic sanitation</th></tr>
+<tr><td>Lowest fifth</td><td>77.1</td><td>24.2</td></tr>
+<tr><td>Second</td><td>90.1</td><td>61.6</td></tr>
+<tr><td>Middle</td><td>95.0</td><td>81.9</td></tr>
+<tr><td>Fourth</td><td>96.8</td><td>90.0</td></tr>
+<tr><td>Highest fifth</td><td>95.8</td><td>98.0</td></tr>
+</table></div>
+</div>
+<div class="question-box">
+<h3>Part A: Reading the tables</h3>
+<ol>
+<li>For basic water and for basic sanitation, compute the gap in percentage points between the highest and lowest province, and between the highest and lowest wealth fifth.</li>
+<li>Is the service gap in Pakistan mainly between provinces or between rich and poor? Does your answer differ for water and for sanitation?</li>
+<li>Compute the ratio of the highest to the lowest wealth fifth for sanitation, first for having a basic service and then for lacking it. Why do the two ratios look so different?</li>
+<li>Balochistan ranks above Khyber Pakhtunkhwa on improved water sources and below it on basic water. What does this say about distance?</li>
+</ol>
+</div>
+<div class="work-space">
+<h4>Your answers for part A:</h4>
+<p><strong>1. Gaps:</strong></p>
+<div class="fill-line"></div>
+<div class="fill-line"></div>
+<p><strong>2. Where the gap lies:</strong></p>
+<div class="fill-line"></div>
+<div class="fill-line"></div>
+<p><strong>3. The two ratios:</strong></p>
+<div class="fill-line"></div>
+<div class="fill-line"></div>
+<p><strong>4. Distance:</strong></p>
+<div class="fill-line"></div>
+<div class="fill-line"></div>
+</div>
+<div class="question-box">
+<h3>Part B: Research design</h3>
+<p>You are given the household file of the survey and asked: <em>"What explains who lacks basic sanitation?"</em></p>
+<ol>
+<li>Correlation: why is a correlation computed on the four provincial averages above of little use? What unit would you use?</li>
+<li>Group comparison: which test compares the provinces on a yes/no outcome?</li>
+<li>Regression: write a model for a household lacking basic sanitation, with wealth, urban or rural residence, education of the household head and province. Which kind of regression suits a yes/no outcome?</li>
+<li>The DHS wealth index is built partly from the type of toilet a household has. What does this do to the relationship between wealth and sanitation, and how would you deal with it?</li>
+<li>The survey drew clusters and then households. Which three design features must the analysis declare?</li>
+</ol>
+</div>
+<div class="work-space">
+<h4>Your research design:</h4>
+<p><strong>1. Unit for the correlation:</strong></p>
+<div class="fill-line"></div>
+<div class="fill-line"></div>
+<p><strong>2. Group comparison:</strong></p>
+<div class="fill-line"></div>
+<div class="fill-line"></div>
+<p><strong>3. Regression model:</strong></p>
+<div class="fill-line"></div>
+<div class="fill-line"></div>
+<p><strong>4. Wealth index problem:</strong></p>
+<div class="fill-line"></div>
+<div class="fill-line"></div>
+<p><strong>5. Survey design:</strong></p>
+<div class="fill-line"></div>
+<div class="fill-line"></div>
+</div>
+<div class="question-box">
+<h3>Part C: Advice</h3>
+<ol>
+<li>Write two sentences for a minister on where the sanitation gap lies, using figures from the tables.</li>
+<li>Propose three actions and name the figure that supports each.</li>
+<li>What further data would you ask for before spending on any of them?</li>
+</ol>
+</div>
+<div class="answer-space">
+<h4>Your advice:</h4>
+<p><strong>1. For the minister:</strong></p>
+<div class="fill-line"></div>
+<div class="fill-line"></div>
+<p><strong>2. Three actions and their evidence:</strong></p>
+<div class="fill-line"></div>
+<div class="fill-line"></div>
+<p><strong>3. Further data:</strong></p>
+<div class="fill-line"></div>
+<div class="fill-line"></div>
+</div>
 </div>
 
-<div class="section-divider">
-    <h2>Answer key & hints</h2>
+<div class="section-divider"><h2>Answer key</h2></div>
+<div class="hints-box"><h3>Problem set 1</h3>
+<ul>
+<li><strong>Part A:</strong> Women's schooling (-0.53) and low BMI (0.52) are practically tied. All four exceed 0.16 in size. Districts where more women have schooling tend to have less stunting. The figures compare districts at one time, so poverty, sanitation or public services could lie behind both. They also say nothing directly about individual mothers.</li>
+<li><strong>Part B:</strong> H₀: the three state means are equal. H₁: at least one differs. F exceeds 3.06, so H₀ is rejected. Tukey: Bihar is above Rajasthan by 5.3 points (p = 0.003) and above Uttar Pradesh by 4.3 (p = 0.004); Uttar Pradesh and Rajasthan do not differ (p = 0.76). State accounts for 9% of the variation, so most of it lies between districts of the same state. No district was left out, so the p-value asks whether gaps this size could arise from the ordinary variation between districts. It is not about sampling from a longer list.</li>
+<li><strong>Part C:</strong> Among districts with the same antenatal care, child marriage and low BMI, a district with 10 points more women schooled has 2 points less stunting on average. The model accounts for 40% of the variation. Prediction: 34.05 - 10.25 - 6.30 - 0.27 + 9.40 = 26.6%. Child marriage goes with low schooling (districts high on one are low on the other), so once schooling is in the model it adds little. Coefficient × SD: low BMI 2.6, schooling 2.0, antenatal care 1.4, child marriage 0.2.</li>
+</ul>
+</div>
+<div class="hints-box"><h3>Problem set 2</h3>
+<ul>
+<li><strong>Part A:</strong> A chi-square test of independence suits counts in categories. Children of one village are alike, so standard errors must be clustered by village. Allocating children within one village would let the lentils and the news of the camp reach the control children.</li>
+<li><strong>Part B:</strong> Shares are 50/860 = 5.8%, 68/379 = 17.9% and 148/382 = 38.7%. The differences are 12.1, 32.9 and 20.8 points. Lead with the shares themselves (6% to 39%): the relative risk is large partly because the starting point is so low. 1/0.329 is about 3 children. Design effect: 1 + 11 × 0.28 = 4.1, so a naive standard error is about half the size it should be. The published intervals allow for this and still exclude no effect.</li>
+<li><strong>Part C:</strong> The fixed cost of a camp day is spread over more children. The camps brought families to the first dose about equally; the incentive kept them coming to the last. Families from nearby villages came to the camps too. If control families also travelled, the comparison understates the effect. Where coverage is already high, the children left out may face other barriers, and most incentives would go to families who would have come anyway.</li>
+</ul>
+</div>
+<div class="hints-box"><h3>Problem set 3</h3>
+<ul>
+<li><strong>Part A:</strong> Water: 18.5 points between provinces and 19.7 between wealth fifths. Sanitation: 15.6 points between provinces and 73.8 between wealth fifths. For sanitation the gap is overwhelmingly between rich and poor. The ratio for having a service is 98.0/24.2 = 4; for lacking it, 75.8/2.0 = 38. Always say which one you are quoting. In Balochistan 90.9 - 77.8 = 13 points of people use an improved source that is more than 30 minutes away, against 3 points in Khyber Pakhtunkhwa.</li>
+<li><strong>Part B:</strong> Four points cannot support a correlation, and averages hide the differences inside a province. Use households. Compare provinces with a chi-square test adjusted for the design (Rao-Scott). Use logistic regression. Because toilets are part of the wealth index, part of the association is there by construction: rebuild the index without water and sanitation items, or use education or land instead. Declare the weights, the clusters and the strata.</li>
+<li><strong>Part C:</strong> A sound answer aims at the poorest two fifths in every province for sanitation, and at distance to water in Balochistan. Further data might include service reliability, water quality and what households pay.</li>
+</ul>
 </div>
 
-<div class="hints-box">
-    <h3>Problem set 1 hints:</h3>
-    <ul>
-        <li><strong>Part A:</strong> Remember correlation strength categories: weak (< 0.3), moderate (0.3-0.7), strong (> 0.7)</li>
-        <li><strong>Part B:</strong> F-statistic > critical value means reject null hypothesis of equal means</li>
-        <li><strong>Part C:</strong> For prediction, substitute values into regression equation: Y = 52.34 + 1.24(5) + (-0.31)(60) + (-0.89)(10) + (-0.15)(80) = 19.04%</li>
-    </ul>
+<div class="instructions"><h3>Assessment rubric</h3>
+<ul>
+<li><strong>Technical accuracy (40%):</strong> correct calculations and choice of method</li>
+<li><strong>Statistical reasoning (30%):</strong> assumptions, clustering, limits and what a p-value does and does not say</li>
+<li><strong>Use of context (20%):</strong> what the finding means for a programme</li>
+<li><strong>Communication (10%):</strong> clear to a reader outside statistics</li>
+</ul>
 </div>
-
-<div class="hints-box">
-    <h3>Problem set 2 hints:</h3>
-    <ul>
-        <li><strong>Part A:</strong> One-way ANOVA is appropriate for comparing means across multiple groups</li>
-        <li><strong>Part B:</strong> Effect size (Cohen's d) > 0.8 is considered large; here it's about 1.9 (very large)</li>
-        <li><strong>Part C:</strong> Consider both statistical significance and practical significance when building models</li>
-    </ul>
-</div>
-
-<div class="hints-box">
-    <h3>Problem set 3 hints:</h3>
-    <ul>
-        <li><strong>Sequential approach:</strong> Start with correlations to identify key relationships, use ANOVA for categorical comparisons, build regression for prediction</li>
-        <li><strong>Policy focus:</strong> Transparency and governance quality often matter more than funding levels</li>
-        <li><strong>Equity analysis:</strong> Look at gaps between overall access and access for disadvantaged groups</li>
-    </ul>
-</div>
-
-<div class="instructions">
-    <h3>Assessment rubric</h3>
-    <ul>
-        <li><strong>Technical accuracy (40%):</strong> Correct calculations, appropriate method selection, proper interpretation</li>
-        <li><strong>Statistical reasoning (30%):</strong> Understanding of assumptions, limitations, and significance</li>
-        <li><strong>Contextual application (20%):</strong> Connecting findings to South Asian development challenges</li>
-        <li><strong>Communication (10%):</strong> Clear explanations suitable for policy audiences</li>
-    </ul>
-</div>
-
 
 <!-- Language Translation (Hindi, Tamil, Bengali, Marathi) -->
 <!-- ImpactMojo Theme Toggle JS -->

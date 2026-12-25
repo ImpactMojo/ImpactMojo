@@ -588,7 +588,7 @@ body { padding-top: 56px; }
                     </div>
                 </div>
                 
-                <p><em>Same data, completely different insights. Visualization is not decoration - it's discovery.</em></p>
+                <p><em>The same data answers different questions depending on the chart.</em></p>
             </div>
             
             <h3>Choosing the right visualization for survey data</h3>
@@ -615,7 +615,7 @@ body { padding-top: 56px; }
                     <p><strong>Best For:</strong> Comparing estimates with uncertainty</p>
                     <p><strong>Use Case:</strong> State-level indicators with survey errors</p>
                     <p><strong>Advantage:</strong> Shows precision of estimates</p>
-                    <p><strong>Code:</strong> geom_pointrange(), seaborn.barplot(ci=)</p>
+                    <p><strong>Code:</strong> geom_pointrange(), seaborn.barplot(errorbar=)</p>
                 </div>
                 
                 <div class="chart-type-card">
@@ -737,24 +737,30 @@ svyttest(immunized ~ urban_rural, svydesign)
                 <h5>Problem 2: Temporal change analysis (10 minutes)</h5>
                 
                 <div class="viz-comparison">
-                    <p><strong>Scenario:</strong> Compare immunization improvements from NFHS-4 to NFHS-5 across states</p>
-                    
-                    <p><strong>Sample Results:</strong></p>
-                    <ul>
-                        <li><strong>National average:</strong> 62% → 77% (+15 percentage points)</li>
-                        <li><strong>Top improver:</strong> Arunachal Pradesh 38% → 65% (+27 pp)</li>
-                        <li><strong>Laggard:</strong> Punjab 89% → 76% (-13 pp)</li>
-                        <li><strong>High performer:</strong> Tamil Nadu 70% → 89% (+20 pp)</li>
-                    </ul>
-                </div>
+                    <p><strong>Children aged 12 to 23 months who are fully vaccinated, from the state fact sheets:</strong></p>
+<div class="im-tscroll" role="region" aria-label="Table, scrolls sideways" tabindex="0"><table>
+<tr><th scope="col">State</th><th scope="col">NFHS-5, 2019-21 (%)</th><th scope="col">NFHS-6, 2023-24 (%)</th><th scope="col">Change (points)</th></tr>
+<tr><td>Assam</td><td>66.7</td><td>81.7</td><td>15.0</td></tr>
+<tr><td>Andhra Pradesh</td><td>73.2</td><td>87.7</td><td>14.5</td></tr>
+<tr><td>Uttar Pradesh</td><td>69.9</td><td>81.4</td><td>11.5</td></tr>
+<tr><td>Punjab</td><td>76.2</td><td>77.7</td><td>1.5</td></tr>
+<tr><td>Tamil Nadu</td><td>89.4</td><td>90.0</td><td>0.6</td></tr>
+<tr><td>Chhattisgarh</td><td>79.7</td><td>77.9</td><td>-1.8</td></tr>
+<tr><td><strong>India</strong></td><td>76.6</td><td>82.6</td><td>6.0</td></tr>
+</table></div>
+<p>Across all 31 states and union territories with both figures, the standard deviation fell from 8.5 to 6.6 points.</p>
+</div>
                 
                 <p><strong>Analysis Tasks:</strong></p>
                 <ol>
-                    <li><strong>Calculate change scores:</strong> Difference and ratio for each state</li>
-                    <li><strong>Identify convergence patterns:</strong> Are gaps closing or widening?</li>
-                    <li><strong>Statistical significance:</strong> Which changes are meaningful vs. noise?</li>
-                    <li><strong>Outlier detection:</strong> Which states show unusual patterns?</li>
-                </ol>
+                    <li><strong>Change:</strong> find the ratio of the two rounds for each state. Does the order change?</li>
+<li><strong>Convergence:</strong> are states drawing closer? Which figure above tells you?</li>
+<li><strong>Noise:</strong> is Chhattisgarh's fall a fall? What do you need to know?</li>
+<li><strong>Ceiling:</strong> why might Tamil Nadu gain so little?</li>
+</ol>
+<h5>Answers</h5>
+<p>1. Assam 1.22, Andhra Pradesh 1.20, Uttar Pradesh 1.16, India 1.08, Punjab 1.02, Tamil Nadu 1.01, Chhattisgarh 0.98. The order is the same. 2. Yes. The spread across states narrowed by about two points. 3. You need the standard errors. A change of 1.8 points in one state can be sampling error. 4. It began at 89.4%, so there was little room to rise.</p>
+<p>The code below uses the unit files for NFHS-4 and NFHS-5, which let you compute the standard errors yourself.</p>
                 
                 <div class="code-block">
 # Calculate and visualize temporal changes
@@ -777,7 +783,7 @@ change_data <- data %>%
                 
                 <h5>Problem 3: Inequality analysis (10 minutes)</h5>
                 
-                <p><strong>Research Question:</strong> How has inequality in immunization changed within and between states? (Overall rates are NFHS-5; the gaps and ranks are illustrative.)</p>
+                <p><strong>Research Question:</strong> How unequal is immunization within and between states?</p>
                 
                 <p><strong>Inequality Measures to Calculate:</strong></p>
                 <ul>
@@ -788,43 +794,31 @@ change_data <- data %>%
                 </ul>
                 
                 <div class="im-tscroll" role="region" aria-label="Table, scrolls sideways" tabindex="0"><table>
-                    <tr>
-                        <th>State</th>
-                        <th>Overall Rate</th>
-                        <th>Rich-Poor Gap</th>
-                        <th>Urban-Rural Gap</th>
-                        <th>Inequality Rank</th>
-                    </tr>
-                    <tr>
-                        <td>Kerala</td>
-                        <td>78%</td>
-                        <td>5 pp</td>
-                        <td>2 pp</td>
-                        <td>1 (most equal)</td>
-                    </tr>
-                    <tr>
-                        <td>Uttar Pradesh</td>
-                        <td>70%</td>
-                        <td>32 pp</td>
-                        <td>18 pp</td>
-                        <td>26 (least equal)</td>
-                    </tr>
-                    <tr>
-                        <td>Maharashtra</td>
-                        <td>74%</td>
-                        <td>15 pp</td>
-                        <td>8 pp</td>
-                        <td>12 (moderate)</td>
-                    </tr>
-                </table></div>
+<tr><th scope="col">State</th><th scope="col">All children (%)</th><th scope="col">Urban (%)</th><th scope="col">Rural (%)</th><th scope="col">Urban minus rural</th></tr>
+<tr><td>Tamil Nadu</td><td>90.0</td><td>84.8</td><td>93.7</td><td>−8.9</td></tr>
+<tr><td>Odisha</td><td>90.8</td><td>81.2</td><td>92.4</td><td>−11.2</td></tr>
+<tr><td>Kerala</td><td>84.9</td><td>85.8</td><td>84.1</td><td>1.7</td></tr>
+<tr><td>Maharashtra</td><td>83.4</td><td>78.8</td><td>86.4</td><td>−7.6</td></tr>
+<tr><td>Uttar Pradesh</td><td>81.4</td><td>72.7</td><td>83.5</td><td>−10.8</td></tr>
+<tr><td>Rajasthan</td><td>80.6</td><td>85.5</td><td>79.3</td><td>6.2</td></tr>
+<tr><td>Punjab</td><td>77.7</td><td>69.3</td><td>82.9</td><td>−13.6</td></tr>
+<tr><td><strong>India</strong></td><td>82.6</td><td>81.0</td><td>83.1</td><td>−2.1</td></tr>
+</table></div>
+<p><em>Children aged 12 to 23 months who are fully vaccinated, NFHS-6 (2023-24) state fact sheets.</em></p>
                 
                 <p><strong>Interpretation Questions:</strong></p>
-                <ol>
-                    <li>Which states achieve high coverage with low inequality?</li>
-                    <li>Is there a trade-off between overall coverage and equity?</li>
-                    <li>How would you prioritize states for targeted interventions?</li>
-                    <li>What additional variables would help explain these patterns?</li>
-                </ol>
+<ol>
+<li>Which states combine high coverage with a small gap?</li>
+<li>In which direction does the gap run in most of these states? What did you expect?</li>
+<li>Which children would you look for first in Punjab, and which in Rajasthan?</li>
+<li>The fact sheets give urban and rural figures. What would you need to measure the gap between rich and poor?</li>
+</ol>
+<h5>Answers</h5>
+<p>1. Kerala has the smallest gap, 1.7 points, with coverage of 84.9%. Tamil Nadu and Odisha have the highest coverage and wide gaps.</p>
+<p>2. In six of the seven states children in towns are less likely to be fully vaccinated. Migrant families and informal settlements that no health worker covers are one likely reason, and the table cannot test it. State urban samples are small, so the gap for any one state is uncertain.</p>
+<p>3. Urban children in Punjab, rural children in Rajasthan.</p>
+<p>4. The unit-level file with the wealth index (v190). In NFHS-5 the poorest fifth had 4.6% of children with no vaccination at all and the richest fifth 3.1%.</p>
+
             </div>
         </div>
         

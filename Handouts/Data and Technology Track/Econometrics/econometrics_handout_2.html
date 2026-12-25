@@ -698,7 +698,7 @@ body { padding-top: 56px; }
             <div class="iv-framework">
                 <h4><svg class="hi-emoji" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 1 1-5.7 5.7L3 18l3 3 6-6a4 4 0 0 0 5.7-5.7l-3 3-3-3z"/></svg> IV identification requirements</h4>
                 
-                <p><strong>Three Key Assumptions:</strong></p>
+                <p><strong>Key assumptions:</strong></p>
                 
                 <div class="assumption-grid">
                     <div class="assumption-cell">
@@ -853,7 +853,7 @@ body { padding-top: 56px; }
             <h3>DiD regression specification</h3>
             
             <div class="equation-block">
-                Y_{it} = β₀ + β₁Treated_i + β₂Post_t + β₃(Treated_i × Post_t) + X_{it} + ε_{it}
+                Yᵢₜ = β₀ + β₁Treatedᵢ + β₂Postₜ + β₃(Treatedᵢ × Postₜ) + γXᵢₜ + εᵢₜ
             </div>
             
             <div class="results-box">
@@ -942,21 +942,26 @@ body { padding-top: 56px; }
             </div>
             
             <div class="method-case">
-                <h4><svg class="hi-emoji" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10L12 5 2 10l10 5 10-5v6"/><path d="M6 12v5c2 2 5 3 6 3s4-1 6-3v-5"/></svg> Indian example: Merit-based scholarship effects</h4>
+                <h4><svg class="hi-emoji" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10L12 5 2 10l10 5 10-5v6"/><path d="M6 12v5c2 2 5 3 6 3s4-1 6-3v-5"/></svg> Indian example: Does winning a Lok Sabha seat help a party win it again?</h4>
                 
-                <p><strong>Setting:</strong> Scholarship awarded to students scoring ≥75% on Class 10 exam</p>
-                
-                <p><strong>Research Question:</strong> Does receiving scholarship increase likelihood of completing Class 12?</p>
-                
-                <p><strong>RDD Logic:</strong></p>
-                <ul>
-                    <li>Students scoring 74% vs 76% are very similar</li>
-                    <li>Only difference: scholarship eligibility</li>
-                    <li>Compare outcomes in narrow window around 75%</li>
-                    <li>Difference = causal effect of scholarship</li>
-                </ul>
-                
-                <p><strong>Key Assumption:</strong> No manipulation of test scores around cutoff</p>
+                <p><strong>Setting:</strong> the two leading parties of 2019 in 491 Lok Sabha seats, and how the same parties did there in 2024</p>
+<p><strong>Running variable:</strong> the party’s 2019 margin over its main rival, in points of votes polled. The cutoff is zero.</p>
+<p><strong>RDD logic:</strong></p>
+<ul>
+<li>A party that won by one point and a party that lost by one point are very similar</li>
+<li>The difference between them is that one held the seat for five years</li>
+<li>Compare their 2024 results in a narrow window around zero</li>
+</ul>
+<div class="im-tscroll" role="region" aria-label="Table, scrolls sideways" tabindex="0"><table style="background:#fff;color:#1f2937">
+<tr><th scope="col" style="background:#e5e7eb;color:#1f2937">Window (points)</th><th scope="col" style="background:#e5e7eb;color:#1f2937">Rows</th><th scope="col" style="background:#e5e7eb;color:#1f2937">Effect on winning in 2024</th><th scope="col" style="background:#e5e7eb;color:#1f2937">Standard error</th></tr>
+<tr><td style="background:#fff;color:#1f2937">5</td><td style="background:#fff;color:#1f2937">176</td><td style="background:#fff;color:#1f2937">-0.03</td><td style="background:#fff;color:#1f2937">0.17</td></tr>
+<tr><td style="background:#fff;color:#1f2937">10</td><td style="background:#fff;color:#1f2937">336</td><td style="background:#fff;color:#1f2937">-0.07</td><td style="background:#fff;color:#1f2937">0.13</td></tr>
+<tr><td style="background:#fff;color:#1f2937">15</td><td style="background:#fff;color:#1f2937">486</td><td style="background:#fff;color:#1f2937">-0.03</td><td style="background:#fff;color:#1f2937">0.11</td></tr>
+<tr><td style="background:#fff;color:#1f2937">20</td><td style="background:#fff;color:#1f2937">595</td><td style="background:#fff;color:#1f2937">-0.08</td><td style="background:#fff;color:#1f2937">0.10</td></tr>
+</table></div>
+<p><strong>Reading:</strong> no window shows an advantage from holding the seat. The intervals are wide. With a window chosen by rdrobust, the 95% interval runs from -0.22 to 0.18, so a gain or a loss of moderate size cannot be ruled out.</p>
+<p><strong>Key assumption:</strong> parties cannot place themselves just above zero. Vote counts make that hard to do.</p>
+<p><em>Computed from Election Commission of India results, in <a href="/data/practice/lok-sabha-2019-2024.csv" download>lok-sabha-2019-2024.csv</a>. The econometrics problem sets work through it with code.</em></p>
             </div>
             
             <h3>RDD validity checks</h3>
@@ -1029,7 +1034,7 @@ body { padding-top: 56px; }
                 
                 <p><strong>Panel Data Model:</strong></p>
                 <div class="equation-block">
-                    Y_{it} = α + βX_{it} + μ_i + λ_t + ε_{it}
+                    Yᵢₜ = α + βXᵢₜ + μᵢ + λₜ + εᵢₜ
                 </div>
                 
                 <p><strong>Where:</strong></p>
@@ -1216,7 +1221,7 @@ body { padding-top: 56px; }
         <div class="print-note">
             <p><em>This handout is part of the ImpactMojo 101 Knowledge Series</em><br>
             <strong>Licensed under CC BY-NC-ND 4.0</strong> • Free to use with attribution • www.impactmojo.in</p>
-            <p>For implementation code, diagnostic tests, and advanced method tutorials, visit the ImpactMojo platform.</p>
+            
         </div>
     </div>
 

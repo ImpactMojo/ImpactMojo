@@ -552,18 +552,23 @@ body { padding-top: 56px; }
             <div class="time-indicator">20 minutes</div>
             
             <div class="causal-story">
-                <h4><svg class="hi-emoji" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V8l9-5 9 5v13"/><path d="M3 21h18M9 12h6v9H9zM9 8h6"/></svg> The school infrastructure puzzle</h4>
-                <p><strong>Simple Analysis:</strong> "Districts with better school infrastructure have 23% higher learning outcomes. Therefore, building better schools improves education."</p>
-                
-                <p><strong>The Problem:</strong> This ignores that districts with better infrastructure are also typically:</p>
-                <ul>
-                    <li>Wealthier (higher tax base for education spending)</li>
-                    <li>More urban (easier teacher recruitment, family support)</li>
-                    <li>Better governed (effective implementation of all programs)</li>
-                    <li>Different student populations (socioeconomic backgrounds)</li>
-                </ul>
-                
-                <p><strong>The Question:</strong> How much of the 23% difference is actually due to infrastructure vs. these other factors?</p>
+                <h4><svg class="hi-emoji" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V8l9-5 9 5v13"/><path d="M3 21h18M9 12h6v9H9zM9 8h6"/></svg> The internet puzzle</h4>
+                <p><strong>Simple analysis:</strong> in Indian districts where more women have used the internet, fewer children are stunted. In the upper half of districts 25.7% of children are stunted, and in the lower half 30.2%. "So get women online and children will grow."</p>
+<p><strong>The problem:</strong> districts where more women use the internet also differ in other ways:</p>
+<ul>
+<li>More women have finished ten years of school</li>
+<li>Fewer women are underweight</li>
+<li>More young women use hygienic menstrual protection, a sign of household means</li>
+</ul>
+<p><strong>What happens when we control for them</strong></p>
+<div class="im-tscroll" role="region" aria-label="Table, scrolls sideways" tabindex="0"><table>
+<tr><th scope="col">Model</th><th scope="col">Change in stunting for 10 points more internet use</th><th scope="col">p-value</th></tr>
+<tr><td>Internet use alone</td><td>-2.2 points</td><td>&lt; 0.001</td></tr>
+<tr><td>Adding women’s schooling</td><td>-0.4 points</td><td>0.08</td></tr>
+<tr><td>Adding women’s thinness and menstrual hygiene too</td><td>-0.2 points</td><td>0.35</td></tr>
+</table></div>
+<p><strong>The lesson:</strong> nearly all of the gap goes with schooling and living conditions. Little is left for the internet to explain.</p>
+<p><em>Computed from NFHS-6 (2023-24) fact sheets for 715 districts: <a href="/data/practice/nfhs6-districts.csv" download>nfhs6-districts.csv</a></em></p>
             </div>
             
             <h3>Bivariate vs. multivariate thinking</h3>
@@ -576,7 +581,7 @@ body { padding-top: 56px; }
                         <li><strong>Method:</strong> Correlation, cross-tabs, t-tests</li>
                         <li><strong>Answer:</strong> "Yes, they're associated"</li>
                         <li><strong>Limitation:</strong> Can't rule out other explanations</li>
-                        <li><strong>Example:</strong> "Education and income are correlated (r=0.65)"</li>
+                        <li><strong>Example:</strong> "Across districts, women’s schooling and stunting are correlated (r = -0.59)"</li>
                     </ul>
                 </div>
                 
@@ -587,7 +592,7 @@ body { padding-top: 56px; }
                         <li><strong>Method:</strong> Multiple regression, ANCOVA</li>
                         <li><strong>Answer:</strong> "X predicts Y, even after accounting for other factors"</li>
                         <li><strong>Strength:</strong> Tests specific causal hypotheses</li>
-                        <li><strong>Example:</strong> "One year of education increases income by 8%, controlling for family background, location, and experience"</li>
+                        <li><strong>Example:</strong> "One more year of education goes with wages 5.7% higher, holding age, gender, location, social group and sector constant" (regular workers, India, 2018-19)</li>
                     </ul>
                 </div>
             </div>
@@ -595,18 +600,18 @@ body { padding-top: 56px; }
             <h3>The confounding problem in development data</h3>
             
             <div class="confounding-example">
-                <h5><svg class="hi-emoji" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="20" x2="6" y2="14"/><line x1="12" y1="20" x2="12" y2="6"/><line x1="18" y1="20" x2="18" y2="10"/></svg> Case study: Microfinance and women's empowerment</h5>
-                <p><strong>Observed Association:</strong> Women with microfinance loans score 40% higher on empowerment indices.</p>
-                
-                <p><strong>Possible Confounders:</strong></p>
-                <ul>
-                    <li><strong>Selection bias:</strong> More motivated/empowered women seek loans</li>
-                    <li><strong>Location effects:</strong> Programs target progressive communities</li>
-                    <li><strong>NGO presence:</strong> Areas with loans also have other women's programs</li>
-                    <li><strong>Economic environment:</strong> Better market opportunities in program areas</li>
-                </ul>
-                
-                <p><strong>Multivariate Approach:</strong> Control for baseline empowerment, location characteristics, other programs, and economic conditions to isolate the effect of microfinance specifically.</p>
+                <h5><svg class="hi-emoji" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="20" x2="6" y2="14"/><line x1="12" y1="20" x2="12" y2="6"/><line x1="18" y1="20" x2="18" y2="10"/></svg> Case study: Microfinance and women’s position at home</h5>
+                <p><strong>The simple comparison:</strong> compare women who borrow from a microfinance lender with women who do not. Any difference in their say at home may come from who borrows.</p>
+<p><strong>Possible confounders:</strong></p>
+<ul>
+<li><strong>Selection:</strong> women with more say at home may be the ones who take loans</li>
+<li><strong>Location:</strong> lenders choose the areas they enter</li>
+<li><strong>Other programmes:</strong> areas with lenders may also have self-help groups</li>
+<li><strong>Local economy:</strong> better markets bring both lenders and jobs</li>
+</ul>
+<p><strong>What a regression can do:</strong> control for the factors that were measured. It cannot control for ambition or for a supportive family if nobody asked.</p>
+<p><strong>What a trial found:</strong> in Hyderabad, a lender called Spandana opened in 52 of 104 neighbourhoods chosen at random. About 6,850 households were surveyed 15 to 18 months later. In the chosen areas 26.7% of households had a microfinance loan, against 18.3% elsewhere. An index of 16 social outcomes, including women’s decision-making, moved by 0.007 of a standard deviation, which is close to nothing.</p>
+<p><em>Source: Banerjee, Duflo, Glennerster and Kinnan, "The Miracle of Microfinance? Evidence from a Randomized Evaluation", American Economic Journal: Applied Economics 7(1), 2015.</em></p>
             </div>
         </div>
         
@@ -711,16 +716,17 @@ Where:
             <div class="interpretation-guide">
                 <p><strong>Research Question:</strong> What is the return to education in Indian labor markets?</p>
                 
-                <p><strong>Model:</strong> log(Monthly Income) = β₀ + β₁(Years of Education) + β₂(Experience) + β₃(Experience²) + β₄(Urban) + β₅(Male) + β₆(Caste) + ε</p>
-                
-                <p><strong>Sample Results:</strong></p>
-                <ul>
-                    <li><strong>β₁ = 0.08:</strong> One additional year of education increases monthly income by 8%, holding experience, location, gender, and caste constant</li>
-                    <li><strong>β₄ = 0.35:</strong> Urban workers earn about 42% more than rural workers (exp(0.35) - 1), holding education and other factors constant</li>
-                    <li><strong>β₅ = 0.42:</strong> Male workers earn about 52% more than female workers (exp(0.42) - 1), holding education and other factors constant</li>
-                </ul>
-                
-                <p><strong>Key Insight:</strong> The "8% return to education" controls for gender, location, experience, and caste - it nets out these observed differences, but unobserved factors such as ability can still bias it.</p>
+                <p><strong>Model:</strong> log(monthly wage) = β₀ + β₁(years of education) + β₂(rural) + β₃(female) + β₄(public sector) + age, marital status, religion, social group, household size and type + ε</p>
+<p><strong>Results for 38,996 regular wage workers, PLFS 2018-19:</strong></p>
+<ul>
+<li><strong>β₁ = 0.055:</strong> one more year of education goes with a wage about 5.7% higher</li>
+<li><strong>β₂ = -0.190:</strong> rural workers earn about 17% less than urban workers: exp(-0.190) - 1</li>
+<li><strong>β₃ = -0.285:</strong> never-married women earn about 25% less than never-married men: exp(-0.285) - 1. The gap is wider for married women.</li>
+<li><strong>β₄ = 0.410:</strong> public sector workers earn about 51% more than private sector workers: exp(0.410) - 1</li>
+</ul>
+<p><strong>The average hides the shape.</strong> The same paper finds that each year of primary school goes with 3.4% more, each year of secondary school with 4.5% more, and each year of a degree or diploma with 9.8% more.</p>
+<p><strong>What remains:</strong> the model holds gender, place, age and social group constant. It does not hold ability or family connections constant, because the survey does not measure them.</p>
+<p><em>Source: <a href="https://docs.iza.org/dp15002.pdf" rel="noopener noreferrer" target="_blank">Chen, Kanjilal-Bhaduri and Pastore, IZA Discussion Paper 15002 (January 2022), Table 2</a>.</em></p>
             </div>
             
             <h3>Common multivariate methods overview</h3>
@@ -730,28 +736,28 @@ Where:
                     <h5><svg class="hi-emoji" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="20" x2="6" y2="14"/><line x1="12" y1="20" x2="12" y2="6"/><line x1="18" y1="20" x2="18" y2="10"/></svg> Linear regression</h5>
                     <p><strong>Use when:</strong> Continuous outcome (income, test scores, BMI)</p>
                     <p><strong>Interprets as:</strong> Unit change in Y per unit change in X</p>
-                    <p><strong>Example:</strong> "Each year of mother's education increases child height by 0.8 cm"</p>
+                    <p><strong>Example:</strong> "Districts with 10 points more women schooled to Class 10 have about 4.7 points less child marriage"</p>
                 </div>
                 
                 <div class="method-card">
                     <h5><svg class="hi-emoji" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="20" x2="6" y2="14"/><line x1="12" y1="20" x2="12" y2="6"/><line x1="18" y1="20" x2="18" y2="10"/></svg> Logistic regression</h5>
                     <p><strong>Use when:</strong> Binary outcome (employed/unemployed, program participation)</p>
                     <p><strong>Interprets as:</strong> Odds ratios or predicted probabilities</p>
-                    <p><strong>Example:</strong> "Each year of education increases odds of formal employment by 1.15x"</p>
+                    <p><strong>Example:</strong> "The odds of stunting are 2.9 times as high for children of mothers with no schooling as for children of mothers with higher education" (NFHS-5: 46.3% against 23.0%)</p>
                 </div>
                 
                 <div class="method-card">
                     <h5><svg class="hi-emoji" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="20" x2="6" y2="14"/><line x1="12" y1="20" x2="12" y2="6"/><line x1="18" y1="20" x2="18" y2="10"/></svg> Analysis of covariance (ANCOVA)</h5>
                     <p><strong>Use when:</strong> Comparing group means while controlling for other variables</p>
                     <p><strong>Interprets as:</strong> Adjusted group differences</p>
-                    <p><strong>Example:</strong> "Treatment group scores 12 points higher, adjusting for baseline scores"</p>
+                    <p><strong>Example:</strong> "Child marriage is 15.0 points higher in eastern than in southern districts, and 4.3 points higher once women’s schooling is held constant"</p>
                 </div>
                 
                 <div class="method-card">
                     <h5><svg class="hi-emoji" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="20" x2="6" y2="14"/><line x1="12" y1="20" x2="12" y2="6"/><line x1="18" y1="20" x2="18" y2="10"/></svg> Fixed effects models</h5>
                     <p><strong>Use when:</strong> Panel data with unobserved individual characteristics</p>
                     <p><strong>Interprets as:</strong> Within-individual changes over time</p>
-                    <p><strong>Example:</strong> "Job training increases individual wages by 15% compared to their pre-training levels"</p>
+                    <p><strong>Example:</strong> "Where women’s schooling rose by 10 points between 2019-21 and 2023-24, child marriage fell by about 4.4 points in the same district"</p>
                 </div>
             </div>
         </div>
@@ -833,9 +839,9 @@ Where:
             
             <p><strong>Next Steps in ImpactMojo:</strong></p>
             <ul>
-                <li><strong>Multivariate Analysis 102:</strong> Advanced methods, interactions, and diagnostics</li>
+                
                 <li><strong>Econometrics 101:</strong> Instrumental variables, difference-in-differences, RDD</li>
-                <li><strong>Policy Evaluation 101:</strong> Impact evaluation design and methods</li>
+                <li><strong>Impact Evaluation 101:</strong> Evaluation design and methods</li>
                 <li><strong>Data Feminism 101:</strong> Critical approaches to causal inference and power</li>
             </ul>
         </div>

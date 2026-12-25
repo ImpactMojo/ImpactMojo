@@ -585,867 +585,535 @@ body { padding-top: 56px; }
 
     <div class="container">
         <div class="header">
-            <h1>Econometrics problem sets</h1>
-            <div class="subtitle">Applied causal inference with Indian development data</div>
-        </div>
-        
-        <div class="data-description">
-            <h4><svg class="hi-emoji" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="20" x2="6" y2="14"/><line x1="12" y1="20" x2="12" y2="6"/><line x1="18" y1="20" x2="18" y2="10"/></svg> About these problem sets</h4>
-            <p><strong>The variables, sample sizes and expected results below are invented for practice. They are not estimates from IHDS, MGNREGA or any other real data, and the .dta files named in the code are not supplied.</strong> Each problem set builds skills progressively, from basic regression to advanced causal inference methods.</p>
-            
-            <p><strong>Datasets Referenced:</strong></p>
-            <ul>
-                <li><strong>IHDS (India Human Development Survey):</strong> Household panel data</li>
-                <li><strong>NSS (National Sample Survey):</strong> Employment and consumption data</li>
-                <li><strong>MGNREGA MIS:</strong> Rural employment guarantee data</li>
-                <li><strong>ASER:</strong> Learning outcomes and school quality</li>
-                <li><strong>NFHS:</strong> Health and demographic outcomes</li>
-            </ul>
-            
-            <p><strong>Software:</strong> Code provided for both Stata and R.</p>
-        </div>
-        
-        <div class="problem-set">
-            <h2 class="problem-header">Problem set 1: Basic regression & OLS</h2>
-            <div class="problem-content">
-                <div class="difficulty-indicator beginner">BEGINNER</div>
-                
-                <div class="context-box">
-                    <h4><svg class="hi-emoji" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10L12 5 2 10l10 5 10-5v6"/><path d="M6 12v5c2 2 5 3 6 3s4-1 6-3v-5"/></svg> Policy context: Education and earnings in rural India</h4>
-                    <p>You're analyzing the relationship between education and income using IHDS household data. The government wants to understand returns to education to justify increased education spending.</p>
-                    
-                    <p><strong>Research Question:</strong> What is the return to an additional year of schooling in rural India?</p>
-                </div>
-                
-                <div class="data-description">
-                    <h4>Dataset description (n = 8,432 rural adults)</h4>
-                    <div class="im-tscroll" role="region" aria-label="Table, scrolls sideways" tabindex="0"><table class="data-table">
-                        <thead>
-                            <tr>
-                                <th>Variable</th>
-                                <th>Description</th>
-                                <th>Mean</th>
-                                <th>Std Dev</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td><strong>log_income</strong></td>
-                                <td>Log monthly income (Rs.)</td>
-                                <td>8.24</td>
-                                <td>0.67</td>
-                            </tr>
-                            <tr>
-                                <td><strong>education</strong></td>
-                                <td>Years of schooling completed</td>
-                                <td>4.8</td>
-                                <td>4.2</td>
-                            </tr>
-                            <tr>
-                                <td><strong>age</strong></td>
-                                <td>Age in years</td>
-                                <td>38.2</td>
-                                <td>12.1</td>
-                            </tr>
-                            <tr>
-                                <td><strong>female</strong></td>
-                                <td>1 if female, 0 if male</td>
-                                <td>0.41</td>
-                                <td>0.49</td>
-                            </tr>
-                            <tr>
-                                <td><strong>sc_st</strong></td>
-                                <td>1 if SC/ST household</td>
-                                <td>0.28</td>
-                                <td>0.45</td>
-                            </tr>
-                        </tbody>
-                    </table></div>
-                </div>
-                
-                <div class="question-block">
-                    <h4>Part A: Simple regression (20 minutes)</h4>
-                    
-                    <div class="steps-grid">
-                        <div class="step-card">
-                            <h5>Step 1: Basic model</h5>
-                            <p>Estimate: <span class="formula-inline">log_income = β₀ + β₁education + ε</span></p>
-                            <p>Interpret β₁ coefficient and significance.</p>
-                        </div>
-                        
-                        <div class="step-card">
-                            <h5>Step 2: Add controls</h5>
-                            <p>Add age, age², female, sc_st to the regression.</p>
-                            <p>How does the education coefficient change?</p>
-                        </div>
-                        
-                        <div class="step-card">
-                            <h5>Step 3: Goodness of fit</h5>
-                            <p>Compare R² between models.</p>
-                            <p>What percentage of income variation is explained?</p>
-                        </div>
-                        
-                        <div class="step-card">
-                            <h5>Step 4: Hypothesis testing</h5>
-                            <p>Test: H₀: β₁ = 0.08 vs H₁: β₁ ≠ 0.08</p>
-                            <p>Use t-test with α = 0.05</p>
-                        </div>
-                    </div>
-                    
-                    <div class="code-example" tabindex="0" role="region" aria-label="Code example, scrolls sideways">
-                        <h5>Stata Code</h5>
-* Load data
-use "ihds_education.dta", clear
+<h1>Econometrics problem sets</h1>
+<div class="subtitle">Causal inference with Indian development data</div>
+</div>
 
-* Basic regression
-reg log_income education
-estimates store model1
+<div class="data-description">
+<h4>About these problem sets</h4>
+<p>Three of the five sets come with data you can download and results you can reproduce. The other two work from the published estimates of two well-known Indian studies.</p>
+<ul>
+<li><strong>Sets 1 and 5:</strong> <a href="/data/practice/nfhs6-districts.csv">715 districts from NFHS-6 (2023-24)</a>, with five indicators from NFHS-5 (2019-21) beside them. Source: district fact sheets, International Institute for Population Sciences.</li>
+<li><strong>Set 2:</strong> Asher and Novosad, "Rural roads and local economic development", <em>American Economic Review</em>, 2020, 110(3).</li>
+<li><strong>Set 3:</strong> Imbert and Papp, "Labor market effects of social programs", <em>American Economic Journal: Applied Economics</em>, 2015, 7(2).</li>
+<li><strong>Set 4:</strong> <a href="/data/practice/lok-sabha-2019-2024.csv">491 Lok Sabha seats, 2019 and 2024</a>, from Election Commission of India results.</li>
+</ul>
+<p>Code is given in Stata and R. Your standard errors may differ from ours in the third decimal place, because packages correct for small samples in different ways.</p>
+</div>
 
-* Full model
-reg log_income education age c.age#c.age female sc_st
-estimates store model2
+<div class="problem-set">
+<h2 class="problem-header">Problem set 1: Ordinary least squares</h2>
+<div class="problem-content">
+<div class="difficulty-indicator beginner">BEGINNER</div>
+<div class="context-box">
+<h4>Schooling and child marriage across districts</h4>
+<p>In the average Indian district, 18% of women aged 20 to 24 were married before they turned 18. The share runs from zero to 57%. You want to know how far it goes together with women's schooling.</p>
+<p><strong>Question:</strong> How much lower is child marriage in districts where more women have ten years of schooling?</p>
+</div>
+<div class="data-description">
+<h4>The data (715 districts, NFHS-6)</h4>
+<div class="im-tscroll" role="region" aria-label="Table, scrolls sideways" tabindex="0"><table class="data-table">
+<thead><tr><th scope="col">Variable</th><th scope="col">Description</th><th scope="col">Mean</th><th scope="col">Std dev</th></tr></thead>
+<tbody>
+<tr><td><strong>child_marriage</strong></td><td>Women aged 20 to 24 married before 18 (%)</td><td>17.7</td><td>10.9</td></tr>
+<tr><td><strong>schooling10_women</strong></td><td>Women aged 15 to 49 with 10 or more years of schooling (%)</td><td>46.1</td><td>14.6</td></tr>
+<tr><td><strong>internet_women</strong></td><td>Women aged 15 to 49 who have ever used the internet (%)</td><td>63.5</td><td>13.6</td></tr>
+<tr><td><strong>electricity</strong></td><td>People in homes with electricity (%)</td><td>98.2</td><td>2.7</td></tr>
+</tbody></table></div>
+</div>
+<div class="question-block">
+<h4>Part A: From one variable to several</h4>
+<div class="steps-grid">
+<div class="step-card">
+<h5>Step 1: One regressor</h5>
+<p>Regress child_marriage on schooling10_women.</p><p>Interpret the slope in percentage points.</p>
+</div>
+<div class="step-card">
+<h5>Step 2: Add controls</h5>
+<p>Add internet_women and electricity.</p><p>What happens to the schooling coefficient, and why?</p>
+</div>
+<div class="step-card">
+<h5>Step 3: Standard errors</h5>
+<p>Cluster by state. By how much does the standard error grow?</p><p>Why are districts of one state not independent?</p>
+</div>
+<div class="step-card">
+<h5>Step 4: Compare within states</h5>
+<p>Add a dummy for each state.</p><p>What comparison does the coefficient now rest on?</p>
+</div>
+</div>
+<div class="code-example" tabindex="0" role="region" aria-label="Code example, scrolls sideways">
+<h5>Stata code</h5>
+import delimited "nfhs6-districts.csv", clear
 
-* Compare models
-estimates table model1 model2, b se stats(N r2)
+* One regressor
+reg child_marriage schooling10_women
 
-* Test hypothesis
-test education = 0.08
-                    </div>
-                    
-                    <div class="code-example" tabindex="0" role="region" aria-label="Code example, scrolls sideways">
-                        <h5>R Code</h5>
-# Load data
-library(tidyverse)
-library(broom)
-data <- read_csv("ihds_education.csv")
+* Controls
+reg child_marriage schooling10_women internet_women electricity
+estat hettest
 
-# Basic regression
-model1 <- lm(log_income ~ education, data = data)
-summary(model1)
+* Standard errors clustered by state
+encode state, gen(st)
+reg child_marriage schooling10_women internet_women electricity, vce(cluster st)
 
-# Full model
-model2 <- lm(log_income ~ education + age + I(age^2) + female + sc_st, 
-             data = data)
-summary(model2)
+* State fixed effects
+reg child_marriage schooling10_women internet_women electricity i.st, vce(cluster st)
+</div>
+<div class="code-example" tabindex="0" role="region" aria-label="Code example, scrolls sideways">
+<h5>R code</h5>
+library(fixest)
+d &lt;- read.csv("nfhs6-districts.csv")
 
-# Compare models
-library(stargazer)
-stargazer(model1, model2, type = "text")
+m1 &lt;- feols(child_marriage ~ schooling10_women, data = d)
+m2 &lt;- feols(child_marriage ~ schooling10_women + internet_women + electricity,
+            data = d)
+m3 &lt;- feols(child_marriage ~ schooling10_women + internet_women + electricity,
+            data = d, cluster = ~state)
+m4 &lt;- feols(child_marriage ~ schooling10_women + internet_women + electricity |
+            state, data = d, cluster = ~state)
+etable(m1, m2, m3, m4)
+</div>
+</div>
+<div class="expected-output">
+<h5>Results to check against</h5>
+<div class="im-tscroll" role="region" aria-label="Table, scrolls sideways" tabindex="0"><table class="data-table">
+<thead><tr><th scope="col">Model</th><th scope="col">Schooling coefficient</th><th scope="col">Std error</th><th scope="col">R²</th></tr></thead>
+<tbody>
+<tr><td>One regressor</td><td>-0.467</td><td>0.022</td><td>0.39</td></tr>
+<tr><td>Controls</td><td>-0.421</td><td>0.027</td><td>0.41</td></tr>
+<tr><td>Controls, clustered by state</td><td>-0.421</td><td>0.075</td><td>0.41</td></tr>
+<tr><td>Controls and state dummies, clustered</td><td>-0.449</td><td>0.066</td><td>0.68</td></tr>
+</tbody></table></div>
+</div>
+<div class="interpretation-guide">
+<h5>Interpretation</h5>
+<p>Take two districts ten percentage points apart in women's schooling. On average, child marriage is 4 to 5 points lower in the one with more schooling. Clustering does not move the estimate, and it nearly trebles the standard error. Within a state the association is about as strong as it is across the country.</p>
+<p><strong>This is an association.</strong> Marriage ends schooling for many girls, so the arrow also runs from child marriage to schooling. Poverty, custom and distance to school affect both.</p>
+</div>
+<div class="warning-box">
+<h5>Check the omitted variable formula yourself</h5>
+<ul>
+<li>The slope on schooling is -0.467 alone and -0.404 when internet_women is the only control.</li>
+<li>The gap equals the internet coefficient (-0.126) times the slope of internet_women on schooling (0.502).</li>
+<li>-0.404 + (-0.126 × 0.502) = -0.467. The formula is exact in the sample, whatever the truth about cause.</li>
+</ul>
+</div>
+</div>
+</div>
 
-# Test hypothesis
-library(car)
-linearHypothesis(model2, "education = 0.08")
-                    </div>
-                </div>
-                
-                <div class="expected-output">
-                    <h5>Expected results</h5>
-                    <ul>
-                        <li><strong>Simple regression:</strong> β₁ ≈ 0.093 (9.3% return per year)</li>
-                        <li><strong>Full model:</strong> β₁ ≈ 0.076 (7.6% return per year)</li>
-                        <li><strong>R² increase:</strong> From 0.18 to 0.35</li>
-                        <li><strong>Hypothesis test:</strong> Fail to reject H₀ (p > 0.05)</li>
-                    </ul>
-                </div>
-                
-                <div class="interpretation-guide">
-                    <h5>Economic interpretation</h5>
-                    <p><strong>Policy Implications:</strong> Each additional year of education increases income by approximately 7.6%. For a person moving from 8 to 12 years of education (primary to secondary), income would increase by about 36%: exp(4 × 0.076) - 1.</p>
-                    
-                    <p><strong>Caution:</strong> This is correlation, not causation. Education might be correlated with ability, family background, or motivation.</p>
-                </div>
-            </div>
-        </div>
-        
-        <div class="problem-set">
-            <h2 class="problem-header">Problem set 2: Instrumental variables</h2>
-            <div class="problem-content">
-                <div class="difficulty-indicator intermediate">INTERMEDIATE</div>
-                
-                <div class="context-box">
-                    <h4><svg class="hi-emoji" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V8l9-5 9 5v13"/><path d="M3 21h18M9 12h6v9H9zM9 8h6"/></svg> Policy context: School distance and education outcomes</h4>
-                    <p>You suspect the education-income relationship suffers from ability bias. Students with higher unobserved ability both stay in school longer AND earn more. You'll use distance to nearest secondary school as an instrumental variable.</p>
-                    
-                    <p><strong>Research Question:</strong> What is the causal effect of education on income?</p>
-                </div>
-                
-                <div class="data-description">
-                    <h4>Additional variables</h4>
-                    <div class="im-tscroll" role="region" aria-label="Table, scrolls sideways" tabindex="0"><table class="data-table">
-                        <thead>
-                            <tr>
-                                <th>Variable</th>
-                                <th>Description</th>
-                                <th>Mean</th>
-                                <th>Std Dev</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td><strong>distance_school</strong></td>
-                                <td>Distance to nearest secondary school (km)</td>
-                                <td>3.2</td>
-                                <td>2.8</td>
-                            </tr>
-                            <tr>
-                                <td><strong>district_literacy</strong></td>
-                                <td>District literacy rate (%)</td>
-                                <td>67.3</td>
-                                <td>12.4</td>
-                            </tr>
-                        </tbody>
-                    </table></div>
-                </div>
-                
-                <div class="question-block">
-                    <h4>Part A: IV estimation (30 minutes)</h4>
-                    
-                    <div class="steps-grid">
-                        <div class="step-card">
-                            <h5>Step 1: First stage</h5>
-                            <p>Regress education on distance_school and controls.</p>
-                            <p>Check instrument relevance (F-stat > 10).</p>
-                        </div>
-                        
-                        <div class="step-card">
-                            <h5>Step 2: Reduced form</h5>
-                            <p>Regress log_income on distance_school and controls.</p>
-                            <p>This shows total effect of instrument.</p>
-                        </div>
-                        
-                        <div class="step-card">
-                            <h5>Step 3: 2SLS estimation</h5>
-                            <p>Estimate IV model using two-stage least squares.</p>
-                            <p>Compare with OLS results.</p>
-                        </div>
-                        
-                        <div class="step-card">
-                            <h5>Step 4: Validity tests</h5>
-                            <p>Test for weak instruments and endogeneity.</p>
-                            <p>Discuss exclusion restriction.</p>
-                        </div>
-                    </div>
-                    
-                    <div class="code-example" tabindex="0" role="region" aria-label="Code example, scrolls sideways">
-                        <h5>Stata Code</h5>
-* First stage regression
-reg education distance_school age c.age#c.age female sc_st district_literacy
-test distance_school
+<div class="problem-set">
+<h2 class="problem-header">Problem set 2: Instrumental variables</h2>
+<div class="problem-content">
+<div class="difficulty-indicator intermediate">INTERMEDIATE</div>
+<div class="context-box">
+<h4>Do rural roads change village economies?</h4>
+<p>India's rural roads programme, the Pradhan Mantri Gram Sadak Yojana, set priorities by population. Villages above a threshold of 500 or 1,000 people became eligible before smaller ones. Asher and Novosad compare villages just above and just below the threshold. Crossing it is the instrument for getting a road.</p>
+<p><strong>Question:</strong> What does a new road do to work, farming and consumption in a village?</p>
+</div>
+<div class="data-description">
+<h4>Published estimates (11,432 villages)</h4>
+<div class="im-tscroll" role="region" aria-label="Table, scrolls sideways" tabindex="0"><table class="data-table">
+<thead><tr><th scope="col">Quantity</th><th scope="col">Estimate</th><th scope="col">Std error</th></tr></thead>
+<tbody>
+<tr><td>First stage: effect of crossing the threshold on having a new road</td><td>0.224</td><td>0.019</td></tr>
+<tr><td>Effect of a new road on the share of workers in agriculture</td><td>-0.092</td><td>0.043</td></tr>
+<tr><td>Effect of a new road on the index of transport services</td><td>0.410</td><td>0.187</td></tr>
+<tr><td>Effect of a new road on log consumption per person</td><td>0.022</td><td>0.038</td></tr>
+</tbody></table></div>
+<p>In villages just below the threshold, 47.6% of workers were in agriculture.</p>
+</div>
+<div class="question-block">
+<h4>Part A: Working with the estimates</h4>
+<div class="steps-grid">
+<div class="step-card">
+<h5>Step 1: First stage</h5>
+<p>Compute F as (estimate / standard error)².</p><p>The paper reports 132.8, from unrounded numbers. Is the instrument weak?</p>
+</div>
+<div class="step-card">
+<h5>Step 2: Reduced form</h5>
+<p>The IV estimate is the reduced form divided by the first stage.</p><p>What reduced form for agriculture do 0.224 and -0.092 imply?</p>
+</div>
+<div class="step-card">
+<h5>Step 3: Significance</h5>
+<p>Compute a 95% confidence interval for each of the three outcomes.</p><p>Which of them exclude zero?</p>
+</div>
+<div class="step-card">
+<h5>Step 4: Exclusion</h5>
+<p>For the estimate to be the effect of roads, crossing the threshold must affect villages only through roads.</p><p>Name one thing that would break this.</p>
+</div>
+</div>
+<div class="code-example" tabindex="0" role="region" aria-label="Code example, scrolls sideways">
+<h5>Stata code for a fuzzy design on your own data</h5>
+* y: outcome   road: 1 if the village got a road
+* pop: population minus the threshold   above: 1 if pop &gt;= 0
+gen pop_above = pop * above
+keep if abs(pop) &lt;= 84
+
+* First stage, reduced form, and 2SLS
+reg road above pop pop_above, vce(robust)
+test above
+reg y above pop pop_above, vce(robust)
+ivregress 2sls y pop pop_above (road = above), vce(robust)
 estat firststage
+</div>
+<div class="code-example" tabindex="0" role="region" aria-label="Code example, scrolls sideways">
+<h5>R code for a fuzzy design on your own data</h5>
+library(fixest)
+d &lt;- subset(d, abs(pop) &lt;= 84)
 
-* Reduced form
-reg log_income distance_school age c.age#c.age female sc_st district_literacy
+first   &lt;- feols(road ~ above + pop + pop:above, data = d, vcov = "hetero")
+reduced &lt;- feols(y ~ above + pop + pop:above, data = d, vcov = "hetero")
+iv      &lt;- feols(y ~ pop + pop:above | road ~ above, data = d, vcov = "hetero")
+etable(first, reduced, iv)
+fitstat(iv, "ivf")
+</div>
+</div>
+<div class="expected-output">
+<h5>Results to check against</h5>
+<ul>
+<li><strong>First stage F:</strong> about 139 from the rounded figures. The instrument is strong.</li>
+<li><strong>Reduced form:</strong> 0.224 × -0.092 = -0.021, or 2 percentage points.</li>
+<li><strong>95% intervals:</strong> agriculture -0.176 to -0.008; transport 0.04 to 0.78; log consumption -0.05 to 0.10. The first two exclude zero and the third does not.</li>
+</ul>
+</div>
+<div class="interpretation-guide">
+<h5>Interpretation</h5>
+<p>A road moved about 9 in every 100 workers out of agriculture, from a base of 48. It improved transport. There is no sign of a rise in consumption, and the interval rules out a gain much above 10%.</p>
+<p><strong>Whose effect is it?</strong> The estimate is for villages near the threshold that got a road because they crossed it. It says little about a town, or about a hamlet of 100 people.</p>
+</div>
+<div class="warning-box">
+<h5>What would break the exclusion restriction</h5>
+<ul>
+<li>Another programme that uses the same population threshold</li>
+<li>Village leaders who inflate the population count to qualify</li>
+<li>A village just above the line getting other public works along with the road</li>
+</ul>
+</div>
+</div>
+</div>
 
-* IV estimation
-ivregress 2sls log_income (education = distance_school) ///
-    age c.age#c.age female sc_st district_literacy, first
+<div class="problem-set">
+<h2 class="problem-header">Problem set 3: Difference-in-differences</h2>
+<div class="problem-content">
+<div class="difficulty-indicator intermediate">INTERMEDIATE</div>
+<div class="context-box">
+<h4>What a public works programme did to rural wages</h4>
+<p>The National Rural Employment Guarantee Act reached 200 districts in February 2006, 130 more in April 2007 and the rest in April 2008. Imbert and Papp compare the change in 288 early districts with the change in 209 late ones, between July 2004 to June 2005 and July 2007 to June 2008. The Act was repealed from 1 July 2026 and replaced by the Viksit Bharat G RAM G Act, 2025.</p>
+<p><strong>Question:</strong> Did public employment raise the wage of casual workers in private jobs?</p>
+</div>
+<div class="data-description">
+<h4>Published estimates, dry season (356,636 adults)</h4>
+<div class="im-tscroll" role="region" aria-label="Table, scrolls sideways" tabindex="0"><table class="data-table">
+<thead><tr><th scope="col">Outcome</th><th scope="col">Early districts, after the programme</th><th scope="col">Std error</th></tr></thead>
+<tbody>
+<tr><td>Time spent on public works (percentage points)</td><td>1.17</td><td>0.298</td></tr>
+<tr><td>Time spent on private work (percentage points)</td><td>-1.306</td><td>0.759</td></tr>
+<tr><td>Log daily casual wage</td><td>0.0473</td><td>0.0213</td></tr>
+<tr><td>Time on public works, seven states that ran the scheme well</td><td>3.1</td><td>0.682</td></tr>
+<tr><td>Log casual wage, the same states</td><td>0.0898</td><td>0.0258</td></tr>
+</tbody></table></div>
+</div>
+<div class="question-block">
+<h4>Part A: Reading a difference-in-differences</h4>
+<div class="steps-grid">
+<div class="step-card">
+<h5>Step 1: The design</h5>
+<p>Write the four averages that enter the estimate and combine them.</p><p>Which assumption lets us read the result as an effect?</p>
+</div>
+<div class="step-card">
+<h5>Step 2: Uncertainty</h5>
+<p>Compute 95% intervals for the first three rows.</p><p>What can you say about private work?</p>
+</div>
+<div class="step-card">
+<h5>Step 3: Size</h5>
+<p>Convert 0.0473 and 0.0898 log points into percentages.</p><p>Who gains and who pays when casual wages rise?</p>
+</div>
+<div class="step-card">
+<h5>Step 4: Timing</h5>
+<p>Late districts got the programme in April 2008, three months before the second survey round ended.</p><p>In which direction does this push the estimate?</p>
+</div>
+</div>
+<div class="code-example" tabindex="0" role="region" aria-label="Code example, scrolls sideways">
+<h5>Stata code for a district panel of your own</h5>
+* log_wage by district and year; first_year is the year the scheme arrived
+gen treated = year &gt;= first_year
+reghdfe log_wage treated, absorb(district year) vce(cluster district)
 
-* Weak instrument test
-estat firststage
+* Event study: years since arrival, with the year before as the base
+gen rel = year - first_year
+gen rel_shift = rel + 10
+reghdfe log_wage ib9.rel_shift, absorb(district year) vce(cluster district)
+testparm 7.rel_shift 8.rel_shift
 
-* Endogeneity test
-estat endogenous
-                    </div>
-                    
-                    <div class="code-example" tabindex="0" role="region" aria-label="Code example, scrolls sideways">
-                        <h5>R Code</h5>
-# Load IV package
-library(AER)
-
-# First stage
-first_stage <- lm(education ~ distance_school + age + I(age^2) + 
-                  female + sc_st + district_literacy, data = data)
-summary(first_stage)
-
-# F-test for weak instruments
-first_stage_f <- summary(first_stage)$coefficients["distance_school", "t value"]^2
-print(paste("First stage F-statistic:", round(first_stage_f, 2)))
-
-# Reduced form
-reduced_form <- lm(log_income ~ distance_school + age + I(age^2) + 
-                   female + sc_st + district_literacy, data = data)
-
-# IV estimation
-iv_model <- ivreg(log_income ~ education + age + I(age^2) + female + sc_st + 
-                  district_literacy | distance_school + age + I(age^2) + 
-                  female + sc_st + district_literacy, data = data)
-summary(iv_model)
-
-# Compare OLS vs IV
-ols_model <- lm(log_income ~ education + age + I(age^2) + female + sc_st + 
-                district_literacy, data = data)
-stargazer(ols_model, iv_model, type = "text")
-                    </div>
-                </div>
-                
-                <div class="expected-output">
-                    <h5>Expected results</h5>
-                    <ul>
-                        <li><strong>First stage F-stat:</strong> ≈ 23.4 (instrument is relevant)</li>
-                        <li><strong>OLS coefficient:</strong> 0.076 (7.6% return)</li>
-                        <li><strong>IV coefficient:</strong> 0.124 (12.4% return)</li>
-                        <li><strong>Hausman test:</strong> Reject H₀ (education is endogenous)</li>
-                    </ul>
-                </div>
-                
-                <div class="interpretation-guide">
-                    <h5>Economic interpretation</h5>
-                    <p><strong>LATE Interpretation:</strong> For students induced to get more education by being closer to school, the return is 12.4% per year, higher than OLS suggests.</p>
-                    
-                    <p><strong>Why IV > OLS?</strong> Ability bias alone would make OLS too high. An IV estimate above OLS usually points to measurement error in schooling, which pulls OLS down, or to higher returns for the students whose schooling depends on distance (the LATE).</p>
-                </div>
-                
-                <div class="warning-box">
-                    <h5><svg class="hi-emoji" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2zM12 10v5M12 18h.01"/></svg> Exclusion restriction concerns</h5>
-                    <ul>
-                        <li>School distance might affect income through job market access</li>
-                        <li>Areas with closer schools might have better infrastructure</li>
-                        <li>Distance could proxy for urbanization or development level</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-        
-        <div class="problem-set">
-            <h2 class="problem-header">Problem set 3: Difference-in-differences</h2>
-            <div class="problem-content">
-                <div class="difficulty-indicator intermediate">INTERMEDIATE</div>
-                
-                <div class="context-box">
-                    <h4><svg class="hi-emoji" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="9" width="11" height="6" rx="1"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="18" r="3"/><path d="M13 12h6l3 4M19 9V6"/></svg> Policy context: MGNREGA impact on agricultural wages</h4>
-                    <p>The Mahatma Gandhi National Rural Employment Guarantee Act (MGNREGA, repealed from 1 July 2026 by the Viksit Bharat G RAM G Act, 2025) was rolled out in phases: Phase 1 (200 districts in 2006), Phase 2 (130 districts in 2007), Phase 3 (remaining districts in 2008). You'll evaluate its impact on agricultural wages.</p>
-                    
-                    <p><strong>Research Question:</strong> Did MGNREGA increase agricultural wages in rural areas?</p>
-                </div>
-                
-                <div class="data-description">
-                    <h4>Dataset: District-level panel (2004-2010)</h4>
-                    <div class="im-tscroll" role="region" aria-label="Table, scrolls sideways" tabindex="0"><table class="data-table">
-                        <thead>
-                            <tr>
-                                <th>Variable</th>
-                                <th>Description</th>
-                                <th>Mean</th>
-                                <th>Std Dev</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td><strong>log_wage</strong></td>
-                                <td>Log daily agricultural wage (Rs.)</td>
-                                <td>4.32</td>
-                                <td>0.28</td>
-                            </tr>
-                            <tr>
-                                <td><strong>mgnrega</strong></td>
-                                <td>1 if MGNREGA implemented</td>
-                                <td>0.43</td>
-                                <td>0.49</td>
-                            </tr>
-                            <tr>
-                                <td><strong>phase1</strong></td>
-                                <td>1 if Phase 1 district</td>
-                                <td>0.33</td>
-                                <td>0.47</td>
-                            </tr>
-                            <tr>
-                                <td><strong>rainfall</strong></td>
-                                <td>Annual rainfall (mm)</td>
-                                <td>1123</td>
-                                <td>456</td>
-                            </tr>
-                        </tbody>
-                    </table></div>
-                </div>
-                
-                <div class="question-block">
-                    <h4>Part A: Basic DiD analysis (25 minutes)</h4>
-                    
-                    <div class="steps-grid">
-                        <div class="step-card">
-                            <h5>Step 1: Simple DiD</h5>
-                            <p>Compare Phase 1 vs Phase 3 districts, 2005 vs 2007.</p>
-                            <p>Calculate the 2×2 DiD manually.</p>
-                        </div>
-                        
-                        <div class="step-card">
-                            <h5>Step 2: Regression DiD</h5>
-                            <p>Estimate: <span class="formula-inline">wage = α + βmgnrega + δᵢ + γₜ + ε</span></p>
-                            <p>Include district and year fixed effects.</p>
-                        </div>
-                        
-                        <div class="step-card">
-                            <h5>Step 3: Event study</h5>
-                            <p>Estimate dynamic effects: 2 years before to 2 years after.</p>
-                            <p>Test for pre-trends.</p>
-                        </div>
-                        
-                        <div class="step-card">
-                            <h5>Step 4: Robustness</h5>
-                            <p>Add time-varying controls (rainfall).</p>
-                            <p>Check sensitivity to sample period.</p>
-                        </div>
-                    </div>
-                    
-                    <div class="code-example" tabindex="0" role="region" aria-label="Code example, scrolls sideways">
-                        <h5>Stata Code</h5>
-* Prepare data
-use "mgnrega_wages.dta", clear
-xtset district_code year
-
-* Manual 2x2 DiD (Phase 1 vs Phase 3, 2005 vs 2007)
-preserve
-keep if inlist(first_year_mgnrega, 2006, 2008) & inlist(year, 2005, 2007)
-table phase1 year, statistic(mean log_wage)
-restore
-
-* Basic DiD regression
-reghdfe log_wage mgnrega, absorb(district_code year) cluster(district_code)
-
-* Add controls
-reghdfe log_wage mgnrega rainfall, absorb(district_code year) cluster(district_code)
-
-* Event study
-gen years_since_mgnrega = year - first_year_mgnrega
-gen rel_shift = years_since_mgnrega + 10   // 9 is the year before treatment
-reghdfe log_wage ib9.rel_shift, ///
-    absorb(district_code year) cluster(district_code)
-
-* Test for pre-trends
-test 8.rel_shift = 0
-                    </div>
-                    
-                    <div class="code-example" tabindex="0" role="region" aria-label="Code example, scrolls sideways">
-                        <h5>R Code</h5>
-# Load packages
+* Estimator that allows for staggered arrival
+* ssc install csdid
+csdid log_wage, ivar(district) time(year) gvar(first_year) notyet
+</div>
+<div class="code-example" tabindex="0" role="region" aria-label="Code example, scrolls sideways">
+<h5>R code for a district panel of your own</h5>
 library(fixest)
 library(did)
+d$treated &lt;- as.integer(d$year &gt;= d$first_year)
+twfe &lt;- feols(log_wage ~ treated | district + year, data = d,
+              cluster = ~district)
 
-# Basic DiD
-did_basic <- feols(log_wage ~ mgnrega | district_code + year, 
-                   data = data, cluster = "district_code")
-summary(did_basic)
+d$rel &lt;- d$year - d$first_year
+es &lt;- feols(log_wage ~ i(rel, ref = -1) | district + year, data = d,
+            cluster = ~district)
+iplot(es)
+wald(es, keep = "rel::-")
 
-# Add controls
-did_controls <- feols(log_wage ~ mgnrega + rainfall | district_code + year, 
-                      data = data, cluster = "district_code")
+# Estimator that allows for staggered arrival
+cs &lt;- att_gt(yname = "log_wage", tname = "year", idname = "district",
+             gname = "first_year", control_group = "notyettreated", data = d)
+aggte(cs, type = "dynamic")
+</div>
+</div>
+<div class="expected-output">
+<h5>Results to check against</h5>
+<ul>
+<li><strong>Intervals:</strong> public works 0.59 to 1.75; private work -2.79 to 0.18; log wage 0.006 to 0.089.</li>
+<li><strong>Percentages:</strong> 4.8% across early districts and 9.4% in the seven states.</li>
+<li><strong>Timing:</strong> late districts were partly treated at the end, which pulls the estimate towards zero.</li>
+</ul>
+</div>
+<div class="interpretation-guide">
+<h5>Interpretation</h5>
+<p>The estimate is (early after - early before) - (late after - late before). It is an effect only if wages in the two groups would otherwise have moved in parallel. Public works took up a little more time and private work fell by about as much, though that second change is measured loosely. Casual wages rose by about 5%, and by about 9% where the scheme was run well.</p>
+<p>Workers who sell casual labour gain, including those who never joined the scheme. Farmers and others who hire them pay more.</p>
+</div>
+<div class="warning-box">
+<h5>Before you trust a difference-in-differences</h5>
+<ul>
+<li>In this study casual wages were already rising faster in the early districts before the scheme. The trend disappears once district characteristics are controlled for.</li>
+<li>Early districts were chosen because they were poorer. A gap in levels is no problem; a gap in trends is.</li>
+<li>Compare trends in years before the programme. A flat line is reassuring and does not prove the assumption.</li>
+<li>When districts join in different years and effects grow over time, a two-way fixed effects regression can use already treated districts as controls. Use an estimator built for staggered arrival.</li>
+</ul>
+</div>
+</div>
+</div>
 
-# Event study
-# Create relative time variable
-data <- data %>%
-  group_by(district_code) %>%
-  mutate(first_treat = min(ifelse(mgnrega == 1, year, NA), na.rm = TRUE),
-         rel_time = year - first_treat) %>%
-  ungroup()
+<div class="problem-set">
+<h2 class="problem-header">Problem set 4: Regression discontinuity</h2>
+<div class="problem-content">
+<div class="difficulty-indicator advanced">ADVANCED</div>
+<div class="context-box">
+<h4>Does winning a Lok Sabha seat help a party win it again?</h4>
+<p>Parties that win a seat differ from parties that lose it. In a very close contest the difference is largely luck. Compare parties that narrowly won a seat in 2019 with those that narrowly lost, and see how the same parties did there in 2024.</p>
+<p><strong>Question:</strong> Does holding a seat raise a party's chance of winning it next time?</p>
+</div>
+<div class="data-description">
+<h4>The data (982 party and seat pairs, 491 seats)</h4>
+<div class="im-tscroll" role="region" aria-label="Table, scrolls sideways" tabindex="0"><table class="data-table">
+<thead><tr><th scope="col">Variable</th><th scope="col">Description</th></tr></thead>
+<tbody>
+<tr><td><strong>margin_2019</strong></td><td>2019 vote share minus that of the main rival, in percentage points of votes polled. Above zero, the party won.</td></tr>
+<tr><td><strong>won_2024</strong></td><td>1 if the same party won the seat in 2024</td></tr>
+<tr><td><strong>share_2024</strong></td><td>Its share of votes polled in 2024 (%)</td></tr>
+<tr><td><strong>state, pc</strong></td><td>State and constituency</td></tr>
+</tbody></table></div>
+<p>The file holds the two leading parties of 2019 in each seat. It leaves out Assam and Jammu and Kashmir, where boundaries changed; Surat, which was not contested in 2024; parties that split or merged; and independents.</p>
+</div>
+<div class="question-block">
+<h4>Part A: A sharp design</h4>
+<div class="steps-grid">
+<div class="step-card">
+<h5>Step 1: Plot</h5>
+<p>Average won_2024 in bins of margin_2019 two points wide.</p><p>Is there a jump at zero?</p>
+</div>
+<div class="step-card">
+<h5>Step 2: Estimate</h5>
+<p>Fit a line on each side of zero within 10 points.</p><p>Cluster by seat, because each seat appears twice.</p>
+</div>
+<div class="step-card">
+<h5>Step 3: Bandwidth</h5>
+<p>Repeat for 5, 15 and 20 points.</p><p>Then let rdrobust choose the bandwidth.</p>
+</div>
+<div class="step-card">
+<h5>Step 4: Density</h5>
+<p>Run a density test at zero.</p><p>Why must this test pass here, whatever the truth?</p>
+</div>
+</div>
+<div class="code-example" tabindex="0" role="region" aria-label="Code example, scrolls sideways">
+<h5>Stata code</h5>
+import delimited "lok-sabha-2019-2024.csv", clear
+egen seat = group(state pc)
+gen win = margin_2019 &gt; 0
 
-# Event study regression
-event_study <- feols(log_wage ~ i(rel_time, ref = -1) | district_code + year,
-                     data = data, cluster = "district_code")
-iplot(event_study)
+* Lines on each side, four bandwidths
+foreach h in 5 10 15 20 {
+    reg won_2024 i.win##c.margin_2019 if abs(margin_2019) &lt;= `h', vce(cluster seat)
+}
 
-# Test pre-trends
-wald(event_study, "rel_time::-2" = 0)
-                    </div>
-                </div>
-                
-                <div class="expected-output">
-                    <h5>Expected results</h5>
-                    <ul>
-                        <li><strong>DiD coefficient:</strong> ≈ 0.087 (8.7% wage increase)</li>
-                        <li><strong>Standard error:</strong> ≈ 0.023 (significant at 1% level)</li>
-                        <li><strong>Pre-trends test:</strong> p > 0.10 (no pre-existing trends)</li>
-                        <li><strong>Effect size:</strong> Rs. 6-8 increase in daily wages</li>
-                    </ul>
-                </div>
-                
-                <div class="interpretation-guide">
-                    <h5>Policy interpretation</h5>
-                    <p><strong>Economic Mechanism:</strong> MGNREGA provides outside option for agricultural laborers, forcing farmers to pay higher wages to retain workers.</p>
-                    
-                    <p><strong>Magnitude:</strong> 8.7% wage increase translates to approximately Rs. 6-8 more per day for agricultural workers, which is a meaningful sum for poor households.</p>
-                </div>
-                
-                <div class="tip-box">
-                    <h5><svg class="hi-emoji" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 1 4 12.7c-.7.6-1 1.4-1 2.3H9c0-.9-.3-1.7-1-2.3A7 7 0 0 1 12 2z"/></svg> DiD best practices</h5>
-                    <ul>
-                        <li>Always plot raw data to visualize trends</li>
-                        <li>Test for pre-trends using event study</li>
-                        <li>Consider spillover effects to control areas</li>
-                        <li>Check robustness to different control groups</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-        
-        <div class="problem-set">
-            <h2 class="problem-header">Problem set 4: Regression discontinuity</h2>
-            <div class="problem-content">
-                <div class="difficulty-indicator advanced">ADVANCED</div>
-                
-                <div class="context-box">
-                    <h4><svg class="hi-emoji" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10L12 5 2 10l10 5 10-5v6"/><path d="M6 12v5c2 2 5 3 6 3s4-1 6-3v-5"/></svg> Policy context: Merit scholarship and educational outcomes</h4>
-                    <p>State government provides scholarships to students scoring ≥75% in Class 10 board exams. You'll evaluate whether receiving a scholarship increases the probability of completing Class 12.</p>
-                    
-                    <p><strong>Research Question:</strong> Does merit-based financial aid increase educational persistence?</p>
-                </div>
-                
-                <div class="data-description">
-                    <h4>Dataset: Class 10 students (n = 12,847)</h4>
-                    <div class="im-tscroll" role="region" aria-label="Table, scrolls sideways" tabindex="0"><table class="data-table">
-                        <thead>
-                            <tr>
-                                <th>Variable</th>
-                                <th>Description</th>
-                                <th>Mean</th>
-                                <th>Std Dev</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td><strong>completed_12</strong></td>
-                                <td>1 if completed Class 12</td>
-                                <td>0.73</td>
-                                <td>0.44</td>
-                            </tr>
-                            <tr>
-                                <td><strong>class10_score</strong></td>
-                                <td>Class 10 percentage (30-95)</td>
-                                <td>68.2</td>
-                                <td>12.8</td>
-                            </tr>
-                            <tr>
-                                <td><strong>scholarship</strong></td>
-                                <td>1 if received scholarship</td>
-                                <td>0.31</td>
-                                <td>0.46</td>
-                            </tr>
-                            <tr>
-                                <td><strong>family_income</strong></td>
-                                <td>Annual family income (Rs. '000)</td>
-                                <td>89.4</td>
-                                <td>67.2</td>
-                            </tr>
-                        </tbody>
-                    </table></div>
-                </div>
-                
-                <div class="question-block">
-                    <h4>Part A: Sharp RDD analysis (35 minutes)</h4>
-                    
-                    <div class="steps-grid">
-                        <div class="step-card">
-                            <h5>Step 1: Visual analysis</h5>
-                            <p>Plot completion rates vs Class 10 scores.</p>
-                            <p>Look for discontinuity at 75% cutoff.</p>
-                        </div>
-                        
-                        <div class="step-card">
-                            <h5>Step 2: Manipulation test</h5>
-                            <p>Test for bunching of scores at cutoff.</p>
-                            <p>Use McCrary density test.</p>
-                        </div>
-                        
-                        <div class="step-card">
-                            <h5>Step 3: RDD estimation</h5>
-                            <p>Estimate local linear regression around cutoff.</p>
-                            <p>Use optimal bandwidth selection.</p>
-                        </div>
-                        
-                        <div class="step-card">
-                            <h5>Step 4: Validity tests</h5>
-                            <p>Check balance of covariates at cutoff.</p>
-                            <p>Test robustness to bandwidth choice.</p>
-                        </div>
-                    </div>
-                    
-                    <div class="code-example" tabindex="0" role="region" aria-label="Code example, scrolls sideways">
-                        <h5>Stata Code</h5>
-* Load RDD packages
-ssc install rdrobust
-ssc install rddensity
-
-* Visual inspection
-twoway (scatter completed_12 class10_score, msize(tiny) mcolor(gray)) ///
-       (lfit completed_12 class10_score if class10_score < 75) ///
-       (lfit completed_12 class10_score if class10_score >= 75), ///
-       xline(75, lcolor(red)) legend(off) ///
-       title("Scholarship Effect on Class 12 Completion")
-
-* Manipulation test
-rddensity class10_score, c(75)
-
-* Basic RDD estimation
-rdrobust completed_12 class10_score, c(75)
-
-* With covariates
-rdrobust completed_12 class10_score, c(75) covs(family_income female rural)
-
-* Covariate balance test
-rdrobust family_income class10_score, c(75)
-rdrobust female class10_score, c(75)
-
-* Sensitivity analysis
-rdrobust completed_12 class10_score, c(75) h(5)
-rdrobust completed_12 class10_score, c(75) h(10)
-                    </div>
-                    
-                    <div class="code-example" tabindex="0" role="region" aria-label="Code example, scrolls sideways">
-                        <h5>R Code</h5>
-# Load RDD packages
-library(rdrobust)
-library(rddensity)
-
-# Visual inspection
-ggplot(data, aes(x = class10_score, y = completed_12)) +
-  geom_point(alpha = 0.3, size = 0.5) +
-  geom_smooth(aes(group = class10_score >= 75), method = "lm", se = TRUE) +
-  geom_vline(xintercept = 75, color = "red", linetype = "dashed") +
-  labs(title = "RDD: Scholarship Effect on Class 12 Completion",
-       x = "Class 10 Score", y = "Completed Class 12") +
-  theme_minimal()
-
-# Manipulation test
-rdd_density <- rddensity(data$class10_score, c = 75)
-summary(rdd_density)
-
-# Basic RDD estimation
-rdd_basic <- rdrobust(data$completed_12, data$class10_score, c = 75)
-summary(rdd_basic)
-
-# With covariates
-rdd_covs <- rdrobust(data$completed_12, data$class10_score, c = 75,
-                     covs = cbind(data$family_income, data$female, data$rural))
-summary(rdd_covs)
-
-# Covariate balance
-balance_income <- rdrobust(data$family_income, data$class10_score, c = 75)
-balance_female <- rdrobust(data$female, data$class10_score, c = 75)
-
-# Bandwidth sensitivity
-rdd_h5 <- rdrobust(data$completed_12, data$class10_score, c = 75, h = 5)
-rdd_h10 <- rdrobust(data$completed_12, data$class10_score, c = 75, h = 10)
-                    </div>
-                </div>
-                
-                <div class="expected-output">
-                    <h5>Expected results</h5>
-                    <ul>
-                        <li><strong>RDD coefficient:</strong> ≈ 0.082 (8.2 percentage point increase)</li>
-                        <li><strong>95% CI:</strong> [0.031, 0.133]</li>
-                        <li><strong>Manipulation test:</strong> p = 0.43 (no evidence of sorting)</li>
-                        <li><strong>Covariate balance:</strong> All p > 0.10</li>
-                    </ul>
-                </div>
-                
-                <div class="interpretation-guide">
-                    <h5>Policy interpretation</h5>
-                    <p><strong>Local Treatment Effect:</strong> Students just above the 75% cutoff are 8.2 percentage points more likely to complete Class 12.</p>
-                    
-                    <p><strong>External Validity:</strong> Effect applies to marginal students around the cutoff, may not generalize to much lower or higher performers.</p>
-                    
-                    <p><strong>Cost-Effectiveness:</strong> For every 12 scholarships given, approximately 1 additional student completes Class 12.</p>
-                </div>
-                
-                <div class="warning-box">
-                    <h5><svg class="hi-emoji" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2zM12 10v5M12 18h.01"/></svg> RDD limitations</h5>
-                    <ul>
-                        <li>Only identifies effects for students near the cutoff</li>
-                        <li>May miss longer-term effects (college enrollment, career outcomes)</li>
-                        <li>Assumes no other discontinuous programs at 75%</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-        
-        <div class="problem-set">
-            <h2 class="problem-header">Problem set 5: Panel data & fixed effects</h2>
-            <div class="problem-content">
-                <div class="difficulty-indicator intermediate">INTERMEDIATE</div>
-                
-                <div class="context-box">
-                    <h4><svg class="hi-emoji" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 22V11l5 4V11l5 4V8l5 4V5h2v17z"/><path d="M6 22v-4M11 22v-4M16 22v-4"/></svg> Policy context: Training programs and worker productivity</h4>
-                    <p>You have panel data on manufacturing workers before and after participating in skill development programs. Some workers receive training in different years, creating variation for analysis.</p>
-                    
-                    <p><strong>Research Question:</strong> Do worker training programs increase productivity?</p>
-                </div>
-                
-                <div class="data-description">
-                    <h4>Dataset: Worker panel (2015-2019, n = 4,832 workers)</h4>
-                    <div class="im-tscroll" role="region" aria-label="Table, scrolls sideways" tabindex="0"><table class="data-table">
-                        <thead>
-                            <tr>
-                                <th>Variable</th>
-                                <th>Description</th>
-                                <th>Mean</th>
-                                <th>Std Dev</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td><strong>log_output</strong></td>
-                                <td>Log daily output (units)</td>
-                                <td>4.18</td>
-                                <td>0.42</td>
-                            </tr>
-                            <tr>
-                                <td><strong>trained</strong></td>
-                                <td>1 if received training by year t</td>
-                                <td>0.23</td>
-                                <td>0.42</td>
-                            </tr>
-                            <tr>
-                                <td><strong>experience</strong></td>
-                                <td>Years of work experience</td>
-                                <td>8.3</td>
-                                <td>4.7</td>
-                            </tr>
-                            <tr>
-                                <td><strong>firm_sales</strong></td>
-                                <td>Firm annual sales (Rs. crores)</td>
-                                <td>47.2</td>
-                                <td>23.8</td>
-                            </tr>
-                        </tbody>
-                    </table></div>
-                </div>
-                
-                <div class="question-block">
-                    <h4>Part A: Fixed effects analysis (25 minutes)</h4>
-                    
-                    <div class="steps-grid">
-                        <div class="step-card">
-                            <h5>Step 1: Pooled OLS</h5>
-                            <p>Estimate simple pooled regression.</p>
-                            <p>Ignore panel structure initially.</p>
-                        </div>
-                        
-                        <div class="step-card">
-                            <h5>Step 2: Worker fixed effects</h5>
-                            <p>Add individual worker fixed effects.</p>
-                            <p>Compare with pooled results.</p>
-                        </div>
-                        
-                        <div class="step-card">
-                            <h5>Step 3: Two-way fixed effects</h5>
-                            <p>Add both worker and year fixed effects.</p>
-                            <p>Control for macro trends.</p>
-                        </div>
-                        
-                        <div class="step-card">
-                            <h5>Step 4: Dynamic effects</h5>
-                            <p>Estimate effects 1-3 years after training.</p>
-                            <p>Do benefits persist or fade?</p>
-                        </div>
-                    </div>
-                    
-                    <div class="code-example" tabindex="0" role="region" aria-label="Code example, scrolls sideways">
-                        <h5>Stata Code</h5>
-* Set up panel data
-xtset worker_id year
-
-* Pooled OLS
-reg log_output trained experience firm_sales
-
-* Worker fixed effects
-xtreg log_output trained experience firm_sales, fe
-
-* Two-way fixed effects
-reghdfe log_output trained experience firm_sales, absorb(worker_id year)
-
-* Test for fixed effects
-xtreg log_output trained experience firm_sales, fe
-xttest3
-
-* Dynamic effects
-gen trained_lag1 = L.trained
-gen trained_lag2 = L2.trained
-gen trained_lag3 = L3.trained
-
-reghdfe log_output trained trained_lag1 trained_lag2 trained_lag3 ///
-    experience firm_sales, absorb(worker_id year)
-
-* Hausman test (RE vs FE)
-xtreg log_output trained experience firm_sales, re
-estimates store re_model
-xtreg log_output trained experience firm_sales, fe
-estimates store fe_model
-hausman fe_model re_model
-                    </div>
-                    
-                    <div class="code-example" tabindex="0" role="region" aria-label="Code example, scrolls sideways">
-                        <h5>R Code</h5>
-# Load panel data packages
-library(plm)
+* ssc install rdrobust
+rdplot won_2024 margin_2019
+rdrobust won_2024 margin_2019
+rdrobust share_2024 margin_2019
+</div>
+<div class="code-example" tabindex="0" role="region" aria-label="Code example, scrolls sideways">
+<h5>R code</h5>
 library(fixest)
+library(rdrobust)
+d &lt;- read.csv("lok-sabha-2019-2024.csv")
+d$seat &lt;- paste(d$state, d$pc)
+d$win  &lt;- as.integer(d$margin_2019 &gt; 0)
 
-# Convert to panel data
-panel_data <- pdata.frame(data, index = c("worker_id", "year"))
+for (h in c(5, 10, 15, 20)) {
+  m &lt;- feols(won_2024 ~ win * margin_2019,
+             data = subset(d, abs(margin_2019) &lt;= h), cluster = ~seat)
+  print(coeftable(m)["win", ])
+}
 
-# Pooled OLS
-pooled <- plm(log_output ~ trained + experience + firm_sales, 
-              data = panel_data, model = "pooling")
+rdplot(d$won_2024, d$margin_2019)
+summary(rdrobust(d$won_2024, d$margin_2019))
+summary(rdrobust(d$share_2024, d$margin_2019))
+</div>
+</div>
+<div class="expected-output">
+<h5>Results to check against</h5>
+<div class="im-tscroll" role="region" aria-label="Table, scrolls sideways" tabindex="0"><table class="data-table">
+<thead><tr><th scope="col">Bandwidth (points)</th><th scope="col">Rows</th><th scope="col">Effect on winning in 2024</th><th scope="col">Std error</th><th scope="col">Effect on 2024 vote share (points)</th><th scope="col">Std error</th></tr></thead>
+<tbody>
+<tr><td>5</td><td>176</td><td>-0.03</td><td>0.17</td><td>1.7</td><td>4.1</td></tr>
+<tr><td>10</td><td>336</td><td>-0.07</td><td>0.13</td><td>1.8</td><td>3.1</td></tr>
+<tr><td>15</td><td>486</td><td>-0.03</td><td>0.11</td><td>2.7</td><td>2.5</td></tr>
+<tr><td>20</td><td>595</td><td>-0.08</td><td>0.10</td><td>1.1</td><td>2.2</td></tr>
+</tbody></table></div>
+<p>rdrobust picks a bandwidth of 15.7 points for winning. Its robust 95% interval is -0.22 to 0.18.</p>
+</div>
+<div class="interpretation-guide">
+<h5>Interpretation</h5>
+<p>Nothing here shows that holding a Lok Sabha seat helped a party keep it in 2024. The estimates sit near zero at every bandwidth. They are also imprecise: the interval allows a loss of 22 points or a gain of 18, so this is weak evidence of no effect and no evidence of its exact size.</p>
+<p>Without the design you would be misled. Among all pairs within 20 points, 2019 winners won 48% of the time in 2024 and losers 33%. That gap reflects where parties are strong.</p>
+</div>
+<div class="warning-box">
+<h5>Limits of this design</h5>
+<ul>
+<li>The result is about close seats. It says nothing about safe ones.</li>
+<li>Every seat gives one row above zero and one the same distance below, so the density is symmetric by construction. The test cannot fail and tells you nothing here.</li>
+<li>One pair of elections is one national swing. A party in favour in 2024 did well in seats it had won and in seats it had lost.</li>
+</ul>
+</div>
+</div>
+</div>
 
-# Worker fixed effects
-fe_model <- plm(log_output ~ trained + experience + firm_sales, 
-                data = panel_data, model = "within")
+<div class="problem-set">
+<h2 class="problem-header">Problem set 5: Panel data and fixed effects</h2>
+<div class="problem-content">
+<div class="difficulty-indicator intermediate">INTERMEDIATE</div>
+<div class="context-box">
+<h4>The same districts, two surveys apart</h4>
+<p>Set 1 compared different districts. A panel follows the same ones. NFHS-5 (2019-21) and NFHS-6 (2023-24) give both rounds for 681 districts with complete figures. Between the rounds, average child marriage fell from 20.6% to 17.7%, and the share of women with ten years of schooling rose from 40.2% to 45.9%.</p>
+<p><strong>Question:</strong> Did child marriage fall more where women's schooling rose more?</p>
+</div>
+<div class="data-description">
+<h4>The data (681 districts × 2 rounds = 1,362 rows)</h4>
+<div class="im-tscroll" role="region" aria-label="Table, scrolls sideways" tabindex="0"><table class="data-table">
+<thead><tr><th scope="col">Variable</th><th scope="col">Description</th></tr></thead>
+<tbody>
+<tr><td><strong>child_marriage, child_marriage_2019</strong></td><td>Women aged 20 to 24 married before 18 (%), NFHS-6 and NFHS-5</td></tr>
+<tr><td><strong>schooling10_women, schooling10_women_2019</strong></td><td>Women with 10 or more years of schooling (%), NFHS-6 and NFHS-5</td></tr>
+<tr><td><strong>internet_women, internet_women_2019</strong></td><td>Women who have ever used the internet (%), used here only to keep the same districts as our results</td></tr>
+</tbody></table></div>
+</div>
+<div class="question-block">
+<h4>Part A: Four estimators</h4>
+<div class="steps-grid">
+<div class="step-card">
+<h5>Step 1: Pooled OLS</h5>
+<p>Stack the two rounds and ignore that districts repeat.</p>
+</div>
+<div class="step-card">
+<h5>Step 2: District effects</h5>
+<p>Add a dummy for each district.</p><p>What does this remove?</p>
+</div>
+<div class="step-card">
+<h5>Step 3: Two-way effects</h5>
+<p>Add a dummy for the round.</p><p>What does this remove in addition?</p>
+</div>
+<div class="step-card">
+<h5>Step 4: Choose</h5>
+<p>Compare with random effects and run a Hausman test.</p><p>Which model would you report?</p>
+</div>
+</div>
+<div class="code-example" tabindex="0" role="region" aria-label="Code example, scrolls sideways">
+<h5>Stata code</h5>
+import delimited "nfhs6-districts.csv", clear
+drop if missing(child_marriage, child_marriage_2019, schooling10_women, ///
+    schooling10_women_2019, internet_women, internet_women_2019)
+gen id = _n
+encode state, gen(st)
+rename (child_marriage schooling10_women) (cm2024 sch2024)
+rename (child_marriage_2019 schooling10_women_2019) (cm2020 sch2020)
+keep id st cm* sch20*
+reshape long cm sch, i(id) j(year)
+xtset id year
 
-# Two-way fixed effects
-twoway_fe <- feols(log_output ~ trained + experience + firm_sales | 
-                   worker_id + year, data = data)
+reg cm sch, vce(cluster st)
+xtreg cm sch, fe vce(cluster st)
+xtreg cm sch i.year, fe vce(cluster st)
 
-# Compare models
-stargazer(pooled, fe_model, twoway_fe, type = "text")
+* Hausman test, on conventional standard errors
+quietly xtreg cm sch, fe
+estimates store fixed
+quietly xtreg cm sch, re
+hausman fixed ., sigmamore
+</div>
+<div class="code-example" tabindex="0" role="region" aria-label="Code example, scrolls sideways">
+<h5>R code</h5>
+library(fixest)
+library(plm)
+w &lt;- read.csv("nfhs6-districts.csv")
+keep &lt;- c("child_marriage", "child_marriage_2019", "schooling10_women",
+          "schooling10_women_2019", "internet_women", "internet_women_2019")
+w &lt;- w[complete.cases(w[keep]), ]
+w$id &lt;- seq_len(nrow(w))
+p &lt;- rbind(
+  data.frame(id = w$id, state = w$state, year = 2020,
+             cm = w$child_marriage_2019, sch = w$schooling10_women_2019),
+  data.frame(id = w$id, state = w$state, year = 2024,
+             cm = w$child_marriage, sch = w$schooling10_women))
 
-# Hausman test
-re_model <- plm(log_output ~ trained + experience + firm_sales, 
-                data = panel_data, model = "random")
-phtest(fe_model, re_model)
+pooled &lt;- feols(cm ~ sch, data = p, cluster = ~state)
+fe     &lt;- feols(cm ~ sch | id, data = p, cluster = ~state)
+twfe   &lt;- feols(cm ~ sch | id + year, data = p, cluster = ~state)
+etable(pooled, fe, twfe)
 
-# Dynamic effects
-data <- data %>%
-  group_by(worker_id) %>%
-  arrange(year) %>%
-  mutate(trained_lag1 = lag(trained, 1),
-         trained_lag2 = lag(trained, 2),
-         trained_lag3 = lag(trained, 3)) %>%
-  ungroup()
+phtest(plm(cm ~ sch, data = p, index = c("id", "year"), model = "within"),
+       plm(cm ~ sch, data = p, index = c("id", "year"), model = "random"))
+</div>
+</div>
+<div class="expected-output">
+<h5>Results to check against</h5>
+<div class="im-tscroll" role="region" aria-label="Table, scrolls sideways" tabindex="0"><table class="data-table">
+<thead><tr><th scope="col">Model</th><th scope="col">Schooling coefficient</th><th scope="col">Std error, clustered by state</th></tr></thead>
+<tbody>
+<tr><td>Pooled OLS</td><td>-0.52</td><td>0.06</td></tr>
+<tr><td>Random effects</td><td>-0.49</td><td>0.05</td></tr>
+<tr><td>District effects</td><td>-0.44</td><td>0.06</td></tr>
+<tr><td>District and round effects</td><td>-0.35</td><td>0.06</td></tr>
+</tbody></table></div>
+<p>Hausman test of fixed against random effects: χ²(1) is about 5.4, p about 0.02.</p>
+</div>
+<div class="interpretation-guide">
+<h5>Interpretation</h5>
+<p>The coefficient shrinks at each step. District effects remove everything about a district that did not change between the rounds. Round effects remove what changed everywhere at once, such as national campaigns or new age rules. What is left says that where the schooled share rose by 10 points more than elsewhere, child marriage fell by about 3.5 points more.</p>
+<p>With two rounds, the two-way estimate equals a regression of the change in one variable on the change in the other. Try it.</p>
+<p><strong>Report the two-way model,</strong> and say what it cannot do. Anything that changed at a different pace in different districts, such as incomes or new schools, is still in the estimate.</p>
+</div>
+</div>
+</div>
 
-dynamic_fe <- feols(log_output ~ trained + trained_lag1 + trained_lag2 + 
-                    trained_lag3 + experience + firm_sales | 
-                    worker_id + year, data = data)
-                    </div>
-                </div>
-                
-                <div class="expected-output">
-                    <h5>Expected results</h5>
-                    <ul>
-                        <li><strong>Pooled OLS:</strong> β ≈ 0.156 (15.6% increase)</li>
-                        <li><strong>Fixed effects:</strong> β ≈ 0.087 (8.7% increase)</li>
-                        <li><strong>Hausman test:</strong> p < 0.01 (prefer fixed effects)</li>
-                        <li><strong>Dynamic effects:</strong> Persistent for 2-3 years</li>
-                    </ul>
-                </div>
-                
-                <div class="interpretation-guide">
-                    <h5>Economic interpretation</h5>
-                    <p><strong>Selection Bias:</strong> Fixed effects estimate (8.7%) much lower than pooled OLS (15.6%), suggesting more motivated workers were selected for training.</p>
-                    
-                    <p><strong>Within Estimator:</strong> Uses variation in training status within the same worker over time, eliminates time-invariant ability bias.</p>
-                    
-                    <p><strong>Policy Impact:</strong> Training increases worker output by 8.7% on average, with effects persisting for 2-3 years.</p>
-                </div>
-            </div>
-        </div>
-        
-        <div class="tip-box">
-            <h5><svg class="hi-emoji" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6v16H4z"/><path d="M10 4h6v16h-6z"/><path d="M16 4l3 1-3 15-3-1z"/></svg> Additional practice resources</h5>
-            <ul>
-                <li><strong>Concepts:</strong> <a href="/101-courses/econometrics-101.html">Econometrics 101</a>, <a href="/101-courses/causal-inference.html">Causal Inference 101</a> and <a href="/101-courses/quant-methods.html">Quantitative Methods 101</a></li>
-                <li><strong>Software:</strong> the <a href="/code/r-python.html">R and Python course in Code School</a>, with practice datasets</li>
-            </ul>
-        </div>
-        
-        <div class="print-note">
+<div class="tip-box">
+<h5>Further practice</h5>
+<ul>
+<li><strong>Concepts:</strong> <a href="/101-courses/econometrics-101.html">Econometrics 101</a>, <a href="/101-courses/causal-inference.html">Causal Inference 101</a> and <a href="/101-courses/quant-methods.html">Quantitative Methods 101</a></li>
+<li><strong>Software:</strong> the <a href="/code/r-python.html">R and Python course in Code School</a>, with practice datasets</li>
+</ul>
+</div>
+
+<div class="print-note">
             <p><em>This problem set is part of the ImpactMojo 101 Knowledge Series</em><br>
             <strong>Licensed under CC BY-NC-ND 4.0</strong> • Free to use with attribution • www.impactmojo.in</p>
             <p>For the concepts behind these problems, see the 101 Series courses linked above.</p>
