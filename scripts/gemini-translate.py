@@ -27,11 +27,11 @@ import os, sys, json, glob, time, argparse, urllib.request, urllib.error
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KEY = os.environ.get("GEMINI_API_KEY", "")
-MODELS = ["gemini-2.5-flash", "gemini-2.5-flash-lite"]  # primary, fallback
+MODELS = ["gemini-3.6-flash", "gemini-3.5-flash-lite"]  # primary, fallback
 LANG_NAME = {"te": "Telugu", "hi": "Hindi", "ta": "Tamil", "bn": "Bengali", "mr": "Marathi"}
 MAX_BATCH_N = 18
 MAX_BATCH_CHARS = 1400
-RPM_SLEEP = 6.0  # stay under the ~10 req/min free-tier limit of gemini-2.5-flash
+RPM_SLEEP = 6.0  # stay under the ~10 req/min free-tier limit
 
 
 def glossary_terms():

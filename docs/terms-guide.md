@@ -81,7 +81,7 @@ ImpactMojo is an educational platform. Important caveats:
 
 ## Governing Law
 
-These terms are governed by Indian law. Any disputes would be handled in courts in Bengaluru, Karnataka.
+These terms are governed by Indian law. Any disputes would be handled in the courts in Delhi.
 
 ---
 

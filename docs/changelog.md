@@ -34,6 +34,10 @@ What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](h
 - **Site search and tool counts** (#1522): search described several section pages as they were months ago, and the number of Studio tools differed from page to page.
 - **Two paid law digests explained repealed Acts** (#1524). Labour Laws for NGOs now covers the four Labour Codes, and 12A, 12AB and 80G covers the Income-tax Act, 2025. Both are second editions that state the law on 25 December 2026.
 - **The homepage described its data as Indian official figures only** (#1522). It now covers the Dataverse and the reading beside it, and gives the right number of Pro Studio tools.
+- **The Advisory Board and the question box in reading companions had stopped answering** (#1526). The AI models they named were switched off between June and August 2026. Both now use current ones.
+- **VaniScribe could not transcribe** (#1528). The browser tool called an address its provider had closed, and the notebook waited for ever after the transcript was ready. Both work again, and the page gives the provider's December 2026 prices.
+- **Three reading companions carried the title of a different book** (#1527). They are The Grammar of Graphics, the Real State of the Economy 2026 and The Handbook of Social Protection. Sixteen more now open with a sentence about the book.
+- **The privacy, data protection and AI policies left out some of the services we use** (#1526). They now name each one and what it receives. Disputes under the terms go to the courts in Delhi.
 - **Page footers named the wrong licence** (#1525). Older pages, the handouts among them, said their content was under the MIT licence. It is CC BY-NC-ND 4.0, as the licence file says: share it with credit, without selling it or changing it.
 
 ## v10.453.0 - December 26, 2026 (Counts, repeated entries and the CSR card corrected)

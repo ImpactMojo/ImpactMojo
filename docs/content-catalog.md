@@ -56,7 +56,7 @@ Interactive reading companions: deep, chapter-by-chapter explorations with data 
 | 14 | Econometrics by Example | [Open](/BookSummaries/econometrics-by-example-companion.html) |
 | 15 | Field Experiments in Economics | [Open](/BookSummaries/field-experiments-companion.html) |
 | 16 | The 4-Hour Workweek | [Open](/BookSummaries/four-hour-workweek-companion.html) |
-| 17 | The Great Greenwashing | [Open](/BookSummaries/gog-companion.html) |
+| 17 | The Grammar of Graphics | [Open](/BookSummaries/gog-companion.html) |
 | 18 | Grit | [Open](/BookSummaries/grit-companion.html) |
 | 19 | The Handbook of Social Protection | [Open](/BookSummaries/handbook-social-protection-companion.html) |
 | 20 | Handbook for IPCC Authors on Climate Communications | [Open](/BookSummaries/ipcc-climate-communication-companion.html) |
@@ -80,7 +80,7 @@ Interactive reading companions: deep, chapter-by-chapter explorations with data 
 | 38 | Qualitative Methods Suite | [Open](/BookSummaries/qualitative-methods-companion.html) |
 | 39 | Radical Candor | [Open](/BookSummaries/radical-candor-companion.html) |
 | 40 | Research Design Workflow | [Open](/BookSummaries/research-design-workflow-companion.html) |
-| 41 | Revised Structures of Effective Aid | [Open](/BookSummaries/rsoe-companion.html) |
+| 41 | Real State of the Economy 2026 | [Open](/BookSummaries/rsoe-companion.html) |
 | 42 | Small Sample Size Solutions | [Open](/BookSummaries/small-sample-size-companion.html) |
 | 43 | Social Norms & SBC | [Open](/BookSummaries/social-norms-sbc-companion.html) |
 | 44 | Storytelling to Accelerate Climate Solutions | [Open](/BookSummaries/storytelling-climate-solutions-companion.html) |
@@ -246,7 +246,7 @@ Hands-on workbenches where you build, design, and practice real skills.
 
 The Game Library at [/game-library](/game-library) unifies **18 simulations** and **117 puzzles** into one filterable collection: ideal for workshops and classroom use.
 
-The simulations feature **MiroFish AI agents** powered by Groq/Gemini/DeepSeek with local fallback.
+The simulations feature computer opponents with set personalities, which run in the browser and need no account.
 
 ### Simulations (18)
 

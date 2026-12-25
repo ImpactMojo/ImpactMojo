@@ -143,14 +143,14 @@ IMState.gameHistory.add({
 ```bash
 supabase secrets set LLM_API_KEY=sk-...
 supabase secrets set LLM_BASE_URL=https://api.openai.com/v1
-supabase secrets set LLM_MODEL=gpt-4o-mini
+supabase secrets set LLM_MODEL=gpt-6-luna
 ```
 
 Anthropic Claude-এর জন্য (সামঞ্জস্যপূর্ণ এন্ডপয়েন্টের মাধ্যমে):
 ```bash
 supabase secrets set LLM_API_KEY=sk-ant-...
 supabase secrets set LLM_BASE_URL=https://api.anthropic.com/v1
-supabase secrets set LLM_MODEL=claude-haiku-4-5-20251001
+supabase secrets set LLM_MODEL=claude-haiku-5-5
 ```
 
 ### Edge Function ডিপ্লয় করুন

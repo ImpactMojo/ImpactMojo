@@ -17,8 +17,8 @@ Base URL: `https://api.deepseek.com/v1`
 
 ## Available Models
 
-- `deepseek-chat` — General-purpose chat (DeepSeek-V3)
-- `deepseek-reasoner` — Chain-of-thought reasoning (DeepSeek-R1)
+- `deepseek-flash` — General-purpose chat 
+- `deepseek-v4-pro` — Chain-of-thought reasoning (DeepSeek-R1)
 
 ## Capabilities
 
@@ -28,7 +28,7 @@ curl -s -X POST "https://api.deepseek.com/v1/chat/completions" \
   -H "Authorization: Bearer $DEEPSEEK_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "deepseek-chat",
+    "model": "deepseek-flash",
     "messages": [
       {"role": "system", "content": "You are a helpful assistant."},
       {"role": "user", "content": "Your prompt here"}
@@ -42,7 +42,7 @@ curl -s -X POST "https://api.deepseek.com/v1/chat/completions" \
   -H "Authorization: Bearer $DEEPSEEK_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "deepseek-reasoner",
+    "model": "deepseek-v4-pro",
     "messages": [{"role": "user", "content": "Solve this step by step: ..."}]
   }'
 ```
@@ -53,7 +53,7 @@ curl -s -X POST "https://api.deepseek.com/v1/chat/completions" \
   -H "Authorization: Bearer $DEEPSEEK_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "deepseek-chat",
+    "model": "deepseek-flash",
     "messages": [{"role": "user", "content": "Return JSON: ..."}],
     "response_format": {"type": "json_object"}
   }'
@@ -66,7 +66,7 @@ curl -s -X POST "https://api.deepseek.com/v1/chat/completions" \
 - Generate structured JSON for data files (search-index, catalog)
 
 ## Best Practices
-- Use `deepseek-chat` for general tasks, `deepseek-reasoner` for complex reasoning
+- Use `deepseek-flash` for general tasks, `deepseek-v4-pro` for complex reasoning
 - API follows OpenAI chat completions format — same structure as Grok
 - DeepSeek-R1 returns reasoning in `reasoning_content` field
 - Handle rate limits with exponential backoff
