@@ -57,11 +57,14 @@ PAGE_GLOBS = [
     # rather than doing the stamping. If they ever disagree, this job fails and
     # scripts/build-theories.py is what needs fixing.
     "theories/*.html",
+    # The law guides were rebuilt on 25 December 2026. Their markup and
+    # lg-shared.css changed together, so an old cached copy leaves them unstyled.
+    "law-guides/*.html",
 ]
 
 # Known gap, deliberately not closed here: BookSummaries (186 pages), blog (39),
 # 101-courses/poster and /practice (94), DeepDives (25), Games (18),
-# premium-tools (14), DataNotes (12), law-guides (8) and the Handouts tree all
+# premium-tools (14), DataNotes (12) and the Handouts tree all
 # load shared /css/ and /js/ files and are outside these globs, so they carry
 # the same stale-pairing risk unstamped. Adding them rewrites several thousand
 # references across ~400 files and deserves its own change and its own check,
@@ -71,7 +74,7 @@ PAGES = sorted(
     p for g in PAGE_GLOBS for p in ROOT.glob(g) if p.name not in SKIP
 )
 
-REF = re.compile(r'(?P<attr>href|src)="(?P<path>/(?:css|js)/[A-Za-z0-9._-]+\.(?:css|js))(?:\?v=[0-9a-f]+)?"')
+REF = re.compile(r'(?P<attr>href|src)="(?P<path>/(?:css|js|law-guides)/[A-Za-z0-9._-]+\.(?:css|js))(?:\?v=[0-9a-f]+)?"')
 
 
 def digest(rel: str) -> str | None:
