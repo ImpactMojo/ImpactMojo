@@ -8,15 +8,15 @@ import { figures } from './figures.mjs';
 const require = createRequire(import.meta.url);
 let pw; try { pw = require('playwright'); } catch { pw = require('playwright-core'); }
 const root = new URL('../../', import.meta.url).pathname;
-const face = (f, r) => `@font-face{font-family:B;font-weight:500 800;src:url(data:font/woff2;base64,${readFileSync(`${root}assets/fonts/${f}`).toString('base64')}) format('woff2');unicode-range:${r}}`;
-const css = face('bricolage-grotesque-var.woff2', 'U+0000-00FF,U+2000-206F') + face('bricolage-grotesque-var-ext.woff2', 'U+0100-02BA,U+20A0-20C0')
-  + `*{margin:0;box-sizing:border-box}body{width:720px}svg text{font-family:B}#fig{width:720px;padding:44px 40px;font:500 29px/1.3 B}
-  h1{font:800 50px/1.08 B;letter-spacing:-.02em;margin-bottom:30px;text-wrap:balance}b{font-weight:800;line-height:1.15}.sub{font-size:30px;margin:-14px 0 30px}.note{font-size:28px;margin-top:26px;opacity:.85}`;
+const face = (f, r) => `@font-face{font-family:Ro;font-weight:100 900;src:url(data:font/woff2;base64,${readFileSync(new URL('fonts/' + f, import.meta.url)).toString('base64')}) format('woff2');unicode-range:${r}}`;
+const css = face('roboto-latin-wght-normal.woff2', 'U+0000-00FF,U+2000-206F') + face('roboto-latin-ext-wght-normal.woff2', 'U+0100-02BA,U+20A0-20C0')
+  + `*{margin:0;box-sizing:border-box}body{width:720px}svg text{font-family:Ro}#fig{width:720px;padding:46px 40px 44px;background:#fff;color:#444;font:400 29px/1.3 Ro}
+  h1{font:700 42px/1.18 Ro;text-align:center;margin:0 0 34px;text-wrap:balance}b{font-weight:600;font-size:34px;line-height:1.2}b+p{margin-top:4px}.row{display:flex;flex-direction:column;justify-content:center}.note{font-size:28px;margin-top:24px;text-align:center;color:#555}`;
 const want = process.argv.slice(2);
 const b = await pw.chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
 const p = await b.newPage({ viewport: { width: 720, height: 900 }, deviceScaleFactor: 2 });
 let bad = 0;
-for (const [k, draw] of Object.entries(figures)) {
+for (const [k, { draw }] of Object.entries(figures)) {
   if (want.length && !want.some(w => k === w || k.startsWith(w + '/'))) continue;
   await p.setContent(`<style>${css}</style>${draw()}`);
   await p.evaluate(() => document.fonts.ready);
@@ -31,6 +31,7 @@ for (const [k, draw] of Object.entries(figures)) {
       if (q.left < f.left + 20 || q.right > f.right - 20 || q.bottom > f.bottom) out.push('runs out: ' + t);
       if (parseFloat(getComputedStyle(e).fontSize) < 28) out.push('too small: ' + t);
     }
+    document.querySelectorAll('.row').forEach(r => { if (r.scrollHeight > r.clientHeight + 1 || [...r.children].reduce((a, c) => a + c.offsetHeight, 0) > r.clientHeight - 4) out.push('row too tall: ' + r.textContent.slice(0, 40)); });
     return out;
   });
   if (faults.length) { bad++; console.log('FAULT', k, faults.join(' | ')); }

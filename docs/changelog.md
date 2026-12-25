@@ -2,6 +2,16 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.444.0 - December 25, 2026 (Clear diagrams inside the blog posts)
+
+### Changed
+
+- **Related projects** no longer lists JanVayu.
+
+### Fixed
+
+- **Diagrams inside thirty-one older blog posts** (#1505). All sixty-three are redrawn in one style, with text large enough to read on a phone and content that matches the post. Each now has a full description for readers who use a screen reader.
+
 ## v10.443.0 - December 25, 2026 (All the blog covers in one style)
 
 ### Changed
