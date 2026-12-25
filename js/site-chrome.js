@@ -233,7 +233,7 @@
       ['/dataverse.html', 'Dataverse', 'Data sources, listed and described'],
       ['/field-radio.html', 'Field Radio', 'Short audio notes on development practice'],
       ['/field-talkies.html', 'Field Talkies', 'Video explainers on the hard parts of practice'],
-      ['/live-projects.html', 'Related projects', 'Our other data sites and tools']]],
+      ['/live-projects.html', 'Related projects', 'Our data sites and reading libraries']]],
     ['Read', [
       ['/BookSummaries/', 'Reading Companions', 'Companions to key books'],
       ['/DeepDives/', 'Deep Dives', 'Curated readings on one question'],
@@ -335,7 +335,8 @@
       ['https://devindicators.impactmojo.in/', 'Development Indicators', 'World Bank series for India'],
       ['https://climatetrace.impactmojo.in/', 'Climate Emissions', 'Greenhouse gases by sector and plant'],
       ['https://sdgtracker.impactmojo.in/', 'SDG Progress', 'India on the seventeen goals'],
-      ['https://industrygroups.impactmojo.in/', 'Adani and Ambani', 'Projects of two business houses']
+      ['https://industrygroups.impactmojo.in/', 'Adani and Ambani', 'Projects of two business houses'],
+      ['https://devdiscourses.impactmojo.in/', 'Development Discourses', 'Research papers and books, sorted by access']
     ];
     var inSeason = function (l) { return !/year-in-review/.test(l[0]); };
     [MENU, SHEET].forEach(function (m) { m.forEach(function (g) { g[1] = g[1].filter(inSeason); }); });

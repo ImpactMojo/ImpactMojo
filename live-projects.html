@@ -1,59 +1,11 @@
 <!DOCTYPE html>
-<!--
-    +===============================================================================+
-    |  IMPACTMOJO LIVE DEMOS / PROJECTS PAGE                                        |
-    |  Version: 1.0.0 - March 23, 2026                                              |
-    |                                                                               |
-    |  Hub page for live, data-driven interactive projects and dashboards.           |
-    |  Features project cards linking to standalone HTML apps.                       |
-    +===============================================================================+
--->
 <html lang="en">
 <head>
-<!-- Early Mobile Menu Functions - Must load before DOM -->
-<script>
-function toggleMobileMenu() {
-    var navLinks = document.getElementById('navLinks');
-    var toggle = document.getElementById('mobile-menu-btn');
-    var overlay = document.getElementById('mobileMenuOverlay');
-    if (!navLinks) return;
-    var isOpen = navLinks.classList.contains('active');
-    if (isOpen) {
-        navLinks.classList.remove('active');
-        if (toggle) toggle.classList.remove('active');
-        if (overlay) overlay.classList.remove('active');
-        document.body.style.overflow = '';
-    } else {
-        navLinks.classList.add('active');
-        if (toggle) toggle.classList.add('active');
-        if (overlay) overlay.classList.add('active');
-        document.body.style.overflow = 'hidden';
-    }
-}
-function closeMobileMenu() {
-    var navLinks = document.getElementById('navLinks');
-    var toggle = document.getElementById('mobile-menu-btn');
-    var overlay = document.getElementById('mobileMenuOverlay');
-    if (navLinks) navLinks.classList.remove('active');
-    if (toggle) toggle.classList.remove('active');
-    if (overlay) overlay.classList.remove('active');
-    document.body.style.overflow = '';
-}
-function toggleMobileDropdown(event, element) {
-    event.preventDefault();
-    event.stopPropagation();
-    var li = element.closest('li.has-dropdown');
-    if (!li) return;
-    if (window.innerWidth <= 768) {
-        document.querySelectorAll('.nav-links > li.has-dropdown.open').forEach(function(item) {
-            if (item !== li) item.classList.remove('open');
-        });
-        li.classList.toggle('open');
-    }
-}
-</script>
-
 <meta charset="UTF-8">
+<!-- The sites ImpactMojo runs on its own subdomains, and only those. The top
+     bar, footer and theme come from js/site-chrome.js, which removes any
+     <header>, <nav> or <footer> written here. The pictures are captures of the
+     sites; take them again when a site's design changes. -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <!-- Google tag (gtag.js) -->
@@ -66,21 +18,14 @@ function toggleMobileDropdown(event, element) {
   gtag('config', 'G-JRCMEB9TBW');
 </script>
 
-<!-- Cache Control -->
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate, max-age=0">
-<meta http-equiv="Pragma" content="no-cache">
-<meta http-equiv="Expires" content="-1">
-
-<!-- SEO Meta Tags -->
-
 <title>Related Projects | ImpactMojo</title>
 <!-- share:start -->
 <link rel="canonical" href="https://www.impactmojo.in/live-projects.html">
-<meta name="description" content="Data sites, libraries and research tools connected to ImpactMojo: Women on Record, JanVayu, How India Lives, PolicyDhara, Experiments and more.">
+<meta name="description" content="Data sites and reading libraries run by ImpactMojo: How India Lives, Climate Emissions, SDG Progress, PolicyDhara, Development Discourses and more.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ImpactMojo">
 <meta property="og:title" content="Related Projects | ImpactMojo">
-<meta property="og:description" content="Data sites, libraries and research tools connected to ImpactMojo: Women on Record, JanVayu, How India Lives, PolicyDhara, Experiments and more.">
+<meta property="og:description" content="Data sites and reading libraries run by ImpactMojo: How India Lives, Climate Emissions, SDG Progress, PolicyDhara, Development Discourses and more.">
 <meta property="og:url" content="https://www.impactmojo.in/live-projects.html">
 <meta property="og:image" content="https://www.impactmojo.in/assets/og/live-projects-74a463cc.jpg">
 <meta property="og:image:width" content="1200">
@@ -88,1451 +33,179 @@ function toggleMobileDropdown(event, element) {
 <meta property="og:image:alt" content="Related Projects, ImpactMojo, ImpactMojo">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Related Projects | ImpactMojo">
-<meta name="twitter:description" content="Data sites, libraries and research tools connected to ImpactMojo: Women on Record, JanVayu, How India Lives, PolicyDhara, Experiments and more.">
+<meta name="twitter:description" content="Data sites and reading libraries run by ImpactMojo: How India Lives, Climate Emissions, SDG Progress, PolicyDhara, Development Discourses and more.">
 <meta name="twitter:image" content="https://www.impactmojo.in/assets/og/live-projects-74a463cc.jpg">
 <!-- share:end -->
-<!-- Favicons -->
-<link href="assets/images/favicon.png" rel="icon" type="image/png">
-<link href="assets/images/favicon-32x32.png" rel="icon" sizes="32x32" type="image/png">
-<link href="assets/images/favicon-16x16.png" rel="icon" sizes="16x16" type="image/png">
-<link href="assets/images/apple-touch-icon.png" rel="apple-touch-icon">
-<link href="manifest.json" rel="manifest">
-<meta name="theme-color" content="#0EA5E9">
+<link rel="icon" type="image/png" href="/assets/images/favicon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon-16x16.png">
+<link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#fbfaf6">
 
-<!-- Self-hosted fonts -->
 <link rel="stylesheet" href="/css/fonts.css?v=1a66a15d">
 <link rel="stylesheet" href="/css/site-chrome.css?v=c5d3fdb6">
-<link rel="stylesheet" href="/css/impact-bold.css?v=0c411841">
-
 <style>
-/* ── RESET & VARIABLES ──────────────────────────────────────── */
-* { margin: 0; padding: 0; box-sizing: border-box; }
-
-:root {
-    --primary-bg: #FFFFFF;
-    --secondary-bg: #F8FAFC;
-    --accent-color: #0369A1;
-    --accent-hover: #0284C7;
-    --secondary-accent: #4F46E5;
-    --success-color: #047857;
-    --warning-color: #92400E;
-    --danger-color: #991B1B;
-    --text-primary: #0F172A;
-    --text-secondary: #475569;
-    --text-muted: #52627A;
-    --card-bg: #FFFFFF;
-    --hover-bg: #F1F5F9;
-    --border-color: #E2E8F0;
-    --gradient-primary: linear-gradient(135deg, #0369A1 0%, #4338CA 100%);
-    --gradient-accent: linear-gradient(135deg, #0EA5E9 0%, #10B981 100%);
-    --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
-    --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1);
-    --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1);
-    --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1);
-}
-
-html[data-theme="dark"] {
-    --primary-bg: #0F172A;
-    --secondary-bg: #1E293B;
-    --text-primary: #F1F5F9;
-    --text-secondary: #CBD5E1;
-    --text-muted: #94A3B8;
-    --card-bg: #1E293B;
-    --hover-bg: #334155;
-    --border-color: #334155;
-    --shadow-sm: 0 1px 2px rgba(0,0,0,0.3);
-    --shadow-md: 0 4px 6px rgba(0,0,0,0.3);
-    --shadow-lg: 0 10px 15px rgba(0,0,0,0.3);
-    --shadow-xl: 0 20px 40px rgba(0,0,0,0.4);
-}
-
-body {
-    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-    background: var(--primary-bg);
-    color: var(--text-primary);
-    line-height: 1.6;
-    min-height: 100vh;
-} h1, h2, h3 {font-family: 'Amaranth', 'Inter', system-ui, sans-serif;}
-
-/* ── NAV ──────────────────────────────────────────────────── */
-.header {
-    background: rgba(15, 23, 42, 0.95);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--border-color);
-    position: fixed; left: 0; right: 0;
-    top: 0;
-    z-index: 1000;
-}
-
-html[data-theme="dark"] .header { background: rgba(248, 250, 252, 0.95); }
-
-.header .logo-main { color: #F8FAFC; }
-.header .logo-tagline { color: #CBD5E1; }
-.header .nav-links > li > a { color: #CBD5E1; }
-.header .nav-links > li > a:hover { color: #FFFFFF; }
-.header .hamburger-line { background: #F8FAFC; }
-
-html[data-theme="dark"] .header .logo-main { color: #0F172A; }
-html[data-theme="dark"] .header .logo-tagline { color: #475569; }
-html[data-theme="dark"] .header .nav-links > li > a { color: #475569; }
-html[data-theme="dark"] .header .nav-links > li > a:hover { color: #0F172A; }
-html[data-theme="dark"] .header .hamburger-line { background: #0F172A; }
-
-.nav-container {
-    max-width: 1280px;
-    margin: 0 auto;
-    padding: 0 20px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    height: 70px;
-}
-
-.logo-container {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    text-decoration: none;
-}
-
-.logo-svg img { width: 48px; height: 48px; }
-
-.logo-text { display: flex; flex-direction: column; }
-
-.logo-main {
-    font-family: 'Inter', sans-serif;
-    font-size: 1.25rem;
-    font-weight: 700;
-}
-
-.logo-tagline {
-    font-size: 0.75rem;
-}
-
-.nav-links {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    list-style: none;
-}
-
-.nav-links > li > a {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    padding: 8px 16px;
-    font-family: 'Inter', sans-serif;
-    font-weight: 500;
-    font-size: 0.9rem;
-    border-radius: 8px;
-    transition: all 0.2s ease;
-    text-decoration: none;
-}
-
-/* Dropdown */
-.has-dropdown { position: relative; }
-.dropdown-arrow { width: 14px; height: 14px; transition: transform 0.2s ease; }
-.has-dropdown:hover .dropdown-arrow { transform: rotate(180deg); }
-
-.dropdown-menu {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    min-width: 180px;
-    background: var(--card-bg);
-    border: 1px solid var(--border-color);
-    border-radius: 12px;
-    padding: 8px;
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(10px);
-    transition: all 0.2s ease;
-    list-style: none;
-    box-shadow: var(--shadow-lg);
-}
-
-.has-dropdown:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
-
-.dropdown-menu li a {
-    display: block;
-    padding: 10px 16px;
-    color: var(--text-secondary);
-    border-radius: 8px;
-    transition: all 0.2s ease;
-    text-decoration: none;
-}
-
-.dropdown-menu li a:hover { background: rgba(14, 165, 233, 0.1); color: var(--accent-color); }
-.dropdown-divider { height: 1px; background: var(--border-color); margin: 8px 0; }
-
-/* Theme selector */
-.nav-buttons { display: flex; align-items: center; gap: 12px; }
-.theme-selector { display: flex; gap: 4px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15); border-radius: 10px; padding: 4px; }
-html[data-theme="dark"] .theme-selector { background: rgba(0,0,0,0.1); border-color: rgba(0,0,0,0.15); }
-.theme-btn { background: transparent; border: none; color: rgba(255,255,255,0.6); padding: 8px; border-radius: 6px; cursor: pointer; transition: all 0.2s ease; display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; }
-html[data-theme="dark"] .theme-btn { color: rgba(0,0,0,0.5); }
-.theme-btn:hover { background: rgba(255,255,255,0.1); color: white; }
-html[data-theme="dark"] .theme-btn:hover { background: rgba(0,0,0,0.1); color: #0F172A; }
-.theme-btn.active { background: #0A7AAD; color: white; }
-.theme-btn svg { width: 18px; height: 18px; }
-
-/* Mobile menu toggle */
-.mobile-menu-toggle {
-    display: none;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    width: 44px;
-    height: 44px;
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    padding: 10px;
-    gap: 5px;
-    z-index: 1002;
-}
-
-.hamburger-line {
-    width: 24px;
-    height: 2px;
-    transition: all 0.3s ease;
-}
-
-.mobile-menu-toggle.active .hamburger-line:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
-.mobile-menu-toggle.active .hamburger-line:nth-child(2) { opacity: 0; }
-.mobile-menu-toggle.active .hamburger-line:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
-
-.mobile-auth-section { display: none; }
-.mobile-menu-overlay { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 999; }
-.mobile-menu-overlay.active { display: block;
-    pointer-events: auto;
-}
-
-/* ── HERO ─────────────────────────────────────────────────── */
-.hero {
-    background: var(--secondary-bg);
-    border-bottom: 1px solid var(--border-color);
-    padding: 3.5rem 1.5rem 3rem;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-}
-
-.hero::before {
-    content: '';
-    position: absolute;
-    top: -50%;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 600px;
-    height: 600px;
-    background: radial-gradient(circle, rgba(14, 165, 233, 0.08) 0%, transparent 70%);
-    pointer-events: none;
-}
-
-.hero h1 {
-    font-family: 'Inter', sans-serif;
-    font-size: 2.5rem;
-    font-weight: 800;
-    margin-bottom: 0.75rem;
-    position: relative;
-}
-
-.hero h1 span {
-    background: var(--gradient-primary);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-}
-
-.hero p {
-    color: var(--text-secondary);
-    font-size: 1.1rem;
-    max-width: 640px;
-    margin: 0 auto 1.5rem;
-    position: relative;
-}
-
-.hero-stats {
-    display: flex;
-    justify-content: center;
-    gap: 2rem;
-    flex-wrap: wrap;
-    position: relative;
-}
-
-.hero-stat {
-    text-align: center;
-}
-
-.hero-stat .number {
-    font-family: 'Inter', sans-serif;
-    font-size: 1.75rem;
-    font-weight: 700;
-    color: var(--accent-color);
-}
-
-.hero-stat .label {
-    font-size: 0.8rem;
-    color: var(--text-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-}
-
-.paper-plane {
-    position: absolute;
-    width: 80px;
-    height: 80px;
-    top: 20%;
-    right: 10%;
-    animation: float 6s ease-in-out infinite;
-    opacity: 0.7;
-    pointer-events: none;
-}
-
-@keyframes float {
-    0%, 100% { transform: translateY(0) rotate(0deg); }
-    50% { transform: translateY(-15px) rotate(5deg); }
-}
-
-/* ── HERO refresh ─────────────────────────────────────────── */
-.hero {
-    background:
-        radial-gradient(60% 120% at 15% 0%, rgba(99,102,241,0.10) 0%, transparent 60%),
-        radial-gradient(50% 120% at 90% 10%, rgba(14,165,233,0.10) 0%, transparent 55%),
-        var(--secondary-bg);
-    padding: 3rem 1.5rem 2.75rem;
-}
-.hero-eyebrow {
-    display: inline-block;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.7rem;
-    font-weight: 500;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--accent-color);
-    background: color-mix(in srgb, var(--accent-color) 12%, transparent);
-    border: 1px solid color-mix(in srgb, var(--accent-color) 28%, transparent);
-    padding: 0.32rem 0.85rem;
-    border-radius: 999px;
-    margin-bottom: 1.1rem;
-    position: relative;
-}
-.hero-stat .number { font-size: 1.9rem; letter-spacing: -0.01em; }
-
-/* ── card polish: hover accent + live pulse ───────────────── */
-.project-card { position: relative; }
-.project-card::after {
-    content: '';
-    position: absolute; left: 0; right: 0; top: 0; height: 3px;
-    background: var(--gradient-primary);
-    opacity: 0; transition: opacity 0.3s ease;
-    border-radius: 16px 16px 0 0;
-}
-.project-card:hover::after { opacity: 1; }
-.card-banner .banner-label.live::before {
-    content: '';
-    display: inline-block;
-    width: 6px; height: 6px; border-radius: 50%;
-    background: #22c55e;
-    margin-right: 6px; vertical-align: middle;
-    box-shadow: 0 0 0 0 rgba(34,197,94,0.7);
-    animation: livepulse 2s infinite;
-}
-@keyframes livepulse {
-    0%   { box-shadow: 0 0 0 0 rgba(34,197,94,0.6); }
-    70%  { box-shadow: 0 0 0 7px rgba(34,197,94,0); }
-    100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); }
-}
-@media (prefers-reduced-motion: reduce) {
-    .card-banner .banner-label.live::before { animation: none; }
-}
-
-/* ── CONTEXT SECTION ──────────────────────────────────────── */
-.context-section {
-    max-width: 1280px;
-    margin: 0 auto;
-    padding: 2.5rem 1.5rem 0;
-}
-
-.context-container {
-    background: var(--secondary-bg);
-    border: 1px solid var(--border-color);
-    border-radius: 16px;
-    padding: 2rem;
-}
-
-.context-container h2 {
-    font-family: 'Inter', sans-serif;
-    font-size: 1.35rem;
-    font-weight: 700;
-    margin-bottom: 0.75rem;
-}
-
-.context-container > p {
-    color: var(--text-secondary);
-    font-size: 0.95rem;
-    line-height: 1.7;
-    margin-bottom: 1.5rem;
-}
-
-.context-features {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 1.25rem;
-}
-
-.context-feature {
-    text-align: center;
-    padding: 1rem;
-}
-
-.context-icon {
-    width: 32px;
-    height: 32px;
-    margin-bottom: 0.75rem;
-    stroke: var(--accent-color);
-}
-
-html[data-theme="dark"] .context-icon {
-    stroke: var(--accent-color);
-}
-
-.context-feature h3 {
-    font-family: 'Inter', sans-serif;
-    font-size: 0.95rem;
-    font-weight: 600;
-    margin-bottom: 0.35rem;
-}
-
-.context-feature p {
-    font-size: 0.85rem;
-    color: var(--text-muted);
-    line-height: 1.5;
-}
-
-/* ── PROJECTS GRID ────────────────────────────────────────── */
-.projects-section {
-    max-width: 1280px;
-    margin: 0 auto;
-    padding: 3rem 1.5rem;
-}
-
-.section-header {
-    margin-bottom: 2rem;
-}
-
-.section-header h2 {
-    font-family: 'Inter', sans-serif;
-    font-size: 1.5rem;
-    font-weight: 700;
-    margin-bottom: 0.25rem;
-}
-
-.section-header p {
-    color: var(--text-muted);
-    font-size: 0.95rem;
-}
-
-.projects-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(360px, 100%), 1fr));
-    gap: 1.5rem;
-}
-
-/* ── PROJECT CARD ─────────────────────────────────────────── */
-.project-card {
-    background: var(--card-bg);
-    border: 1px solid var(--border-color);
-    border-radius: 16px;
-    overflow: hidden;
-    transition: all 0.3s ease;
-    text-decoration: none;
-    color: var(--text-primary);
-    display: flex;
-    flex-direction: column;
-}
-
-.project-card:hover {
-    border-color: var(--accent-color);
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-xl);
-}
-
-.card-banner {
-    height: 180px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    overflow: hidden;
-}
-
-.card-banner .banner-icon {
-    font-size: 3.5rem;
-    opacity: 0.9;
-}
-
-.card-banner .banner-icon-img {
-    width: 56px;
-    height: 56px;
-    opacity: 0.9;
-}
-
-.card-banner .banner-label {
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    font-family: 'Inter', sans-serif;
-    font-size: 0.7rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    padding: 4px 10px;
-    border-radius: 20px;
-    background: rgba(255,255,255,0.2);
-    backdrop-filter: blur(8px);
-    color: white;
-}
-
-.card-banner .banner-source {
-    position: absolute;
-    bottom: 12px;
-    left: 12px;
-    font-family: 'Inter', sans-serif;
-    font-size: 0.7rem;
-    font-weight: 500;
-    padding: 3px 8px;
-    border-radius: 6px;
-    background: rgba(0,0,0,0.3);
-    color: rgba(255,255,255,0.85);
-}
-
-.card-body {
-    padding: 1.5rem;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-}
-
-.card-body h3 {
-    font-family: 'Inter', sans-serif;
-    font-size: 1.15rem;
-    font-weight: 600;
-    margin-bottom: 0.5rem;
-}
-
-.card-body .card-desc {
-    color: var(--text-secondary);
-    font-size: 0.9rem;
-    line-height: 1.5;
-    margin-bottom: 1rem;
-    flex: 1;
-}
-
-.card-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    margin-bottom: 1rem;
-}
-
-.card-tag {
-    font-family: 'Inter', sans-serif;
-    font-size: 0.72rem;
-    font-weight: 500;
-    padding: 3px 10px;
-    border-radius: 20px;
-    background: #F1F5F9;
-    color: var(--text-muted);
-}
-
-.card-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 1rem 1.5rem;
-    border-top: 1px solid var(--border-color);
-}
-
-.card-meta {
-    font-family: 'Inter', sans-serif;
-    font-size: 0.78rem;
-    color: var(--text-muted);
-}
-
-.card-cta {
-    font-family: 'Inter', sans-serif;
-    font-size: 0.82rem;
-    font-weight: 600;
-    color: var(--accent-color);
-    display: flex;
-    align-items: center;
-    gap: 0.3rem;
-}
-
-/* ── COMING SOON CARD ─────────────────────────────────────── */
-.project-card.coming-soon {
-    opacity: 0.6;
-    pointer-events: none;
-}
-
-.project-card.coming-soon .card-banner {
-    filter: grayscale(0.5);
-}
-
-/* ── FOOTER ───────────────────────────────────────────────── */
-.site-footer {
-    border-top: 1px solid var(--border-color);
-    padding: 2rem 1.5rem;
-    text-align: center;
-    color: var(--text-muted);
-    font-size: 0.82rem;
-}
-
-.site-footer a {
-    color: var(--accent-color);
-    text-decoration: none;
-}
-
-.site-footer a:hover { text-decoration: underline; }
-
-.footer-inner {
-    max-width: 640px;
-    margin: 0 auto;
-}
-
-.footer-sub {
-    margin-top: 0.5rem;
-    font-size: 0.75rem;
-    color: var(--text-muted);
-    opacity: 0.7;
-}
-
-/* ── RESPONSIVE ───────────────────────────────────────────── */
-@media (max-width: 768px) {
-    .hero h1 { font-size: 1.75rem; }
-    .hero p { font-size: 0.95rem; }
-    .projects-grid { grid-template-columns: 1fr; }
-    .hero-stats { gap: 1.25rem; }
-
-    .mobile-menu-toggle { display: flex; }
-    .nav-buttons { display: none; }
-
-    .nav-links {
-        display: none;
-        position: fixed;
-        top: 70px;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background: var(--primary-bg);
-        flex-direction: column;
-        padding: 1rem;
-        gap: 0;
-        overflow-y: auto;
-        z-index: 1001;
-    }
-
-    .nav-links.active { display: flex; }
-
-    .nav-links > li > a { color: var(--text-primary) !important; padding: 12px 16px; }
-
-    .has-dropdown .dropdown-menu {
-        position: static;
-        opacity: 1;
-        visibility: visible;
-        transform: none;
-        max-height: 0;
-        overflow: hidden;
-        padding: 0;
-        border: none;
-        background: transparent;
-        box-shadow: none;
-        transition: max-height 0.3s ease;
-    }
-    .has-dropdown.open .dropdown-menu { max-height: 300px; padding: 8px 0; }
-    .dropdown-menu li a { padding-left: 32px; color: var(--text-secondary); }
-
-    .mobile-auth-section {
-        display: flex;
-        gap: 12px;
-        padding: 20px;
-        position: fixed;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        background: var(--secondary-bg);
-        border-top: 1px solid var(--border-color);
-        z-index: 1001;
-        transform: translateY(100%);
-        transition: transform 0.3s ease;
-    }
-    .mobile-auth-section.active { transform: translateY(0); }
-    .mobile-auth-btn { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 14px; border-radius: 8px; font-weight: 600; text-decoration: none; font-family: 'Inter', sans-serif; }
-    .mobile-auth-login { background: transparent; border: 1px solid var(--border-color); color: var(--text-primary); }
-    .mobile-auth-signup { background: var(--gradient-primary); color: white; }
-}
-body { padding-top: 70px; } /* clear fixed header */
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/assets/fonts/source-serif-4-var-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/assets/fonts/source-serif-4-var.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+:root{--paper:#fbfaf6;--ink:#16181b;--ink-2:#40454d;--ink-3:#5b616b;--hair:#d8d3c5;--strong:#8c8a82;--fill:#16181b;--on-fill:#fbfaf6;--accent:#075985;
+  --serif:'Source Serif 4',Georgia,'Times New Roman',serif;--sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+html[data-theme="dark"]{--paper:#111418;--ink:#eceae3;--ink-2:#c3c5c9;--ink-3:#a0a5ad;--hair:#2e343c;--strong:#6d747e;--fill:#eceae3;--on-fill:#111418;--accent:#38a9e4;color-scheme:dark}
+@media (prefers-color-scheme:dark){html:not([data-theme]){--paper:#111418;--ink:#eceae3;--ink-2:#c3c5c9;--ink-3:#a0a5ad;--hair:#2e343c;--strong:#6d747e;--fill:#eceae3;--on-fill:#111418;--accent:#38a9e4;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1rem/1.6 var(--sans)}
+.lp :is(h1,h2,h3){font-family:var(--serif)}
+html:not(.im-dyslexic) body.im-sc-type[data-lp] :is(h1,h2,h3):not(.im-sc *):not(.im-sc){font-family:var(--serif)!important}
+.lp-skip{position:absolute;left:-9999px;top:0;z-index:100000;padding:10px 16px;background:var(--fill);color:var(--on-fill)}
+.lp-skip:focus{left:0}
+.lp{max-width:1280px;margin:0 auto;padding:clamp(28px,5vw,64px) 20px 72px}
+.lp h1{margin:0;max-width:15ch;font-size:clamp(2.1rem,5.4vw,3.5rem);font-weight:700;line-height:1.05;letter-spacing:-.015em;color:var(--ink);text-wrap:balance}
+.lp-lede{margin:18px 0 0;max-width:38em;font:400 clamp(1.05rem,1.5vw,1.2rem)/1.55 var(--serif);color:var(--ink-2)}
+.lp-group{margin-top:clamp(36px,5vw,56px);border-top:2px solid var(--ink)}
+.lp-group h2{margin:0;padding:12px 0 14px;font-size:1.15rem;font-weight:700;line-height:1.3;color:var(--ink)}
+.lp-group ul{list-style:none;margin:0;padding:0}
+.lp-site{position:relative;padding:22px 0 26px;border-top:1px solid var(--hair)}
+.lp-site h3{margin:0;font-size:clamp(1.6rem,3vw,2.15rem);font-weight:700;line-height:1.12;letter-spacing:-.01em}
+.lp-site h3 a{color:var(--ink);text-decoration:none}
+.lp-site h3 a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.14em}
+.lp a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.lp-what{margin:10px 0 0;max-width:36em;color:var(--ink-2)}
+.lp-src{margin:10px 0 0;max-width:42em;font-size:.86rem;line-height:1.5;color:var(--ink-3)}
+.lp-src span{font-weight:600;color:var(--ink-2);margin-right:.35em}
+.lp-shot{display:block;margin:0 0 16px;border:1px solid var(--hair);overflow:hidden}
+.lp img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.lp-stage{display:none}
+@media (min-width:1000px){
+  .lp.has-stage .lp-body{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0 56px}
+  .lp.has-stage .lp-shot{display:none}
+  .lp.has-stage .lp-stage{display:block;position:sticky;top:72px;align-self:start}
+  .lp-frame{display:block;position:relative;aspect-ratio:4/3;border:1px solid var(--strong);background:#fbfaf6;overflow:hidden}
+  .lp-frame img{position:absolute;inset:0;height:100%;clip-path:inset(0 0 100% 0);transition:clip-path .45s cubic-bezier(.2,.7,.2,1),z-index 0s .45s}
+  .lp-frame img.on{clip-path:inset(0);z-index:2;transition:clip-path .45s cubic-bezier(.2,.7,.2,1)}
+  .lp-frame img.was{clip-path:inset(0);z-index:1;transition:none}
+  .lp-cap{margin:10px 0 0;font-size:.9rem;color:var(--ink-2)}
+  .lp.has-stage .lp-site::before{content:"";position:absolute;left:0;top:-1px;height:2px;width:100%;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .35s ease}
+  .lp.has-stage .lp-site.on::before{transform:scaleX(1)}
+}
+@media (min-width:640px) and (max-width:999.98px){
+  .lp-site{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);grid-template-rows:auto auto 1fr;column-gap:28px}
+  .lp-shot{grid-row:1/4;margin:0;align-self:start}
+  .lp-site>:not(.lp-shot){grid-column:2}
+}
+@media (prefers-reduced-motion:reduce){.lp-frame img,.lp-frame img.on,.lp-site::before{transition:none!important}}
+@media print{.lp-stage{display:none!important}}
 </style>
-<style>
-/* ===== ImpactMojo Design System ===== */
-:root {
-    --im-primary-bg: #0F172A;
-    --im-secondary-bg: #1E293B;
-    --im-accent: #0369A1;
-    --im-accent-hover: #0284C7;
-    --im-secondary-accent: #4F46E5;
-    --im-success: #047857;
-    --im-text-primary: #F1F5F9;
-    --im-text-secondary: #CBD5E1;
-    --im-text-muted: #94A3B8;
-    --im-card-bg: #1E293B;
-    --im-hover-bg: #334155;
-    --im-border: #334155;
-    --im-nav-bg: rgba(15, 23, 42, 0.95);
-    --im-gradient: linear-gradient(135deg, #0EA5E9 0%, #6366F1 100%);
-}
-[data-theme="light"] {
-    --im-primary-bg: #F8FAFC;
-    --im-secondary-bg: #FFFFFF;
-    --im-accent: #0284C7;
-    --im-accent-hover: #0369A1;
-    --im-text-primary: #0F172A;
-    --im-text-secondary: #475569;
-    --im-text-muted: #94A3B8;
-    --im-card-bg: #FFFFFF;
-    --im-hover-bg: #F1F5F9;
-    --im-border: #E2E8F0;
-    --im-nav-bg: rgba(248, 250, 252, 0.95);
-}
-
-/* ImpactMojo Top Bar */
-.im-topbar {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 9999;
-    background: var(--im-nav-bg, rgba(15, 23, 42, 0.95));
-    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-    border-bottom: 1px solid var(--im-border, #334155);
-    padding: 0.5rem 1rem;
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 0.75rem; flex-wrap: wrap;
-    font-family: 'Inter', sans-serif;
-}
-.im-topbar a { text-decoration: none; }
-.im-topbar-left {
-    display: flex; align-items: center; gap: 0.75rem;
-}
-.im-topbar-home {
-    display: flex; align-items: center; gap: 0.5rem;
-    color: var(--im-text-primary, #F1F5F9);
-    font-weight: 700; font-size: 1rem;
-    background: var(--im-gradient);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    background-clip: text;
-}
-.im-topbar-home svg { width: 24px; height: 24px; flex-shrink: 0; }
-.im-topbar-right {
-    display: flex; align-items: center; gap: 0.5rem;
-}
-.im-premium-btn {
-    background: var(--im-gradient);
-    color: #fff !important;
-    padding: 0.35rem 0.85rem;
-    border-radius: 6px;
-    font-size: 0.8rem;
-    font-weight: 600;
-    display: flex; align-items: center; gap: 0.35rem;
-    transition: opacity 0.2s;
-    -webkit-text-fill-color: #fff;
-}
-.im-premium-btn:hover { opacity: 0.9; }
-.im-premium-btn svg { width: 14px; height: 14px; }
-
-/* Theme Selector - 3 mode */
-.im-theme-selector {
-    display: flex; gap: 2px;
-    background: var(--im-card-bg, #1E293B);
-    border: 1px solid var(--im-border, #334155);
-    border-radius: 8px; padding: 2px;
-}
-.im-theme-btn {
-    background: transparent; border: none;
-    color: var(--im-text-secondary, #94A3B8);
-    padding: 6px; border-radius: 5px; cursor: pointer;
-    transition: all 0.2s; display: flex; align-items: center;
-    justify-content: center; width: 30px; height: 30px;
-}
-.im-theme-btn:hover {
-    background: var(--im-hover-bg, #334155);
-    color: var(--im-text-primary, #F1F5F9);
-}
-.im-theme-btn.active {
-    background: #027AB8;
-    color: #fff;
-}
-.im-theme-btn svg { width: 16px; height: 16px; }
-
-/* Paper Plane */
-.im-paper-plane {
-    position: fixed; top: 15%; right: 8%;
-    width: 120px; height: 120px;
-    opacity: 0.15; z-index: 0;
-    pointer-events: none;
-    animation: im-fly 25s ease-in-out infinite;
-}
-[data-theme="light"] .im-paper-plane { opacity: 0.2; }
-@keyframes im-fly {
-    0%, 100% { transform: translate(0, 0) rotate(0deg); }
-    20% { transform: translate(60px, -40px) rotate(12deg); }
-    40% { transform: translate(120px, 30px) rotate(-8deg); }
-    60% { transform: translate(40px, 60px) rotate(15deg); }
-    80% { transform: translate(-30px, 20px) rotate(-5deg); }
-}
-
-/* ImpactMojo Footer */
-.im-footer {
-    background: var(--im-secondary-bg, #1E293B);
-    border-top: 1px solid var(--im-border, #334155);
-    padding: 2rem 1rem; margin-top: auto;
-    font-family: 'Inter', sans-serif;
-    color: var(--im-text-secondary, #94A3B8);
-}
-.im-footer-content {
-    max-width: 1100px; margin: 0 auto;
-}
-.im-footer-made {
-    text-align: center; margin-bottom: 1.5rem;
-    font-size: 0.9rem; color: var(--im-text-muted, #64748B);
-}
-.im-footer-made a { color: var(--im-accent, #0EA5E9); }
-.im-footer-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 1.5rem; margin-bottom: 1.5rem;
-}
-.im-footer-section h4 {
-    font-family: 'Inter', sans-serif;
-    color: var(--im-text-primary, #F1F5F9);
-    font-size: 0.9rem; margin-bottom: 0.75rem;
-    font-weight: 600;
-}
-.im-footer-section ul { list-style: none; padding: 0; margin: 0; }
-.im-footer-section li { margin-bottom: 0.4rem; }
-.im-footer-section a {
-    color: var(--im-text-secondary, #94A3B8);
-    text-decoration: none; font-size: 0.85rem;
-    transition: color 0.2s;
-}
-.im-footer-section a:hover { color: var(--im-accent, #0EA5E9); }
-.im-footer-bottom {
-    text-align: center; padding-top: 1rem;
-    border-top: 1px solid var(--im-border, #334155);
-    font-size: 0.8rem; color: var(--im-text-muted, #64748B);
-}
-.im-footer-bottom p { margin: 0.25rem 0; }
-.im-footer-bottom a { color: var(--im-accent, #0EA5E9); text-decoration: none; }
-
-/* Mobile Responsive */
-@media (max-width: 768px) {
-    .im-topbar { padding: 0.4rem 0.75rem; gap: 0.5rem; }
-    .im-topbar-home { font-size: 0.85rem; }
-    .im-topbar-home svg { width: 20px; height: 20px; }
-    .im-premium-btn { padding: 0.3rem 0.6rem; font-size: 0.75rem; }
-    .im-theme-btn { width: 26px; height: 26px; padding: 4px; }
-    .im-theme-btn svg { width: 14px; height: 14px; }
-    .im-paper-plane { width: 80px; height: 80px; top: 10%; right: 5%; }
-    .im-footer-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
-}
-@media (max-width: 480px) {
-    .im-footer-grid { grid-template-columns: 1fr; }
-    .im-topbar-home span { display: none; }
-}
-
-/* ImpactMojo Global Font Overrides */
-body { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important; } h1, h2, h3 {font-family: 'Amaranth', 'Inter', system-ui, sans-serif;}
-h1, h2, h3, h4, h5, h6 { font-family: 'Inter', sans-serif !important; }
-code, pre, .monospace, kbd, samp { font-family: 'JetBrains Mono', monospace !important; }
-/* Phone: the bar carries six controls and ran 100px past the screen, cutting off Premium and the theme buttons. Browse is hidden (the logo goes home), Premium becomes an icon, and the system-theme button goes (light and dark stay), so the bar stays on one row. */
-@media (max-width: 640px) {
-    .im-topbar { flex-wrap: nowrap; }
-    .im-topbar-right { flex: 1 1 0; min-width: 0; flex-wrap: nowrap; justify-content: flex-end; gap: 0.3rem; }
-    .im-browse-btn { display: none !important; }
-    .im-premium-btn { font-size: 0 !important; gap: 0 !important; padding: 0.45rem !important; min-width: 36px; min-height: 36px; justify-content: center; }
-    .im-premium-btn svg { width: 18px; height: 18px; }
-    .im-theme-btn[data-imtheme="system"] { display: none; }
-    .im-theme-btn { width: 34px; height: 34px; }
-    .im-topbar-home, .im-topbar-right .auth-logged-out, .im-topbar-right .auth-logged-in { display: inline-flex; align-items: center; min-height: 36px; }
-    .tab-btn { min-height: 40px; }
-}
-</style>
-<!-- SEO meta (autogenerated) -->
-<meta name="robots" content="index, follow">
-
-</head>
-<body class="ib">
-<a href="#main-content" class="im-skip-link">Skip to content</a><style>.im-skip-link{position:absolute;left:-9999px;top:0;background:#0369A1;color:#fff;padding:8px 16px;z-index:100000;border-radius:0 0 6px 0;font:600 .85rem/1.2 Inter,system-ui,sans-serif;text-decoration:none}.im-skip-link:focus{left:0}
-/* Theme-scoped contrast corrections. The pairs below resolve to
-   different colours per theme, so no single value clears WCAG AA in
-   both: a near-white ground needs a dark ink and a near-slate ground
-   a light one. Light values sit on the rules themselves; these carry
-   the dark ones, for the unstamped default and for either explicit
-   choice. Enforced by scripts/check-theme-contrast.py. */
-@media (prefers-color-scheme: dark) { body:not(.light-mode):not([data-theme="light"]) .card-tag { background: #2B3748; } }
-body.dark-mode .card-tag, [data-theme="dark"] .card-tag, html.dark .card-tag { background: #2B3748; }
-/* This page declares one palette and no dark block: in dark mode the site
-   chrome paints the body #0F172A while these tokens stay. The inks above are
-   right on the light surface and about 3:1 on the dark one, so the dark theme
-   takes the brighter pair. */
-@media (prefers-color-scheme: dark){:root{--accent-color:#38BDF8;--danger-color:#FCA5A5;--im-accent:#38BDF8;--im-secondary-accent:#A5B4FC;--im-success:#6EE7B7;--secondary-accent:#A5B4FC;--success-color:#6EE7B7;--warning-color:#FCD34D;}}
-[data-theme="dark"],body.dark-mode,html.dark{--accent-color:#38BDF8;--danger-color:#FCA5A5;--im-accent:#38BDF8;--im-secondary-accent:#A5B4FC;--im-success:#6EE7B7;--secondary-accent:#A5B4FC;--success-color:#6EE7B7;--warning-color:#FCD34D;}
-</style>
-
-
-<!-- Mobile Menu Overlay -->
-<div id="mobileMenuOverlay" onclick="closeMobileMenu()"></div>
-
-<!-- ── HEADER ──────────────────────────────────────────────── -->
-<header class="header" role="banner">
-    <nav class="nav-container" role="navigation" aria-label="Main navigation">
-        <a class="logo-container" href="index.html">
-            <div class="logo-svg">
-                <img alt="ImpactMojo logo" src="assets/images/ImpactMojo%20Logo.png" width="48" height="48" loading="lazy">
-            </div>
-            <div class="logo-text">
-                <div class="logo-main">ImpactMojo</div>
-                <div class="logo-tagline">Development Know-How</div>
-            </div>
-        </a>
-
-        <button class="mobile-menu-toggle" id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle menu" type="button">
-            <span class="hamburger-line"></span>
-            <span class="hamburger-line"></span>
-            <span class="hamburger-line"></span>
-        </button>
-
-        <div class="mobile-auth-section" id="mobileAuthSection">
-            <a href="login.html" class="mobile-auth-btn mobile-auth-login" onclick="closeMobileMenu()">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
-                Log In
-            </a>
-            <a href="signup.html" class="mobile-auth-btn mobile-auth-signup" onclick="closeMobileMenu()">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
-                Sign Up
-            </a>
-        </div>
-
-        <ul class="nav-links" id="navLinks">
-            <li><a href="index.html" onclick="closeMobileMenu()">Home</a></li>
-            <li class="has-dropdown">
-                <a href="javascript:void(0)" onclick="toggleMobileDropdown(event, this)">Learn
-                    <svg class="dropdown-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                </a>
-                <ul class="dropdown-menu">
-                    <li><a href="catalog.html" onclick="closeMobileMenu()">Catalog</a></li>
-                    <li><a href="/products.html">Products &amp; Kits</a></li>
-                    <li><a href="handouts.html" onclick="closeMobileMenu()">Resources</a></li>
-                    <li><a href="premium.html" onclick="closeMobileMenu()">Membership</a></li>
-                </ul>
-            </li>
-            <li class="has-dropdown">
-                <a href="javascript:void(0)" onclick="toggleMobileDropdown(event, this)">Services
-                    <svg class="dropdown-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                </a>
-                <ul class="dropdown-menu">
-                    <li><a href="coaching.html" onclick="closeMobileMenu()">Coaching</a></li>
-                    <li><a href="workshops.html" onclick="closeMobileMenu()">Workshops</a></li>
-                </ul>
-            </li>
-            <li class="has-dropdown">
-                <a href="javascript:void(0)" onclick="toggleMobileDropdown(event, this)">About Us
-                    <svg class="dropdown-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                </a>
-                <ul class="dropdown-menu">
-                    <li><a href="about.html" onclick="closeMobileMenu()">About ImpactMojo</a></li>
-                    <li><a href="contact.html" onclick="closeMobileMenu()">Contact</a></li>
-                    <li><a href="community/" onclick="closeMobileMenu()">Community</a></li>
-                </ul>
-            </li>
-            <li><a href="blog.html" onclick="closeMobileMenu()">Blog</a></li>
-        </ul>
-
-        <div class="nav-buttons">
-            <div class="theme-selector" aria-label="Theme selection">
-                <button class="theme-btn" data-theme="system" title="System theme" aria-label="Use system theme">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
-                </button>
-                <button class="theme-btn" data-theme="light" title="Light theme" aria-label="Use light theme">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
-                </button>
-                <button class="theme-btn" data-theme="dark" title="Dark theme" aria-label="Use dark theme">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-                </button>
-            </div>
-        </div>
-    </nav>
-</header>
-<a id="main-content" tabindex="-1"></a>
-
-<!-- Mobile Menu Overlay -->
-<div class="mobile-menu-overlay" id="mobileMenuOverlay" onclick="closeMobileMenu()"></div>
-
-<!-- ── HERO ────────────────────────────────────────────────── -->
-<section class="hero">
-    <span class="hero-eyebrow">Data Room · Our other work</span>
-    <h1>Related <span>Projects</span></h1>
-    <p>Data sites, libraries and research tools connected to ImpactMojo. All are free to read and use.</p>
-    <div class="hero-stats">
-        <div class="hero-stat">
-            <div class="number" id="projectCount">15</div>
-            <div class="label">Projects</div>
-        </div>
-        <div class="hero-stat">
-            <div class="number">India</div>
-            <div class="label">Main focus</div>
-        </div>
-        <div class="hero-stat">
-            <div class="number">Free</div>
-            <div class="label">To use</div>
-        </div>
-    </div>
-    <svg class="paper-plane" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-        <path d="M50,150 L150,50 L50,100 L80,130 Z" fill="none" stroke="#0EA5E9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M80,130 L150,50" stroke="#10B981" stroke-width="2" stroke-dasharray="4,4"/>
-        <circle cx="150" cy="50" r="4" fill="#6366F1"/>
-        <circle cx="40" cy="155" r="2" fill="#0EA5E9" opacity="0.6"/>
-        <circle cx="35" cy="165" r="1.5" fill="#6366F1" opacity="0.4"/>
-        <circle cx="45" cy="170" r="1" fill="#10B981" opacity="0.5"/>
-    </svg>
-</section>
-
-<!-- ── CONTEXT ─────────────────────────────────────────────── -->
-<section class="context-section">
-    <div class="context-container">
-        <h2>What is here?</h2>
-        <p>These projects have their own sites. The dashboards draw on open data about India, the libraries collect case studies, papers and policy documents, and the tools help you plan a study or check your data. Each one goes further than an ImpactMojo page can on its subject.</p>
-        <div class="context-features">
-            <div class="context-feature">
-                <svg class="context-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-                <h3>Real data</h3>
-                <p>Figures from the National Crime Records Bureau, NFHS, World Bank, Climate TRACE and other named sources</p>
-            </div>
-            <div class="context-feature">
-                <svg class="context-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-                <h3>Open source</h3>
-                <p>The code for the tools and dashboards is public, so you can see how a figure was made</p>
-            </div>
-            <div class="context-feature">
-                <svg class="context-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>
-                <h3>Interactive</h3>
-                <p>Charts, maps and tables you can filter, compare and download</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ── PROJECTS ────────────────────────────────────────────── -->
-<section class="projects-section">
-    <div class="section-header">
-        <h2>Data dashboards</h2>
-        <p>Interactive visualizations powered by open data APIs</p>
-    </div>
-
-    <div class="projects-grid">
-
-        <!-- How India Lives: 259 maps -->
-        <a href="https://howindialives.impactmojo.in" target="_blank" rel="noopener" class="project-card">
-            <div class="card-banner" style="background: linear-gradient(135deg, #C0392B 0%, #8E44AD 50%, #2C3E50 100%);">
-                <svg class="banner-icon-img" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6v16l7-4 8 4 7-4V2l-7 4-8-4-7 4z"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
-                <span class="banner-label">259 Maps</span>
-                <span class="banner-source">NFHS-5 and NFHS-6 · Census · NCRB · PLFS</span>
-            </div>
-            <div class="card-body">
-                <h3>How India Lives: A Map Atlas of India's Diversity</h3>
-                <p class="card-desc">
-                    259 state-level choropleth maps across 12 themes: demography, health, gender, economy, caste, religion, education, environment and more. Each map comes with a note on what the differences between states mean for policy.
-                </p>
-                <div class="card-tags">
-                    <span class="card-tag">Maps</span>
-                    <span class="card-tag">India</span>
-                    <span class="card-tag">NFHS</span>
-                    <span class="card-tag">Census</span>
-                    <span class="card-tag">Gender</span>
-                    <span class="card-tag">Health</span>
-                    <span class="card-tag">Policy</span>
-                </div>
-            </div>
-            <div class="card-footer">
-                <span class="card-meta">259 maps · 12 themes · 36 states/UTs</span>
-                <span class="card-cta">Explore →</span>
-            </div>
-        </a>
-
-        <!-- Climate TRACE India -->
-        <a href="https://climatetrace.impactmojo.in" target="_blank" rel="noopener" class="project-card">
-            <div class="card-banner" style="background: linear-gradient(135deg, #1e3a5f 0%, #0f172a 50%, #1a4731 100%);">
-                <svg class="banner-icon-img" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-                <span class="banner-label live">Live data</span>
-                <span class="banner-source">Climate TRACE API v6</span>
-            </div>
-            <div class="card-body">
-                <h3>India Climate Emissions Dashboard</h3>
-                <p class="card-desc">
-                    Satellite-verified greenhouse gas emissions for India: sector breakdowns, the largest coal power plants and steel mills, and the trend by year.
-                </p>
-                <div class="card-tags">
-                    <span class="card-tag">Climate</span>
-                    <span class="card-tag">Emissions</span>
-                    <span class="card-tag">India</span>
-                    <span class="card-tag">Coal</span>
-                    <span class="card-tag">Agriculture</span>
-                    <span class="card-tag">Chart.js</span>
-                </div>
-            </div>
-            <div class="card-footer">
-                <span class="card-meta">2024 data · 10 sectors · Year toggle (2024/2025)</span>
-                <span class="card-cta">Explore →</span>
-            </div>
-        </a>
-
-        <!-- India Development Indicators -->
-        <a href="https://devindicators.impactmojo.in" target="_blank" rel="noopener" class="project-card">
-            <div class="card-banner" style="background: linear-gradient(135deg, #4338ca 0%, #6366f1 100%);">
-                <svg class="banner-icon-img" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-                <span class="banner-label live">Live dashboard</span>
-            </div>
-            <div class="card-body">
-                <h3>India Development Indicators</h3>
-                <p class="card-desc">
-                    India's income, growth, population, life expectancy, infant deaths, literacy, electricity and internet access, drawn live from World Bank open data.
-                </p>
-                <div class="card-tags">
-                    <span class="card-tag">World Bank</span>
-                    <span class="card-tag">Development</span>
-                    <span class="card-tag">India</span>
-                    <span class="card-tag">Chart.js</span>
-                </div>
-            </div>
-            <div class="card-footer">
-                <span class="card-meta">GDP · Health · Literacy · Access</span>
-                <span class="card-cta">Explore →</span>
-            </div>
-        </a>
-
-
-        <!-- JanVayu -->
-        <a href="https://www.janvayu.in/" target="_blank" rel="noopener" class="project-card">
-            <div class="card-banner" style="background: linear-gradient(135deg, #dc2626 0%, #f59e0b 100%);">
-                <svg class="banner-icon-img" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></svg>
-                <span class="banner-label live">Live platform</span>
-            </div>
-            <div class="card-body">
-                <h3>JanVayu: Air Quality Accountability</h3>
-                <p class="card-desc">
-                    Citizen-led platform tracking live air pollution across Indian cities: real-time PM2.5 &amp; AQI monitoring, health impact analysis, economic cost estimates, and policy effectiveness tracking.
-                </p>
-                <div class="card-tags">
-                    <span class="card-tag">Air Quality</span>
-                    <span class="card-tag">Health</span>
-                    <span class="card-tag">India</span>
-                    <span class="card-tag">Real-time</span>
-                </div>
-            </div>
-            <div class="card-footer">
-                <span class="card-meta">Live data · PM2.5 · AQI · Policy tracking</span>
-                <span class="card-cta">Visit →</span>
-            </div>
-        </a>
-
-        <!-- Some Perspective -->
-        <a href="https://someperspective.info/" target="_blank" rel="noopener" class="project-card">
-            <div class="card-banner" style="background: linear-gradient(135deg, #7c3aed 0%, #a78bfa 100%);">
-                <svg class="banner-icon-img" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-                <span class="banner-label">Research platform</span>
-            </div>
-            <div class="card-body">
-                <h3>Some Perspective: India's Political Economy</h3>
-                <p class="card-desc">
-                    Data-driven research platform analysing India's political economy (2004–2026): GDP growth vs employment stagnation, inequality, democratic quality, with novel indices (SSI, FCI, DQI) and downloadable datasets.
-                </p>
-                <div class="card-tags">
-                    <span class="card-tag">Political Economy</span>
-                    <span class="card-tag">Inequality</span>
-                    <span class="card-tag">India</span>
-                    <span class="card-tag">Research</span>
-                </div>
-            </div>
-            <div class="card-footer">
-                <span class="card-meta">2004–2026 · 3 indices · Interactive charts</span>
-                <span class="card-cta">Visit →</span>
-            </div>
-        </a>
-
-        <!-- Adani and Ambani: India's largest business houses -->
-        <a href="https://industrygroups.impactmojo.in" target="_blank" rel="noopener" class="project-card">
-            <div class="card-banner" style="background: linear-gradient(135deg, #b45309 0%, #d97706 100%);">
-                <svg class="banner-icon-img" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="6" width="22" height="12" rx="2"/><path d="M1 10h22"/><path d="M6 6v-2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"/></svg>
-                <span class="banner-label live">Live database</span>
-            </div>
-            <div class="card-body">
-                <h3>Adani and Ambani: India's largest business houses</h3>
-                <p class="card-desc">
-                    Where the Adani and Reliance groups have built, bought or been awarded infrastructure, with the government's documented role, on one map and in one table with sources.
-                </p>
-                <div class="card-tags">
-                    <span class="card-tag">Infrastructure</span>
-                    <span class="card-tag">Governance</span>
-                    <span class="card-tag">India</span>
-                    <span class="card-tag">Database</span>
-                </div>
-            </div>
-            <div class="card-footer">
-                <span class="card-meta">Map · Table · Working paper</span>
-                <span class="card-cta">Explore →</span>
-            </div>
-        </a>
-
-        <!-- SDG Progress Tracker -->
-        <a href="https://sdgtracker.impactmojo.in" target="_blank" rel="noopener" class="project-card">
-            <div class="card-banner" style="background: linear-gradient(135deg, #059669 0%, #10b981 100%);">
-                <svg class="banner-icon-img" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
-                <span class="banner-label live">Live dashboard</span>
-            </div>
-            <div class="card-body">
-                <h3>SDG Progress Tracker: India</h3>
-                <p class="card-desc">
-                    India's progress on all 17 UN Sustainable Development Goals: scores, trends, radar comparisons, and category breakdowns toward the 2030 Agenda.
-                </p>
-                <div class="card-tags">
-                    <span class="card-tag">SDGs</span>
-                    <span class="card-tag">India</span>
-                    <span class="card-tag">UN Data</span>
-                    <span class="card-tag">Chart.js</span>
-                </div>
-            </div>
-            <div class="card-footer">
-                <span class="card-meta">17 goals · Radar chart · Year-over-year trends</span>
-                <span class="card-cta">Explore →</span>
-            </div>
-        </a>
-
-    </div>
-</section>
-
-<section class="projects-section">
-    <div class="section-header">
-        <h2>Reading and policy</h2>
-        <p>Essays, case studies, papers and new policy documents</p>
-    </div>
-
-    <div class="projects-grid">
-
-        <a href="https://whatcounts.in/" target="_blank" rel="noopener" class="project-card">
-            <div class="card-banner" style="background: #1F2937;">
-                <svg class="banner-icon-img" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h8M8 11h6"/></svg>
-                <span class="banner-label">Essays and book</span>
-                <span class="banner-source">Routledge, March 2027</span>
-            </div>
-            <div class="card-body">
-                <h3>The Measurement Trap</h3>
-                <p class="card-desc">
-                    Essays on what Indian official statistics count, when they were last counted and what the gaps mean. Companion to a forthcoming book of the same name.
-                </p>
-                <div class="card-tags">
-                    <span class="card-tag">Statistics</span>
-                    <span class="card-tag">Measurement</span>
-                    <span class="card-tag">India</span>
-                </div>
-            </div>
-            <div class="card-footer">
-                <span class="card-meta">Essays · Chronology · Reading list</span>
-                <span class="card-cta">Visit →</span>
-            </div>
-        </a>
-
-        <a href="https://policydhara.impactmojo.in/" target="_blank" rel="noopener" class="project-card">
-            <div class="card-banner" style="background: #1E3A8A;">
-                <svg class="banner-icon-img" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h7M9 17h5"/></svg>
-                <span class="banner-label">Updated through the day</span>
-                <span class="banner-source">Regulators, ministries, PRS</span>
-            </div>
-            <div class="card-body">
-                <h3>PolicyDhara</h3>
-                <p class="card-desc">
-                    Indian bills, rules, circulars and committee reports in one searchable place, with a section on programmes that have a published evaluation.
-                </p>
-                <div class="card-tags">
-                    <span class="card-tag">Policy</span>
-                    <span class="card-tag">Law</span>
-                    <span class="card-tag">Evidence</span>
-                    <span class="card-tag">India</span>
-                </div>
-            </div>
-            <div class="card-footer">
-                <span class="card-meta">Policy feed · Evidence · Search</span>
-                <span class="card-cta">Visit →</span>
-            </div>
-        </a>
-
-        <a href="https://varnasr.github.io/dev-case-studies/" target="_blank" rel="noopener" class="project-card">
-            <div class="card-banner" style="background: #065F46;">
-                <svg class="banner-icon-img" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h7M9 17h5"/></svg>
-                <span class="banner-label">Library</span>
-                <span class="banner-source">Cited sources</span>
-            </div>
-            <div class="card-body">
-                <h3>Dev Case Studies</h3>
-                <p class="card-desc">
-                    Case studies of development programmes across the Global South, each with its references and a note on the kind of evidence it rests on.
-                </p>
-                <div class="card-tags">
-                    <span class="card-tag">Case studies</span>
-                    <span class="card-tag">Teaching</span>
-                    <span class="card-tag">Evidence</span>
-                </div>
-            </div>
-            <div class="card-footer">
-                <span class="card-meta">By topic, country and region</span>
-                <span class="card-cta">Visit →</span>
-            </div>
-        </a>
-
-        <a href="https://devdiscourses.impactmojo.in/" target="_blank" rel="noopener" class="project-card">
-            <div class="card-banner" style="background: #78350F;">
-                <svg class="banner-icon-img" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h8M8 11h6"/></svg>
-                <span class="banner-label">Library</span>
-                <span class="banner-source">Papers, books, reports</span>
-            </div>
-            <div class="card-body">
-                <h3>Development Discourses</h3>
-                <p class="card-desc">
-                    A reading library for development practice in South Asia. Each entry says whether it is open access, free to read or behind a paywall.
-                </p>
-                <div class="card-tags">
-                    <span class="card-tag">Reading</span>
-                    <span class="card-tag">Research</span>
-                    <span class="card-tag">South Asia</span>
-                </div>
-            </div>
-            <div class="card-footer">
-                <span class="card-meta">By topic, type and access</span>
-                <span class="card-cta">Visit →</span>
-            </div>
-        </a>
-
-    </div>
-</section>
-
-<section class="projects-section">
-    <div class="section-header">
-        <h2>Research tools and code</h2>
-        <p>For planning studies, checking data and practising analysis</p>
-    </div>
-
-    <div class="projects-grid">
-
-        <a href="https://idealogworks.foo/" target="_blank" rel="noopener" class="project-card">
-            <div class="card-banner" style="background: #4C1D95;">
-                <svg class="banner-icon-img" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg>
-                <span class="banner-label">Browser tools</span>
-                <span class="banner-source">Nothing to install</span>
-            </div>
-            <div class="card-body">
-                <h3>Experiments</h3>
-                <p class="card-desc">
-                    Working tools that show their arithmetic: trial and sample planning, causal inference, poverty measures, wage gaps, heat stress, survey checks and legal calculators.
-                </p>
-                <div class="card-tags">
-                    <span class="card-tag">Econometrics</span>
-                    <span class="card-tag">Surveys</span>
-                    <span class="card-tag">Law</span>
-                    <span class="card-tag">Climate</span>
-                </div>
-            </div>
-            <div class="card-footer">
-                <span class="card-meta">Tools for research and practice</span>
-                <span class="card-cta">Visit →</span>
-            </div>
-        </a>
-
-        <a href="https://openstacks.dev/" target="_blank" rel="noopener" class="project-card">
-            <div class="card-banner" style="background: #134E4A;">
-                <svg class="banner-icon-img" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg>
-                <span class="banner-label">Open source</span>
-                <span class="banner-source">Python, R, Stata</span>
-            </div>
-            <div class="card-body">
-                <h3>OpenStacks for Change</h3>
-                <p class="card-desc">
-                    Open code for development research: loaders for survey microdata, fieldwork checks, and inequality and survey estimation.
-                </p>
-                <div class="card-tags">
-                    <span class="card-tag">Code</span>
-                    <span class="card-tag">Surveys</span>
-                    <span class="card-tag">Open source</span>
-                </div>
-            </div>
-            <div class="card-footer">
-                <span class="card-meta">InsightStack · FieldStack · EquityStack</span>
-                <span class="card-cta">Visit →</span>
-            </div>
-        </a>
-
-        <a href="https://varnasr.github.io/devdata-practice/" target="_blank" rel="noopener" class="project-card">
-            <div class="card-banner" style="background: #713F12;">
-                <svg class="banner-icon-img" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>
-                <span class="banner-label">Practice data</span>
-                <span class="banner-source">Synthetic</span>
-            </div>
-            <div class="card-body">
-                <h3>DevData Practice</h3>
-                <p class="card-desc">
-                    Made-up datasets with the true answers written down, so students can check their own analysis of trials, panels and surveys.
-                </p>
-                <div class="card-tags">
-                    <span class="card-tag">Teaching</span>
-                    <span class="card-tag">Data</span>
-                    <span class="card-tag">Methods</span>
-                </div>
-            </div>
-            <div class="card-footer">
-                <span class="card-meta">CSV and Parquet · Answer key</span>
-                <span class="card-cta">Visit →</span>
-            </div>
-        </a>
-
-    </div>
-</section>
-
-<!-- ── FOOTER ──────────────────────────────────────────────── -->
-<footer class="site-footer">
-    <div class="footer-inner">
-        <p>&copy; 2026 <a href="/">ImpactMojo</a>. All rights reserved. Made in India. Code under MIT; content under CC BY-NC-ND 4.0.</p>
-        <p class="footer-sub">
-            <a href="/about">About</a> ·
-            <a href="/contact.html">Contact</a> ·
-            <a href="/privacy-policy">Privacy</a> ·
-            <a href="/terms-of-service">Terms</a> ·
-            <a href="https://github.com/ImpactMojo/ImpactMojo" target="_blank" rel="noopener">GitHub</a>
-        </p>
-    </div>
-    <p style="margin-top: 0.5rem;"><a href="/docs/" rel="noopener noreferrer" target="_blank">Documentation</a></p>
-</footer>
-
-<!-- ── THEME MANAGEMENT ────────────────────────────────────── -->
 <script src="/js/theme.js?v=ca787a55"></script>
-
-<!-- ImpactMojo Theme Toggle JS -->
-
-<!-- ImpactMojo Paper Plane -->
-<svg class="im-paper-plane" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <path d="M50,150 L150,50 L50,100 L80,130 Z" fill="none" stroke="#0EA5E9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M80,130 L150,50" stroke="#10B981" stroke-width="2" stroke-dasharray="4,4"/>
-    <circle cx="150" cy="50" r="4" fill="#6366F1"/>
-    <circle cx="40" cy="155" r="2" fill="#0EA5E9" opacity="0.6"/>
-    <circle cx="35" cy="165" r="1.5" fill="#6366F1" opacity="0.4"/>
-    <circle cx="45" cy="170" r="1" fill="#10B981" opacity="0.5"/>
-</svg>
-
+</head>
+<body data-lp>
+<a href="#main-content" class="lp-skip">Skip to content</a>
+<main id="main-content" class="lp">
+  <div class="lp-body">
+    <div class="lp-list">
+      <h1>The sites we run beside this one</h1>
+      <p class="lp-lede">Each has its own address and one job: a set of figures about India, a tracker, or a library. All of them are free to use and carry the same top bar as this page, so you can move between them.</p>
+      <section class="lp-group">
+        <h2>Data about India</h2>
+        <ul>
+          <li class="lp-site">
+            <a class="lp-shot" href="https://howindialives.impactmojo.in/" tabindex="-1" aria-hidden="true"><img src="/assets/images/sites/how-india-lives.webp" alt="" width="1200" height="900" loading="lazy" decoding="async"></a>
+            <h3><a href="https://howindialives.impactmojo.in/">How India Lives</a></h3>
+            <p class="lp-what">An atlas of the states: health, gender, food, work, caste, religion and schooling, on printed map sheets and on one map you can change yourself. In English and Hindi.</p>
+            <p class="lp-src"><span>Sources</span> National Family Health Survey, Census, National Crime Records Bureau, Periodic Labour Force Survey</p>
+          </li>
+          <li class="lp-site">
+            <a class="lp-shot" href="https://climatetrace.impactmojo.in/" tabindex="-1" aria-hidden="true"><img src="/assets/images/sites/climate-emissions.webp" alt="" width="1200" height="900" loading="lazy" decoding="async"></a>
+            <h3><a href="https://climatetrace.impactmojo.in/">Climate Emissions</a></h3>
+            <p class="lp-what">Estimates of India's greenhouse gas emissions by year, month, gas and sector, with the largest power and steel plants on a map.</p>
+            <p class="lp-src"><span>Sources</span> Climate TRACE</p>
+          </li>
+          <li class="lp-site">
+            <a class="lp-shot" href="https://devindicators.impactmojo.in/" tabindex="-1" aria-hidden="true"><img src="/assets/images/sites/development-indicators.webp" alt="" width="1200" height="900" loading="lazy" decoding="async"></a>
+            <h3><a href="https://devindicators.impactmojo.in/">Development Indicators</a></h3>
+            <p class="lp-what">Income, life expectancy, literacy, electricity, internet use and jobs since 2000, the Union Budget's largest capital demands, and human development in every state.</p>
+            <p class="lp-src"><span>Sources</span> World Bank, Union Budget, UNDP, Global Data Lab</p>
+          </li>
+          <li class="lp-site">
+            <a class="lp-shot" href="https://sdgtracker.impactmojo.in/" tabindex="-1" aria-hidden="true"><img src="/assets/images/sites/sdg-progress.webp" alt="" width="1200" height="900" loading="lazy" decoding="async"></a>
+            <h3><a href="https://sdgtracker.impactmojo.in/">SDG Progress</a></h3>
+            <p class="lp-what">How India scored on each Sustainable Development Goal, what has changed between editions, and how the United Nations network rated the same goals.</p>
+            <p class="lp-src"><span>Sources</span> NITI Aayog, UN Sustainable Development Solutions Network</p>
+          </li>
+          <li class="lp-site">
+            <a class="lp-shot" href="https://industrygroups.impactmojo.in/" tabindex="-1" aria-hidden="true"><img src="/assets/images/sites/adani-and-ambani.webp" alt="" width="1200" height="900" loading="lazy" decoding="async"></a>
+            <h3><a href="https://industrygroups.impactmojo.in/">Adani and Ambani</a></h3>
+            <p class="lp-what">What the two largest business houses have built, bought or been awarded, the government's documented role in each project, and a working paper on the record.</p>
+            <p class="lp-src"><span>Sources</span> Company filings, regulators, auditors and courts</p>
+          </li>
+        </ul>
+      </section>
+      <section class="lp-group">
+        <h2>Reading and policy</h2>
+        <ul>
+          <li class="lp-site">
+            <a class="lp-shot" href="https://policydhara.impactmojo.in/" tabindex="-1" aria-hidden="true"><img src="/assets/images/sites/policydhara.webp" alt="" width="1200" height="900" loading="lazy" decoding="async"></a>
+            <h3><a href="https://policydhara.impactmojo.in/">PolicyDhara</a></h3>
+            <p class="lp-what">New policy documents from ministries, regulators and Parliament, sorted by sector and kind, with the Union Budget and the evidence on schemes.</p>
+            <p class="lp-src"><span>Sources</span> Ministries, regulators, PRS Legislative Research</p>
+          </li>
+          <li class="lp-site">
+            <a class="lp-shot" href="https://devdiscourses.impactmojo.in/" tabindex="-1" aria-hidden="true"><img src="/assets/images/sites/development-discourses.webp" alt="" width="1200" height="900" loading="lazy" decoding="async"></a>
+            <h3><a href="https://devdiscourses.impactmojo.in/">Development Discourses</a></h3>
+            <p class="lp-what">A library of research papers, books and grey literature for people working in South Asia. Each entry says whether you can read it without paying.</p>
+            <p class="lp-src"><span>Sources</span> Publishers' and authors' own pages</p>
+          </li>
+        </ul>
+      </section>
+    </div>
+    <div class="lp-stage" aria-hidden="true">
+      <a class="lp-frame" tabindex="-1"></a>
+      <p class="lp-cap"></p>
+    </div>
+  </div>
+</main>
+<script>
+(function(){
+  // On a wide screen one large picture follows the list. Without this script
+  // every site keeps its own picture beside its name.
+  var root=document.querySelector('.lp'),stage=document.querySelector('.lp-stage');
+  var frame=stage.querySelector('.lp-frame'),cap=stage.querySelector('.lp-cap');
+  var sites=[].slice.call(document.querySelectorAll('.lp-site')),wide=matchMedia('(min-width:1000px)'),now=-1,imgs=[];
+  function show(i){
+    if(i===now)return;
+    imgs.forEach(function(m,k){m.classList.toggle('was',k===now);m.classList.toggle('on',k===i)});
+    sites.forEach(function(s,k){s.classList.toggle('on',k===i)});
+    var a=sites[i].querySelector('h3 a');frame.href=a.href;cap.textContent=a.hostname;now=i;
+  }
+  function build(){
+    if(!wide.matches||imgs.length)return;
+    imgs=sites.map(function(s){var m=new Image();m.alt='';m.decoding='async';m.src=s.querySelector('img').getAttribute('src');frame.appendChild(m);return m});
+    root.classList.add('has-stage');show(0);
+  }
+  sites.forEach(function(s,i){['mouseenter','focusin'].forEach(function(e){s.addEventListener(e,function(){if(imgs.length)show(i)})})});
+  var t;addEventListener('scroll',function(){
+    if(!imgs.length||!wide.matches||t)return;
+    t=requestAnimationFrame(function(){t=0;var line=innerHeight*.38,best=0;
+      sites.forEach(function(s,i){if(s.getBoundingClientRect().top<=line)best=i});
+      if(innerHeight+scrollY>=document.body.scrollHeight-260)best=sites.length-1;
+      if(!root.querySelector('.lp-site:hover,.lp-site:focus-within'))show(best)});
+  },{passive:true});
+  wide.addEventListener('change',build);build();
+})();
+</script>
 
 <!-- Supabase Auth -->
 <script src="/js/vendor/supabase-js-2.114.0.js"></script>
@@ -1540,6 +213,6 @@ body.dark-mode .card-tag, [data-theme="dark"] .card-tag, html.dark .card-tag { b
 <script src="/js/config.js?v=7c56119b"></script>
 <script src="/js/auth.js?v=1e729646"></script>
 <script src="/js/translate-sarvam.js?v=a15ba5ec" defer></script>
-  <script src="/js/site-chrome.js?v=cedf138c" defer></script>
+  <script src="/js/site-chrome.js?v=4cb57fd1" defer></script>
 </body>
 </html>

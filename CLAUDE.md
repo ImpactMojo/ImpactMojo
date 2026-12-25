@@ -43,7 +43,8 @@ Free development education platform for South Asia. Static HTML/CSS/JS, Supabase
 - **Part of `catalog.html` is generated.** `scripts/build-catalog-extras.py` writes Practice Packs, challenges, Data Notes, theories, Fundamentals, Code School courses, Specials and missing reading companions between the `catalog:generated` markers from `data/search-index.json`; CI fails if it is stale. See testing.md item 41.
 - **Fixing a defect? File a `bug` issue first, then fix, then cite it as `(#NNN)` in `### Fixed`** — the public Known Issues page can only show what was filed. See `docs/bug-reporting.md`
 
-- **Six subdomain sites carry a copy of `js/site-chrome.js`.** After changing it, or `css/site-chrome-guest.css`, `css/data-site.css`, `js/data-forms.js`, `js/india-outline.js` or `js/ga-load.js`, run `python3 scripts/sync-guest-chrome.py` with those repositories cloned beside this one, and commit in each. `--check` names a stale copy; CI cannot run it.
+- **Eight subdomain sites carry a copy of `js/site-chrome.js`, the site icons and the shared fonts.** After changing it, or `css/site-chrome-guest.css`, `css/data-site.css`, `js/data-forms.js`, `js/india-outline.js` or `js/ga-load.js`, run `python3 scripts/sync-guest-chrome.py` with those repositories cloned beside this one, and commit in each. `--check` names a stale copy; CI cannot run it. They share one look, whose values are in `css/data-site.css`; the sites with their own stylesheet repeat those values, so a change of colour or type goes into each.
+- **`live-projects.html` lists only sites on an impactmojo.in subdomain** (the owner's rule, 25 December 2026). Its pictures in `assets/images/sites/` are captures of the sites. Take them again when a design changes.
 
 ## API Keys
 
