@@ -861,13 +861,19 @@ async function loadSection(key) {
         sectionsData[key] = row;
         renderEditor(secDef, currentContent, row);
     } catch (err) {
-        editor.innerHTML = '<div style="padding:40px; color:var(--danger-color);">Error loading section: ' + err.message + '</div>';
+        editor.innerHTML = '<div style="padding:40px; color:var(--danger-color);">Error loading section: ' + escText(err.message) + '</div>';
     }
 }
 
 // =========================================================================
 // RENDER EDITOR
 // =========================================================================
+// Saved text is written into the page as markup, so it is escaped first (#1498).
+function escText(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
 function renderEditor(secDef, content, row) {
     var editor = document.getElementById('cmsEditor');
     var html = '';
@@ -896,7 +902,7 @@ function renderEditor(secDef, content, row) {
     // Editor body
     if (viewMode === 'json' || (!secDef.fields && !secDef.isArray)) {
         // JSON editor mode
-        html += '<textarea class="cms-json-editor" id="jsonEditor">' + JSON.stringify(content, null, 2) + '</textarea>';
+        html += '<textarea class="cms-json-editor" id="jsonEditor">' + escText(JSON.stringify(content, null, 2)) + '</textarea>';
     } else if (secDef.isArray) {
         // Array editor mode
         html += renderArrayEditor(secDef, content);
@@ -950,7 +956,7 @@ function renderArrayItem(secDef, item, idx) {
     var html = '<div class="cms-array-item" data-index="' + idx + '">';
     html += '<div class="cms-array-item-header">';
     html += '<div>';
-    html += '<span class="cms-array-item-title">' + (item.title || item.name || 'Item') + '</span>';
+    html += '<span class="cms-array-item-title">' + escText(item.title || item.name || 'Item') + '</span>';
     html += ' <span class="cms-array-item-num">#' + (idx + 1) + '</span>';
     html += '</div>';
     html += '<button class="btn-remove-item" onclick="removeArrayItem(' + idx + ')" title="Remove">';
