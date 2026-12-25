@@ -2,7 +2,7 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
-## v10.454.0 - December 26, 2026 (Section pages rebuilt)
+## v10.454.0 - December 25, 2026 (Section pages rebuilt)
 
 ### For Learners
 
@@ -43,7 +43,7 @@ What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](h
 - **The privacy, data protection and AI policies left out some of the services we use** (#1526). They now name each one and what it receives. Disputes under the terms go to the courts in Delhi.
 - **Page footers named the wrong licence** (#1525). Older pages, the handouts among them, said their content was under the MIT licence. It is CC BY-NC-ND 4.0, as the licence file says: share it with credit, without selling it or changing it.
 
-## v10.453.0 - December 26, 2026 (Counts, repeated entries and the CSR card corrected)
+## v10.453.0 - December 25, 2026 (Counts, repeated entries and the CSR card corrected)
 
 ### For Learners
 
