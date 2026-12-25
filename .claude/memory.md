@@ -194,8 +194,8 @@ The owner writes plainly, as a journalist or a professor does, and asked why the
 ### Session 2026-12-25 — Year in Review nav link, Women on Record removed
 - Added the existing blog post (blog/impactmojo-2026-year-in-review.html) to the Read group in MENU, NAV and SHEET in js/site-chrome.js. Temporary seasonal link, remove in January 2027. Merged via PR #1496.
 - Removed Women on Record card from live-projects.html. PolicyDhara stays.
-- Changelog entry added under v10.441.0 for the nav link.
-- Visual refresh of the subdomain family sites scoped but deferred to a follow-up session.
+- Changelog entries added under v10.441.0 for both changes.
+- **Follow-up**: PolicyDhara (policydhara.impactmojo.in) needs the shared site chrome top bar that ImpactLex, Dev Case Studies and Development Discourses have. Visual refresh of the subdomain family sites deferred to a follow-up session.
 
 ### Session 2026-12-24 — Survey only, no changes
 - Reviewed December activity: 34 commits, 14 PRs merged since Dec 1. Platform at 107 courses, 37 studios, 25 data explorers, 347 Dataverse entries.
