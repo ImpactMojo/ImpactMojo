@@ -238,7 +238,7 @@ def page_shell(title, description, keywords, og_title, og_desc, path, body, scri
 <link rel="stylesheet" href="{stamp('/css/theories.css')}">
 <link rel="stylesheet" href="{stamp('/css/plain-hero.css')}">
 </head>
-<body>
+<body data-wide>
 <div class="skip-nav" role="navigation" aria-label="Skip links"><a href="#main-content" class="skip-link">Skip to content</a></div>
 
 <!-- ===== Top bar ===== -->
@@ -324,6 +324,7 @@ def page_shell(title, description, keywords, og_title, og_desc, path, body, scri
 </script>
 
 <script src="{stamp('/js/site-chrome.js')}" defer></script>
+<script src="{stamp('/js/planes.js')}" defer></script>
 {scripts}
 </body>
 </html>

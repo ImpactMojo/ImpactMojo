@@ -20,7 +20,7 @@ from rooms import books, dataverse, dives, handouts, room  # noqa: E402
 from rooms.lib import ART_DIR, ROOT, fail, page, scripts  # noqa: E402
 from rooms.subjects import MAP  # noqa: E402
 
-TRANSLATE = ["/js/translate-sarvam.js defer", "/js/site-chrome.js defer"]
+TRANSLATE = ["/js/translate-sarvam.js defer", "/js/site-chrome.js defer", "/js/planes.js defer"]
 ACCOUNT = ["/js/theme.js", "/js/vendor/supabase-js-2.114.0.js", "/js/state-manager.js", "/js/config.js", "/js/auth.js"]
 
 

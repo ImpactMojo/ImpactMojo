@@ -65,6 +65,9 @@ PAGE_GLOBS = [
     # puts the same stamps on them (game-library.html and Labs/ are above).
     "Games/index.html",
     "premium-tools/index.html",
+    # Every buy page draws its cover from css/buy-page.css, which changed with
+    # the markup on 25 December 2026.
+    "products/**/*.html",
 ]
 
 # Known gap, deliberately not closed here: BookSummaries (186 pages), blog (39),

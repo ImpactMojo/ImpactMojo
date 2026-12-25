@@ -217,3 +217,49 @@ html[data-theme="dark"] :is(.ph--green, .ph--amber), html.dark :is(.ph--green, .
   .ph > .ph-in { padding: 24px 18px 22px; border-radius: 16px; }
   .ph .ph-lede { font-size: 17.5px; }
 }
+
+/* The homepage's opening (25 December 2026, the owner's request that every page
+   carry it): a pale blue wash across the full width, the title in Amaranth and
+   the homepage's paper planes at the right. It replaces the tinted panel above.
+   The planes need clear space, so they appear only where the hero is wide, or
+   where a narrow column leaves room beside it. js/planes.js leaves these pages
+   to this rule. */
+html:has(.ph) { overflow-x: clip; }
+.ph {
+  --ph-glow-a: #E0F2FE; --ph-glow-b: #EEF2FF;
+  --ph-planes: url('/assets/images/brand/planes.svg');
+  container: ph / inline-size;
+  isolation: isolate;
+}
+html[data-theme="dark"] .ph, html.dark .ph, body.dark-mode .ph { --ph-glow-a: rgba(56, 189, 248, .14); --ph-glow-b: rgba(129, 140, 248, .12); --ph-planes: url('/assets/images/brand/planes-dark.svg'); }
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) body:not(.light-mode) .ph:not(.ph--no-system) { --ph-glow-a: rgba(56, 189, 248, .14); --ph-glow-b: rgba(129, 140, 248, .12); --ph-planes: url('/assets/images/brand/planes-dark.svg'); }
+}
+.ph:not(:has(> .ph-in)), .ph > .ph-in { background: none; box-shadow: none; border-radius: 0; }
+.ph:not(:has(> .ph-in)) { padding: clamp(28px, 4vw, 52px) 0 clamp(24px, 3vw, 40px); }
+.ph:has(> .ph-in) { padding: 0; }
+.ph > .ph-in { padding: clamp(28px, 4vw, 52px) 0 clamp(24px, 3vw, 40px); }
+.ph::before {
+  content: ""; position: absolute; z-index: -1; inset: 0 calc(50% - 50vw); pointer-events: none;
+  background: radial-gradient(1100px 520px at 78% 0%, var(--ph-glow-a) 0%, transparent 70%), radial-gradient(800px 420px at 8% 100%, var(--ph-glow-b) 0%, transparent 70%);
+}
+.ph-bar { display: none; }
+.ph .ph-eyebrow { padding: 0; background: none; font: 600 15px/1.4 'Inter', Helvetica, Arial, sans-serif; letter-spacing: 0; text-transform: none; }
+.ph .ph-title { font-family: 'Amaranth', 'Inter', Helvetica, Arial, sans-serif; font-weight: 700; font-size: clamp(34px, 4.6vw, 56px); line-height: 1.06; letter-spacing: -.02em; max-width: 680px; }
+.ph .ph-lede { max-width: 680px; }
+.ph .ph-meta > * { padding: 0; background: none; }
+.ph .ph-meta { gap: 4px 0; font-size: 15px; }
+.ph .ph-meta > :not(:last-child)::after { content: "\00B7"; margin: 0 9px; }
+@media screen and (min-width: 1100px) {
+  @container ph (min-width: 1040px) {
+    .ph::before { background: var(--ph-planes) no-repeat right max(28px, calc(50vw - 570px)) top 16px / auto min(290px, calc(100% - 32px)), radial-gradient(1100px 520px at 78% 0%, var(--ph-glow-a) 0%, transparent 70%), radial-gradient(800px 420px at 8% 100%, var(--ph-glow-b) 0%, transparent 70%); }
+  }
+}
+@media print { .ph::before { display: none; } }
+@media (max-width: 600px) {
+  .ph:not(:has(> .ph-in)), .ph > .ph-in { padding: 26px 0 22px; border-radius: 0; }
+}
+/* A hero placed straight in the body has no page column around it. */
+body > .ph:not(:has(> .ph-in)) { padding-inline: max(28px, calc(50% - 566px)); }
+/* The wash is the one background these pages carry. */
+body:has(.ph) .v3-blob { display: none; }
