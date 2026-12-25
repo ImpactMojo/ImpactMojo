@@ -13,12 +13,12 @@ This page explains exactly what is free, what is paid, and why the line is drawn
 No sign-in, no card, no trial clock:
 
 - **All 23 flagship courses** and **84 foundational (101) courses**
-- **38 labs** and **135 games** (18 simulations + 117 puzzles)
+- **40 labs** and **135 games** (18 simulations + 117 puzzles)
 - **191 reading companions** and **29 deep dives**
 - **12 data notes** and **Field Radio**: 12 clips of short audio notes, and **Field Talkies**, its video explainers, each with a transcript
 - **208 case studies**, **760+ Dev Discourses readings**, and the **ImpactLex** glossary
 - **AI study companions** (NotebookLM notebooks)
-- **Pro Studio builders that are free to *use***: Research Question Builder, ToR Builder, AI Strategy Canvas, Statistical Code Converter and Qualitative Insights Lab (five of the 11 Pro Studio tools; four more are free to open, and two AI tools run on your own API key)
+- **Pro Studio builders that are free to *use***: Research Question Builder, ToR Builder, AI Strategy Canvas, Statistical Code Converter and Qualitative Insights Lab (five of the 9 Pro Studio tools; four more are free to open, and two AI tools run on your own API key)
 - A **free two-module preview** of every Practice Pack
 
 If you never pay a rupee, ImpactMojo is still one of the largest free development-education libraries in South Asia.

@@ -239,20 +239,12 @@ def gate(path):
     return found.pop().capitalize() if found else None
 
 
-# The owner made these four free to export on 25 December 2026. Until the change
-# to the tools is in, their pages still ask for a plan, and a build says so. Empty
-# this set once it is: after that, any Free Studio tool that asks for one fails.
-UNLOCKING = set()
-
-
 def studios_are_free():
     """The page says that every Free Studio tool exports free, so none may ask for a plan."""
     for _, _, tools in T.STUDIO:
         for _, name, key in tools:
             plan = gate("Labs/%s-lab.html" % key if key[0] != "/" else key[1:])
-            need(not plan or key in UNLOCKING, "%s asks for the %s plan, and Free Studio says exporting is free" % (name, plan))
-            if plan:
-                print("WARNING - %s still asks for the %s plan, and Free Studio says exporting is free" % (name, plan))
+            need(not plan, "%s asks for the %s plan, and Free Studio says exporting is free" % (name, plan))
 
 
 def free_studio():
@@ -260,7 +252,7 @@ def free_studio():
     tools = [t for _, _, l in T.STUDIO for t in l]
     labs = [k for _, _, k in tools if k[0] != "/"]
     need(set(labs) == disk and len(labs) == len(disk), "Labs/ and the words disagree: %s" % sorted(disk ^ set(labs)))
-    need(len(disk) == COUNTS["labs"], "counts.json labs is not %d" % len(disk))
+    need(len(tools) == COUNTS["labs"], "counts.json labs is not %d" % len(tools))
     need({k for _, _, k in tools if k[0] == "/"} == {"/premium-tools/%s.html" % f for f in T.FREE_PAGES}, "the free pages disagree")
     studios_are_free()
     index = {x["url"]: x["description"] for x in json.loads(read("data/search-index.json"))}
@@ -322,7 +314,7 @@ def pro_studio():
     price = plans()
     disk = {p.stem for p in (ROOT / "premium-tools").glob("*.html")} - {"index"}
     need(disk == set(T.PRO) | set(T.FREE_PAGES), "premium-tools/ and the words disagree: %s" % sorted(disk ^ (set(T.PRO) | set(T.FREE_PAGES))))
-    need(len(disk) == COUNTS["premium-tools"], "counts.json premium-tools is not %d" % len(disk))
+    need(len(T.PRO) == COUNTS["premium-tools"], "counts.json premium-tools is not %d" % len(T.PRO))
     need(not any(gate("premium-tools/%s.html" % f) for f in T.FREE_PAGES), "a tool described as free asks for a plan")
     plan = {k: gate("premium-tools/%s.html" % k) for k in T.PRO}
     need(all(plan.values()), "a Pro tool no longer asks for a plan: %s" % [k for k, v in plan.items() if not v])

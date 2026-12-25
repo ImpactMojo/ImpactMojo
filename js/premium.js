@@ -71,7 +71,7 @@
         TIER_FEATURES: {
             'explorer': [
                 'Every course, Studio, game and data explorer',
-                'All 11 Pro Studio tools, free to use',
+                'All nine Pro Studio tools, free to use',
                 'Verifiable completion certificates',
                 'Progress tracking, notes and bookmarks',
                 'Course comparison tool'
