@@ -2,7 +2,7 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
-## v10.442.0 - December 25, 2026 (All the blog covers in one style)
+## v10.443.0 - December 25, 2026 (All the blog covers in one style)
 
 ### Changed
 
@@ -12,6 +12,16 @@ What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](h
 
 - **Wrong titles on three blog cards** (#1500). MEAL Demystified, Learning by Doing and Why ImpactMojo Exists now carry the titles and summaries of their own posts.
 - **Statistics without context in the 2026 review** (#1501). The five figures now follow the paragraph on the Data Room, with whose figures they are and what each one means for a programme or a study.
+
+## v10.442.0 - December 25, 2026 (Page names in one format)
+
+### Changed
+
+- **Browser tab and bookmark names** now follow one pattern on every page: the name of the page, then "ImpactMojo". Reading companions, case challenges, Deep Dives, Data Notes, law guides and workshop handouts say what they are in brackets after the name. Four pages that had no icon in the browser tab now have one.
+
+### Fixed
+
+- **Typed text in the Research Question Builder, the Terms of Reference Builder and the content manager** (#1498) is now shown exactly as typed, including brackets, ampersands and quotation marks.
 
 ## v10.441.0 - December 25, 2026 (Studios keep names exactly as typed)
 

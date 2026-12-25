@@ -140,7 +140,7 @@ TEMPLATE = r"""<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The ImpactMojo 101 Series — {{TOTAL}} Native Interactive Courses</title>
+<title>101 Series: {{TOTAL}} Native Interactive Courses | ImpactMojo</title>
 <meta name="description" content="The ImpactMojo 101 Series — {{TOTAL}} free, native, ~100-slide interactive course decks on development methods, theory and practice for South Asia. CC BY-NC-ND, free forever.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://www.impactmojo.in/101-courses/decks.html">
