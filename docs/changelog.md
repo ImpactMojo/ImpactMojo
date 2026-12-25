@@ -2,6 +2,12 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.445.0 - December 25, 2026 (A cookie choice on the data sites)
+
+### Changed
+
+- **Analytics on five data sites now waits for the reader's choice.** Climate Emissions, Development Indicators, SDG Progress, How India Lives, and Adani and Ambani show the same Accept or Decline notice as this site. Google Analytics is not downloaded unless the reader accepts, and Cookie settings, in the Aa panel of the top bar, changes the choice later. PolicyDhara has no Google Analytics.
+
 ## v10.444.0 - December 25, 2026 (One top bar across the family of sites)
 
 ### Changed

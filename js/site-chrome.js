@@ -60,6 +60,7 @@
   // script cannot run before the page's own gtag('config'), so pages that want
   // the default applied to the first hit need it in their head snippet too.
   var CONSENT_KEY = 'im-analytics-consent';
+  var HAS_GA = typeof window.gtag === 'function';
   function consentChoice() {
     var v = store(CONSENT_KEY);
     if (v === 'granted' || v === 'denied') return v;
@@ -965,6 +966,9 @@
               '<button class="im-sc-btn" type="button" data-a11y="focus" aria-pressed="false"><span class="im-sc-tick" aria-hidden="true"></span>Stronger focus outline</button>' +
             '</div>' +
             '<button class="im-sc-reset" type="button" data-a11y-reset>Reset all</button>' +
+            // A guest has no footer of ours, and its Menu button is hidden on a wide
+            // screen, so Cookie settings sits in the panel every width has.
+            (GUEST && HAS_GA ? '<button class="im-sc-reset" type="button" data-im-cookies>Cookie settings</button>' : '') +
           '</div>' +
         '</div>' +
         '<a class="im-sc-btn im-sc-acct" href="' + SITE + '/login.html" aria-label="Log in">' + I.user + '<span class="im-sc-label">Log in</span></a>' +
@@ -1029,12 +1033,7 @@
     });
     document.body.appendChild(foot);
     // Cookie settings forgets the stored choice and asks again with the strip.
-    foot.querySelector('[data-im-cookies]').addEventListener('click', function () {
-      try { localStorage.removeItem(CONSENT_KEY); localStorage.removeItem('cookieConsent'); } catch (e) {}
-      injectConsent();
-      var box = document.getElementById('im-consent');
-      if (box) { var first = box.querySelector('button'); if (first) first.focus(); }
-    });
+    foot.querySelector('[data-im-cookies]').addEventListener('click', askConsentAgain);
     }
 
     // 5. menu sheet (H2): the footer's groups as a list of sections, each
@@ -1055,6 +1054,8 @@
       '</div>';
     (GUEST ? slot : document.body).appendChild(wrap);
     wireSheet(bar.querySelector('.im-sc-menu'), wrap);
+    var ck = bar.querySelector('[data-im-cookies]');
+    if (ck) ck.addEventListener('click', askConsentAgain);
     bar.querySelector('[data-im-dys]').addEventListener('click', toggleDys);
     wireA11y(bar);
     wireDropdowns(bar);
@@ -1442,6 +1443,13 @@
     document.addEventListener('click', function () { scheduleFloating(350); }, true);
   }
 
+  function askConsentAgain() {
+    try { localStorage.removeItem(CONSENT_KEY); localStorage.removeItem('cookieConsent'); } catch (e) {}
+    injectConsent();
+    var box = document.getElementById('im-consent');
+    if (box) { var first = box.querySelector('button'); if (first) first.focus(); }
+  }
+
   // ── Analytics consent notice (M9) ──────────────────────────────────
   // A reader who has not chosen sees a slim strip with two equal buttons. The
   // choice is stored, and passed to gtag's consent mode when the page has gtag.
@@ -1462,7 +1470,7 @@
       if (typeof window.gtag === 'function') { try { window.gtag('consent', 'update', { analytics_storage: c }); } catch (err) {} }
       if (c === 'granted' && typeof window.imLoadGA === 'function') window.imLoadGA();
       box.parentNode && box.parentNode.removeChild(box);
-      scheduleFloating(30);
+      if (!GUEST) scheduleFloating(30);
     });
     document.body.appendChild(box);
   }
@@ -1484,7 +1492,8 @@
     injectCss();
     if (!isHome) build();
     injectReadingFont();
-    if (GUEST) return;
+    // A guest asks only on a page that has analytics to ask about.
+    if (GUEST) { if (HAS_GA) injectConsent(); return; }
     injectWhatsApp();
     injectConsent();
     wireSearchKey();

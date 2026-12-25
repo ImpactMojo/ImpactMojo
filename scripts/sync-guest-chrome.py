@@ -9,7 +9,7 @@ policydhara are separate repositories on separate Netlify sites. Each carries
 its own copy of the bar, so none of them depends on impactmojo.in being up and
 each one's Content-Security-Policy can stay at script-src 'self'. The copies are
 never edited there. Change js/site-chrome.js, css/site-chrome-guest.css or
-css/data-site.css, js/data-forms.js or js/india-outline.js here, run this, and commit in each repository.
+css/data-site.css, js/data-forms.js, js/india-outline.js or js/ga-load.js here, run this, and commit in each repository.
 
 It expects the repositories cloned beside this one and names any it cannot find.
 CI cannot run it, because CI has only this repository.
@@ -26,7 +26,9 @@ READING = ['opendyslexic-400.woff2', 'opendyslexic-700.woff2', 'opendyslexic-400
            'opendyslexic-700-italic.woff2', 'OpenDyslexic-OFL.txt']
 SERIF = ['source-serif-4-var.woff2', 'SourceSerif4-OFL.txt']
 
-DASH = ['css/data-site.css', 'js/data-forms.js']
+# Loads Google Analytics only after the reader accepts. PolicyDhara has no analytics.
+GA = ['js/ga-load.js']
+DASH = ['css/data-site.css', 'js/data-forms.js'] + GA
 
 # repository: (folder the copy goes in, extra fonts, the files of the shared dashboards it takes)
 # The two sites with a reading font of their own do not need a second copy of it.
@@ -34,8 +36,8 @@ SITES = {
     'climate-trace-india': ('site-chrome', READING + SERIF, DASH + ['js/india-outline.js']),
     'india-development-indicators': ('site-chrome', READING + SERIF, DASH),
     'sdg-progress-tracker': ('site-chrome', READING + SERIF, DASH),
-    'industry-conglomerates-database': ('assets/site-chrome', [], []),
-    'how-india-lives': ('assets/site-chrome', [], []),
+    'industry-conglomerates-database': ('assets/site-chrome', [], GA),
+    'how-india-lives': ('assets/site-chrome', [], GA),
     'PolicyDhara': ('public/site-chrome', READING, []),
 }
 NOTE = '/* Copied from ImpactMojo/ImpactMojo by scripts/sync-guest-chrome.py. Edit it there. */\n'

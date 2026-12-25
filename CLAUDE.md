@@ -43,7 +43,7 @@ Free development education platform for South Asia. Static HTML/CSS/JS, Supabase
 - **Part of `catalog.html` is generated.** `scripts/build-catalog-extras.py` writes Practice Packs, challenges, Data Notes, theories, Fundamentals, Code School courses, Specials and missing reading companions between the `catalog:generated` markers from `data/search-index.json`; CI fails if it is stale. See testing.md item 41.
 - **Fixing a defect? File a `bug` issue first, then fix, then cite it as `(#NNN)` in `### Fixed`** — the public Known Issues page can only show what was filed. See `docs/bug-reporting.md`
 
-- **Six subdomain sites carry a copy of `js/site-chrome.js`.** After changing it, or `css/site-chrome-guest.css`, `css/data-site.css`, `js/data-forms.js` or `js/india-outline.js`, run `python3 scripts/sync-guest-chrome.py` with those repositories cloned beside this one, and commit in each. `--check` names a stale copy; CI cannot run it.
+- **Six subdomain sites carry a copy of `js/site-chrome.js`.** After changing it, or `css/site-chrome-guest.css`, `css/data-site.css`, `js/data-forms.js`, `js/india-outline.js` or `js/ga-load.js`, run `python3 scripts/sync-guest-chrome.py` with those repositories cloned beside this one, and commit in each. `--check` names a stale copy; CI cannot run it.
 
 ## API Keys
 
