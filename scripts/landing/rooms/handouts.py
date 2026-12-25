@@ -23,6 +23,35 @@ USES = [("Running a session tomorrow", "Session notes", "Notes and discussion qu
         ("Checking work before it goes out", "Checklist", "Things to tick off"),
         ("Something to pin above the desk", "Cheat sheet", "Formulas, tests and terms on a page")]
 
+# Files that open in a program rather than print from the browser.
+FILES = [
+    ("Data analysis workbook", "Handouts/Data and Technology Track/Data Analysis - Examples and Templates/data-analysis-workbook.xlsx", "Excel or LibreOffice",
+     "Averages, histograms, correlation, regression, t, F and ANOVA tests, smoothing, a human development index and attributable risk, each worked out by live formulas on published South Asian data. Change the yellow cells and read what the answer means. The last tab is an analysis plan to fill in.", ""),
+    ("Research design checklists", "Handouts/Monitoring Evaluation and Learning Track/Research Design - Resources/Research Design Checklists.docx", "Word",
+     "What to report from a study, item by item, starting with randomised trials.", ""),
+    ("An introduction to public health", "Handouts/Thematic Areas/Health and Wellbeing/An Introduction to Public Health by CDC/An Introduction to Public Health.pptx", "PowerPoint",
+     "52 slides to teach from.", 'Source: US Centers for Disease Control and Prevention, <a href="https://www.cdc.gov/training/publichealth101/public-health.html">Public Health 101</a>, where the slides are free. CDC does not endorse ImpactMojo.'),
+]
+ELSEWHERE = [
+    ("Calculating the human development indices", "https://hdr.undp.org/sites/default/files/2026_HDR/HDR26_calculating_indices.xlsx", "UNDP's own spreadsheet for the 2026 report"),
+    ("Data analysis plan guide", "https://nceph.anu.edu.au/files/Data_Analysis_Plan_Guide_20131125_0.pdf", "a longer guide from the Australian National University"),
+    ("Understanding attributable risk", "https://secure-media.collegeboard.org/digitalServices/pdf/yes/4297_MODULE_17_pp1-92.pdf", "a full lesson from the College Board"),
+]
+
+
+def files():
+    rows = []
+    for title, path, opens, does, credit in FILES:
+        if not (ROOT / path).exists():
+            fail(f"scripts/landing/rooms/handouts.py lists a file that is not there: {path}")
+        size = (ROOT / path).stat().st_size
+        size = f"{size / 1e6:.1f} MB" if size > 999999 else f"{size / 1000:.0f} KB"
+        rows.append(f'<li><h3><a href="/{E(path.replace(" ", "%20"))}" download>{title}</a></h3><p>{does}</p>'
+                    + (f"<p>{credit}</p>" if credit else "") + f"<small>Opens in {opens}, {size}</small></li>")
+    out = "".join(f'<li><a href="{u}" target="_blank" rel="noopener">{t}</a>, {w}</li>' for t, u, w in ELSEWHERE)
+    return (f'<section class="hf" id="files"><h2>Files to open on a computer</h2><ul class="hfl">{"".join(rows)}</ul>'
+            f'<h3>On other sites</h3><ul class="hfo">{out}</ul></section>')
+
 
 def body(kind):
     r = lambda x, y, w, h, f="#d8d3c5": f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{f}"/>'
@@ -92,7 +121,7 @@ def build():
                    f'<small>{d}, {many(k)} sheets</small></button></li>' for t, k, d in USES)
     chips = "".join(f'<button type="button" data-hs="{E(t)}" aria-pressed="false">{E(t)}</button>' for t in topics)
     main = f"""<div class="hero slim"><h1>Handouts</h1>
-<p class="lede">{len(rows)} free sheets to print, fill in and pass round. Choose what you need the paper for, then tick the ones you want and print them together.</p></div>
+<p class="lede">{len(rows)} free sheets to print, fill in and pass round. Choose what you need the paper for, then tick the ones you want and print them together. There is also a <a href="#files">data analysis workbook</a> for Excel.</p></div>
 <ul class="uses">{uses}</ul>
 <div class="find"><label for="hq">Find a handout</label><input id="hq" type="search" placeholder="Try regression, RTI or stunting" autocomplete="off"></div>
 <div class="chips" role="group" aria-label="Choose a subject"><button type="button" data-hs="" aria-pressed="true">All subjects</button>{chips}</div>
@@ -100,5 +129,6 @@ def build():
 <ul class="hl" id="hl">
 {chr(10).join(items)}
 </ul>
+{files()}
 <div class="tray" id="tray" hidden><span id="trn" aria-live="polite"></span><button type="button" class="btn" id="trp">Open them to print</button><button type="button" class="lnk" id="trx">Clear</button><div id="trl"></div></div>"""
     return main, js("handouts.js", TRACKS={v[0]: v[1] for v in TRACKS.values()}), pics

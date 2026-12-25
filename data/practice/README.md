@@ -1,6 +1,7 @@
 # Practice files for the statistics handouts
 
-The data and case-study handouts work from these three files. Every figure is
+The data and case-study handouts and the data analysis
+workbook work from these five files. Every figure is
 published. `scripts/handout-statistics.py` prints the statistics the handouts
 quote from them.
 
@@ -24,3 +25,10 @@ parties that split or merged, and independents.
 connections are from the reply to Lok Sabha Starred Question 62 of 23 July 2026,
 output per head for 2024-25 is from the Ministry of Statistics, and hours of rural
 power supply are from the reply to Rajya Sabha Question 3185 of 28 March 2023.
+
+`gdp-growth-south-asia.csv` holds annual growth of gross domestic product for
+eight South Asian countries from 1990 to 2025, from the World Bank's World
+Development Indicators. `hdi-south-asia-2025.csv` holds the four parts of the
+Human Development Index for the same countries, from the statistical annex of
+UNDP's Human Development Report 2026. An empty cell is a figure the publisher
+does not give. `scripts/data-workbook/build.py` reads both.

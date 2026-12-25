@@ -17,6 +17,7 @@ What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](h
 - **Dataverse**: 29 more sources, most of them from Bangladesh, Nepal, Pakistan, Sri Lanka, Bhutan, the Maldives and Afghanistan.
 - **Data Room, By the numbers and Dataverse**: explorers, cards and outside sources, each with a figure or a picture to start from.
 - **Reading companions, Deep Dives and handouts**: shelves with covers, evidence laid out by question, and sheets sorted by the job they do.
+- **Data analysis workbook**: an Excel file with ten methods worked out on published South Asian data. Change the yellow cells and read what the answer means. It is on the Handouts page.
 - **What is new and the Roadmap**: what was added month by month, and a form to ask for something.
 - **A brochure to print and share**: courses, tools and data on one A4 sheet that folds in three. It is in the Membership menu.
 
