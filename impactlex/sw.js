@@ -8,7 +8,7 @@
  *   - Everything else → network-first with cache fallback
  */
 
-const VERSION = 'impactlex-v6';
+const VERSION = 'impactlex-v7';
 const SHELL_CACHE = `${VERSION}-shell`;
 const DATA_CACHE = `${VERSION}-data`;
 

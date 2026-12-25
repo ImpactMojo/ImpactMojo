@@ -113,6 +113,25 @@ def main():
     check("the provenance filter exists and is wired",
           'id="provenance-filters"' in index and "PROVENANCE_FILTERS" in app)
 
+    # The temporary year box states four figures in the markup, so they are
+    # there at first paint. Hold each one to the data. Once the box is removed
+    # there is nothing to compare.
+    if 'id="year-box"' in index:
+        with open(os.path.join(ROOT, "impactlex", "data", "reviewed.json"), encoding="utf-8") as f:
+            reviewed = json.load(f)["terms"]
+        live = [t for t in terms if t.get("status") != "rejected"]
+        new = [t for t in live if str(t.get("createdAt", "")).startswith("2026-07")]
+        want = {"new": len(new), "now": len(live), "before": len(live) - len(new),
+                "checked": sum(1 for t in live if reviewed.get(t["id"], {}).get("sources"))}
+        said = {k: int(v) for k, v in re.findall(r'data-year="(\w+)">(\d+)<', index)}
+        check("the year box states what the data holds", said == want, f"page {said}, data {want}")
+        ids = {t["id"] for t in new}
+        box = index[index.index('id="year-box"'):]
+        box = box[:box.index("</section>")]
+        linked = re.findall(r"term\.html\?id=([\w-]+)", box)
+        check("every term the year box names was added in July", bool(linked) and set(linked) <= ids,
+              ", ".join(linked))
+
     # Rejected entries must stay invisible. That was true before and is the one
     # status the reader should not be offered.
     check("rejected entries are still filtered out",
