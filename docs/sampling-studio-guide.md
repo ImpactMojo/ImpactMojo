@@ -4,7 +4,7 @@
 
 The Sampling Design Studio is ImpactMojo's browser-based tool for **learning sampling and then designing a real one**, from the intuition behind a sample size to a field-ready sampling strategy you can defend to a funder or an ethics board.
 
-It is **free to use, in the browser, with no login**. Only exporting your finished plan (and a facilitator mode for training) is Premium.
+It is **free to use, in the browser, with no login**. Printing or downloading your finished plan and the facilitator mode for training are free too.
 
 It is one page, the [Sampling Design Studio](/Labs/sampling-design-lab.html). Until 2026-10-12 the primer was a separate page (Sampling Basics) and a third page (the Sampling Toolkit) linked the two; both now redirect into the Studio.
 
