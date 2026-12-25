@@ -25,6 +25,12 @@
  * Page name: from <meta name="im-page" content="…"> if present, else derived
  *   from <title> (text before the first | or —), else the <h1>, else the path.
  *
+ * On the subdomain sites (climatetrace, howindialives and the rest) this same
+ * file runs as a "guest": a page there carries <div data-im-bar> in its markup,
+ * and only the bar is built, inside that element. The site keeps its own header,
+ * footer, styles and service worker. scripts/sync-guest-chrome.py copies this
+ * file and css/site-chrome-guest.css into those repositories.
+ *
  * Layout shift: the bar is inserted after first paint, because this script is
  * deferred. A page that wants no shift links /css/site-chrome.css in <head>,
  * which reserves the bar's 46px before this script runs (see that file).
@@ -37,6 +43,16 @@
   var root = document.documentElement;
   var meta = function (n) { var m = document.querySelector('meta[name="' + n + '"]'); return m && m.getAttribute('content'); };
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+
+  // ── Guest mode (the subdomain sites) ───────────────────────────────
+  // The slot says which localStorage keys the site already uses, so the bar's
+  // theme and font controls and the site's own code read the same choice:
+  //   <div class="im-bar-slot" data-im-bar data-theme-key="ct.theme">
+  // data-font-key and data-font-class are for sites with a reading font already.
+  var slot = document.querySelector('[data-im-bar]');
+  var GUEST = !!slot;
+  var self = document.currentScript;
+  var BASE = GUEST && self && self.src ? self.src.replace(/[^/]*$/, '') : '';
 
   // ── Analytics consent, as early as this script runs ────────────────
   // gtag is defined inline in <head> on ~1,000 pages and loads with no consent
@@ -51,7 +67,7 @@
     return store('cookieConsent') === 'true' ? 'granted' : null;
   }
   (function consentDefault() {
-    if (typeof window.gtag !== 'function') return;
+    if (GUEST || typeof window.gtag !== 'function') return;
     var c = consentChoice();
     try {
       if (c) window.gtag('consent', 'update', { analytics_storage: c });
@@ -64,9 +80,10 @@
   // has chosen the font should not watch each page render in Inter first. The
   // rules and the four @font-face declarations live in /css/fonts.css, which
   // downloads nothing until this class is present.
-  var DYS_KEY = 'im-reading-font';
+  var DYS_KEY = (GUEST && slot.getAttribute('data-font-key')) || 'im-reading-font';
+  var DYS_CLS = (GUEST && slot.getAttribute('data-font-class')) || 'im-dyslexic';
   function dysOn() { return store(DYS_KEY) === 'opendyslexic'; }
-  if (dysOn()) root.classList.add('im-dyslexic');
+  if (dysOn()) root.classList.add(DYS_CLS);
 
   // ── Accessibility choices ──────────────────────────────────────────
   // The header's Accessibility menu stores these together and they are put on
@@ -118,7 +135,10 @@
     var seg = path.split('/').filter(Boolean).pop() || '';
     return seg.replace(/[-_]/g, ' ').replace(/\.html$/, '').replace(/\b\w/g, function (c) { return c.toUpperCase(); }) || 'Page';
   }
-  var SITE = ''; // root-relative so links work from any page depth and on any host
+  // Root-relative, so links work from any page depth and on any host. A guest
+  // page is on another host, so there every link is absolute.
+  var SITE = GUEST ? 'https://www.impactmojo.in' : '';
+  function url(h) { return /^https?:/.test(h) ? h : SITE + h; }
 
   // ── Sections, for the breadcrumb ───────────────────────────────────
   // [path prefix (lower case), section name, section hub]. First match wins, so
@@ -153,6 +173,7 @@
   var EXPLORERS = ['aishe', 'aqi', 'aser', 'castes', 'cities', 'crime', 'csr', 'eci', 'energy', 'fiscal', 'hpi',
     'ihds', 'justice', 'mgnrega', 'migration', 'nas', 'nfhs-state', 'nfhs', 'nhts', 'plfs', 'scheme-tracker', 'udise'];
   function section() {
+    if (GUEST) return null; // its paths are not this site's
     for (var i = 0; i < SECTIONS.length; i++) {
       if (lpath.indexOf(SECTIONS[i][0]) === 0) {
         var hub = SECTIONS[i][2].toLowerCase().replace(/index\.html$/, '');
@@ -265,7 +286,7 @@
   function navCols(colClass) {
     return NAV.map(function (col) {
       var links = col[1].map(function (l) {
-        var href = /^https?:/.test(l[0]) ? l[0] : SITE + l[0];
+        var href = url(l[0]);
         return '<a href="' + href + '">' + l[1] + '</a>';
       }).join('');
       return '<details class="' + colClass + '"><summary><h3>' + col[0] + '</h3></summary><div class="im-sc-foot-links">' + links + '</div></details>';
@@ -304,13 +325,30 @@
       ['Privacy and data', [['/privacy-policy.html', 'Privacy', 'What we collect and how we use it'], ['/data-protection.html', 'Data protection', 'How we follow the DPDP Act, 2023'], ['/ai-policy.html', 'AI policy', 'How we use AI in courses and tools']]],
       ['Terms and complaints', [['/terms-of-service.html', 'Terms', 'Your rights and ours when you use the site'], ['/refund-policy.html', 'Refunds', 'Refunds and cancellations for paid services'], ['/disclaimer.html', 'Disclaimer', 'What our educational content is, and is not'], ['/grievance.html', 'Grievance', 'Raise a complaint or concern']]]]]
   ];
+  // On a guest site: a group for the sister sites, and no seasonal links,
+  // because a copy of this file outlives the season it was made in.
+  if (GUEST) {
+    var FAMILY = [
+      ['https://policydhara.impactmojo.in/', 'PolicyDhara', 'Indian policy, laws and schemes'],
+      ['https://howindialives.impactmojo.in/', 'How India Lives', 'State-level atlas of India'],
+      ['https://devindicators.impactmojo.in/', 'Development Indicators', 'World Bank series for India'],
+      ['https://climatetrace.impactmojo.in/', 'Climate Emissions', 'Greenhouse gases by sector and plant'],
+      ['https://sdgtracker.impactmojo.in/', 'SDG Progress', 'India on the seventeen goals'],
+      ['https://industrygroups.impactmojo.in/', 'Adani and Ambani', 'Projects of two business houses']
+    ];
+    var inSeason = function (l) { return !/year-in-review/.test(l[0]); };
+    [MENU, SHEET].forEach(function (m) { m.forEach(function (g) { g[1] = g[1].filter(inSeason); }); });
+    MENU.splice(3, 0, ['Data sites', FAMILY]);
+    SHEET.splice(3, 0, ['Data sites', FAMILY]);
+  }
+  function isHere(h) { return GUEST && h.indexOf(location.origin + '/') === 0; }
   function isSection(r) { return Array.isArray(r[1]); }
   // Panes for the sheet: 'root', then one per section, keyed by its path
   // ('0', '0-1'). Descriptions come from MENU where the header has one.
   function sheetPanes() {
     var desc = {};
     MENU.forEach(function (g) { g[1].forEach(function (l) { desc[normHref(l[0])] = l[2]; }); });
-    var fresh = freshHrefs(), here = normHref(location.pathname);
+    var fresh = freshHrefs(), here = GUEST ? null : normHref(location.pathname);
     var panes = [];
     function names(rows) { return rows.map(function (r) { return isSection(r) ? r[0] : r[1]; }); }
     function hint(rows) {
@@ -333,9 +371,9 @@
               (sub.fresh ? '<span class="im-sc-dot" title="Recently updated" aria-label="Recently updated"></span>' : '') +
             '</span><span class="im-sc-row-h">' + hint(r[1]) + '</span></span>' + I.next + '</button></li>';
         }
-        var href = /^https?:/.test(r[0]) ? r[0] : SITE + r[0];
+        var href = url(r[0]);
         var n = normHref(r[0]), isFresh = fresh.indexOf(n) !== -1;
-        var cur = n && n !== '/' && here === normHref(r[0].split('#')[0]);
+        var cur = isHere(r[0]) || (n && n !== '/' && here === normHref(r[0].split('#')[0]));
         anyHere = anyHere || cur; anyFresh = anyFresh || isFresh;
         var d = (r[2] || desc[n]) ? '<span class="im-sc-ld">' + (r[2] || desc[n]) + '</span>' : '';
         var dot = isFresh ? '<span class="im-sc-dot" title="Recently updated" aria-label="Recently updated"></span>' : '';
@@ -358,6 +396,7 @@
   }
   // The group the current page belongs to, so its heading can say so.
   function currentGroup() {
+    if (GUEST) return 'Data sites';
     var here = normHref(location.pathname);
     for (var i = 0; i < MENU.length; i++) {
       for (var j = 0; j < MENU[i][1].length; j++) {
@@ -375,7 +414,7 @@
     return MENU.map(function (g, i) {
       var id = 'im-sc-dd-' + i;
       var items = g[1].map(function (l) {
-        return '<li><a href="' + SITE + l[0] + '"><b>' + l[1] + '</b><span>' + l[2] + '</span></a></li>';
+        return '<li><a href="' + url(l[0]) + '"' + (isHere(l[0]) ? ' aria-current="page"' : '') + '><b>' + l[1] + '</b><span>' + l[2] + '</span></a></li>';
       }).join('');
       return '<div class="im-sc-dd">' +
         '<button class="im-sc-dd-btn" type="button" aria-expanded="false" aria-controls="' + id + '"' +
@@ -644,7 +683,10 @@
   }
   function injectCss() {
     if (document.getElementById('im-sc-style')) return;
-    var st = document.createElement('style'); st.id = 'im-sc-style'; st.textContent = css(); document.head.appendChild(st);
+    var st = document.createElement('style'); st.id = 'im-sc-style'; st.textContent = css();
+    // In a guest page the style travels with the bar: PolicyDhara swaps <head>
+    // on every page change and would drop it.
+    (GUEST ? slot : document.head).appendChild(st);
   }
 
   // ── Icons: inline SVG, drawn in currentColor ───────────────────────
@@ -675,7 +717,7 @@
     a11y: svg('<circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="7.2" r="1.3"/><path d="M7.5 10h9M12 10v4.5M12 14.5l-2.5 4M12 14.5l2.5 4"/>'),
     sliders: svg('<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>')
   };
-  var LOGO = SITE + '/assets/images/apple-touch-icon.png'; // 7KB vs the 599KB full logo
+  var LOGO = GUEST ? BASE + 'logo.png' : '/assets/images/apple-touch-icon.png'; // 7KB vs the 599KB full logo
 
   // ── Theme (same contract as theme.js) ──────────────────────────────
   // The site has three canonical theme keys depending on the page's age:
@@ -683,7 +725,7 @@
   // 'impactmojo-theme', and older pages read 'theme'. Writing only one of them
   // meant a reader's choice in this bar was overridden on the next load of any
   // page that reads another, so every key is written, as theme.js does.
-  var THEME_KEYS = ['im-theme', 'impactmojo-theme', 'theme', 'imx_theme'];
+  var THEME_KEYS = GUEST ? [slot.getAttribute('data-theme-key') || 'im-theme'] : ['im-theme', 'impactmojo-theme', 'theme', 'imx_theme'];
   function normMode(v) { v = String(v || '').replace(/^ineq-/, ''); return v === 'light' || v === 'dark' || v === 'system' ? v : null; }
   function currentMode() {
     for (var i = 0; i < THEME_KEYS.length; i++) { var v = normMode(store(THEME_KEYS[i])); if (v) return v; }
@@ -698,6 +740,12 @@
     // dark by default and only turn light on data-theme="light", so removing
     // the attribute for "system" rendered them dark on a light-mode device.
     root.setAttribute('data-theme', resolved);
+    if (GUEST) {
+      // The site's own code redraws its charts and maps from this.
+      document.dispatchEvent(new CustomEvent('im:theme', { detail: { mode: mode, resolved: resolved } }));
+      syncTheme(mode);
+      return;
+    }
     root.classList.toggle('dark', resolved === 'dark');
     if (document.body) {
       document.body.classList.remove('dark-mode', 'light-mode');
@@ -784,7 +832,7 @@
     });
     bar.querySelector('[data-a11y-reset]').addEventListener('click', function () {
       a11ySet({});
-      if (root.classList.contains('im-dyslexic')) toggleDys();
+      if (root.classList.contains(DYS_CLS)) toggleDys();
       applyTheme('system');
     });
     syncA11y();
@@ -857,6 +905,7 @@
 
   // ── Build ──────────────────────────────────────────────────────────
   function build() {
+    if (!GUEST) {
     harvestFresh();
     // 1. remove legacy chrome (broad: catches the many header/footer patterns across the site)
     var sel = '.im-topbar,#imTopbar,.top-nav,.site-header,header.header,.navbar,.site-nav,.main-nav,'
@@ -873,6 +922,8 @@
     document.body.classList.add('im-sc-on', 'im-sc-has-theme');
     if (!/^\/(games|handouts)\/|^\/101-courses\/(native\/)?(?!index(\.html)?$)[^/]+$/i.test(location.pathname)) document.body.classList.add('im-sc-type');
 
+    }
+
     // 3. top bar
     var sec = section();
     // On a phone the groups live in the Menu sheet, so the bar carries one
@@ -883,9 +934,9 @@
       : '';
     var mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent || '');
     var bar = document.createElement('div');
-    bar.className = 'im-sc im-sc-bar'; bar.setAttribute('role', 'navigation'); bar.setAttribute('aria-label', 'Site');
+    bar.className = 'im-sc im-sc-bar'; bar.setAttribute('role', 'navigation'); bar.setAttribute('aria-label', GUEST ? 'ImpactMojo' : 'Site');
     bar.innerHTML =
-      '<a class="im-sc-crumb" href="/" aria-label="ImpactMojo home">' +
+      '<a class="im-sc-crumb" href="' + SITE + '/" aria-label="ImpactMojo home">' +
         '<img src="' + LOGO + '" alt="" width="24" height="24">' +
         '<span class="im-sc-site">ImpactMojo</span>' +
       '</a>' +
@@ -893,9 +944,10 @@
       '<span class="im-sc-trail">' + trail + '</span>' +
       '<span class="im-sc-spacer"></span>' +
       '<div class="im-sc-right">' +
+        (GUEST ? '<a class="im-sc-btn im-sc-icon" href="' + SITE + '/catalog.html" aria-label="Search the ImpactMojo catalogue" title="Search the ImpactMojo catalogue">' + I.search + '</a>' :
         '<button class="im-sc-btn im-sc-lang im-sc-icon" type="button" aria-label="Language">' + I.globe + '</button>' +
         '<button class="im-sc-btn im-sc-search" type="button" aria-label="Search ' + (mac ? '&#8984;K' : 'Ctrl K') + '">' + I.search + '<span class="im-sc-label">Search</span> ' +
-          '<kbd class="im-sc-kbd" aria-hidden="true">' + (mac ? '&#8984;K' : 'Ctrl K') + '</kbd></button>' +
+          '<kbd class="im-sc-kbd" aria-hidden="true">' + (mac ? '&#8984;K' : 'Ctrl K') + '</kbd></button>') +
         '<button class="im-sc-btn im-sc-icon im-sc-cycle" type="button" data-im-cycle></button>' +
         '<div class="im-sc-setwrap">' +
           '<button class="im-sc-btn im-sc-icon im-sc-setbtn" type="button" aria-expanded="false" aria-controls="im-sc-setpanel" aria-label="Accessibility and display" title="Accessibility"><span class="im-sc-aa" aria-hidden="true">Aa</span></button>' +
@@ -919,7 +971,10 @@
         '<a class="im-sc-btn im-sc-signup" href="' + SITE + '/signup.html">Sign up free</a>' +
         '<button class="im-sc-btn im-sc-menu" type="button" aria-expanded="false" aria-controls="im-sc-sheet" aria-haspopup="dialog" aria-label="Menu">' + I.menu + '<span class="im-sc-label">Menu</span></button>' +
       '</div>';
-    document.body.insertBefore(bar, document.body.firstChild);
+    if (GUEST) {
+      [].slice.call(slot.children).forEach(function (el) { if (el.id !== 'im-sc-style') slot.removeChild(el); });
+      slot.appendChild(bar);
+    } else document.body.insertBefore(bar, document.body.firstChild);
 
     // A 101 deck's stage (#deck) is fixed to the whole window, so on a laptop
     // the bar covered the top of every slide: 46px of it on a 16:9 screen,
@@ -945,7 +1000,7 @@
     // its own footer line, so this one sat behind the slides on a laptop and
     // below them on a phone, where the page scrolled down into it. Cookie
     // settings are on the footer of every other page.
-    if (!isDeck) {
+    if (!isDeck && !GUEST) {
     var foot = document.createElement('footer');
     foot.className = 'im-sc im-sc-foot'; foot.setAttribute('role', 'contentinfo');
     foot.innerHTML =
@@ -992,11 +1047,11 @@
           '<button class="im-sc-close" type="button" data-close aria-label="Close menu">' + I.close + '</button></div>' +
         '<div class="im-sc-pane" data-pane="root">' +
           '<div class="im-sc-sheet-acct"><a class="im-sc-btn" href="' + SITE + '/login.html" data-sheet-acct>Log in</a><a class="im-sc-btn im-sc-signup" href="' + SITE + '/signup.html">Sign up free</a></div>' +
-          (isFront ? '<div class="im-sc-tour-row"><button class="im-sc-btn" type="button" data-im-tour>Take a tour of this page</button></div>' : '') +
+          (isFront && !GUEST ? '<div class="im-sc-tour-row"><button class="im-sc-btn" type="button" data-im-tour>Take a tour of this page</button></div>' : '') +
           sp.rows +
         '</div>' + sp.panes +
       '</div>';
-    document.body.appendChild(wrap);
+    (GUEST ? slot : document.body).appendChild(wrap);
     wireSheet(bar.querySelector('.im-sc-menu'), wrap);
     bar.querySelector('[data-im-dys]').addEventListener('click', toggleDys);
     wireA11y(bar);
@@ -1016,6 +1071,9 @@
     if (window.matchMedia) matchMedia('(prefers-color-scheme:dark)').addEventListener('change', function () {
       if (currentMode() === 'system') applyTheme('system', true);
     });
+
+    // A guest has no session to read and no search or language of its own.
+    if (GUEST) { wireGuest(); return; }
 
     // 7. account item
     syncAccount();
@@ -1057,6 +1115,18 @@
       var w = document.querySelector('[data-sarvam-widget],.sarvam-translate,#sarvam-translate,.translate-widget');
       if (w) { w.scrollIntoView({ behavior: 'smooth' }); w.click && w.click(); return; }
       document.dispatchEvent(new CustomEvent('im:open-language'));
+    });
+  }
+
+  // The site may change the theme itself (PolicyDhara's D key), and Astro's
+  // router replaces the attributes of <html>, so the bar follows both.
+  function wireGuest() {
+    if (window.MutationObserver) new MutationObserver(function () { syncTheme(currentMode()); })
+      .observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+    document.addEventListener('astro:after-swap', function () {
+      a11yApply(a11yGet());
+      root.classList.toggle(DYS_CLS, dysOn());
+      applyTheme(currentMode(), true); // the router takes <html>'s attributes from the next page
     });
   }
 
@@ -1130,15 +1200,15 @@
   // A second toggle sits in the Menu sheet for phones; both are [data-im-dys]
   // and stay in step.
   function syncDys() {
-    var on = root.classList.contains('im-dyslexic');
+    var on = root.classList.contains(DYS_CLS);
     document.querySelectorAll('[data-im-dys]').forEach(function (b) {
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
       if (b.id === 'im-dys-btn') b.title = on ? 'Dyslexia-friendly font: on' : 'Dyslexia-friendly font';
     });
   }
   function toggleDys() {
-    var on = !root.classList.contains('im-dyslexic');
-    root.classList.toggle('im-dyslexic', on);
+    var on = !root.classList.contains(DYS_CLS);
+    root.classList.toggle(DYS_CLS, on);
     store(DYS_KEY, on ? 'opendyslexic' : 'default');
     syncDys();
   }
@@ -1412,6 +1482,7 @@
     injectCss();
     if (!isHome) build();
     injectReadingFont();
+    if (GUEST) return;
     injectWhatsApp();
     injectConsent();
     wireSearchKey();
