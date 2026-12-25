@@ -2,6 +2,13 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.446.0 - December 25, 2026 (What the cookie choice does, in writing)
+
+### Changed
+
+- **The privacy policy now says how the analytics choice works.** Google Analytics loads only after Accept, its cookies hold a random identifier, and Cookie settings changes the answer. The policy used to call this data anonymous and to offer a browser add-on as the way to opt out. The data protection page and the privacy guide say the same.
+- **Changing from Accept to Decline now deletes the Google Analytics cookies** and stops it at once, here and on the five data sites that use it.
+
 ## v10.445.0 - December 25, 2026 (One design across the data sites, and a cookie choice)
 
 ### Changed
