@@ -191,6 +191,11 @@ The owner writes plainly, as a journalist or a professor does, and asked why the
 
 ## Session Log
 
+### Session 2026-12-25 — Added temporary "2026 Year in Review" nav link
+- Added the existing blog post (blog/impactmojo-2026-year-in-review.html) to the Read group in MENU, NAV and SHEET in js/site-chrome.js.
+- Temporary seasonal link, remove in January 2027.
+- Pushed to branch claude/climate-trace-india-data-UeUvn, PR to be created and merged at 20:00 IST.
+
 ### Session 2026-12-24 — Survey only, no changes
 - Reviewed December activity: 34 commits, 14 PRs merged since Dec 1. Platform at 107 courses, 37 studios, 25 data explorers, 347 Dataverse entries.
 - 6 explorers have no retrieval date in explorer-freshness.json (castes, datacentres, districts, NAS, NHTS, UDISE).
