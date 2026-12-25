@@ -1,7 +1,7 @@
 /**
  * ImpactMojo Live Case Challenges
- * Loads challenges from data/challenges.json, renders cards with filters,
- * detail view with case context + rubric, and a submission form.
+ * Loads challenges from data/challenges.json, lists the case files with filters,
+ * opens one with its message, papers, worked answer and scoring guide, and takes a submission.
  * Submissions stored in localStorage with optional Supabase sync.
  */
 (function () {
@@ -16,27 +16,10 @@
     var challenges = [];
     var submissions = {};
     var drafts = {};
-    var currentFilter = 'all';
+    var filters = { level: '', subject: '', country: '' };
+    var opener = null;
     var supabaseClient = null;
     var currentUser = null;
-
-    var TRACK_COLORS = {
-        mel: '#10B981',
-        data_technology: '#6366F1',
-        gender_equity: '#EC4899',
-        policy_economics: '#F59E0B',
-        philosophy_law: '#8B5CF6',
-        health_comm: '#0EA5E9'
-    };
-
-    var TRACK_ICONS = {
-        mel: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>',
-        data_technology: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>',
-        gender_equity: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>',
-        policy_economics: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>',
-        philosophy_law: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"/></svg>',
-        health_comm: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>'
-    };
 
     var TIER_HIERARCHY = { explorer: 0, practitioner: 1, professional: 2, organization: 3 };
 
@@ -121,113 +104,134 @@
                 challenges = data;
                 renderGrid();
                 setupFilters();
+                openFromHash();
             })
             .catch(function (e) {
                 var grid = document.getElementById('challengeGrid');
                 if (grid) {
-                    grid.innerHTML = '<div class="ch-empty"><div class="ch-empty-icon">⚠️</div><div class="ch-empty-text">Could not load challenges. Please refresh.</div></div>';
+                    var st = document.getElementById('challengeCount');
+                    if (st) st.textContent = 'The cases could not be loaded. Please refresh the page.';
                 }
             })
             .finally(function () { if (timeoutId) clearTimeout(timeoutId); });
     }
 
-    // ---- Render Cards ----
+    // ---- The list of case files ----
+    function tierLabelOf(ch) {
+        return ch.requiredTier === 'explorer' ? 'Free' : ch.requiredTier.charAt(0).toUpperCase() + ch.requiredTier.slice(1) + ' plan';
+    }
+
+    function levelOf(ch) {
+        return ch.difficulty.charAt(0).toUpperCase() + ch.difficulty.slice(1);
+    }
+
+    function hasOwnDraft(ch) {
+        var d = drafts[ch.id];
+        return !!d && d.trim() !== (ch.submissionTemplate || '').trim();
+    }
+
     function renderGrid() {
         var grid = document.getElementById('challengeGrid');
         if (!grid) return;
 
         var filtered = challenges.filter(function (ch) {
-            if (currentFilter === 'all') return true;
-            if (currentFilter === ch.difficulty) return true;
-            if (currentFilter === ch.track) return true;
-            if (currentFilter === ch.requiredTier) return true;
-            return false;
+            return (!filters.level || filters.level === ch.difficulty) &&
+                (!filters.subject || filters.subject === ch.track) &&
+                (!filters.country || filters.country === ch.country);
         });
 
+        var count = document.getElementById('challengeCount');
+        if (count) count.textContent = filtered.length === 1 ? '1 case' : filtered.length + ' cases';
+
         if (filtered.length === 0) {
-            grid.innerHTML = '<div class="ch-empty"><div class="ch-empty-icon">🔍</div><div class="ch-empty-text">No challenges match this filter.</div></div>';
+            grid.innerHTML = '<p class="none">No case matches all three choices. Set one of them back to all.</p>';
             return;
         }
 
-        // On the unfiltered view, group by difficulty with section headers so
-        // the page reads as a laddered path instead of one uniform card wall.
-        if (currentFilter === 'all') {
-            var LEVELS = [
-                ['beginner', 'Start here', 'Scoped, confidence-building cases: a first rep for each skill.'],
-                ['intermediate', 'Build range', 'Messier briefs with competing constraints, like the real thing.'],
-                ['advanced', 'Test yourself', 'High-ambiguity cases that reward judgement, not templates.']
-            ];
-            var html = '';
-            LEVELS.forEach(function (lv) {
-                var group = filtered.filter(function (ch) { return ch.difficulty === lv[0]; });
-                if (!group.length) return;
-                html += '<div class="ch-group-head ch-group-' + lv[0] + '">' +
-                    '<h2>' + lv[1] + ' <span class="ch-group-count">' + group.length + '</span></h2>' +
-                    '<p>' + lv[2] + '</p></div>' +
-                    '<div class="ch-group-grid">' + group.map(renderCard).join('') + '</div>';
-            });
-            var rest = filtered.filter(function (ch) {
-                return ['beginner', 'intermediate', 'advanced'].indexOf(ch.difficulty) === -1;
-            });
-            if (rest.length) html += '<div class="ch-group-grid">' + rest.map(renderCard).join('') + '</div>';
-            grid.innerHTML = html;
-        } else {
-            grid.innerHTML = '<div class="ch-group-grid">' + filtered.map(renderCard).join('') + '</div>';
-        }
+        var countries = [];
+        filtered.forEach(function (ch) { if (countries.indexOf(ch.country) === -1) countries.push(ch.country); });
+        countries.sort();
+        grid.innerHTML = countries.map(function (name) {
+            return '<section class="land"><h3>' + escapeHTML(name) + '</h3><ul>' +
+                filtered.filter(function (ch) { return ch.country === name; }).map(renderCard).join('') + '</ul></section>';
+        }).join('');
 
-        // Bind click handlers
-        grid.querySelectorAll('.ch-card').forEach(function (card) {
-            card.addEventListener('click', function () {
-                var id = card.getAttribute('data-id');
-                openDetail(id);
-            });
+        grid.querySelectorAll('.cf').forEach(function (btn) {
+            btn.addEventListener('click', function () { openDetail(btn.getAttribute('data-id')); });
         });
     }
 
     function renderCard(ch) {
-        var color = TRACK_COLORS[ch.track] || '#64748B';
-        var icon = TRACK_ICONS[ch.track] || '';
-        var isSubmitted = !!submissions[ch.id];
-        var tierLabel = ch.requiredTier === 'explorer' ? 'Free' : ch.requiredTier.charAt(0).toUpperCase() + ch.requiredTier.slice(1) + '+';
-        var tierBadgeClass = ch.requiredTier === 'explorer' ? 'ch-badge-free' : 'ch-badge-practitioner';
-        var lockHtml = ch.requiredTier !== 'explorer'
-            ? '<div class="ch-card-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div>'
-            : '';
-
-        return '<div class="ch-card' + (isSubmitted ? ' ch-card-submitted' : '') + '" data-id="' + ch.id + '">' +
-            lockHtml +
-            '<div class="ch-card-header">' +
-                '<div class="ch-card-icon" style="background:' + color + '">' + icon + '</div>' +
-                '<div class="ch-card-title">' + escapeHTML(ch.title) + '</div>' +
-            '</div>' +
-            '<div class="ch-card-badges">' +
-                '<span class="ch-badge ch-badge-track">' + escapeHTML(ch.trackLabel) + '</span>' +
-                '<span class="ch-badge ch-badge-' + ch.difficulty + '">' + ch.difficulty + '</span>' +
-                '<span class="ch-badge ' + tierBadgeClass + '">' + tierLabel + '</span>' +
-                (isSubmitted ? '<span class="ch-badge ch-badge-free">✓ Submitted</span>' : '') +
-            '</div>' +
-            '<div class="ch-card-desc">' + escapeHTML(ch.description) + '</div>' +
-            '<div class="ch-card-meta">' +
-                '<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> ' + ch.durationMinutes + ' min</span>' +
-                '<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg> ' + ch.rubric.length + ' criteria</span>' +
-            '</div>' +
-            (ch.partnerOrg ? '<div class="ch-card-partner">Case setting: ' + escapeHTML(ch.partnerOrg) + '</div>' : '') +
-        '</div>';
+        var state = submissions[ch.id] ? 'Submitted' : (hasOwnDraft(ch) ? 'Draft saved' : '');
+        return '<li><button type="button" class="cf" data-id="' + escapeHTML(ch.id) + '">' +
+            '<span><b>' + escapeHTML(ch.title) + '</b>' + escapeHTML(ch.description) + '</span>' +
+            '<span class="m"><i>' + levelOf(ch) + ', ' + ch.durationMinutes + ' minutes</i><i>' + tierLabelOf(ch) + '</i>' +
+            (state ? '<i class="st">' + state + '</i>' : '') + '</span></button></li>';
     }
 
     // ---- Filters ----
     function setupFilters() {
-        var container = document.getElementById('challengeFilters');
-        if (!container) return;
-
-        container.querySelectorAll('.ch-filter-btn').forEach(function (btn) {
-            btn.addEventListener('click', function () {
-                container.querySelectorAll('.ch-filter-btn').forEach(function (b) { b.classList.remove('active'); });
-                btn.classList.add('active');
-                currentFilter = btn.getAttribute('data-filter');
+        var box = document.getElementById('challengeFilters');
+        if (!box) return;
+        box.hidden = false;
+        box.querySelectorAll('select').forEach(function (sel) {
+            filters[sel.name] = sel.value;
+            sel.addEventListener('change', function () {
+                filters[sel.name] = sel.value;
                 renderGrid();
             });
         });
+        renderGrid();
+    }
+
+    // ---- Case text ----
+    function renderBlocks(blocks, label) {
+        return '<div class="bl">' + (blocks || []).map(function (b) {
+            if (b.p) return '<p>' + escapeHTML(b.p) + '</p>';
+            if (b.list) return '<ul>' + b.list.map(function (i) { return '<li>' + escapeHTML(i) + '</li>'; }).join('') + '</ul>';
+            if (b.table) {
+                return '<div><div class="tw" tabindex="0" role="region" aria-label="' + escapeHTML('Table: ' + label) + '"><table><thead><tr>' +
+                    b.table.head.map(function (h) { return h ? '<th scope="col">' + escapeHTML(h) + '</th>' : '<td></td>'; }).join('') +
+                    '</tr></thead><tbody>' + b.table.rows.map(function (r) {
+                        return '<tr>' + r.map(function (c, i) {
+                            return i ? '<td>' + escapeHTML(c) + '</td>' : '<th scope="row">' + escapeHTML(c) + '</th>';
+                        }).join('') + '</tr>';
+                    }).join('') + '</tbody></table></div>' +
+                    (b.table.note ? '<p class="tn">' + escapeHTML(b.table.note) + '</p>' : '') + '</div>';
+            }
+            return '';
+        }).join('') + '</div>';
+    }
+
+    function paras(text) {
+        return String(text || '').split(/\n{2,}/).map(function (p) {
+            return '<p>' + escapeHTML(p).replace(/\n/g, '<br>') + '</p>';
+        }).join('');
+    }
+
+    function guideTable(ch) {
+        var guide = ch.scoringGuide || [];
+        return '<div class="tw" tabindex="0" role="region" aria-label="Scoring guide"><table><thead><tr><th scope="col">What is scored</th><th scope="col">Points</th>' +
+            '<th scope="col">Full points</th><th scope="col">About half</th></tr></thead><tbody>' +
+            ch.rubric.map(function (r, i) {
+                var g = guide[i] || {};
+                return '<tr><th scope="row">' + escapeHTML(r.criterion) + '</th><td>' + r.weight + '</td><td>' + escapeHTML(g.full) + '</td><td>' + escapeHTML(g.part) + '</td></tr>';
+            }).join('') + '</tbody></table></div>';
+    }
+
+    function scoreList(ch) {
+        var sa = selfAssessments[ch.id];
+        var guide = ch.scoringGuide || [];
+        return '<ol class="sc">' + ch.rubric.map(function (r, i) {
+            var g = guide[i] || {};
+            var current = sa && sa.levels ? (sa.levels[i] || 0) : 0;
+            return '<li><h4>' + escapeHTML(r.criterion) + ', ' + r.weight + ' points</h4>' +
+                '<p><b>Full points:</b> ' + escapeHTML(g.full) + '</p><p><b>About half:</b> ' + escapeHTML(g.part) + '</p>' +
+                '<select class="ch-sa-select" data-idx="' + i + '" aria-label="Your score for ' + escapeHTML(r.criterion) + '">' +
+                ['Not there', 'Partly there', 'Good', 'Full points'].map(function (label, v) {
+                    return '<option value="' + v + '"' + (v === current ? ' selected' : '') + '>' + label + '</option>';
+                }).join('') + '</select></li>';
+        }).join('') + '</ol>';
     }
 
     // ---- Detail View ----
@@ -239,119 +243,78 @@
         var content = document.getElementById('challengeDetailContent');
         if (!overlay || !content) return;
 
-        var color = TRACK_COLORS[ch.track] || '#64748B';
         var isSubmitted = !!submissions[ch.id];
         var draft = drafts[ch.id] || '';
-        var tierLabel = ch.requiredTier === 'explorer' ? 'Free' : ch.requiredTier.charAt(0).toUpperCase() + ch.requiredTier.slice(1) + '+';
+        var msg = ch.message || { text: [] };
 
-        var rubricRows = ch.rubric.map(function (r) {
-            return '<tr><td>' + escapeHTML(r.criterion) + '</td><td class="ch-rubric-weight">' + r.weight + '%</td></tr>';
+        var documents = (ch.documents || []).map(function (d, i) {
+            return '<article class="sheet doc"><h3>' + escapeHTML(d.title) + '</h3><p class="kind">Paper ' + (i + 1) + ' of ' + ch.documents.length + '. ' + escapeHTML(d.kind) + '</p>' +
+                renderBlocks(d.blocks, d.title) + '</article>';
         }).join('');
 
-        var resourceIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>';
-        var resourceItems = (ch.resources || []).map(function (r) {
-            var hasLink = r.url && r.url !== '#';
-            if (hasLink) {
-                return '<li><a href="' + escapeHTML(r.url) + '" target="_blank" rel="noopener noreferrer">' + resourceIcon + ' ' + escapeHTML(r.label) + '</a></li>';
-            }
-            // Placeholder resource — render as non-clickable so users aren't sent to a dead link.
-            return '<li><span class="ch-resource-pending">' + resourceIcon + ' ' + escapeHTML(r.label) + ' <em>(coming soon)</em></span></li>';
-        }).join('');
+        var links = (ch.resources || []).filter(function (r) { return r.url && r.url !== '#'; });
+        var resources = links.length
+            ? '<section class="sheet refs"><h3>The papers</h3><p>Read these before you answer. Each opens in a new tab.</p><ul>' + links.map(function (r) {
+                return '<li><a href="' + escapeHTML(r.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHTML(r.label) + '</a></li>';
+            }).join('') + '</ul></section>'
+            : '';
 
-        var outcomeItems = ch.learningOutcomes.map(function (o) {
-            return '<li>' + escapeHTML(o) + '</li>';
-        }).join('');
-
-        var submissionHtml = '';
+        var right = '';
         if (isSubmitted) {
             var sa = selfAssessments[ch.id];
-            var saRows = ch.rubric.map(function (r, i) {
-                var current = sa && sa.levels ? (sa.levels[i] || 0) : 0;
-                var opts = ['Not yet addressed', 'Partially addressed', 'Addressed well', 'Addressed excellently'].map(function (label, v) {
-                    return '<option value="' + v + '"' + (v === current ? ' selected' : '') + '>' + label + '</option>';
-                }).join('');
-                return '<tr><td>' + escapeHTML(r.criterion) + '</td><td style="white-space:nowrap">' + r.weight + '%</td>' +
-                    '<td><select class="ch-sa-select" data-idx="' + i + '" aria-label="Self-rating for ' + escapeHTML(r.criterion) + '">' + opts + '</select></td></tr>';
-            }).join('');
-            var saScoreHtml = sa && typeof sa.score === 'number'
-                ? '<p class="ch-sa-score" id="chSaScore">Your self-assessment: <strong>' + sa.score + '/100</strong> (saved on this device)</p>'
-                : '<p class="ch-sa-score" id="chSaScore" style="display:none"></p>';
-            submissionHtml =
-                '<div class="ch-submitted-state">' +
-                    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>' +
-                    '<h4>Challenge Submitted!</h4>' +
-                    '<p>Your response was submitted on ' + escapeHTML(submissions[ch.id].submittedAt) + '.</p>' +
-                    '<p id="chCloudStatus" style="font-size:0.85rem;opacity:0.8"></p>' +
-                    '<button class="ch-btn ch-btn-secondary" style="margin-top:1rem" onclick="window._challengeViewSubmission(\'' + ch.id + '\')">View My Submission</button>' +
-                '</div>' +
-                '<div class="ch-detail-section" id="chSelfAssess">' +
-                    '<h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg> Score Yourself Against the Rubric</h3>' +
-                    '<p style="font-size:0.9rem;opacity:0.85;margin:0 0 0.75rem">Re-read your submission with the evaluator’s eyes. Honest self-scoring is the fastest feedback loop there is: it saves to this device so you can compare attempts.</p>' +
-                    '<table class="ch-rubric-table"><thead><tr><th>Criterion</th><th>Weight</th><th>Your rating</th></tr></thead><tbody>' + saRows + '</tbody></table>' +
-                    saScoreHtml +
-                    '<button class="ch-btn ch-btn-primary" style="margin-top:0.75rem" onclick="window._challengeSelfAssess(\'' + ch.id + '\')">Save Self-Assessment</button>' +
-                '</div>';
+            right =
+                '<section class="sheet"><h3>Your answer is in</h3>' +
+                    '<p>You submitted it on ' + escapeHTML(submissions[ch.id].submittedAt) + '. Compare it with the worked answer below, then score it.</p>' +
+                    '<p id="chCloudStatus" class="hint"></p>' +
+                    '<div class="acts"><button type="button" class="go alt" onclick="window._challengeViewSubmission(\'' + ch.id + '\')">Read my answer</button></div></section>' +
+                '<section class="sheet" id="chSelfAssess"><h3>Score your answer</h3>' +
+                    scoreList(ch) +
+                    (sa && typeof sa.score === 'number'
+                        ? '<p id="chSaScore" role="status" class="hint">Your score is <strong>' + sa.score + ' out of 100</strong>, saved on this device.</p>'
+                        : '<p id="chSaScore" role="status" class="hint" style="display:none"></p>') +
+                    '<div class="acts"><button type="button" class="go" onclick="window._challengeSelfAssess(\'' + ch.id + '\')">Save my score</button></div></section>';
         } else {
-            submissionHtml =
-                '<div class="ch-submit-section">' +
-                    '<h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg> Your Response</h3>' +
+            right =
+                '<section class="sheet"><h3><label for="challengeResponse" style="margin:0">Your answer</label></h3>' +
                     // Prefill the scaffold as the textarea's value (not placeholder) so learners
-                    // can fill it in directly — but only when there is no saved draft to preserve.
-                    '<textarea class="ch-textarea" id="challengeResponse" placeholder="Write your response here...">' + escapeHTML(draft || ch.submissionTemplate || '') + '</textarea>' +
-                    '<div class="ch-char-count"><span id="charCount">' + ((draft || ch.submissionTemplate || '').length) + '</span> characters (min 200)</div>' +
-                    '<label class="ch-email-label" for="challengeEmail">Your email <span>(required: it is the only way we can send your feedback back)</span></label>' +
-                    '<input type="email" class="ch-email-input" id="challengeEmail" placeholder="you@example.org" autocomplete="email" required aria-required="true" value="' + escapeHTML(getSavedEmail()) + '">' +
-                    '<label class="ch-email-label" for="challengeFile">Attach your work <span>(optional: PDF, Word, Excel, PowerPoint or an image, up to 8&nbsp;MB)</span></label>' +
-                    '<input type="file" class="ch-file-input" id="challengeFile" accept="' + ACCEPT_TYPES + '">' +
-                    '<div class="ch-file-name" id="challengeFileName" hidden></div>' +
-                    '<p class="ch-submit-error" id="challengeError" role="alert" hidden></p>' +
-                    '<div class="ch-submit-actions">' +
-                        '<button class="ch-btn ch-btn-primary" id="submitChallengeBtn" onclick="window._challengeSubmit(\'' + ch.id + '\')">' +
-                            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg> Submit Response' +
-                        '</button>' +
-                        '<button class="ch-btn ch-btn-secondary" onclick="window._challengeSaveDraft(\'' + ch.id + '\')">Save Draft</button>' +
-                    '</div>' +
-                '</div>';
+                    // can fill it in directly, but only when there is no saved draft to preserve.
+                    '<textarea id="challengeResponse" aria-describedby="chCountLine">' + escapeHTML(draft || ch.submissionTemplate || '') + '</textarea>' +
+                    '<p class="count" id="chCountLine"><span id="charCount">' + ((draft || ch.submissionTemplate || '').length) + '</span> characters. At least 200 are needed. Your draft is kept in this browser as you type.</p>' +
+                    '<label for="challengeEmail">Your email <span>(needed, because feedback is sent to it)</span></label>' +
+                    '<input type="email" id="challengeEmail" autocomplete="email" required aria-required="true" value="' + escapeHTML(getSavedEmail()) + '">' +
+                    '<label for="challengeFile">Attach your work <span>(optional: PDF, Word, Excel, PowerPoint or an image, up to 8&nbsp;MB)</span></label>' +
+                    '<input type="file" id="challengeFile" accept="' + ACCEPT_TYPES + '">' +
+                    '<p class="hint" id="challengeFileName" hidden></p>' +
+                    '<p class="err" id="challengeError" role="alert" hidden></p>' +
+                    '<div class="acts">' +
+                        '<button type="button" class="go" id="submitChallengeBtn" onclick="window._challengeSubmit(\'' + ch.id + '\')">Submit my answer</button>' +
+                        '<button type="button" class="go alt" onclick="window._challengeSaveDraft(\'' + ch.id + '\')">Save draft</button>' +
+                    '</div></section>';
         }
 
+        var worked = ch.workedAnswer
+            ? '<details class="sheet co-w"' + (isSubmitted ? ' open' : '') + '><summary>The worked answer and the scoring guide' +
+                (isSubmitted ? '' : '<small>Write your own answer first. This one is much more use when you have something to set beside it.</small>') + '</summary><div class="wk">' +
+                ch.workedAnswer.map(function (w) { return '<section><h4>' + escapeHTML(w.h) + '</h4>' + renderBlocks(w.blocks, w.h) + '</section>'; }).join('') +
+                (isSubmitted ? '' : '<section class="sg"><h4>How it is scored, out of 100</h4>' + guideTable(ch) + '</section>') + '</div></details>'
+            : '';
+
         content.innerHTML =
-            '<div class="ch-detail-header">' +
-                '<button class="ch-detail-close" onclick="window._challengeClose()" aria-label="Close">&times;</button>' +
-                '<div class="ch-card-badges" style="margin-bottom:0.75rem">' +
-                    '<span class="ch-badge ch-badge-track">' + escapeHTML(ch.trackLabel) + '</span>' +
-                    '<span class="ch-badge ch-badge-' + ch.difficulty + '">' + ch.difficulty + '</span>' +
-                    '<span class="ch-badge ' + (ch.requiredTier === 'explorer' ? 'ch-badge-free' : 'ch-badge-practitioner') + '">' + tierLabel + '</span>' +
-                '</div>' +
-                '<div class="ch-detail-title">' + escapeHTML(ch.title) + '</div>' +
-                (ch.partnerOrg ? '<div class="ch-card-partner" style="margin-top:0.25rem">Case setting: ' + escapeHTML(ch.partnerOrg) + '</div>' : '') +
-                '<div class="ch-card-meta" style="margin-top:0.75rem;border:none;padding:0">' +
-                    '<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> ' + ch.durationMinutes + ' min</span>' +
-                    '<span>' + ch.rubric.length + ' evaluation criteria</span>' +
-                '</div>' +
-            '</div>' +
-            '<div class="ch-detail-body">' +
-                '<div class="ch-detail-section">' +
-                    '<h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg> Case Context</h3>' +
-                    '<div class="ch-detail-context">' + escapeHTML(ch.caseContext) + '</div>' +
-                '</div>' +
+            '<div class="co-top"><div><h2 id="coTitle" tabindex="-1">' + escapeHTML(ch.title) + '</h2>' +
+                '<p>' + escapeHTML(ch.country) + '. ' + levelOf(ch) + '. About ' + ch.durationMinutes + ' minutes. ' + escapeHTML(ch.trackLabel) + '. ' + tierLabelOf(ch) + '.</p></div>' +
+                '<button type="button" class="co-x" onclick="window._challengeClose()">Close the file</button></div>' +
+            '<div class="co-g"><div class="co-l">' +
+                '<section class="sheet memo"><dl class="memo-h"><dt>From</dt><dd>' + escapeHTML(msg.from) + '</dd><dt>To</dt><dd>' + escapeHTML(msg.to) + '</dd><dt>Sent</dt><dd>' + escapeHTML(msg.when) + '</dd></dl>' +
+                    '<div class="memo-t">' + msg.text.map(function (t) { return '<p>' + escapeHTML(t) + '</p>'; }).join('') + '</div>' +
+                    '<p class="due"><b>Answer needed by</b>' + escapeHTML(ch.deadline) + '</p></section>' +
+                '<section class="sheet dec"><h3>What you have to decide</h3><p>' + escapeHTML(ch.decision) + '</p></section>' +
+                '<section class="sheet"><h3>Background</h3>' + paras(ch.caseContext) + '</section>' +
+                documents + resources +
+                '<section class="sheet"><h3>What this case practises</h3><ul>' + ch.learningOutcomes.map(function (o) { return '<li>' + escapeHTML(o) + '</li>'; }).join('') + '</ul></section>' +
+            '</div><div class="co-r">' + right + '</div>' + worked + '</div>';
 
-                '<div class="ch-detail-section">' +
-                    '<h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg> Learning Outcomes</h3>' +
-                    '<ul class="ch-detail-outcomes">' + outcomeItems + '</ul>' +
-                '</div>' +
-
-                (resourceItems ? '<div class="ch-detail-section"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg> Resources</h3><ul class="ch-resources-list">' + resourceItems + '</ul></div>' : '') +
-
-                '<div class="ch-detail-section">' +
-                    '<h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg> Evaluation Rubric</h3>' +
-                    '<table class="ch-rubric-table"><thead><tr><th>Criterion</th><th>Weight</th></tr></thead><tbody>' + rubricRows + '</tbody></table>' +
-                '</div>' +
-
-                submissionHtml +
-            '</div>';
-
-        overlay.classList.add('open');
-        document.body.style.overflow = 'hidden';
+        showOverlay(overlay, content);
+        try { history.replaceState(null, '', '#' + ch.id); } catch (e) { /* file: pages */ }
 
         // Prefill the optional feedback email from the signed-in account
         // (only when the field is empty — never overwrite a typed/saved value)
@@ -403,12 +366,32 @@
         }
     }
 
+    function showOverlay(overlay, content) {
+        if (!overlay.classList.contains('open')) opener = document.activeElement;
+        overlay.classList.add('open');
+        overlay.scrollTop = 0;
+        document.body.style.overflow = 'hidden';
+        var title = document.getElementById('coTitle');
+        if (title) title.focus({ preventScroll: true });
+    }
+
     function closeDetail() {
         var overlay = document.getElementById('challengeDetail');
-        if (overlay) {
-            overlay.classList.remove('open');
-            document.body.style.overflow = '';
-        }
+        if (!overlay || !overlay.classList.contains('open')) return;
+        overlay.classList.remove('open');
+        document.body.style.overflow = '';
+        try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* file: pages */ }
+        renderGrid();
+        // The list is redrawn, so a row that opened the case is found again by its id.
+        var id = opener && opener.getAttribute && opener.getAttribute('data-id');
+        var back = opener && document.contains(opener) ? opener : (id && document.querySelector('.cf[data-id="' + id + '"]'));
+        if (back) back.focus();
+        opener = null;
+    }
+
+    function openFromHash() {
+        var id = decodeURIComponent(location.hash.slice(1));
+        if (id && challenges.some(function (c) { return c.id === id; })) openDetail(id);
     }
 
     // ---- Submit ----
@@ -447,8 +430,7 @@
         var btn = document.getElementById('submitChallengeBtn');
         if (!btn) return;
         btn.disabled = false;
-        btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">' +
-            '<path d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg> Submit Response';
+        btn.textContent = 'Submit my answer';
     }
 
     function submitChallenge(challengeId) {
@@ -502,7 +484,7 @@
         var btn = document.getElementById('submitChallengeBtn');
         if (btn) {
             btn.disabled = true;
-            btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="animation:spin 1s linear infinite"><path d="M12 2v4m0 12v4m-7.07-3.93l2.83-2.83m8.48-8.48l2.83-2.83M2 12h4m12 0h4m-3.93 7.07l-2.83-2.83M7.76 7.76L4.93 4.93"/></svg> Submitting...';
+            btn.textContent = 'Submitting';
         }
 
         var formData = new FormData();
@@ -596,7 +578,7 @@
 
         var btn = event.target;
         var original = btn.textContent;
-        btn.textContent = '✓ Draft Saved';
+        btn.textContent = 'Draft saved';
         setTimeout(function () { btn.textContent = original; }, 1500);
     }
 
@@ -610,20 +592,13 @@
         if (!overlay || !content || !ch) return;
 
         content.innerHTML =
-            '<div class="ch-detail-header">' +
-                '<button class="ch-detail-close" onclick="window._challengeClose()" aria-label="Close">&times;</button>' +
-                '<div class="ch-detail-title">My Submission: ' + escapeHTML(ch.title) + '</div>' +
-                '<div class="ch-card-meta" style="margin-top:0.5rem;border:none;padding:0">' +
-                    '<span>Submitted: ' + escapeHTML(sub.submittedAt) + '</span>' +
-                    '<span>Status: ' + escapeHTML(sub.status) + '</span>' +
-                '</div>' +
-            '</div>' +
-            '<div class="ch-detail-body">' +
-                '<div class="ch-detail-context" style="white-space:pre-wrap;font-family:\'JetBrains Mono\',monospace;font-size:0.85rem">' + escapeHTML(sub.text) + '</div>' +
-            '</div>';
-
-        overlay.classList.add('open');
-        document.body.style.overflow = 'hidden';
+            '<div class="co-top"><div><h2 id="coTitle" tabindex="-1">My answer: ' + escapeHTML(ch.title) + '</h2>' +
+                '<p>Submitted ' + escapeHTML(sub.submittedAt) + '. Status: ' + escapeHTML(sub.status) + '.</p></div>' +
+                '<button type="button" class="co-x" onclick="window._challengeClose()">Close the file</button></div>' +
+            '<div class="co-g"><div class="sheet co-w"><div class="mine">' + escapeHTML(sub.text) + '</div>' +
+                '<div class="acts"><button type="button" class="go alt" id="coBack">Back to the case</button></div></div></div>';
+        document.getElementById('coBack').addEventListener('click', function () { openDetail(challengeId); });
+        showOverlay(overlay, content);
     }
 
     // ---- Utilities ----
@@ -648,7 +623,7 @@
         var el = document.getElementById('chSaScore');
         if (el) {
             el.style.display = '';
-            el.innerHTML = 'Your self-assessment: <strong>' + score + '/100</strong> (saved on this device)';
+            el.innerHTML = 'Your score is <strong>' + score + ' out of 100</strong>, saved on this device.';
         }
     };
 
@@ -666,17 +641,65 @@
 
     // Close on Escape
     document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') closeDetail();
+        var overlay = document.getElementById('challengeDetail');
+        if (!overlay || !overlay.classList.contains('open')) return;
+        if (e.key === 'Escape') { closeDetail(); return; }
+        if (e.key !== 'Tab') return;
+        var stops = Array.prototype.filter.call(
+            overlay.querySelectorAll('button, a[href], input, select, textarea, summary, [tabindex="0"]'),
+            function (n) { return !n.disabled && n.offsetParent !== null; });
+        if (!stops.length) return;
+        var first = stops[0], last = stops[stops.length - 1];
+        if (e.shiftKey && (document.activeElement === first || !overlay.contains(document.activeElement) || document.activeElement.id === 'coTitle')) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && (document.activeElement === last || !overlay.contains(document.activeElement))) { e.preventDefault(); first.focus(); }
     });
 
-    // ---- Spin animation ----
-    var spinStyle = document.createElement('style');
-    spinStyle.textContent = '@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}';
-    document.head.appendChild(spinStyle);
+    // ---- The desk: one paper at a time, and the buttons that open a case ----
+    function setupDesk() {
+        var main = document.getElementById('main-content');
+        var pick = document.getElementById('deskPick');
+        if (main && pick) {
+            main.classList.add('on');
+            pick.hidden = false;
+            var tabs = Array.prototype.slice.call(pick.querySelectorAll('[role="tab"]'));
+            var show = function (tab, focus) {
+                tabs.forEach(function (t) {
+                    var on = t === tab;
+                    t.setAttribute('aria-selected', on ? 'true' : 'false');
+                    t.tabIndex = on ? 0 : -1;
+                    var panel = document.getElementById(t.getAttribute('aria-controls'));
+                    panel.setAttribute('role', 'tabpanel');
+                    panel.hidden = !on;
+                });
+                if (focus) tab.focus();
+            };
+            tabs.forEach(function (t, i) {
+                t.addEventListener('click', function () { show(t); });
+                t.addEventListener('keydown', function (e) {
+                    var to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+                    if (to === undefined) return;
+                    e.preventDefault();
+                    show(tabs[(to + tabs.length) % tabs.length], true);
+                });
+            });
+            show(tabs[0]);
+        }
+        document.querySelectorAll('[data-open-case]').forEach(function (b) {
+            b.hidden = false;
+            b.addEventListener('click', function () {
+                var id = b.getAttribute('data-open-case');
+                if (id) { openDetail(id); return; }
+                var fresh = challenges.filter(function (c) { return c.id !== b.getAttribute('data-except') && !submissions[c.id] && !hasOwnDraft(c); });
+                var pool = fresh.length ? fresh : challenges;
+                if (pool.length) openDetail(pool[Math.floor(Math.random() * pool.length)].id);
+            });
+        });
+    }
 
     // ---- Init ----
     function init() {
         loadLocal();
+        setupDesk();
         loadChallenges();
     }
 

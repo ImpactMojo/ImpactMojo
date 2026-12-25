@@ -119,7 +119,7 @@
     bct: 'BCT technique', dataverse: 'Dataset', game: 'Game', lab: 'Studio',
     page: 'Page', 'book-summary': 'Reading companion', blog: 'Blog post',
     'deep-dive': 'Deep dive', product: 'Product', 'practice-pack': 'Practice pack',
-    tool: 'Tool', 'data-dive': 'Data note', 'data-note': 'Data note',
+    tool: 'Tool', 'data-dive': 'Investigation', 'data-note': 'Investigation',
     timeline: 'Timeline', poster: 'Poster', reference: 'Reference',
     handout: 'Handout', challenge: 'Challenge', showcase: 'Work sample',
     special: 'Special', 'field-radio': 'Field Radio', 'field-talkies': 'Field Talkies', explorer: 'Data explorer',

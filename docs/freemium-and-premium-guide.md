@@ -15,7 +15,7 @@ No sign-in, no card, no trial clock:
 - **All 23 flagship courses** and **84 foundational (101) courses**
 - **41 labs** and **135 games** (18 simulations + 117 puzzles)
 - **191 reading companions** and **29 deep dives**
-- **12 data notes** and **Field Radio**: 12 clips of short audio notes, and **Field Talkies**, its video explainers, each with a transcript
+- **19 investigations** and **Field Radio**: 12 clips of short audio notes, and **Field Talkies**, its video explainers, each with a transcript
 - **208 case studies**, **760+ Dev Discourses readings**, and the **ImpactLex** glossary
 - **AI study companions** (NotebookLM notebooks)
 - **Pro Studio builders that are free to *use***: Research Question Builder, ToR Builder, AI Strategy Canvas, Statistical Code Converter and Qualitative Insights Lab (five of the 7 Pro Studio tools; the other two use AI)

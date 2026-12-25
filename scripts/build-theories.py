@@ -530,107 +530,186 @@ def theory_body(meta, t, by_id, dd_base, dd_entries):
 """
 
 
+# The index page asks one question and gives each theory's answer to it in one
+# sentence. "held" and "failed" shorten findings already in that theory's own
+# evidence list, and "src" is the position of each finding in that list, so the
+# source printed beside it is always the theory page's source.
+ANSWER_GROUPS = [
+    ("missing", "Something is missing", ["rostow-stages", "lewis-surplus-labour", "nehru-mahalanobis"]),
+    ("done", "Something was done to them", ["gandhi-village-swaraj", "dependency", "institutions-growth", "chipko-ecological"]),
+    ("inside", "Someone inside is in the way", ["ambedkar-annihilation", "bardhan-dominant-classes", "washington-consensus"]),
+    ("wrong", "That is the wrong question", ["capabilities-human-development", "randomised-evaluation"]),
+]
+ANSWERS = {
+    "rostow-stages": ("They have not taken off yet", 1960, 1960,
+        ("Saving and investment in India rose a great deal through the plan decades, as the theory asked. Growth per head stayed near one and a half per cent a year into the 1970s.", 2),
+        ("Kuznets looked for the sudden rise in investment in the countries Rostow named and found that it had been gradual.", 0)),
+    "lewis-surplus-labour": ("Too many people work on farms that do not need them", 1954, 1954,
+        ("Farming\u2019s share of jobs in India fell to about two-fifths by 2018-19. Most who left went into construction and informal services, and few into factories.", 1),
+        ("Schultz used the influenza of 1918-19, which killed many farm workers in India. Sown area and output both fell, so those workers had not been spare.", 0)),
+    "nehru-mahalanobis": ("They cannot make their own machines", 1953, 1961,
+        ("India built steel, heavy electrical and machine tool industries and trained the engineers to run them, from almost nothing in 1947.", 0),
+        ("The new plants made output and few jobs, and the machines to build them had to be imported. Payments crises came in 1957-58, 1966 and 1991.", 3)),
+    "gandhi-village-swaraj": ("Big industry took the work out of the villages", 1909, 1948,
+        ("The 73rd Amendment made elected village councils compulsory in 1992. A trial by lottery of seats found that councils led by women spent more on what women there had asked for.", 1),
+        ("Around a quarter of Indian households report practising untouchability. A village that governs itself does not become fair by doing so.", 2)),
+    "dependency": ("Rich countries trade with them on bad terms", 1950, 1979,
+        ("Prices of raw materials did fall against manufactures, by about half a per cent a year from 1900 to 1986.", 0),
+        ("South Korea and Taiwan were poor and on the edge of the world market in the 1950s, and they industrialised by exporting into it.", 2)),
+    "institutions-growth": ("Their rules were written to extract wealth", 1990, 2026,
+        ("Indian districts where the British collected land revenue through landlords still had lower farm investment and worse schooling decades after that system was abolished.", 0),
+        ("Many of the settler death rates used in the best known test were taken from other countries. The result weakens under other choices, and its authors dispute this.", 1)),
+    "chipko-ecological": ("The forest and land they live on is taken from them", 1973, 2026,
+        ("After the movement, felling above a thousand metres in the Himalaya was banned in 1980, and national clearance became necessary to divert forest land.", 1),
+        ("The Forest Rights Act of 2006 recognised community rights on paper. They have been granted over a small part of the land that qualifies.", 2)),
+    "ambedkar-annihilation": ("Caste decides who may do which work", 1916, 1956,
+        ("About five in a hundred Indian marriages cross caste lines. Job applications that differed only in the name brought fewer interviews for Dalit and Muslim names.", 2),
+        ("The remedy was never tried in full. Land reform moved little land, and collective farming was not attempted.", 3)),
+    "bardhan-dominant-classes": ("Three powerful groups spend the public money on themselves", 1984, 1984,
+        ("In 2020-21 farmers\u2019 protests stopped three national farm laws, which were repealed. The theory had described that power to block almost forty years earlier.", 1),
+        ("India opened its economy from 1991 while the three groups were still in place, which the theory did not expect.", 3)),
+    "washington-consensus": ("Their own governments distort prices", 1980, 2000,
+        ("India\u2019s reforms of 1991 were real and large. Growth had already picked up around 1980, before them.", 2),
+        ("The median developing country hardly grew per head from 1980 to 1998, though its policies had moved the way the list asked.", 0)),
+    "capabilities-human-development": ("Income is the wrong thing to look at", 1979, 2026,
+        ("Incomes in India rose fast after 1991, while child stunting fell slowly, from about 48 per cent in 2005-06 to about 36 per cent in 2019-21.", 0),
+        ("Kerala reached long lives and high literacy on a low income. It is one state, and one case cannot carry the whole argument.", 3)),
+    "randomised-evaluation": ("Nobody can answer that, so test one programme at a time", 1997, 2026,
+        ("Teaching children at the level they had reached worked in trials in Mumbai and Vadodara, and state governments then took it up.", 0),
+        ("Exchange rates, land reform and trade policy cannot be given out by lottery, so the largest questions stay outside the method.", 2)),
+}
+# Headings for the two findings, where "For it" and "Against it" would not be true.
+FINDING_LABELS = {
+    "rostow-stages": ("In India", "In the countries Rostow named"),
+    "lewis-surplus-labour": ("Where the workers went", "Whether they were spare"),
+    "washington-consensus": ("In India", "Across developing countries"),
+    "ambedkar-annihilation": ("For it", "Not yet tested"),
+    "chipko-ecological": ("For it", "Where it stopped"),
+}
+TL_FROM, TL_TO = 1900, 2030
+
+
 def index_body(meta, theories):
-    cards = []
-    for t in theories:
-        topics = "".join(f'<span class="th-chip">{esc(x)}</span>' for x in t["topics"])
-        cards.append(f"""      <article class="th-card" data-id="{esc(t['id'])}"
-          data-tradition="{esc(t['tradition'])}" data-era="{esc(t['era'])}"
-          data-topics="{esc('|'.join(t['topics']))}"
-          data-search="{esc((t['name'] + ' ' + t['short'] + ' ' + t['claim'] + ' ' + ' '.join(th['name'] for th in t['thinkers'])).lower())}">
-        <div class="th-card-top">
-          <span class="th-years">{esc(t['years_label'])}</span>
-          <span class="th-trad">{esc(t['tradition'])}</span>
-        </div>
-        <h3><a href="/theories/{esc(t['id'])}.html">{esc(t['name'])}</a></h3>
-        <p class="th-who">{esc(', '.join(th['name'] for th in t['thinkers']))}</p>
-        <p class="th-claim">{esc(t['claim'])}</p>
-        <div class="th-chips">{topics}</div>
-      </article>""")
+    by_id = {t["id"]: t for t in theories}
+    grouped = [i for _, _, ids in ANSWER_GROUPS for i in ids]
+    if sorted(grouped) != sorted(by_id) or sorted(ANSWERS) != sorted(by_id):
+        raise SystemExit("FAIL - ANSWERS and ANSWER_GROUPS must name every theory in data/theories/ once.")
+    group_of = {i: g for g, _, ids in ANSWER_GROUPS for i in ids}
+    first = "rostow-stages"
 
-    def filter_group(key, label, options):
-        opts = "".join(
-            f'<button type="button" class="fbtn" data-filter="{key}" data-value="{esc(v)}">{esc(lab)}</button>'
-            for v, lab in options)
-        return f"""      <div class="fgroup">
-        <span class="flabel">{esc(label)}</span>
-        <div class="fbtns">{opts}</div>
-      </div>"""
+    def names(t):
+        n = [th["name"] for th in t["thinkers"]]
+        return n[0] if len(n) == 1 else ", ".join(n[:-1]) + " and " + n[-1]
 
-    used_trad = [x for x in meta["traditions"] if any(t["tradition"] == x for t in theories)]
-    used_topics = [x for x in meta["topics"] if any(x in t["topics"] for t in theories)]
-    used_eras = [e for e in meta["eras"] if any(t["era"] == e["id"] for t in theories)]
+    choose = "".join(
+        f'<div class="ag ag-{g}"><h3>{esc(label)}</h3>' + "".join(
+            f'<a class="ans" href="#{i}" data-id="{i}">{esc(ANSWERS[i][0])}</a>' for i in ids) + "</div>"
+        for g, label, ids in ANSWER_GROUPS)
+
+    cases = []
+    for i in grouped:
+        t, (short, _, _, held, failed) = by_id[i], ANSWERS[i]
+        foe, ally = by_id[t["contrast"]], by_id[t["compare"]]
+        good, bad = FINDING_LABELS.get(i, ("For it", "Against it"))
+
+        def finding(label, pair):
+            e = t["evidence"][pair[1]]
+            return (f'<div class="fd"><h4>{label}</h4><p>{esc(pair[0])}</p>'
+                    f'<p class="src">{esc(e["source"])}</p></div>')
+
+        cases.append(f"""<article class="case c-{group_of[i]}" id="{i}" data-id="{i}" data-foe="{t['contrast']}" data-ally="{t['compare']}">
+<p class="yr">{esc(t['years_label'])}</p>
+<h3 tabindex="-1">{esc(t['name'])}</h3>
+<p class="cl">{esc(t['claim'])}</p>
+<div class="two"><div><h4>Who argued it</h4><p>{esc(names(t))}</p></div>
+<div><h4>Who disagreed</h4><p><a href="#{foe['id']}" data-id="{foe['id']}">{esc(names(foe))}</a> {esc(t['contrast_note'])}</p></div></div>
+<h4 class="wh">What happened</h4>
+<div class="two">{finding(good, held)}{finding(bad, failed)}</div>
+<p class="go"><a class="btn" href="/theories/{i}.html">Step through the argument</a></p>
+</article>""")
+
+    span = TL_TO - TL_FROM
+    pct = lambda y: f"{(y - TL_FROM) / span * 100:.2f}%"
+    rows = []
+    for i in sorted(grouped, key=lambda k: (ANSWERS[k][1], ANSWERS[k][2])):
+        t, (short, y0, y1, _, _) = by_id[i], ANSWERS[i]
+        w = max(y1 - y0, 1.4) / span * 100
+        side = " lft" if (y0 - TL_FROM) / span > .55 else ""
+        rows.append(f'<li class="tr t-{group_of[i]}{side}"><a href="#{i}" data-id="{i}" style="--x:{pct(y0)};--w:{w:.2f}%">'
+                    f'<span class="nm">{esc(t["short"])} <i>{esc(t["years_label"])}</i></span><span class="br"></span></a></li>')
+    ticks = "".join(f'<span style="--x:{pct(y)}">{y}</span>' for y in range(1900, 2021, 20))
 
     axes_legend = "".join(
-        f"""      <div class="lg-row">
-        <b>{esc(a['name'])}</b>
-        <span class="lg-scale">{esc(a['low'])} <span class="lg-arrow">&harr;</span> {esc(a['high'])}</span>
-        <p>{esc(a['question'])}</p>
-      </div>""" for a in meta["axes"])
+        f"""<div class="ax"><h3>{esc(a['name'])}</h3><p>{esc(a['question'])}</p><p class="sc"><span>{esc(a['low'])}</span><span>{esc(a['high'])}</span></p></div>"""
+        for a in meta["axes"])
 
-    return f"""
-<section class="ph ph--violet">
-  <div class="ph-in" style="--ph-max:1236px">
-    <span class="ph-bar" aria-hidden="true"></span>
-    <p class="ph-eyebrow">Theories of Development</p>
-    <h1 class="ph-title">How development is supposed to work. {len(theories)} answers, drawn as causal chains.</h1>
-    <p class="ph-lede">Development policy runs on theories about why some places are poor, and most of them are argued about without anybody drawing what they actually claim. Each entry here is one theory turned into a diagram you can step through, placed on four axes with the reason for each placement, and then set against the record: what it predicted, what happened, and what is still open.</p>
-    <p class="ph-lede">Global canon and South Asian traditions in one catalogue, so that Rostow and Nehru, or Ambedkar and Gandhi, can be read side by side rather than in separate literatures.</p>
-    <p class="ph-meta"><span><a href="/fundamentals/">Fundamentals: the diagrams</a></span><span><a href="/bct-repository.html">Behaviour change techniques</a></span></p>
-  </div>
+    return f"""<section class="hero"><h1>Theories of development</h1><p class="lede">Governments, lenders and charities act on a theory of why some places are poor, and they seldom say which one. Choose the answer nearest to yours. You will see who argued it, who disagreed and what happened when people acted on it.</p></section>
+<section class="why" aria-labelledby="why-h">
+<div class="ask"><h2 id="why-h">Why are some places poor?</h2>{choose}</div>
+<div class="cases" id="cases" aria-live="polite">
+{chr(10).join(cases)}
+</div>
 </section>
-
-<section class="wrap" id="browse">
-  <div class="section-head">
-    <span class="kicker">The catalogue</span>
-    <h2>Filter it</h2>
-  </div>
-  <div class="filters" id="filters">
-    <div class="fgroup fgroup--search">
-      <label class="flabel" for="thSearch">Search</label>
-      <input type="search" id="thSearch" placeholder="A theory, a thinker, a claim" autocomplete="off">
-    </div>
-{filter_group('tradition', 'Tradition', [(x, x) for x in used_trad])}
-{filter_group('topics', 'Topic', [(x, x) for x in used_topics])}
-{filter_group('era', 'When', [(e['id'], e['label']) for e in used_eras])}
-    <div class="fgroup fgroup--reset">
-      <button type="button" id="thReset" class="fbtn fbtn--reset">Clear all</button>
-    </div>
-  </div>
-  <p class="fcount" id="thCount" role="status" aria-live="polite"></p>
-  <div class="th-grid" id="thGrid">
-{chr(10).join(cards)}
-  </div>
-  <p class="fempty" id="thEmpty" hidden>Nothing matches that combination. <button type="button" class="linkish" id="thResetInline">Clear the filters</button>.</p>
+<section aria-labelledby="tl-h">
+<div class="section-head"><h2 id="tl-h">A century of the same argument</h2><p>Each bar shows when a theory was being made. A solid line joins the chosen theory to the one it quarrels with most, and a dashed line joins it to its nearest neighbour.</p></div>
+<div class="tl" id="tl">
+<div class="ev" aria-hidden="true"><span style="--x:{pct(1947)}">1947, independence of India and Pakistan</span><span style="--x:{pct(1991)}">1991, reforms in India</span></div>
+<ol>{"".join(rows)}</ol>
+<div class="tk" aria-hidden="true">{ticks}</div>
+<svg class="arcs" aria-hidden="true" focusable="false"></svg>
+</div>
 </section>
-
-<section class="band" id="axes-legend">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="kicker">How the placements work</span>
-      <h2>Four axes, chosen for this material</h2>
-      <p>Catalogues of political thought usually sort on a left-to-right axis. That axis sorts Indian thought badly. It puts Ambedkar and Nehru far apart while they share most of their economics, and it has nowhere to put Gandhi at all. These four ask questions that the theories on this shelf actually disagree about.</p>
-    </div>
-    <div class="legend">
-{axes_legend}
-    </div>
-    <div class="notice">
-      <h3>The placements are ours, so argue with them</h3>
-      <p>{esc(meta['axis_disclaimer'])}</p>
-    </div>
-  </div>
+<section aria-labelledby="ax-h">
+<div class="section-head"><h2 id="ax-h">Four things they disagree about</h2><p>A line from left to right sorts Indian thought badly. It puts Ambedkar and Nehru far apart, though they shared most of their economics, and it has no place for Gandhi. Every theory page places its theory on these four lines and gives the reason.</p></div>
+<div class="axs">{axes_legend}</div>
+<p class="nt">{esc(meta['axis_disclaimer'])}</p>
 </section>
-
-<section class="wrap">
-  <div class="section-head">
-    <span class="kicker">Using this</span>
-    <h2>In a classroom or a workshop</h2>
-  </div>
-  <p>Give a group two theories that contrast, one from the global canon and one from South Asia, and have them find the sentence in each that the other would refuse. The disagreement is usually not about facts and usually not about values either; it is about which mechanism is doing the work, which is what the diagrams are for.</p>
-  <p>The evidence section on each page gives the findings that count against the theory as well as those that support it. If you reproduce a diagram or the evidence, credit ImpactMojo. If you reproduce a theory, credit the person who thought of it, which each page names.</p>
-</section>
+<section class="cls" aria-labelledby="cl-h"><h2 id="cl-h">In a classroom or a workshop</h2>
+<div><p>Give a group two theories that disagree, one from Europe or the Americas and one from South Asia. Ask them to find the sentence in each that the other would refuse. The quarrel usually turns on which mechanism is doing the work, and the diagrams on each page show that mechanism.</p>
+<p>If you reproduce a diagram or the evidence, credit ImpactMojo. If you reproduce a theory, credit the person who thought of it, whom each page names. The <a href="/fundamentals/">concept explorers</a> do the same for the frameworks people use at work.</p></div></section>
 """
 
+
+def index_shell(title, description, body):
+    """The section-page shell (css/landing.css). The share pass adds the canonical and card tags."""
+    foot = "\n".join(f'<script src="{stamp(x)}" defer></script>' for x in
+                     ("/js/theories-index.js", "/js/translate-sarvam.js", "/js/site-chrome.js", "/js/planes.js"))
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(description)}">
+<meta property="og:title" content="Theories of Development">
+<meta property="og:description" content="{esc(description)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ImpactMojo">
+<meta name="robots" content="index, follow">
+<script async src="{stamp('/js/ga-load.js')}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){{dataLayer.push(arguments);}}
+  gtag('js', new Date());
+  gtag('consent','default',{{analytics_storage:(function(){{try{{var v=localStorage.getItem('im-analytics-consent');if(v==='granted'||v==='denied')return v;if(localStorage.getItem('cookieConsent')==='true')return 'granted'}}catch(e){{}}return 'denied'}})(),ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'}});
+  gtag('config', 'G-JRCMEB9TBW');
+</script>
+<link href="/assets/images/favicon.png" rel="icon" type="image/png">
+<link href="/assets/images/apple-touch-icon.png" rel="apple-touch-icon">
+<link rel="stylesheet" href="{stamp('/css/fonts.css')}">
+<link rel="stylesheet" href="{stamp('/css/site-chrome.css')}">
+<link rel="stylesheet" href="{stamp('/css/landing.css')}">
+<link rel="stylesheet" href="{stamp('/css/landing-theories.css')}">
+<script src="{stamp('/js/theme.js')}"></script>
+</head>
+<body class="lp">
+<a class="lp-skip" href="#main-content">Skip to content</a>
+<main class="page" id="main-content" tabindex="-1">
+{body}</main>
+{foot}
+</body>
+</html>
+"""
 
 
 def _share():
@@ -678,19 +757,12 @@ def build(meta, theories, today, dd_base, dd_entries):
                      f'<script src="{stamp("/js/theories.js")}" data-theory="{t["id"]}"></script>'),
         )
 
-    out["theories/index.html"] = page_shell(
+    out["theories/index.html"] = index_shell(
         title="Theories of Development | ImpactMojo",
-        description=(f"{len(theories)} theories of development, each drawn as a causal chain you can step "
-                     "through, placed on four axes built for South Asian material, and set against what the "
-                     "evidence actually shows. Global canon and Indian traditions in one filterable catalogue."),
-        keywords=("development theory, theories of development, Rostow, Lewis, dependency theory, Ambedkar, "
-                  "Gandhi, Mahalanobis, development economics, South Asia, India, ImpactMojo"),
-        og_title="Theories of Development",
-        og_desc=("How development is supposed to work: theories drawn as causal chains, placed on four axes, "
-                 "and set against the record."),
-        path="/theories/index.html",
+        description=(f"Why are some places poor? {len(theories)} theories of development give {len(theories)} answers. "
+                     "Choose the nearest one and see who argued it, who disagreed and what happened, "
+                     "with a timeline of the debate from Gandhi and Ambedkar to the present."),
         body=index_body(meta, theories),
-        scripts=f'<script src="{stamp("/js/theories-index.js")}"></script>',
     )
     share = _share()
     for rel in list(out):

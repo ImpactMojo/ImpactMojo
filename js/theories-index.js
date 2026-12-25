@@ -1,106 +1,50 @@
-/* =============================================================================
-   ImpactMojo — Theories of Development: catalogue filtering.
-
-   Everything is already in the HTML: each card carries data-tradition,
-   data-era, data-topics and a lower-cased data-search blob. This file only
-   hides and shows, so the catalogue is complete and readable with JavaScript
-   off, and a search engine sees every card.
-
-   Filters within a group are OR (two traditions means either), and across
-   groups they are AND. That is the combination people expect and almost nobody
-   states, so it is stated here.
-   ============================================================================= */
-
+/* Theories of Development, index page. Every answer is in the HTML; this file
+   shows one at a time and draws the two lines on the timeline. */
 (function () {
-  "use strict";
-
-  function init() {
-    var grid = document.getElementById("thGrid");
-    if (!grid) return;
-
-    var cards = Array.prototype.slice.call(grid.querySelectorAll(".th-card"));
-    var buttons = Array.prototype.slice.call(document.querySelectorAll(".fbtn[data-filter]"));
-    var search = document.getElementById("thSearch");
-    var count = document.getElementById("thCount");
-    var empty = document.getElementById("thEmpty");
-    var active = { tradition: [], topics: [], era: [] };
-
-    function matches(card) {
-      var q = (search.value || "").trim().toLowerCase();
-      if (q && card.getAttribute("data-search").indexOf(q) === -1) return false;
-      if (active.tradition.length && active.tradition.indexOf(card.getAttribute("data-tradition")) === -1) return false;
-      if (active.era.length && active.era.indexOf(card.getAttribute("data-era")) === -1) return false;
-      if (active.topics.length) {
-        var topics = card.getAttribute("data-topics").split("|");
-        var hit = active.topics.some(function (t) { return topics.indexOf(t) !== -1; });
-        if (!hit) return false;
-      }
-      return true;
-    }
-
-    function apply() {
-      var shown = 0;
-      cards.forEach(function (card) {
-        var ok = matches(card);
-        card.hidden = !ok;
-        if (ok) shown += 1;
-      });
-      var filtering = shown !== cards.length;
-      count.textContent = filtering
-        ? shown + " of " + cards.length + " theories"
-        : cards.length + " theories, oldest first";
-      empty.hidden = shown !== 0;
-      // Keep the state in the URL so a filtered view can be sent to someone.
-      var params = new URLSearchParams();
-      ["tradition", "topics", "era"].forEach(function (k) {
-        if (active[k].length) params.set(k, active[k].join("|"));
-      });
-      if (search.value.trim()) params.set("q", search.value.trim());
-      var qs = params.toString();
-      history.replaceState(null, "", qs ? "?" + qs : location.pathname);
-    }
-
-    buttons.forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var key = btn.getAttribute("data-filter");
-        var value = btn.getAttribute("data-value");
-        var i = active[key].indexOf(value);
-        if (i === -1) active[key].push(value); else active[key].splice(i, 1);
-        btn.classList.toggle("active", i === -1);
-        apply();
-      });
-    });
-
-    search.addEventListener("input", apply);
-
-    function reset() {
-      active = { tradition: [], topics: [], era: [] };
-      buttons.forEach(function (b) { b.classList.remove("active"); });
-      search.value = "";
-      apply();
-    }
-    ["thReset", "thResetInline"].forEach(function (id) {
-      var b = document.getElementById(id);
-      if (b) b.addEventListener("click", reset);
-    });
-
-    // Restore a shared view.
-    var params = new URLSearchParams(location.search);
-    ["tradition", "topics", "era"].forEach(function (k) {
-      var raw = params.get(k);
-      if (!raw) return;
-      active[k] = raw.split("|");
-      buttons.forEach(function (b) {
-        if (b.getAttribute("data-filter") === k && active[k].indexOf(b.getAttribute("data-value")) !== -1) {
-          b.classList.add("active");
-        }
-      });
-    });
-    if (params.get("q")) search.value = params.get("q");
-
-    apply();
+  'use strict';
+  var box = document.getElementById('cases'); if (!box) return;
+  var cases = [].slice.call(box.querySelectorAll('.case'));
+  var links = [].slice.call(document.querySelectorAll('.why a[data-id], .tl a[data-id]'));
+  var tl = document.getElementById('tl'), svg = tl.querySelector('.arcs'), cur;
+  function mid(id) {
+    var b = tl.querySelector('a[data-id="' + id + '"] .br').getBoundingClientRect(), t = tl.getBoundingClientRect();
+    return { l: b.left - t.left, r: b.right - t.left, y: b.top - t.top + b.height / 2 };
   }
-
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
-  else init();
+  function lines() {
+    var c = document.getElementById(cur), w = tl.clientWidth, h = tl.clientHeight, a = mid(cur);
+    svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+    svg.innerHTML = [['foe', c.dataset.foe], ['ally', c.dataset.ally]].map(function (p) {
+      var b = mid(p[1]), x1 = Math.min(a.l + 4, a.r), x2 = Math.min(b.l + 4, b.r), out = Math.max(6, Math.min(x1, x2) - (p[0] === 'foe' ? 46 : 26));
+      return '<path class="' + p[0] + '" pathLength="1" d="M' + x1 + ' ' + a.y + 'C' + out + ' ' + a.y + ' ' + out + ' ' + b.y + ' ' + x2 + ' ' + b.y + '"/>';
+    }).join('');
+  }
+  function show(id, go) {
+    if (!document.getElementById(id) || !cases.some(function (c) { return c.id === id; })) id = 'rostow-stages';
+    cur = id;
+    var c = document.getElementById(id);
+    cases.forEach(function (x) { x.hidden = x !== c; });
+    links.forEach(function (a) {
+      if (a.dataset.id === id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      a.classList.toggle('foe', a.dataset.id === c.dataset.foe); a.classList.toggle('ally', a.dataset.id === c.dataset.ally);
+    });
+    lines();
+    if (go) {
+      var r = box.getBoundingClientRect(), still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+      if (go === 'far' || r.top > innerHeight * .55 || r.top < 0) scrollTo({ top: r.top + scrollY - 90, behavior: still ? 'auto' : 'smooth' });
+      c.querySelector('h3').focus({ preventScroll: true });
+    }
+  }
+  document.documentElement.classList.add('th-js');
+  links.forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault(); history.replaceState(null, '', '#' + a.dataset.id);
+      /* On the timeline the reader stays with the lines; a second press opens the answer above. */
+      if (tl.contains(a) && a.dataset.id !== cur) show(a.dataset.id); else show(a.dataset.id, tl.contains(a) ? 'far' : 'near');
+    });
+  });
+  addEventListener('hashchange', function () { show(location.hash.slice(1), 'near'); });
+  var t; addEventListener('resize', function () { clearTimeout(t); t = setTimeout(lines, 80); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (cur) lines(); });
+  show(location.hash.slice(1) || 'rostow-stages');
 })();

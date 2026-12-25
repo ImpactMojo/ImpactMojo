@@ -1,84 +1,53 @@
-# Data Notes Guide
+# Investigations guide
 
-## What Are Data Notes?
+## What an investigation is
 
-Data Notes are **independent data investigations**. Each one takes a single public dataset, interrogates it with original charts, builds a clear argument, and, just as importantly, spells out what the numbers *can't* show. They are ImpactMojo's data-journalism format: closer to an investigative brief than a lesson or a reading list.
+An investigation takes one public claim about South Asia, follows it to the public data and gives a verdict. Investigations were called Data Notes until December 2026, and their addresses still begin with `/DataNotes/`.
 
-All Data Notes are **free, browser-based, and require no login**. Every chart is drawn on the page (no external services), carries a data table behind it, and names its source.
+All of them are free and need no login. The reader guesses the answer first, reads two to four charts with their sources, changes one assumption to see whether the verdict survives, and then reads the verdict and what the data cannot show. The figures behind every chart can be downloaded as one CSV file.
 
-### How a Data Note Differs from a Deep Dive
+A [Deep Dive](deep-dives-guide.md) is for finding what to read on a question. An investigation is for finding what the numbers say about a claim.
 
-- **A Deep Dive** curates the *literature* on a question: an annotated reading list with a point of view. Many authors, sequenced and annotated.
-- **A Data Note** interrogates the *data* on a question: original analysis of one dataset, with charts we build and an argument we make. One dataset, dug into.
+## The verdicts
 
-If you want to know *what to read* on a topic, use a [Deep Dive](deep-dives-guide.md). If you want to know *what the numbers say*, use a Data Note.
+| Verdict | Meaning |
+|---|---|
+| Holds up | The claim agrees with the best public data on any reasonable reading. |
+| Partly true | It is right for some years, places or definitions and wrong for others. |
+| Does not hold up | The data say something different, or the evidence behind the claim is too thin. |
+| Cannot be known from the data | The figure needed to settle it has not been published. |
 
----
+## The investigations
 
-## The Data Notes
+| Question | Country | Subject | Verdict |
+|---|---|---|---|
+| [Will adding 50% more seats keep every state’s share of the Lok Sabha?](/DataNotes/who-gains-under-each-delimitation-rule.html) | India | Elections | Partly true |
+| [Do the names left off the voter rolls come back?](/DataNotes/do-names-come-back.html) | India | Elections | Cannot be known from the data |
+| [Is the rise in Indian women’s work a rise in paid work?](/DataNotes/is-the-rise-in-womens-work-paid.html) | India | Work and pay | Partly true |
+| [Did girls’ schooling bring jobs for women in Bangladesh?](/DataNotes/did-schooling-bring-jobs-in-bangladesh.html) | Bangladesh | Work and pay | Does not hold up |
+| [Did money sent home end poverty in Nepal?](/DataNotes/did-remittances-cut-poverty-in-nepal.html) | Nepal | Poverty and pensions | Partly true |
+| [How much debt relief did Sri Lanka get?](/DataNotes/how-much-debt-relief-did-sri-lanka-get.html) | Sri Lanka | Trade and debt | Partly true |
+| [Did Pakistan get the $11 billion it was promised after the floods?](/DataNotes/where-did-pakistans-flood-money-go.html) | Pakistan | Public money | Does not hold up |
+| [Is the misuse of AI rising?](/DataNotes/thirty-seven-threat-groups.html) | World | Technology | Cannot be known from the data |
+| [Does all of India’s export growth come from services?](/DataNotes/all-the-growth-was-services.html) | India | Trade and debt | Partly true |
+| [Does most of the Union’s new borrowing go on old interest?](/DataNotes/borrowing-to-pay-for-borrowing.html) | India | Trade and debt | Holds up |
+| [Were big schemes budgeted, left unspent and budgeted again?](/DataNotes/announced-unspent-announced-again.html) | India | Public money | Holds up |
+| [Do the states get 41% of central taxes?](/DataNotes/the-41-percent-that-isnt.html) | India | Public money | Does not hold up |
+| [Was the rural job guarantee wage frozen?](/DataNotes/the-wage-that-ran-to-stand-still.html) | India | Work and pay | Partly true |
+| [Were more women than men taken off the voter rolls?](/DataNotes/women-and-the-sir.html) | India | Elections | Partly true |
+| [Do the states that spend most on welfare have the worst outcomes?](/DataNotes/state-welfare-budgets.html) | India | Public money | Does not hold up |
+| [Is an Anganwadi worker paid less than the minimum wage?](/DataNotes/honorarium-not-a-wage.html) | India | Work and pay | Holds up |
+| [Has inflation eaten the ₹200 old-age pension?](/DataNotes/the-pension-that-never-got-a-raise.html) | India | Poverty and pensions | Holds up |
+| [Has the women’s safety fund been 76% spent?](/DataNotes/the-safety-fund-nobody-spends.html) | India | Public money | Partly true |
+| [Do women own the homes built in their names?](/DataNotes/whose-name-on-the-house.html) | India | Homes and land | Partly true |
 
-| Data Note | Topic | Dataset | Charts | Link |
-|-----------|-------|---------|--------|------|
-| **Almost all of India's export growth came from services** | Trade | Ministry of Commerce · RBI | 3 | [Open](/DataNotes/all-the-growth-was-services.html) |
-| **Most of what India borrows pays for what it already borrowed** | Public Finance | Budget at a Glance 2026-27 | 3 | [Open](/DataNotes/borrowing-to-pay-for-borrowing.html) |
-| **Announced, unspent, announced again** | Public Money | Union Budget · Expenditure Profile | 3 | [Open](/DataNotes/announced-unspent-announced-again.html) |
-| **The states' 41% share comes to 35% of the tax** | Fiscal Federalism | Union Budget 2026-27 · 16th Finance Commission | 3 | [Open](/DataNotes/the-41-percent-that-isnt.html) |
-| **The states that spend most on welfare have the least to show for it** | Public Finance | RBI State Finances 2025-26 | 3 | [Open](/DataNotes/state-welfare-budgets.html) |
-| **The women dropping off the voter list** | Democracy & Data | ECI · The Hindu · NFHS-5 | 2 | [Open](/DataNotes/women-and-the-sir.html) |
-| **Whose name is on the house?** | Gender & Assets | PMAY · NFHS-5 | 3 | [Open](/DataNotes/whose-name-on-the-house.html) |
-| **Paid an honorarium, not a wage** | Care & Work | MWCD · NHM · Supreme Court | 2 | [Open](/DataNotes/honorarium-not-a-wage.html) |
-| **The safety fund nobody spends** | Public Money | MWCD · Parliament · CAG | 2 | [Open](/DataNotes/the-safety-fund-nobody-spends.html) |
-| **The pension that never got a raise** | Social Security | NSAP · Labour Bureau CPI | 2 | [Open](/DataNotes/the-pension-that-never-got-a-raise.html) |
-| **The wage that ran to stand still** | Rural Employment | MoRD MGNREGA · CPI-AL | 2 | [Open](/DataNotes/the-wage-that-ran-to-stand-still.html) |
+## For educators
 
-Browse all Data Notes at [/DataNotes/](/DataNotes/).
+Ask the class to write down a guess before opening the case, then to change the assumption and say whether the verdict still stands. The section on what the data cannot show makes a short exercise in stocks and flows, allocation and delivery, and association and cause.
 
----
+## Writing one
 
-## How a Data Note Is Built
-
-Each Data Note follows the same honest structure:
-
-1. **The finding**: a one-sentence headline of what the data shows, stated up front.
-2. **Stat tiles**: the three or four numbers that anchor the story.
-3. **Chart-led sections**: two to four sections, each pairing narrative with a chart we drew ourselves. Every chart has a title, a plain-English note on what higher/lower means, a data table, and a source line.
-4. **"What this data can and can't tell you"**: a mandatory methodology block. Stocks vs flows, allocation vs delivery, association vs causation, coverage caveats. This is the part that separates a data note from a hot take.
-5. **Sources & data**: every source linked so readers can check our working.
-6. **Go deeper**: links to the matching Deep Dives and courses.
-
-### Editorial principles
-
-- **Charts are honest by construction.** Single-hue magnitude bars, reference lines for averages, direct value labels, and explicit "associational, not causal" language on any scatter. No dual axes, no truncated baselines that exaggerate a gap, no chartjunk.
-- **Show the working.** Every chart ships a data table; every number is sourced.
-- **State the limits.** A Data Note that doesn't tell you what it *can't* prove isn't finished.
-- **Accessible and theme-aware.** Charts render in light and dark, carry an `aria-label` description, and degrade to a table.
-
----
-
-## For Educators
-
-- **As a data-literacy teaching case.** Walk students through the "What this data can and can't tell you" block (stocks vs flows, allocation vs delivery) as a live lesson in reading official statistics critically.
-- **To pair with courses and Deep Dives.** The state welfare-spending investigation pairs with the [Politics of Targeting](/DeepDives/politics-of-targeting.html) and [Health Systems and UHC in South Asia](/DeepDives/health-systems-uhc-south-asia.html) Deep Dives, and with development-economics and MEL courses.
-- **As a prompt for replication.** Point research assistants at the source dataset and ask them to reproduce a chart, then extend it (per-capita spending, trends over time): the natural next questions each dive leaves open.
-
----
-
-## Authoring a New Data Note
-
-1. Copy `/DataNotes/state-welfare-budgets.html` (the reference implementation) to `/DataNotes/<slug>.html` and rewrite the content. Keep the `<style>` block and the chart-renderer `<script>`, they are self-contained, theme-aware, and accessible.
-2. Edit only the data arrays at the bottom of the chart script. The chart API is:
-   - `barChart(mountId, { data:[{label,value,hl?}], max, ticks, avg:{value,label}, suffix?, tipLabel? })`
-   - `scatterChart(mountId, { data:[{label,x,y}], xMin, xMax, yMax, xTicks, yTicks })`
-3. Add an entry to `data/data-notes.json`.
-4. Wire cross-references: `index.html` (Data Notes section + footer explore list), `data/search-index.json`, `sitemap.xml`, this guide's table, and a `### For Learners` bullet in `docs/changelog.md`.
-5. Validate: `python3 -m json.tool data/data-notes.json` and `python3 -m json.tool data/search-index.json`, plus `python3 scripts/check-mojibake.py`.
-
-See `/DataNotes/_template.html` for the annotated skeleton.
-
----
-
-## Related
-
-- [Deep Dives Guide](deep-dives-guide.md): the reading-list companion format
-- Skill `tufte-viz` and `dataviz`, the visualization principles behind the charts
-- Skill `deep-research`, for sourcing and verifying the underlying data
+1. Add the case to `scripts/investigations/cases-1.mjs` or `cases-2.mjs`: the claim with a link to who said it, the guess, the steps with their charts, the verdict, the limits and the sources. The sum the reader can change goes in `M` in `js/investigations.js`.
+2. Run `node scripts/investigations/build.mjs`. It writes the pages, the CSV files and the landing page. Continuous integration runs it with `--check`.
+3. Add the case to `data/data-notes.json`, `data/search-index.json`, `sitemap.xml` and this table, raise `data-notes` in `data/counts.json`, and add a line under `### For Learners` in `docs/changelog.md`.
+4. Every figure needs a source that has been opened. A claim is quoted only from a page that carries it.

@@ -1,75 +1,44 @@
 <!DOCTYPE html>
 <!--
-    ImpactMojo Data Note — Template
-    ================================
-    A Data Note is an INDEPENDENT DATA INVESTIGATION (not a reading list — those are Deep Dives).
-    Structure: hero → "the finding" → stat tiles → 2-4 chart-led sections → a mandatory
-    "What this data can and can't tell you" methodology block → sources → related → cite.
-
-    To author a new one:
-    1. Copy this file to /DataNotes/<slug>.html and replace every [BRACKET] token.
-    2. Keep the <style> block and the chart renderer <script> verbatim — they are self-contained,
-       theme-aware, and accessible. Only edit the data arrays at the bottom of the script.
-    3. EVERY chart must ship: a <figure> with title + sub, the <div class="dv-chart" id="...">,
-       a <details> data table, and a figcaption naming the source.
-    4. Charts are honest by construction: single-hue magnitude bars, reference lines for averages,
-       direct value labels, associational-not-causal language on any scatter.
-    5. Add an entry to /data/data-notes.json and wire cross-refs (see docs/data-notes-guide.md).
-
-    This template is a documentation stub. The canonical, fully worked reference implementation
-    is /DataNotes/state-welfare-budgets.html — copy THAT file to start a real investigation,
-    then strip its content down to these placeholders.
+  Template for an investigation. Copy the page nearest to it, such as
+  /DataNotes/where-did-pakistans-flood-money-go.html, and keep its head and scripts.
+  Replace each {{...}}. The parts, in order:
+    1. hero: the question, a two-sentence summary, country, subject and date
+    2. claim: who said it and where, with a link, beside the reader's guess
+    3. evidence: two to four steps, each with a chart, its source and its table
+    4. model: one assumption to change; its sums are in M in /js/investigations.js
+    5. verdict: holds, partly, no or unknown, and what the data cannot show
+    6. the CSV in /DataNotes/data/, the sources, further reading, the next case
+  Every figure needs a source that has been opened. Add a row to index.html.
 -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>[TITLE] (Data Note) | ImpactMojo</title>
+<meta name="robots" content="noindex">
+<title>{{question}} | ImpactMojo</title>
 <link rel="icon" type="image/png" href="/assets/images/favicon.png">
-<meta name="description" content="[STANDFIRST]">
-<link rel="canonical" href="https://www.impactmojo.in/DataNotes/[SLUG].html">
-<meta name="robots" content="index, follow">
-<!--
-  Head, topbar, footer, design tokens, and the chart renderer are identical to
-  /DataNotes/state-welfare-budgets.html. Start from that file rather than this stub.
-
-  Required page skeleton inside <main class="dv-wrap">:
-
-    <a class="dv-back" href="/DataNotes/">← All Data Notes</a>
-    <div class="dv-eyebrow">Data Note · [TOPIC]</div>
-    <h1 class="dv-title">[TITLE]</h1>
-    <p class="dv-standfirst">[STANDFIRST]</p>
-    <div class="dv-byline">… Investigation · ImpactMojo Data · [DATE] · [READ TIME] · Source: [DATASET] …</div>
-
-    <div class="dv-finding"> … the one-sentence headline finding … </div>
-    <div class="dv-stats"> … 3-4 dv-stat tiles … </div>
-
-    <div class="dv-section-kicker">01 — [SECTION]</div>
-    <h2>[SECTION HEADING]</h2>
-    <p> … narrative … </p>
-    <figure class="dv-fig">
-      <div class="dv-fig-title">[CHART TITLE]</div>
-      <div class="dv-fig-sub">[what higher/lower means]</div>
-      <div class="dv-chart" id="chart-[key]" role="img" aria-label="[full text description of the chart]"></div>
-      <details class="dv-data-toggle"><summary>View data table</summary> … <table class="dv-table"> … </details>
-      <figcaption><strong>Source:</strong> [citation].</figcaption>
-    </figure>
-
-    … repeat sections …
-
-    <div class="dv-method"> "How to read this responsibly" — stocks vs flows, association≠causation, coverage caveats </div>
-    <div class="dv-method"> "Sources & data" — <ul class="dv-sources"> linked </ul> </div>
-    <div class="dv-related"> "Go deeper on ImpactMojo" — link to matching Deep Dives / courses </div>
-    <div class="dv-cite-block"> suggested citation </div>
-    <div class="dv-cta"> "Have a dataset worth digging into?" → /contact.html?topic=DataDive </div>
-
-  Chart API (see the reference file's <script>):
-    barChart(mountId, { data:[{label,value,hl?}], max, ticks:[…], avg:{value,label}, suffix?, tipLabel? })
-    scatterChart(mountId, { data:[{label,x,y}], xMin, xMax, yMax, xTicks:[…], yTicks:[…] })
--->
 <link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/css/site-chrome.css">
+<link rel="stylesheet" href="/css/landing.css">
+<link rel="stylesheet" href="/css/investigations.css">
 </head>
-<body>
-<p>This is an authoring stub. Copy <code>/DataNotes/state-welfare-budgets.html</code> to begin a real Data Note.</p>
+<body class="lp">
+<main class="page iv" id="main-content">
+<div class="hero iv-hero"><div><p class="iv-back"><a href="/DataNotes/">All investigations</a></p><h1>{{question}}</h1>
+<p class="lede">{{summary}}</p><p class="note">{{country}}. {{subject}}. {{date}}.</p></div></div>
+<section class="iv-claim iv-solid t-blue" aria-label="The claim, and your guess"><div><p class="iv-tag">The claim</p><p class="iv-says">{{claim}}</p><p class="iv-by">{{who said it, linked}}</p></div>
+<div class="iv-guess" data-answer="{{number}}" data-f="p0"><h2 id="g-h">{{question with a number for an answer}}</h2><div class="iv-answer"><p class="iv-yours"></p><p>{{answer}}</p></div></div></section>
+<section class="iv-step iv-side"><div class="iv-tx"><h2>{{finding}}</h2><p>{{text}}</p></div><figure class="iv-fig"><figcaption>{{chart title}}</figcaption><p class="iv-src">Source: {{source}}</p></figure></section>
+<section class="iv-model" data-model="{{slug}}"><div><h2>{{assumption}}</h2><p>{{text}}</p><form hidden></form></div><div class="iv-out">{{result}}</div><p class="iv-live iv-sr" aria-live="polite"></p></section>
+<section class="iv-verdict iv-solid t-partly"><div><h2>{{verdict}}</h2><p class="iv-sum">{{text}}</p><p class="iv-recall" hidden></p></div><div><h3>What the data cannot show</h3><ul><li>{{limit}}</li></ul></div></section>
+<section class="iv-end"><div><h2>Take the data</h2><p><a class="iv-dl" href="/DataNotes/data/{{slug}}.csv" download>Download the data (CSV)</a></p></div><div><h2>Sources</h2><ul class="iv-srcs"><li>{{source}}</li></ul></div></section>
+</main>
+<script>
+/* the entry for this case in M, in /js/investigations.js */
+M['{{slug}}'] = { c: [{{controls}}], run: function (s) { return {{result}}; } };
+</script>
+<script src="/js/theme.js"></script>
+<script src="/js/site-chrome.js" defer></script>
 </body>
 </html>

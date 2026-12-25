@@ -216,6 +216,7 @@ TERMS = [
     # Renamed from "data dives" in v10.258.0; both prose counts had drifted
     # to 6 and 7 against an actual 11, because nothing was checking them.
     (r"data\s+notes", "data-notes"),
+    (r"investigations", "data-notes"),
     (r"law\s+guides", "law-guides"),
     # Workshop kits published as Markdown for a live-workshop tool. Both
     # names are in use: "facilitator kits" on their own page, "workshop
@@ -289,6 +290,7 @@ LABEL_KEYS = [
     ("deep dives", "deep-dives"),
     ("annotated reading lists", "deep-dives"),
     ("data notes", "data-notes"),
+    ("investigations", "data-notes"),
     ("dataverse tools", "dataverse"),
     ("data tools", "dataverse"),
     ("law guides", "law-guides"),
@@ -364,6 +366,7 @@ TILE_TERMS = {
     "reading companions": "reading-companions",
     "deep dives": "deep-dives",
     "data notes": "data-notes",
+    "investigations": "data-notes",
     "handouts": "handouts",
     "timelines": "timelines",
     "practice packs": "practice-packs",

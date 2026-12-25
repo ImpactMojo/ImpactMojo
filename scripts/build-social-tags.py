@@ -87,7 +87,7 @@ SECTIONS = [
     ("code/", "Code School", "#0f766e"),
     ("Games/", "Simulation", "#e11d48"),
     ("DeepDives/", "Deep Dive", "#2563eb"),
-    ("DataNotes/", "Data Note", "#0284c7"),
+    ("DataNotes/", "Investigation", "#0284c7"),
     ("blog/", "Learning Loops", "#7c3aed"),
     ("law-guides/", "Law Guide", "#b45309"),
     ("theories/", "Theory", "#9333ea"),

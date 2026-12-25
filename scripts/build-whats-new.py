@@ -51,7 +51,7 @@ KINDS = [
     ("/premium-tools/", "Pro Studio", "t-law"),
     ("/games/", "Simulation", "t-101"),
     ("/practice-packs/", "Practice Pack", "t-course"),
-    ("/datanotes/", "Data Note", "t-law"),
+    ("/datanotes/", "Investigation", "t-law"),
     ("/theories/", "Theory", "t-101"),
     ("/blog/", "Blog post", "t-course"),
     ("/survey-instruments.html", "Library", "t-law"),
