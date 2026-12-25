@@ -152,8 +152,6 @@ JS = r'''
   dlg.addEventListener('close',function(){history.replaceState(null,'',location.pathname+location.search)});
   $('ckCopy').addEventListener('click',function(){
     if(!open)return;
-    if(!window.TOOL_PREMIUM)dlg.close(); // a modal dialog would sit on top of the plan notice
-    if(!requirePremium())return;
     var b=this;navigator.clipboard.writeText(code(open)).then(function(){b.firstChild.textContent='Copied'});
   });
   if(location.hash)show(location.hash.slice(1));
@@ -180,7 +178,7 @@ def body(R):
     return f'''<main class="ck" id="main">
 <h1>Visualization Cookbook</h1>
 <p class="ck-lede">{len(R)} charts for survey and programme data, each with the Python that draws it. Find the one that answers your question, then change the column names to yours.</p>
-<p class="ck-note">The data in the pictures is simulated and comes from <a href="/premium-tools/devdata-practice.html">DevData Practice</a>, so you can run every recipe before you try it on your own survey. Reading the recipes and the code is free. The copy button is part of the <a href="/premium.html#detail-professional">Professional plan</a>.</p>
+<p class="ck-note">The data in the pictures is simulated and comes from <a href="/premium-tools/devdata-practice.html">DevData Practice</a>, so you can run every recipe before you try it on your own survey. Every recipe is free to read, copy and use.</p>
 <section class="ck-find" aria-label="Find a chart">
 <fieldset class="ck-qs"><legend>What do you want to know?</legend>{qs}</fieldset>
 <div class="ck-row">

@@ -7,7 +7,8 @@ files that actually exist, the way Netlify resolves them:
   - pretty URLs:      /teach        -> teach.html
   - directory links:  /courses/mel/ -> courses/mel/index.html
   - case-insensitive: /labs/X.html matches Labs/X.html
-  - netlify.toml redirect sources count as resolvable
+  - netlify.toml redirect sources count as resolvable, and so do the rows of
+    _redirects that lead to another site
 
 External links (http/https/mailto/tel), pure fragments (#...), and
 template/data URLs are ignored — the daily lychee run in
@@ -49,6 +50,11 @@ def load_redirect_sources():
             prefixes.append(src.split("*")[0].split(":")[0].lower())
         else:
             exact.add(src.lower())
+    # rows in _redirects that lead to another site, such as /brochure
+    for line in (ROOT / "_redirects").read_text(encoding="utf-8").splitlines():
+        row = line.split()
+        if len(row) > 1 and row[0].startswith("/") and "*" not in row[0] and row[1].startswith("https://"):
+            exact.add(row[0].lower())
     # edge functions declare their routes in export const config = { path: ... }
     for ef in (ROOT / "netlify" / "edge-functions").glob("*.ts"):
         src_text = ef.read_text(encoding="utf-8", errors="ignore")
@@ -120,7 +126,7 @@ def main():
         text = (ROOT / f).read_text(encoding="utf-8", errors="ignore")
         # ignore script/style bodies — templates and JS-built URLs live there
         # (replace with equivalent newlines so reported line numbers stay true)
-        text = re.sub(r"<script\b.*?</script>|<style\b.*?</style>",
+        text = re.sub(r"<script\b.*?</script\b[^>]*>|<style\b.*?</style\b[^>]*>",
                       lambda m: "\n" * m.group(0).count("\n"), text,
                       flags=re.S | re.I)
         basedir = str((ROOT / f).parent)

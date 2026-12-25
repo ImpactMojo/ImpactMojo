@@ -35,7 +35,7 @@
 </script>
 
     <link rel="stylesheet" href="/css/fonts.css?v=1a66a15d">
-<link rel="stylesheet" href="/css/site-chrome.css?v=6be2099a">
+<link rel="stylesheet" href="/css/site-chrome.css?v=18b8462c">
 
     <style>
         :root {
@@ -123,7 +123,6 @@ body.dark-mode, [data-theme="dark"] {
         .btn:hover { border-color: var(--accent-color); background: var(--hover-bg); }
         .btn-primary { background: var(--accent-solid, #0369A1); border-color: var(--accent-color); color: #fff; font-weight: 600; }
         .btn-primary:hover { background: #027AB8; color: #fff; }
-        .pro-pill { display:inline-flex; align-items:center; gap:0.25rem; background:linear-gradient(135deg,#F59E0B,#EF4444); color:#fff; font-family:var(--font-heading); font-weight:700; font-size:0.6rem; text-transform:uppercase; letter-spacing:0.4px; padding:0.12rem 0.45rem; border-radius:5px; vertical-align:middle; }
         .export-note { font-size:0.8rem; color:var(--text-muted); margin-top:0.5rem; }
         .btn:disabled { opacity: 0.5; cursor: not-allowed; }
         .nav-row { display: flex; justify-content: space-between; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color); gap: 1rem; }
@@ -327,11 +326,7 @@ body { padding-top: 56px; }
 <a href="#main" class="back-link" style="position:absolute;left:-9999px;top:0;">Skip to content</a>
 <a id="main-content" tabindex="-1"></a>
 <div class="container" id="main">
-    <svg class="v3-paper-plane" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <path d="M50,150 L150,50 L50,100 L80,130 Z" fill="none" stroke="#0EA5E9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M80,130 L150,50" stroke="#10B981" stroke-width="2" stroke-dasharray="4,4"/>
-        <circle cx="150" cy="50" r="4" fill="#6366F1"/>
-    </svg>
+    <script src="/js/planes.js?v=f3c7635e" defer></script>
 
     <a href="../index.html" class="back-link">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
@@ -523,8 +518,8 @@ body { padding-top: 56px; }
 
         <h3 class="block-title">Export your plan</h3>
         <p class="body-text">Download a plain-text disability-inclusive MEL plan (approach, WG counting decision, your twin-track indicators, and your accessibility commitments) ready to drop into a MEL framework, logframe, or proposal.</p>
-        <button class="btn btn-primary" onclick="exportPlan()">Download Disability-Inclusive MEL Plan <span class="pro-pill">★ Paid plan</span></button>
-        <p class="export-note">Working through the studio is free. Exporting the plan needs a paid plan (Practitioner plan and up).</p>
+        <button class="btn btn-primary" onclick="exportPlan()">Download Disability-Inclusive MEL Plan</button>
+        <p class="export-note">The Studio and the plan you download are free.</p>
 
         <div class="completion-badge" style="margin-top:2rem;">
             <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
@@ -630,15 +625,6 @@ function saveState() {
     state.programme = (el('dmProgramme')||{}).value || '';
     state.goal = (el('dmGoal')||{}).value || '';
     persist(); updateProgress();
-}
-
-/* ===== FREEMIUM GATE (free to use, pay to export) ===== */
-function gateOK() {
-    if (!window.IMXPremium || typeof window.IMXPremium.hasAccess !== 'function') return true;
-    if (window.IMXPremium.hasAccess('practitioner')) return true;
-    if (typeof window.IMXPremium.showUpgradeModal === 'function') window.IMXPremium.showUpgradeModal('practitioner');
-    else window.location.href = '/premium';
-    return false;
 }
 
 /* ===== TABS + PROGRESS ===== */
@@ -796,9 +782,8 @@ function renderPlan() {
     el('planSummary').innerHTML = html;
 }
 
-/* ===== EXPORT (premium) ===== */
+/* ===== EXPORT ===== */
 function exportPlan() {
-    if (!gateOK()) return;
     saveState();
     var L = [];
     L.push('ImpactMojo | Disability-Inclusive MEL Plan');
@@ -860,8 +845,7 @@ updateProgress();
   <script src="/js/state-manager.js?v=c60b8cc8"></script>
   <script src="/js/config.js?v=7c56119b"></script>
   <script src="/js/auth.js?v=1e729646"></script>
-  <script src="/js/premium.js?v=2758e96f"></script>
   <script src="/js/translate-sarvam.js?v=a15ba5ec" defer></script>
-  <script src="/js/site-chrome.js?v=d7016871" defer></script>
+  <script src="/js/site-chrome.js?v=3fc51eee" defer></script>
 </body>
 </html>

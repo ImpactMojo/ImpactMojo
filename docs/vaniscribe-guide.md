@@ -6,7 +6,7 @@ VaniScribe is ImpactMojo's **AI-powered transcription tool**: it converts spoken
 
 If you've ever spent 4–6 hours manually typing out a 60-minute Hindi interview, VaniScribe is designed to eliminate that bottleneck.
 
-**Access:** Professional tier (₹999/month), [See Premium](/premium.html)
+**Access:** The browser version is free with your own Sarvam AI key. The Colab notebook, with speaker labels, timestamps and files up to an hour, comes with the Professional plan (₹999/month). [See Membership](/premium.html)
 
 ---
 
@@ -31,7 +31,7 @@ The transcription engine is powered by **Sarvam AI**, which is specifically trai
 
 ### Speaker Diarization
 
-VaniScribe identifies **who said what** in a recording. In a focus group discussion with 6 participants, the transcript labels each speaker separately, so you can trace individual viewpoints without manually re-listening.
+The Colab notebook, which comes with the Professional plan, identifies **who said what** in a recording. The browser version does not label speakers. In a focus group discussion with 6 participants, the transcript labels each speaker separately, so you can trace individual viewpoints without manually re-listening.
 
 This is especially useful for:
 - FGDs where you need to track how different participants responded
@@ -40,7 +40,7 @@ This is especially useful for:
 
 ### Automated Timestamping
 
-Every segment of the transcript is linked to a timestamp in the original audio. If you need to verify what was said at a particular moment, or revisit an important passage, you can jump directly to that point in the recording.
+In the notebook, every speaker turn carries its start and end time in the recording. If you need to verify what was said at a particular moment, or revisit an important passage, you can jump directly to that point in the recording.
 
 ### Structured Export
 
@@ -63,7 +63,7 @@ Choose the primary language spoken in the recording. If the conversation switche
 
 ### Step 3: Review the Transcript
 
-VaniScribe produces a draft transcript with speaker labels and timestamps. Review it for accuracy: especially names, technical terms, and domain-specific vocabulary that any automated system may struggle with.
+VaniScribe produces a draft transcript. The notebook adds speaker labels and timestamps. Review it for accuracy: especially names, technical terms, and domain-specific vocabulary that any automated system may struggle with.
 
 ### Step 4: Export
 
@@ -92,7 +92,7 @@ If your trainees are conducting practice interviews as part of a course, VaniScr
 - **Review every transcript.** VaniScribe dramatically reduces transcription time, but no automated tool is 100% accurate. Budget 15–20 minutes of review per hour of audio: still far less than manual transcription.
 - **Use a decent recording device.** Audio quality affects transcription quality. A phone recording in a quiet room will produce better results than a recording in a noisy marketplace.
 - **Label your files clearly.** Before uploading, name your files with participant IDs, dates, and locations. This saves time when managing multiple transcripts.
-- **VaniScribe is for transcription, not translation.** It transcribes speech into text in the same language. If you need the text translated to English afterward, that's a separate step.
+- **Choose the output you need.** VaniScribe can write the speech in its own script, in Roman letters, with English words left in English, or translated into English. Run a recording twice if you want both the original and the English.
 - **Speaker diarization works best with clear turn-taking.** In free-flowing group discussions where people talk over each other, speaker identification may be less accurate.
 
 ---
@@ -103,7 +103,7 @@ If your trainees are conducting practice interviews as part of a course, VaniScr
 Processing time depends on audio length and quality, but a 60-minute recording typically takes a few minutes to process: compared to 4–6 hours of manual transcription.
 
 **Is my audio data secure?**
-Audio files are processed and not stored permanently. See ImpactMojo's [data protection policy](https://www.impactmojo.in/data-protection.html) for details.
+Your recording goes from your browser to Sarvam AI with your own key and does not pass through ImpactMojo. Sarvam AI's terms decide how long it keeps the audio. See ImpactMojo's [data protection policy](https://www.impactmojo.in/data-protection.html) for details.
 
 **Can I transcribe phone call recordings?**
 Yes, as long as you have the audio file and appropriate consent from participants.

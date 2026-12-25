@@ -25,8 +25,7 @@ on data updated to 31 March 2026. It revises the data.gov.in release for the
 years both cover (2022-23 rises from 29,988 to 31,183 crore as late filings
 arrive), so the page shows the five years of the newer table and does not
 splice the two releases together. The data.gov.in series stay in the raw
-file, because the By the numbers card cites the 2022-23 column of that
-release.
+file as a record. The By the numbers card reads the newer release too.
 
 The income axis is per capita NSDP at current prices: the data.gov.in table
 for 2020-21 to 2022-23 and MoSPI's National Accounts API for 2023-24 and

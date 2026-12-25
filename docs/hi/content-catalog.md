@@ -28,7 +28,7 @@ Specials के अंतर्गत इंटरैक्टिव बुक �
 
 | # | पुस्तक | लेखक | अध्याय | श्रेणी | लिंक |
 |---|------|--------|----------|----------|------|
-| 1 | The Handbook of Social Protection and Inclusionary Development | Hanna & Olken (MIT Press 2026) | 30+ | Social Protection | [खोलें](/BookSummaries/handbook-social-protection-companion.html) |
+| 1 | The Handbook of Social Protection | Hanna & Olken (MIT Press 2026) | 30+ | Social Protection | [खोलें](/BookSummaries/handbook-social-protection-companion.html) |
 | 2 | Development Economics | Debraj Ray (Princeton 1998) | 18 | Development Economics | [खोलें](/BookSummaries/debraj-ray-companion.html) |
 | 3 | Design Thinking: A Guide to Creative Problem Solving | Andrew Pressman (Routledge 2019) | 10 | Design & Innovation | [खोलें](/BookSummaries/dt-companion.html) |
 | 4 | Basic Econometrics | Gujarati & Porter (McGraw-Hill) | 22 | Econometrics | [खोलें](/BookSummaries/basic-econometrics-companion.html) |

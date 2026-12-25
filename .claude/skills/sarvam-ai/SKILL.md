@@ -25,10 +25,11 @@ Base URL: `https://api.sarvam.ai`
 
 ### Speech-to-Text (Transcription)
 ```bash
-curl -s -X POST "https://api.sarvam.ai/speech-to-text-translate" \
+curl -s -X POST "https://api.sarvam.ai/speech-to-text" \
   -H "api-subscription-key: $SARVAM_API_KEY" \
   -F "file=@audio.wav" \
-  -F "model=saaras:v2" \
+  -F "model=saaras:v4" \
+  -F "mode=translate" \
   -F "language_code=hi-IN"
 ```
 
@@ -73,7 +74,7 @@ VaniScribe (premium tool at `101.impactmojo.in/vaniscribe`) uses Sarvam's Saaras
 - Export to structured formats for qualitative analysis
 
 ## Best Practices
-- Use `saaras:v2` for transcription, `mayura:v1` for translation
+- Use `saaras:v4` for transcription, `mayura:v1` for translation
 - Audio files should be WAV or MP3, under 25MB
 - Specify the correct `language_code` for best accuracy
 - Handle rate limits with exponential backoff

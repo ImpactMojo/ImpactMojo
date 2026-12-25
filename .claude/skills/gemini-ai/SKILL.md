@@ -18,10 +18,7 @@ Base URL: `https://generativelanguage.googleapis.com/v1beta`
 
 ## Available Models
 
-- `gemini-2.0-flash` — Fast, versatile (recommended default)
-- `gemini-2.0-pro` — Highest quality reasoning
-- `gemini-1.5-flash` — Lightweight, fast
-- `gemini-1.5-pro` — Long context (up to 2M tokens)
+- `gemini-3.6-flash`: default. Older 2.0 and 1.5 models are switched off; check ai.google.dev for the current list
 - `gemini-embedding-001` — Text embeddings
 
 ## Capabilities
@@ -29,7 +26,7 @@ Base URL: `https://generativelanguage.googleapis.com/v1beta`
 ### Generate Content
 ```bash
 curl -s -X POST \
-  "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=$GEMINI_API_KEY" \
+  "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent?key=$GEMINI_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "contents": [{"parts": [{"text": "Your prompt here"}]}]
@@ -39,7 +36,7 @@ curl -s -X POST \
 ### Generate with System Instruction
 ```bash
 curl -s -X POST \
-  "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=$GEMINI_API_KEY" \
+  "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent?key=$GEMINI_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "system_instruction": {"parts": [{"text": "You are a helpful assistant"}]},
@@ -50,7 +47,7 @@ curl -s -X POST \
 ### Streaming
 ```bash
 curl -s -X POST \
-  "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:streamGenerateContent?key=$GEMINI_API_KEY" \
+  "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:streamGenerateContent?key=$GEMINI_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "contents": [{"parts": [{"text": "Your prompt"}]}]
@@ -104,7 +101,7 @@ curl -s "https://generativelanguage.googleapis.com/v1beta/models?key=$GEMINI_API
 - AI-powered game agent decisions (fallback provider)
 
 ## Best Practices
-- Use `gemini-2.0-flash` for speed, `gemini-2.0-pro` for quality
+- Use `gemini-3.6-flash` for speed
 - Set `responseMimeType: "application/json"` when you need structured output
 - Handle rate limits with exponential backoff
 - Never commit `$GEMINI_API_KEY` to the repository

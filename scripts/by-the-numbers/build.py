@@ -25,13 +25,15 @@ import csv
 import datetime
 import hashlib
 import html
-import importlib.util
 import json
 import re
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "scripts" / "landing"))
+from rooms import lib as rooms  # noqa: E402  the page shell the Data Room pages share
+
 DATA = ROOT / "data" / "by-the-numbers"
 PAGE = ROOT / "by-the-numbers" / "index.html"
 MANIFEST = DATA / "cards.json"
@@ -79,12 +81,12 @@ def csr_need():
     year = "2022-23"
     col = "csr_expenditure_2022_23"
     rows = json.loads((ROOT / "data" / "csr-india.json").read_text(encoding="utf-8"))
-    csr = {key(r["state_ut"]): r for r in rows["series"]["state"]["rows"]}
+    csr = {key(r["state_ut"].rstrip("*")): r for r in rows["series"]["ls_state"]["rows"]}
     mpi = {key(r["state"]): r for r in read_csv(DATA / "niti-mpi-2023.csv")}
     pop = {key(r["state"]): int(r["persons_1_oct_2022"]) for r in read_csv(DATA / "population-2022-10.csv")}
 
     total = csr["total"][col]
-    unassigned_keys = ("pan india", "pan india (other centralized funds)", "nec/not mentioned")
+    unassigned_keys = ("pan india", "other centralized funds", "nec/not mentioned")
     unassigned = sum(csr[k][col] for k in unassigned_keys)
     parts = sum(r[col] for k, r in csr.items() if k != "total")
     if abs(parts - total) > 1:
@@ -120,6 +122,10 @@ def csr_need():
 
     return dict(
         id="csr-need",
+        kick="Money", big=rupees(top["per_head"]),
+        say=(f"of company CSR money was spent per resident in Bihar in {year}. "
+             f"In Maharashtra it was {rupees(low['per_head'])}."),
+        hot="Bihar", caption=f"CSR spending per resident, {year}",
         title="CSR spending per resident against multidimensional poverty, by state",
         tags=["CSR", "corporate social responsibility", "multidimensional poverty", "MPI", "NITI Aayog", "state inequality"],
         topic=f"CSR, {year}",
@@ -141,9 +147,9 @@ def csr_need():
               f"\"PAN India\" or with no state named, and is outside every figure here. A project is "
               f"counted in the state the company reported for it."),
         sources=[
-            dict(name="Ministry of Corporate Affairs, State/UT-wise CSR expenditure 2018-19 to 2022-23",
-                 detail="Open Government Data Platform, resource 80f3abf8-7c91-4966-a37f-8c7b0aae92e9, 2022-23 column",
-                 url="https://www.data.gov.in/"),
+            dict(name="Ministry of Corporate Affairs, reply to Lok Sabha Unstarred Question 161, 20 July 2026",
+                 detail="Annexure I, State/UT-wise CSR expenditure, 2022-23 column, data updated to 31 March 2026",
+                 url="https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU161_1zCBRl.pdf?source=lsapps"),
             dict(name="NITI Aayog, National Multidimensional Poverty Index: A Progress Review 2023",
                  detail="Overview of States and UTs, p. 36; MPI from NFHS-5 (2019-21)",
                  url="https://www.niti.gov.in/sites/default/files/2023-08/India-National-Multidimentional-Poverty-Index-2023.pdf"),
@@ -158,7 +164,7 @@ def csr_need():
             "States are ranked by NITI Aayog's multidimensional poverty index (MPI) for 2019-21, and where two share an MPI at the three decimals NITI prints, by the share of people who are poor (the headcount ratio)."
             + (f" That decides {', '.join(ties)}." if ties else ""),
             "The five-state figures pool spending and population across the five, so a small state does not count as much as a large one.",
-            f"The {crore(unassigned)} recorded as \"PAN India\", \"PAN India (Other Centralized Funds)\" or \"NEC/Not Mentioned\" is not assigned to any state and is left out. Spreading it by population would raise every state by the same amount per resident and change none of the ranks.",
+            f"The {crore(unassigned)} recorded as \"PAN India\", \"Other Centralized Funds\" or \"NEC/Not Mentioned\" is not assigned to any state and is left out. Spreading it by population would raise every state by the same amount per resident and change none of the ranks.",
             "The CSR Explorer divides by the 2011 census, the last count taken, so its per-resident figures run higher than these for fast-growing states.",
             "The ministry records the state the company reported for each project. A company headquartered in Mumbai can report national work as Maharashtra's, so part of the gap measures where companies are based."],
         columns=["State", "MPI 2019-21", "CSR 2022-23 (₹ crore)", "Population, 1 Oct 2022", "CSR per resident"],
@@ -208,6 +214,8 @@ def undertrials_caste():
 
     return dict(
         id="undertrials-caste",
+        kick="Justice", big=pct(sc_u + st_u, 0),
+        say=f"of undertrial prisoners are from Scheduled Castes and Tribes, who are {pct(sc_p + st_p, 0)} of the population.",
         title="Undertrial prisoners by caste, against the population",
         tags=["undertrial prisoners", "NCRB", "prison statistics", "Scheduled Castes", "Scheduled Tribes", "criminal justice"],
         topic="Undertrial prisoners, 31 December 2024",
@@ -268,6 +276,8 @@ def travel_by_sex():
     src = d["_source"]
     return dict(
         id="travel-by-sex",
+        kick="Work", big=pct(women, 0),
+        say=f"of working women made a trip of a kilometre or more to work. Among working men it was {pct(men, 0)}.",
         title="How men and women get to work, from the National Household Travel Survey",
         tags=["travel survey", "NHTS", "commuting", "women's work", "female labour force", "transport"],
         topic="Getting to work, 2025-26",
@@ -324,6 +334,8 @@ def obc_dates():
     f98, d98 = year(1998, "file_year"), year(1998, "dated_year")
     return dict(
         id="obc-dates",
+        kick="Caste", big=str(len(moved)),
+        say=f"of the {len(later):,} entries added to the Central OBC list after 1993 are filed under a different year from the date on their resolution.",
         title="Dates on the Central OBC list, file year against resolution date",
         tags=["OBC list", "Other Backward Classes", "NCBC", "caste", "gazette", "reservations"],
         topic="Central OBC list, 1993-2016",
@@ -379,6 +391,9 @@ def parliament_committees():
         fail("Parliament card: the committee share no longer falls from the 15th to the 17th Lok Sabha")
     return dict(
         id="bills-committees",
+        kick="Government", big=f"{b['share']:.0f}%",
+        say=f"of government bills went to a committee in the 17th Lok Sabha. In the 15th it was {a['share']:.0f}%.",
+        hot=f"{b['lok']} ({b['years']})",
         title="Government bills sent to a parliamentary committee, 15th to 18th Lok Sabha",
         tags=["Parliament", "Lok Sabha", "bills", "parliamentary committees", "legislation", "PRS"],
         topic="Parliamentary scrutiny of bills, 2009-2026",
@@ -424,6 +439,9 @@ def nature_index():
     best = rows[-1]
     return dict(
         id="nature-relationship-index",
+        kick="Climate", big=f"{india['nri']:.3f}",
+        say=f"is India’s score on UNDP’s Nature Relationship Index, {india['rank']}th lowest of {N} countries.",
+        hot="India",
         title="Nature Relationship Index scores for South Asia, 2026",
         tags=["Nature Relationship Index", "UNDP", "Human Development Report", "biodiversity", "climate", "South Asia", "India"],
         topic="Nature Relationship Index, 2026",
@@ -484,6 +502,9 @@ def reserves_1991():
     picks = [m for m in months if m[5:] == trough[5:]]
     return dict(
         id="reserves-1991",
+        kick="Money", big=f"${res[trough] / 1000:.2f} bn",
+        say=f"was all India had in foreign exchange reserves, gold apart, in {mon(trough)}.",
+        hot=short(trough),
         title="India's foreign exchange reserves around the 1991 crisis",
         tags=["foreign exchange reserves", "1991 crisis", "balance of payments", "rupee", "economic reforms", "IMF", "India"],
         topic="India's reserves and the rupee, 1989 to 1993",
@@ -529,6 +550,8 @@ def femicide_regions():
     asia = next(r for r in rows if r["region"] == "Asia")
     return dict(
         id="femicide-regions",
+        kick="Justice", big=f"{total:,}",
+        say="women and girls were killed by a partner or relative in 2025. That is about five every hour.",
         title="Women and girls killed by partners or relatives, by region, 2025",
         tags=["femicide", "violence against women", "UNODC", "UN Women", "intimate partner violence", "homicide", "Asia"],
         topic="Femicide estimates, 2025",
@@ -558,7 +581,276 @@ def femicide_regions():
     )
 
 
-CARDS = [csr_need, undertrials_caste, travel_by_sex, obc_dates, parliament_committees, nature_index, femicide_regions, reserves_1991]
+def load(name):
+    return json.loads((ROOT / "data" / name).read_text(encoding="utf-8"))
+
+
+def neet_women():
+    d = load("neet-india.json")
+    s = d["summary"]["broad"]["usual"]["15-29"]
+    women, men = s["Rural+Urban"]["Female"], s["Rural+Urban"]["Male"]
+    rate = d["rates"]["usual"]["Rural+Urban"]
+    table = sorted(([st, rate["Female"][st][1], rate["Male"][st][1]] for st in d["states"]
+                    if rate["Female"].get(st) and rate["Female"][st][1] is not None and rate["Male"][st][1] is not None),
+                   key=lambda r: (-r[1], r[0]))
+    src = d["_source"]
+    return dict(
+        id="neet-women", kick="Work", big=f"{women:.0f}%",
+        say=f"of women aged 15 to 29 were not working, studying or training in 2025. Among men it was {men:.0f}%.",
+        title="Young women and men outside work, education and training",
+        tags=["NEET", "youth", "women's work", "PLFS", "unemployment", "education"],
+        topic="Young people, 2025",
+        headline=f"{pct(women)} of women aged 15 to 29 were not in employment, education or training in 2025. Among men it was {pct(men)}.",
+        sub=f"The figure for women is {pct(s['Rural']['Female'])} in villages and {pct(s['Urban']['Female'])} in towns.",
+        pair=[dict(label="Women aged 15 to 29", value=pct(women, 0), unit="not in work, education or training"),
+              dict(label="Men aged 15 to 29", value=pct(men, 0), unit="not in work, education or training")],
+        chart=dict(title="Not in employment, education or training, ages 15 to 29, %",
+                   bars=[["Women", women], ["Men", men]], highlight=["Women"], axis=None, prefix="", suffix="%", decimals=1),
+        hot="Women",
+        note="The survey counts what a person usually did over the year before the interview.",
+        sources=[dict(name=f"National Statistics Office, {src['title']}", short="National Statistics Office, PLFS 2025",
+                      detail=f"Statements 30 and 30.1 and Table 57. {src['released']}", url=src["url"])],
+        page="/neet.html", page_label="NEET Explorer", table_title="Every state and union territory",
+        method=["A person is counted if, by usual status over the year, they were not employed and were not in education or training.",
+                "The national figures and the state rates are the report's own, for villages and towns together.",
+                "A rate for a small state or union territory rests on few households, so small differences between them should not be over-read."],
+        columns=["State or union territory", "Women", "Men"],
+        rows=[[r[0], pct(r[1]), pct(r[2])] for r in table])
+
+
+def days_of_work():
+    d = load("mgnrega-explorer.json")
+    years = d["complete_years"]
+    n = d["national"]
+    short = lambda y: y[:5] + y[-2:]
+    last = n[years[-1]]
+    days = last["days_per_household"]
+    if abs(days - last["persondays"] / last["households"]) > 1e-6:
+        fail("days-of-work card: days per household is not persondays over households")
+    full = lambda y: 100 * n[y]["hh_100_days"] / n[y]["households"]
+    return dict(
+        id="days-of-work", kick="Work", big=f"{days:.1f}",
+        say=f"days of work reached the average household that got any under MGNREGA in {short(years[-1])}. The Act promised 100.",
+        title="Days of work each household received under MGNREGA",
+        tags=["MGNREGA", "employment guarantee", "rural work", "wages", "social protection"],
+        topic=f"MGNREGA, {short(years[0])} to {short(years[-1])}",
+        headline=f"Households that worked under MGNREGA got {days:.1f} days on average in {short(years[-1])}. The Act promised 100.",
+        sub=f"{pct(full(years[-1]))} of those households reached the full hundred days.",
+        pair=[dict(label=f"Average days worked, {short(years[-1])}", value=f"{days:.1f}", unit="per household that worked"),
+              dict(label="Days the Act promised", value="100", unit="per rural household, on demand")],
+        chart=dict(title="Average days of work per household that worked",
+                   bars=[[short(y), round(n[y]["days_per_household"], 1)] for y in years],
+                   highlight=[short(years[-1])], axis=None, prefix="", suffix="", decimals=1),
+        pic="columns",
+        note=f"Every household counted here got some work. The Act was repealed on 1 July 2026, so {short(years[-1])} is its last full year.",
+        sources=[dict(name="Ministry of Rural Development, MGNREGA district reports, via data.gov.in", short="Ministry of Rural Development",
+                      detail=f"Persondays and households that worked, {last['districts']} districts, read {d['_fetched']}",
+                      url="https://www.data.gov.in/")],
+        page="/mgnrega.html", page_label="MGNREGA Explorer", table_title="Every year",
+        method=["Days per household are all the days worked in the year divided by the households that worked, with every district added up.",
+                "Households that asked for work and got none are outside this average.",
+                "The figures are cumulative within a financial year, so each year's value is its last reported month."],
+        columns=["Year", "Households that worked", "Days per household", "Reached 100 days"],
+        rows=[[short(y), f"{n[y]['households']:,.0f}", f"{n[y]['days_per_household']:.1f}", pct(full(y))] for y in years])
+
+
+def districts_count():
+    d = load("districts-india.json")
+    count = [[str(y), len(u)] for y, u in zip(d["years"], d["units"])]
+    y0, first = count[0]
+    y1, now = count[-1]
+    as_of = datetime.date.fromisoformat(d["directory"]["as_of"])
+    when = f"{as_of.day} {as_of.strftime('%B %Y')}"
+    at = dict((k, v) for k, v in count)
+    return dict(
+        id="districts", kick="Government", big=str(now),
+        say=f"districts are in the government directory today. The {y0} Census had {first}.",
+        title="How many districts India has, 1951 to 2026",
+        tags=["districts", "administrative boundaries", "Census", "Local Government Directory"],
+        topic=f"Districts, {y0} to {y1}",
+        headline=f"India had {first} districts in {y0} and has {now} in the government's directory now.",
+        sub=f"The 2011 Census counted {at['2011']}. {now - at['2011']} more are listed today.",
+        pair=[dict(label=f"Districts, {y0} Census", value=str(first), unit="districts"),
+              dict(label="Districts today", value=str(now), unit=f"listed on {when}")],
+        chart=dict(title="Districts at each census, in 2024 and in 2026", bars=count, highlight=[y0, y1], axis=[y0, y1],
+                   prefix="", suffix="", decimals=0),
+        pic="columns",
+        note="A district name in 2011 and the same name now may describe two different places.",
+        sources=[dict(name=d["source"]["name"], short="India State Stories", detail=f"District lists, {y0} to 2024", url=d["source"]["url"]),
+                 dict(name=d["directory"]["name"], short="Local Government Directory", detail=f"District list of {when}", url=d["directory"]["url"])],
+        page="/districts.html", page_label="District Lineage Explorer", table_title="Every year held",
+        method=["Each figure is the number of districts on that year's list. The lists to 2024 come from India State Stories and the 2026 list from the Local Government Directory.",
+                "The explorer shows what each district was cut from, and which districts to add together before comparing two years."],
+        columns=["Year", "Districts"], rows=[[y, str(n)] for y, n in count])
+
+
+def nfhs(start):
+    """India's row for one NFHS indicator: rural, urban, total for each of the three rounds."""
+    d = load("nfhs-state.json")
+    i = next((i for i, x in enumerate(d["I"]) if x[0].startswith(start)), None)
+    if i is None or d["S"][0][0] != "All India":
+        fail(f"NFHS cards: no all-India figures for an indicator that starts {start!r}")
+    return d["V"][i][0]
+
+
+NFHS_SOURCES = [
+    dict(name="National Family Health Survey, rounds 4 and 5, Ministry of Statistics, eSankhyiki data service", short="NFHS-4 and NFHS-5",
+         detail="India figures for 2015-16 and 2019-21", url="https://esankhyiki.mospi.gov.in/"),
+    dict(name="International Institute for Population Sciences, NFHS-6 (2023-24) India fact sheet, May 2026", short="NFHS-6, IIPS",
+         detail="India figures for 2023-24", url="https://rchiips.org/nfhs/")]
+ROUNDS = ["2015-16", "2019-21", "2023-24"]
+
+
+def private_caesareans():
+    pr = nfhs("Births in a private health facility that were delivered by caesarean")
+    pu = nfhs("Births in a public health facility that were delivered by caesarean")
+    a, b = pr[8], pu[8]
+    return dict(
+        id="private-caesareans", kick="Health", big=f"{a:.0f}%",
+        say=f"of births in private hospitals were by caesarean section in 2023-24. In public hospitals it was {b:.0f}%.",
+        title="Births by caesarean section, private and public hospitals",
+        tags=["caesarean", "childbirth", "maternal health", "NFHS-6", "private hospitals"],
+        topic="Childbirth, 2015-16 to 2023-24",
+        headline=f"{pct(a)} of births in private health facilities were by caesarean section. In public ones it was {pct(b)}.",
+        sub=f"In 2015-16 the private figure was {pct(pr[2])} and the public figure {pct(pu[2])}.",
+        pair=[dict(label="Private facilities, 2023-24", value=pct(a, 0), unit="of births by caesarean section"),
+              dict(label="Public facilities, 2023-24", value=pct(b, 0), unit="of births by caesarean section")],
+        chart=dict(title="Births by caesarean section, %",
+                   bars=[[f"Private, {r}", round(pr[3 * i + 2], 1)] for i, r in enumerate(ROUNDS)] + [["Public, 2023-24", round(b, 1)]],
+                   highlight=["Private, 2023-24"], axis=None, prefix="", suffix="%", decimals=1),
+        hot="Private, 2023-24",
+        note="These are births in the five years before each survey. The survey does not say how many of the operations were needed.",
+        sources=NFHS_SOURCES, page="/nfhs-state.html", page_label="NFHS State Explorer", table_title="Villages and towns, by round",
+        method=["Each figure is the share of births in that kind of facility, in the five years before the survey, that were by caesarean section.",
+                "A private facility that takes more complicated births would show a higher share for that reason alone, and the survey does not adjust for it."],
+        columns=["Facility and place"] + ROUNDS,
+        rows=[[f"{name}, {place}"] + [pct(v[3 * i + j]) for i in range(3)]
+              for name, v in (("Private", pr), ("Public", pu)) for j, place in enumerate(("villages", "towns", "all"))])
+
+
+def women_online():
+    v = nfhs("Women (age 15-49) who have ever used the internet")
+    was, now, village, town = v[5], v[8], v[6], v[7]
+    if not 32 < was < 35:
+        fail(f"women-online card: {was}% in 2019-21 is not 'a third'")
+    return dict(
+        id="women-online", kick="Technology", big=f"{now:.0f}%",
+        say="of women aged 15 to 49 have used the internet. In 2019-21 it was a third.",
+        title="Women who have ever used the internet",
+        tags=["internet", "digital divide", "women", "NFHS-6", "technology"],
+        topic="Women and the internet, 2023-24",
+        headline=f"{pct(now)} of women aged 15 to 49 have ever used the internet. In 2019-21 it was {pct(was)}.",
+        sub=f"In villages it is {pct(village)} and in towns {pct(town)}.",
+        pair=[dict(label="Women who have used the internet", value=pct(now, 0), unit="2023-24"),
+              dict(label="The round before", value=pct(was, 0), unit="2019-21")],
+        chart=dict(title="Women aged 15 to 49 who have ever used the internet, %",
+                   bars=[["2019-21", round(was, 1)], ["2023-24", now], ["Villages, 2023-24", village], ["Towns, 2023-24", town]],
+                   highlight=["2023-24"], axis=None, prefix="", suffix="%", decimals=1),
+        hot="2023-24",
+        note="Having ever used the internet includes a woman who has used it once.",
+        sources=NFHS_SOURCES, page="/nfhs-state.html", page_label="NFHS State Explorer", table_title="Villages and towns",
+        method=["The survey asks women aged 15 to 49 whether they have ever used the internet. It says nothing here about how often, or on whose phone.",
+                "The question was first reported in 2019-21, so there is no figure for 2015-16."],
+        columns=["Place", "2019-21", "2023-24"],
+        rows=[[p, pct(v[3 + j]), pct(v[6 + j])] for j, p in enumerate(("Villages", "Towns", "All India"))])
+
+
+def renewables_built():
+    d = load("energy-india.json")
+    a, was = d["all_india"], d["previous_edition"]
+    built, could = a["re_installed_mw"], a["re_potential_mw"]
+    share = 100 * built / could
+    old = 100 * a["re_installed_mw_2024"] / was["re_potential_mw"]
+    top = sorted((s for s in d["states"] if s["re_potential_mw"]), key=lambda s: -s["re_installed_mw"])[:10]
+    return dict(
+        id="renewables-built", kick="Climate", big=pct(share),
+        say="of the renewable power India could generate had been built by March 2025.",
+        title="Renewable power built, against what India could generate",
+        tags=["renewable energy", "solar", "wind", "energy transition", "climate"],
+        topic="Renewable power, 31 March 2025",
+        headline=f"India had built {pct(share)} of the renewable power it is estimated to be able to generate by March 2025.",
+        sub=f"That is {built:,} MW installed, against a potential of {could:,} MW.",
+        pair=[dict(label="Installed, March 2025", value=f"{built / 1000:,.0f} GW", unit=f"{a['re_installed_mw_2024'] / 1000:,.0f} GW a year before"),
+              dict(label="Estimated potential", value=f"{could / 1000:,.0f} GW", unit="Energy Statistics India 2026")],
+        chart=dict(title="Renewable capacity installed, ten largest states, GW",
+                   bars=[[s["name"], round(s["re_installed_mw"] / 1000, 1)] for s in top],
+                   highlight=[top[0]["name"], top[-1]["name"]], axis=["Most built", "Tenth"], prefix="", suffix=" GW", decimals=1),
+        pic=dict(squares=share),
+        note=(f"The estimate of potential rose from {was['re_potential_mw']:,} MW in the 2025 edition, mostly for solar, "
+              f"so the share fell from {pct(old)} while more was built."),
+        sources=[dict(name="National Statistics Office, Energy Statistics India 2026", detail="Renewable potential and installed capacity by state, 31 March 2025",
+                      url=d["source"]["url"])],
+        page="/energy.html", page_label="Energy Explorer", table_title="Ten states with the most built",
+        method=["The share is installed renewable capacity divided by the estimated potential, both as on 31 March 2025.",
+                "Potential is an official estimate of what sites could support. It is not a target.",
+                "The 2025 and 2026 editions estimate potential differently, so their shares should not be read as a trend.",
+                "The 2024-25 figures are marked provisional in the source."],
+        columns=["State", "Installed (MW)", "Potential (MW)", "Share built"],
+        rows=[[s["name"], f"{s['re_installed_mw']:,}", f"{s['re_potential_mw']:,}", pct(100 * s["re_installed_mw"] / s["re_potential_mw"])] for s in top])
+
+
+def csr_growth():
+    s = load("csr-india.json")["series"]["ls_state"]
+    total = next(r for r in s["rows"] if r["state_ut"] == "Total")
+    years = [(f"{k[16:20]}-{k[21:]}", v) for k, v in total.items() if k.startswith("csr_expenditure_")]
+    (y0, a), (y1, b) = years[0], years[-1]
+    return dict(
+        id="csr-growth", kick="Money", big=f"₹{b:,.0f} cr",
+        say=f"was spent by companies on CSR in {y1}, up from {crore(a)} in {y0}.",
+        title=f"What companies spent on CSR, {y0} to {y1}",
+        tags=["CSR", "corporate social responsibility", "Companies Act", "development finance"],
+        topic=f"CSR, {y0} to {y1}",
+        headline=f"Companies spent {crore(b)} on CSR in {y1}. In {y0} they spent {crore(a)}.",
+        sub=f"That is a rise of {100 * (b / a - 1):.0f}% in the rupees of each year.",
+        pair=[dict(label=f"CSR spending, {y0}", value=rupees(a), unit="crore"),
+              dict(label=f"CSR spending, {y1}", value=rupees(b), unit="crore")],
+        chart=dict(title="CSR spending, ₹ thousand crore", bars=[[y, round(v / 1000, 1)] for y, v in years],
+                   highlight=[y1], axis=None, prefix="₹", suffix="k", decimals=1),
+        pic="columns",
+        note="Prices rose over these years and the figures are not adjusted for that, so spending rose by less than this in real terms.",
+        sources=[dict(name="Ministry of Corporate Affairs, reply to Lok Sabha Unstarred Question 161, 20 July 2026", short="Ministry of Corporate Affairs",
+                      detail="Annexure I, Total row, data updated to 31 March 2026", url=s["url"])],
+        page="/csr.html", page_label="CSR Explorer", table_title="Every year",
+        method=["The figures are the Total row of the ministry's state table for each financial year.",
+                "Section 135 of the Companies Act asks larger companies to spend 2% of their average net profit of the three years before, so the total moves with profits."],
+        columns=["Year", "CSR spending"], rows=[[y, crore(v)] for y, v in years])
+
+
+def exterior_1931():
+    d = load("castes-india.json")
+    rows = d["exterior_1931"]
+    a = rows[0]
+    share = 100 * a["exterior"] / a["hindu"]
+    if a["name"] != "INDIA" or round(share) != a["printed_pct_hindu"]:
+        fail("1931 card: the India row does not give the share the census printed")
+    units = sorted((r for r in rows if r["kind"] == "unit" and r["exterior"]), key=lambda r: -r["exterior"])
+    top = units[:4]
+    return dict(
+        id="exterior-1931", kick="Caste", big=f"{a['exterior'] / 1e6:.1f} million",
+        say=f"people were counted as “exterior castes” in the Census of 1931. That was {share:.0f}% of all Hindus.",
+        title="People counted as exterior castes in the Census of 1931",
+        tags=["caste census", "1931 Census", "Scheduled Castes", "untouchability", "caste"],
+        topic="Census of India, 1931",
+        headline=f"The Census of 1931 counted {a['exterior'] / 1e6:.1f} million people as exterior castes, {share:.0f}% of all Hindus.",
+        sub=f"It recorded {pct(a['pct_literate'])} of them as literate.",
+        pair=[dict(label="Counted as exterior castes", value=f"{a['exterior'] / 1e6:.1f}m", unit=f"of {a['population'] / 1e6:.1f} million people"),
+              dict(label="Share of all Hindus", value=f"{share:.0f}%", unit="as the census printed it")],
+        chart=dict(title="Exterior castes, the four largest provinces, million",
+                   bars=[[r["name"].split(" of ")[0], round(r["exterior"] / 1e6, 1)] for r in top], highlight=[top[0]["name"].split(" of ")[0]], axis=None,
+                   prefix="", suffix="", decimals=1),
+        pic=dict(squares=share),
+        note="“Exterior castes” was the census's own term for castes treated as untouchable. The count covers British provinces and princely states.",
+        sources=[dict(name="Jolad, S. and Kalyani, G. (2026), Database of castes: SC, ST, OBC and 1931 Caste Census, Harvard Dataverse, V1.1",
+                      short="Jolad and Kalyani, Database of castes (2026)", detail="Exterior castes by province and state, from the 1931 Census", url=d["_source"]["doi"])],
+        page="/castes.html", page_label="Caste Lists Explorer", table_title="Every province and state",
+        method=["The count and the total of Hindus are the census's own figures for India as it was in 1931.",
+                "The share is a share of Hindus because the census worked it out that way."],
+        columns=["Province or state", "Exterior castes", "Share of Hindus"],
+        rows=[[r["name"], f"{r['exterior']:,}", f"{r['printed_pct_hindu']}%" if r["printed_pct_hindu"] is not None else ""] for r in units])
+
+
+CARDS = [private_caesareans, undertrials_caste, csr_need, neet_women, exterior_1931, days_of_work, parliament_committees, women_online,
+         districts_count, femicide_regions, renewables_built, travel_by_sex, reserves_1991, csr_growth, obc_dates, nature_index]
 
 
 # ---------------------------------------------------------------- output
@@ -569,137 +861,101 @@ def card_hash(c):
     return hashlib.sha256(json.dumps(shown, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:8]
 
 
-def shell():
-    """Take the site-chrome links from csr.html, so their version stamps cannot drift."""
-    src = (ROOT / "csr.html").read_text(encoding="utf-8")
-    css = re.findall(r'<link rel="stylesheet" href="/css/(?:fonts|site-chrome)\.css\?v=[^"]+">', src)
-    js = re.findall(r'<script src="/js/(?:translate-sarvam|site-chrome)\.js\?v=[^"]+" defer></script>', src)
-    if len(css) != 2 or len(js) != 2:
-        fail("could not read the site-chrome links from csr.html")
-    return "\n".join(css), "\n".join(js)
-
-
-STYLE = """<style>
-:root{--bg:#F6F8FB;--panel:#FFFFFF;--ink:#0F172A;--mut:#5A6B82;--faint:#617087;--bd:#E4EAF1;--acc:#0369A1;--hi:#B45309}
-html[data-theme="dark"]{--bg:#0B1120;--panel:#131C2E;--ink:#F1F5F9;--mut:#A8BACF;--faint:#94A3B8;--bd:#25314A;--acc:#38BDF8;--hi:#FBBF24}
-@media(prefers-color-scheme:dark){html:not([data-theme]){--bg:#0B1120;--panel:#131C2E;--ink:#F1F5F9;--mut:#A8BACF;--faint:#94A3B8;--bd:#25314A;--acc:#38BDF8;--hi:#FBBF24}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;line-height:1.6}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px 72px}
-a{color:var(--acc)}
-h1,h2{font-family:Amaranth,Georgia,serif;line-height:1.2;text-wrap:balance;margin:0}
-header.top{padding:34px 0 8px}
-.eyebrow{font-size:.74rem;letter-spacing:.11em;text-transform:uppercase;color:var(--faint);font-weight:700}
-h1{font-size:clamp(1.85rem,4.6vw,2.7rem);margin:.35em 0 .3em}
-.lede{color:var(--mut);max-width:64ch;font-size:1.03rem}
-.card{background:var(--panel);border:1px solid var(--bd);border-radius:14px;padding:20px;margin:24px 0;display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:24px}
-@media(max-width:760px){.card{grid-template-columns:minmax(0,1fr)}}
-.card>div{min-width:0}
-.card img{width:100%;height:auto;border-radius:10px;border:1px solid var(--bd)}
-.card h2{font-size:1.25rem;margin:.2em 0 .4em}
-.dl{display:inline-block;margin-top:10px;font-size:.87rem;font-weight:600}
-.body p,.body li{color:var(--mut);font-size:.92rem}
-.body h3{font-size:.8rem;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);margin:16px 0 4px}
-.scroll{overflow-x:auto;border:1px solid var(--bd);border-radius:10px;margin-top:8px}
-table{border-collapse:collapse;width:100%;font-size:.84rem}
-th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--bd);white-space:nowrap}
-th{font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--faint)}
-td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
-tr.hi td{color:var(--hi);font-weight:700}
-.src li{margin-bottom:.4em}
-</style>"""
-
-
 def keep(s):
     """Escape, and keep a year range such as 2022-23 on one line."""
     return re.sub(r"(\d{4}-\d{2})", r'<span style="white-space:nowrap">\1</span>', E(s))
 
 
+def shown(v, chart):
+    return f"{chart['prefix']}{v:,.{chart['decimals']}f}{chart['suffix']}"
+
+
+def picture(c):
+    """The small chart under a figure: columns over time, a hundred squares, or bars."""
+    ch, pic = c["chart"], c.get("pic")
+    if pic == "columns":
+        n, top = len(ch["bars"]), max(v for _, v in ch["bars"])
+        w = 300 / n
+        cols = "".join(f'<rect{" class=" + chr(34) + "on" + chr(34) if i == n - 1 else ""} x="{i * w + 2:.1f}" y="{110 - 96 * v / top:.1f}" width="{w - 4:.1f}" height="{96 * v / top:.1f}"/>'
+                       for i, (_, v) in enumerate(ch["bars"]))
+        told = ", ".join(f"{k}: {shown(v, ch)}" for k, v in ch["bars"])
+        return (f'<svg viewBox="0 0 300 130" role="img" aria-label="{E(ch["title"])}. {E(told)}">{cols}'
+                f'<text x="2" y="126">{E(ch["bars"][0][0])}</text><text x="298" y="126" text-anchor="end">{E(ch["bars"][-1][0])}</text></svg>')
+    if pic:
+        n = round(pic["squares"])
+        return (f'<svg viewBox="0 20 300 80" role="img" aria-label="{n} of 100 squares filled">' + "".join(
+            f'<rect{" class=" + chr(34) + "on" + chr(34) if i < n else ""} x="{(i // 5) * 15 + 1}" y="{(i % 5) * 15 + 24}" width="13" height="13"/>' for i in range(100)) + "</svg>")
+    bars = ch["bars"] if len(ch["bars"]) <= 8 else [b for b in ch["bars"] if b[0] in ch["highlight"]]
+    top = max(v for _, v in bars)
+    return f'<p class="ccap">{E(c.get("caption") or ch["title"])}</p><div class="bars">' + "".join(
+        f'<p{" class=" + chr(34) + "hot" + chr(34) if k == c.get("hot") else ""}><span>{E(k)}</span><i><b style="width:{100 * v / top:.1f}%"></b></i><em>{E(shown(v, ch))}</em></p>'
+        for k, v in bars) + "</div>"
+
+
+def article(c):
+    num = ' class="n"'
+    head = "".join(f"<th{num if i else ''} scope=\"col\">{E(h)}</th>" for i, h in enumerate(c["columns"]))
+    body = "".join(f"<tr{' class=' + chr(34) + 'hi' + chr(34) if r[0] in c['chart']['highlight'] else ''}>" + "".join(
+        f"<td{num if i else ''}>{E(v)}</td>" for i, v in enumerate(r)) + "</tr>" for r in c["rows"])
+    srcs = "".join(f'<li><a href="{E(s["url"])}" rel="noopener">{E(s["name"])}</a>, {E(s["detail"])}.</li>' for s in c["sources"])
+    meth = "".join(f"<li>{E(m)}</li>" for m in c["method"])
+    long = " lg" if len(c["big"]) > 6 else ""
+    return f"""<article class="num" id="{c['id']}" data-k="{c['kick']}">
+<p class="kick">{c['kick']}</p><h2 class="bignum"><span class="huge{long}">{E(c['big'])}</span> <span class="say2">{keep(c['say'])}</span></h2>
+{picture(c)}
+<details><summary>Where it comes from</summary>
+<p>{keep(c['headline'])} {keep(c['sub'])}</p><p>{E(c['note'])}</p>
+<h3>How it is worked out</h3><ul>{meth}</ul>
+<h3>{E(c['table_title'])}</h3>
+<div class="scroll" tabindex="0" role="region" aria-label="{E(c['topic'])}, {E(c['table_title'].lower())}"><table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>
+<h3>Sources</h3><ul>{srcs}</ul>
+<p class="go"><a class="btn" href="/{IMG_DIR}/{c['id']}-{c['hash']}.png" download>Download the card</a><a href="{E(c['page'])}">{E(c['page_label'])}</a></p>
+</details></article>"""
+
+
+SCRIPT = """<script>
+(function () {
+  var chips = [].slice.call(document.querySelectorAll('[data-nk]')), cards = [].slice.call(document.querySelectorAll('.num'));
+  function choose(k) {
+    chips.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.nk === k); });
+    cards.forEach(function (n) { n.hidden = !!k && n.dataset.k !== k; });
+  }
+  chips.forEach(function (b) { b.onclick = function () { choose(b.dataset.nk); }; });
+  // An address that names a card opens its working.
+  function fromHash() {
+    var n = location.hash && document.getElementById(location.hash.slice(1));
+    if (!n || !n.classList.contains('num')) return;
+    choose(''); n.querySelector('details').open = true; n.scrollIntoView();
+  }
+  addEventListener('hashchange', fromHash); fromHash();
+})();
+</script>"""
+
+
 def page(cards):
-    css, js = shell()
-    parts = []
-    for c in cards:
-        img = f"/{IMG_DIR}/{c['id']}-{c['hash']}.png"
-        num = ' class="n"'
-        head = "".join(f"<th{num if i else ''}>{E(h)}</th>" for i, h in enumerate(c["columns"]))
-        body = []
-        for r in c["rows"]:
-            cls = ' class="hi"' if r[0] in c["chart"]["highlight"] else ""
-            body.append(f"<tr{cls}>" + "".join(
-                f"<td{num if i else ''}>{E(v)}</td>" for i, v in enumerate(r)) + "</tr>")
-        srcs = "".join(f'<li><a href="{E(s["url"])}" rel="noopener">{E(s["name"])}</a>, {E(s["detail"])}.</li>'
-                       for s in c["sources"])
-        meth = "".join(f"<li>{E(m)}</li>" for m in c["method"])
-        parts.append(f"""
-<section class="card" id="{c['id']}">
-  <div><img src="{img}" alt="{E(c['headline'] + ' ' + c['sub'])}" width="1080" height="1350" loading="lazy">
-  <a class="dl" href="{img}" download>Download the card</a></div>
-  <div class="body">
-    <div class="eyebrow">{E(c['topic'])}</div>
-    <h2>{keep(c['headline'])}</h2>
-    <p>{keep(c['sub'])}</p>
-    <h3>How it is worked out</h3>
-    <ul>{meth}</ul>
-    <h3>{E(c['table_title'])}</h3>
-    <div class="scroll" tabindex="0" role="region" aria-label="{E(c['topic'])}, {E(c['table_title'].lower())}"><table><thead><tr>{head}</tr></thead><tbody>{''.join(body)}</tbody></table></div>
-    <h3>Sources</h3>
-    <ul class="src">{srcs}</ul>
-    <p>More in the <a href="{E(c['page'])}">{E(c['page_label'])}</a>.</p>
-  </div>
-</section>""")
-    return f"""<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>By the numbers | ImpactMojo</title>
-<meta name="description" content="One figure at a time from India's development data, each computed from public sources with the working and every source shown.">
-<!-- share:start -->
-<!-- share:end -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amaranth:wght@400;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link href="/assets/images/favicon.png" rel="icon" type="image/png">
-{STYLE}
-{css}
-</head>
-<body>
-<div class="wrap">
-<header class="top">
-  <div class="eyebrow">{SERIES}</div>
-  <h1>One number, and how we got it</h1>
-  <p class="lede">Each card here takes one figure from India's public data and sets it beside another. Every figure is
-  computed from the sources listed under it, and the table shows the working for every state, so you can check it
-  or use it.</p>
-</header>
-{''.join(parts)}
-</div>
-{js}
-</body>
-</html>
-"""
+    chips = "".join(f'<button type="button" data-nk="{k}" aria-pressed="false">{k}</button>' for k in sorted({c["kick"] for c in cards}))
+    main = f"""<div class="hero slim"><h1>{SERIES}</h1>
+<p class="lede">One figure at a time, with a picture of what it means and the source to quote. Take one into a talk, a proposal or a classroom.</p>
+<div class="chips" role="group" aria-label="Choose a subject"><button type="button" data-nk="" aria-pressed="true">All</button>{chips}</div></div>
+<div class="wall">
+{chr(10).join(article(c) for c in cards)}
+</div>"""
+    path = "by-the-numbers/index.html"
+    return rooms.page(path, main, SCRIPT + "\n" + rooms.scripts(path, ["/js/translate-sarvam.js defer", "/js/site-chrome.js defer"]))
 
 
 def data_room(cards, text):
-    """The By the numbers group on the Data Room page, one card per figure."""
+    """The By the numbers list on the Data Room page, one line per figure."""
     if EX_START not in text or EX_END not in text:
         fail("explorers.html has no by-the-numbers markers")
-    items = "".join(f"""
-      <a class="card" href="/by-the-numbers/#{c['id']}" style="--sc:#B45309">
-        <span class="csrc">{E(c['topic'])} · {E('; '.join(s.get('short') or s['name'].split(',')[0] for s in c['sources']))}</span>
-        <span class="cn">{E(c['title'])}</span>
-        <span class="cd">{keep(c['headline'])}</span>
-        <span class="cgo">See the working →</span>
-      </a>""" for c in cards)
+    items = "\n".join(f'<li><a href="/by-the-numbers/#{c["id"]}"><b>{E(c["big"])}</b><span>{keep(c["say"])}</span>'
+                      f'<small>{E("; ".join(s.get("short") or s["name"].split(",")[0] for s in c["sources"]))}</small></a></li>' for c in cards)
     block = f"""{EX_START}
-  <section class="group" id="by-the-numbers">
-    <div class="group-head">
-      <span class="gk">Cards</span><h2><a href="/by-the-numbers/">By the numbers: one figure at a time</a></h2><span class="gn">{len(cards)} cards</span>
-    </div>
-    <div class="grid">{items}
-    </div>
-  </section>
-  {EX_END}"""
+<section id="by-the-numbers"><h2><a href="/by-the-numbers/">{SERIES}</a></h2>
+<ul class="lines">
+{items}
+</ul></section>
+{EX_END}"""
     head, rest = text.split(EX_START, 1)
     return head + block + rest.split(EX_END, 1)[1]
 
@@ -719,13 +975,6 @@ def search_rows(cards, raw):
     return json.dumps(rows, indent=2, ensure_ascii=False) + ("\n" if raw.endswith("\n") else "")
 
 
-def share():
-    spec = importlib.util.spec_from_file_location("build_social_tags", ROOT / "scripts" / "build-social-tags.py")
-    m = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(m)
-    return m
-
-
 def build():
     cards = []
     for fn in CARDS:
@@ -739,7 +988,7 @@ def build():
         fail(f"data/counts.json says {want} By the numbers cards and there are {len(cards)}; "
              "change the count there, then run python3 scripts/check-counts.py")
     manifest = json.dumps(cards, indent=1, ensure_ascii=False) + "\n"
-    out = share().apply("by-the-numbers/index.html", page(cards))
+    out = page(cards)
     ex = data_room(cards, EXPLORERS.read_text(encoding="utf-8"))
     search = search_rows(cards, SEARCH.read_text(encoding="utf-8"))
     return cards, manifest, out, ex, search

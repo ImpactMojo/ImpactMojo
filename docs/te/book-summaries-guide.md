@@ -22,7 +22,7 @@ ImpactMojo అవసరమైన అభివృద్ధి గ్రంథా�
 
 | పుస్తకం | రచయిత(లు) | అధ్యాయాలు | వర్గం | మార్గం |
 |------|-----------|----------|----------|------|
-| **Handbook of Social Protection and Inclusionary Development** | Rema Hanna & Benjamin A. Olken (Eds.), MIT Press 2026 | 30+ | సామాజిక రక్షణ | `/BookSummaries/handbook-social-protection-companion.html` |
+| **The Handbook of Social Protection** | Rema Hanna & Benjamin A. Olken (Eds.), MIT Press 2026 | 30+ | సామాజిక రక్షణ | `/BookSummaries/handbook-social-protection-companion.html` |
 | **Development Economics** | Debraj Ray, Princeton University Press 1998 | 18 | అభివృద్ధి ఆర్థికశాస్త్రం | `/BookSummaries/debraj-ray-companion.html` |
 | **Design Thinking: A Guide to Creative Problem Solving for Everyone** | Andrew Pressman, FAIA, Routledge 2019 | 10 | రూపకల్పన & ఆవిష్కరణ | `/BookSummaries/dt-companion.html` |
 | **Basic Econometrics** | Damodar N. Gujarati & Dawn C. Porter, McGraw-Hill | 22 | ఎకనామెట్రిక్స్ | `/BookSummaries/basic-econometrics-companion.html` |

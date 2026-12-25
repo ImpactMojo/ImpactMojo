@@ -1,6 +1,6 @@
 # Roadmap
 
-What's coming next for ImpactMojo. This is a living document: we'd love your input. Suggest ideas in [GitHub Discussions](https://github.com/ImpactMojo/ImpactMojo/discussions/categories/ideas).
+What's coming next for ImpactMojo. The [roadmap page](https://www.impactmojo.in/roadmap.html) shows the same plan and has a form for telling us what you need. This is a living document: we'd love your input. Suggest ideas in [GitHub Discussions](https://github.com/ImpactMojo/ImpactMojo/discussions/categories/ideas).
 
 ## Currently In Progress
 
@@ -10,7 +10,7 @@ Nothing is in progress that you would notice on the site. The Planned list below
 
 These were previously listed as planned or in progress, and are now live. Each names the page, so you can check rather than take our word for it.
 
-- **BookSummaries expansion**: the interactive reading companion library has grown to **194 companions** across development economics, statistics, research methods, communication, leadership, and productivity. ([#272](https://github.com/ImpactMojo/ImpactMojo/issues/272))
+- **BookSummaries expansion**: the interactive reading companion library has grown to **191 companions** across development economics, statistics, research methods, communication, leadership, and productivity. ([#272](https://github.com/ImpactMojo/ImpactMojo/issues/272))
 - **Native 101 deck migration**: all **84 foundational course decks** are now self-hosted HTML with ~100 slides each, interactive charts, and keyboard/touch navigation. No third-party presentation embeds remain.
 - **Every page in five Indian languages**: use the language menu on any page to read it in Hindi, Tamil, Bengali, Marathi or Telugu, the 101 decks, Handouts and Deep Dives included. The menus, the homepage and the flagship course pages use translations we have checked. The rest is machine translation, which is readable but not reviewed. If you spot an error, tell us and we will save the corrected wording. ([#29](https://github.com/ImpactMojo/ImpactMojo/issues/29))
 - **Survey Instrument Library**: 26 validated scales and modules to adapt, on mental health, food security, empowerment and more. ([/survey-instruments.html](/survey-instruments.html))
@@ -40,7 +40,7 @@ These were previously listed as planned or in progress, and are now live. Each n
 ### Next
 
 **For learners and educators**
-- **Analytics dashboard v2**: completion funnels, time-on-task and assessment scores, for yourself or your team
+- **Analytics dashboard v2**: how long each part takes and where people stop, for yourself or your team (completion and average scores are already on the team dashboard)
 - **Video walkthroughs for the Studios** (the interactive labs): short guided videos showing how to work through each one
 
 **Content**
@@ -58,6 +58,20 @@ These were previously listed as planned or in progress, and are now live. Each n
 - **Document OCR for field material**: scanned registers, forms and government PDFs in Indian scripts turned into text you can search and analyse
 - **A second transcription engine in VaniScribe**, and a free notebook route that runs the open weights so transcription needs no paid key
 - **A translation quality trial** against the site's existing translations before any switch
+
+**Courses and cases**
+
+- **Courses written in Indian languages**: full flagship courses taught in Hindi, Tamil, Telugu, Bengali and Marathi, for frontline and community workers
+- **Questions answered inside a course**: answers drawn from that course's own deck and readings, with the place they came from
+- **Full evaluation case studies** from South Asian organisations, published with their permission
+
+### Being considered
+
+None of these is decided.
+
+- **Facilitated cohorts**: a flagship course taken with a group, with shared deadlines and a mentor, growing out of Build Circles
+- **Practice data matched to each flagship**: exercises in cleaning, indicators and regression that follow the course
+- **A draft proposal from a logframe**: programme logic set out the way a funder asks for it, with indicators suggested
 
 ## Release history
 

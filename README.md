@@ -42,15 +42,15 @@ We provide accessible, high-quality educational materials grounded in South Asia
 | Category | Description |
 |----------|-------------|
 | **101 Courses** | 23 flagship + 84 foundational courses across 6 learning tracks (all foundational decks self-hosted as native HTML slide decks). Every flagship ends with an auto-graded "Assess Yourself" self-check |
-| **38 Interactive Studios** | Hands-on workbenches for MEL, policy, partnerships, budgeting, gender analysis, and more |
+| **40 Interactive Studios** | Hands-on workbenches for MEL, policy, partnerships, budgeting, gender analysis, and more |
 | **135 Game Library** | 18 interactive simulations (MiroFish AI agents, Indian folk art: Warli, Madhubani, Gond, Kalamkari, Pichwai, Pattachitra) + 117 crosswords, quizzes & word searches |
 | **ImpactLex Dictionary** | 490+ development terms with contextual definitions, formulas, and case studies (PWA, hosted on ImpactMojo) |
 | **Dev Case Studies** | 200 evidence-based case studies from 117 countries |
 | **DevDiscourses** | 500+ curated open-access research papers, books, and grey literature |
 | **PolicyDhara** | Curated Indian public policy documents, government schemes, and legislative frameworks |
 | **BCT Repository** | 203 behavior change techniques from BCT Taxonomy v1 with definitions, examples, evidence ratings, 60 WASH/nutrition case studies, fuzzy search, bookmarks, notes, comparison tool, PDF export: dark mode, filters, CSV export |
-| **Dataverse** | 347 curated tools, datasets, APIs, MCP servers, and platforms across 23 categories: dark mode, category filters, responsive cards |
-| **194 Reading Companions** | Interactive study companions for development economics, political economy, statistics, leadership, and productivity texts |
+| **Dataverse** | 373 curated tools, datasets, APIs, MCP servers, and platforms across 24 categories: dark mode, category filters, responsive cards |
+| **191 Reading Companions** | Interactive study companions for development economics, political economy, statistics, leadership, and productivity texts |
 | **23 AI Study Companions** | NotebookLM-powered study notebooks covering the flagship courses |
 | **84 Handouts** | Downloadable resources across 6 learning tracks |
 | **29 Deep Dives** | Curated, annotated reading guides: working syllabi on contested development questions |
@@ -115,7 +115,7 @@ Structured, outcome-focused paths that combine courses, games, and practice into
 |------|-------|-------------|
 | **Explorer** | Free | All courses, games, studios, DevDiscourses, WhatsApp PLC |
 | **Practitioner** | ₹399/mo · ₹3,990/yr | Advanced ToC Studio, PDF/PNG export, certificates, full community |
-| **Professional** | ₹999/mo · ₹9,990/yr | + Qual Insights Lab and Code Converter export, VaniScribe notebook, hosted Advisory Board models, Viz Cookbook code copying, DevEconomics Toolkit, priority coaching |
+| **Professional** | ₹999/mo · ₹9,990/yr | + Qual Insights Lab and Code Converter export, VaniScribe notebook, hosted Advisory Board models, DevEconomics Toolkit, priority coaching |
 | **Organization** | ₹1,499/user/mo | + Team dashboard, custom learning paths, training packages and cohorts, branded certificates, GST invoices and a named contact on request (called the Team Plan on the site) |
 
 #### Premium Tools
@@ -131,7 +131,7 @@ Available to Practitioner and Professional tier subscribers:
 | **Qual Insights Studio Pro** | Professional | AI-assisted qualitative analysis for transcripts |
 | **VaniScribe AI** | Professional | Transcription in 10+ South Asian languages |
 | **DevData Practice** | Free | 36 dataset generators, 840K+ rows modeled on DHS/NFHS/ASER |
-| **Visualization Cookbook** | Free to browse, Professional to copy code | 63 chart recipes organised by the question you are asking |
+| **Visualization Cookbook** | Free | 63 chart recipes organised by the question you are asking |
 | **DevEconomics Toolkit** | Professional | 11 interactive Shiny apps for development econometrics |
 
 ---
@@ -286,7 +286,7 @@ Interactive simulations powered by **MiroFish AI agents** with **Indian folk art
 - [**DevDiscourses**](https://github.com/Varnasr/development-discourses), 500+ curated open-access research papers, books, and grey literature
 - [**PolicyDhara**](https://github.com/Varnasr/PolicyDhara), Auto-updating tracker of Indian development policies across 22 sectors
 - **BCT Repository**: 203 behavior change techniques with definitions, examples, and evidence ratings
-- **Dataverse**: 347 curated tools, datasets, APIs, MCP servers, and platforms for social impact research
+- **Dataverse**: 373 curated tools, datasets, APIs, MCP servers, and platforms for social impact research
 - **84 Handouts**: Downloadable HTML resources across 6 learning tracks
 - **Learning Loops Blog**: Articles, tutorials, case studies, platform updates
 - **Between the Logframes Podcast**: Development conversations on MEAL, ToC, and impact work
@@ -462,7 +462,7 @@ ImpactMojo/
 ├── dojos.html              # Practice-based skill sessions
 ├── catalog.html            # Complete learning catalog
 ├── bct-repository.html     # BCT Repository (203 techniques, fuzzy search, bookmarks, comparison, PDF export)
-├── dataverse.html          # Dataverse (347 tools & datasets across 23 categories)
+├── dataverse.html          # Dataverse (373 tools & datasets across 24 categories)
 ├── blog.html               # Learning Loops blog
 ├── podcast.html            # Between the Logframes podcast
 ├── handouts.html           # 84 downloadable resources
@@ -512,7 +512,7 @@ ImpactMojo/
 │
 ├── data/
 │   ├── bct-repository.json # BCT technique data (203 entries)
-│   ├── dataverse.json      # Dataverse catalog data (322 entries, 23 categories)
+│   ├── dataverse.json      # Dataverse catalog data (373 entries, 24 categories)
 │   └── game-agents.json    # MiroFish AI agent personas (30+ agents across 135 games)
 │
 ├── assets/

@@ -1,6 +1,6 @@
 # Memberships, Workshops & Services
 
-ImpactMojo's core belief is that high-quality development education should be free. All 23 flagship and 84 foundational courses, 135 games, 38 Free Studio tools, 84 handouts, and the entire Dataverse are free to use: no login required, no paywall, no trial period.
+ImpactMojo's core belief is that high-quality development education should be free. All 23 flagship and 84 foundational courses, 135 games, 40 Free Studio tools, 84 handouts, and the entire Dataverse are free to use: no login required, no paywall, no trial period.
 
 Memberships and professional services exist to sustain the platform and offer advanced tools for practitioners who need them.
 
@@ -15,7 +15,7 @@ Everything you need to learn, teach, and facilitate:
 - **ImpactLex**: 494 development terms dictionary (now hosted on ImpactMojo)
 - **Dev Case Studies**: 208 curated cases from 117 countries
 - **DevDiscourses**: 500+ curated research papers and books
-- **Dataverse**: 347 data tools, APIs, and datasets
+- **Dataverse**: 373 data tools, APIs, and datasets
 - **Field Notes & Podcast**. The Margin Muse (field observations) and Between the Logframes (podcast)
 - **Multilingual content**: English, Hindi, Tamil, Bengali, Telugu, Marathi
 

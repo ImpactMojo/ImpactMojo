@@ -6,7 +6,7 @@ The Visualization Cookbook is a **question-driven chart selection tool** with pr
 
 It includes **63 chart recipes** covering the most common data stories in development work.
 
-**Access:** Free to browse. Copying the code needs a Professional plan. [Open the Visualization Cookbook](/premium-tools/viz-cookbook.html)
+**Access:** Free, including the code. [Open the Visualization Cookbook](/premium-tools/viz-cookbook.html)
 
 ---
 

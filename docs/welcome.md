@@ -13,7 +13,7 @@ If you work at an NGO, a think tank, or a university department focused on devel
 ImpactMojo was built to close that gap. Everything here is:
 
 - **Rooted in South Asian realities**: examples from India, Bangladesh, Nepal, and Sri Lanka, not textbook cases from other contexts
-- **Free at the core**: all 23 flagship and 84 foundational courses, 135 games and simulations, 38 Free Studio tools and 84 handouts are available without paying a rupee
+- **Free at the core**: all 23 flagship and 84 foundational courses, 135 games and simulations, 40 Free Studio tools and 84 handouts are available without paying a rupee
 - **Designed for practitioners**, not abstract theory, but content you can use in your next workshop, field visit, or strategy meeting
 - **Available offline**, because we know internet connections in the field aren't always reliable
 - **Multilingual**: available in English, Hindi, Tamil, Bengali, Telugu, and Marathi
@@ -59,7 +59,7 @@ A **dictionary of 500+ development terms**, from "attribution" to "zero-based bu
 **500+ curated academic papers, books, and reports**: the essential reading list for development professionals, organized so you can actually find what you need.
 
 ### Dataverse
-**347 datasets, APIs, tools, and MCP servers** for development research. If you need data on poverty, health outcomes, governance indicators, or climate: start here.
+**373 datasets, APIs, tools, and MCP servers** for development research. If you need data on poverty, health outcomes, governance indicators, or climate: start here.
 
 ### Blog & Podcast
 Regular writing and audio on development practice, new platform features, and sector trends.

@@ -34,9 +34,9 @@ Deep, multi-module courses with 8–16 modules each, interactive lexicons, South
 
 ---
 
-## Reading companions (194)
+## Reading companions (191)
 
-Interactive reading companions: deep, chapter-by-chapter explorations with data tools and AI-powered Q&A. The list below shows 57 of the 194; the full set is on the Book Summaries page. See the [Reading Companions Guide](book-summaries-guide.md) for full details.
+Interactive reading companions: deep, chapter-by-chapter explorations with data tools and AI-powered Q&A. The list below shows 57 of the 191; the full set is on the Book Summaries page. See the [Reading Companions Guide](book-summaries-guide.md) for full details.
 
 | # | Reading Companion | Link |
 |---|----------------|------|
@@ -56,7 +56,7 @@ Interactive reading companions: deep, chapter-by-chapter explorations with data 
 | 14 | Econometrics by Example | [Open](/BookSummaries/econometrics-by-example-companion.html) |
 | 15 | Field Experiments in Economics | [Open](/BookSummaries/field-experiments-companion.html) |
 | 16 | The 4-Hour Workweek | [Open](/BookSummaries/four-hour-workweek-companion.html) |
-| 17 | The Great Greenwashing | [Open](/BookSummaries/gog-companion.html) |
+| 17 | The Grammar of Graphics | [Open](/BookSummaries/gog-companion.html) |
 | 18 | Grit | [Open](/BookSummaries/grit-companion.html) |
 | 19 | The Handbook of Social Protection | [Open](/BookSummaries/handbook-social-protection-companion.html) |
 | 20 | Handbook for IPCC Authors on Climate Communications | [Open](/BookSummaries/ipcc-climate-communication-companion.html) |
@@ -80,7 +80,7 @@ Interactive reading companions: deep, chapter-by-chapter explorations with data 
 | 38 | Qualitative Methods Suite | [Open](/BookSummaries/qualitative-methods-companion.html) |
 | 39 | Radical Candor | [Open](/BookSummaries/radical-candor-companion.html) |
 | 40 | Research Design Workflow | [Open](/BookSummaries/research-design-workflow-companion.html) |
-| 41 | Revised Structures of Effective Aid | [Open](/BookSummaries/rsoe-companion.html) |
+| 41 | Real State of the Economy 2026 | [Open](/BookSummaries/rsoe-companion.html) |
 | 42 | Small Sample Size Solutions | [Open](/BookSummaries/small-sample-size-companion.html) |
 | 43 | Social Norms & SBC | [Open](/BookSummaries/social-norms-sbc-companion.html) |
 | 44 | Storytelling to Accelerate Climate Solutions | [Open](/BookSummaries/storytelling-climate-solutions-companion.html) |
@@ -246,7 +246,7 @@ Hands-on workbenches where you build, design, and practice real skills.
 
 The Game Library at [/game-library](/game-library) unifies **18 simulations** and **117 puzzles** into one filterable collection: ideal for workshops and classroom use.
 
-The simulations feature **MiroFish AI agents** powered by Groq/Gemini/DeepSeek with local fallback.
+The simulations feature computer opponents with set personalities, which run in the browser and need no account.
 
 ### Simulations (18)
 
@@ -476,21 +476,21 @@ Downloadable reference sheets organized by learning track. Browse all at [Handou
 
 ## Pro Studio tools & products
 
-Thirteen browser tools for research and evaluation work. Seven builders are free to use and need a paid plan to export. Four reference tools are free to open, and two AI tools run on your own API key. See the [Pro Studio guide](premium-tools-guide.md) for what each one does and what needs a paid plan.
+Eleven browser tools for research and evaluation work. Five builders are free to use and need a paid plan to export. Four reference tools are free to open, and two AI tools run on your own API key. See the [Pro Studio guide](premium-tools-guide.md) for what each one does and what needs a paid plan.
 
 | # | Tool | What needs a paid plan | Link |
 |---|------|------------------------|------|
 | 1 | Research Question Builder | Export | [Open](/premium-tools/rq-builder.html) |
 | 2 | ToR Builder | Export | [Open](/premium-tools/tor-builder.html) |
-| 5 | AI Strategy Canvas | Export | [Open](/premium-tools/ai-canvas-pro.html) |
-| 6 | Statistical Code Converter | Export | [Open](/premium-tools/code-converter-pro.html) |
-| 7 | Qualitative Insights Lab | Export | [Open](/premium-tools/qual-insights-lab.html) |
-| 8 | Chart Selector | Nothing | [Open](/premium-tools/chart-selector-pro.html) |
-| 9 | DevData Practice | Nothing | [Open](/premium-tools/devdata-practice.html) |
-| 10 | Visualization Cookbook | Copying the code (Professional) | [Open](/premium-tools/viz-cookbook.html) |
-| 11 | Field Notes | Copying a note (Professional) | [Open](/premium-tools/field-notes.html) |
-| 12 | Advisory Board | Hosted models (Professional); free with your own API key | [Open](/premium-tools/advisory-board-pro.html) |
-| 13 | VaniScribe | The Colab notebook (Professional); the browser transcriber is free with your own Sarvam key | [Open](/premium-tools/vaniscribe.html) |
+| 3 | AI Strategy Canvas | Export | [Open](/premium-tools/ai-canvas-pro.html) |
+| 4 | Statistical Code Converter | Export | [Open](/premium-tools/code-converter-pro.html) |
+| 5 | Qualitative Insights Lab | Export | [Open](/premium-tools/qual-insights-lab.html) |
+| 6 | Chart Selector | Nothing | [Open](/premium-tools/chart-selector-pro.html) |
+| 7 | DevData Practice | Nothing | [Open](/premium-tools/devdata-practice.html) |
+| 8 | Visualization Cookbook | Nothing | [Open](/premium-tools/viz-cookbook.html) |
+| 9 | Field Notes | Copying a note (Professional) | [Open](/premium-tools/field-notes.html) |
+| 10 | Advisory Board | Hosted models (Professional); free with your own API key | [Open](/premium-tools/advisory-board-pro.html) |
+| 11 | VaniScribe | The Colab notebook (Professional); the browser transcriber is free with your own Sarvam key | [Open](/premium-tools/vaniscribe.html) |
 
 ---
 
@@ -501,7 +501,7 @@ Thirteen browser tools for research and evaluation work. Seven builders are free
 | **ImpactLex** | 494 development terms dictionary (PWA, hosted on ImpactMojo) | Free: [Browse](/impactlex/) |
 | **FieldCases** | 208 curated development cases from 117 countries | Free |
 | **NudgeKit** | 203 behaviour change techniques (BCTs) with South Asian context | Free: [Browse](/bct-repository) |
-| **Dataverse** | 347 data tools, APIs, and datasets | Free: [Browse](/dataverse.html) |
+| **Dataverse** | 373 data tools, APIs, and datasets | Free: [Browse](/dataverse.html) |
 | **DevDiscourses** | 500+ curated research papers and books | Free |
 | **PolicyDhara** | Indian policy tracking and analysis | Free: [Browse](https://policydhara.impactmojo.in/) |
 | **NotebookLM Study Companions** | 23 AI study companion notebooks | Free |

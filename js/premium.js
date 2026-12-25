@@ -71,7 +71,7 @@
         TIER_FEATURES: {
             'explorer': [
                 'Every course, Studio, game and data explorer',
-                'All 11 Pro Studio tools, free to use',
+                'All nine Pro Studio tools, free to use',
                 'Verifiable completion certificates',
                 'Progress tracking, notes and bookmarks',
                 'Course comparison tool'
@@ -80,14 +80,13 @@
                 'Everything in Learner',
                 'All 18 Practice Packs in full',
                 'Export from the Research Question Builder and the ToR Builder',
-                'Export from four Studios, including Sampling Design',
                 'A public portfolio page for your certificates',
                 'The moderated Discord community'
             ],
             'professional': [
                 'Everything in Practitioner',
                 'Export from the AI Strategy Canvas, Qual Insights Lab and Code Converter',
-                'Copying from Field Notes and the Viz Cookbook',
+                'Copying from Field Notes',
                 'Advisory Board on hosted models and the VaniScribe notebook',
                 'The DevEconomics Toolkit (11 Shiny apps)',
                 'Priority coaching and early access'

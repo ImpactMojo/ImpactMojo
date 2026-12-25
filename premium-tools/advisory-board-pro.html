@@ -159,7 +159,7 @@
         <div class="header">
             <span class="header-badge">Pro Studio · free to try with your own key</span>
             <h1>Advisory Board Pro</h1>
-            <p>Pose a real development-sector dilemma. A panel of AI advisors debates it from four viewpoints, then a moderator sums up. Use your own API key and all five speak through the model you choose. On a Professional plan you can use ImpactMojo's models instead, where each advisor runs on a different one.</p>
+            <p>Pose a real development-sector dilemma. A panel of AI advisors debates it from four viewpoints, then a moderator sums up. Use your own API key and all five speak through the model you choose. On a Professional plan you can use ImpactMojo's models instead, without a key.</p>
             <div class="panel-roster" id="roster"></div>
         </div>
 
@@ -219,7 +219,7 @@
                     <button class="btn btn-primary" id="convene">Convene the panel</button>
                 </div>
                 <div class="err" id="setupErr" style="display:none"></div>
-                <p class="hint">Advisors are AI personas that offer informative perspectives and do not give professional advice.</p>
+                <p class="hint">The advisors are AI personas and do not give professional advice. They can get facts wrong, so check any study or figure they mention before you use it.</p>
             </div>
 
             <div class="transcript" id="transcript"></div>
@@ -264,11 +264,11 @@
     // Every one of these accepts calls straight from a browser. Model names change,
     // so the field on the page lets a visitor type another one.
     const PROVIDERS = {
-        groq:      { label: "Groq",      model: "llama-3.3-70b-versatile",   url: "https://api.groq.com/openai/v1/chat/completions", kind: "openai" },
-        openai:    { label: "OpenAI",    model: "gpt-4o-mini",               url: "https://api.openai.com/v1/chat/completions",      kind: "openai" },
-        deepseek:  { label: "DeepSeek",  model: "deepseek-chat",             url: "https://api.deepseek.com/v1/chat/completions",    kind: "openai" },
-        anthropic: { label: "Anthropic", model: "claude-haiku-4-5-20251001", url: "https://api.anthropic.com/v1/messages",           kind: "anthropic" },
-        gemini:    { label: "Gemini",    model: "gemini-2.0-flash",          url: "https://generativelanguage.googleapis.com/v1beta/models/", kind: "gemini" },
+        groq:      { label: "Groq",      model: "openai/gpt-oss-120b",       url: "https://api.groq.com/openai/v1/chat/completions", kind: "openai" },
+        openai:    { label: "OpenAI",    model: "gpt-6-luna",                url: "https://api.openai.com/v1/chat/completions",      kind: "openai" },
+        deepseek:  { label: "DeepSeek",  model: "deepseek-flash",            url: "https://api.deepseek.com/v1/chat/completions",    kind: "openai" },
+        anthropic: { label: "Anthropic", model: "claude-haiku-5-5",          url: "https://api.anthropic.com/v1/messages",           kind: "anthropic" },
+        gemini:    { label: "Gemini",    model: "gemini-3.6-flash",          url: "https://generativelanguage.googleapis.com/v1beta/models/", kind: "gemini" },
     };
     // Same personas and rules as netlify/functions/advisor-panel.mjs. If you change one, change both.
     const PERSONAS = {
@@ -278,7 +278,7 @@
         behavioral: "You are a Behavioural Scientist. You focus on why people do or don't take up an intervention (friction, defaults, salience, social norms, trust) and how design choices change behaviour. You bring concrete behavioural mechanisms, not just 'add a nudge'.",
         critic: "You are the panel's Critic, arguing from a power and equity lens. You ask who is excluded, who bears the cost, whose voice is missing, and what could go wrong. You challenge the other advisors' assumptions directly but in good faith: you are a sharp critic, not a cynic.",
     };
-    const SHARED_RULES = "This is a panel discussion for a development-education audience. Stay strictly on the development-sector topic at hand. Keep your contribution to 2\u20134 sentences: make ONE substantive point, and where natural, explicitly build on or push back against a specific advisor by name. Do not repeat what others already said. No headings, no bullet lists, no preamble like 'As the X...': just speak. If the topic is off-topic, harmful, or not a genuine development question, briefly decline and steer back.";
+    const SHARED_RULES = "This is a panel discussion for a development-education audience. Stay strictly on the development-sector topic at hand. Keep your contribution to 2\u20134 sentences: make ONE substantive point, and where natural, explicitly build on or push back against a specific advisor by name. Do not repeat what others already said. No headings, no bullet lists, no preamble like 'As the X...': just speak. If the topic is off-topic, harmful, or not a genuine development question, briefly decline and steer back. Write plain sentences without Markdown, asterisks or bold. Do not give a number, percentage, date or named study unless you are certain it is real; describe the kind of evidence in words and say what the reader should check.";
 
     function buildPrompts(id, opts) {
         const adv = ADVISORS[id];
@@ -309,16 +309,24 @@
         let url = prov.url, headers = { "Content-Type": "application/json" }, body;
         if (prov.kind === "openai") {
             headers.Authorization = "Bearer " + key;
-            body = { model, messages: [{ role: "system", content: system }, { role: "user", content: user }], temperature: 0.8, max_tokens: 500 };
+            body = { model, messages: [{ role: "system", content: system }, { role: "user", content: user }] };
+            // Newer models reason first and count it against the limit; each provider has its own switch.
+            const reasons = /gpt-oss|^gpt-[5-9]|^o\d/.test(model);
+            if (reasons) body.reasoning_effort = "low";
+            if ($("provider").value === "openai") body.max_completion_tokens = 1500;
+            else body.max_tokens = 1200;
+            if ($("provider").value === "deepseek" && !/reasoner/.test(model)) body.thinking = { type: "disabled" };
         } else if (prov.kind === "anthropic") {
             headers["x-api-key"] = key;
             headers["anthropic-version"] = "2023-06-01";
             headers["anthropic-dangerous-direct-browser-access"] = "true";
-            body = { model, max_tokens: 500, temperature: 0.8, system, messages: [{ role: "user", content: user }] };
+            body = { model, max_tokens: 1500, system, messages: [{ role: "user", content: user }] };
+            if (!/haiku-4|sonnet-4-5|claude-3/.test(model)) body.output_config = { effort: "low" };
         } else {
             url = prov.url + encodeURIComponent(model) + ":generateContent";
             headers["x-goog-api-key"] = key;
-            body = { system_instruction: { parts: [{ text: system }] }, contents: [{ role: "user", parts: [{ text: user }] }], generationConfig: { temperature: 0.8, maxOutputTokens: 500 } };
+            body = { system_instruction: { parts: [{ text: system }] }, contents: [{ role: "user", parts: [{ text: user }] }], generationConfig: { maxOutputTokens: 1500 } };
+            if (/^gemini-[3-9]/.test(model)) body.generationConfig.thinkingConfig = { thinkingLevel: "low" };
         }
         let res;
         try { res = await fetch(url, { method: "POST", headers, body: JSON.stringify(body) }); }
@@ -335,8 +343,8 @@
         let text = "";
         if (prov.kind === "openai") text = data?.choices?.[0]?.message?.content;
         else if (prov.kind === "anthropic") text = (data?.content || []).map((c) => c.text || "").join("");
-        else text = (data?.candidates?.[0]?.content?.parts || []).map((x) => x.text || "").join("");
-        text = stripThinking(text);
+        else text = (data?.candidates?.[0]?.content?.parts || []).filter((x) => !x.thought).map((x) => x.text || "").join("");
+        text = stripThinking(text || "").replace(/\*\*|__/g, "").trim();
         if (!text) throw new Error(prov.label + " sent back an empty answer. Try again or pick another model.");
         return { name: ADVISORS[id].name, lens: ADVISORS[id].lens, text, model };
     }

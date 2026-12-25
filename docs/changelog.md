@@ -2,6 +2,66 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.454.0 - December 25, 2026 (Section pages rebuilt)
+
+### For Learners
+
+- **Flagship courses**: sorted by subject, with the hours each one takes and three reading orders to choose from.
+- **The 101 Series**: find a short course by the job you have in front of you, or by whether it has charts, an exercise or a glossary.
+- **Code School**: the courses by the question you want your data to answer.
+- **Practice Packs**: see the document each pack leaves you with before you start.
+- **Simulations**: each game now opens with the choice you will have to make.
+- **Game Library**: a puzzle you can play on the page, and 117 more by subject, kind and level.
+- **Free Studio**: forty tools listed by what you leave with, and a sample size worked out as you choose. Exporting is free in all of them.
+- **Pro Studio**: what each of the nine tools gives you free, and what needs a plan.
+- **Dataverse**: 29 more sources, most of them from Bangladesh, Nepal, Pakistan, Sri Lanka, Bhutan, the Maldives and Afghanistan.
+- **Data Room, By the numbers and Dataverse**: explorers, cards and outside sources, each with a figure or a picture to start from.
+- **Reading companions, Deep Dives and handouts**: shelves with covers, evidence laid out by question, and sheets sorted by the job they do.
+- **Data analysis workbook**: an Excel file with ten methods worked out on published South Asian data. Change the yellow cells and read what the answer means. It is on the Handouts page.
+- **What is new and the Roadmap**: what was added month by month, and a form to ask for something.
+- **A brochure to print and share**: courses, tools and data on one A4 sheet that folds in three. It is in the Membership menu.
+
+### Changed
+
+- **The homepage's paper planes are now on every page that has planes.** They sit in clear space beside the title and never cross the text. The small plane in the 101 decks is the same drawing.
+- **The Products page and all 86 covers are redrawn.** Each cover now shows an idea from the file it belongs to, and the page opens with every kind of product and its price.
+- **Chart Selector and DevData Practice are listed under Free Studio.** Both are free in full. Free Studio now has 40 tools and Pro Studio has nine.
+- **Copying code from the Visualization Cookbook is free.** All 63 recipes can be read, copied and used without a plan.
+- **The menu offers the brochure where it listed the catalogue.** Links to the catalogue on other pages still work.
+
+### Fixed
+
+- **The refund policy now covers products you download** (#1529). A wrong or faulty file is replaced or refunded, with no time limit.
+- **Crosswords in the Game Library** (#1521): typing stopped at any square another word had already filled. All nine crosswords can now be finished from the keyboard.
+- **Site search and tool counts** (#1522): search described several section pages as they were months ago, and the number of Studio tools differed from page to page.
+- **Two paid law digests explained repealed Acts** (#1524). Labour Laws for NGOs now covers the four Labour Codes, and 12A, 12AB and 80G covers the Income-tax Act, 2025. Both are second editions that state the law on 25 December 2026.
+- **The homepage described its data as Indian official figures only** (#1522). It now covers the Dataverse and the reading beside it, and gives the right number of Pro Studio tools.
+- **The Advisory Board and the question box in reading companions had stopped answering** (#1526). The AI models they named were switched off between June and August 2026. Both now use current ones.
+- **Advisory Board answers showed stray asterisks and gave figures without a source** (#1530). The asterisks are gone, the advisors are told not to state a figure they cannot be sure of, and the page asks you to check what they mention.
+- **VaniScribe could not transcribe** (#1528). The browser tool called an address its provider had closed, and the notebook waited for ever after the transcript was ready. Both work again, and the page gives the provider's December 2026 prices.
+- **Three reading companions carried the title of a different book** (#1527). They are The Grammar of Graphics, the Real State of the Economy 2026 and The Handbook of Social Protection. Sixteen more now open with a sentence about the book.
+- **The privacy, data protection and AI policies left out some of the services we use** (#1526). They now name each one and what it receives. Disputes under the terms go to the courts in Delhi.
+- **Page footers named the wrong licence** (#1525). Older pages, the handouts among them, said their content was under the MIT licence. It is CC BY-NC-ND 4.0, as the licence file says: share it with credit, without selling it or changing it.
+
+## v10.453.0 - December 25, 2026 (Counts, repeated entries and the CSR card corrected)
+
+### For Learners
+
+- **Free downloads from four Studios**: the Sampling Design Studio, the RCT Readiness Diagnostic, the Disability-inclusive MEL Studio and the Urban Boundaries Studio now let you keep your finished work without a paid plan. Facilitator mode in the Sampling Design Studio is free too.
+
+### Changed
+
+- **The Data menu lists every explorer.** Young people not in work or study, data centres, district history and the persecution tracker were missing from it.
+
+### Fixed
+
+- **Counts that disagreed with the library** (#1519). The Livelihoods course has 17 modules and its page said 15. The courses page said 284 modules in all, and the total is 297. The number of courses, the data explorers in each group and the reading companions in each subject are corrected too.
+- **Repeated entries** (#1519). Three books each had two companions, and three datasets were listed twice. The fuller companion stays, the old address leads to it, and the library now counts 191 companions and 344 Dataverse entries.
+- **A misleading note on 22 courses about saved answers** (#1519). It said nothing was stored. Your answers to the module questions are not saved. The course does remember which modules you have finished.
+- **The CSR card in By the numbers** (#1519) now uses the figures the government gave the Lok Sabha on 20 July 2026, the same ones the CSR explorer uses.
+- **Two claims in the handouts now carry their sources** (#1519): women's attendance at Kerala's planning assemblies, and the 2011 order that closed Tiruppur's dyeing units.
+- **The learner stories post** (#1519) says again that its three people are real, with names and details changed.
+
 ## v10.452.0 - December 25, 2026 (The handouts, corrected and moved to published data)
 
 ### For Learners

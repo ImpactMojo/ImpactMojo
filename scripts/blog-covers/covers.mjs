@@ -16,10 +16,10 @@ const flower = (x, y, r, a, b) => G(`${x} ${y}`, range(8, i => `<ellipse rx="${r
 
 export const covers = {
   'impactmojo-2026-year-in-review': {
-    alt: 'Eight garlanded columns showing how far each part of the library grew in 2026: games 12 to 135, Dataverse 215 to 347, reading companions 0 to 194 and others',
+    alt: 'Eight garlanded columns showing how far each part of the library grew in 2026: games 12 to 135, Dataverse 215 to 344, reading companions 0 to 191 and others',
     draw() {
       seed = 3;
-      const k = [['courses', 40, 84, '#FFB703'], ['games', 12, 135, '#FB6F92'], ['Studios', 10, 38, '#4CC9F0'], ['Dataverse', 215, 347, '#80ED99'], ['companions', 0, 194, '#FF9F1C'], ['explorers', 0, 25, '#C77DFF']];
+      const k = [['courses', 40, 84, '#FFB703'], ['games', 12, 135, '#FB6F92'], ['Studios', 10, 38, '#4CC9F0'], ['Dataverse', 215, 344, '#80ED99'], ['companions', 0, 191, '#FF9F1C'], ['explorers', 0, 25, '#C77DFF']];
       const base = 575, sc = 1.22, bw = 132, gap = 28, x0 = 134;
       let s = R(0, 0, W, H, '#1B1145');
       s += range(70, () => C(rnd() * W, rnd() * 420, 1.5 + rnd() * 2.5, '#fff', `opacity="${.25 + rnd() * .5}"`));

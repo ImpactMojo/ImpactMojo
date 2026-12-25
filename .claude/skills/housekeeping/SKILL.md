@@ -64,7 +64,7 @@ the branch was merged.
 
 Hard-coded content counts appear in dozens of places: README, CLAUDE.md,
 catalog.html, index.html hero stats, premium.html, upgrade.html,
-content-marketing-kit.html, org-dashboard.html, verify-certificate.html,
+org-dashboard.html, verify-certificate.html,
 updates.html, press kit, admin dashboards, all 13 `docs/*.md` files,
 transparency pages, and sometimes blog posts. Every time content is added
 or removed, drift is near-guaranteed.
@@ -117,7 +117,6 @@ these manually in: `docs/platform-overview.md`, `docs/content-catalog.md`,
 `docs/faq.md`, `README.md` — or extend the regex.
 
 **Other places counts hide:**
-- `content-marketing-kit.html` stat-row cards, LinkedIn/Instagram captions, carousel text, sidebar badge "Content Kit · N Assets"
 - `upgrade.html` stats banner + intro paragraph
 - `index.html` hero stats + nav-stats + social-proof counter
 - `premium.html` intro + comparison table
@@ -205,7 +204,7 @@ Every user-facing HTML page must include the GA snippet with ID
 ```bash
 grep -rL "G-JRCMEB9TBW" *.html courses/*/*.html 101-courses/*.html Games/*.html \
     Labs/*.html blog/*.html BookSummaries/*.html 2>/dev/null | \
-    grep -Ev '(offline|PressKit|content-marketing-kit|linkedin-claude|PAGE-TEMPLATE|404)\.html'
+    grep -Ev '(offline|PressKit|linkedin-claude|PAGE-TEMPLATE|404)\.html'
 ```
 
 **Required snippet** (insert just before `</head>`):
@@ -219,7 +218,6 @@ grep -rL "G-JRCMEB9TBW" *.html courses/*/*.html 101-courses/*.html Games/*.html 
 **Intentional exemptions** (do not add GA):
 - `offline.html` — service worker offline fallback
 - `ImpactMojo_PressKit.html` — press kit / static marketing
-- `content-marketing-kit.html` — internal marketing tool
 - `PAGE-TEMPLATE.html` — skeleton
 - `404.html` — debatable, currently exempt
 

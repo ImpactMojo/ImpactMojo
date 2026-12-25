@@ -33,7 +33,7 @@ Specials కింద ఇంటరాక్టివ్ పుస్తక స�
 
 | # | పుస్తకం | రచయిత | అధ్యాయాలు | వర్గం | లింక్ |
 |---|------|--------|----------|----------|------|
-| 1 | The Handbook of Social Protection and Inclusionary Development | Hanna & Olken (MIT Press 2026) | 30+ | Social Protection | [తెరవండి](/BookSummaries/handbook-social-protection-companion.html) |
+| 1 | The Handbook of Social Protection | Hanna & Olken (MIT Press 2026) | 30+ | Social Protection | [తెరవండి](/BookSummaries/handbook-social-protection-companion.html) |
 | 2 | Development Economics | Debraj Ray (Princeton 1998) | 18 | Development Economics | [తెరవండి](/BookSummaries/debraj-ray-companion.html) |
 | 3 | Design Thinking: A Guide to Creative Problem Solving | Andrew Pressman (Routledge 2019) | 10 | Design & Innovation | [తెరవండి](/BookSummaries/dt-companion.html) |
 | 4 | Basic Econometrics | Gujarati & Porter (McGraw-Hill) | 22 | Econometrics | [తెరవండి](/BookSummaries/basic-econometrics-companion.html) |

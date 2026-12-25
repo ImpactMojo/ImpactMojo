@@ -143,14 +143,14 @@ Set these via `supabase secrets set`:
 ```bash
 supabase secrets set LLM_API_KEY=sk-...
 supabase secrets set LLM_BASE_URL=https://api.openai.com/v1
-supabase secrets set LLM_MODEL=gpt-4o-mini
+supabase secrets set LLM_MODEL=gpt-6-luna
 ```
 
 For Anthropic Claude (via compatible endpoint):
 ```bash
 supabase secrets set LLM_API_KEY=sk-ant-...
 supabase secrets set LLM_BASE_URL=https://api.anthropic.com/v1
-supabase secrets set LLM_MODEL=claude-haiku-4-5-20251001
+supabase secrets set LLM_MODEL=claude-haiku-5-5
 ```
 
 ### Deploy the Edge Function

@@ -2,7 +2,7 @@
 
 ## What Is the Dataverse?
 
-The ImpactMojo Dataverse is a **curated collection of 322 data sources, tools, and services** organized into 23 categories: designed specifically for development researchers and practitioners working in South Asia and beyond.
+The ImpactMojo Dataverse is a **curated collection of 373 data sources, tools, and services** organized into 24 categories: designed specifically for development researchers and practitioners working in South Asia and beyond.
 
 Think of it as a map to the world's most useful data for development work, organized so you can actually find what you need. Instead of spending hours searching for the right dataset or tool, the Dataverse puts vetted, relevant resources at your fingertips.
 
@@ -84,99 +84,103 @@ A **portal** gathers many datasets or series from one domain or one publisher in
 
 ---
 
-## The 23 categories
+## The 24 categories
 
-The Dataverse organizes its 322 resources into 23 categories. Here's what each one contains and who it's most useful for.
+The Dataverse organizes its 373 resources into 24 categories. Here's what each one contains and who it's most useful for.
 
-### 1. India Government Data
+### 1. South Asia Data
+
+Statistics offices, central banks, laws, disaster records, election and parliament monitoring, and research from Bangladesh, Nepal, Pakistan, Sri Lanka, Bhutan, the Maldives and Afghanistan, with two sources that cover the region. **Start here if** your programme works outside India or compares countries in the region.
+
+### 2. India Government Data
 
 Official data portals from Indian government agencies: data.gov.in, NITI Aayog dashboards, Census data, ministry-level databases, and state data portals. **Start here if** you work on programmes in India and need official statistics.
 
-### 2. Global Development Data
+### 3. Global Development Data
 
 International development data from the World Bank, United Nations agencies, SDG trackers, and multilateral organizations. **Start here if** you need to compare across countries, track global goals, or cite international benchmarks.
 
-### 3. Health & Epidemiology
+### 4. Health & Epidemiology
 
 Health data from WHO, the Demographic and Health Surveys (DHS) programme, disease surveillance systems, nutrition databases, and health facility registries. **Start here if** you work in public health, WASH, nutrition, or health systems.
 
-### 4. Education & Learning
+### 5. Education & Learning
 
 Education data from UNESCO, the ASER Centre, learning outcome databases, school infrastructure data, and literacy surveys. **Start here if** you work in education, skills development, or youth programmes.
 
-### 5. Economic & Financial
+### 6. Economic & Financial
 
 Economic data from the Reserve Bank of India, IMF, trade statistics databases, financial inclusion indicators, and household consumption surveys. **Start here if** you work on livelihoods, market systems, financial inclusion, or economic policy.
 
-### 6. Research & Evidence
+### 7. Research & Evidence
 
 Research repositories and evidence databases: JSTOR, 3ie evidence gap maps, Cochrane systematic reviews, and academic search tools. **Start here if** you're designing an evaluation, writing a literature review, or looking for evidence on what works.
 
-### 7. Data Visualization
+### 8. Data Visualization
 
 Tools for creating charts, maps, dashboards, and visual stories: Datawrapper, Flourish, chart-building templates, and visualization guides. **Start here if** you need to communicate data clearly in reports, presentations, or publications.
 
-### 8. M&E & Impact
+### 9. M&E & Impact
 
 Monitoring, evaluation, and learning tools: MEAL frameworks, evaluation databases, results framework templates, and the Behaviour Change Technique (BCT) repository. **Start here if** you're setting up an M&E system, designing an evaluation, or building a results framework.
 
-### 9. Geospatial & Mapping
+### 10. Geospatial & Mapping
 
 GIS tools, administrative boundary files, satellite imagery resources, and mapping platforms. **Start here if** you need maps for proposals, want to visualize geographic coverage of a programme, or work with location-based data.
 
-### 10. Climate & Environment
+### 11. Climate & Environment
 
 Climate data from IPCC, greenhouse gas emissions trackers, weather APIs, disaster risk databases, and environmental monitoring tools. **Start here if** you work on climate adaptation, environmental programmes, or disaster resilience.
 
-### 11. Document & File Processing
+### 12. Document & File Processing
 
 Practical tools for working with files: PDF text extractors, format converters (PDF to Excel, image to text), and document parsing utilities. **Start here if** you regularly deal with data locked in PDFs, scanned documents, or awkward file formats.
 
-### 12. Database & Analytics
+### 13. Database & Analytics
 
 Tools for working with data at scale: SQL query tools, statistical computing platforms, dashboard builders, and data cleaning utilities. **Start here if** you manage large datasets or need to build dashboards for programme monitoring.
 
-### 13. AI Research Tools
+### 14. AI Research Tools
 
 AI-powered tools for qualitative analysis, research discovery, literature mapping, and data exploration. **Start here if** you want to use artificial intelligence to speed up tasks like coding interview transcripts, finding relevant papers, or exploring patterns in data.
 
-### 14. Web & Communication
+### 15. Web & Communication
 
 Web scraping, translation, news aggregation, messaging and workflow automation. **Start here if** you need to collect material from websites or move information between tools.
 
-### 15. Developer Infrastructure
+### 16. Developer Infrastructure
 
 Version control, deployment, AI agent SDKs, MCP frameworks and monitoring. **Start here if** you are building or running your own tools.
 
-### 16. MEL & Field Data Tools
+### 17. MEL & Field Data Tools
 
 Open-source tools for data collection, field pipelines, data quality and MEL dashboards. **Start here if** you are running a survey or monitoring system in the field.
 
-### 17. Electoral & Political Data Tools
+### 18. Electoral & Political Data Tools
 
 Scrapers, parsers and datasets for Indian electoral rolls, election results and political data. **Start here if** you work on elections, representation or political economy.
 
-### 18. Air Quality Tools & Dashboards
+### 19. Air Quality Tools & Dashboards
 
 Tools, SDKs and visualisation platforms for monitoring and analysing air quality. **Start here if** you work on pollution or environmental health.
 
-### 19. Legal Research Tools
+### 20. Legal Research Tools
 
 Tools and datasets for Indian legal research, court data and legal text analysis. **Start here if** you need judgments, statutes or court records.
 
-### 20. Data Infrastructure & Pipelines
+### 21. Data Infrastructure & Pipelines
 
 Workflow orchestration, data transformation and reporting tools for production data pipelines. **Start here if** the same dataset has to be cleaned and reported again every month.
 
-### 21. Productivity & Workflow
+### 22. Productivity & Workflow
 
 Scheduling assistants, meeting tools, project management and workflow automation. **Start here if** you want to spend less time on coordination.
 
-### 22. Gender & Inclusion Data
+### 23. Gender & Inclusion Data
 
 Datasets and indices on gender equality, women's empowerment and social inclusion. **Start here if** you need to measure who is left out and by how much.
 
-### 23. Agriculture & Food Systems Data
+### 24. Agriculture & Food Systems Data
 
 Datasets and early-warning systems for agriculture, food security and rural livelihoods. **Start here if** you work on farms, food prices or rural incomes.
 

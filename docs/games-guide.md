@@ -8,11 +8,11 @@ These aren't quizzes or flashcards. They're interactive simulations where your d
 
 All games are **free, browser-based, and require no login**. They are self-hosted at `/Games/` on impactmojo.in.
 
-### MiroFish AI Agents
+### Computer opponents
 
-The economics games feature **MiroFish AI agents**: AI-powered opponents with distinct South Asian identities, backstories, and strategic personalities. Each agent has calibrated personality traits (cooperation bias, risk tolerance, memory weight) that shape their decisions. You're not playing against a random number generator: you're negotiating with Meera the pragmatic NGO director, debating Arjun the idealistic researcher, or competing against Nandini the shrewd procurement officer.
+The economics games feature computer opponents with distinct South Asian identities, backstories, and strategic personalities. Each agent has calibrated personality traits (cooperation bias, risk tolerance, memory weight) that shape their decisions. You're not playing against a random number generator: you're negotiating with Meera the pragmatic NGO director, debating Arjun the idealistic researcher, or competing against Nandini the shrewd procurement officer.
 
-The AI system uses a **multi-provider LLM fallback chain** (DeepSeek → Groq → Gemini → Together → OpenAI) via a Supabase Edge Function. When LLM providers are unavailable, a local personality engine generates decisions using weighted heuristics, so games always work, even offline.
+The opponents decide by weighted rules that run in the browser, so the games work offline and send nothing you do to an AI service.
 
 See [Game Agents documentation](game-agents.md) for technical details on the AI system.
 

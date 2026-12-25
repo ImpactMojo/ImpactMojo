@@ -10,8 +10,7 @@
  *
  * Why multi-provider: each persona is voiced by a different model so the
  * "advisors" genuinely sound distinct. They currently run on Groq (fast,
- * OpenAI-compatible), each seat assigned a different Groq-hosted model
- * (Llama 3.3 70B, Llama 4 Scout, Llama 3.1 8B, GPT-OSS 120B). The provider
+ * OpenAI-compatible), on two Groq-hosted models: GPT-OSS 120B and GPT-OSS 20B.
  * layer still supports DeepSeek and Gemini, so a seat can be re-pointed at
  * those by changing its { provider, model } once those accounts have credit.
  * Provider keys live ONLY in the Netlify environment.
@@ -69,7 +68,7 @@ const PANEL = {
     name: "Moderator",
     lens: "Framing & synthesis",
     provider: "groq",
-    model: "llama-3.3-70b-versatile",
+    model: "openai/gpt-oss-120b",
     persona:
       "You are the Moderator of a panel of development-sector experts. You are even-handed and never take a side. You frame questions sharply and, when asked to synthesise, you fairly summarise where the panel agreed, where it disagreed, and what a practitioner should weigh.",
   },
@@ -85,7 +84,7 @@ const PANEL = {
     name: "Field Practitioner",
     lens: "Implementation reality",
     provider: "groq",
-    model: "meta-llama/llama-4-scout-17b-16e-instruct",
+    model: "openai/gpt-oss-20b",
     persona:
       "You are a Field Practitioner who has implemented programmes on the ground in South Asia. You speak to operational reality: staffing, last-mile delivery, community trust, what actually happens versus what the design assumes. You respect evidence but insist it survive contact with the field.",
   },
@@ -93,7 +92,7 @@ const PANEL = {
     name: "Behavioural Scientist",
     lens: "Take-up & behaviour",
     provider: "groq",
-    model: "llama-3.1-8b-instant",
+    model: "openai/gpt-oss-20b",
     persona:
       "You are a Behavioural Scientist. You focus on why people do or don't take up an intervention (friction, defaults, salience, social norms, trust) and how design choices change behaviour. You bring concrete behavioural mechanisms, not just 'add a nudge'.",
   },
@@ -108,17 +107,19 @@ const PANEL = {
 };
 
 const SHARED_RULES =
-  "This is a panel discussion for a development-education audience. Stay strictly on the development-sector topic at hand. Keep your contribution to 2–4 sentences: make ONE substantive point, and where natural, explicitly build on or push back against a specific advisor by name. Do not repeat what others already said. No headings, no bullet lists, no preamble like 'As the X...': just speak. If the topic is off-topic, harmful, or not a genuine development question, briefly decline and steer back.";
+  "This is a panel discussion for a development-education audience. Stay strictly on the development-sector topic at hand. Keep your contribution to 2–4 sentences: make ONE substantive point, and where natural, explicitly build on or push back against a specific advisor by name. Do not repeat what others already said. No headings, no bullet lists, no preamble like 'As the X...': just speak. If the topic is off-topic, harmful, or not a genuine development question, briefly decline and steer back. Write plain sentences without Markdown, asterisks or bold. Do not give a number, percentage, date or named study unless you are certain it is real; describe the kind of evidence in words and say what the reader should check.";
 
 // ---- Providers (server-side keys only) ----------------------------------
 // Some open models leak chain-of-thought as <think>…</think> inside content;
 // strip it so only the spoken contribution reaches the panel.
 function clean(text) {
   if (!text) return text;
-  return text.replace(/<think>[\s\S]*?<\/think>/gi, "").replace(/^[\s\S]*?<\/think>/i, "").trim();
+  return text.replace(/<think>[\s\S]*?<\/think>/gi, "").replace(/^[\s\S]*?<\/think>/i, "").replace(/\*\*|__/g, "").trim();
 }
 
-async function callOpenAICompat({ baseURL, key, model, system, user }) {
+// These models reason before they answer, and the reasoning counts against the
+// token limit, so each call asks for little of it and leaves room for the reply.
+async function callOpenAICompat({ baseURL, key, model, system, user, extra }) {
   for (let attempt = 0; attempt < 4; attempt++) {
     try {
       const r = await fetch(`${baseURL}/chat/completions`, {
@@ -131,7 +132,7 @@ async function callOpenAICompat({ baseURL, key, model, system, user }) {
             { role: "user", content: user },
           ],
           temperature: 0.8,
-          max_tokens: 500,
+          ...extra,
         }),
       });
       if (r.status === 429 || r.status >= 500) { await sleep(500 * (attempt + 1)); continue; }
@@ -153,13 +154,13 @@ async function callGemini({ key, model, system, user }) {
         body: JSON.stringify({
           system_instruction: { parts: [{ text: system }] },
           contents: [{ role: "user", parts: [{ text: user }] }],
-          generationConfig: { temperature: 0.8, maxOutputTokens: 320 },
+          generationConfig: { maxOutputTokens: 1500, thinkingConfig: { thinkingLevel: "low" } },
         }),
       });
       if (r.status === 429 || r.status >= 500) { await sleep(500 * (attempt + 1)); continue; }
       if (!r.ok) return null;
       const d = await r.json();
-      return d?.candidates?.[0]?.content?.parts?.map((p) => p.text).join("").trim() ?? null;
+      return d?.candidates?.[0]?.content?.parts?.filter((p) => !p.thought).map((p) => p.text || "").join("").trim() ?? null;
     } catch { await sleep(500 * (attempt + 1)); }
   }
   return null;
@@ -172,25 +173,27 @@ function runProvider(provider, model, system, user) {
       return callOpenAICompat({
         baseURL: "https://api.groq.com/openai/v1",
         key: process.env.GROQ_API_KEY,
-        model: model || "llama-3.3-70b-versatile",
+        model: model || "openai/gpt-oss-120b",
         system, user,
-      }).then((t) => ({ text: t, model: model || "llama-3.3-70b-versatile" }));
+        extra: { max_completion_tokens: 1200, reasoning_effort: "low", include_reasoning: false },
+      }).then((t) => ({ text: t, model: model || "openai/gpt-oss-120b" }));
     case "deepseek":
       if (!process.env.DEEPSEEK_API_KEY) return Promise.resolve({ text: null, model: "deepseek" });
       return callOpenAICompat({
         baseURL: "https://api.deepseek.com/v1",
         key: process.env.DEEPSEEK_API_KEY,
-        model: model || "deepseek-chat",
+        model: model || "deepseek-flash",
         system, user,
-      }).then((t) => ({ text: t, model: model || "deepseek-chat" }));
+        extra: { max_tokens: 800, thinking: { type: "disabled" } },
+      }).then((t) => ({ text: t, model: model || "deepseek-flash" }));
     case "gemini":
     default:
       if (!process.env.GEMINI_API_KEY) return Promise.resolve({ text: null, model: "gemini" });
       return callGemini({
         key: process.env.GEMINI_API_KEY,
-        model: model || "gemini-2.0-flash",
+        model: model || "gemini-3.6-flash",
         system, user,
-      }).then((t) => ({ text: t, model: model || "gemini-2.0-flash" }));
+      }).then((t) => ({ text: t, model: model || "gemini-3.6-flash" }));
   }
 }
 

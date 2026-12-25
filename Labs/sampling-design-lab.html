@@ -37,7 +37,7 @@
 </script>
 
 <link rel="stylesheet" href="/css/fonts.css?v=1a66a15d">
-<link rel="stylesheet" href="/css/site-chrome.css?v=6be2099a">
+<link rel="stylesheet" href="/css/site-chrome.css?v=18b8462c">
 
 <style>
 :root {
@@ -125,7 +125,6 @@ a{color:var(--accent)}
 .why-pt{display:flex;gap:0.55rem;font-size:0.88rem;color:var(--muted)}
 .why-pt b{color:var(--ink)}
 .why-ic{flex-shrink:0;line-height:1;color:var(--accent-color,#0369A1);margin-top:2px}
-.pro-pill{display:inline-flex;align-items:center;gap:0.25rem;background:linear-gradient(135deg,#F59E0B,#EF4444);color:#fff;font-family:var(--font-head);font-weight:700;font-size:0.6rem;text-transform:uppercase;letter-spacing:0.4px;padding:0.12rem 0.45rem;border-radius:5px;vertical-align:middle}
 .pro-hint{font-size:0.8rem;color:var(--faint);margin-top:0.5rem;text-align:right;width:100%}
 .grid{display:grid;gap:0.85rem}
 @media(min-width:640px){.grid.cols-2{grid-template-columns:1fr 1fr}.grid.cols-3{grid-template-columns:1fr 1fr 1fr}}
@@ -332,7 +331,7 @@ body.facil-on .facil{display:block}
     <div class="header-badge">◇ Interactive Studio</div>
     <h1>Sampling Design Studio</h1>
     <p class="tagline">Walk from your evaluation question to a defensible sampling strategy, and learn the statistics as you go. Built for MEL practitioners, emerging evaluators and NGO teams across South Asia.</p>
-    <p class="credit">Free to design &amp; size · exporting the plan and facilitator mode are <a href="/premium" style="color:var(--warning);font-weight:700">Membership</a> · nothing leaves your device · not a substitute for a qualified statistician</p>
+    <p class="credit">Free to use, print and download · nothing leaves your device · not a substitute for a qualified statistician</p>
   </div>
 
   <aside class="im-related" aria-label="Related Studios">Use this Studio to size a sample properly. If you are still choosing an evaluation design, start in the <a href="impact-evaluation-lab.html">Impact Evaluation Designer</a>, which gives a quick power estimate alongside the design and its threats to validity, and bring the numbers here.</aside>
@@ -459,8 +458,8 @@ body.facil-on .facil{display:block}
   </details>
 
   <div class="toggle-row">
-    <span>Facilitator mode <span class="pro-pill">★ Paid plan</span></span>
-    <label class="switch"><input type="checkbox" id="facilToggle" aria-label="Toggle facilitator prompts (premium)"><span class="slider-sw"></span></label>
+    <span>Facilitator mode</span>
+    <label class="switch"><input type="checkbox" id="facilToggle" aria-label="Show discussion prompts for training"><span class="slider-sw"></span></label>
     <span style="color:var(--faint)">discussion prompts for training</span>
   </div>
 
@@ -697,7 +696,6 @@ body.facil-on .facil{display:block}
     <div class="btnrow">
       <button class="btn btn-ghost" data-next="4">← Adjust precision</button>
       <div style="display:flex;gap:0.6rem;flex-wrap:wrap;align-items:center">
-        <span class="pro-pill" title="Exporting needs a paid plan">★ Paid plan</span>
         <button class="btn btn-ghost" id="defendBtn" title="A donor/IRB-ready one-page justification"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Defend this number</button>
         <button class="btn btn-ghost" id="copyBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy plan</button>
         <button class="btn btn-ghost" id="dlBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Download .md</button>
@@ -750,7 +748,7 @@ body.facil-on .facil{display:block}
   </div>
   <div class="im-footer-bottom">
     <p>&copy; 2026 ImpactMojo. All content for educational purposes only.</p>
-    <p>Released under <strong>MIT License</strong> | Supported by <a href="https://www.pinpointventures.in" rel="noopener noreferrer" target="_blank">PinPoint Ventures</a></p>
+    <p>Released under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" rel="noopener noreferrer license" target="_blank">CC BY-NC-ND 4.0</a> | Supported by <a href="https://www.pinpointventures.in" rel="noopener noreferrer" target="_blank">PinPoint Ventures</a></p>
   </div>
 </footer>
 
@@ -1233,29 +1231,16 @@ body.facil-on .facil{display:block}
       p.addEventListener('click', function(){ go(p.dataset.step); });
     });
 
-    // Freemium gate: designing & sizing is free; exporting the plan and the
-    // facilitator mode are premium (practitioner+). Soft in-page gate — if the
-    // premium module isn't available we fail open so the tool never breaks.
-    function gateOK(){
-      if(!window.IMXPremium || typeof window.IMXPremium.hasAccess !== 'function') return true;
-      if(window.IMXPremium.hasAccess('practitioner')) return true;
-      if(typeof window.IMXPremium.showUpgradeModal === 'function') window.IMXPremium.showUpgradeModal('practitioner');
-      else window.location.href = '/premium';
-      return false;
-    }
-
-    // facilitator (premium)
+    // facilitator prompts
     $('facilToggle').checked = S.facil;
     document.body.classList.toggle('facil-on', S.facil);
     $('facilToggle').addEventListener('change', function(){
-      if(this.checked && !gateOK()){ this.checked = false; return; }
       S.facil=this.checked; document.body.classList.toggle('facil-on', this.checked); save();
     });
 
-    // exports (premium)
-    $('printBtn').addEventListener('click', function(){ if(!gateOK()) return; window.print(); });
+    // exports
+    $('printBtn').addEventListener('click', function(){ window.print(); });
     $('copyBtn').addEventListener('click', function(){
-      if(!gateOK()) return;
       if(!S._lastPlan) renderStrategy();
       var orig = $('copyBtn').innerHTML;
       navigator.clipboard.writeText(S._lastPlan||'').then(function(){
@@ -1263,7 +1248,6 @@ body.facil-on .facil{display:block}
       }).catch(function(){ alert('Copy failed. Use Download instead.'); });
     });
     $('dlBtn').addEventListener('click', function(){
-      if(!gateOK()) return;
       if(!S._lastPlan) renderStrategy();
       var blob = new Blob([S._lastPlan||''], {type:'text/markdown'});
       var a = document.createElement('a');
@@ -1274,9 +1258,8 @@ body.facil-on .facil{display:block}
       if(confirm('Clear all your inputs and start over?')){ try{localStorage.removeItem(LS);}catch(e){} location.reload(); }
     });
 
-    // "Defend this number" — a donor/IRB-ready one-pager (premium export)
+    // "Defend this number" — a donor/IRB-ready one-pager 
     $('defendBtn').addEventListener('click', function(){
-      if(!gateOK()) return;
       var groupIds = Object.keys(S.groups);
       if(!S.design || !groupIds.length){ alert('Complete the steps first. Pick what you measure and at least one group.'); return; }
       var html = buildDefendNote(groupIds);
@@ -1393,9 +1376,8 @@ body.facil-on .facil{display:block}
 <script src="/js/state-manager.js?v=c60b8cc8"></script>
 <script src="/js/config.js?v=7c56119b"></script>
 <script src="/js/auth.js?v=1e729646"></script>
-<script src="/js/premium.js?v=2758e96f"></script>
 <script src="/js/theme.js?v=ca787a55"></script>
 <script src="/js/translate-sarvam.js?v=a15ba5ec" defer></script>
-  <script src="/js/site-chrome.js?v=d7016871" defer></script>
+  <script src="/js/site-chrome.js?v=3fc51eee" defer></script>
 </body>
 </html>
