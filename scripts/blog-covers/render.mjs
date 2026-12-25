@@ -5,6 +5,7 @@
 import { createRequire } from 'node:module';
 import { mkdirSync, readFileSync } from 'node:fs';
 import { covers, svg } from './covers.mjs';
+import './covers-earlier.mjs';
 const require = createRequire(import.meta.url);
 let pw; try { pw = require('playwright'); } catch { pw = require('playwright-core'); }
 const root = new URL('../../', import.meta.url).pathname;
