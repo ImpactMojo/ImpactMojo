@@ -7,6 +7,7 @@ What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](h
 ### Changed
 
 - **2026 Year in Review linked from the Read menu.** The blog post is now in the header dropdown, footer and mobile menu. Temporary seasonal link, to be removed in January 2027.
+- **Women on Record removed from Live Projects.** The card linking to womenonrecord.net is no longer on the page.
 
 ### Fixed
 
