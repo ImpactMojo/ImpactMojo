@@ -2,6 +2,12 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.442.0 - December 25, 2026 (Page names in one format)
+
+### Changed
+
+- **Browser tab and bookmark names** now follow one pattern on every page: the name of the page, then "ImpactMojo". Reading companions, case challenges, Deep Dives, Data Notes, law guides and workshop handouts say what they are in brackets after the name. Four pages that had no icon in the browser tab now have one.
+
 ## v10.441.0 - December 25, 2026 (Studios keep names exactly as typed)
 
 ### Fixed

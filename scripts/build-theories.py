@@ -666,7 +666,7 @@ def build(meta, theories, today, dd_base, dd_entries):
                        [th["name"] for th in t["thinkers"]] + t["topics"] +
                        ["development theory", "India", "ImpactMojo"])
         out[f"theories/{t['id']}.html"] = page_shell(
-            title=f"Theories of Development | {t['name']}",
+            title=f"{t['name']} | ImpactMojo",
             description=desc[:320],
             keywords=kw,
             og_title=f"Theories of Development | {t['name']}",

@@ -111,6 +111,8 @@
   function pageName() {
     var m = meta('im-page'); if (m) return m;
     var t = (document.title || '').split(/[|—–]/)[0].trim();
+    // The kind of page is named by the section link beside it.
+    t = t.replace(/ \((?:reading companion|interactive companion|case challenge|Deep Dive|Data Note|law guide|Pro Studio|workshop handout|The Long View|admin)\)$/, '');
     if (t && t.length <= 60) return t;
     var h1 = document.querySelector('h1'); if (h1 && h1.textContent.trim()) return h1.textContent.trim().slice(0, 48);
     var seg = path.split('/').filter(Boolean).pop() || '';

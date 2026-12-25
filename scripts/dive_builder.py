@@ -106,7 +106,7 @@ def build(slug, title, topic, tagline, chips, curator, curator_role, curator_bio
           meta_desc, reading_count):
     head = ('<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="UTF-8">\n'
             '<meta name="viewport" content="width=device-width, initial-scale=1.0">\n'
-            '<title>' + title + ' — ImpactMojo Deep Dive</title>\n'
+            '<title>' + title + ' (Deep Dive) | ImpactMojo</title>\n'
             '<meta name="description" content="' + html.escape(meta_desc, quote=True) + '">\n'
             '<link rel="canonical" href="https://www.impactmojo.in/DeepDives/' + slug + '.html">\n'
             '<meta name="robots" content="index, follow">\n'
