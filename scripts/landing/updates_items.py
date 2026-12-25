@@ -18,7 +18,7 @@ FAMILY = {
     "Flagship course": "Courses", "101 course": "Courses", "Code School": "Courses",
     "Practice Pack": "Courses", "Fundamentals": "Courses",
     "Reading companion": "Reading", "Deep Dive": "Reading", "Blog post": "Reading", "Theory": "Reading",
-    "Data Note": "Data",
+    "Investigation": "Data",
     "Free Studio": "Tools and guides", "Pro Studio": "Tools and guides", "Law guide": "Tools and guides",
     "Library": "Tools and guides", "Simulation": "Tools and guides",
     "Films": "Films and audio", "Audio": "Films and audio",

@@ -2,6 +2,41 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.456.0 - December 25, 2026 (Section pages redesigned, with new material)
+
+### For Learners
+
+- **The Long View: a gallery of South Asia in charts**: 74 charts in seven rooms, 21 of them new, on the electoral roll revision, delimitation, and South Asia's work, health and climate.
+- **By the numbers**: 43 figures on one page of its own, each with its source.
+- **Will adding 50% more seats keep every state’s share of the Lok Sabha?**: an investigation that works through three ways of sharing out the seats.
+- **Do the names left off the voter rolls come back?**: an investigation of the names restored between the draft and final rolls.
+- **Is the rise in Indian women’s work a rise in paid work?**: an investigation that separates wages from unpaid help in family enterprises.
+- **Did girls’ schooling bring jobs for women in Bangladesh?**: an investigation of schooling and work over a generation.
+- **Did money sent home end poverty in Nepal?**: an investigation of remittances and the poverty rate.
+- **How much debt relief did Sri Lanka get?**: an investigation of what the restructuring changed.
+- **Did Pakistan get the $11 billion it was promised after the floods?**: an investigation of pledges and payments.
+- **Case challenges**: 25 composite cases from seven countries, each with a decision to make and a worked answer.
+- **Skills Profiler**: one question at a time, then a map of your skills and what to study next.
+- **Survey Instrument Library**: 40 instruments, listed by what they measure and where they were validated.
+- **NudgeKit**: behaviour change techniques you can search by the problem you have.
+- **ImpactLex: Development Glossary**: 73 new terms, which makes 567.
+- **Research to Action: Poster Series**: twenty new posters in two series, and all ninety on one wall.
+- **Simulations**: all eighteen redrawn as scenes that change with your choices.
+
+### Changed
+
+- **The Deep Dives, Timelines, Marginalia, Blog, Plans, Webinars, Workshops, Coaching, Pro Studio, Fundamentals and Theories pages have new designs**, and their introductions run the full width of the page.
+- **Data Notes is now called Investigations.** Each opens with a claim and ends with a verdict you can check.
+- **The walkthrough deck and the brochure are rewritten.** The deck can be downloaded as a PDF.
+- **The Scheme Tracker is listed with the data rooms.** The Libraries page is retired and its address leads to Plans.
+- **Paper planes appear once on each page**, drawn as they are on the homepage.
+- **Every case challenge is marked free**, as it always was to open.
+
+### Fixed
+
+- **A top menu that changed from page to page** (#1537). Every page has the same one. The 2026 review is a callout beside it.
+- **Historical charts drawn from invented points** (#1538). Snow, Nightingale, Minard and Du Bois are redrawn from their published figures.
+
 ## v10.455.0 - December 25, 2026 (Covers, full-width pages and fuller menus)
 
 ### For Learners
