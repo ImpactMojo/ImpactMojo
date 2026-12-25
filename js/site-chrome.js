@@ -937,7 +937,7 @@
     bar.className = 'im-sc im-sc-bar'; bar.setAttribute('role', 'navigation'); bar.setAttribute('aria-label', GUEST ? 'ImpactMojo' : 'Site');
     bar.innerHTML =
       '<a class="im-sc-crumb" href="' + SITE + '/" aria-label="ImpactMojo home">' +
-        '<img src="' + LOGO + '" alt="" width="24" height="24">' +
+        '<img alt="" width="24" height="24">' +
         '<span class="im-sc-site">ImpactMojo</span>' +
       '</a>' +
       '<div class="im-sc-nav">' + menuHtml() + '</div>' +
@@ -971,6 +971,8 @@
         '<a class="im-sc-btn im-sc-signup" href="' + SITE + '/signup.html">Sign up free</a>' +
         '<button class="im-sc-btn im-sc-menu" type="button" aria-expanded="false" aria-controls="im-sc-sheet" aria-haspopup="dialog" aria-label="Menu">' + I.menu + '<span class="im-sc-label">Menu</span></button>' +
       '</div>';
+    // Set as a property: a guest's logo address comes from its script tag.
+    bar.querySelector('.im-sc-crumb img').src = LOGO;
     if (GUEST) {
       [].slice.call(slot.children).forEach(function (el) { if (el.id !== 'im-sc-style') slot.removeChild(el); });
       slot.appendChild(bar);
