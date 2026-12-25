@@ -143,6 +143,7 @@
     unreviewed: { label: 'Not yet reviewed', test: (t) => !provenanceOf(t).reviewed },
     sourced: { label: 'With a source', test: (t) => provenanceOf(t).sourced },
     checked: { label: 'Checked against a source', test: (t) => provenanceOf(t).checked },
+    new: { label: 'Added in July 2026', test: (t) => String(t.createdAt || '').startsWith('2026-07') },
   };
 
   // The lines the full entry prints under "How this entry was written".
@@ -917,6 +918,15 @@
       searchInput.focus();
     });
 
+    if ($('year-new')) $('year-new').addEventListener('click', (e) => {
+      if (!state.terms.length || e.metaKey || e.ctrlKey || e.shiftKey) return; // follow the link
+      e.preventDefault();
+      resetFilters();
+      state.filter.provenance = 'new';
+      setMode('browse', { quiet: true });
+      refresh();
+      $('results-meta').scrollIntoView({ block: 'center' });
+    });
     $('mode-browse').addEventListener('click', () => setMode('browse'));
     $('mode-study').addEventListener('click', () => setMode('study'));
     $('filters-reset').addEventListener('click', resetFilters);
@@ -1085,8 +1095,16 @@
   }
 
   // ─── Init ───────────────────────────────────────────────────────────────
+  // The "ImpactLex in 2026" box is temporary. Delete it, this function and the
+  // .lx-year rules once its date has passed.
+  function dropYearBox() {
+    const box = $('year-box');
+    if (box && Date.now() >= Date.parse(`${box.dataset.until}T00:00:00+05:30`)) box.remove();
+  }
+
   async function init() {
     if (PAGE === 'term') return initTermPage();
+    dropYearBox();
     wire();
     try {
       await loadSnapshot();

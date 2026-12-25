@@ -2,6 +2,16 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.438.0 - December 25, 2026 (ImpactLex in 2026)
+
+### For Learners
+
+- **ImpactLex** - The dictionary's page now says what changed this year: 109 new terms and 400 entries checked against a named source. A new filter shows the terms added in July.
+
+### Added
+
+- **A box on the ImpactLex page about the year's work.** It removes itself on 1 February 2027. `scripts/check-impactlex.py` compares its four figures and the terms it links with the data.
+
 ## v10.437.0 - December 24, 2026 (Equations in seven 101 decks)
 
 ### Fixed
