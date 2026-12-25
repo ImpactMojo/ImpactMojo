@@ -71,7 +71,7 @@ All studios are **free, browser-based, and require no login**.
 
 | Studio | What You Build | Link |
 |-----|---------------|------|
-| **Why City Boundaries Lie** | Data literacy on administrative vs economic city boundaries: an interactive boundary-toggle map, India's Census urban-undercount explained, a 2-of-3 satellite-rule classifier, and an exportable boundary-decision note, with a handoff to Development Data Studio's open Global Urban Boundaries dataset | [Open](/Labs/urban-boundaries-lab.html) |
+| **Why City Boundaries Lie** | Data literacy on administrative vs economic city boundaries: an interactive boundary-toggle map, India's Census urban-undercount explained, a 2-of-3 satellite-rule classifier, and an exportable boundary-decision note, with a handoff to Development Data Lab's open Global Urban Boundaries dataset | [Open](/Labs/urban-boundaries-lab.html) |
 
 > **R & Python for Development** used to sit here. It is a seven-module course with live code and now lives in [Code School](/code/r-python.html).
 

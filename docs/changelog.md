@@ -2,6 +2,21 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.439.0 - December 25, 2026 (A read through the whole site)
+
+### Changed
+
+- **Wording across about 400 pages.** Pages now say what they offer and where a figure comes from, in plain sentences. Notes about how pages are built have been taken out.
+- **Body text is set in Inter** on about 290 pages that used the heading font for it. Headings are unchanged.
+- **Refund policy**: the seven-day full refund that the assessed certificate pages already promised is now written into the policy.
+- **Product labels and titles** are easier to read in both themes.
+
+### Fixed
+
+- **Out-of-date and unsourced statements** (#1488). The Labour Laws and 12A/80G digests say on their pages that the law has changed since they were written. The ASHA incentive, the tax-devolution arithmetic, the date the rural employment Act was replaced, and counts of courses, Studios and companions are corrected. Quotations and results with no source are removed, and invented cases are labelled as illustrations.
+- **Broken punctuation and wording** (#1489) in the practice packs, product pages, course quotations and blog posts.
+- **Pages that were hard to read on a phone** (#1490): two econometrics companions, the timelines, peer review, the theories, the handouts and the Deep Dives list.
+
 ## v10.438.0 - December 25, 2026 (Blog covers, and a better layout on phones)
 
 ### For Learners

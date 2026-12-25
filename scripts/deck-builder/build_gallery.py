@@ -166,7 +166,7 @@ TEMPLATE = r"""<!DOCTYPE html>
   --cyan:#0EA5E9;--indigo:#6366F1;--green:#10B981;--amber:#F59E0B;--red:#EF4444;
   --ink:#0F172A;--ink-mid:#1E293B;--ink-light:#475569;
   --paper:#FDF8F2;--paper-mid:#F1F5F9;--paper-soft:#FFFFFF;--border:#E2E8F0;
-  --font-head:'Inter',system-ui,sans-serif;--font-body:'Amaranth',Georgia,serif;--font-mono:'JetBrains Mono',monospace;
+  --font-head:'Inter',system-ui,sans-serif;--font-body:'Inter',system-ui,sans-serif;--font-mono:'JetBrains Mono',monospace;
 }
 @media(prefers-color-scheme:dark){:root{--paper:#0F172A;--paper-mid:#1E293B;--paper-soft:#1E293B;--ink:#F1F5F9;--ink-mid:#CBD5E1;--ink-light:#94A3B8;--border:#334155}}
 html,body{font-family:var(--font-body);color:var(--ink);background:var(--paper);line-height:1.55;-webkit-font-smoothing:antialiased}

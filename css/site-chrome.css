@@ -112,4 +112,36 @@ html:not([data-im-home]):not(:has(meta[name="im-chrome"][content="off"])) body:n
   html body .main-content:has(> .services-grid) { padding: 2rem 1rem; }
   html body .coach-card { flex-direction: column; gap: .75rem; padding: 1.1rem; }
   html body .main-content .service-card { padding: 1.1rem; }
+
+  /* Two compiled reading companions keep a fixed 260px side menu, which left
+     the text a column 50px wide. The menu goes above the text instead. */
+  html body div[style*="height: 100vh"]:has(> div[style*="width: 260px"]) { flex-direction: column; height: auto !important; }
+  html body div[style*="height: 100vh"] > div[style*="width: 260px"] { width: 100% !important; max-height: 38vh; }
+  html body div[style*="height: 100vh"]:has(> div[style*="width: 260px"]) > div[style*="flex: 1"] { overflow: visible !important; }
+  html body div[style*="height: 100vh"]:has(> div[style*="width: 260px"]) div[style*="padding: 24px 32px"] { padding: 20px 14px !important; }
+
+  /* Timelines: the era number sits beside its title */
+  html body .timeline .era, html body .era { padding-left: 0; }
+  html body .era-header { display: grid; grid-template-columns: 36px minmax(0, 1fr); column-gap: .7rem; align-items: center; position: static; }
+  html body .era-header > .era-marker { position: static; grid-row: 1; width: 34px; height: 34px; }
+  html body .era-header > .era-title { grid-row: 1; grid-column: 2; margin: 0; }
+  html body .era-header > .era-num { display: none; }
+  html body .era-header > .era-years { grid-column: 2; justify-self: start; }
+  html body .era-header > .era-blurb { grid-column: 1 / -1; }
+
+  /* Deep Dives cards: name, kind and count on whole lines */
+  html body .dd-card-meta { flex-wrap: wrap; gap: .3rem .6rem; }
+  html body .dd-card-meta > * { white-space: nowrap; }
+
+  /* Side margins that had shrunk below 16px, or gone */
+  html body main > section.wrap { padding-left: 1rem; padding-right: 1rem; }
+  html body #peerReviewExamples { padding-left: 1rem; padding-right: 1rem; }
+
+  /* Nested boxes in the handouts, courses and tools */
+  html body .exercise-box, html body .statistical-note, html body .question-box, html body .analysis-framework,
+  html body .measurement-note, html body .problem-description, html body .mistake-item { padding: .9rem; }
+  html body .capstone-phase { gap: .75rem; padding: 1rem .9rem; }
+  html body .callout { padding-left: .9rem; padding-right: .9rem; }
+  html body .resources-section { padding: 2rem 1rem; }
+  html body .principles { grid-template-columns: 1fr; gap: .6rem; }
 }

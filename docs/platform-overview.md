@@ -174,7 +174,7 @@ Each case study is tagged by:
 
 ---
 
-## DevDiscourses (687 papers, books and reports)
+## DevDiscourses (760+ papers, books and reports)
 
 DevDiscourses is a curated reading list of over **500 academic papers, books, and reports** that matter for development practice. This isn't a random database: every entry has been selected because it's genuinely useful for practitioners, not just academics.
 
