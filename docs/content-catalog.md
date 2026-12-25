@@ -377,7 +377,7 @@ Curated, fully web-cited reading lists on the debates that shape development pra
 
 ---
 
-## Research to Action (7 series, 70 posters)
+## Research to Action (9 series, 90 posters)
 
 Shareable poster series that turn research and evaluation concepts into visual explainers: 10 posters per series. Browse the album at [/research-to-action/](/research-to-action/).
 
@@ -498,7 +498,7 @@ Eleven browser tools for research and evaluation work. Five builders are free to
 
 | Resource | Description | Access |
 |----------|-------------|--------|
-| **ImpactLex** | 494 development terms dictionary (PWA, hosted on ImpactMojo) | Free: [Browse](/impactlex/) |
+| **ImpactLex** | 567 development terms dictionary (PWA, hosted on ImpactMojo) | Free: [Browse](/impactlex/) |
 | **FieldCases** | 208 curated development cases from 117 countries | Free |
 | **NudgeKit** | 203 behaviour change techniques (BCTs) with South Asian context | Free: [Browse](/bct-repository) |
 | **Dataverse** | 373 data tools, APIs, and datasets | Free: [Browse](/dataverse.html) |
@@ -527,14 +527,14 @@ Eleven browser tools for research and evaluation work. Five builders are free to
 | Timelines | 6 (113 nodes, 44 eras) |
 | Practice packs | 18 |
 | Live Case Challenges | 15 |
-| Research to Action | 7 series, 70 posters |
+| Research to Action | 9 series, 90 posters |
 | Blog posts | 42 |
 | Pro Studio tools | 13 |
 | Handout pages | 90 |
 | Dataverse entries | 335 |
 | FieldCases | 208 (117 countries) |
 | DevDiscourses entries | 500+ |
-| ImpactLex terms | 494 |
+| ImpactLex terms | 567 |
 | NudgeKit BCTs | 203 |
 | NotebookLM study companions | 23 |
 | Languages supported | 6 (English, Hindi, Tamil, Bengali, Telugu, Marathi) |

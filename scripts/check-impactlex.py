@@ -81,7 +81,9 @@ def main():
     # `provenanceOf()` reads `aiProvider` for truthiness, so a typo in it does
     # not error anywhere: the entry simply changes its account of how it was
     # written. Pin the vocabulary.
-    KNOWN_PROVIDERS = {"groq", "gemini"}
+    # "model" names no provider: a language model drafted the entry and no
+    # person has edited it, and app.js tells the reader exactly that.
+    KNOWN_PROVIDERS = {"groq", "gemini", "model"}
     bad = sorted({t["aiProvider"] for t in terms
                   if t.get("aiProvider") and t["aiProvider"] not in KNOWN_PROVIDERS})
     check("`aiProvider`, where set, is a provider we know",
@@ -120,7 +122,7 @@ def main():
         with open(os.path.join(ROOT, "impactlex", "data", "reviewed.json"), encoding="utf-8") as f:
             reviewed = json.load(f)["terms"]
         live = [t for t in terms if t.get("status") != "rejected"]
-        new = [t for t in live if str(t.get("createdAt", "")).startswith("2026-07")]
+        new = [t for t in live if str(t.get("createdAt", "")) >= "2026-07"]
         want = {"new": len(new), "now": len(live), "before": len(live) - len(new),
                 "checked": sum(1 for t in live if reviewed.get(t["id"], {}).get("sources"))}
         said = {k: int(v) for k, v in re.findall(r'data-year="(\w+)">(\d+)<', index)}
@@ -129,7 +131,7 @@ def main():
         box = index[index.index('id="year-box"'):]
         box = box[:box.index("</section>")]
         linked = re.findall(r"term\.html\?id=([\w-]+)", box)
-        check("every term the year box names was added in July", bool(linked) and set(linked) <= ids,
+        check("every term the year box names was added since July", bool(linked) and set(linked) <= ids,
               ", ".join(linked))
 
     # Rejected entries must stay invisible. That was true before and is the one

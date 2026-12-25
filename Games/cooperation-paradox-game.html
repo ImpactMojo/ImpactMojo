@@ -21,510 +21,46 @@
 <meta name="twitter:description" content="Play a climate summit game where nations invest or free-ride, and learn why the Nash equilibrium diverges from the Pareto-efficient cooperative outcome.">
 <meta name="twitter:image" content="https://www.impactmojo.in/assets/og/games-cooperation-paradox-game-7a8b4a3f.jpg">
 <!-- share:end -->
-<!-- ImpactMojo Fonts: Amaranth (h1, h2) + Inter (body and smaller headings) + JetBrains Mono (code); set in js/game-shell.js -->
 <link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="/css/site-chrome.css">
+<link rel="stylesheet" href="/css/game-stage.css">
+<link rel="stylesheet" href="/css/game-art.css">
 <style>
-/* ── Reset & Base ─────────────────────────────────────────────── */
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --bg:#0F172A;--bg2:#1E293B;--bg3:#334155;
-  --text:#E2E8F0;--text2:#94A3B8;--text3:#64748B;
-  --purple:#8B5CF6;--purple-dim:#6D28D9;--purple-glow:rgba(139,92,246,.35);
-  --orange:#F97316;--orange-dim:#C2410C;--orange-glow:rgba(249,115,22,.35);
-  --green:#10B981;--red:#EF4444;--cyan:#06B6D4;--yellow:#FACC15;
-  --radius:12px;--transition:.3s ease;
-}
-html{font-size:16px}
-body{
-  font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
-  background:var(--bg);color:var(--text);
-  min-height:100vh;overflow-x:hidden;
-  line-height:1.6;
-}
-button{cursor:pointer;font-family:inherit;border:none;outline:none}
-a{color:var(--purple);text-decoration:none}
-
-/* ── Layout Shell ─────────────────────────────────────────────── */
-.app{max-width:820px;margin:0 auto;padding:16px}
-.screen{display:none;animation:fadeIn .5s ease}
-.screen.active{display:block}
-@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-
-/* ── Welcome Screen ───────────────────────────────────────────── */
-.welcome-header{text-align:center;padding:32px 0 16px}
-.welcome-header h1{
-  font-size:2.2rem;font-weight:800;
-  background:linear-gradient(135deg,var(--purple),var(--orange));
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
-  background-clip:text;
-}
-.welcome-header .subtitle{color:var(--text2);font-size:1.05rem;margin-top:6px}
-.card{background:var(--bg2);border-radius:var(--radius);padding:20px 24px;margin-bottom:16px;border:1px solid var(--bg3)}
-.card h2{font-size:1.15rem;margin-bottom:10px;color:var(--text)}
-.card p,.card li{color:var(--text2);font-size:.95rem}
-.card ul{padding-left:20px}
-.card li{margin-bottom:4px}
-.highlight-purple{color:var(--purple);font-weight:600}
-.highlight-orange{color:var(--im-ink-warn, #92400E);font-weight:600}
-.highlight-green{color:var(--im-ink-good, #047857);font-weight:600}
-
-.agent-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
-.agent-card{background:var(--bg);border-radius:10px;padding:16px;border:1px solid var(--bg3)}
-.agent-card .agent-avatar{
-  width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;
-  font-size:1.4rem;font-weight:700;margin-bottom:8px;
-}
-.agent-card.nash .agent-avatar{background:var(--orange-glow);color:var(--im-ink-warn, #92400E)}
-.agent-card.pareto .agent-avatar{background:var(--purple-glow);color:var(--purple)}
-.agent-card .agent-name{font-weight:700;font-size:1rem}
-.agent-card .agent-role{font-size:.82rem;color:var(--text3)}
-.agent-card .agent-desc{font-size:.85rem;color:var(--text2);margin-top:6px}
-
-.btn-start{
-  display:block;width:100%;padding:16px;margin-top:20px;
-  font-size:1.15rem;font-weight:700;color:#fff;border-radius:var(--radius);
-  background:linear-gradient(135deg,var(--purple),var(--purple-dim));
-  box-shadow:0 0 30px var(--purple-glow);
-  transition:var(--transition);
-}
-.btn-start:hover{transform:translateY(-2px);box-shadow:0 0 40px var(--purple-glow)}
-
-/* ── Payoff Matrix (shared) ───────────────────────────────────── */
-.payoff-table-wrap{overflow-x:auto;margin:12px 0}
-.payoff-table{
-  width:100%;border-collapse:collapse;font-size:.82rem;text-align:center;
-}
-.payoff-table th,.payoff-table td{padding:8px 6px;border:1px solid var(--bg3)}
-.payoff-table th{background:var(--bg);color:var(--text2);font-weight:600}
-.payoff-table td{background:var(--bg);color:var(--text);transition:background .4s,color .4s,transform .3s}
-.payoff-table td.active-cell{
-  background:var(--purple);color:#fff;font-weight:700;
-  transform:scale(1.05);box-shadow:0 0 16px var(--purple-glow);
-  border-radius:4px;
-}
-.payoff-table .nash-label{color:var(--im-ink-warn, #92400E);font-weight:700;font-size:.7rem;display:block}
-.payoff-table .pareto-label{color:var(--im-ink-good, #047857);font-weight:700;font-size:.7rem;display:block}
-
-/* ── Game Screen ──────────────────────────────────────────────── */
-.top-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px}
-.round-badge{
-  background:var(--bg2);border:1px solid var(--bg3);border-radius:20px;
-  padding:6px 16px;font-weight:700;font-size:.95rem;
-}
-.scores-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
-.score-card{
-  background:var(--bg2);border-radius:10px;padding:12px;text-align:center;
-  border:1px solid var(--bg3);position:relative;
-}
-.score-card .sc-name{font-size:.82rem;color:var(--text2);font-weight:600}
-.score-card .sc-score{font-size:1.5rem;font-weight:800;margin-top:2px}
-.score-card.player .sc-score{color:var(--cyan)}
-.score-card.nash-agent .sc-score{color:var(--im-ink-warn, #92400E)}
-.score-card.pareto-agent .sc-score{color:var(--purple)}
-
-.choice-section{text-align:center;margin:20px 0}
-.choice-section .prompt{font-size:1.05rem;color:var(--text2);margin-bottom:14px}
-.choice-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-.btn-choice{
-  flex:1;max-width:240px;min-width:140px;padding:22px 16px;
-  border-radius:var(--radius);font-size:1.2rem;font-weight:800;
-  color:#fff;transition:var(--transition);position:relative;overflow:hidden;
-}
-.btn-choice::after{
-  content:'';position:absolute;inset:0;opacity:0;
-  transition:opacity .3s;border-radius:var(--radius);
-}
-.btn-high{
-  background:linear-gradient(135deg,var(--purple),var(--purple-dim));
-  box-shadow:0 0 24px var(--purple-glow);
-}
-.btn-high:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 0 40px var(--purple-glow)}
-.btn-high .btn-sub{font-size:.75rem;font-weight:400;opacity:.8;display:block;margin-top:4px}
-.btn-low{
-  background:linear-gradient(135deg,var(--orange),var(--orange-dim));
-  box-shadow:0 0 24px var(--orange-glow);
-}
-.btn-low:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 0 40px var(--orange-glow)}
-.btn-low .btn-sub{font-size:.75rem;font-weight:400;opacity:.8;display:block;margin-top:4px}
-.btn-choice:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
-
-/* ── Reveal Animation ─────────────────────────────────────────── */
-.reveal-area{margin:16px 0;min-height:80px}
-.reveal-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.reveal-card{
-  background:var(--bg2);border-radius:10px;padding:14px;text-align:center;
-  border:2px solid var(--bg3);transition:var(--transition);
-  opacity:0;transform:rotateY(90deg);
-}
-.reveal-card.shown{opacity:1;transform:rotateY(0)}
-.reveal-card .rv-name{font-size:.82rem;color:var(--text2);font-weight:600}
-.reveal-card .rv-choice{font-size:1.1rem;font-weight:800;margin:4px 0}
-.reveal-card .rv-payoff{font-size:.9rem;color:var(--text2)}
-.reveal-card.high-choice{border-color:var(--purple);background:rgba(139,92,246,.2)}
-.reveal-card.low-choice{border-color:var(--im-ink-warn, #92400E);background:rgba(249,115,22,.2)}
-.reveal-card .rv-choice.high{color:var(--purple)}
-.reveal-card .rv-choice.low{color:var(--im-ink-warn, #92400E)}
-
-.round-insight{
-  background:var(--bg2);border-radius:10px;padding:14px;margin-top:14px;
-  border-left:4px solid var(--cyan);font-size:.9rem;color:var(--text2);
-  opacity:0;transition:opacity .5s;
-}
-.round-insight.visible{opacity:1}
-.round-insight strong{color:var(--text)}
-
-.btn-next{
-  display:block;width:100%;padding:14px;margin-top:16px;
-  font-size:1rem;font-weight:700;color:#fff;border-radius:var(--radius);
-  background:var(--bg3);transition:var(--transition);
-}
-.btn-next:hover{background:var(--purple)}
-
-/* ── Score Bar Chart ──────────────────────────────────────────── */
-.bar-chart{display:flex;align-items:flex-end;gap:10px;height:120px;margin-top:14px;padding:0 20px}
-.bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center}
-.bar{
-  width:100%;max-width:80px;border-radius:6px 6px 0 0;
-  transition:height .6s cubic-bezier(.4,0,.2,1);min-height:4px;
-}
-.bar.player-bar{background:var(--cyan)}
-.bar.nash-bar{background:var(--orange)}
-.bar.pareto-bar{background:var(--purple)}
-.bar-label{font-size:.75rem;color:var(--text3);margin-top:4px;text-align:center}
-.bar-value{font-size:.8rem;font-weight:700;margin-bottom:2px;text-align:center}
-
-/* ── History ──────────────────────────────────────────────────── */
-.history-section{margin-top:16px}
-.history-section h3{font-size:1rem;margin-bottom:8px;color:var(--text2)}
-.history-list{display:flex;flex-direction:column;gap:6px}
-.history-row{
-  display:grid;grid-template-columns:40px 1fr 1fr 1fr;gap:8px;
-  background:var(--bg2);border-radius:8px;padding:8px 12px;
-  font-size:.82rem;align-items:center;
-}
-.history-row .hr-round{font-weight:700;color:var(--text3)}
-.history-row .hr-cell{text-align:center;border-radius:4px;padding:2px 6px}
-.history-row .hr-cell.high{background:rgba(139,92,246,.22);color:#7C4FDE}
-.history-row .hr-cell.low{background:rgba(249,115,22,.22);color:#E06B14}
-.history-header{background:transparent!important;font-weight:700;color:var(--text3)}
-.history-header .hr-cell{background:transparent!important;color:var(--text3)!important}
-
-/* ── Cooperation Gap Meter ────────────────────────────────────── */
-.gap-meter{margin-top:14px}
-.gap-meter .gap-label{display:flex;justify-content:space-between;font-size:.82rem;color:var(--text3);margin-bottom:4px}
-.gap-bar-bg{background:var(--bg);border-radius:6px;height:14px;overflow:hidden;position:relative}
-.gap-bar-fill{
-  height:100%;border-radius:6px;
-  background:linear-gradient(90deg,var(--red),var(--yellow),var(--green));
-  transition:width .6s ease;
-}
-
-/* ── End Screen ───────────────────────────────────────────────── */
-.end-header{text-align:center;padding:24px 0 12px}
-.end-header h1{font-size:1.8rem;font-weight:800;color:var(--text)}
-.end-header .end-sub{color:var(--text2);margin-top:4px}
-.final-scores{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
-.final-card{
-  background:var(--bg2);border-radius:var(--radius);padding:18px;text-align:center;
-  border:2px solid var(--bg3);
-}
-.final-card.winner{border-color:var(--yellow);box-shadow:0 0 20px rgba(250,204,21,.2)}
-.final-card .fc-name{font-size:.9rem;color:var(--text2);font-weight:600}
-.final-card .fc-score{font-size:2rem;font-weight:800;margin:4px 0}
-.final-card .fc-pareto{font-size:.78rem;color:var(--text3)}
-
-.insight-box{
-  background:var(--bg2);border-radius:var(--radius);padding:18px 22px;margin-bottom:14px;
-  border-left:4px solid var(--purple);
-}
-.insight-box h3{font-size:1rem;margin-bottom:6px}
-.insight-box p{font-size:.9rem;color:var(--text2);margin-bottom:6px}
-
-.btn-restart{
-  display:block;width:100%;padding:14px;margin-top:12px;
-  font-size:1rem;font-weight:700;color:#fff;border-radius:var(--radius);
-  background:linear-gradient(135deg,var(--purple),var(--orange));
-  transition:var(--transition);
-}
-.btn-restart:hover{transform:translateY(-2px)}
-
-/* ── Story Intro Screen ──────────────────────────────────────── */
-.story-intro-header{text-align:center;padding:24px 0 8px}
-.story-intro-header h1{
-  font-size:2rem;font-weight:800;
-  background:linear-gradient(135deg,var(--purple),var(--orange));
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
-  background-clip:text;
-}
-.story-art-wrap{
-  display:flex;justify-content:center;padding:16px 0;
-}
-.story-art-wrap svg{
-  width:100%;max-width:800px;min-height:300px;
-  filter:drop-shadow(0 0 24px rgba(139,92,246,.18));
-}
-.story-narrative{
-  background:var(--bg2);border-radius:var(--radius);padding:22px 26px;
-  margin:12px 0 18px;border:1px solid var(--bg3);
-  font-size:1.08rem;line-height:1.75;color:var(--text2);
-  text-align:center;
-}
-.story-narrative strong{color:var(--text)}
-.btn-story{
-  display:block;width:100%;padding:16px;margin-top:8px;
-  font-size:1.15rem;font-weight:700;color:#fff;border-radius:var(--radius);
-  background:linear-gradient(135deg,var(--purple),var(--orange));
-  box-shadow:0 0 30px var(--purple-glow);
-  transition:var(--transition);
-}
-.btn-story:hover{transform:translateY(-2px);box-shadow:0 0 40px var(--purple-glow)}
-
-/* ── End Screen Story Art ────────────────────────────────────── */
-.end-story-art{
-  display:flex;justify-content:center;padding:12px 0 4px;
-}
-.end-story-art svg{
-  width:100%;max-width:800px;min-height:260px;
-  filter:drop-shadow(0 0 20px rgba(139,92,246,.15));
-}
-
-/* ── Responsive ───────────────────────────────────────────────── */
-@media(max-width:600px){
-  .app{padding:10px}
-  .welcome-header h1{font-size:1.6rem}
-  .agent-cards{grid-template-columns:1fr}
-  .scores-row{grid-template-columns:1fr 1fr 1fr;gap:6px}
-  .score-card .sc-score{font-size:1.2rem}
-  .reveal-row{grid-template-columns:1fr 1fr 1fr;gap:6px}
-  .btn-choice{padding:16px 10px;font-size:1rem}
-  .history-row{grid-template-columns:32px 1fr 1fr 1fr;gap:4px;font-size:.75rem}
-  .final-scores{grid-template-columns:1fr 1fr 1fr;gap:8px}
-  .final-card .fc-score{font-size:1.5rem}
-  .bar-chart{height:90px}
-}
-/* ── Light mode overrides ── */
-body.light-mode {--bg:#FFFBF5;--bg2:#FFFFFF;--bg3:#E7DDD0;--text:#1E293B;--text2:#3D2E1C;--purple:rgb(139,90,43);--orange:rgb(185,100,20);--purple-glow:rgba(139,90,43,.2)}
-body.light-mode .app{background:#FFFBF5}
-body.light-mode .score-card{background:#FFFFFF;border-color:#E7DDD0}
-body.light-mode .score-card .sc-label{color:#78350F}
-body.light-mode .agent-card{background:#FFFFFF;border-color:#E7DDD0}
-body.light-mode .agent-card .ac-name{color:#1E293B}
-body.light-mode .agent-card .ac-role{color:#78350F}
-body.light-mode .btn-choice{background:#FFFFFF;border-color:#E7DDD0;color:#1E293B}
-body.light-mode .btn-choice:hover{border-color:#B45309;background:#FFF8F0}
-body.light-mode .reveal-card{background:#FFFFFF;border-color:#E7DDD0}
-body.light-mode .history-row{border-bottom-color:#E7DDD0;color:#3D2E1C}
-body.light-mode .final-card{background:#FFFFFF;border-color:#E7DDD0}
-body.light-mode .story-narrative{background:#FFFFFF;border-color:#E7DDD0;color:#3D2E1C}
-
-/* This page declares one palette and no dark block: in dark mode the site
-   chrome paints the body #0F172A while these tokens stay. The inks above are
-   right on the light surface and about 3:1 on the dark one, so the dark theme
-   takes the brighter pair. */
-@media (prefers-color-scheme: dark){:root{--green:#6EE7B7;--im-accent:#38BDF8;--im-secondary-accent:#A5B4FC;--im-success:#6EE7B7;--red:#FCA5A5;}}
-[data-theme="dark"],body.dark-mode,html.dark{--green:#6EE7B7;--im-accent:#38BDF8;--im-secondary-accent:#A5B4FC;--im-success:#6EE7B7;--red:#FCA5A5;}
-
-/* Ink, not fill: the saturated token stays for backgrounds. */
-:root{--im-ink-good:#047857;--im-ink-warn:#92400E;}
-@media (prefers-color-scheme: dark){:root{--im-ink-good:#6EE7B7;--im-ink-warn:#FCD34D;}}
-[data-theme="dark"],body.dark-mode,html.dark{--im-ink-good:#6EE7B7;--im-ink-warn:#FCD34D;}
-.im-series-note{max-width:720px;margin:0 auto 24px;padding:10px 14px;border:1px solid currentColor;border-left-width:4px;border-radius:0 8px 8px 0;font-size:.9rem;line-height:1.55;color:inherit;text-align:left}
-.im-series-note a{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:2px}
-</style>
-<style>
-/* ===== ImpactMojo Design System ===== */
-:root {
-    --im-primary-bg: #0F172A;
-    --im-secondary-bg: #1E293B;
-    --im-accent: #0369A1;
-    --im-accent-hover: #0284C7;
-    --im-secondary-accent: #4F46E5;
-    --im-success: #047857;
-    --im-text-primary: #F1F5F9;
-    --im-text-secondary: #CBD5E1;
-    --im-text-muted: #94A3B8;
-    --im-card-bg: #1E293B;
-    --im-hover-bg: #334155;
-    --im-border: #334155;
-    --im-nav-bg: rgba(15, 23, 42, 0.95);
-    --im-gradient: linear-gradient(135deg, #0EA5E9 0%, #6366F1 100%);
-}
-[data-theme="light"] {
-    --im-primary-bg: #F8FAFC;
-    --im-secondary-bg: #FFFFFF;
-    --im-accent: #0284C7;
-    --im-accent-hover: #0369A1;
-    --im-text-primary: #0F172A;
-    --im-text-secondary: #475569;
-    --im-text-muted: #94A3B8;
-    --im-card-bg: #FFFFFF;
-    --im-hover-bg: #F1F5F9;
-    --im-border: #E2E8F0;
-    --im-nav-bg: rgba(248, 250, 252, 0.95);
-}
-
-/* ImpactMojo Top Bar */
-.im-topbar {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 9999;
-    background: var(--im-nav-bg, rgba(15, 23, 42, 0.95));
-    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-    border-bottom: 1px solid var(--im-border, #334155);
-    padding: 0.5rem 1rem;
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 0.75rem; flex-wrap: wrap;
-    font-family: 'Inter', sans-serif;
-}
-.im-topbar a { text-decoration: none; }
-.im-topbar-left {
-    display: flex; align-items: center; gap: 0.75rem;
-}
-.im-topbar-home {
-    display: flex; align-items: center; gap: 0.5rem;
-    color: var(--im-text-primary, #F1F5F9);
-    font-weight: 700; font-size: 1rem;
-    background: var(--im-gradient);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    background-clip: text;
-}
-.im-topbar-home svg { width: 24px; height: 24px; flex-shrink: 0; }
-.im-topbar-right {
-    display: flex; align-items: center; gap: 0.5rem;
-}
-.im-premium-btn {
-    background: var(--im-gradient);
-    color: #fff !important;
-    padding: 0.35rem 0.85rem;
-    border-radius: 6px;
-    font-size: 0.8rem;
-    font-weight: 600;
-    display: flex; align-items: center; gap: 0.35rem;
-    transition: opacity 0.2s;
-    -webkit-text-fill-color: #fff;
-}
-.im-browse-btn { display: inline-flex; align-items: center; gap: 0.4rem; font-family: 'Inter', sans-serif; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; color: var(--im-text, #1C1917); background: var(--im-surface, #FFFFFF); border: 1.5px solid var(--im-border, #E2E8F0); padding: 0.5rem 1rem; border-radius: 0.5rem; text-decoration: none; transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease; }
-.im-browse-btn:hover { background: #027AB8; color: #FFFFFF; border-color: var(--im-accent, #0EA5E9); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(14, 165, 233, 0.25); }
-.im-browse-btn svg { width: 14px; height: 14px; }
-@media (prefers-color-scheme: dark) { .im-browse-btn { color: rgba(255,255,255,0.9); background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.18); } .im-browse-btn:hover { background: #027AB8; border-color: var(--im-accent, #0EA5E9); color: #FFFFFF; } }
-.im-premium-btn:hover { opacity: 0.9; }
-.im-premium-btn svg { width: 14px; height: 14px; }
-
-/* Theme Selector - 3 mode */
-.im-theme-selector {
-    display: flex; gap: 2px;
-    background: var(--im-card-bg, #1E293B);
-    border: 1px solid var(--im-border, #334155);
-    border-radius: 8px; padding: 2px;
-}
-.im-theme-btn {
-    background: transparent; border: none;
-    color: var(--im-text-secondary, #94A3B8);
-    padding: 6px; border-radius: 5px; cursor: pointer;
-    transition: all 0.2s; display: flex; align-items: center;
-    justify-content: center; width: 30px; height: 30px;
-}
-.im-theme-btn:hover {
-    background: var(--im-hover-bg, #334155);
-    color: var(--im-text-primary, #F1F5F9);
-}
-.im-theme-btn.active {
-    background: #027AB8;
-    color: #fff;
-}
-.im-theme-btn svg { width: 16px; height: 16px; }
-
-/* Paper Plane */
-.im-paper-plane {
-    position: fixed; top: 15%; right: 8%;
-    width: 120px; height: 120px;
-    opacity: 0.15; z-index: 0;
-    pointer-events: none;
-    animation: im-fly 25s ease-in-out infinite;
-}
-[data-theme="light"] .im-paper-plane { opacity: 0.2; }
-@keyframes im-fly {
-    0%, 100% { transform: translate(0, 0) rotate(0deg); }
-    20% { transform: translate(60px, -40px) rotate(12deg); }
-    40% { transform: translate(120px, 30px) rotate(-8deg); }
-    60% { transform: translate(40px, 60px) rotate(15deg); }
-    80% { transform: translate(-30px, 20px) rotate(-5deg); }
-}
-
-/* ImpactMojo Footer */
-.im-footer {
-    background: var(--im-secondary-bg, #1E293B);
-    border-top: 1px solid var(--im-border, #334155);
-    padding: 2rem 1rem; margin-top: auto;
-    font-family: 'Inter', sans-serif;
-    color: var(--im-text-secondary, #94A3B8);
-}
-.im-footer-content {
-    max-width: 1100px; margin: 0 auto;
-}
-.im-footer-made {
-    text-align: center; margin-bottom: 1.5rem;
-    font-size: 0.9rem; color: var(--im-text-muted, #64748B);
-}
-.im-footer-made a { color: var(--im-accent, #0EA5E9); }
-.im-footer-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 1.5rem; margin-bottom: 1.5rem;
-}
-.im-footer-section h4 {
-    font-family: 'Inter', sans-serif;
-    color: var(--im-text-primary, #F1F5F9);
-    font-size: 0.9rem; margin-bottom: 0.75rem;
-    font-weight: 600;
-}
-.im-footer-section ul { list-style: none; padding: 0; margin: 0; }
-.im-footer-section li { margin-bottom: 0.4rem; }
-.im-footer-section a {
-    color: var(--im-text-secondary, #94A3B8);
-    text-decoration: none; font-size: 0.85rem;
-    transition: color 0.2s;
-}
-.im-footer-section a:hover { color: var(--im-accent, #0EA5E9); }
-.im-footer-bottom {
-    text-align: center; padding-top: 1rem;
-    border-top: 1px solid var(--im-border, #334155);
-    font-size: 0.8rem; color: var(--im-text-muted, #64748B);
-}
-.im-footer-bottom p { margin: 0.25rem 0; }
-.im-footer-bottom a { color: var(--im-accent, #0EA5E9); text-decoration: none; }
-
-/* Mobile Responsive */
-@media (max-width: 768px) {
-    .im-topbar { padding: 0.4rem 0.75rem; gap: 0.5rem; }
-    .im-topbar-home { font-size: 0.85rem; }
-    .im-topbar-home svg { width: 20px; height: 20px; }
-    .im-premium-btn { padding: 0.3rem 0.6rem; font-size: 0.75rem; }
-    .im-theme-btn { width: 26px; height: 26px; padding: 4px; }
-    .im-theme-btn svg { width: 14px; height: 14px; }
-    .im-paper-plane { width: 80px; height: 80px; top: 10%; right: 5%; }
-    .im-footer-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
-}
-@media (max-width: 480px) {
-    .im-footer-grid { grid-template-columns: 1fr; }
-    .im-topbar-home span { display: none; }
-}
-
-/* ImpactMojo Global Font Overrides */
-body { font-family: 'Inter', sans-serif !important; }
-h1, h2, h3, h4, h5, h6 { font-family: 'Inter', sans-serif !important; }
-code, pre, .monospace, kbd, samp { font-family: 'JetBrains Mono', monospace !important; }
-/* Phone: the bar carries six controls and ran 100px past the screen, cutting off Premium and the theme buttons. Browse is hidden (the logo goes home), Premium becomes an icon, and the system-theme button goes (light and dark stay), so the bar stays on one row. */
-@media (max-width: 640px) {
-    .im-topbar { flex-wrap: nowrap; }
-    .im-topbar-right { flex: 1 1 0; min-width: 0; flex-wrap: nowrap; justify-content: flex-end; gap: 0.3rem; }
-    .im-browse-btn { display: none !important; }
-    .im-premium-btn { font-size: 0 !important; gap: 0 !important; padding: 0.45rem !important; min-width: 36px; min-height: 36px; justify-content: center; }
-    .im-premium-btn svg { width: 18px; height: 18px; }
-    .im-theme-btn[data-imtheme="system"] { display: none; }
-    .im-theme-btn { width: 34px; height: 34px; }
-    .im-topbar-home, .im-topbar-right .auth-logged-out, .im-topbar-right .auth-logged-in { display: inline-flex; align-items: center; min-height: 36px; }
-    .tab-btn { min-height: 40px; }
-}
+.app{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+#story-intro-screen.active,#welcome-screen.active,#end-screen.active{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+.btn-story,.btn-start,.btn-restart{justify-self:start}
+.subtitle,.end-sub{margin-top:6px;font-size:1.1rem;color:var(--ink2)}
+.card h2+*{margin-top:8px!important}.card p+p{margin-top:10px}
+.highlight-purple,.rv-choice.high,.hr-cell.high{color:var(--i-violet);font-weight:700}.highlight-orange,.rv-choice.low,.hr-cell.low{color:var(--i-amber);font-weight:700}.highlight-green{color:var(--i-green);font-weight:700}
+.payoff-table-wrap{margin-top:10px}.pareto-label,.nash-label{margin-left:4px;font-size:.78rem;font-weight:700;white-space:nowrap}.pareto-label{color:var(--i-green)}.nash-label{color:var(--i-amber)}
+.payoff-table td.active-cell{background:var(--t-violet);font-weight:700;color:var(--ink)}.payoff-table td{padding-left:8px}.payoff-table th{padding-left:8px}
+.scores-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:12px 0 0}
+.sc-name,.rv-name,.fc-name{font-size:.88rem;font-weight:600;color:var(--ink2)}.sc-score,.fc-score{font:700 2rem/1.05 Amaranth,Inter,sans-serif;font-variant-numeric:tabular-nums}
+.round-badge{font-weight:700;font-size:1.1rem}
+.choice-section{margin-top:16px;padding:18px 20px 20px;border-radius:14px;background:var(--t-blue)}
+.prompt{font:700 1.45rem/1.15 Amaranth,Inter,sans-serif}
+.choice-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.gs-side .btn-choice{min-height:86px;padding:12px 14px;border:0;border-radius:12px;color:#fff;font:700 1.55rem/1.1 Amaranth,Inter,sans-serif;transition:transform .12s ease-out}
+.btn-high{background:var(--c-violet)}.btn-low{background:var(--c-amber)}.btn-choice:active{transform:scale(.98)}.btn-choice:disabled{opacity:.6;cursor:default}
+.btn-sub{display:block;margin-top:4px;font:500 .95rem/1.3 Inter,sans-serif}
+.reveal-area{margin-top:16px}.reveal-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.reveal-card{min-height:92px;padding:12px 14px;border-radius:12px;background:var(--t-slate);opacity:.55;transition:opacity .25s ease-out}.reveal-card.shown{opacity:1}
+.reveal-card.high-choice{background:var(--t-violet)}.reveal-card.low-choice{background:var(--t-amber)}
+.rv-choice{font:700 1.4rem/1.2 Amaranth,Inter,sans-serif}.rv-payoff{font-size:.92rem;font-weight:600}
+.round-insight{min-height:3.2em;margin-top:12px;font-size:1.02rem;visibility:hidden}.round-insight.visible{visibility:visible}
+#btn-next{width:100%;margin-top:12px}
+#game-screen .card{margin-top:22px}.card-h{font-weight:700}.card-h span+span{float:right;font-weight:500;font-size:.88rem;color:var(--ink3)}
+.bar-chart{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:end;margin-top:6px;min-height:166px;border-bottom:0}
+.bar-wrap{display:grid;justify-items:center;gap:4px}.bar{width:100%;border-radius:6px 6px 0 0;transition:height .6s cubic-bezier(.23,1,.32,1)}.player-bar{background:var(--s-blue)}.nash-bar{background:var(--s-amber)}.pareto-bar{background:var(--s-violet)}
+.bar-value{font-weight:700;font-variant-numeric:tabular-nums}.bar-label{font-size:.88rem;color:var(--ink2)}
+.gap-label{display:flex;justify-content:space-between;gap:12px;margin:14px 0 6px;font-size:.92rem;color:var(--ink2)}
+.gap-bar-bg{height:12px;border-radius:6px;background:var(--track);overflow:hidden}.gap-bar-fill{height:100%;border-radius:6px;background:var(--s-green);transition:width .7s cubic-bezier(.23,1,.32,1)}
+.history-section{margin-top:22px}.history-list{margin-top:6px;border-top:1px solid var(--hair)}
+.history-row{display:grid;grid-template-columns:2.4rem 1fr 1fr 1fr;gap:8px;padding:8px 0;border-bottom:1px solid var(--hair);font-size:.92rem;font-variant-numeric:tabular-nums}.history-header{color:var(--ink3);font-weight:600}
+.final-scores{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:14px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--hair)}
+.fc-pareto{font-size:.84rem;line-height:1.35;color:var(--ink3)}
+.insight-box{padding:18px 20px;border-radius:14px;background:var(--t-slate)}.insight-box+.insight-box{margin-top:14px;background:var(--t-violet)}.insight-box p{margin-top:8px!important}
+@media (max-width:480px){.scores-row,.final-scores{gap:10px}}
 </style>
 <!-- Google Analytics -->
 <script async src="/js/ga-load.js"></script>
@@ -533,11 +69,6 @@ code, pre, .monospace, kbd, samp { font-family: 'JetBrains Mono', monospace !imp
 
 <meta name="robots" content="index, follow">
 
-<style>
-/* Body clears fixed im-topbar (added by site-wide audit fix) */
-body { padding-top: 56px; }
-@media (max-width: 768px) { body { padding-top: 52px; } }
-</style>
 <link rel="icon" type="image/png" href="/assets/images/favicon.png">
 <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
 <script type="application/ld+json">
@@ -555,46 +86,17 @@ body { padding-top: 56px; }
   }
 }
 </script>
-<style>
-.back-link{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;color:inherit;text-decoration:none;margin-bottom:12px;transition:opacity .2s}
-.back-link:hover{opacity:1;text-decoration:none}
-</style>
 </head>
-<body>
-<!-- ImpactMojo Top Bar -->
-<div class="im-topbar" id="imTopbar">
-    <div class="im-topbar-left">
-        <a href="../index.html" class="im-topbar-home">
-            <img src="/assets/images/ImpactMojo%20Logo.png" alt="ImpactMojo" width="24" height="24" style="border-radius:4px;">
-            <span>ImpactMojo</span>
-        </a>
-    </div>
-    <div class="im-topbar-right">
-        <a href="/catalog.html" class="im-browse-btn" title="Browse all content"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Browse</a>
-    
-        <a href="../premium.html" class="im-premium-btn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-            Membership
-        </a>
-        <div class="im-theme-selector" aria-label="Theme selection">
-            <button class="im-theme-btn" data-imtheme="system" title="System theme" aria-label="Use system theme">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-            </button>
-            <button class="im-theme-btn" data-imtheme="light" title="Light theme" aria-label="Use light theme">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-            </button>
-            <button class="im-theme-btn" data-imtheme="dark" title="Dark theme" aria-label="Use dark theme">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-            </button>
-        </div>
-    </div>
-</div>
-
+<body class="gs tabs">
+<a href="#main-content" class="skip-link">Skip to the game</a>
+<main class="gs-main" id="main-content">
+<div class="gs-view"><div class="gs-scene" data-scene="cooperation"></div></div>
+<div class="gs-side" tabindex="-1">
+<p class="gs-bar gs-new" data-keep><a href="/Games/">All simulations</a><b>The Cooperation Paradox</b></p>
 <div class="app">
 
 <!-- ═══════════════════ STORY INTRO SCREEN ═══════════════════ -->
 <div id="story-intro-screen" class="screen active">
-  <a href="/game-library.html" class="back-link">← Back to Games</a>
   <div class="story-intro-header">
     <h1>The Cooperation Paradox</h1>
   </div>
@@ -602,367 +104,9 @@ body { padding-top: 56px; }
   <aside class="im-series-note" aria-label="The social dilemma series">This game is one of four on the same problem: everyone gains if all cooperate, but each player gains more by free-riding. Play them in this order: <a href="/Games/prisoners-dilemma-game.html">Prisoners&rsquo; Dilemma</a> (two players, repeated), <a href="/Games/public-good-game.html">Public Good Game</a> (five players and a shared pot), <strong>Cooperation Paradox</strong> (three countries and a climate deal, this game) and <a href="/Games/commons-crisis-game.html">Commons Crisis</a> (a shared resource that can run out).</aside>
 
 
-  <div class="story-art-wrap">
-    <svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg" fill="none">
-      <!-- Dark earth background for Warli art visibility -->
-      <rect width="800" height="400" fill="#2D1B0E" rx="4"/>
-      <!-- Warli border pattern — top -->
-      <g stroke="#F8FAFC" stroke-width="1.5" opacity=".55">
-        <line x1="0" y1="8" x2="800" y2="8"/>
-        <line x1="0" y1="16" x2="800" y2="16"/>
-        <!-- repeating triangles top border -->
-        <polygon points="10,16 20,4 30,16"/><polygon points="30,16 40,4 50,16"/>
-        <polygon points="50,16 60,4 70,16"/><polygon points="70,16 80,4 90,16"/>
-        <polygon points="90,16 100,4 110,16"/><polygon points="110,16 120,4 130,16"/>
-        <polygon points="130,16 140,4 150,16"/><polygon points="150,16 160,4 170,16"/>
-        <polygon points="170,16 180,4 190,16"/><polygon points="190,16 200,4 210,16"/>
-        <polygon points="210,16 220,4 230,16"/><polygon points="230,16 240,4 250,16"/>
-        <polygon points="250,16 260,4 270,16"/><polygon points="270,16 280,4 290,16"/>
-        <polygon points="290,16 300,4 310,16"/><polygon points="310,16 320,4 330,16"/>
-        <polygon points="330,16 340,4 350,16"/><polygon points="350,16 360,4 370,16"/>
-        <polygon points="370,16 380,4 390,16"/><polygon points="390,16 400,4 410,16"/>
-        <polygon points="410,16 420,4 430,16"/><polygon points="430,16 440,4 450,16"/>
-        <polygon points="450,16 460,4 470,16"/><polygon points="470,16 480,4 490,16"/>
-        <polygon points="490,16 500,4 510,16"/><polygon points="510,16 520,4 530,16"/>
-        <polygon points="530,16 540,4 550,16"/><polygon points="550,16 560,4 570,16"/>
-        <polygon points="570,16 580,4 590,16"/><polygon points="590,16 600,4 610,16"/>
-        <polygon points="610,16 620,4 630,16"/><polygon points="630,16 640,4 650,16"/>
-        <polygon points="650,16 660,4 670,16"/><polygon points="670,16 680,4 690,16"/>
-        <polygon points="690,16 700,4 710,16"/><polygon points="710,16 720,4 730,16"/>
-        <polygon points="730,16 740,4 750,16"/><polygon points="750,16 760,4 770,16"/>
-        <polygon points="770,16 780,4 790,16"/>
-      </g>
-      <!-- Warli border pattern — bottom -->
-      <g stroke="#F8FAFC" stroke-width="1.5" opacity=".55">
-        <line x1="0" y1="384" x2="800" y2="384"/>
-        <line x1="0" y1="392" x2="800" y2="392"/>
-        <polygon points="10,384 20,396 30,384"/><polygon points="30,384 40,396 50,384"/>
-        <polygon points="50,384 60,396 70,384"/><polygon points="70,384 80,396 90,384"/>
-        <polygon points="90,384 100,396 110,384"/><polygon points="110,384 120,396 130,384"/>
-        <polygon points="130,384 140,396 150,384"/><polygon points="150,384 160,396 170,384"/>
-        <polygon points="170,384 180,396 190,384"/><polygon points="190,384 200,396 210,384"/>
-        <polygon points="210,384 220,396 230,384"/><polygon points="230,384 240,396 250,384"/>
-        <polygon points="250,384 260,396 270,384"/><polygon points="270,384 280,396 290,384"/>
-        <polygon points="290,384 300,396 310,384"/><polygon points="310,384 320,396 330,384"/>
-        <polygon points="330,384 340,396 350,384"/><polygon points="350,384 360,396 370,384"/>
-        <polygon points="370,384 380,396 390,384"/><polygon points="390,384 400,396 410,384"/>
-        <polygon points="410,384 420,396 430,384"/><polygon points="430,384 440,396 450,384"/>
-        <polygon points="450,384 460,396 470,384"/><polygon points="470,384 480,396 490,384"/>
-        <polygon points="490,384 500,396 510,384"/><polygon points="510,384 520,396 530,384"/>
-        <polygon points="530,384 540,396 550,384"/><polygon points="550,384 560,396 570,384"/>
-        <polygon points="570,384 580,396 590,384"/><polygon points="590,384 600,396 610,384"/>
-        <polygon points="610,384 620,396 630,384"/><polygon points="630,384 640,396 650,384"/>
-        <polygon points="650,384 660,396 670,384"/><polygon points="670,384 680,396 690,384"/>
-        <polygon points="690,384 700,396 710,384"/><polygon points="710,384 720,396 730,384"/>
-        <polygon points="730,384 740,396 750,384"/><polygon points="750,384 760,396 770,384"/>
-        <polygon points="770,384 780,396 790,384"/>
-      </g>
-      <!-- Left border -->
-      <g stroke="#F8FAFC" stroke-width="1.5" opacity=".55">
-        <line x1="8" y1="16" x2="8" y2="384"/>
-        <line x1="16" y1="16" x2="16" y2="384"/>
-        <polygon points="16,30 4,40 16,50"/><polygon points="16,50 4,60 16,70"/>
-        <polygon points="16,70 4,80 16,90"/><polygon points="16,90 4,100 16,110"/>
-        <polygon points="16,110 4,120 16,130"/><polygon points="16,130 4,140 16,150"/>
-        <polygon points="16,150 4,160 16,170"/><polygon points="16,170 4,180 16,190"/>
-        <polygon points="16,190 4,200 16,210"/><polygon points="16,210 4,220 16,230"/>
-        <polygon points="16,230 4,240 16,250"/><polygon points="16,250 4,260 16,270"/>
-        <polygon points="16,270 4,280 16,290"/><polygon points="16,290 4,300 16,310"/>
-        <polygon points="16,310 4,320 16,330"/><polygon points="16,330 4,340 16,350"/>
-        <polygon points="16,350 4,360 16,370"/>
-      </g>
-      <!-- Right border -->
-      <g stroke="#F8FAFC" stroke-width="1.5" opacity=".55">
-        <line x1="792" y1="16" x2="792" y2="384"/>
-        <line x1="784" y1="16" x2="784" y2="384"/>
-        <polygon points="784,30 796,40 784,50"/><polygon points="784,50 796,60 784,70"/>
-        <polygon points="784,70 796,80 784,90"/><polygon points="784,90 796,100 784,110"/>
-        <polygon points="784,110 796,120 784,130"/><polygon points="784,130 796,140 784,150"/>
-        <polygon points="784,150 796,160 784,170"/><polygon points="784,170 796,180 784,190"/>
-        <polygon points="784,190 796,200 784,210"/><polygon points="784,210 796,220 784,230"/>
-        <polygon points="784,230 796,240 784,250"/><polygon points="784,250 796,260 784,270"/>
-        <polygon points="784,270 796,280 784,290"/><polygon points="784,290 796,300 784,310"/>
-        <polygon points="784,310 796,320 784,330"/><polygon points="784,330 796,340 784,350"/>
-        <polygon points="784,350 796,360 784,370"/>
-      </g>
+  
 
-      <!-- ═══ SKY: Sun, clouds, rain ═══ -->
-      <!-- Sun with rays -->
-      <circle cx="400" cy="65" r="22" stroke="#F8FAFC" stroke-width="2" fill="none"/>
-      <circle cx="400" cy="65" r="16" stroke="#F8FAFC" stroke-width="1" fill="none"/>
-      <g stroke="#F8FAFC" stroke-width="1.5">
-        <line x1="400" y1="35" x2="400" y2="27"/><line x1="400" y1="95" x2="400" y2="103"/>
-        <line x1="370" y1="65" x2="362" y2="65"/><line x1="430" y1="65" x2="438" y2="65"/>
-        <line x1="379" y1="44" x2="373" y2="38"/><line x1="421" y1="44" x2="427" y2="38"/>
-        <line x1="379" y1="86" x2="373" y2="92"/><line x1="421" y1="86" x2="427" y2="92"/>
-      </g>
-
-      <!-- Cloud left -->
-      <g stroke="#F8FAFC" stroke-width="1.5" fill="none">
-        <circle cx="185" cy="58" r="14"/>
-        <circle cx="205" cy="52" r="18"/>
-        <circle cx="228" cy="58" r="14"/>
-        <line x1="171" y1="68" x2="242" y2="68"/>
-      </g>
-      <!-- Rain from left cloud -->
-      <g stroke="#F8FAFC" stroke-width="1" opacity=".6">
-        <line x1="185" y1="72" x2="181" y2="84"/><line x1="195" y1="72" x2="191" y2="84"/>
-        <line x1="205" y1="72" x2="201" y2="84"/><line x1="215" y1="72" x2="211" y2="84"/>
-        <line x1="225" y1="72" x2="221" y2="84"/>
-      </g>
-
-      <!-- Cloud right -->
-      <g stroke="#F8FAFC" stroke-width="1.5" fill="none">
-        <circle cx="580" cy="55" r="15"/>
-        <circle cx="602" cy="48" r="19"/>
-        <circle cx="626" cy="55" r="15"/>
-        <line x1="565" y1="66" x2="641" y2="66"/>
-      </g>
-      <!-- Rain from right cloud -->
-      <g stroke="#F8FAFC" stroke-width="1" opacity=".6">
-        <line x1="578" y1="70" x2="574" y2="82"/><line x1="590" y1="70" x2="586" y2="82"/>
-        <line x1="602" y1="70" x2="598" y2="82"/><line x1="614" y1="70" x2="610" y2="82"/>
-        <line x1="626" y1="70" x2="622" y2="82"/>
-      </g>
-
-      <!-- Birds (Warli style V-shapes) -->
-      <g stroke="#F8FAFC" stroke-width="1.2" fill="none" opacity=".5">
-        <polyline points="300,42 305,36 310,42"/>
-        <polyline points="320,48 325,42 330,48"/>
-        <polyline points="480,40 485,34 490,40"/>
-        <polyline points="500,50 505,44 510,50"/>
-        <polyline points="140,45 145,39 150,45"/>
-        <polyline points="660,42 665,36 670,42"/>
-      </g>
-
-      <!-- ═══ ROUND TABLE (center) ═══ -->
-      <ellipse cx="400" cy="230" rx="110" ry="35" stroke="#F8FAFC" stroke-width="2" fill="none"/>
-      <!-- Table legs -->
-      <line x1="330" y1="245" x2="320" y2="275" stroke="#F8FAFC" stroke-width="2"/>
-      <line x1="470" y1="245" x2="480" y2="275" stroke="#F8FAFC" stroke-width="2"/>
-
-      <!-- ═══ FIGURE 1 (left) — seated, watching ═══ -->
-      <!-- Head -->
-      <circle cx="250" cy="170" r="14" stroke="#F8FAFC" stroke-width="2" fill="none"/>
-      <!-- Eyes (dots) -->
-      <circle cx="246" cy="168" r="1.5" fill="#F8FAFC"/>
-      <circle cx="254" cy="168" r="1.5" fill="#F8FAFC"/>
-      <!-- Triangle body -->
-      <polygon points="250,184 225,240 275,240" stroke="#F8FAFC" stroke-width="2" fill="none"/>
-      <!-- Arms resting on table -->
-      <line x1="232" y1="210" x2="300" y2="225" stroke="#F8FAFC" stroke-width="2"/>
-      <line x1="268" y1="210" x2="310" y2="222" stroke="#F8FAFC" stroke-width="2"/>
-      <!-- Legs -->
-      <line x1="237" y1="240" x2="222" y2="280" stroke="#F8FAFC" stroke-width="2"/>
-      <line x1="263" y1="240" x2="248" y2="280" stroke="#F8FAFC" stroke-width="2"/>
-      <!-- Feet -->
-      <line x1="222" y1="280" x2="212" y2="280" stroke="#F8FAFC" stroke-width="2"/>
-      <line x1="248" y1="280" x2="238" y2="280" stroke="#F8FAFC" stroke-width="2"/>
-
-      <!-- ═══ FIGURE 2 (center-back) — arms raised, building/investing ═══ -->
-      <!-- Head -->
-      <circle cx="400" cy="125" r="16" stroke="#F8FAFC" stroke-width="2" fill="none"/>
-      <!-- Eyes -->
-      <circle cx="395" cy="123" r="1.5" fill="#F8FAFC"/>
-      <circle cx="405" cy="123" r="1.5" fill="#F8FAFC"/>
-      <!-- Triangle body -->
-      <polygon points="400,141 370,210 430,210" stroke="#F8FAFC" stroke-width="2" fill="none"/>
-      <!-- Arms RAISED (investing/building gesture) -->
-      <line x1="380" y1="170" x2="345" y2="135" stroke="#F8FAFC" stroke-width="2"/>
-      <line x1="420" y1="170" x2="455" y2="135" stroke="#F8FAFC" stroke-width="2"/>
-      <!-- Hands (small circles at arm tips) -->
-      <circle cx="345" cy="135" r="4" stroke="#F8FAFC" stroke-width="1.5" fill="none"/>
-      <circle cx="455" cy="135" r="4" stroke="#F8FAFC" stroke-width="1.5" fill="none"/>
-      <!-- Lines radiating from hands (energy/effort) -->
-      <g stroke="#F8FAFC" stroke-width="1" opacity=".6">
-        <line x1="340" y1="128" x2="335" y2="118"/>
-        <line x1="345" y1="126" x2="345" y2="116"/>
-        <line x1="350" y1="128" x2="355" y2="118"/>
-        <line x1="450" y1="128" x2="445" y2="118"/>
-        <line x1="455" y1="126" x2="455" y2="116"/>
-        <line x1="460" y1="128" x2="465" y2="118"/>
-      </g>
-      <!-- Legs -->
-      <line x1="385" y1="210" x2="380" y2="225" stroke="#F8FAFC" stroke-width="2"/>
-      <line x1="415" y1="210" x2="420" y2="225" stroke="#F8FAFC" stroke-width="2"/>
-
-      <!-- ═══ FIGURE 3 (right) — seated, watching ═══ -->
-      <!-- Head -->
-      <circle cx="550" cy="170" r="14" stroke="#F8FAFC" stroke-width="2" fill="none"/>
-      <!-- Eyes -->
-      <circle cx="546" cy="168" r="1.5" fill="#F8FAFC"/>
-      <circle cx="554" cy="168" r="1.5" fill="#F8FAFC"/>
-      <!-- Triangle body -->
-      <polygon points="550,184 525,240 575,240" stroke="#F8FAFC" stroke-width="2" fill="none"/>
-      <!-- Arms resting/crossed (watching posture) -->
-      <line x1="532" y1="210" x2="500" y2="225" stroke="#F8FAFC" stroke-width="2"/>
-      <line x1="568" y1="210" x2="490" y2="222" stroke="#F8FAFC" stroke-width="2"/>
-      <!-- Legs -->
-      <line x1="537" y1="240" x2="552" y2="280" stroke="#F8FAFC" stroke-width="2"/>
-      <line x1="563" y1="240" x2="578" y2="280" stroke="#F8FAFC" stroke-width="2"/>
-      <!-- Feet -->
-      <line x1="552" y1="280" x2="562" y2="280" stroke="#F8FAFC" stroke-width="2"/>
-      <line x1="578" y1="280" x2="588" y2="280" stroke="#F8FAFC" stroke-width="2"/>
-
-      <!-- ═══ SHARED FARMLAND / EARTH (bottom) ═══ -->
-      <!-- Ground line -->
-      <line x1="40" y1="310" x2="760" y2="310" stroke="#F8FAFC" stroke-width="2"/>
-
-      <!-- Crops / plants (Warli style — lines with leaf pairs) -->
-      <g stroke="#F8FAFC" stroke-width="1.5" fill="none">
-        <!-- Plant 1 -->
-        <line x1="80" y1="310" x2="80" y2="285"/>
-        <ellipse cx="73" cy="290" rx="5" ry="3" transform="rotate(-30 73 290)"/>
-        <ellipse cx="87" cy="295" rx="5" ry="3" transform="rotate(30 87 295)"/>
-        <ellipse cx="73" cy="300" rx="5" ry="3" transform="rotate(-30 73 300)"/>
-        <!-- Plant 2 -->
-        <line x1="140" y1="310" x2="140" y2="278"/>
-        <ellipse cx="133" cy="284" rx="5" ry="3" transform="rotate(-30 133 284)"/>
-        <ellipse cx="147" cy="289" rx="5" ry="3" transform="rotate(30 147 289)"/>
-        <ellipse cx="133" cy="296" rx="5" ry="3" transform="rotate(-30 133 296)"/>
-        <ellipse cx="147" cy="302" rx="5" ry="3" transform="rotate(30 147 302)"/>
-        <!-- Plant 3 -->
-        <line x1="200" y1="310" x2="200" y2="282"/>
-        <ellipse cx="193" cy="288" rx="5" ry="3" transform="rotate(-30 193 288)"/>
-        <ellipse cx="207" cy="293" rx="5" ry="3" transform="rotate(30 207 293)"/>
-        <ellipse cx="193" cy="300" rx="5" ry="3" transform="rotate(-30 193 300)"/>
-        <!-- Plant 4 -->
-        <line x1="280" y1="310" x2="280" y2="286"/>
-        <ellipse cx="273" cy="292" rx="5" ry="3" transform="rotate(-30 273 292)"/>
-        <ellipse cx="287" cy="297" rx="5" ry="3" transform="rotate(30 287 297)"/>
-        <!-- Plant 5 -->
-        <line x1="340" y1="310" x2="340" y2="280"/>
-        <ellipse cx="333" cy="286" rx="5" ry="3" transform="rotate(-30 333 286)"/>
-        <ellipse cx="347" cy="291" rx="5" ry="3" transform="rotate(30 347 291)"/>
-        <ellipse cx="333" cy="298" rx="5" ry="3" transform="rotate(-30 333 298)"/>
-        <ellipse cx="347" cy="304" rx="5" ry="3" transform="rotate(30 347 304)"/>
-        <!-- Plant 6 -->
-        <line x1="400" y1="310" x2="400" y2="283"/>
-        <ellipse cx="393" cy="289" rx="5" ry="3" transform="rotate(-30 393 289)"/>
-        <ellipse cx="407" cy="294" rx="5" ry="3" transform="rotate(30 407 294)"/>
-        <ellipse cx="393" cy="301" rx="5" ry="3" transform="rotate(-30 393 301)"/>
-        <!-- Plant 7 -->
-        <line x1="460" y1="310" x2="460" y2="284"/>
-        <ellipse cx="453" cy="290" rx="5" ry="3" transform="rotate(-30 453 290)"/>
-        <ellipse cx="467" cy="295" rx="5" ry="3" transform="rotate(30 467 295)"/>
-        <ellipse cx="453" cy="302" rx="5" ry="3" transform="rotate(-30 453 302)"/>
-        <!-- Plant 8 -->
-        <line x1="520" y1="310" x2="520" y2="280"/>
-        <ellipse cx="513" cy="286" rx="5" ry="3" transform="rotate(-30 513 286)"/>
-        <ellipse cx="527" cy="291" rx="5" ry="3" transform="rotate(30 527 291)"/>
-        <ellipse cx="513" cy="298" rx="5" ry="3" transform="rotate(-30 513 298)"/>
-        <ellipse cx="527" cy="304" rx="5" ry="3" transform="rotate(30 527 304)"/>
-        <!-- Plant 9 -->
-        <line x1="600" y1="310" x2="600" y2="286"/>
-        <ellipse cx="593" cy="292" rx="5" ry="3" transform="rotate(-30 593 292)"/>
-        <ellipse cx="607" cy="297" rx="5" ry="3" transform="rotate(30 607 297)"/>
-        <!-- Plant 10 -->
-        <line x1="660" y1="310" x2="660" y2="282"/>
-        <ellipse cx="653" cy="288" rx="5" ry="3" transform="rotate(-30 653 288)"/>
-        <ellipse cx="667" cy="293" rx="5" ry="3" transform="rotate(30 667 293)"/>
-        <ellipse cx="653" cy="300" rx="5" ry="3" transform="rotate(-30 653 300)"/>
-        <!-- Plant 11 -->
-        <line x1="720" y1="310" x2="720" y2="288"/>
-        <ellipse cx="713" cy="294" rx="5" ry="3" transform="rotate(-30 713 294)"/>
-        <ellipse cx="727" cy="299" rx="5" ry="3" transform="rotate(30 727 299)"/>
-      </g>
-
-      <!-- Soil texture dots -->
-      <g fill="#F8FAFC" opacity=".3">
-        <circle cx="60" cy="320" r="1.5"/><circle cx="100" cy="325" r="1"/>
-        <circle cx="150" cy="318" r="1.5"/><circle cx="200" cy="322" r="1"/>
-        <circle cx="250" cy="320" r="1.5"/><circle cx="300" cy="325" r="1"/>
-        <circle cx="350" cy="319" r="1.5"/><circle cx="400" cy="324" r="1"/>
-        <circle cx="450" cy="320" r="1.5"/><circle cx="500" cy="323" r="1"/>
-        <circle cx="550" cy="318" r="1.5"/><circle cx="600" cy="322" r="1"/>
-        <circle cx="650" cy="320" r="1.5"/><circle cx="700" cy="325" r="1"/>
-        <circle cx="740" cy="319" r="1"/>
-      </g>
-
-      <!-- ═══ CONNECTING LINES: sky affects all, earth connects all ═══ -->
-      <!-- Dotted lines from sky to each figure -->
-      <g stroke="#F8FAFC" stroke-width="1" stroke-dasharray="4,4" opacity=".35">
-        <line x1="250" y1="95" x2="250" y2="156"/>
-        <line x1="400" y1="103" x2="400" y2="109"/>
-        <line x1="550" y1="95" x2="550" y2="156"/>
-      </g>
-      <!-- Dotted lines from each figure down to earth -->
-      <g stroke="#F8FAFC" stroke-width="1" stroke-dasharray="4,4" opacity=".35">
-        <line x1="237" y1="280" x2="200" y2="310"/>
-        <line x1="400" y1="225" x2="400" y2="283"/>
-        <line x1="563" y1="280" x2="600" y2="310"/>
-      </g>
-
-      <!-- ═══ WARLI TREE (left side) ═══ -->
-      <g stroke="#F8FAFC" stroke-width="1.5" fill="none">
-        <line x1="55" y1="310" x2="55" y2="240"/>
-        <circle cx="55" cy="228" r="16"/>
-        <circle cx="42" cy="240" r="10"/>
-        <circle cx="68" cy="240" r="10"/>
-        <circle cx="55" cy="248" r="8"/>
-      </g>
-
-      <!-- ═══ WARLI TREE (right side) ═══ -->
-      <g stroke="#F8FAFC" stroke-width="1.5" fill="none">
-        <line x1="745" y1="310" x2="745" y2="242"/>
-        <circle cx="745" cy="230" r="15"/>
-        <circle cx="732" cy="242" r="10"/>
-        <circle cx="758" cy="242" r="10"/>
-        <circle cx="745" cy="250" r="8"/>
-      </g>
-
-      <!-- ═══ WARLI ANIMALS (small, near ground) ═══ -->
-      <!-- Deer (left area) -->
-      <g stroke="#F8FAFC" stroke-width="1.2" fill="none">
-        <line x1="105" y1="348" x2="105" y2="338"/>
-        <circle cx="105" cy="335" r="4"/>
-        <line x1="105" y1="339" x2="120" y2="345"/>
-        <line x1="120" y1="345" x2="120" y2="340"/>
-        <ellipse cx="113" cy="346" rx="8" ry="4"/>
-        <line x1="108" y1="350" x2="106" y2="360"/>
-        <line x1="118" y1="350" x2="120" y2="360"/>
-        <!-- Antlers -->
-        <line x1="102" y1="332" x2="98" y2="324"/>
-        <line x1="98" y1="324" x2="95" y2="322"/>
-        <line x1="98" y1="324" x2="100" y2="320"/>
-      </g>
-
-      <!-- Deer (right area) -->
-      <g stroke="#F8FAFC" stroke-width="1.2" fill="none">
-        <line x1="690" y1="350" x2="690" y2="340"/>
-        <circle cx="690" cy="337" r="4"/>
-        <line x1="690" y1="341" x2="675" y2="347"/>
-        <line x1="675" y1="347" x2="675" y2="342"/>
-        <ellipse cx="682" cy="348" rx="8" ry="4"/>
-        <line x1="678" y1="352" x2="676" y2="362"/>
-        <line x1="686" y1="352" x2="688" y2="362"/>
-        <!-- Antlers -->
-        <line x1="693" y1="334" x2="697" y2="326"/>
-        <line x1="697" y1="326" x2="700" y2="324"/>
-        <line x1="697" y1="326" x2="695" y2="322"/>
-      </g>
-
-      <!-- Small Warli hut (far left) -->
-      <g stroke="#F8FAFC" stroke-width="1.5" fill="none">
-        <polygon points="160,370 145,350 175,350"/>
-        <rect x="150" y="350" width="20" height="20"/>
-        <rect x="157" y="360" width="6" height="10"/>
-      </g>
-
-      <!-- Small Warli hut (far right) -->
-      <g stroke="#F8FAFC" stroke-width="1.5" fill="none">
-        <polygon points="640,370 625,350 655,350"/>
-        <rect x="630" y="350" width="20" height="20"/>
-        <rect x="637" y="360" width="6" height="10"/>
-      </g>
-
-      <!-- ═══ LABEL TEXT ═══ -->
-      <text x="400" y="34" fill="#F8FAFC" font-size="11" text-anchor="middle" font-family="sans-serif" opacity=".6">The Shared Sky</text>
-      <text x="400" y="375" fill="#F8FAFC" font-size="11" text-anchor="middle" font-family="sans-serif" opacity=".6">The Shared Earth</text>
-    </svg>
-  </div>
-
-  <div class="story-narrative">
+  <div class="story-narrative lead">
     <strong>Three nations gather at a summit.</strong> The climate belongs to everyone, and to no one.
     Each can invest heavily in protection, or save their resources and hope others sacrifice instead.
     The rational choice destroys the commons. The cooperative choice saves it.
@@ -982,8 +126,8 @@ body { padding-top: 56px; }
   <div class="card">
     <h2>The Paradox</h2>
     <p>Imagine every country at a climate summit. Each country can <span class="highlight-purple">INVEST heavily</span> in cutting emissions (costly but great for everyone) or <span class="highlight-orange">SAVE money</span> by doing the minimum (cheap but harmful collectively).</p>
-    <p style="margin-top:8px">If <em>everyone</em> invests, the planet thrives. That is the <span class="highlight-green">Pareto optimal</span> outcome. But each country is tempted to free-ride on others' efforts. When everyone follows that logic, no one invests. That is the <span class="highlight-orange">Nash equilibrium</span>, and everyone suffers.</p>
-    <p style="margin-top:8px"><strong>That is the cooperation paradox:</strong> rational self-interest leads to a collectively irrational outcome.</p>
+    <p>If <em>everyone</em> invests, the planet thrives. That is the <span class="highlight-green">Pareto optimal</span> outcome. But each country is tempted to free-ride on others' efforts. When everyone follows that logic, no one invests. That is the <span class="highlight-orange">Nash equilibrium</span>, and everyone suffers.</p>
+    <p><strong>That is the cooperation paradox:</strong> rational self-interest leads to a collectively irrational outcome.</p>
   </div>
 
   <div class="card">
@@ -1010,18 +154,18 @@ body { padding-top: 56px; }
 
   <div class="card">
     <h2>Your Opponents</h2>
-    <div class="agent-cards">
+    <div class="who">
       <div class="agent-card nash">
-        <div class="agent-avatar">I</div>
-        <div class="agent-name">Imran</div>
-        <div class="agent-role">Economics PhD Student, Lahore</div>
-        <div class="agent-desc">Rational optimizer. Believes the dominant strategy is to defect, so plays Nash equilibrium. Tends toward LOW.</div>
+        <div class="dot" style="background:var(--c-amber)">I</div>
+        <div class="n">Imran</div>
+        <div class="r">Economics PhD Student, Lahore</div>
+        <div class="d">Rational optimizer. Believes the dominant strategy is to defect, so plays Nash equilibrium. Tends toward LOW.</div>
       </div>
       <div class="agent-card pareto">
-        <div class="agent-avatar">R</div>
-        <div class="agent-name">Reshma</div>
-        <div class="agent-role">Development Adviser, Dhaka</div>
-        <div class="agent-desc">Pareto seeker. Tries to cooperate and build trust to reach the best collective outcome. Tends toward HIGH.</div>
+        <div class="dot" style="background:var(--c-violet)">R</div>
+        <div class="n">Reshma</div>
+        <div class="r">Development Adviser, Dhaka</div>
+        <div class="d">Pareto seeker. Tries to cooperate and build trust to reach the best collective outcome. Tends toward HIGH.</div>
       </div>
     </div>
   </div>
@@ -1031,10 +175,10 @@ body { padding-top: 56px; }
 
 <!-- ═══════════════════ GAME SCREEN ═══════════════════ -->
 <div id="game-screen" class="screen">
-  <div class="top-bar">
+  <div class="hud">
     <div class="round-badge">Round <span id="round-num">1</span> / 10</div>
-    <div style="font-size:.85rem;color:var(--text3)">
-      Cooperation Gap: <span id="coop-gap-pct" style="font-weight:700;color:var(--cyan)">0%</span>
+    <div>
+      Cooperation Gap: <span id="coop-gap-pct">0%</span>
     </div>
   </div>
 
@@ -1045,27 +189,6 @@ body { padding-top: 56px; }
   </div>
 
   <!-- Payoff matrix in game -->
-  <div class="card" style="padding:14px 16px">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-      <span style="font-size:.85rem;font-weight:700;color:var(--text2)">Payoff Matrix</span>
-      <span style="font-size:.72rem;color:var(--text3)">HIGH players | LOW players</span>
-    </div>
-    <div class="payoff-table-wrap" style="margin:0">
-      <table class="payoff-table" id="game-payoff-table">
-        <thead>
-          <tr><th>HIGHs</th><th>HIGH gets</th><th>LOW gets</th></tr>
-        </thead>
-        <tbody>
-          <tr id="pt-row-3"><td>3 HIGH</td><td id="pt-3h">8 <span class="pareto-label">PARETO</span></td><td>&mdash;</td></tr>
-          <tr id="pt-row-2"><td>2 HIGH</td><td id="pt-2h">4</td><td id="pt-2l">10</td></tr>
-          <tr id="pt-row-1"><td>1 HIGH</td><td id="pt-1h">1</td><td id="pt-1l">6</td></tr>
-          <tr id="pt-row-0"><td>0 HIGH</td><td>&mdash;</td><td id="pt-0l">3 <span class="nash-label">NASH</span></td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-
-  <!-- Choice Buttons -->
   <div class="choice-section" id="choice-section">
     <div class="prompt">What do you choose?</div>
     <div class="choice-btns">
@@ -1091,12 +214,33 @@ body { padding-top: 56px; }
   </div>
 
   <!-- Bar Chart -->
-  <div class="card" style="padding:14px 16px">
-    <div style="font-size:.85rem;font-weight:700;color:var(--text2);margin-bottom:2px">Score Tracker</div>
+  <button class="btn-next" id="btn-next" style="display:none" onclick="nextRound()">Next Round</button>
+<div class="card">
+    <div class="card-h"><span>Payoff Matrix</span>
+      <span>HIGH players | LOW players</span>
+    </div>
+    <div class="payoff-table-wrap">
+      <table class="payoff-table" id="game-payoff-table">
+        <thead>
+          <tr><th>HIGHs</th><th>HIGH gets</th><th>LOW gets</th></tr>
+        </thead>
+        <tbody>
+          <tr id="pt-row-3"><td>3 HIGH</td><td id="pt-3h">8 <span class="pareto-label">PARETO</span></td><td>&mdash;</td></tr>
+          <tr id="pt-row-2"><td>2 HIGH</td><td id="pt-2h">4</td><td id="pt-2l">10</td></tr>
+          <tr id="pt-row-1"><td>1 HIGH</td><td id="pt-1h">1</td><td id="pt-1l">6</td></tr>
+          <tr id="pt-row-0"><td>0 HIGH</td><td>&mdash;</td><td id="pt-0l">3 <span class="nash-label">NASH</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Choice Buttons -->
+  <div class="card">
+    <div class="card-h">Score Tracker</div>
     <div class="bar-chart" id="bar-chart">
-      <div class="bar-wrap"><div class="bar-value" id="bv-player" style="color:var(--cyan)">0</div><div class="bar player-bar" id="bar-player" style="height:4px"></div><div class="bar-label">You</div></div>
-      <div class="bar-wrap"><div class="bar-value" id="bv-imran" style="color:var(--orange)">0</div><div class="bar nash-bar" id="bar-imran" style="height:4px"></div><div class="bar-label">Imran</div></div>
-      <div class="bar-wrap"><div class="bar-value" id="bv-reshma" style="color:var(--purple)">0</div><div class="bar pareto-bar" id="bar-reshma" style="height:4px"></div><div class="bar-label">Reshma</div></div>
+      <div class="bar-wrap"><div class="bar-value" id="bv-player">0</div><div class="bar player-bar" id="bar-player"></div><div class="bar-label">You</div></div>
+      <div class="bar-wrap"><div class="bar-value" id="bv-imran">0</div><div class="bar nash-bar" id="bar-imran"></div><div class="bar-label">Imran</div></div>
+      <div class="bar-wrap"><div class="bar-value" id="bv-reshma">0</div><div class="bar pareto-bar" id="bar-reshma"></div><div class="bar-label">Reshma</div></div>
     </div>
     <!-- Cooperation Gap -->
     <div class="gap-meter">
@@ -1119,8 +263,7 @@ body { padding-top: 56px; }
   </div>
 
   <!-- Next Button -->
-  <button class="btn-next" id="btn-next" style="display:none" onclick="nextRound()">Next Round</button>
-</div>
+  </div>
 
 <!-- ═══════════════════ END SCREEN ═══════════════════ -->
 <div id="end-screen" class="screen">
@@ -1129,31 +272,31 @@ body { padding-top: 56px; }
     <div class="end-sub" id="end-sub"></div>
   </div>
 
-  <div class="end-story-art" id="end-story-art"></div>
+  
 
   <div class="final-scores" id="final-scores"></div>
 
   <div class="card">
-    <div style="font-size:.85rem;font-weight:700;color:var(--text2);margin-bottom:4px">Final Score Chart</div>
-    <div class="bar-chart" id="final-bar-chart" style="height:140px"></div>
+    <div class="card-h">Final Score Chart</div>
+    <div class="bar-chart" id="final-bar-chart"></div>
   </div>
 
   <div class="card">
-    <div style="font-size:.85rem;font-weight:700;color:var(--text2);margin-bottom:4px">Cooperation Efficiency</div>
+    <div class="card-h">Cooperation Efficiency</div>
     <div class="gap-meter">
       <div class="gap-label"><span>Actual total vs Pareto maximum (240)</span><span id="final-gap-detail"></span></div>
-      <div class="gap-bar-bg" style="height:18px"><div class="gap-bar-fill" id="final-gap-bar" style="width:0%"></div></div>
+      <div class="gap-bar-bg"><div class="gap-bar-fill" id="final-gap-bar" style="width:0%"></div></div>
     </div>
   </div>
 
   <div id="end-insights"></div>
 
-  <div class="insight-box" style="border-left-color:var(--cyan)">
+  <div class="insight-box">
     <h3>Why This Matters</h3>
     <p><strong>Climate agreements:</strong> Every country benefits from low emissions, but cutting emissions is costly. The Paris Agreement works to shift the game from Nash (pollute freely) toward Pareto (cooperate to limit warming).</p>
     <p><strong>Trade negotiations:</strong> Tariff wars arise when each country protects its own industries. Free trade is Pareto-superior, but unilateral free trade is risky. It is the same cooperation paradox.</p>
     <p><strong>Public health:</strong> Vaccination is HIGH. If everyone vaccinates, herd immunity protects all (Pareto). But each person is tempted to skip the vaccine and free-ride on others' immunity (Nash).</p>
-    <p style="margin-top:8px;color:var(--text)"><strong>The lesson:</strong> Institutions, trust, repeated interaction, and communication can help groups escape the Nash trap and reach Pareto-superior outcomes.</p>
+    <p><strong>The lesson:</strong> Institutions, trust, repeated interaction, and communication can help groups escape the Nash trap and reach Pareto-superior outcomes.</p>
   </div>
 
   <!-- Full history at end -->
@@ -1169,12 +312,17 @@ body { padding-top: 56px; }
     </div>
   </div>
 
-  <button class="btn-restart" onclick="restartGame()">Play Again</button>
+  <button class="btn btn-restart" onclick="restartGame()">Play Again</button>
 </div>
 
 </div><!-- /.app -->
+</div>
+</main>
 
-<script src="../js/game-agents.js"></script>
+<script src="/js/game-shell.js"></script>
+<script src="/js/game-art.js"></script>
+<script src="/js/game-art-cooperation.js"></script>
+<script src="/js/game-agents.js"></script>
 <script>
 (function(){
 'use strict';
@@ -1223,6 +371,10 @@ function showScreen(id) {
   document.getElementById(id).classList.add('active');
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
+// tells the drawing what happened; the rules above and below never read it back
+function scene(more) { if (window.GameArt) GameArt.set(more); }
+function keptSoFar() { var n = state.history.length; return n ? Math.round((state.scores.player + state.scores.imran + state.scores.reshma) / (n * 24) * 100) : 70; }
+
 window.showScreen = showScreen;
 
 /* ── Start Game ─────────────────────────────────────── */
@@ -1231,6 +383,7 @@ window.startGame = function() {
   showScreen('game-screen');
   updateUI();
   resetRoundUI();
+  scene({ picks: {}, kept: 70, end: false });
 };
 
 /* ── Make Choice ────────────────────────────────────── */
@@ -1346,6 +499,8 @@ function revealChoices(roundData, result) {
       var choiceEl = document.getElementById(c.choiceEl);
       choiceEl.textContent = isHigh ? 'HIGH' : 'LOW';
       choiceEl.className = 'rv-choice ' + (isHigh ? 'high' : 'low');
+      var shown = {}; for (var q = 0; q <= idx; q++) shown[['you', 'imran', 'reshma'][q]] = cards[q].choice;
+      scene({ picks: shown });
       document.getElementById(c.payoffEl).textContent = '+' + c.payoff + ' points';
     }, 300 + idx * 400);
   });
@@ -1354,6 +509,7 @@ function revealChoices(roundData, result) {
   setTimeout(function() {
     showRoundInsight(roundData, result);
     addHistoryRow(roundData);
+    scene({ kept: keptSoFar() });
     document.getElementById('btn-next').style.display = 'block';
   }, 300 + cards.length * 400 + 200);
 }
@@ -1458,6 +614,7 @@ window.nextRound = function() {
     showEndScreen();
     return;
   }
+  scene({ picks: {} });
   updateUI();
   resetRoundUI();
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1521,9 +678,7 @@ function showEndScreen() {
   var gapPct = Math.round((totalEarned / PARETO_MAX) * 100);
   document.getElementById('final-gap-detail').textContent = totalEarned + ' / ' + PARETO_MAX + ' (' + gapPct + '%)';
   document.getElementById('final-gap-bar').style.width = gapPct + '%';
-
-  // End story art
-  renderEndStoryArt(gapPct);
+    scene({ picks: {}, kept: gapPct, end: true });
 
   // Insights
   var insightsEl = document.getElementById('end-insights');
@@ -1586,311 +741,7 @@ function showEndScreen() {
   });
 }
 
-/* ── End Story Art (Warli) ────────────────────────────── */
-function renderEndStoryArt(coopPct) {
-  var el = document.getElementById('end-story-art');
-  if (coopPct >= 65) {
-    // HIGH COOPERATION: celebration, dancing figures, flourishing land
-    el.innerHTML = '<svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg" fill="none">' +
-      '<rect width="800" height="400" fill="#2D1B0E" rx="4"/>' +
-      '<!-- Warli border top -->' +
-      '<g stroke="#F8FAFC" stroke-width="1.5" opacity=".5">' +
-      '<line x1="0" y1="8" x2="800" y2="8"/><line x1="0" y1="16" x2="800" y2="16"/>' +
-      '<polygon points="10,16 20,4 30,16"/><polygon points="30,16 40,4 50,16"/>' +
-      '<polygon points="50,16 60,4 70,16"/><polygon points="70,16 80,4 90,16"/>' +
-      '<polygon points="90,16 100,4 110,16"/><polygon points="110,16 120,4 130,16"/>' +
-      '<polygon points="130,16 140,4 150,16"/><polygon points="150,16 160,4 170,16"/>' +
-      '<polygon points="170,16 180,4 190,16"/><polygon points="190,16 200,4 210,16"/>' +
-      '<polygon points="210,16 220,4 230,16"/><polygon points="230,16 240,4 250,16"/>' +
-      '<polygon points="250,16 260,4 270,16"/><polygon points="270,16 280,4 290,16"/>' +
-      '<polygon points="290,16 300,4 310,16"/><polygon points="310,16 320,4 330,16"/>' +
-      '<polygon points="330,16 340,4 350,16"/><polygon points="350,16 360,4 370,16"/>' +
-      '<polygon points="370,16 380,4 390,16"/><polygon points="390,16 400,4 410,16"/>' +
-      '<polygon points="410,16 420,4 430,16"/><polygon points="430,16 440,4 450,16"/>' +
-      '<polygon points="450,16 460,4 470,16"/><polygon points="470,16 480,4 490,16"/>' +
-      '<polygon points="490,16 500,4 510,16"/><polygon points="510,16 520,4 530,16"/>' +
-      '<polygon points="530,16 540,4 550,16"/><polygon points="550,16 560,4 570,16"/>' +
-      '<polygon points="570,16 580,4 590,16"/><polygon points="590,16 600,4 610,16"/>' +
-      '<polygon points="610,16 620,4 630,16"/><polygon points="630,16 640,4 650,16"/>' +
-      '<polygon points="650,16 660,4 670,16"/><polygon points="670,16 680,4 690,16"/>' +
-      '<polygon points="690,16 700,4 710,16"/><polygon points="710,16 720,4 730,16"/>' +
-      '<polygon points="730,16 740,4 750,16"/><polygon points="750,16 760,4 770,16"/>' +
-      '<polygon points="770,16 780,4 790,16"/>' +
-      '</g>' +
-
-      '<!-- Warli border bottom -->' +
-      '<g stroke="#F8FAFC" stroke-width="1.5" opacity=".5">' +
-      '<line x1="0" y1="384" x2="800" y2="384"/><line x1="0" y1="392" x2="800" y2="392"/>' +
-      '<polygon points="10,384 20,396 30,384"/><polygon points="30,384 40,396 50,384"/>' +
-      '<polygon points="50,384 60,396 70,384"/><polygon points="70,384 80,396 90,384"/>' +
-      '<polygon points="90,384 100,396 110,384"/><polygon points="110,384 120,396 130,384"/>' +
-      '<polygon points="130,384 140,396 150,384"/><polygon points="150,384 160,396 170,384"/>' +
-      '<polygon points="170,384 180,396 190,384"/><polygon points="190,384 200,396 210,384"/>' +
-      '<polygon points="210,384 220,396 230,384"/><polygon points="230,384 240,396 250,384"/>' +
-      '<polygon points="250,384 260,396 270,384"/><polygon points="270,384 280,396 290,384"/>' +
-      '<polygon points="290,384 300,396 310,384"/><polygon points="310,384 320,396 330,384"/>' +
-      '<polygon points="330,384 340,396 350,384"/><polygon points="350,384 360,396 370,384"/>' +
-      '<polygon points="370,384 380,396 390,384"/><polygon points="390,384 400,396 410,384"/>' +
-      '<polygon points="410,384 420,396 430,384"/><polygon points="430,384 440,396 450,384"/>' +
-      '<polygon points="450,384 460,396 470,384"/><polygon points="470,384 480,396 490,384"/>' +
-      '<polygon points="490,384 500,396 510,384"/><polygon points="510,384 520,396 530,384"/>' +
-      '<polygon points="530,384 540,396 550,384"/><polygon points="550,384 560,396 570,384"/>' +
-      '<polygon points="570,384 580,396 590,384"/><polygon points="590,384 600,396 610,384"/>' +
-      '<polygon points="610,384 620,396 630,384"/><polygon points="630,384 640,396 650,384"/>' +
-      '<polygon points="650,384 660,396 670,384"/><polygon points="670,384 680,396 690,384"/>' +
-      '<polygon points="690,384 700,396 710,384"/><polygon points="710,384 720,396 730,384"/>' +
-      '<polygon points="730,384 740,396 750,384"/><polygon points="750,384 760,396 770,384"/>' +
-      '<polygon points="770,384 780,396 790,384"/>' +
-      '</g>' +
-
-      '<!-- Bright sun -->' +
-      '<circle cx="400" cy="60" r="28" stroke="#F8FAFC" stroke-width="2" fill="none"/>' +
-      '<circle cx="400" cy="60" r="20" stroke="#F8FAFC" stroke-width="1.5" fill="none"/>' +
-      '<circle cx="400" cy="60" r="12" stroke="#F8FAFC" stroke-width="1" fill="none"/>' +
-      '<g stroke="#F8FAFC" stroke-width="1.5">' +
-      '<line x1="400" y1="24" x2="400" y2="14"/><line x1="400" y1="96" x2="400" y2="106"/>' +
-      '<line x1="364" y1="60" x2="354" y2="60"/><line x1="436" y1="60" x2="446" y2="60"/>' +
-      '<line x1="375" y1="35" x2="368" y2="28"/><line x1="425" y1="35" x2="432" y2="28"/>' +
-      '<line x1="375" y1="85" x2="368" y2="92"/><line x1="425" y1="85" x2="432" y2="92"/>' +
-      '<line x1="382" y1="43" x2="378" y2="36"/><line x1="418" y1="43" x2="422" y2="36"/>' +
-      '<line x1="382" y1="77" x2="378" y2="84"/><line x1="418" y1="77" x2="422" y2="84"/>' +
-      '</g>' +
-
-      '<!-- Warli celebration circle (tarpa dance) -->' +
-      '<circle cx="400" cy="220" r="90" stroke="#F8FAFC" stroke-width="1" stroke-dasharray="6,4" fill="none" opacity=".3"/>' +
-
-      '<!-- Dancing figure 1 (arms up, tilted) -->' +
-      '<g stroke="#F8FAFC" stroke-width="2" fill="none">' +
-      '<circle cx="310" cy="175" r="12"/>' +
-      '<polygon points="310,187 295,235 325,235"/>' +
-      '<line x1="298" y1="205" x2="275" y2="180"/><line x1="322" y1="205" x2="340" y2="185"/>' +
-      '<circle cx="275" cy="180" r="3" stroke-width="1.5"/><circle cx="340" cy="185" r="3" stroke-width="1.5"/>' +
-      '<line x1="300" y1="235" x2="290" y2="270"/><line x1="320" y1="235" x2="330" y2="270"/>' +
-      '<line x1="290" y1="270" x2="282" y2="268"/><line x1="330" y1="270" x2="338" y2="268"/>' +
-      '</g>' +
-
-      '<!-- Dancing figure 2 (spinning, arms wide) -->' +
-      '<g stroke="#F8FAFC" stroke-width="2" fill="none">' +
-      '<circle cx="400" cy="155" r="13"/>' +
-      '<polygon points="400,168 382,220 418,220"/>' +
-      '<line x1="386" y1="190" x2="355" y2="175"/><line x1="414" y1="190" x2="445" y2="175"/>' +
-      '<circle cx="355" cy="175" r="3" stroke-width="1.5"/><circle cx="445" cy="175" r="3" stroke-width="1.5"/>' +
-      '<line x1="388" y1="220" x2="375" y2="258"/><line x1="412" y1="220" x2="425" y2="258"/>' +
-      '<line x1="375" y1="258" x2="367" y2="256"/><line x1="425" y1="258" x2="433" y2="256"/>' +
-      '</g>' +
-
-      '<!-- Dancing figure 3 (arms up, joyful) -->' +
-      '<g stroke="#F8FAFC" stroke-width="2" fill="none">' +
-      '<circle cx="490" cy="175" r="12"/>' +
-      '<polygon points="490,187 475,235 505,235"/>' +
-      '<line x1="478" y1="205" x2="460" y2="178"/><line x1="502" y1="205" x2="525" y2="182"/>' +
-      '<circle cx="460" cy="178" r="3" stroke-width="1.5"/><circle cx="525" cy="182" r="3" stroke-width="1.5"/>' +
-      '<line x1="480" y1="235" x2="470" y2="270"/><line x1="500" y1="235" x2="510" y2="270"/>' +
-      '<line x1="470" y1="270" x2="462" y2="268"/><line x1="510" y1="270" x2="518" y2="268"/>' +
-      '</g>' +
-
-      '<!-- Extra dancing figures (smaller, around the circle) -->' +
-      '<g stroke="#F8FAFC" stroke-width="1.5" fill="none" opacity=".7">' +
-      '<!-- Figure 4 top-left -->' +
-      '<circle cx="340" cy="140" r="8"/>' +
-      '<polygon points="340,148 332,175 348,175"/>' +
-      '<line x1="334" y1="158" x2="322" y2="148"/><line x1="346" y1="158" x2="356" y2="146"/>' +
-      '<line x1="335" y1="175" x2="330" y2="195"/><line x1="345" y1="175" x2="350" y2="195"/>' +
-      '<!-- Figure 5 top-right -->' +
-      '<circle cx="460" cy="140" r="8"/>' +
-      '<polygon points="460,148 452,175 468,175"/>' +
-      '<line x1="454" y1="158" x2="442" y2="146"/><line x1="466" y1="158" x2="476" y2="148"/>' +
-      '<line x1="455" y1="175" x2="450" y2="195"/><line x1="465" y1="175" x2="470" y2="195"/>' +
-      '</g>' +
-
-      '<!-- Drummer figure (left side) -->' +
-      '<g stroke="#F8FAFC" stroke-width="1.8" fill="none">' +
-      '<circle cx="200" cy="195" r="10"/>' +
-      '<polygon points="200,205 188,242 212,242"/>' +
-      '<line x1="191" y1="220" x2="170" y2="215"/><line x1="209" y1="220" x2="230" y2="218"/>' +
-      '<!-- Drum -->' +
-      '<ellipse cx="230" cy="218" rx="12" ry="7"/>' +
-      '<line x1="218" y1="218" x2="218" y2="232"/><line x1="242" y1="218" x2="242" y2="232"/>' +
-      '<ellipse cx="230" cy="232" rx="12" ry="5"/>' +
-      '<line x1="193" y1="242" x2="188" y2="270"/><line x1="207" y1="242" x2="212" y2="270"/>' +
-      '</g>' +
-
-      '<!-- Musician figure (right side, flute) -->' +
-      '<g stroke="#F8FAFC" stroke-width="1.8" fill="none">' +
-      '<circle cx="600" cy="195" r="10"/>' +
-      '<polygon points="600,205 588,242 612,242"/>' +
-      '<line x1="591" y1="220" x2="570" y2="208"/><line x1="609" y1="220" x2="630" y2="208"/>' +
-      '<!-- Flute -->' +
-      '<line x1="564" y1="208" x2="580" y2="208" stroke-width="3"/>' +
-      '<circle cx="564" cy="208" r="2"/>' +
-      '<line x1="593" y1="242" x2="588" y2="270"/><line x1="607" y1="242" x2="612" y2="270"/>' +
-      '</g>' +
-
-      '<!-- Flourishing ground -->' +
-      '<line x1="40" y1="290" x2="760" y2="290" stroke="#F8FAFC" stroke-width="2"/>' +
-
-      '<!-- Dense crops (flourishing) -->' +
-      '<g stroke="#F8FAFC" stroke-width="1.5" fill="none">' +
-      '<line x1="60" y1="290" x2="60" y2="260"/><ellipse cx="53" cy="265" rx="5" ry="3" transform="rotate(-30 53 265)"/><ellipse cx="67" cy="270" rx="5" ry="3" transform="rotate(30 67 270)"/><ellipse cx="53" cy="276" rx="5" ry="3" transform="rotate(-30 53 276)"/><ellipse cx="67" cy="282" rx="5" ry="3" transform="rotate(30 67 282)"/>' +
-      '<line x1="100" y1="290" x2="100" y2="256"/><ellipse cx="93" cy="262" rx="5" ry="3" transform="rotate(-30 93 262)"/><ellipse cx="107" cy="267" rx="5" ry="3" transform="rotate(30 107 267)"/><ellipse cx="93" cy="274" rx="5" ry="3" transform="rotate(-30 93 274)"/><ellipse cx="107" cy="280" rx="5" ry="3" transform="rotate(30 107 280)"/>' +
-      '<line x1="140" y1="290" x2="140" y2="258"/><ellipse cx="133" cy="264" rx="5" ry="3" transform="rotate(-30 133 264)"/><ellipse cx="147" cy="269" rx="5" ry="3" transform="rotate(30 147 269)"/><ellipse cx="133" cy="276" rx="5" ry="3" transform="rotate(-30 133 276)"/>' +
-      '<line x1="180" y1="290" x2="180" y2="260"/><ellipse cx="173" cy="266" rx="5" ry="3" transform="rotate(-30 173 266)"/><ellipse cx="187" cy="271" rx="5" ry="3" transform="rotate(30 187 271)"/><ellipse cx="173" cy="278" rx="5" ry="3" transform="rotate(-30 173 278)"/><ellipse cx="187" cy="284" rx="5" ry="3" transform="rotate(30 187 284)"/>' +
-      '<line x1="250" y1="290" x2="250" y2="262"/><ellipse cx="243" cy="268" rx="5" ry="3" transform="rotate(-30 243 268)"/><ellipse cx="257" cy="273" rx="5" ry="3" transform="rotate(30 257 273)"/><ellipse cx="243" cy="280" rx="5" ry="3" transform="rotate(-30 243 280)"/>' +
-      '<line x1="320" y1="290" x2="320" y2="258"/><ellipse cx="313" cy="264" rx="5" ry="3" transform="rotate(-30 313 264)"/><ellipse cx="327" cy="269" rx="5" ry="3" transform="rotate(30 327 269)"/><ellipse cx="313" cy="276" rx="5" ry="3" transform="rotate(-30 313 276)"/><ellipse cx="327" cy="282" rx="5" ry="3" transform="rotate(30 327 282)"/>' +
-      '<line x1="400" y1="290" x2="400" y2="260"/><ellipse cx="393" cy="266" rx="5" ry="3" transform="rotate(-30 393 266)"/><ellipse cx="407" cy="271" rx="5" ry="3" transform="rotate(30 407 271)"/><ellipse cx="393" cy="278" rx="5" ry="3" transform="rotate(-30 393 278)"/>' +
-      '<line x1="480" y1="290" x2="480" y2="256"/><ellipse cx="473" cy="262" rx="5" ry="3" transform="rotate(-30 473 262)"/><ellipse cx="487" cy="267" rx="5" ry="3" transform="rotate(30 487 267)"/><ellipse cx="473" cy="274" rx="5" ry="3" transform="rotate(-30 473 274)"/><ellipse cx="487" cy="280" rx="5" ry="3" transform="rotate(30 487 280)"/>' +
-      '<line x1="550" y1="290" x2="550" y2="262"/><ellipse cx="543" cy="268" rx="5" ry="3" transform="rotate(-30 543 268)"/><ellipse cx="557" cy="273" rx="5" ry="3" transform="rotate(30 557 273)"/><ellipse cx="543" cy="280" rx="5" ry="3" transform="rotate(-30 543 280)"/>' +
-      '<line x1="620" y1="290" x2="620" y2="258"/><ellipse cx="613" cy="264" rx="5" ry="3" transform="rotate(-30 613 264)"/><ellipse cx="627" cy="269" rx="5" ry="3" transform="rotate(30 627 269)"/><ellipse cx="613" cy="276" rx="5" ry="3" transform="rotate(-30 613 276)"/><ellipse cx="627" cy="282" rx="5" ry="3" transform="rotate(30 627 282)"/>' +
-      '<line x1="680" y1="290" x2="680" y2="260"/><ellipse cx="673" cy="266" rx="5" ry="3" transform="rotate(-30 673 266)"/><ellipse cx="687" cy="271" rx="5" ry="3" transform="rotate(30 687 271)"/><ellipse cx="673" cy="278" rx="5" ry="3" transform="rotate(-30 673 278)"/>' +
-      '<line x1="740" y1="290" x2="740" y2="262"/><ellipse cx="733" cy="268" rx="5" ry="3" transform="rotate(-30 733 268)"/><ellipse cx="747" cy="273" rx="5" ry="3" transform="rotate(30 747 273)"/><ellipse cx="733" cy="280" rx="5" ry="3" transform="rotate(-30 733 280)"/>' +
-      '</g>' +
-
-      '<!-- Flourishing trees -->' +
-      '<g stroke="#F8FAFC" stroke-width="1.5" fill="none">' +
-      '<line x1="80" y1="290" x2="80" y2="230"/><circle cx="80" cy="218" r="16"/><circle cx="67" cy="230" r="10"/><circle cx="93" cy="230" r="10"/><circle cx="80" cy="237" r="8"/>' +
-      '<line x1="720" y1="290" x2="720" y2="232"/><circle cx="720" cy="220" r="15"/><circle cx="707" cy="232" r="10"/><circle cx="733" cy="232" r="10"/><circle cx="720" cy="239" r="8"/>' +
-      '</g>' +
-
-      '<!-- Birds (celebration) -->' +
-      '<g stroke="#F8FAFC" stroke-width="1.2" fill="none" opacity=".5">' +
-      '<polyline points="150,50 155,44 160,50"/><polyline points="170,42 175,36 180,42"/>' +
-      '<polyline points="250,38 255,32 260,38"/><polyline points="530,35 535,29 540,35"/>' +
-      '<polyline points="550,45 555,39 560,45"/><polyline points="640,40 645,34 650,40"/>' +
-      '<polyline points="660,50 665,44 670,50"/>' +
-      '</g>' +
-
-      '<!-- Soil dots -->' +
-      '<g fill="#F8FAFC" opacity=".25">' +
-      '<circle cx="70" cy="300" r="1.5"/><circle cx="120" cy="305" r="1"/><circle cx="200" cy="298" r="1.5"/>' +
-      '<circle cx="280" cy="303" r="1"/><circle cx="360" cy="300" r="1.5"/><circle cx="440" cy="304" r="1"/>' +
-      '<circle cx="520" cy="299" r="1.5"/><circle cx="600" cy="303" r="1"/><circle cx="680" cy="300" r="1.5"/>' +
-      '<circle cx="750" cy="304" r="1"/>' +
-      '</g>' +
-
-      '<!-- Celebration text -->' +
-      '<text x="400" y="340" fill="#F8FAFC" font-size="13" text-anchor="middle" font-family="sans-serif" opacity=".5">The Commons Flourish</text>' +
-      '<text x="400" y="360" fill="#F8FAFC" font-size="10" text-anchor="middle" font-family="sans-serif" opacity=".35">Cooperation triumphed over self-interest</text>' +
-      '</svg>';
-  } else {
-    // LOW COOPERATION: sparse scene, figures apart, bare landscape
-    el.innerHTML = '<svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg" fill="none">' +
-      '<rect width="800" height="400" fill="#2D1B0E" rx="4"/>' +
-      '<!-- Warli border top -->' +
-      '<g stroke="#F8FAFC" stroke-width="1.5" opacity=".35">' +
-      '<line x1="0" y1="8" x2="800" y2="8"/><line x1="0" y1="16" x2="800" y2="16"/>' +
-      '<polygon points="10,16 20,4 30,16"/><polygon points="50,16 60,4 70,16"/>' +
-      '<polygon points="110,16 120,4 130,16"/><polygon points="170,16 180,4 190,16"/>' +
-      '<polygon points="230,16 240,4 250,16"/><polygon points="290,16 300,4 310,16"/>' +
-      '<polygon points="350,16 360,4 370,16"/><polygon points="410,16 420,4 430,16"/>' +
-      '<polygon points="470,16 480,4 490,16"/><polygon points="530,16 540,4 550,16"/>' +
-      '<polygon points="590,16 600,4 610,16"/><polygon points="650,16 660,4 670,16"/>' +
-      '<polygon points="710,16 720,4 730,16"/><polygon points="770,16 780,4 790,16"/>' +
-      '</g>' +
-
-      '<!-- Warli border bottom -->' +
-      '<g stroke="#F8FAFC" stroke-width="1.5" opacity=".35">' +
-      '<line x1="0" y1="384" x2="800" y2="384"/><line x1="0" y1="392" x2="800" y2="392"/>' +
-      '<polygon points="10,384 20,396 30,384"/><polygon points="70,384 80,396 90,384"/>' +
-      '<polygon points="150,384 160,396 170,384"/><polygon points="230,384 240,396 250,384"/>' +
-      '<polygon points="310,384 320,396 330,384"/><polygon points="390,384 400,396 410,384"/>' +
-      '<polygon points="470,384 480,396 490,384"/><polygon points="550,384 560,396 570,384"/>' +
-      '<polygon points="630,384 640,396 650,384"/><polygon points="710,384 720,396 730,384"/>' +
-      '<polygon points="770,384 780,396 790,384"/>' +
-      '</g>' +
-
-      '<!-- Dim sun, partially hidden -->' +
-      '<circle cx="400" cy="65" r="22" stroke="#F8FAFC" stroke-width="1.5" fill="none" opacity=".4"/>' +
-      '<g stroke="#F8FAFC" stroke-width="1" opacity=".25">' +
-      '<line x1="400" y1="35" x2="400" y2="28"/><line x1="400" y1="95" x2="400" y2="102"/>' +
-      '<line x1="370" y1="65" x2="363" y2="65"/><line x1="430" y1="65" x2="437" y2="65"/>' +
-      '</g>' +
-
-      '<!-- Heavy clouds covering sky -->' +
-      '<g stroke="#F8FAFC" stroke-width="1.5" fill="none" opacity=".5">' +
-      '<circle cx="160" cy="55" r="18"/><circle cx="185" cy="48" r="22"/><circle cx="215" cy="55" r="18"/>' +
-      '<line x1="142" y1="68" x2="233" y2="68"/>' +
-      '<circle cx="550" cy="50" r="20"/><circle cx="578" cy="42" r="24"/><circle cx="610" cy="50" r="20"/>' +
-      '<line x1="530" y1="65" x2="630" y2="65"/>' +
-      '<circle cx="340" cy="45" r="16"/><circle cx="360" cy="38" r="20"/><circle cx="385" cy="45" r="16"/>' +
-      '</g>' +
-
-      '<!-- Heavy rain -->' +
-      '<g stroke="#F8FAFC" stroke-width="1" opacity=".3">' +
-      '<line x1="160" y1="72" x2="155" y2="95"/><line x1="175" y1="72" x2="170" y2="95"/>' +
-      '<line x1="190" y1="72" x2="185" y2="95"/><line x1="205" y1="72" x2="200" y2="95"/>' +
-      '<line x1="550" y1="68" x2="545" y2="92"/><line x1="565" y1="68" x2="560" y2="92"/>' +
-      '<line x1="580" y1="68" x2="575" y2="92"/><line x1="595" y1="68" x2="590" y2="92"/>' +
-      '<line x1="610" y1="68" x2="605" y2="92"/>' +
-      '<line x1="340" y1="60" x2="335" y2="82"/><line x1="355" y1="60" x2="350" y2="82"/>' +
-      '<line x1="370" y1="60" x2="365" y2="82"/><line x1="385" y1="60" x2="380" y2="82"/>' +
-      '</g>' +
-
-      '<!-- Figure 1 — alone, left, hunched -->' +
-      '<g stroke="#F8FAFC" stroke-width="2" fill="none" opacity=".7">' +
-      '<circle cx="150" cy="195" r="12"/>' +
-      '<polygon points="150,207 135,255 165,255"/>' +
-      '<line x1="140" y1="225" x2="125" y2="240"/><line x1="160" y1="225" x2="165" y2="242"/>' +
-      '<line x1="140" y1="255" x2="132" y2="285"/><line x1="160" y1="255" x2="152" y2="285"/>' +
-      '<line x1="132" y1="285" x2="124" y2="285"/><line x1="152" y1="285" x2="144" y2="285"/>' +
-      '</g>' +
-
-      '<!-- Figure 2 — alone, center, arms crossed/down -->' +
-      '<g stroke="#F8FAFC" stroke-width="2" fill="none" opacity=".7">' +
-      '<circle cx="400" cy="185" r="12"/>' +
-      '<polygon points="400,197 385,245 415,245"/>' +
-      '<line x1="390" y1="218" x2="375" y2="230"/><line x1="410" y1="218" x2="425" y2="230"/>' +
-      '<line x1="390" y1="245" x2="385" y2="280"/><line x1="410" y1="245" x2="415" y2="280"/>' +
-      '<line x1="385" y1="280" x2="377" y2="280"/><line x1="415" y1="280" x2="423" y2="280"/>' +
-      '</g>' +
-
-      '<!-- Figure 3 — alone, right, turned away -->' +
-      '<g stroke="#F8FAFC" stroke-width="2" fill="none" opacity=".7">' +
-      '<circle cx="650" cy="195" r="12"/>' +
-      '<polygon points="650,207 635,255 665,255"/>' +
-      '<line x1="640" y1="225" x2="630" y2="238"/><line x1="660" y1="225" x2="675" y2="240"/>' +
-      '<line x1="640" y1="255" x2="648" y2="285"/><line x1="660" y1="255" x2="668" y2="285"/>' +
-      '<line x1="648" y1="285" x2="656" y2="285"/><line x1="668" y1="285" x2="676" y2="285"/>' +
-      '</g>' +
-
-      '<!-- Bare ground -->' +
-      '<line x1="40" y1="300" x2="760" y2="300" stroke="#F8FAFC" stroke-width="1.5" opacity=".5"/>' +
-
-      '<!-- Sparse/dead plants -->' +
-      '<g stroke="#F8FAFC" stroke-width="1.2" fill="none" opacity=".35">' +
-      '<line x1="100" y1="300" x2="100" y2="285"/><line x1="100" y1="290" x2="95" y2="286"/>' +
-      '<line x1="300" y1="300" x2="300" y2="288"/><line x1="300" y1="293" x2="305" y2="289"/>' +
-      '<line x1="500" y1="300" x2="500" y2="287"/><line x1="500" y1="292" x2="495" y2="288"/>' +
-      '<line x1="700" y1="300" x2="700" y2="289"/><line x1="700" y1="294" x2="705" y2="290"/>' +
-      '</g>' +
-
-      '<!-- Dead tree (left) -->' +
-      '<g stroke="#F8FAFC" stroke-width="1.5" fill="none" opacity=".4">' +
-      '<line x1="70" y1="300" x2="70" y2="250"/>' +
-      '<line x1="70" y1="260" x2="55" y2="245"/><line x1="70" y1="270" x2="85" y2="255"/>' +
-      '</g>' +
-
-      '<!-- Dead tree (right) -->' +
-      '<g stroke="#F8FAFC" stroke-width="1.5" fill="none" opacity=".4">' +
-      '<line x1="730" y1="300" x2="730" y2="252"/>' +
-      '<line x1="730" y1="262" x2="745" y2="247"/><line x1="730" y1="272" x2="715" y2="257"/>' +
-      '</g>' +
-
-      '<!-- Cracked earth -->' +
-      '<g stroke="#F8FAFC" stroke-width="1" opacity=".2">' +
-      '<line x1="200" y1="310" x2="220" y2="325"/><line x1="220" y1="325" x2="215" y2="340"/>' +
-      '<line x1="220" y1="325" x2="235" y2="330"/>' +
-      '<line x1="400" y1="308" x2="415" y2="320"/><line x1="415" y1="320" x2="410" y2="335"/>' +
-      '<line x1="415" y1="320" x2="430" y2="325"/>' +
-      '<line x1="580" y1="310" x2="595" y2="322"/><line x1="595" y1="322" x2="590" y2="338"/>' +
-      '<line x1="595" y1="322" x2="610" y2="328"/>' +
-      '</g>' +
-
-      '<!-- Desolation text -->' +
-      '<text x="400" y="350" fill="#F8FAFC" font-size="13" text-anchor="middle" font-family="sans-serif" opacity=".4">The Commons Withered</text>' +
-      '<text x="400" y="370" fill="#F8FAFC" font-size="10" text-anchor="middle" font-family="sans-serif" opacity=".28">Self-interest consumed the shared ground</text>' +
-      '</svg>';
-  }
-}
+/* ── End story ────────────────────────────── */
 
 /* ── Restart ─────────────────────────────────────────── */
 window.restartGame = function() {
@@ -1903,61 +754,7 @@ window.restartGame = function() {
 
 })();
 </script>
-<script src="../js/game-shell.js?v=9"></script>
-<!-- ImpactMojo Theme Toggle JS -->
 <script src="/js/theme.js"></script>
-<!-- ImpactMojo Paper Plane -->
-<script src="/js/planes.js" defer></script>
-<!-- ImpactMojo Footer -->
-<footer class="im-footer" role="contentinfo">
-<div class="im-footer-content">
-<p class="im-footer-made">Made with &#10084; by <a href="https://www.pinpointventures.in" rel="noopener noreferrer" target="_blank">PinPoint Ventures</a></p>
-<div class="im-footer-grid">
-<div class="im-footer-section">
-<h4>About ImpactMojo</h4>
-<ul>
-<li><a href="../about.html">About Us</a></li>
-<li><a href="../contact.html">Contact</a></li>
-<li><a href="https://github.com/ImpactMojo/ImpactMojo" rel="noopener noreferrer" target="_blank">GitHub</a></li>
-<li><a href="../transparency.html">Transparency</a></li>
-</ul>
-</div>
-<div class="im-footer-section">
-<h4>Legal</h4>
-<ul>
-<li><a href="../privacy-policy.html">Privacy Policy</a></li>
-<li><a href="../terms-of-service.html">Terms of Service</a></li>
-<li><a href="../disclaimer.html">Disclaimer</a></li>
-<li><a href="../data-protection.html">Data Protection</a></li>
-</ul>
-</div>
-<div class="im-footer-section">
-<h4>Quick Links</h4>
-<ul>
-<li><a href="../catalog.html">All Courses</a></li>
-<li><a href="../premium.html">Membership</a></li>
-<li><a href="../coaching.html">Coaching</a></li>
-</ul>
-</div>
-<div class="im-footer-section">
-<h4>Resources</h4>
-<ul>
-<li><a href="../handouts.html">Handouts</a></li>
-<li><a href="../blog.html">Blog</a></li>
-<li><a href="../faq.html">FAQ</a></li>
-<li><a href="../sitemap.html">Sitemap</a></li>
-<li><a href="/docs/" rel="noopener noreferrer" target="_blank">Documentation</a></li>
-</ul>
-</div>
-</div>
-<div class="im-footer-bottom">
-<p>&copy; 2026 ImpactMojo. All content for educational purposes only.</p>
-<p>Released under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" rel="noopener noreferrer license" target="_blank">CC BY-NC-ND 4.0</a> | Supported by <a href="https://www.pinpointventures.in" rel="noopener noreferrer" target="_blank">PinPoint Ventures</a></p>
-</div>
-</div>
-</footer>
-
-
 <!-- Supabase Auth -->
 <script src="/js/vendor/supabase-js-2.114.0.js"></script>
 <script src="/js/state-manager.js"></script>

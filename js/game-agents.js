@@ -124,8 +124,8 @@
         action: action,
         amount: null,
         reasoning: agent.name + ' ' + (action === 'cooperate'
-          ? 'decides to cooperate — ' + p.archetype + ' instincts.'
-          : 'defects — ' + p.archetype + ' calculus.'),
+          ? 'decides to cooperate: ' + p.archetype + ' instincts.'
+          : 'defects: ' + p.archetype + ' calculus.'),
         agent_id: agent.id,
         agent_name: agent.name,
         personality: p.archetype
@@ -159,7 +159,7 @@
       return {
         action: 'contribute',
         amount: amount,
-        reasoning: agent.name + ' contributes ' + amount + ' — ' + p.archetype + ' approach.',
+        reasoning: agent.name + ' contributes ' + amount + ': ' + p.archetype + ' approach.',
         agent_id: agent.id,
         agent_name: agent.name,
         personality: p.archetype
@@ -182,7 +182,7 @@
       return {
         action: 'extract',
         amount: amountE,
-        reasoning: agent.name + ' extracts ' + amountE + (resLevel < 0.4 ? ' — resource is scarce.' : ' — balancing need with sustainability.'),
+        reasoning: agent.name + ' extracts ' + amountE + (resLevel < 0.4 ? ', because the resource is scarce.' : ', balancing need with sustainability.'),
         agent_id: agent.id,
         agent_name: agent.name,
         personality: p.archetype
@@ -199,7 +199,7 @@
       return {
         action: 'bid',
         amount: amountB,
-        reasoning: agent.name + ' bids ' + amountB + ' — ' + (p.risk_tolerance > 0.6 ? 'aggressive' : 'conservative') + ' strategy.',
+        reasoning: agent.name + ' bids ' + amountB + ': ' + (p.risk_tolerance > 0.6 ? 'aggressive' : 'conservative') + ' strategy.',
         agent_id: agent.id,
         agent_name: agent.name,
         personality: p.archetype
@@ -215,7 +215,7 @@
       return {
         action: act,
         amount: null,
-        reasoning: agent.name + (act === 'join' ? ' joins — sees momentum.' : ' waits — needs more adoption.'),
+        reasoning: agent.name + (act === 'join' ? ' joins after seeing momentum.' : ' waits for more adoption.'),
         agent_id: agent.id,
         agent_name: agent.name,
         personality: p.archetype

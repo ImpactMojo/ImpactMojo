@@ -16,10 +16,36 @@ const want = process.argv.slice(2);
 const b = await pw.chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
 const p = await b.newPage({ viewport: { width: 720, height: 900 }, deviceScaleFactor: 2 });
 let bad = 0;
-for (const [k, { draw }] of Object.entries(figures)) {
+// Redraws every outline as an uneven line with a lighter second stroke, as a pen would. The
+// noise is seeded by the shape, so the same drawing gives the same file. Icons and text are left alone.
+const rough = () => {
+  document.querySelectorAll('#fig svg').forEach((s, si) => s.querySelectorAll('path[stroke],circle[stroke],rect[stroke]').forEach((e, ei) => {
+    if (e.closest('defs')) return;
+    const w = parseFloat(e.getAttribute('stroke-width')); if (w > 12) return;
+    const subs = e.tagName === 'path' ? e.getAttribute('d').split(/(?=M)/).filter(d => d.trim()) : [null];
+    const NS = 'http://www.w3.org/2000/svg', dash = e.getAttribute('stroke-dasharray');
+    const line = (el, seed, amp) => {
+      const n = el.getTotalLength(), k = Math.max(3, Math.round(n / 5)); let d = '';
+      const f = [.031, .017, .073].map((q, i) => [q, (seed * (i + 3) * 1.7) % 6.28]);
+      const j = (t, o) => amp * f.reduce((a, [q, p], i) => a + Math.sin(t * q + p + o * (i + 1)) * [.6, .5, .25][i], 0);
+      for (let i = 0; i <= k; i++) { const t = n * i / k, p = el.getPointAtLength(t); d += (i ? 'L' : 'M') + (p.x + j(t, 0)).toFixed(1) + ' ' + (p.y + j(t, 2.1)).toFixed(1); }
+      return d;
+    };
+    const out = [[1.5, w, 1], ...(dash || w > 5 ? [] : [[2.4, w * .45, .6]])].map(([amp, sw, op], pass) => {
+      const d = subs.map((q, qi) => { let el = e; if (q !== null) { el = document.createElementNS(NS, 'path'); el.setAttribute('d', q); s.append(el); } const r = line(el, si * 7 + ei * 3 + qi * 5 + pass * 11 + 1, Math.min(amp, el.getTotalLength() / 40)); if (q !== null) el.remove(); return r; }).join('');
+      const p = document.createElementNS(NS, 'path');
+      p.setAttribute('d', d); p.setAttribute('fill', 'none'); p.setAttribute('stroke', e.getAttribute('stroke')); p.setAttribute('stroke-width', sw); p.setAttribute('stroke-opacity', op);
+      p.setAttribute('stroke-linecap', 'round'); p.setAttribute('stroke-linejoin', 'round'); if (dash) p.setAttribute('stroke-dasharray', dash);
+      return p;
+    });
+    e.setAttribute('stroke', 'none'); e.after(...out);
+  }));
+};
+for (const [k, { draw, rough: uneven }] of Object.entries(figures)) {
   if (want.length && !want.some(w => k === w || k.startsWith(w + '/'))) continue;
   await p.setContent(`<style>${css}</style>${draw()}`);
   await p.evaluate(() => document.fonts.ready);
+  if (uneven) await p.evaluate(rough);
   // Text that runs out of its picture, or type too small for a phone, stops the run.
   const faults = await p.evaluate(() => {
     const out = [], f = document.getElementById('fig').getBoundingClientRect();

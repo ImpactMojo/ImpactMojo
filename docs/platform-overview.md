@@ -77,7 +77,7 @@ Each game:
 
 ---
 
-## Interactive Studios (40 Free Studio tools)
+## Interactive Studios (41 Free Studio tools)
 
 Studios are browser-based workbenches where you build something. Unlike courses (where you read and reflect), studios are hands-on: you follow a guided workflow and produce a real output.
 
@@ -138,17 +138,17 @@ They're organized by track, so you can browse all handouts related to MEL, gende
 
 ---
 
-## Research to Action (7 series, 70 posters)
+## Research to Action (9 series, 90 posters)
 
-Shareable poster series that turn research, evaluation, and policy concepts into visual explainers, ten posters per series across seven series: Research to Action, Data to Decisions, Evaluation in Practice, Research Methods Without Panic, Climate Health & Resilience, Home Truths (development-sector realities), and Policy & Programme Design.
+Shareable poster series that turn research, evaluation, and policy concepts into visual explainers, ten posters per series across nine series: Research to Action, Data to Decisions, Evaluation in Practice, Research Methods Without Panic, Climate Health & Resilience, Home Truths (development-sector realities), Policy & Programme Design, Using AI in Research, and Reading Official Data in South Asia.
 
 **How to use them:** Drop a poster into a training deck or workshop chat to anchor a concept. Print a series for the office wall. Share them on social media or in team channels as conversation starters: each one distils an idea that usually takes a lecture to explain.
 
 ---
 
-## ImpactLex (494 terms)
+## ImpactLex (567 terms)
 
-ImpactLex is a **development sector dictionary**: a searchable, browsable collection of 494 terms, formulas, and case studies with clear, practitioner-friendly definitions. It's hosted on ImpactMojo at [/impactlex/](https://www.impactmojo.in/impactlex/) and works as a Progressive Web App (PWA), which means:
+ImpactLex is a **development sector dictionary**: a searchable, browsable collection of 567 terms, formulas, and case studies with clear, practitioner-friendly definitions. It's hosted on ImpactMojo at [/impactlex/](https://www.impactmojo.in/impactlex/) and works as a Progressive Web App (PWA), which means:
 
 - It **works offline** once you've loaded it: useful when you're in the field without reliable internet
 - You can **add it to your phone's home screen** like a regular app
@@ -306,7 +306,7 @@ Switch languages from the platform interface. This makes ImpactMojo usable for t
 
 ## What's free and what needs a paid plan?
 
-The vast majority of ImpactMojo is **completely free**, and it will stay that way. All 23 flagship and 84 foundational courses, 135 games, 40 Free Studio tools, handouts, ImpactLex, case studies, DevDiscourses, and Dataverse are available at no cost.
+The vast majority of ImpactMojo is **completely free**, and it will stay that way. All 23 flagship and 84 foundational courses, 135 games, 41 Free Studio tools, handouts, ImpactLex, case studies, DevDiscourses, and Dataverse are available at no cost.
 
 Paid memberships (starting at ₹399/month) unlock additional tools, PDF/PNG export from studios, certificates, and priority access to coaching and workshops.
 

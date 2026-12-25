@@ -21,1179 +21,34 @@
 <meta name="twitter:description" content="Decide when to join a new platform and watch value multiply with each user: learn network effects, critical mass and why winner-takes-all markets emerge.">
 <meta name="twitter:image" content="https://www.impactmojo.in/assets/og/games-network-effects-game-e70eb3d8.jpg">
 <!-- share:end -->
-<!-- ImpactMojo Fonts: Amaranth (h1, h2) + Inter (body and smaller headings) + JetBrains Mono (code); set in js/game-shell.js -->
 <link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="/css/site-chrome.css">
+<link rel="stylesheet" href="/css/game-stage.css">
+<link rel="stylesheet" href="/css/game-art.css">
 <style>
-/* ── Reset & Base ───────────────────────────────────────────── */
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { font-size: 16px; scroll-behavior: smooth; }
-body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  background: #0F172A;
-  color: #E2E8F0;
-  line-height: 1.6;
-  min-height: 100vh;
-  overflow-x: hidden;
-}
-
-/* ── Utility ────────────────────────────────────────────────── */
-.hidden { display: none !important; }
-.fade-in { animation: fadeIn 0.5s ease-out forwards; }
-.fade-up { animation: fadeUp 0.6s ease-out forwards; }
-.scale-in { animation: scaleIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
-
-@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-@keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes scaleIn { from { opacity: 0; transform: scale(0.85); } to { opacity: 1; transform: scale(1); } }
-@keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
-@keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
-@keyframes glow { 0%, 100% { box-shadow: 0 0 8px #06B6D466; } 50% { box-shadow: 0 0 24px #06B6D4aa; } }
-@keyframes ripple { 0% { transform: scale(0.8); opacity: 1; } 100% { transform: scale(2.5); opacity: 0; } }
-@keyframes spin { to { transform: rotate(360deg); } }
-@keyframes nodeJoin { 0% { transform: scale(0); opacity: 0; } 60% { transform: scale(1.3); } 100% { transform: scale(1); opacity: 1; } }
-@keyframes edgeDraw { from { stroke-dashoffset: 200; } to { stroke-dashoffset: 0; } }
-@keyframes criticalMassBurst { 0% { transform: scale(1); } 50% { transform: scale(1.15); } 100% { transform: scale(1); } }
-
-/* ── Layout ─────────────────────────────────────────────────── */
-.container {
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 0 1rem;
-}
-
-/* ── Screen: Story Intro ───────────────────────────────────── */
-#story-intro {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  padding: 2rem 1rem;
-  text-align: center;
-}
-
-.story-intro-art {
-  width: 100%;
-  max-width: 820px;
-  margin: 0 auto 2rem;
-}
-
-.story-intro-art svg {
-  width: 100%;
-  height: auto;
-  min-height: 300px;
-  filter: drop-shadow(0 0 24px rgba(6, 182, 212, 0.08));
-}
-
-.story-narrative {
-  max-width: 640px;
-  margin: 0 auto 2rem;
-  font-size: 1.15rem;
-  color: #CBD5E1;
-  line-height: 1.8;
-  font-style: italic;
-}
-
-.story-narrative strong {
-  color: #F8FAFC;
-  font-style: normal;
-}
-
-.story-source {
-  font-size: 0.8rem;
-  color: #475569;
-  margin-top: 1rem;
-  font-style: normal;
-}
-
-/* ── End Screen Warli Art ──────────────────────────────────── */
-.end-warli-art {
-  width: 100%;
-  max-width: 820px;
-  margin: 0 auto 2rem;
-}
-
-.end-warli-art svg {
-  width: 100%;
-  height: auto;
-  min-height: 300px;
-}
-
-/* ── Screen: Welcome ────────────────────────────────────────── */
-#welcome-screen {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 2rem 1rem;
-}
-
-.welcome-header {
-  text-align: center;
-  margin-bottom: 2.5rem;
-}
-
-.welcome-header .tag {
-  display: inline-block;
-  background: linear-gradient(135deg, #06B6D422, #06B6D411);
-  border: 1px solid #06B6D444;
-  color: #06B6D4;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 0.35rem 1rem;
-  border-radius: 100px;
-  margin-bottom: 1rem;
-}
-
-.welcome-header h1 {
-  font-size: clamp(2rem, 5vw, 3.2rem);
-  font-weight: 800;
-  background: linear-gradient(135deg, #F8FAFC, #94A3B8);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  line-height: 1.15;
-  margin-bottom: 1rem;
-}
-
-.welcome-header p {
-  font-size: 1.1rem;
-  color: #94A3B8;
-  max-width: 620px;
-  margin: 0 auto;
-}
-
-.concept-card {
-  background: linear-gradient(135deg, #1E293B, #1a2436);
-  border: 1px solid #334155;
-  border-radius: 16px;
-  padding: 1.75rem;
-  margin-bottom: 2rem;
-  max-width: 700px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.concept-card h3 {
-  color: #06B6D4;
-  font-size: 1rem;
-  font-weight: 600;
-  margin-bottom: 0.75rem;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.concept-card p, .concept-card li {
-  color: #CBD5E1;
-  font-size: 0.95rem;
-}
-
-.concept-card ul {
-  margin-top: 0.5rem;
-  padding-left: 1.2rem;
-}
-
-.concept-card li { margin-bottom: 0.35rem; }
-
-.concept-card .rules {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.75rem;
-  margin-top: 1rem;
-}
-
-.concept-card .rule {
-  background: #0F172A;
-  border-radius: 10px;
-  padding: 0.85rem;
-  text-align: center;
-}
-
-.concept-card .rule .num {
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: #06B6D4;
-}
-
-.concept-card .rule .label {
-  font-size: 0.78rem;
-  color: #94A3B8;
-  margin-top: 0.15rem;
-}
-
-.examples-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.75rem;
-  margin-top: 1rem;
-}
-
-.example-item {
-  background: #0F172A;
-  border: 1px solid #1E293B;
-  border-radius: 10px;
-  padding: 0.8rem;
-  text-align: center;
-}
-
-.example-item .icon { font-size: 1.5rem; margin-bottom: 0.3rem; }
-.example-item .name { font-weight: 600; font-size: 0.9rem; color: #F8FAFC; }
-.example-item .desc { font-size: 0.75rem; color: #64748B; margin-top: 0.15rem; }
-
-/* Agent cards on welcome */
-.agents-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 1rem;
-  max-width: 900px;
-  margin: 0 auto 2.5rem;
-}
-
-.agent-intro-card {
-  background: #1E293B;
-  border: 1px solid #334155;
-  border-radius: 14px;
-  padding: 1.25rem;
-  transition: transform 0.3s, border-color 0.3s;
-}
-
-.agent-intro-card:hover {
-  transform: translateY(-4px);
-  border-color: #475569;
-}
-
-.agent-intro-card .avatar {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 700;
-  font-size: 1.1rem;
-  color: #0F172A;
-  margin-bottom: 0.75rem;
-}
-
-.agent-intro-card .name {
-  font-weight: 700;
-  font-size: 1.05rem;
-  color: #F8FAFC;
-}
-
-.agent-intro-card .role {
-  font-size: 0.8rem;
-  color: #06B6D4;
-  margin-bottom: 0.1rem;
-}
-
-.agent-intro-card .location {
-  font-size: 0.75rem;
-  color: #64748B;
-  margin-bottom: 0.6rem;
-}
-
-.agent-intro-card .desc {
-  font-size: 0.82rem;
-  color: #94A3B8;
-  line-height: 1.5;
-}
-
-/* Buttons */
-.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  background: linear-gradient(135deg, #06B6D4, #0891B2);
-  color: #0F172A;
-  font-weight: 700;
-  font-size: 1.1rem;
-  padding: 0.9rem 2.5rem;
-  border: none;
-  border-radius: 12px;
-  cursor: pointer;
-  transition: transform 0.2s, box-shadow 0.2s;
-  box-shadow: 0 4px 24px #06B6D433;
-}
-
-.btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 32px #06B6D444;
-}
-
-.btn-primary:active { transform: translateY(0); }
-
-.btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  background: #1E293B;
-  color: #E2E8F0;
-  font-weight: 600;
-  font-size: 0.95rem;
-  padding: 0.7rem 1.8rem;
-  border: 1px solid #334155;
-  border-radius: 10px;
-  cursor: pointer;
-  transition: background 0.2s, border-color 0.2s;
-}
-
-.btn-secondary:hover {
-  background: #273449;
-  border-color: #475569;
-}
-
-.start-container { text-align: center; }
-
-/* ── Screen: Game ───────────────────────────────────────────── */
-#game-screen {
-  min-height: 100vh;
-  padding-bottom: 2rem;
-}
-
-/* Top bar */
-.top-bar {
-  background: #1E293B;
-  border-bottom: 1px solid #334155;
-  padding: 0.85rem 1rem;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-}
-
-.top-bar-inner {
-  max-width: 960px;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  flex-wrap: wrap;
-}
-
-.top-bar .stat {
-  text-align: center;
-}
-
-.top-bar .stat .label {
-  font-size: 0.7rem;
-  color: #64748B;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-.top-bar .stat .value {
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: #F8FAFC;
-}
-
-.top-bar .stat .value.cyan { color: #06B6D4; }
-.top-bar .stat .value.amber { color: #F59E0B; }
-.top-bar .stat .value.emerald { color: #10B981; }
-
-/* ── Network Visualization ─────────────────────────────────── */
-.network-container {
-  max-width: 960px;
-  margin: 1.5rem auto;
-  padding: 0 1rem;
-}
-
-.network-viz {
-  background: linear-gradient(135deg, #1E293B, #172032);
-  border: 1px solid #334155;
-  border-radius: 16px;
-  padding: 1.5rem;
-  position: relative;
-  overflow: hidden;
-}
-
-.network-viz.critical-mass {
-  border-color: #F59E0B66;
-  animation: criticalMassBurst 0.6s ease-out;
-}
-
-.network-viz-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 1rem;
-}
-
-.network-viz-header h3 {
-  font-size: 0.9rem;
-  color: #94A3B8;
-  font-weight: 600;
-}
-
-.metcalfe-badge {
-  background: #0F172A;
-  border: 1px solid #334155;
-  border-radius: 8px;
-  padding: 0.3rem 0.75rem;
-  font-size: 0.78rem;
-  color: #06B6D4;
-  font-weight: 600;
-}
-
-.network-svg-wrap {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  position: relative;
-}
-
-.network-svg-wrap svg {
-  width: 100%;
-  height: 100%;
-}
-
-/* Critical mass bar */
-.critical-mass-section {
-  margin-top: 1rem;
-  padding-top: 1rem;
-  border-top: 1px solid #334155;
-}
-
-.cm-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 0.5rem;
-}
-
-.cm-header .cm-label {
-  font-size: 0.8rem;
-  color: #94A3B8;
-  font-weight: 600;
-}
-
-.cm-header .cm-count {
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: #F59E0B;
-}
-
-.cm-bar-track {
-  height: 10px;
-  background: #0F172A;
-  border-radius: 5px;
-  overflow: hidden;
-  position: relative;
-}
-
-.cm-bar-fill {
-  height: 100%;
-  background: linear-gradient(90deg, #334155, #06B6D4);
-  border-radius: 5px;
-  transition: width 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
-  position: relative;
-}
-
-.cm-bar-fill.reached {
-  background: linear-gradient(90deg, #06B6D4, #F59E0B);
-}
-
-.cm-bar-marker {
-  position: absolute;
-  left: 50%;
-  top: -3px;
-  bottom: -3px;
-  width: 2px;
-  background: #F59E0B;
-  border-radius: 1px;
-}
-
-.cm-bar-marker::after {
-  content: 'Critical Mass';
-  position: absolute;
-  bottom: calc(100% + 4px);
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 0.65rem;
-  color: #F59E0B;
-  white-space: nowrap;
-  font-weight: 600;
-}
-
-/* ── Stats + Action Row ────────────────────────────────────── */
-.game-row {
-  max-width: 960px;
-  margin: 1rem auto;
-  padding: 0 1rem;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1rem;
-}
-
-.stats-panel {
-  background: #1E293B;
-  border: 1px solid #334155;
-  border-radius: 14px;
-  padding: 1.25rem;
-}
-
-.stats-panel h3 {
-  font-size: 0.85rem;
-  color: #64748B;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin-bottom: 0.75rem;
-}
-
-.stat-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0.5rem 0;
-  border-bottom: 1px solid #0F172A;
-}
-
-.stat-row:last-child { border-bottom: none; }
-
-.stat-row .s-label {
-  font-size: 0.85rem;
-  color: #94A3B8;
-}
-
-.stat-row .s-value {
-  font-weight: 700;
-  font-size: 1rem;
-}
-
-.stat-row .s-value.cyan { color: #06B6D4; }
-.stat-row .s-value.amber { color: #F59E0B; }
-.stat-row .s-value.emerald { color: #10B981; }
-.stat-row .s-value.rose { color: #FB7185; }
-
-.action-panel {
-  background: #1E293B;
-  border: 1px solid #334155;
-  border-radius: 14px;
-  padding: 1.25rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-}
-
-.action-panel h3 {
-  font-size: 0.85rem;
-  color: #64748B;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin-bottom: 0.75rem;
-}
-
-.action-panel .action-hint {
-  font-size: 0.82rem;
-  color: #94A3B8;
-  margin-bottom: 1rem;
-  line-height: 1.5;
-}
-
-.action-buttons {
-  display: flex;
-  gap: 0.75rem;
-  width: 100%;
-}
-
-.btn-join {
-  flex: 1;
-  padding: 0.85rem 1.5rem;
-  border: none;
-  border-radius: 10px;
-  font-weight: 700;
-  font-size: 1rem;
-  cursor: pointer;
-  background: linear-gradient(135deg, #06B6D4, #0891B2);
-  color: #0F172A;
-  transition: transform 0.2s, box-shadow 0.2s;
-  box-shadow: 0 4px 16px #06B6D433;
-}
-
-.btn-join:hover:not(:disabled) {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px #06B6D444;
-}
-
-.btn-join:disabled {
-  opacity: 0.5;
-  cursor: default;
-}
-
-.btn-wait {
-  flex: 1;
-  padding: 0.85rem 1.5rem;
-  border: 1px solid #475569;
-  border-radius: 10px;
-  font-weight: 700;
-  font-size: 1rem;
-  cursor: pointer;
-  background: #0F172A;
-  color: #94A3B8;
-  transition: transform 0.2s, border-color 0.2s;
-}
-
-.btn-wait:hover:not(:disabled) {
-  transform: translateY(-2px);
-  border-color: #64748B;
-}
-
-.btn-wait:disabled {
-  opacity: 0.5;
-  cursor: default;
-}
-
-.btn-joined-indicator {
-  flex: 1;
-  padding: 0.85rem 1.5rem;
-  border: 2px solid #06B6D4;
-  border-radius: 10px;
-  font-weight: 700;
-  font-size: 1rem;
-  background: #06B6D411;
-  color: #06B6D4;
-  cursor: default;
-}
-
-/* ── Agent Row ──────────────────────────────────────────────── */
-.agents-row {
-  max-width: 960px;
-  margin: 1rem auto;
-  padding: 0 1rem;
-}
-
-.agents-row h3 {
-  font-size: 0.85rem;
-  color: #64748B;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin-bottom: 0.75rem;
-}
-
-.agent-cards-row {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.75rem;
-}
-
-.agent-card {
-  background: #1E293B;
-  border: 1px solid #334155;
-  border-radius: 12px;
-  padding: 1rem;
-  transition: border-color 0.3s, background 0.3s;
-}
-
-.agent-card.joined {
-  border-color: #06B6D466;
-  background: linear-gradient(135deg, #1E293B, #0c2d3a);
-}
-
-.agent-card .a-top {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  margin-bottom: 0.5rem;
-}
-
-.agent-card .a-avatar {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 700;
-  font-size: 0.85rem;
-  color: #0F172A;
-  flex-shrink: 0;
-}
-
-.agent-card .a-name {
-  font-weight: 700;
-  font-size: 0.9rem;
-  color: #F8FAFC;
-}
-
-.agent-card .a-role {
-  font-size: 0.72rem;
-  color: #64748B;
-}
-
-.agent-card .a-status {
-  font-size: 0.78rem;
-  font-weight: 600;
-  padding: 0.3rem 0.6rem;
-  border-radius: 6px;
-  margin-bottom: 0.35rem;
-  display: inline-block;
-}
-
-.agent-card .a-status.joined-status {
-  background: #06B6D422;
-  color: #06B6D4;
-}
-
-.agent-card .a-status.waiting-status {
-  background: #64748B22;
-  color: #64748B;
-}
-
-.agent-card .a-reasoning {
-  font-size: 0.78rem;
-  color: #94A3B8;
-  font-style: italic;
-  line-height: 1.4;
-}
-
-/* ── Adoption Curve Chart ──────────────────────────────────── */
-.chart-section {
-  max-width: 960px;
-  margin: 1.5rem auto;
-  padding: 0 1rem;
-}
-
-.chart-card {
-  background: #1E293B;
-  border: 1px solid #334155;
-  border-radius: 16px;
-  padding: 1.5rem;
-}
-
-.chart-card h3 {
-  font-size: 0.9rem;
-  color: #94A3B8;
-  font-weight: 600;
-  margin-bottom: 1rem;
-}
-
-.chart-svg-wrap {
-  width: 100%;
-  aspect-ratio: 2.5 / 1;
-}
-
-.chart-svg-wrap svg {
-  width: 100%;
-  height: 100%;
-}
-
-/* ── Round Log ──────────────────────────────────────────────── */
-.round-log-section {
-  max-width: 960px;
-  margin: 1rem auto;
-  padding: 0 1rem;
-}
-
-.round-log {
-  background: #1E293B;
-  border: 1px solid #334155;
-  border-radius: 14px;
-  padding: 1.25rem;
-  max-height: 200px;
-  overflow-y: auto;
-}
-
-.round-log h3 {
-  font-size: 0.85rem;
-  color: #64748B;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin-bottom: 0.5rem;
-}
-
-.log-entry {
-  font-size: 0.82rem;
-  color: #94A3B8;
-  padding: 0.35rem 0;
-  border-bottom: 1px solid #0F172A;
-}
-
-.log-entry:last-child { border-bottom: none; }
-.log-entry .log-round { color: #06B6D4; font-weight: 700; }
-.log-entry .log-highlight { color: #F59E0B; font-weight: 600; }
-
-/* ── Screen: End ────────────────────────────────────────────── */
-#end-screen {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 2rem 1rem;
-}
-
-.end-header {
-  text-align: center;
-  margin-bottom: 2rem;
-}
-
-.end-header h1 {
-  font-size: clamp(1.8rem, 4vw, 2.8rem);
-  font-weight: 800;
-  background: linear-gradient(135deg, #06B6D4, #F59E0B);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  margin-bottom: 0.75rem;
-}
-
-.end-header p {
-  color: #94A3B8;
-  font-size: 1.05rem;
-}
-
-.results-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 1rem;
-  max-width: 700px;
-  margin: 0 auto 2rem;
-}
-
-.result-card {
-  background: #1E293B;
-  border: 1px solid #334155;
-  border-radius: 14px;
-  padding: 1.25rem;
-  text-align: center;
-}
-
-.result-card .r-value {
-  font-size: 1.8rem;
-  font-weight: 800;
-}
-
-.result-card .r-value.cyan { color: #06B6D4; }
-.result-card .r-value.amber { color: #F59E0B; }
-.result-card .r-value.emerald { color: #10B981; }
-.result-card .r-value.rose { color: #FB7185; }
-
-.result-card .r-label {
-  font-size: 0.78rem;
-  color: #64748B;
-  margin-top: 0.25rem;
-}
-
-.end-section {
-  background: #1E293B;
-  border: 1px solid #334155;
-  border-radius: 16px;
-  padding: 1.75rem;
-  max-width: 700px;
-  margin: 0 auto 1.5rem;
-}
-
-.end-section h3 {
-  color: #06B6D4;
-  font-size: 1rem;
-  font-weight: 600;
-  margin-bottom: 0.75rem;
-}
-
-.end-section p, .end-section li {
-  color: #CBD5E1;
-  font-size: 0.92rem;
-  line-height: 1.6;
-}
-
-.end-section ul {
-  padding-left: 1.2rem;
-  margin-top: 0.5rem;
-}
-
-.end-section li { margin-bottom: 0.4rem; }
-
-.end-section .example-tag {
-  display: inline-block;
-  background: #06B6D411;
-  border: 1px solid #06B6D433;
-  color: #06B6D4;
-  font-size: 0.75rem;
-  font-weight: 600;
-  padding: 0.2rem 0.6rem;
-  border-radius: 6px;
-  margin: 0.15rem;
-}
-
-.end-chart-wrap {
-  max-width: 700px;
-  margin: 0 auto 2rem;
-}
-
-.play-again-wrap {
-  text-align: center;
-  margin-top: 1rem;
-}
-
-/* ── Loading overlay ───────────────────────────────────────── */
-.loading-overlay {
-  position: fixed;
-  inset: 0;
-  background: #0F172Acc;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 999;
-}
-
-.loading-spinner {
-  width: 40px;
-  height: 40px;
-  border: 3px solid #334155;
-  border-top-color: #06B6D4;
-  border-radius: 50%;
-  animation: spin 0.8s linear infinite;
-}
-
-/* ── Responsive ────────────────────────────────────────────── */
-@media (max-width: 640px) {
-  .game-row {
-    grid-template-columns: 1fr;
-  }
-  .agent-cards-row {
-    grid-template-columns: 1fr;
-  }
-  .concept-card .rules,
-  .examples-grid {
-    grid-template-columns: 1fr;
-  }
-  .top-bar-inner {
-    justify-content: center;
-  }
-  .network-svg-wrap {
-    aspect-ratio: 4/3;
-  }
-  .results-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-/* ── Light mode overrides ── */
-body.light-mode {background:#FFFBF5;color:#1E293B}
-body.light-mode .story-narrative{color:#3D2E1C}
-body.light-mode .story-narrative strong{color:#1A1207}
-body.light-mode .concept-card{background:#FFFFFF;border-color:#E7DDD0}
-body.light-mode .concept-card h3{color:#1A1207}
-body.light-mode .concept-card p{color:#3D2E1C}
-body.light-mode .top-bar{background:#FFFBF5;border-bottom-color:#E7DDD0}
-body.light-mode .stat-label{color:#78350F}
-body.light-mode .stat-value{color:#1E293B}
-body.light-mode .decision-panel{background:#FFFFFF;border-color:#E7DDD0}
-body.light-mode .scenario-card{background:#FFFFFF;border-color:#E7DDD0;color:#1E293B}
-body.light-mode .network-svg-wrap{background:#1E293B}
-body.light-mode .adoption-chart-wrap{background:#1E293B}
-body.light-mode .result-card{background:#FFFFFF;border-color:#E7DDD0}
-body.light-mode .result-card .rc-label{color:#78350F}
-body.light-mode .insight-box{background:#FFF8F0;border-color:#D97706;color:#78350F}
-body.light-mode .example-item{background:#FFFFFF;border-color:#E7DDD0}
-
-/* This page declares one palette and no dark block: in dark mode the site
-   chrome paints the body #0F172A while these tokens stay. The inks above are
-   right on the light surface and about 3:1 on the dark one, so the dark theme
-   takes the brighter pair. */
-@media (prefers-color-scheme: dark){:root{--im-accent:#38BDF8;--im-secondary-accent:#A5B4FC;--im-success:#6EE7B7;}}
-[data-theme="dark"],body.dark-mode,html.dark{--im-accent:#38BDF8;--im-secondary-accent:#A5B4FC;--im-success:#6EE7B7;}
-body:not(.light-mode) .story-source{color:#CBD5E1}
-</style>
-<style>
-/* ===== ImpactMojo Design System ===== */
-:root {
-    --im-primary-bg: #0F172A;
-    --im-secondary-bg: #1E293B;
-    --im-accent: #0369A1;
-    --im-accent-hover: #0284C7;
-    --im-secondary-accent: #4F46E5;
-    --im-success: #047857;
-    --im-text-primary: #F1F5F9;
-    --im-text-secondary: #CBD5E1;
-    --im-text-muted: #94A3B8;
-    --im-card-bg: #1E293B;
-    --im-hover-bg: #334155;
-    --im-border: #334155;
-    --im-nav-bg: rgba(15, 23, 42, 0.95);
-    --im-gradient: linear-gradient(135deg, #0EA5E9 0%, #6366F1 100%);
-}
-[data-theme="light"] {
-    --im-primary-bg: #F8FAFC;
-    --im-secondary-bg: #FFFFFF;
-    --im-accent: #0284C7;
-    --im-accent-hover: #0369A1;
-    --im-text-primary: #0F172A;
-    --im-text-secondary: #475569;
-    --im-text-muted: #94A3B8;
-    --im-card-bg: #FFFFFF;
-    --im-hover-bg: #F1F5F9;
-    --im-border: #E2E8F0;
-    --im-nav-bg: rgba(248, 250, 252, 0.95);
-}
-
-/* ImpactMojo Top Bar */
-.im-topbar {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 9999;
-    background: var(--im-nav-bg, rgba(15, 23, 42, 0.95));
-    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-    border-bottom: 1px solid var(--im-border, #334155);
-    padding: 0.5rem 1rem;
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 0.75rem; flex-wrap: wrap;
-    font-family: 'Inter', sans-serif;
-}
-.im-topbar a { text-decoration: none; }
-.im-topbar-left {
-    display: flex; align-items: center; gap: 0.75rem;
-}
-.im-topbar-home {
-    display: flex; align-items: center; gap: 0.5rem;
-    color: var(--im-text-primary, #F1F5F9);
-    font-weight: 700; font-size: 1rem;
-    background: var(--im-gradient);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    background-clip: text;
-}
-.im-topbar-home svg { width: 24px; height: 24px; flex-shrink: 0; }
-.im-topbar-right {
-    display: flex; align-items: center; gap: 0.5rem;
-}
-.im-premium-btn {
-    background: var(--im-gradient);
-    color: #fff !important;
-    padding: 0.35rem 0.85rem;
-    border-radius: 6px;
-    font-size: 0.8rem;
-    font-weight: 600;
-    display: flex; align-items: center; gap: 0.35rem;
-    transition: opacity 0.2s;
-    -webkit-text-fill-color: #fff;
-}
-.im-browse-btn { display: inline-flex; align-items: center; gap: 0.4rem; font-family: 'Inter', sans-serif; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; color: var(--im-text, #1C1917); background: var(--im-surface, #FFFFFF); border: 1.5px solid var(--im-border, #E2E8F0); padding: 0.5rem 1rem; border-radius: 0.5rem; text-decoration: none; transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease; }
-.im-browse-btn:hover { background: #027AB8; color: #FFFFFF; border-color: var(--im-accent, #0EA5E9); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(14, 165, 233, 0.25); }
-.im-browse-btn svg { width: 14px; height: 14px; }
-@media (prefers-color-scheme: dark) { .im-browse-btn { color: rgba(255,255,255,0.9); background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.18); } .im-browse-btn:hover { background: #027AB8; border-color: var(--im-accent, #0EA5E9); color: #FFFFFF; } }
-.im-premium-btn:hover { opacity: 0.9; }
-.im-premium-btn svg { width: 14px; height: 14px; }
-
-/* Theme Selector - 3 mode */
-.im-theme-selector {
-    display: flex; gap: 2px;
-    background: var(--im-card-bg, #1E293B);
-    border: 1px solid var(--im-border, #334155);
-    border-radius: 8px; padding: 2px;
-}
-.im-theme-btn {
-    background: transparent; border: none;
-    color: var(--im-text-secondary, #94A3B8);
-    padding: 6px; border-radius: 5px; cursor: pointer;
-    transition: all 0.2s; display: flex; align-items: center;
-    justify-content: center; width: 30px; height: 30px;
-}
-.im-theme-btn:hover {
-    background: var(--im-hover-bg, #334155);
-    color: var(--im-text-primary, #F1F5F9);
-}
-.im-theme-btn.active {
-    background: #027AB8;
-    color: #fff;
-}
-.im-theme-btn svg { width: 16px; height: 16px; }
-
-/* Paper Plane */
-.im-paper-plane {
-    position: fixed; top: 15%; right: 8%;
-    width: 120px; height: 120px;
-    opacity: 0.15; z-index: 0;
-    pointer-events: none;
-    animation: im-fly 25s ease-in-out infinite;
-}
-[data-theme="light"] .im-paper-plane { opacity: 0.2; }
-@keyframes im-fly {
-    0%, 100% { transform: translate(0, 0) rotate(0deg); }
-    20% { transform: translate(60px, -40px) rotate(12deg); }
-    40% { transform: translate(120px, 30px) rotate(-8deg); }
-    60% { transform: translate(40px, 60px) rotate(15deg); }
-    80% { transform: translate(-30px, 20px) rotate(-5deg); }
-}
-
-/* ImpactMojo Footer */
-.im-footer {
-    background: var(--im-secondary-bg, #1E293B);
-    border-top: 1px solid var(--im-border, #334155);
-    padding: 2rem 1rem; margin-top: auto;
-    font-family: 'Inter', sans-serif;
-    color: var(--im-text-secondary, #94A3B8);
-}
-.im-footer-content {
-    max-width: 1100px; margin: 0 auto;
-}
-.im-footer-made {
-    text-align: center; margin-bottom: 1.5rem;
-    font-size: 0.9rem; color: var(--im-text-muted, #64748B);
-}
-.im-footer-made a { color: var(--im-accent, #0EA5E9); }
-.im-footer-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 1.5rem; margin-bottom: 1.5rem;
-}
-.im-footer-section h4 {
-    font-family: 'Inter', sans-serif;
-    color: var(--im-text-primary, #F1F5F9);
-    font-size: 0.9rem; margin-bottom: 0.75rem;
-    font-weight: 600;
-}
-.im-footer-section ul { list-style: none; padding: 0; margin: 0; }
-.im-footer-section li { margin-bottom: 0.4rem; }
-.im-footer-section a {
-    color: var(--im-text-secondary, #94A3B8);
-    text-decoration: none; font-size: 0.85rem;
-    transition: color 0.2s;
-}
-.im-footer-section a:hover { color: var(--im-accent, #0EA5E9); }
-.im-footer-bottom {
-    text-align: center; padding-top: 1rem;
-    border-top: 1px solid var(--im-border, #334155);
-    font-size: 0.8rem; color: var(--im-text-muted, #64748B);
-}
-.im-footer-bottom p { margin: 0.25rem 0; }
-.im-footer-bottom a { color: var(--im-accent, #0EA5E9); text-decoration: none; }
-
-/* Mobile Responsive */
-@media (max-width: 768px) {
-    .im-topbar { padding: 0.4rem 0.75rem; gap: 0.5rem; }
-    .im-topbar-home { font-size: 0.85rem; }
-    .im-topbar-home svg { width: 20px; height: 20px; }
-    .im-premium-btn { padding: 0.3rem 0.6rem; font-size: 0.75rem; }
-    .im-theme-btn { width: 26px; height: 26px; padding: 4px; }
-    .im-theme-btn svg { width: 14px; height: 14px; }
-    .im-paper-plane { width: 80px; height: 80px; top: 10%; right: 5%; }
-    .im-footer-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
-}
-@media (max-width: 480px) {
-    .im-footer-grid { grid-template-columns: 1fr; }
-    .im-topbar-home span { display: none; }
-}
-
-/* ImpactMojo Global Font Overrides */
-body { font-family: 'Inter', sans-serif !important; }
-h1, h2, h3, h4, h5, h6 { font-family: 'Inter', sans-serif !important; }
-code, pre, .monospace, kbd, samp { font-family: 'JetBrains Mono', monospace !important; }
-/* Phone: the bar carries six controls and ran 100px past the screen, cutting off Premium and the theme buttons. Browse is hidden (the logo goes home), Premium becomes an icon, and the system-theme button goes (light and dark stay), so the bar stays on one row. */
-@media (max-width: 640px) {
-    .im-topbar { flex-wrap: nowrap; }
-    .im-topbar-right { flex: 1 1 0; min-width: 0; flex-wrap: nowrap; justify-content: flex-end; gap: 0.3rem; }
-    .im-browse-btn { display: none !important; }
-    .im-premium-btn { font-size: 0 !important; gap: 0 !important; padding: 0.45rem !important; min-width: 36px; min-height: 36px; justify-content: center; }
-    .im-premium-btn svg { width: 18px; height: 18px; }
-    .im-theme-btn[data-imtheme="system"] { display: none; }
-    .im-theme-btn { width: 34px; height: 34px; }
-    .im-topbar-home, .im-topbar-right .auth-logged-out, .im-topbar-right .auth-logged-in { display: inline-flex; align-items: center; min-height: 36px; }
-    .tab-btn { min-height: 40px; }
-}
+.screen:not(.hidden),.stack{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);align-content:start}
+.intro:not(.hidden){padding-top:clamp(4px,8vh,80px)}
+@media (max-width:999px){.intro:not(.hidden){padding-top:0}}
+.screen>:is(.btn-start,.btn-restart,.btn-story,.btn-primary,.btn){justify-self:start}
+.big{font:700 3rem/1 Amaranth,Inter,sans-serif;font-variant-numeric:tabular-nums}
+.k,.label{font-size:.86rem;font-weight:600;color:var(--ink2);line-height:1.3}.v,.value{font:700 1.5rem/1.15 Amaranth,Inter,sans-serif;font-variant-numeric:tabular-nums}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+
+#welcome-screen h1{margin-top:4px}.welcome-header p,.concept-card p{margin-top:10px}.tag{font-weight:600;color:var(--ink2)}.concept-card h3,.end-section h3{font:700 1.4rem/1.2 Amaranth,Inter,sans-serif}
+.examples-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 26px;margin-top:14px}.example-item{display:grid;grid-template-columns:26px 1fr;column-gap:10px;padding-top:10px;border-top:1px solid var(--hair)}.example-item .icon{grid-row:1/3;color:var(--link)}.example-item .name{font-weight:700;line-height:1.35}.example-item .desc{font-size:.92rem;line-height:1.4;color:var(--ink2)}
+.rules{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 22px;margin-top:14px;padding:14px 18px;border-radius:14px;background:var(--t-blue)}.rules .num{font:700 1.6rem/1.15 Amaranth,Inter,sans-serif}
+.start-container{position:sticky;bottom:0;padding:12px 0;background:var(--paper)}html[data-theme=dark] [data-scene=network] .ga-dusk{opacity:.3}
+#game-screen:not(.hidden){gap:16px}.top-bar{order:-4}.top-bar-inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 18px;padding-bottom:12px;border-bottom:2px solid var(--ink)}
+.game-row{display:contents}.action-panel{order:-3;padding:16px 20px;border-radius:14px;background:var(--t-blue)}.action-panel h3{font:700 1.3rem/1.2 Amaranth,Inter,sans-serif}.action-hint{min-height:3.1em}.action-buttons{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;min-height:52px}.btn-joined-indicator{grid-column:1/3;align-self:center;font-weight:700;color:var(--i-green)}
+.network-container{order:-2}.network-viz-header,.cm-header{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.metcalfe-badge,.cm-label{font-size:.92rem;font-weight:600;color:var(--ink2)}.cm-count{font-weight:700;font-variant-numeric:tabular-nums}
+.cm-header{margin-top:4px}.cm-bar-track{position:relative;height:14px;margin-top:6px;border-radius:7px;background:var(--track)}.cm-bar-fill{height:100%;border-radius:7px;background:var(--s-blue);transition:width .7s cubic-bezier(.23,1,.32,1)}.cm-bar-fill.reached{background:var(--s-amber)}.cm-bar-marker{position:absolute;left:50%;top:-4px;bottom:-4px;width:3px;margin-left:-1px;background:var(--ink);z-index:1}
+.agents-row{order:-1;padding-top:14px;border-top:1px solid var(--hair)}.agent-cards-row{display:grid;gap:0;margin-top:6px}.agent-card{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:2px 12px;padding:9px 0;border-bottom:1px solid var(--hair);align-items:center}.a-top{display:contents}.a-top>div+div{display:flex;flex-wrap:wrap;gap:0 8px;align-items:baseline}.a-name{font-weight:700}.a-role{font-size:.88rem;color:var(--ink3)}.a-status{font-size:.9rem;font-weight:600;color:var(--ink3);text-align:right}.joined-status{color:var(--i-green)}.a-reasoning{grid-column:2/4;font-size:.92rem;line-height:1.4;color:var(--ink2)}.a-reasoning:empty{display:none}
+.stat-row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--hair);font-size:.96rem}.s-value{font-weight:700;font-variant-numeric:tabular-nums}.s-value.rose,.r-value.rose{color:var(--i-red)}.s-value.emerald,.r-value.emerald{color:var(--i-green)}
+.chart-svg-wrap{margin-top:8px}.chart-svg-wrap svg{display:block;width:100%;height:auto}
+.round-log{max-height:260px;overflow-y:auto}.log-entry{padding:7px 0;border-bottom:1px solid var(--hair);font-size:.93rem}.log-highlight{font-weight:700}.log-round{font-weight:700;color:var(--ink3)}
+.loading-overlay{display:none}
+.end-header p{margin-top:10px;font-size:1.1rem}.results-grid{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 20px;padding:14px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--hair)}.r-value{font:700 1.7rem/1.1 Amaranth,Inter,sans-serif;font-variant-numeric:tabular-nums}.r-label{font-size:.88rem;font-weight:600;color:var(--ink2)}.end-section p+p,.end-section ul+p{margin-top:12px!important}
+@media (max-width:480px){.top-bar-inner{flex-wrap:nowrap;gap:10px}.top-bar .label{font-size:.76rem}.top-bar .value{font-size:1.25rem}.examples-grid{grid-template-columns:1fr}.action-panel{padding:14px 16px}.chart-svg-wrap{overflow-x:auto}.chart-svg-wrap svg{min-width:460px}}
 </style>
 <!-- Google Analytics -->
 <script async src="/js/ga-load.js"></script>
@@ -1202,11 +57,6 @@ code, pre, .monospace, kbd, samp { font-family: 'JetBrains Mono', monospace !imp
 
 <meta name="robots" content="index, follow">
 
-<style>
-/* Body clears fixed im-topbar (added by site-wide audit fix) */
-body { padding-top: 56px; }
-@media (max-width: 768px) { body { padding-top: 52px; } }
-</style>
 <link rel="icon" type="image/png" href="/assets/images/favicon.png">
 <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
 <script type="application/ld+json">
@@ -1224,358 +74,28 @@ body { padding-top: 56px; }
   }
 }
 </script>
-<style>
-.back-link{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;color:inherit;text-decoration:none;margin-bottom:12px;transition:opacity .2s}
-.back-link:hover{opacity:1;text-decoration:none}
-</style>
 </head>
-<body>
-<!-- ImpactMojo Top Bar -->
-<div class="im-topbar" id="imTopbar">
-    <div class="im-topbar-left">
-        <a href="../index.html" class="im-topbar-home">
-            <img src="/assets/images/ImpactMojo%20Logo.png" alt="ImpactMojo" width="24" height="24" style="border-radius:4px;">
-            <span>ImpactMojo</span>
-        </a>
-    </div>
-    <div class="im-topbar-right">
-        <a href="/catalog.html" class="im-browse-btn" title="Browse all content"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Browse</a>
-    
-        <a href="../premium.html" class="im-premium-btn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-            Membership
-        </a>
-        <div class="im-theme-selector" aria-label="Theme selection">
-            <button class="im-theme-btn" data-imtheme="system" title="System theme" aria-label="Use system theme">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-            </button>
-            <button class="im-theme-btn" data-imtheme="light" title="Light theme" aria-label="Use light theme">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-            </button>
-            <button class="im-theme-btn" data-imtheme="dark" title="Dark theme" aria-label="Use dark theme">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-            </button>
-        </div>
-    </div>
-</div>
-
-
+<body class="gs">
+<a href="#main-content" class="skip-link">Skip to the game</a>
+<main class="gs-main" id="main-content">
+<div class="gs-view"><div class="gs-scene" data-scene="network"></div></div>
+<div class="gs-side" tabindex="-1">
+<p class="gs-bar gs-new" data-keep><a href="/Games/">All simulations</a><b>The Network Effects Game</b></p>
 <!-- ═══════════ STORY INTRO SCREEN ═══════════ -->
-<div id="story-intro" class="fade-in">
-  <a href="/game-library.html" class="back-link">← Back to Games</a>
-  <div class="story-intro-art">
-    <svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Warli art illustration showing village networks growing through connections">
-      <!-- Dark earth background for Warli art visibility -->
-      <rect width="800" height="400" fill="#2D1B0E" rx="4"/>
-      <!-- Dotted Warli border frame -->
-      <rect x="8" y="8" width="784" height="384" fill="none" stroke="#F8FAFC" stroke-width="1.5" stroke-dasharray="3,5" rx="4"/>
-      <rect x="16" y="16" width="768" height="368" fill="none" stroke="#F8FAFC" stroke-width="0.8" stroke-dasharray="2,4" rx="3"/>
+<div id="story-intro" class="screen intro">
+  
 
-      <!-- ═══ SCENE 1 (Left): Single lonely figure with one telephone ═══ -->
-      <!-- Single figure - circle head, triangle body, stick limbs -->
-      <circle cx="100" cy="140" r="8" fill="none" stroke="#F8FAFC" stroke-width="1.5"/>
-      <polygon points="100,148 90,175 110,175" fill="none" stroke="#F8FAFC" stroke-width="1.5"/>
-      <line x1="100" y1="175" x2="95" y2="200" stroke="#F8FAFC" stroke-width="1.5"/>
-      <line x1="100" y1="175" x2="105" y2="200" stroke="#F8FAFC" stroke-width="1.5"/>
-      <line x1="100" y1="158" x2="82" y2="168" stroke="#F8FAFC" stroke-width="1.5"/>
-      <line x1="100" y1="158" x2="118" y2="168" stroke="#F8FAFC" stroke-width="1.5"/>
-      <!-- Telephone in hand -->
-      <rect x="115" y="162" width="8" height="12" rx="2" fill="none" stroke="#F8FAFC" stroke-width="1"/>
-      <!-- Loneliness waves (fading outward) -->
-      <circle cx="100" cy="170" r="35" fill="none" stroke="#F8FAFC" stroke-width="0.5" opacity="0.3" stroke-dasharray="4,6"/>
-      <circle cx="100" cy="170" r="50" fill="none" stroke="#F8FAFC" stroke-width="0.4" opacity="0.15" stroke-dasharray="4,8"/>
-      <!-- "1 user" label -->
-      <text x="100" y="225" text-anchor="middle" fill="#F8FAFC" font-size="10" font-family="sans-serif" opacity="0.7">1 connection</text>
-      <!-- Small hut -->
-      <polygon points="70,135 100,110 130,135" fill="none" stroke="#F8FAFC" stroke-width="1"/>
-      <rect x="80" y="135" width="40" height="20" fill="none" stroke="#F8FAFC" stroke-width="1"/>
-
-      <!-- ═══ Arrow from scene 1 to scene 2 ═══ -->
-      <line x1="155" y1="170" x2="195" y2="170" stroke="#F8FAFC" stroke-width="1" stroke-dasharray="4,4" opacity="0.5"/>
-      <polygon points="195,166 205,170 195,174" fill="#F8FAFC" opacity="0.5"/>
-
-      <!-- ═══ SCENE 2 (Center): Inner ring - small village, few connected ═══ -->
-      <!-- Central circle hub -->
-      <circle cx="330" cy="160" r="4" fill="#F8FAFC" opacity="0.4"/>
-
-      <!-- Inner ring: 5 figures holding hands in a circle (radius ~40) -->
-      <!-- Figure 1 (top) -->
-      <circle cx="330" cy="115" r="7" fill="none" stroke="#F8FAFC" stroke-width="1.5"/>
-      <polygon points="330,122 323,143 337,143" fill="none" stroke="#F8FAFC" stroke-width="1.5"/>
-      <line x1="330" y1="143" x2="326" y2="162" stroke="#F8FAFC" stroke-width="1.2"/>
-      <line x1="330" y1="143" x2="334" y2="162" stroke="#F8FAFC" stroke-width="1.2"/>
-
-      <!-- Figure 2 (right-top) -->
-      <circle cx="368" cy="133" r="7" fill="none" stroke="#F8FAFC" stroke-width="1.5"/>
-      <polygon points="368,140 361,161 375,161" fill="none" stroke="#F8FAFC" stroke-width="1.5"/>
-      <line x1="368" y1="161" x2="364" y2="178" stroke="#F8FAFC" stroke-width="1.2"/>
-      <line x1="368" y1="161" x2="372" y2="178" stroke="#F8FAFC" stroke-width="1.2"/>
-
-      <!-- Figure 3 (right-bottom) -->
-      <circle cx="358" cy="188" r="7" fill="none" stroke="#F8FAFC" stroke-width="1.5"/>
-      <polygon points="358,195 351,216 365,216" fill="none" stroke="#F8FAFC" stroke-width="1.5"/>
-      <line x1="358" y1="216" x2="354" y2="232" stroke="#F8FAFC" stroke-width="1.2"/>
-      <line x1="358" y1="216" x2="362" y2="232" stroke="#F8FAFC" stroke-width="1.2"/>
-
-      <!-- Figure 4 (left-bottom) -->
-      <circle cx="302" cy="188" r="7" fill="none" stroke="#F8FAFC" stroke-width="1.5"/>
-      <polygon points="302,195 295,216 309,216" fill="none" stroke="#F8FAFC" stroke-width="1.5"/>
-      <line x1="302" y1="216" x2="298" y2="232" stroke="#F8FAFC" stroke-width="1.2"/>
-      <line x1="302" y1="216" x2="306" y2="232" stroke="#F8FAFC" stroke-width="1.2"/>
-
-      <!-- Figure 5 (left-top) -->
-      <circle cx="292" cy="133" r="7" fill="none" stroke="#F8FAFC" stroke-width="1.5"/>
-      <polygon points="292,140 285,161 299,161" fill="none" stroke="#F8FAFC" stroke-width="1.5"/>
-      <line x1="292" y1="161" x2="288" y2="178" stroke="#F8FAFC" stroke-width="1.2"/>
-      <line x1="292" y1="161" x2="296" y2="178" stroke="#F8FAFC" stroke-width="1.2"/>
-
-      <!-- Connection lines between inner ring figures (hands holding) -->
-      <line x1="323" y1="130" x2="299" y2="140" stroke="#F8FAFC" stroke-width="1" opacity="0.6"/>
-      <line x1="337" y1="130" x2="361" y2="140" stroke="#F8FAFC" stroke-width="1" opacity="0.6"/>
-      <line x1="375" y1="161" x2="365" y2="195" stroke="#F8FAFC" stroke-width="1" opacity="0.6"/>
-      <line x1="351" y1="216" x2="309" y2="216" stroke="#F8FAFC" stroke-width="1" opacity="0.6"/>
-      <line x1="285" y1="161" x2="295" y2="195" stroke="#F8FAFC" stroke-width="1" opacity="0.6"/>
-
-      <!-- Inner ring circle outline -->
-      <circle cx="330" cy="165" r="55" fill="none" stroke="#F8FAFC" stroke-width="0.6" stroke-dasharray="3,5" opacity="0.3"/>
-      <text x="330" y="255" text-anchor="middle" fill="#F8FAFC" font-size="10" font-family="sans-serif" opacity="0.7">5 connections = 25 links</text>
-
-      <!-- ═══ Warli Trees as network nodes between scenes ═══ -->
-      <!-- Tree 1 (between scene 1 and 2) -->
-      <line x1="180" y1="250" x2="180" y2="280" stroke="#F8FAFC" stroke-width="1.5"/>
-      <circle cx="180" cy="242" r="12" fill="none" stroke="#F8FAFC" stroke-width="1"/>
-      <circle cx="172" cy="248" r="8" fill="none" stroke="#F8FAFC" stroke-width="0.8"/>
-      <circle cx="188" cy="248" r="8" fill="none" stroke="#F8FAFC" stroke-width="0.8"/>
-      <!-- Connection line from tree to figures -->
-      <line x1="192" y1="250" x2="285" y2="178" stroke="#F8FAFC" stroke-width="0.5" stroke-dasharray="3,5" opacity="0.4"/>
-
-      <!-- Tree 2 (between scene 2 and 3) -->
-      <line x1="470" y1="250" x2="470" y2="280" stroke="#F8FAFC" stroke-width="1.5"/>
-      <circle cx="470" cy="242" r="12" fill="none" stroke="#F8FAFC" stroke-width="1"/>
-      <circle cx="462" cy="248" r="8" fill="none" stroke="#F8FAFC" stroke-width="0.8"/>
-      <circle cx="478" cy="248" r="8" fill="none" stroke="#F8FAFC" stroke-width="0.8"/>
-      <line x1="458" y1="250" x2="372" y2="178" stroke="#F8FAFC" stroke-width="0.5" stroke-dasharray="3,5" opacity="0.4"/>
-
-      <!-- ═══ Arrow from scene 2 to scene 3 ═══ -->
-      <line x1="395" y1="160" x2="445" y2="140" stroke="#F8FAFC" stroke-width="1" stroke-dasharray="4,4" opacity="0.5"/>
-      <polygon points="443,136 455,138 445,144" fill="#F8FAFC" opacity="0.5"/>
-
-      <!-- ═══ SCENE 3 (Right): Outer rings - massive network, many connected ═══ -->
-      <!-- Center hub -->
-      <circle cx="620" cy="155" r="3" fill="#F8FAFC" opacity="0.5"/>
-
-      <!-- Outer ring figures (12 figures in a large circle, radius ~95) -->
-      <!-- Figure at 0deg (right) -->
-      <circle cx="715" cy="155" r="6" fill="none" stroke="#F8FAFC" stroke-width="1.3"/>
-      <polygon points="715,161 710,177 720,177" fill="none" stroke="#F8FAFC" stroke-width="1.3"/>
-      <line x1="715" y1="177" x2="712" y2="190" stroke="#F8FAFC" stroke-width="1"/>
-      <line x1="715" y1="177" x2="718" y2="190" stroke="#F8FAFC" stroke-width="1"/>
-
-      <!-- Figure at 30deg -->
-      <circle cx="702" cy="108" r="6" fill="none" stroke="#F8FAFC" stroke-width="1.3"/>
-      <polygon points="702,114 697,130 707,130" fill="none" stroke="#F8FAFC" stroke-width="1.3"/>
-
-      <!-- Figure at 60deg -->
-      <circle cx="668" cy="72" r="6" fill="none" stroke="#F8FAFC" stroke-width="1.3"/>
-      <polygon points="668,78 663,94 673,94" fill="none" stroke="#F8FAFC" stroke-width="1.3"/>
-
-      <!-- Figure at 90deg (top) -->
-      <circle cx="620" cy="58" r="6" fill="none" stroke="#F8FAFC" stroke-width="1.3"/>
-      <polygon points="620,64 615,80 625,80" fill="none" stroke="#F8FAFC" stroke-width="1.3"/>
-
-      <!-- Figure at 120deg -->
-      <circle cx="572" cy="72" r="6" fill="none" stroke="#F8FAFC" stroke-width="1.3"/>
-      <polygon points="572,78 567,94 577,94" fill="none" stroke="#F8FAFC" stroke-width="1.3"/>
-
-      <!-- Figure at 150deg -->
-      <circle cx="538" cy="108" r="6" fill="none" stroke="#F8FAFC" stroke-width="1.3"/>
-      <polygon points="538,114 533,130 543,130" fill="none" stroke="#F8FAFC" stroke-width="1.3"/>
-
-      <!-- Figure at 180deg (left) -->
-      <circle cx="525" cy="155" r="6" fill="none" stroke="#F8FAFC" stroke-width="1.3"/>
-      <polygon points="525,161 520,177 530,177" fill="none" stroke="#F8FAFC" stroke-width="1.3"/>
-
-      <!-- Figure at 210deg -->
-      <circle cx="538" cy="202" r="6" fill="none" stroke="#F8FAFC" stroke-width="1.3"/>
-      <polygon points="538,208 533,224 543,224" fill="none" stroke="#F8FAFC" stroke-width="1.3"/>
-
-      <!-- Figure at 240deg -->
-      <circle cx="572" cy="238" r="6" fill="none" stroke="#F8FAFC" stroke-width="1.3"/>
-      <polygon points="572,244 567,260 577,260" fill="none" stroke="#F8FAFC" stroke-width="1.3"/>
-
-      <!-- Figure at 270deg (bottom) -->
-      <circle cx="620" cy="252" r="6" fill="none" stroke="#F8FAFC" stroke-width="1.3"/>
-      <polygon points="620,258 615,274 625,274" fill="none" stroke="#F8FAFC" stroke-width="1.3"/>
-
-      <!-- Figure at 300deg -->
-      <circle cx="668" cy="238" r="6" fill="none" stroke="#F8FAFC" stroke-width="1.3"/>
-      <polygon points="668,244 663,260 673,260" fill="none" stroke="#F8FAFC" stroke-width="1.3"/>
-
-      <!-- Figure at 330deg -->
-      <circle cx="702" cy="202" r="6" fill="none" stroke="#F8FAFC" stroke-width="1.3"/>
-      <polygon points="702,208 697,224 707,224" fill="none" stroke="#F8FAFC" stroke-width="1.3"/>
-
-      <!-- Network connection lines (mesh connecting everyone to everyone - showing n^2) -->
-      <g stroke="#F8FAFC" stroke-width="0.4" opacity="0.2">
-        <line x1="715" y1="155" x2="620" y2="58"/>
-        <line x1="715" y1="155" x2="525" y2="155"/>
-        <line x1="715" y1="155" x2="572" y2="238"/>
-        <line x1="702" y1="108" x2="538" y2="202"/>
-        <line x1="702" y1="108" x2="572" y2="238"/>
-        <line x1="668" y1="72" x2="538" y2="202"/>
-        <line x1="668" y1="72" x2="620" y2="252"/>
-        <line x1="620" y1="58" x2="620" y2="252"/>
-        <line x1="620" y1="58" x2="538" y2="202"/>
-        <line x1="572" y1="72" x2="668" y2="238"/>
-        <line x1="572" y1="72" x2="702" y2="202"/>
-        <line x1="538" y1="108" x2="702" y2="202"/>
-        <line x1="538" y1="108" x2="668" y2="238"/>
-        <line x1="525" y1="155" x2="668" y2="72"/>
-        <line x1="525" y1="155" x2="702" y2="108"/>
-      </g>
-
-      <!-- Outer ring circle -->
-      <circle cx="620" cy="155" r="100" fill="none" stroke="#F8FAFC" stroke-width="0.6" stroke-dasharray="3,5" opacity="0.35"/>
-
-      <!-- Connection ring lines from outer figures to center hub -->
-      <g stroke="#F8FAFC" stroke-width="0.5" opacity="0.25">
-        <line x1="620" y1="155" x2="715" y2="155"/>
-        <line x1="620" y1="155" x2="702" y2="108"/>
-        <line x1="620" y1="155" x2="668" y2="72"/>
-        <line x1="620" y1="155" x2="572" y2="72"/>
-        <line x1="620" y1="155" x2="538" y2="108"/>
-        <line x1="620" y1="155" x2="525" y2="155"/>
-        <line x1="620" y1="155" x2="538" y2="202"/>
-        <line x1="620" y1="155" x2="572" y2="238"/>
-        <line x1="620" y1="155" x2="620" y2="252"/>
-        <line x1="620" y1="155" x2="668" y2="238"/>
-        <line x1="620" y1="155" x2="702" y2="202"/>
-      </g>
-
-      <!-- Adjacent connection ring -->
-      <g stroke="#F8FAFC" stroke-width="0.6" opacity="0.35">
-        <line x1="715" y1="155" x2="702" y2="108"/>
-        <line x1="702" y1="108" x2="668" y2="72"/>
-        <line x1="668" y1="72" x2="620" y2="58"/>
-        <line x1="620" y1="58" x2="572" y2="72"/>
-        <line x1="572" y1="72" x2="538" y2="108"/>
-        <line x1="538" y1="108" x2="525" y2="155"/>
-        <line x1="525" y1="155" x2="538" y2="202"/>
-        <line x1="538" y1="202" x2="572" y2="238"/>
-        <line x1="572" y1="238" x2="620" y2="252"/>
-        <line x1="620" y1="252" x2="668" y2="238"/>
-        <line x1="668" y1="238" x2="702" y2="202"/>
-        <line x1="702" y1="202" x2="715" y2="155"/>
-      </g>
-
-      <text x="620" y="290" text-anchor="middle" fill="#F8FAFC" font-size="10" font-family="sans-serif" opacity="0.7">12 connections = 144 links</text>
-
-      <!-- ═══ Birds carrying messages between groups ═══ -->
-      <!-- Bird 1 (flying from left village to center) -->
-      <g transform="translate(220,100)" opacity="0.8">
-        <path d="M0,0 Q5,-8 10,-3 Q12,-1 15,-5 Q13,0 10,2 Q5,4 0,0Z" fill="none" stroke="#F8FAFC" stroke-width="1.2"/>
-        <!-- Small message line -->
-        <line x1="15" y1="-2" x2="22" y2="-2" stroke="#F8FAFC" stroke-width="0.6" stroke-dasharray="1,2"/>
-      </g>
-
-      <!-- Bird 2 (flying from center to right) -->
-      <g transform="translate(430,80)" opacity="0.8">
-        <path d="M0,0 Q5,-8 10,-3 Q12,-1 15,-5 Q13,0 10,2 Q5,4 0,0Z" fill="none" stroke="#F8FAFC" stroke-width="1.2"/>
-        <line x1="15" y1="-2" x2="22" y2="-2" stroke="#F8FAFC" stroke-width="0.6" stroke-dasharray="1,2"/>
-      </g>
-
-      <!-- Bird 3 (flying higher) -->
-      <g transform="translate(340,55) scale(-1,1)" opacity="0.6">
-        <path d="M0,0 Q5,-8 10,-3 Q12,-1 15,-5 Q13,0 10,2 Q5,4 0,0Z" fill="none" stroke="#F8FAFC" stroke-width="1.2"/>
-      </g>
-
-      <!-- Bird 4 (near right network) -->
-      <g transform="translate(560,45)" opacity="0.7">
-        <path d="M0,0 Q5,-8 10,-3 Q12,-1 15,-5 Q13,0 10,2 Q5,4 0,0Z" fill="none" stroke="#F8FAFC" stroke-width="1.2"/>
-      </g>
-
-      <!-- ═══ Warli Sun (top center) ═══ -->
-      <circle cx="400" cy="40" r="12" fill="none" stroke="#F8FAFC" stroke-width="1.2" opacity="0.6"/>
-      <circle cx="400" cy="40" r="6" fill="none" stroke="#F8FAFC" stroke-width="0.8" opacity="0.4"/>
-      <!-- Sun rays -->
-      <g stroke="#F8FAFC" stroke-width="0.8" opacity="0.4">
-        <line x1="400" y1="24" x2="400" y2="18"/>
-        <line x1="400" y1="56" x2="400" y2="62"/>
-        <line x1="384" y1="40" x2="378" y2="40"/>
-        <line x1="416" y1="40" x2="422" y2="40"/>
-        <line x1="389" y1="29" x2="385" y2="25"/>
-        <line x1="411" y1="29" x2="415" y2="25"/>
-        <line x1="389" y1="51" x2="385" y2="55"/>
-        <line x1="411" y1="51" x2="415" y2="55"/>
-      </g>
-
-      <!-- ═══ Ground line / earth ═══ -->
-      <line x1="30" y1="300" x2="770" y2="300" stroke="#F8FAFC" stroke-width="0.6" stroke-dasharray="6,4" opacity="0.25"/>
-
-      <!-- ═══ Additional Warli trees along bottom ═══ -->
-      <!-- Tree 3 -->
-      <line x1="90" y1="280" x2="90" y2="300" stroke="#F8FAFC" stroke-width="1"/>
-      <circle cx="90" cy="273" r="9" fill="none" stroke="#F8FAFC" stroke-width="0.8"/>
-      <circle cx="84" cy="278" r="6" fill="none" stroke="#F8FAFC" stroke-width="0.6"/>
-      <circle cx="96" cy="278" r="6" fill="none" stroke="#F8FAFC" stroke-width="0.6"/>
-
-      <!-- Tree 4 -->
-      <line x1="720" y1="280" x2="720" y2="300" stroke="#F8FAFC" stroke-width="1"/>
-      <circle cx="720" cy="273" r="9" fill="none" stroke="#F8FAFC" stroke-width="0.8"/>
-      <circle cx="714" cy="278" r="6" fill="none" stroke="#F8FAFC" stroke-width="0.6"/>
-      <circle cx="726" cy="278" r="6" fill="none" stroke="#F8FAFC" stroke-width="0.6"/>
-
-      <!-- ═══ Village cluster paths (dotted paths between groups) ═══ -->
-      <path d="M130,280 Q200,310 280,280" fill="none" stroke="#F8FAFC" stroke-width="0.6" stroke-dasharray="3,5" opacity="0.3"/>
-      <path d="M380,280 Q430,310 480,280" fill="none" stroke="#F8FAFC" stroke-width="0.6" stroke-dasharray="3,5" opacity="0.3"/>
-
-      <!-- ═══ Tiny dancing figures at bottom (celebration) ═══ -->
-      <!-- Dancer 1 -->
-      <circle cx="310" cy="315" r="4" fill="none" stroke="#F8FAFC" stroke-width="0.8" opacity="0.4"/>
-      <polygon points="310,319 306,332 314,332" fill="none" stroke="#F8FAFC" stroke-width="0.8" opacity="0.4"/>
-      <line x1="306" y1="325" x2="298" y2="320" stroke="#F8FAFC" stroke-width="0.7" opacity="0.4"/>
-      <line x1="314" y1="325" x2="322" y2="320" stroke="#F8FAFC" stroke-width="0.7" opacity="0.4"/>
-
-      <!-- Dancer 2 -->
-      <circle cx="330" cy="318" r="4" fill="none" stroke="#F8FAFC" stroke-width="0.8" opacity="0.4"/>
-      <polygon points="330,322 326,335 334,335" fill="none" stroke="#F8FAFC" stroke-width="0.8" opacity="0.4"/>
-      <line x1="326" y1="328" x2="318" y2="323" stroke="#F8FAFC" stroke-width="0.7" opacity="0.4"/>
-      <line x1="334" y1="328" x2="342" y2="323" stroke="#F8FAFC" stroke-width="0.7" opacity="0.4"/>
-
-      <!-- Dancer 3 -->
-      <circle cx="350" cy="315" r="4" fill="none" stroke="#F8FAFC" stroke-width="0.8" opacity="0.4"/>
-      <polygon points="350,319 346,332 354,332" fill="none" stroke="#F8FAFC" stroke-width="0.8" opacity="0.4"/>
-      <line x1="346" y1="325" x2="338" y2="320" stroke="#F8FAFC" stroke-width="0.7" opacity="0.4"/>
-      <line x1="354" y1="325" x2="362" y2="320" stroke="#F8FAFC" stroke-width="0.7" opacity="0.4"/>
-
-      <!-- Connecting hands between dancers -->
-      <line x1="322" y1="320" x2="318" y2="323" stroke="#F8FAFC" stroke-width="0.6" opacity="0.3"/>
-      <line x1="342" y1="323" x2="338" y2="320" stroke="#F8FAFC" stroke-width="0.6" opacity="0.3"/>
-
-      <!-- ═══ Progression label ═══ -->
-      <text x="100" y="370" text-anchor="middle" fill="#F8FAFC" font-size="9" font-family="sans-serif" opacity="0.5">Alone</text>
-      <text x="330" y="370" text-anchor="middle" fill="#F8FAFC" font-size="9" font-family="sans-serif" opacity="0.5">Connected</text>
-      <text x="620" y="370" text-anchor="middle" fill="#F8FAFC" font-size="9" font-family="sans-serif" opacity="0.5">Networked</text>
-
-      <!-- Progression arrows at bottom -->
-      <line x1="140" y1="365" x2="270" y2="365" stroke="#F8FAFC" stroke-width="0.6" opacity="0.3"/>
-      <polygon points="268,362 278,365 268,368" fill="#F8FAFC" opacity="0.3"/>
-      <line x1="390" y1="365" x2="550" y2="365" stroke="#F8FAFC" stroke-width="0.6" opacity="0.3"/>
-      <polygon points="548,362 558,365 548,368" fill="#F8FAFC" opacity="0.3"/>
-    </svg>
-  </div>
-
-  <div class="story-narrative">
+  <div class="story-narrative open">
     In the villages of Maharashtra, a single telephone connects one family. But when every family has one, the value multiplies. <strong>Networks grow by multiplication.</strong> The first user is lonely. The millionth is powerful.
-    <div class="story-source">Inspired by Warli art of the Adivasi communities of Western India</div>
+    
   </div>
 
   <button class="btn-primary" onclick="document.getElementById('story-intro').classList.add('hidden'); document.getElementById('welcome-screen').classList.remove('hidden');">Join the Network &rarr;</button>
 </div>
 
 <!-- ═══════════ WELCOME SCREEN ═══════════ -->
-<div id="welcome-screen" class="hidden fade-in">
-  <div class="container">
+<div id="welcome-screen" class="screen hidden">
+  
     <div class="welcome-header">
       <div class="tag">Platform Economics</div>
       <h1>The Network Effects Game</h1>
@@ -1587,22 +107,22 @@ body { padding-top: 56px; }
       <p>A product becomes <strong>more valuable as more people use it</strong>. WhatsApp is useless if you're the only one on it, but very useful when all your contacts are there. This is Metcalfe's Law: the value of a network grows proportionally to the square of its users (value ~ n<sup>2</sup>).</p>
       <div class="examples-grid">
         <div class="example-item">
-          <div class="icon"><img src="https://cdn.jsdelivr.net/npm/sargam-icons@1.6.7/Icons/Line/si_Chat.svg" width="24" height="24" alt="" class="imx-sargam-icon" aria-hidden="true"></div>
+          <div class="icon"><i data-icon="Chat"></i></div>
           <div class="name">WhatsApp</div>
           <div class="desc">500M+ Indians, replaced SMS</div>
         </div>
         <div class="example-item">
-          <div class="icon"><img src="https://cdn.jsdelivr.net/npm/sargam-icons@1.6.7/Icons/Line/si_Credit_card.svg" width="24" height="24" alt="" class="imx-sargam-icon" aria-hidden="true"></div>
+          <div class="icon"><i data-icon="Credit_card"></i></div>
           <div class="name">UPI</div>
           <div class="desc">300M+ users, digital payments revolution</div>
         </div>
         <div class="example-item">
-          <div class="icon"><img src="https://cdn.jsdelivr.net/npm/sargam-icons@1.6.7/Icons/Line/si_Activity.svg" width="24" height="24" alt="" class="imx-sargam-icon" aria-hidden="true"></div>
+          <div class="icon"><i data-icon="Activity"></i></div>
           <div class="name">PUBG Mobile</div>
           <div class="desc">More players = more fun</div>
         </div>
         <div class="example-item">
-          <div class="icon"><img src="https://cdn.jsdelivr.net/npm/sargam-icons@1.6.7/Icons/Line/si_Direction.svg" width="24" height="24" alt="" class="imx-sargam-icon" aria-hidden="true"></div>
+          <div class="icon"><i data-icon="Direction"></i></div>
           <div class="name">Ola/Uber</div>
           <div class="desc">More riders attract more drivers</div>
         </div>
@@ -1632,38 +152,38 @@ body { padding-top: 56px; }
       </div>
     </div>
 
-    <div class="agents-grid fade-up" id="agents-intro">
+    <div class="who" id="agents-intro">
       <div class="agent-intro-card">
-        <div class="avatar" style="background: #06B6D4;">T</div>
-        <div class="role">Early Adopter</div>
-        <div class="name">Tanvi</div>
-        <div class="location">Bengaluru, Karnataka</div>
-        <div class="desc">Tech enthusiast. Always first to try new platforms. Joins in the first 2 rounds no matter what.</div>
+        <div class="dot" style="background:var(--c-sky)">T</div>
+        <div class="r">Early Adopter</div>
+        <div class="n">Tanvi</div>
+        <div class="r">Bengaluru, Karnataka</div>
+        <div class="d">Tech enthusiast. Always first to try new platforms. Joins in the first 2 rounds no matter what.</div>
       </div>
       <div class="agent-intro-card">
-        <div class="avatar" style="background: #F59E0B;">H</div>
-        <div class="role">Skeptic</div>
-        <div class="name">Harish</div>
-        <div class="location">Lucknow, UP</div>
-        <div class="desc">Cautious and analytical. Waits until at least 40% of people have joined before committing.</div>
+        <div class="dot" style="background:var(--c-amber)">H</div>
+        <div class="r">Skeptic</div>
+        <div class="n">Harish</div>
+        <div class="r">Lucknow, UP</div>
+        <div class="d">Cautious and analytical. Waits until at least 40% of people have joined before committing.</div>
       </div>
       <div class="agent-intro-card">
-        <div class="avatar" style="background: #10B981;">D</div>
-        <div class="role">Influencer</div>
-        <div class="name">Divya</div>
-        <div class="location">Mumbai, Maharashtra</div>
-        <div class="desc">Trend-setter. Joins early and her presence catalyzes others to join the platform.</div>
+        <div class="dot" style="background:var(--c-green)">D</div>
+        <div class="r">Influencer</div>
+        <div class="n">Divya</div>
+        <div class="r">Mumbai, Maharashtra</div>
+        <div class="d">Trend-setter. Joins early and her presence catalyzes others to join the platform.</div>
       </div>
     </div>
 
     <div class="start-container fade-up">
       <button class="btn-primary" onclick="startGame()">Launch the Platform</button>
     </div>
-  </div>
+  
 </div>
 
 <!-- ═══════════ GAME SCREEN ═══════════ -->
-<div id="game-screen" class="hidden">
+<div id="game-screen" class="screen hidden">
   <!-- Top bar -->
   <div class="top-bar">
     <div class="top-bar-inner">
@@ -1693,9 +213,7 @@ body { padding-top: 56px; }
         <h3>Platform Network</h3>
         <div class="metcalfe-badge">Value = n<sup>2</sup> x 5</div>
       </div>
-      <div class="network-svg-wrap">
-        <svg id="network-svg" viewBox="0 0 800 400"></svg>
-      </div>
+      
       <div class="critical-mass-section">
         <div class="cm-header">
           <span class="cm-label">Adoption Progress</span>
@@ -1703,7 +221,7 @@ body { padding-top: 56px; }
         </div>
         <div class="cm-bar-track">
           <div class="cm-bar-marker"></div>
-          <div class="cm-bar-fill" id="cm-bar-fill" style="width: 0%"></div>
+          <div class="cm-bar-fill" id="cm-bar-fill" style="width:0%"></div>
         </div>
       </div>
     </div>
@@ -1743,8 +261,8 @@ body { padding-top: 56px; }
       <h3>Your Decision</h3>
       <div class="action-hint" id="action-hint">Join the platform for 50 tokens, or wait and see how it grows?</div>
       <div class="action-buttons" id="action-buttons">
-        <button class="btn-join" id="btn-join" onclick="playerJoin()">JOIN (50 tokens)</button>
-        <button class="btn-wait" id="btn-wait" onclick="playerWait()">WAIT</button>
+        <button class="btn btn-join" id="btn-join" onclick="playerJoin()">JOIN (50 tokens)</button>
+        <button class="btn btn-secondary btn-wait" id="btn-wait" onclick="playerWait()">WAIT</button>
       </div>
     </div>
   </div>
@@ -1759,29 +277,34 @@ body { padding-top: 56px; }
   <div class="chart-section">
     <div class="chart-card">
       <h3>Adoption Curve (S-Curve)</h3>
-      <div class="chart-svg-wrap">
-        <svg id="adoption-chart" viewBox="0 0 700 250"></svg>
+      <div class="chart-svg-wrap" tabindex="0" role="region" aria-label="Chart of members">
+        <svg id="adoption-chart" role="img" aria-label="Members at the end of each round" viewBox="0 0 700 250"></svg>
       </div>
     </div>
   </div>
 
   <!-- Round log -->
   <div class="round-log-section">
-    <div class="round-log" id="round-log">
+    <div class="round-log" id="round-log" tabindex="0" role="region" aria-label="What happened each round">
       <h3>Event Log</h3>
     </div>
   </div>
 </div>
 
 <!-- ═══════════ END SCREEN ═══════════ -->
-<div id="end-screen" class="hidden"></div>
+<div id="end-screen" class="screen hidden"></div>
 
 <!-- ═══════════ LOADING ═══════════ -->
 <div id="loading-overlay" class="loading-overlay hidden">
   <div class="loading-spinner"></div>
 </div>
+</div>
+</main>
 
-<script src="../js/game-agents.js"></script>
+<script src="/js/game-shell.js"></script>
+<script src="/js/game-art.js"></script>
+<script src="/js/game-art-network.js"></script>
+<script src="/js/game-agents.js"></script>
 <script>
 (function() {
   'use strict';
@@ -1795,9 +318,9 @@ body { padding-top: 56px; }
 
   // ── Agent definitions ──────────────────────────────────────
   var AI_AGENTS = [
-    { id: 'ne-early-adopter', name: 'Tanvi', role: 'Early Adopter', color: '#06B6D4', letter: 'T' },
-    { id: 'ne-skeptic', name: 'Harish', role: 'Skeptic', color: '#F59E0B', letter: 'H' },
-    { id: 'ne-influencer', name: 'Divya', role: 'Influencer', color: '#10B981', letter: 'D' }
+    { id: 'ne-early-adopter', name: 'Tanvi', role: 'Early Adopter', color: 'var(--c-sky)', letter: 'T' },
+    { id: 'ne-skeptic', name: 'Harish', role: 'Skeptic', color: 'var(--c-amber)', letter: 'H' },
+    { id: 'ne-influencer', name: 'Divya', role: 'Influencer', color: 'var(--c-green)', letter: 'D' }
   ];
 
   // NPC simulated users with random thresholds
@@ -1816,23 +339,11 @@ body { padding-top: 56px; }
   // ── All network members (for visualization) ────────────────
   // Index 0 = player, 1-3 = AI agents, 4-9 = NPCs
   var MEMBERS = [
-    { id: 'player', name: 'You', color: '#8B5CF6', letter: 'Y' }
+    { id: 'player', name: 'You', color: 'var(--c-violet)', letter: 'Y' }
   ];
   AI_AGENTS.forEach(function(a) { MEMBERS.push({ id: a.id, name: a.name, color: a.color, letter: a.letter }); });
-  NPCS.forEach(function(n) { MEMBERS.push({ id: n.id, name: n.name, color: '#475569', letter: (MEMBERS.length - 3).toString() }); });
+  NPCS.forEach(function(n) { MEMBERS.push({ id: n.id, name: n.name, color: 'var(--t-slate)', letter: (MEMBERS.length - 3).toString() }); });
 
-  // Network node positions (precomputed circle layout)
-  var NODE_POSITIONS = [];
-  (function() {
-    var cx = 400, cy = 200, rx = 280, ry = 150;
-    for (var i = 0; i < TOTAL_POTENTIAL; i++) {
-      var angle = (2 * Math.PI * i / TOTAL_POTENTIAL) - Math.PI / 2;
-      NODE_POSITIONS.push({
-        x: cx + rx * Math.cos(angle),
-        y: cy + ry * Math.sin(angle)
-      });
-    }
-  })();
 
   // ── Game state ─────────────────────────────────────────────
   var state = {
@@ -1874,7 +385,6 @@ body { padding-top: 56px; }
     $game.classList.add('fade-in');
 
     renderAgentCards();
-    renderNetworkSVG();
     renderAdoptionChart();
     startRound();
   };
@@ -1885,7 +395,7 @@ body { padding-top: 56px; }
     AI_AGENTS.forEach(function(a) {
       html += '<div class="agent-card" id="agent-card-' + a.id + '">'
         + '<div class="a-top">'
-        + '<div class="a-avatar" style="background:' + a.color + '">' + a.letter + '</div>'
+        + '<div class="dot" style="background:' + a.color + '">' + a.letter + '</div>'
         + '<div><div class="a-name">' + a.name + '</div><div class="a-role">' + a.role + '</div></div>'
         + '</div>'
         + '<div class="a-status waiting-status" id="agent-status-' + a.id + '">Considering...</div>'
@@ -1896,82 +406,12 @@ body { padding-top: 56px; }
   }
 
   // ── Network SVG ────────────────────────────────────────────
-  function renderNetworkSVG() {
-    var svg = document.getElementById('network-svg');
-    var html = '<defs>'
-      + '<filter id="glow-filter"><feGaussianBlur stdDeviation="3" result="blur"/>'
-      + '<feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'
-      + '</defs>';
 
-    // Edges group
-    html += '<g id="edges-group"></g>';
 
-    // Nodes
-    for (var i = 0; i < TOTAL_POTENTIAL; i++) {
-      var m = MEMBERS[i];
-      var p = NODE_POSITIONS[i];
-      var isPlayer = i === 0;
-      html += '<g id="node-' + i + '" class="network-node" transform="translate(' + p.x + ',' + p.y + ')">'
-        + '<circle r="' + (isPlayer ? 26 : 22) + '" fill="#1E293B" stroke="#334155" stroke-width="2" id="node-circle-' + i + '"/>'
-        + '<text text-anchor="middle" dominant-baseline="central" fill="#64748B" font-size="' + (isPlayer ? 12 : 10) + '" font-weight="700" id="node-text-' + i + '">'
-        + m.letter + '</text>'
-        + '<text text-anchor="middle" y="' + (isPlayer ? 40 : 35) + '" fill="#64748B" font-size="9" id="node-label-' + i + '">'
-        + m.name + '</text>'
-        + '</g>';
-    }
-
-    svg.innerHTML = html;
-  }
-
+  // tells the drawing who has joined; the rules never read it back
   function updateNetworkViz() {
-    var joinedIndices = [];
-    for (var i = 0; i < TOTAL_POTENTIAL; i++) {
-      var m = MEMBERS[i];
-      var isJoined = isMemberJoined(m.id);
-      var circle = document.getElementById('node-circle-' + i);
-      var text = document.getElementById('node-text-' + i);
-      var label = document.getElementById('node-label-' + i);
-
-      if (isJoined) {
-        joinedIndices.push(i);
-        circle.setAttribute('fill', m.color + '33');
-        circle.setAttribute('stroke', m.color);
-        circle.setAttribute('stroke-width', '3');
-        if (m.id.startsWith('npc')) {
-          circle.setAttribute('fill', '#06B6D422');
-          circle.setAttribute('stroke', '#06B6D4');
-        }
-        text.setAttribute('fill', '#F8FAFC');
-        label.setAttribute('fill', '#CBD5E1');
-        circle.setAttribute('filter', 'url(#glow-filter)');
-      } else {
-        circle.setAttribute('fill', '#1E293B');
-        circle.setAttribute('stroke', '#334155');
-        circle.setAttribute('stroke-width', '2');
-        text.setAttribute('fill', '#64748B');
-        label.setAttribute('fill', '#64748B');
-        circle.removeAttribute('filter');
-      }
-    }
-
-    // Draw edges between all joined members
-    var edgesHtml = '';
-    for (var a = 0; a < joinedIndices.length; a++) {
-      for (var b = a + 1; b < joinedIndices.length; b++) {
-        var pa = NODE_POSITIONS[joinedIndices[a]];
-        var pb = NODE_POSITIONS[joinedIndices[b]];
-        edgesHtml += '<line x1="' + pa.x + '" y1="' + pa.y + '" x2="' + pb.x + '" y2="' + pb.y + '" '
-          + 'stroke="#06B6D4" stroke-width="1.5" opacity="0.3" '
-          + 'stroke-dasharray="200" style="animation: edgeDraw 0.6s ease-out forwards"/>';
-      }
-    }
-    document.getElementById('edges-group').innerHTML = edgesHtml;
-
-    // Critical mass visual
-    var viz = document.getElementById('network-viz');
-    if (state.memberCount >= CRITICAL_MASS && !viz.classList.contains('critical-mass')) {
-      viz.classList.add('critical-mass');
-    }
+    if (!window.GameArt) return;
+    GameArt.set({ on: MEMBERS.map(function(m, i) { return i; }).filter(function(i) { return isMemberJoined(MEMBERS[i].id); }), mass: state.criticalMassReached });
   }
 
   function isMemberJoined(memberId) {
@@ -1987,7 +427,7 @@ body { padding-top: 56px; }
   function renderAdoptionChart() {
     var svg = document.getElementById('adoption-chart');
     var w = 700, h = 250;
-    var padL = 50, padR = 20, padT = 20, padB = 40;
+    var padL = 50, padR = 20, padT = 26, padB = 54;
     var chartW = w - padL - padR;
     var chartH = h - padT - padB;
 
@@ -1996,33 +436,33 @@ body { padding-top: 56px; }
     // Grid lines
     for (var i = 0; i <= TOTAL_POTENTIAL; i += 2) {
       var y = padT + chartH - (i / TOTAL_POTENTIAL) * chartH;
-      html += '<line x1="' + padL + '" y1="' + y + '" x2="' + (w - padR) + '" y2="' + y + '" stroke="#1E293B" stroke-width="1"/>';
-      html += '<text x="' + (padL - 8) + '" y="' + (y + 4) + '" text-anchor="end" fill="#64748B" font-size="10">' + i + '</text>';
+      html += '<line x1="' + padL + '" y1="' + y + '" x2="' + (w - padR) + '" y2="' + y + '" stroke="var(--hair)" stroke-width="1"/>';
+      html += '<text x="' + (padL - 8) + '" y="' + (y + 4) + '" text-anchor="end" fill="var(--ink3)" font-size="16">' + i + '</text>';
     }
 
     // X axis labels
     for (var r = 0; r <= TOTAL_ROUNDS; r++) {
       var x = padL + (r / TOTAL_ROUNDS) * chartW;
-      html += '<text x="' + x + '" y="' + (h - 10) + '" text-anchor="middle" fill="#64748B" font-size="10">' + r + '</text>';
+      html += '<text x="' + x + '" y="' + (h - 30) + '" text-anchor="middle" fill="var(--ink3)" font-size="16">' + r + '</text>';
     }
 
     // Critical mass line
     var cmY = padT + chartH - (CRITICAL_MASS / TOTAL_POTENTIAL) * chartH;
-    html += '<line x1="' + padL + '" y1="' + cmY + '" x2="' + (w - padR) + '" y2="' + cmY + '" stroke="#F59E0B" stroke-width="1" stroke-dasharray="6,4" opacity="0.6"/>';
-    html += '<text x="' + (w - padR - 4) + '" y="' + (cmY - 6) + '" text-anchor="end" fill="#F59E0B" font-size="9" font-weight="600">Critical Mass (5)</text>';
+    html += '<line x1="' + padL + '" y1="' + cmY + '" x2="' + (w - padR) + '" y2="' + cmY + '" stroke="var(--s-amber)" stroke-width="1" stroke-dasharray="6,4" opacity="0.6"/>';
+    html += '<text x="' + (w - padR - 4) + '" y="' + (cmY - 6) + '" text-anchor="end" fill="var(--i-amber)" font-size="16" font-weight="600">Critical Mass (5)</text>';
 
     // Axis labels
-    html += '<text x="' + (padL + chartW / 2) + '" y="' + (h - 0) + '" text-anchor="middle" fill="#64748B" font-size="10">Round</text>';
-    html += '<text x="12" y="' + (padT + chartH / 2) + '" text-anchor="middle" fill="#64748B" font-size="10" transform="rotate(-90, 12, ' + (padT + chartH / 2) + ')">Members</text>';
+    html += '<text x="' + (padL + chartW / 2) + '" y="' + (h - 6) + '" text-anchor="middle" fill="var(--ink3)" font-size="16">Round</text>';
+    html += '<text x="12" y="' + (padT + chartH / 2) + '" text-anchor="middle" fill="var(--ink3)" font-size="16" transform="rotate(-90, 12, ' + (padT + chartH / 2) + ')">Members</text>';
 
     // Data line placeholder
-    html += '<polyline id="adoption-line" fill="none" stroke="#06B6D4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points=""/>';
+    html += '<polyline id="adoption-line" fill="none" stroke="var(--s-blue)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points=""/>';
     html += '<polyline id="adoption-area" fill="url(#area-gradient)" opacity="0.3" points=""/>';
 
     // Gradient
     html += '<defs><linearGradient id="area-gradient" x1="0" y1="0" x2="0" y2="1">'
-      + '<stop offset="0%" stop-color="#06B6D4" stop-opacity="0.4"/>'
-      + '<stop offset="100%" stop-color="#06B6D4" stop-opacity="0"/>'
+      + '<stop offset="0%" stop-color="var(--s-blue)" stop-opacity="0.4"/>'
+      + '<stop offset="100%" stop-color="var(--s-blue)" stop-opacity="0"/>'
       + '</linearGradient></defs>';
 
     // Data points placeholder
@@ -2033,7 +473,7 @@ body { padding-top: 56px; }
 
   function updateAdoptionChart() {
     var w = 700, h = 250;
-    var padL = 50, padR = 20, padT = 20, padB = 40;
+    var padL = 50, padR = 20, padT = 26, padB = 54;
     var chartW = w - padL - padR;
     var chartH = h - padT - padB;
 
@@ -2048,8 +488,8 @@ body { padding-top: 56px; }
       points += x + ',' + y + ' ';
       areaPoints += x + ',' + y + ' ';
 
-      var dotColor = state.adoptionData[i] >= CRITICAL_MASS ? '#F59E0B' : '#06B6D4';
-      dotsHtml += '<circle cx="' + x + '" cy="' + y + '" r="4" fill="' + dotColor + '" stroke="#0F172A" stroke-width="2"/>';
+      var dotColor = state.adoptionData[i] >= CRITICAL_MASS ? 'var(--s-amber)' : 'var(--s-blue)';
+      dotsHtml += '<circle cx="' + x + '" cy="' + y + '" r="4" fill="' + dotColor + '" stroke="var(--paper)" stroke-width="2"/>';
     }
 
     // Close area polygon
@@ -2125,8 +565,8 @@ body { padding-top: 56px; }
       var value = calcPlatformValue();
       var perMember = state.memberCount > 0 ? Math.round(value / state.memberCount) : 0;
       actionHint.innerHTML = 'Platform has <strong>' + state.memberCount + '</strong> members. Value per member: <strong>' + perMember + '</strong> tokens/round. Join cost: 50 tokens.';
-      actionButtons.innerHTML = '<button class="btn-join" id="btn-join" onclick="playerJoin()">JOIN (50 tokens)</button>'
-        + '<button class="btn-wait" id="btn-wait" onclick="playerWait()">WAIT</button>';
+      actionButtons.innerHTML = '<button class="btn btn-join" id="btn-join" onclick="playerJoin()">JOIN (50 tokens)</button>'
+        + '<button class="btn btn-secondary btn-wait" id="btn-wait" onclick="playerWait()">WAIT</button>';
     }
 
     // Reset agent status displays
@@ -2394,267 +834,12 @@ body { padding-top: 56px; }
     }
 
     // Build end screen
-    var html = '<div class="container">'
+    var html = '<div class="stack">'
       + '<div class="end-header fade-up">'
       + '<h1>Game Complete</h1>'
       + '<p>' + outcomeMsg + '</p>'
       + '</div>';
 
-    // Warli art for end screen based on outcome
-    var warliEndArt = '';
-    if (state.memberCount >= CRITICAL_MASS && joined && netProfit > 0) {
-      // SUCCESS: Thriving network - large celebration scene
-      warliEndArt = '<div class="end-warli-art fade-up">'
-        + '<svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Warli art: celebration of a thriving network">'
-        + '<rect width="800" height="400" fill="#2D1B0E" rx="4"/>'
-        // Dotted border
-        + '<rect x="8" y="8" width="784" height="384" fill="none" stroke="#F8FAFC" stroke-width="1.2" stroke-dasharray="3,5" rx="4"/>'
-        // Sun - large, radiating prosperity
-        + '<circle cx="400" cy="55" r="20" fill="none" stroke="#F8FAFC" stroke-width="1.5" opacity="0.7"/>'
-        + '<circle cx="400" cy="55" r="10" fill="none" stroke="#F8FAFC" stroke-width="1" opacity="0.5"/>'
-        + '<line x1="400" y1="30" x2="400" y2="22" stroke="#F8FAFC" stroke-width="1" opacity="0.5"/>'
-        + '<line x1="400" y1="80" x2="400" y2="88" stroke="#F8FAFC" stroke-width="1" opacity="0.5"/>'
-        + '<line x1="375" y1="55" x2="367" y2="55" stroke="#F8FAFC" stroke-width="1" opacity="0.5"/>'
-        + '<line x1="425" y1="55" x2="433" y2="55" stroke="#F8FAFC" stroke-width="1" opacity="0.5"/>'
-        + '<line x1="383" y1="38" x2="378" y2="33" stroke="#F8FAFC" stroke-width="1" opacity="0.5"/>'
-        + '<line x1="417" y1="38" x2="422" y2="33" stroke="#F8FAFC" stroke-width="1" opacity="0.5"/>'
-        + '<line x1="383" y1="72" x2="378" y2="77" stroke="#F8FAFC" stroke-width="1" opacity="0.5"/>'
-        + '<line x1="417" y1="72" x2="422" y2="77" stroke="#F8FAFC" stroke-width="1" opacity="0.5"/>'
-        // Large celebration circle of dancers (10 figures around center)
-        + '<circle cx="400" cy="200" r="110" fill="none" stroke="#F8FAFC" stroke-width="0.5" stroke-dasharray="3,6" opacity="0.25"/>'
-        // Dancer 1 (top)
-        + '<circle cx="400" cy="90" r="8" fill="none" stroke="#F8FAFC" stroke-width="1.5"/>'
-        + '<polygon points="400,98 392,120 408,120" fill="none" stroke="#F8FAFC" stroke-width="1.5"/>'
-        + '<line x1="392" y1="108" x2="378" y2="100" stroke="#F8FAFC" stroke-width="1.2"/>'
-        + '<line x1="408" y1="108" x2="422" y2="100" stroke="#F8FAFC" stroke-width="1.2"/>'
-        + '<line x1="400" y1="120" x2="394" y2="140" stroke="#F8FAFC" stroke-width="1.2"/>'
-        + '<line x1="400" y1="120" x2="406" y2="140" stroke="#F8FAFC" stroke-width="1.2"/>'
-        // Dancer 2 (top-right)
-        + '<circle cx="495" cy="125" r="8" fill="none" stroke="#F8FAFC" stroke-width="1.5"/>'
-        + '<polygon points="495,133 487,155 503,155" fill="none" stroke="#F8FAFC" stroke-width="1.5"/>'
-        + '<line x1="487" y1="143" x2="475" y2="135" stroke="#F8FAFC" stroke-width="1.2"/>'
-        + '<line x1="503" y1="143" x2="515" y2="135" stroke="#F8FAFC" stroke-width="1.2"/>'
-        + '<line x1="495" y1="155" x2="490" y2="172" stroke="#F8FAFC" stroke-width="1.2"/>'
-        + '<line x1="495" y1="155" x2="500" y2="172" stroke="#F8FAFC" stroke-width="1.2"/>'
-        // Dancer 3 (right)
-        + '<circle cx="510" cy="200" r="8" fill="none" stroke="#F8FAFC" stroke-width="1.5"/>'
-        + '<polygon points="510,208 502,230 518,230" fill="none" stroke="#F8FAFC" stroke-width="1.5"/>'
-        + '<line x1="502" y1="218" x2="490" y2="210" stroke="#F8FAFC" stroke-width="1.2"/>'
-        + '<line x1="518" y1="218" x2="530" y2="210" stroke="#F8FAFC" stroke-width="1.2"/>'
-        + '<line x1="510" y1="230" x2="505" y2="248" stroke="#F8FAFC" stroke-width="1.2"/>'
-        + '<line x1="510" y1="230" x2="515" y2="248" stroke="#F8FAFC" stroke-width="1.2"/>'
-        // Dancer 4 (bottom-right)
-        + '<circle cx="475" cy="285" r="8" fill="none" stroke="#F8FAFC" stroke-width="1.5"/>'
-        + '<polygon points="475,293 467,315 483,315" fill="none" stroke="#F8FAFC" stroke-width="1.5"/>'
-        + '<line x1="467" y1="303" x2="455" y2="295" stroke="#F8FAFC" stroke-width="1.2"/>'
-        + '<line x1="483" y1="303" x2="495" y2="295" stroke="#F8FAFC" stroke-width="1.2"/>'
-        + '<line x1="475" y1="315" x2="470" y2="332" stroke="#F8FAFC" stroke-width="1.2"/>'
-        + '<line x1="475" y1="315" x2="480" y2="332" stroke="#F8FAFC" stroke-width="1.2"/>'
-        // Dancer 5 (bottom)
-        + '<circle cx="400" cy="310" r="8" fill="none" stroke="#F8FAFC" stroke-width="1.5"/>'
-        + '<polygon points="400,318 392,340 408,340" fill="none" stroke="#F8FAFC" stroke-width="1.5"/>'
-        + '<line x1="392" y1="328" x2="378" y2="320" stroke="#F8FAFC" stroke-width="1.2"/>'
-        + '<line x1="408" y1="328" x2="422" y2="320" stroke="#F8FAFC" stroke-width="1.2"/>'
-        + '<line x1="400" y1="340" x2="394" y2="358" stroke="#F8FAFC" stroke-width="1.2"/>'
-        + '<line x1="400" y1="340" x2="406" y2="358" stroke="#F8FAFC" stroke-width="1.2"/>'
-        // Dancer 6 (bottom-left)
-        + '<circle cx="325" cy="285" r="8" fill="none" stroke="#F8FAFC" stroke-width="1.5"/>'
-        + '<polygon points="325,293 317,315 333,315" fill="none" stroke="#F8FAFC" stroke-width="1.5"/>'
-        + '<line x1="317" y1="303" x2="305" y2="295" stroke="#F8FAFC" stroke-width="1.2"/>'
-        + '<line x1="333" y1="303" x2="345" y2="295" stroke="#F8FAFC" stroke-width="1.2"/>'
-        + '<line x1="325" y1="315" x2="320" y2="332" stroke="#F8FAFC" stroke-width="1.2"/>'
-        + '<line x1="325" y1="315" x2="330" y2="332" stroke="#F8FAFC" stroke-width="1.2"/>'
-        // Dancer 7 (left)
-        + '<circle cx="290" cy="200" r="8" fill="none" stroke="#F8FAFC" stroke-width="1.5"/>'
-        + '<polygon points="290,208 282,230 298,230" fill="none" stroke="#F8FAFC" stroke-width="1.5"/>'
-        + '<line x1="282" y1="218" x2="270" y2="210" stroke="#F8FAFC" stroke-width="1.2"/>'
-        + '<line x1="298" y1="218" x2="310" y2="210" stroke="#F8FAFC" stroke-width="1.2"/>'
-        + '<line x1="290" y1="230" x2="285" y2="248" stroke="#F8FAFC" stroke-width="1.2"/>'
-        + '<line x1="290" y1="230" x2="295" y2="248" stroke="#F8FAFC" stroke-width="1.2"/>'
-        // Dancer 8 (top-left)
-        + '<circle cx="305" cy="125" r="8" fill="none" stroke="#F8FAFC" stroke-width="1.5"/>'
-        + '<polygon points="305,133 297,155 313,155" fill="none" stroke="#F8FAFC" stroke-width="1.5"/>'
-        + '<line x1="297" y1="143" x2="285" y2="135" stroke="#F8FAFC" stroke-width="1.2"/>'
-        + '<line x1="313" y1="143" x2="325" y2="135" stroke="#F8FAFC" stroke-width="1.2"/>'
-        + '<line x1="305" y1="155" x2="300" y2="172" stroke="#F8FAFC" stroke-width="1.2"/>'
-        + '<line x1="305" y1="155" x2="310" y2="172" stroke="#F8FAFC" stroke-width="1.2"/>'
-        // Hand connections between all dancers (ring)
-        + '<line x1="422" y1="100" x2="475" y2="135" stroke="#F8FAFC" stroke-width="0.8" opacity="0.5"/>'
-        + '<line x1="515" y1="135" x2="530" y2="210" stroke="#F8FAFC" stroke-width="0.8" opacity="0.5"/>'
-        + '<line x1="530" y1="210" x2="495" y2="295" stroke="#F8FAFC" stroke-width="0.8" opacity="0.5"/>'
-        + '<line x1="455" y1="295" x2="422" y2="320" stroke="#F8FAFC" stroke-width="0.8" opacity="0.5"/>'
-        + '<line x1="378" y1="320" x2="345" y2="295" stroke="#F8FAFC" stroke-width="0.8" opacity="0.5"/>'
-        + '<line x1="305" y1="295" x2="270" y2="210" stroke="#F8FAFC" stroke-width="0.8" opacity="0.5"/>'
-        + '<line x1="270" y1="210" x2="285" y2="135" stroke="#F8FAFC" stroke-width="0.8" opacity="0.5"/>'
-        + '<line x1="325" y1="135" x2="378" y2="100" stroke="#F8FAFC" stroke-width="0.8" opacity="0.5"/>'
-        // Cross connections showing rich network
-        + '<g stroke="#F8FAFC" stroke-width="0.3" opacity="0.15">'
-        + '<line x1="400" y1="98" x2="510" y2="208"/>'
-        + '<line x1="400" y1="98" x2="290" y2="208"/>'
-        + '<line x1="400" y1="98" x2="400" y2="318"/>'
-        + '<line x1="495" y1="133" x2="325" y2="293"/>'
-        + '<line x1="305" y1="133" x2="475" y2="293"/>'
-        + '<line x1="290" y1="208" x2="510" y2="208"/>'
-        + '</g>'
-        // Trees flanking the scene
-        + '<line x1="100" y1="280" x2="100" y2="320" stroke="#F8FAFC" stroke-width="1.5"/>'
-        + '<circle cx="100" cy="270" r="14" fill="none" stroke="#F8FAFC" stroke-width="1"/>'
-        + '<circle cx="90" cy="276" r="9" fill="none" stroke="#F8FAFC" stroke-width="0.8"/>'
-        + '<circle cx="110" cy="276" r="9" fill="none" stroke="#F8FAFC" stroke-width="0.8"/>'
-        + '<line x1="700" y1="280" x2="700" y2="320" stroke="#F8FAFC" stroke-width="1.5"/>'
-        + '<circle cx="700" cy="270" r="14" fill="none" stroke="#F8FAFC" stroke-width="1"/>'
-        + '<circle cx="690" cy="276" r="9" fill="none" stroke="#F8FAFC" stroke-width="0.8"/>'
-        + '<circle cx="710" cy="276" r="9" fill="none" stroke="#F8FAFC" stroke-width="0.8"/>'
-        // Birds in celebration
-        + '<g transform="translate(160,80)" opacity="0.6"><path d="M0,0 Q5,-8 10,-3 Q12,-1 15,-5 Q13,0 10,2 Q5,4 0,0Z" fill="none" stroke="#F8FAFC" stroke-width="1.2"/></g>'
-        + '<g transform="translate(600,70)" opacity="0.6"><path d="M0,0 Q5,-8 10,-3 Q12,-1 15,-5 Q13,0 10,2 Q5,4 0,0Z" fill="none" stroke="#F8FAFC" stroke-width="1.2"/></g>'
-        + '<g transform="translate(200,50) scale(-1,1)" opacity="0.5"><path d="M0,0 Q5,-8 10,-3 Q12,-1 15,-5 Q13,0 10,2 Q5,4 0,0Z" fill="none" stroke="#F8FAFC" stroke-width="1.2"/></g>'
-        + '<g transform="translate(560,55)" opacity="0.5"><path d="M0,0 Q5,-8 10,-3 Q12,-1 15,-5 Q13,0 10,2 Q5,4 0,0Z" fill="none" stroke="#F8FAFC" stroke-width="1.2"/></g>'
-        // Small huts on sides
-        + '<polygon points="80,180 100,155 120,180" fill="none" stroke="#F8FAFC" stroke-width="1" opacity="0.4"/>'
-        + '<rect x="88" y="180" width="24" height="16" fill="none" stroke="#F8FAFC" stroke-width="0.8" opacity="0.4"/>'
-        + '<polygon points="680,180 700,155 720,180" fill="none" stroke="#F8FAFC" stroke-width="1" opacity="0.4"/>'
-        + '<rect x="688" y="180" width="24" height="16" fill="none" stroke="#F8FAFC" stroke-width="0.8" opacity="0.4"/>'
-        // Ground
-        + '<line x1="30" y1="360" x2="770" y2="360" stroke="#F8FAFC" stroke-width="0.5" stroke-dasharray="6,4" opacity="0.2"/>'
-        + '<text x="400" y="385" text-anchor="middle" fill="#F8FAFC" font-size="11" font-family="sans-serif" opacity="0.5">The network thrives: every connection multiplies value</text>'
-        + '</svg></div>';
-    } else if (state.memberCount < CRITICAL_MASS) {
-      // FAILURE: Network never reached critical mass - scattered, disconnected figures
-      warliEndArt = '<div class="end-warli-art fade-up">'
-        + '<svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Warli art: scattered disconnected figures, failed network">'
-        + '<rect width="800" height="400" fill="#2D1B0E" rx="4"/>'
-        + '<rect x="8" y="8" width="784" height="384" fill="none" stroke="#F8FAFC" stroke-width="1.2" stroke-dasharray="3,5" rx="4"/>'
-        // Dim sun (setting/fading)
-        + '<circle cx="680" cy="60" r="18" fill="none" stroke="#F8FAFC" stroke-width="1" opacity="0.3"/>'
-        + '<line x1="680" y1="38" x2="680" y2="32" stroke="#F8FAFC" stroke-width="0.8" opacity="0.2"/>'
-        + '<line x1="698" y1="60" x2="704" y2="60" stroke="#F8FAFC" stroke-width="0.8" opacity="0.2"/>'
-        + '<line x1="694" y1="46" x2="698" y2="42" stroke="#F8FAFC" stroke-width="0.8" opacity="0.2"/>'
-        // Isolated figure 1 (far left, alone)
-        + '<circle cx="100" cy="150" r="8" fill="none" stroke="#F8FAFC" stroke-width="1.5" opacity="0.6"/>'
-        + '<polygon points="100,158 92,182 108,182" fill="none" stroke="#F8FAFC" stroke-width="1.5" opacity="0.6"/>'
-        + '<line x1="100" y1="182" x2="96" y2="205" stroke="#F8FAFC" stroke-width="1.2" opacity="0.6"/>'
-        + '<line x1="100" y1="182" x2="104" y2="205" stroke="#F8FAFC" stroke-width="1.2" opacity="0.6"/>'
-        + '<line x1="92" y1="168" x2="78" y2="160" stroke="#F8FAFC" stroke-width="1.2" opacity="0.6"/>'
-        + '<line x1="108" y1="168" x2="122" y2="160" stroke="#F8FAFC" stroke-width="1.2" opacity="0.6"/>'
-        // Lonely wave
-        + '<circle cx="100" cy="180" r="30" fill="none" stroke="#F8FAFC" stroke-width="0.4" stroke-dasharray="3,6" opacity="0.2"/>'
-        // Isolated figure 2 (center-left)
-        + '<circle cx="280" cy="200" r="8" fill="none" stroke="#F8FAFC" stroke-width="1.5" opacity="0.5"/>'
-        + '<polygon points="280,208 272,232 288,232" fill="none" stroke="#F8FAFC" stroke-width="1.5" opacity="0.5"/>'
-        + '<line x1="280" y1="232" x2="276" y2="252" stroke="#F8FAFC" stroke-width="1.2" opacity="0.5"/>'
-        + '<line x1="280" y1="232" x2="284" y2="252" stroke="#F8FAFC" stroke-width="1.2" opacity="0.5"/>'
-        + '<line x1="272" y1="218" x2="260" y2="212" stroke="#F8FAFC" stroke-width="1.2" opacity="0.5"/>'
-        + '<line x1="288" y1="218" x2="300" y2="212" stroke="#F8FAFC" stroke-width="1.2" opacity="0.5"/>'
-        // Isolated figure 3 (center-right, turned away)
-        + '<circle cx="460" cy="140" r="8" fill="none" stroke="#F8FAFC" stroke-width="1.5" opacity="0.45"/>'
-        + '<polygon points="460,148 452,172 468,172" fill="none" stroke="#F8FAFC" stroke-width="1.5" opacity="0.45"/>'
-        + '<line x1="460" y1="172" x2="456" y2="192" stroke="#F8FAFC" stroke-width="1.2" opacity="0.45"/>'
-        + '<line x1="460" y1="172" x2="464" y2="192" stroke="#F8FAFC" stroke-width="1.2" opacity="0.45"/>'
-        + '<line x1="452" y1="158" x2="440" y2="150" stroke="#F8FAFC" stroke-width="1.2" opacity="0.45"/>'
-        + '<line x1="468" y1="158" x2="480" y2="150" stroke="#F8FAFC" stroke-width="1.2" opacity="0.45"/>'
-        // Isolated figure 4 (far right)
-        + '<circle cx="650" cy="180" r="8" fill="none" stroke="#F8FAFC" stroke-width="1.5" opacity="0.4"/>'
-        + '<polygon points="650,188 642,212 658,212" fill="none" stroke="#F8FAFC" stroke-width="1.5" opacity="0.4"/>'
-        + '<line x1="650" y1="212" x2="646" y2="232" stroke="#F8FAFC" stroke-width="1.2" opacity="0.4"/>'
-        + '<line x1="650" y1="212" x2="654" y2="232" stroke="#F8FAFC" stroke-width="1.2" opacity="0.4"/>'
-        + '<line x1="642" y1="198" x2="630" y2="190" stroke="#F8FAFC" stroke-width="1.2" opacity="0.4"/>'
-        + '<line x1="658" y1="198" x2="670" y2="190" stroke="#F8FAFC" stroke-width="1.2" opacity="0.4"/>'
-        // Broken/faded connection lines (failed network)
-        + '<line x1="122" y1="160" x2="180" y2="180" stroke="#F8FAFC" stroke-width="0.5" stroke-dasharray="4,8" opacity="0.15"/>'
-        + '<line x1="300" y1="212" x2="370" y2="170" stroke="#F8FAFC" stroke-width="0.5" stroke-dasharray="4,8" opacity="0.12"/>'
-        + '<line x1="480" y1="150" x2="540" y2="170" stroke="#F8FAFC" stroke-width="0.5" stroke-dasharray="4,8" opacity="0.1"/>'
-        // Bare trees (no leaves, sparse)
-        + '<line x1="200" y1="280" x2="200" y2="320" stroke="#F8FAFC" stroke-width="1.2" opacity="0.35"/>'
-        + '<line x1="200" y1="290" x2="190" y2="275" stroke="#F8FAFC" stroke-width="0.8" opacity="0.3"/>'
-        + '<line x1="200" y1="295" x2="212" y2="278" stroke="#F8FAFC" stroke-width="0.8" opacity="0.3"/>'
-        + '<line x1="550" y1="270" x2="550" y2="310" stroke="#F8FAFC" stroke-width="1.2" opacity="0.35"/>'
-        + '<line x1="550" y1="280" x2="540" y2="265" stroke="#F8FAFC" stroke-width="0.8" opacity="0.3"/>'
-        + '<line x1="550" y1="285" x2="562" y2="268" stroke="#F8FAFC" stroke-width="0.8" opacity="0.3"/>'
-        // Empty hut
-        + '<polygon points="370,280 400,255 430,280" fill="none" stroke="#F8FAFC" stroke-width="1" opacity="0.3"/>'
-        + '<rect x="380" y="280" width="40" height="25" fill="none" stroke="#F8FAFC" stroke-width="0.8" opacity="0.25"/>'
-        // Ground
-        + '<line x1="30" y1="340" x2="770" y2="340" stroke="#F8FAFC" stroke-width="0.5" stroke-dasharray="6,4" opacity="0.2"/>'
-        + '<text x="400" y="375" text-anchor="middle" fill="#F8FAFC" font-size="11" font-family="sans-serif" opacity="0.5">The network never reached critical mass, and connections faded</text>'
-        + '</svg></div>';
-    } else {
-      // MIXED: Network grew but player missed out or had marginal returns
-      warliEndArt = '<div class="end-warli-art fade-up">'
-        + '<svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Warli art: a network that grew but with mixed results">'
-        + '<rect width="800" height="400" fill="#2D1B0E" rx="4"/>'
-        + '<rect x="8" y="8" width="784" height="384" fill="none" stroke="#F8FAFC" stroke-width="1.2" stroke-dasharray="3,5" rx="4"/>'
-        // Half sun (partially hidden)
-        + '<circle cx="400" cy="45" r="16" fill="none" stroke="#F8FAFC" stroke-width="1.2" opacity="0.5"/>'
-        + '<line x1="400" y1="25" x2="400" y2="18" stroke="#F8FAFC" stroke-width="0.8" opacity="0.35"/>'
-        + '<line x1="384" y1="45" x2="377" y2="45" stroke="#F8FAFC" stroke-width="0.8" opacity="0.35"/>'
-        + '<line x1="416" y1="45" x2="423" y2="45" stroke="#F8FAFC" stroke-width="0.8" opacity="0.35"/>'
-        + '<line x1="389" y1="33" x2="384" y2="28" stroke="#F8FAFC" stroke-width="0.8" opacity="0.35"/>'
-        + '<line x1="411" y1="33" x2="416" y2="28" stroke="#F8FAFC" stroke-width="0.8" opacity="0.35"/>'
-        // Group of connected figures (right side - the network that formed)
-        + '<circle cx="550" cy="140" r="7" fill="none" stroke="#F8FAFC" stroke-width="1.5"/>'
-        + '<polygon points="550,147 543,167 557,167" fill="none" stroke="#F8FAFC" stroke-width="1.5"/>'
-        + '<line x1="550" y1="167" x2="546" y2="184" stroke="#F8FAFC" stroke-width="1.2"/>'
-        + '<line x1="550" y1="167" x2="554" y2="184" stroke="#F8FAFC" stroke-width="1.2"/>'
-        + '<circle cx="610" cy="160" r="7" fill="none" stroke="#F8FAFC" stroke-width="1.5"/>'
-        + '<polygon points="610,167 603,187 617,187" fill="none" stroke="#F8FAFC" stroke-width="1.5"/>'
-        + '<line x1="610" y1="187" x2="606" y2="204" stroke="#F8FAFC" stroke-width="1.2"/>'
-        + '<line x1="610" y1="187" x2="614" y2="204" stroke="#F8FAFC" stroke-width="1.2"/>'
-        + '<circle cx="580" cy="220" r="7" fill="none" stroke="#F8FAFC" stroke-width="1.5"/>'
-        + '<polygon points="580,227 573,247 587,247" fill="none" stroke="#F8FAFC" stroke-width="1.5"/>'
-        + '<line x1="580" y1="247" x2="576" y2="264" stroke="#F8FAFC" stroke-width="1.2"/>'
-        + '<line x1="580" y1="247" x2="584" y2="264" stroke="#F8FAFC" stroke-width="1.2"/>'
-        + '<circle cx="520" cy="210" r="7" fill="none" stroke="#F8FAFC" stroke-width="1.5"/>'
-        + '<polygon points="520,217 513,237 527,237" fill="none" stroke="#F8FAFC" stroke-width="1.5"/>'
-        + '<line x1="520" y1="237" x2="516" y2="254" stroke="#F8FAFC" stroke-width="1.2"/>'
-        + '<line x1="520" y1="237" x2="524" y2="254" stroke="#F8FAFC" stroke-width="1.2"/>'
-        + '<circle cx="640" cy="220" r="7" fill="none" stroke="#F8FAFC" stroke-width="1.5"/>'
-        + '<polygon points="640,227 633,247 647,247" fill="none" stroke="#F8FAFC" stroke-width="1.5"/>'
-        + '<line x1="640" y1="247" x2="636" y2="264" stroke="#F8FAFC" stroke-width="1.2"/>'
-        + '<line x1="640" y1="247" x2="644" y2="264" stroke="#F8FAFC" stroke-width="1.2"/>'
-        + '<circle cx="670" cy="150" r="7" fill="none" stroke="#F8FAFC" stroke-width="1.5"/>'
-        + '<polygon points="670,157 663,177 677,177" fill="none" stroke="#F8FAFC" stroke-width="1.5"/>'
-        + '<line x1="670" y1="177" x2="666" y2="194" stroke="#F8FAFC" stroke-width="1.2"/>'
-        + '<line x1="670" y1="177" x2="674" y2="194" stroke="#F8FAFC" stroke-width="1.2"/>'
-        // Connection lines in the group
-        + '<line x1="557" y1="155" x2="603" y2="167" stroke="#F8FAFC" stroke-width="0.7" opacity="0.4"/>'
-        + '<line x1="617" y1="187" x2="640" y2="227" stroke="#F8FAFC" stroke-width="0.7" opacity="0.4"/>'
-        + '<line x1="587" y1="240" x2="633" y2="235" stroke="#F8FAFC" stroke-width="0.7" opacity="0.4"/>'
-        + '<line x1="527" y1="230" x2="573" y2="237" stroke="#F8FAFC" stroke-width="0.7" opacity="0.4"/>'
-        + '<line x1="543" y1="155" x2="527" y2="217" stroke="#F8FAFC" stroke-width="0.7" opacity="0.4"/>'
-        + '<line x1="557" y1="147" x2="663" y2="157" stroke="#F8FAFC" stroke-width="0.7" opacity="0.4"/>'
-        + '<circle cx="580" cy="185" r="65" fill="none" stroke="#F8FAFC" stroke-width="0.5" stroke-dasharray="3,6" opacity="0.2"/>'
-        // Lone figure watching from a distance (left - the observer/missed-out player)
-        + '<circle cx="180" cy="170" r="9" fill="none" stroke="#F8FAFC" stroke-width="1.5" opacity="0.7"/>'
-        + '<polygon points="180,179 171,205 189,205" fill="none" stroke="#F8FAFC" stroke-width="1.5" opacity="0.7"/>'
-        + '<line x1="180" y1="205" x2="175" y2="228" stroke="#F8FAFC" stroke-width="1.2" opacity="0.7"/>'
-        + '<line x1="180" y1="205" x2="185" y2="228" stroke="#F8FAFC" stroke-width="1.2" opacity="0.7"/>'
-        + '<line x1="171" y1="190" x2="158" y2="183" stroke="#F8FAFC" stroke-width="1.2" opacity="0.7"/>'
-        + '<line x1="189" y1="190" x2="202" y2="183" stroke="#F8FAFC" stroke-width="1.2" opacity="0.7"/>'
-        // Dotted line from lone figure toward group (longing/missed connection)
-        + '<line x1="202" y1="183" x2="500" y2="180" stroke="#F8FAFC" stroke-width="0.6" stroke-dasharray="4,8" opacity="0.2"/>'
-        // Small hut near lone figure
-        + '<polygon points="140,240 170,215 200,240" fill="none" stroke="#F8FAFC" stroke-width="1" opacity="0.4"/>'
-        + '<rect x="150" y="240" width="40" height="20" fill="none" stroke="#F8FAFC" stroke-width="0.8" opacity="0.35"/>'
-        // Tree near group
-        + '<line x1="700" y1="270" x2="700" y2="300" stroke="#F8FAFC" stroke-width="1.5"/>'
-        + '<circle cx="700" cy="262" r="12" fill="none" stroke="#F8FAFC" stroke-width="1"/>'
-        + '<circle cx="692" cy="268" r="8" fill="none" stroke="#F8FAFC" stroke-width="0.8"/>'
-        + '<circle cx="708" cy="268" r="8" fill="none" stroke="#F8FAFC" stroke-width="0.8"/>'
-        // Bare tree near lone figure
-        + '<line x1="100" y1="260" x2="100" y2="290" stroke="#F8FAFC" stroke-width="1.2" opacity="0.4"/>'
-        + '<line x1="100" y1="268" x2="90" y2="255" stroke="#F8FAFC" stroke-width="0.8" opacity="0.35"/>'
-        + '<line x1="100" y1="273" x2="112" y2="258" stroke="#F8FAFC" stroke-width="0.8" opacity="0.35"/>'
-        // Birds flying toward the group
-        + '<g transform="translate(320,90)" opacity="0.5"><path d="M0,0 Q5,-8 10,-3 Q12,-1 15,-5 Q13,0 10,2 Q5,4 0,0Z" fill="none" stroke="#F8FAFC" stroke-width="1.2"/></g>'
-        + '<g transform="translate(450,75)" opacity="0.5"><path d="M0,0 Q5,-8 10,-3 Q12,-1 15,-5 Q13,0 10,2 Q5,4 0,0Z" fill="none" stroke="#F8FAFC" stroke-width="1.2"/></g>'
-        // Ground
-        + '<line x1="30" y1="330" x2="770" y2="330" stroke="#F8FAFC" stroke-width="0.5" stroke-dasharray="6,4" opacity="0.2"/>'
-        + '<text x="400" y="370" text-anchor="middle" fill="#F8FAFC" font-size="11" font-family="sans-serif" opacity="0.5">The network grew, but timing is everything</text>'
-        + '</svg></div>';
-    }
-
-    html += warliEndArt;
 
     // Results
     html += '<div class="results-grid fade-up">'
@@ -2667,7 +852,7 @@ body { padding-top: 56px; }
 
     // Final adoption chart
     html += '<div class="end-chart-wrap fade-up"><div class="chart-card"><h3>Final Adoption Curve</h3>'
-      + '<div class="chart-svg-wrap"><svg id="final-adoption-chart" viewBox="0 0 700 250"></svg></div></div></div>';
+      + '<div class="chart-svg-wrap"><svg id="final-adoption-chart" role="img" aria-label="Members at the end of each round" viewBox="0 0 700 250"></svg></div></div></div>';
 
     // Agent summary
     html += '<div class="end-section fade-up"><h3>Who Joined When?</h3><ul>';
@@ -2729,7 +914,7 @@ body { padding-top: 56px; }
     if (!svg) return;
 
     var w = 700, h = 250;
-    var padL = 50, padR = 20, padT = 20, padB = 40;
+    var padL = 50, padR = 20, padT = 26, padB = 54;
     var chartW = w - padL - padR;
     var chartH = h - padT - padB;
 
@@ -2738,19 +923,19 @@ body { padding-top: 56px; }
     // Grid
     for (var i = 0; i <= TOTAL_POTENTIAL; i += 2) {
       var y = padT + chartH - (i / TOTAL_POTENTIAL) * chartH;
-      html += '<line x1="' + padL + '" y1="' + y + '" x2="' + (w - padR) + '" y2="' + y + '" stroke="#1E293B" stroke-width="1"/>';
-      html += '<text x="' + (padL - 8) + '" y="' + (y + 4) + '" text-anchor="end" fill="#64748B" font-size="10">' + i + '</text>';
+      html += '<line x1="' + padL + '" y1="' + y + '" x2="' + (w - padR) + '" y2="' + y + '" stroke="var(--hair)" stroke-width="1"/>';
+      html += '<text x="' + (padL - 8) + '" y="' + (y + 4) + '" text-anchor="end" fill="var(--ink3)" font-size="16">' + i + '</text>';
     }
 
     for (var r = 0; r <= TOTAL_ROUNDS; r++) {
       var x = padL + (r / TOTAL_ROUNDS) * chartW;
-      html += '<text x="' + x + '" y="' + (h - 10) + '" text-anchor="middle" fill="#64748B" font-size="10">' + r + '</text>';
+      html += '<text x="' + x + '" y="' + (h - 30) + '" text-anchor="middle" fill="var(--ink3)" font-size="16">' + r + '</text>';
     }
 
     // Critical mass line
     var cmY = padT + chartH - (CRITICAL_MASS / TOTAL_POTENTIAL) * chartH;
-    html += '<line x1="' + padL + '" y1="' + cmY + '" x2="' + (w - padR) + '" y2="' + cmY + '" stroke="#F59E0B" stroke-width="1" stroke-dasharray="6,4" opacity="0.6"/>';
-    html += '<text x="' + (w - padR - 4) + '" y="' + (cmY - 6) + '" text-anchor="end" fill="#F59E0B" font-size="9" font-weight="600">Critical Mass</text>';
+    html += '<line x1="' + padL + '" y1="' + cmY + '" x2="' + (w - padR) + '" y2="' + cmY + '" stroke="var(--s-amber)" stroke-width="1" stroke-dasharray="6,4" opacity="0.6"/>';
+    html += '<text x="' + (w - padR - 4) + '" y="' + (cmY - 6) + '" text-anchor="end" fill="var(--i-amber)" font-size="16" font-weight="600">Critical Mass</text>';
 
     // Area + line
     var points = '';
@@ -2764,9 +949,9 @@ body { padding-top: 56px; }
       points += px + ',' + py + ' ';
       areaPoints += px + ',' + py + ' ';
 
-      var dotColor = state.adoptionData[j] >= CRITICAL_MASS ? '#F59E0B' : '#06B6D4';
-      dotsHtml += '<circle cx="' + px + '" cy="' + py + '" r="5" fill="' + dotColor + '" stroke="#0F172A" stroke-width="2"/>';
-      dotsHtml += '<text x="' + px + '" y="' + (py - 10) + '" text-anchor="middle" fill="#CBD5E1" font-size="9" font-weight="600">' + state.adoptionData[j] + '</text>';
+      var dotColor = state.adoptionData[j] >= CRITICAL_MASS ? 'var(--s-amber)' : 'var(--s-blue)';
+      dotsHtml += '<circle cx="' + px + '" cy="' + py + '" r="5" fill="' + dotColor + '" stroke="var(--paper)" stroke-width="2"/>';
+      dotsHtml += '<text x="' + px + '" y="' + (py - 10) + '" text-anchor="middle" fill="var(--ink)" font-size="16" font-weight="600">' + state.adoptionData[j] + '</text>';
     }
 
     if (state.adoptionData.length > 0) {
@@ -2775,84 +960,30 @@ body { padding-top: 56px; }
     }
 
     html += '<defs><linearGradient id="final-area-grad" x1="0" y1="0" x2="0" y2="1">'
-      + '<stop offset="0%" stop-color="#06B6D4" stop-opacity="0.4"/>'
-      + '<stop offset="100%" stop-color="#06B6D4" stop-opacity="0"/>'
+      + '<stop offset="0%" stop-color="var(--s-blue)" stop-opacity="0.4"/>'
+      + '<stop offset="100%" stop-color="var(--s-blue)" stop-opacity="0"/>'
       + '</linearGradient></defs>';
 
     html += '<polygon points="' + areaPoints.trim() + '" fill="url(#final-area-grad)"/>';
-    html += '<polyline points="' + points.trim() + '" fill="none" stroke="#06B6D4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>';
+    html += '<polyline points="' + points.trim() + '" fill="none" stroke="var(--s-blue)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>';
     html += dotsHtml;
 
     // Mark critical mass round
     if (state.criticalMassRound > 0) {
       var cmx = padL + (state.criticalMassRound / TOTAL_ROUNDS) * chartW;
-      html += '<line x1="' + cmx + '" y1="' + padT + '" x2="' + cmx + '" y2="' + (padT + chartH) + '" stroke="#F59E0B" stroke-width="1" stroke-dasharray="4,3" opacity="0.5"/>';
-      html += '<text x="' + cmx + '" y="' + (padT - 4) + '" text-anchor="middle" fill="#F59E0B" font-size="8" font-weight="600">Tipping Point</text>';
+      html += '<line x1="' + cmx + '" y1="' + padT + '" x2="' + cmx + '" y2="' + (padT + chartH) + '" stroke="var(--s-amber)" stroke-width="1" stroke-dasharray="4,3" opacity="0.5"/>';
+      html += '<text x="' + cmx + '" y="' + (padT - 9) + '" text-anchor="middle" fill="var(--i-amber)" font-size="15" font-weight="600">Tipping Point</text>';
     }
 
     // Axis labels
-    html += '<text x="' + (padL + chartW / 2) + '" y="' + h + '" text-anchor="middle" fill="#64748B" font-size="10">Round</text>';
+    html += '<text x="' + (padL + chartW / 2) + '" y="' + (h - 6) + '" text-anchor="middle" fill="var(--ink3)" font-size="16">Round</text>';
 
     svg.innerHTML = html;
   }
 
 })();
 </script>
-<script src="../js/game-shell.js?v=9"></script>
-<!-- ImpactMojo Theme Toggle JS -->
 <script src="/js/theme.js"></script>
-<!-- ImpactMojo Paper Plane -->
-<script src="/js/planes.js" defer></script>
-<!-- ImpactMojo Footer -->
-<footer class="im-footer" role="contentinfo">
-<div class="im-footer-content">
-<p class="im-footer-made">Made with &#10084; by <a href="https://www.pinpointventures.in" rel="noopener noreferrer" target="_blank">PinPoint Ventures</a></p>
-<div class="im-footer-grid">
-<div class="im-footer-section">
-<h4>About ImpactMojo</h4>
-<ul>
-<li><a href="../about.html">About Us</a></li>
-<li><a href="../contact.html">Contact</a></li>
-<li><a href="https://github.com/ImpactMojo/ImpactMojo" rel="noopener noreferrer" target="_blank">GitHub</a></li>
-<li><a href="../transparency.html">Transparency</a></li>
-</ul>
-</div>
-<div class="im-footer-section">
-<h4>Legal</h4>
-<ul>
-<li><a href="../privacy-policy.html">Privacy Policy</a></li>
-<li><a href="../terms-of-service.html">Terms of Service</a></li>
-<li><a href="../disclaimer.html">Disclaimer</a></li>
-<li><a href="../data-protection.html">Data Protection</a></li>
-</ul>
-</div>
-<div class="im-footer-section">
-<h4>Quick Links</h4>
-<ul>
-<li><a href="../catalog.html">All Courses</a></li>
-<li><a href="../premium.html">Membership</a></li>
-<li><a href="../coaching.html">Coaching</a></li>
-</ul>
-</div>
-<div class="im-footer-section">
-<h4>Resources</h4>
-<ul>
-<li><a href="../handouts.html">Handouts</a></li>
-<li><a href="../blog.html">Blog</a></li>
-<li><a href="../faq.html">FAQ</a></li>
-<li><a href="../sitemap.html">Sitemap</a></li>
-<li><a href="/docs/" rel="noopener noreferrer" target="_blank">Documentation</a></li>
-</ul>
-</div>
-</div>
-<div class="im-footer-bottom">
-<p>&copy; 2026 ImpactMojo. All content for educational purposes only.</p>
-<p>Released under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" rel="noopener noreferrer license" target="_blank">CC BY-NC-ND 4.0</a> | Supported by <a href="https://www.pinpointventures.in" rel="noopener noreferrer" target="_blank">PinPoint Ventures</a></p>
-</div>
-</div>
-</footer>
-
-
 <!-- Supabase Auth -->
 <script src="/js/vendor/supabase-js-2.114.0.js"></script>
 <script src="/js/state-manager.js"></script>

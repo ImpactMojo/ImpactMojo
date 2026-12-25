@@ -1,0 +1,27 @@
+/* The drawn scenes of the simulations (js/game-art.js): how parts change when
+   the game does, the evening tint of the dark theme and the slow movement. */
+.ga{display:block;width:100%;height:100%}
+.ga-m{transition:opacity .9s ease-out,transform 1.3s cubic-bezier(.23,1,.32,1),fill .9s ease-out}
+.ga-f{transition:opacity .8s ease-out}
+.ga-p{transition:transform .5s cubic-bezier(.23,1,.32,1)}
+.ga-dusk{mix-blend-mode:multiply;opacity:0}
+.ga-lit{opacity:0}
+[data-theme="dark"] .ga-dusk,html.dark .ga-dusk{opacity:.72}
+[data-theme="dark"] .ga-lit,html.dark .ga-lit{opacity:1}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) .ga-dusk{opacity:.72}html:not([data-theme="light"]) .ga-lit{opacity:1}}
+@media (prefers-reduced-motion:no-preference){
+.ga-bob{animation:gaBob 5.2s ease-in-out infinite alternate}
+.ga-sway{animation:gaSway 7s ease-in-out infinite alternate}
+.ga-drift{animation:gaDrift 60s ease-in-out infinite alternate}
+.ga-swim{animation:gaSwim 13s ease-in-out infinite alternate}
+.ga-swim.b{animation-duration:17s;animation-direction:alternate-reverse}
+.ga-rise{animation:gaRise 6s ease-out infinite}
+.ga-turn{animation:gaTurn 9s linear infinite;transform-box:fill-box;transform-origin:center}
+}
+@media (prefers-reduced-motion:reduce){.ga-m,.ga-f,.ga-p{transition:opacity .2s linear}}
+@keyframes gaBob{from{transform:translateY(-1.5px) rotate(-.7deg)}to{transform:translateY(2.5px) rotate(.8deg)}}
+@keyframes gaSway{from{transform:translateX(-5px)}to{transform:translateX(5px)}}
+@keyframes gaDrift{from{transform:translateX(-24px)}to{transform:translateX(34px)}}
+@keyframes gaSwim{from{transform:translate(-16px,3px)}to{transform:translate(18px,-4px)}}
+@keyframes gaRise{0%{opacity:0;transform:translateY(8px)}30%{opacity:.7}100%{opacity:0;transform:translate(10px,-34px)}}
+@keyframes gaTurn{to{transform:rotate(360deg)}}

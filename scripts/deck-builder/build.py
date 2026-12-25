@@ -398,7 +398,7 @@ def build(name):
     donor_desc = re.search(r'<meta name="description" content="([^"]*)"', head).group(1)
     ld_desc = json.dumps(html.unescape(donor_desc))[1:-1]
     head = head.replace(f'"name": "Development Economics 101", "description": "{ld_desc}"',
-                        f'"name": {json.dumps(title)}, "description": {json.dumps(desc)}')
+                        f'"name": {json.dumps(html.unescape(title))}, "description": {json.dumps(desc)}')
     head = head.replace(donor_desc, html.escape(desc, quote=True))
     if title != "Development Economics 101" and (donor_desc in head or '"name": "Development Economics 101"' in head):
         raise SystemExit(f"[refused] {slug}: donor description or course name left in <head>")

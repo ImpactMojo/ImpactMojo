@@ -21,908 +21,37 @@
 <meta name="twitter:description" content="Lead a district's ten-week epidemic response, allocating scarce funds across surveillance, treatment, prevention and community trust to save lives.">
 <meta name="twitter:image" content="https://www.impactmojo.in/assets/og/games-public-health-game-3c10880c.jpg">
 <!-- share:end -->
-<!-- ImpactMojo Fonts: Amaranth (h1, h2) + Inter (body and smaller headings) + JetBrains Mono (code); set in js/game-shell.js -->
 <link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="/css/site-chrome.css">
+<link rel="stylesheet" href="/css/game-stage.css">
+<link rel="stylesheet" href="/css/game-art.css">
 <style>
-/* ── CSS Custom Properties ─────────────────────────────────── */
-:root {
-  --deep-red: #B71C1C;
-  --saffron: #FF6F00;
-  --leaf-green: #33691E;
-  --indigo: #1A237E;
-  --cream: #FFF8E1;
-  --bg: #0F172A;
-  --bg2: #1E293B;
-  --bg3: #334155;
-  --bg4: #475569;
-  --text: #E2E8F0;
-  --text-muted: #94A3B8;
-  --radius: 14px;
-  --shadow: 0 4px 24px rgba(0,0,0,0.3);
-}
+.screen:not(.hidden),.stack{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);align-content:start}
+.intro:not(.hidden){padding-top:clamp(4px,8vh,80px)}
+@media (max-width:999px){.intro:not(.hidden){padding-top:0}}
+.screen>:is(.btn-start,.btn-restart,.btn-story,.btn-primary,.btn){justify-self:start}
+.big{font:700 3rem/1 Amaranth,Inter,sans-serif;font-variant-numeric:tabular-nums}
+.k,.label{font-size:.86rem;font-weight:600;color:var(--ink2);line-height:1.3}.v,.value{font:700 1.5rem/1.15 Amaranth,Inter,sans-serif;font-variant-numeric:tabular-nums}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
 
-/* ── Reset & Base ───────────────────────────────────────────── */
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { font-size: 16px; scroll-behavior: smooth; }
-body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.6;
-  min-height: 100vh;
-  overflow-x: hidden;
-}
-
-/* ── Utility ────────────────────────────────────────────────── */
-.hidden { display: none !important; }
-.fade-in { animation: fadeIn 0.5s ease-out forwards; }
-.fade-up { animation: fadeUp 0.6s ease-out forwards; }
-.scale-in { animation: scaleIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
-
-@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-@keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes scaleIn { from { opacity: 0; transform: scale(0.85); } to { opacity: 1; transform: scale(1); } }
-@keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
-@keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
-@keyframes tickerScroll { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
-
-/* ── Layout ─────────────────────────────────────────────────── */
-.container {
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: 0 1rem;
-}
-
-/* ── Pattachitra Border ─────────────────────────────────────── */
-.pattachitra-border {
-  border: 3px solid var(--saffron);
-  border-radius: var(--radius);
-  position: relative;
-  overflow: hidden;
-}
-.pattachitra-border::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0; bottom: 0;
-  border: 2px solid var(--deep-red);
-  border-radius: calc(var(--radius) - 3px);
-  margin: 4px;
-  pointer-events: none;
-  z-index: 1;
-}
-.pattachitra-border::after {
-  content: '◈ ◆ ◈ ◆ ◈ ◆ ◈ ◆ ◈ ◆ ◈ ◆ ◈ ◆ ◈ ◆ ◈ ◆ ◈ ◆ ◈ ◆ ◈ ◆ ◈';
-  position: absolute;
-  bottom: 0; left: 0; right: 0;
-  text-align: center;
-  font-size: 0.6rem;
-  color: var(--saffron);
-  opacity: 0.4;
-  padding: 2px;
-  pointer-events: none;
-  z-index: 1;
-}
-
-/* ── Back Link ──────────────────────────────────────────────── */
-.back-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  color: var(--text-muted);
-  text-decoration: none;
-  font-size: 0.9rem;
-  padding: 1rem 0;
-  transition: color 0.2s;
-}
-.back-link:hover { color: var(--cream); }
-.back-link svg { width: 16px; height: 16px; }
-
-/* ── Screen: Welcome ────────────────────────────────────────── */
-#welcome-screen {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 2rem 1rem;
-}
-
-.welcome-header {
-  text-align: center;
-  margin-bottom: 2rem;
-}
-
-.welcome-header .tag {
-  display: inline-block;
-  background: linear-gradient(135deg, rgba(183,28,28,0.15), rgba(183,28,28,0.08));
-  border: 1px solid rgba(183,28,28,0.4);
-  color: #EF5350;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 0.35rem 1rem;
-  border-radius: 100px;
-  margin-bottom: 1rem;
-}
-
-.welcome-header h1 {
-  font-size: clamp(2rem, 5vw, 3.2rem);
-  font-weight: 800;
-  background: linear-gradient(135deg, var(--cream), var(--saffron));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  line-height: 1.15;
-  margin-bottom: 1rem;
-}
-
-.welcome-header p {
-  font-size: 1.1rem;
-  color: var(--text-muted);
-  max-width: 650px;
-  margin: 0 auto;
-}
-
-/* Pattachitra SVG Hero */
-.hero-art {
-  max-width: 700px;
-  margin: 0 auto 2rem;
-  text-align: center;
-}
-.hero-art svg {
-  width: 100%;
-  max-height: 220px;
-}
-
-/* Concept cards */
-.concept-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 1rem;
-  max-width: 800px;
-  margin: 0 auto 2rem;
-}
-
-.concept-card {
-  background: var(--bg2);
-  border: 1px solid var(--bg3);
-  border-radius: var(--radius);
-  padding: 1.25rem;
-  transition: transform 0.3s, border-color 0.3s;
-}
-.concept-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--bg4);
-}
-.concept-card .icon {
-  font-size: 1.8rem;
-  margin-bottom: 0.5rem;
-  display: inline-flex;
-  line-height: 1;
-}
-.concept-card .icon svg { width: 1em; height: 1em; }
-.concept-card h3 {
-  color: var(--saffron);
-  font-size: 0.95rem;
-  font-weight: 700;
-  margin-bottom: 0.4rem;
-}
-.concept-card p {
-  color: var(--text-muted);
-  font-size: 0.85rem;
-  line-height: 1.5;
-}
-
-/* Buttons */
-.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  background: linear-gradient(135deg, var(--saffron), #E65100);
-  color: #fff;
-  font-weight: 700;
-  font-size: 1.1rem;
-  padding: 0.9rem 2.5rem;
-  border: none;
-  border-radius: 12px;
-  cursor: pointer;
-  transition: transform 0.2s, box-shadow 0.2s;
-  box-shadow: 0 4px 24px rgba(255,111,0,0.3);
-  text-shadow: 0 1px 2px rgba(0,0,0,0.3);
-}
-.btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 32px rgba(255,111,0,0.4);
-}
-.btn-primary:active { transform: translateY(0); }
-
-.btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  background: var(--bg2);
-  color: var(--text);
-  font-weight: 600;
-  font-size: 0.95rem;
-  padding: 0.7rem 1.8rem;
-  border: 1px solid var(--bg3);
-  border-radius: 10px;
-  cursor: pointer;
-  transition: background 0.2s, border-color 0.2s;
-}
-.btn-secondary:hover {
-  background: #273449;
-  border-color: var(--bg4);
-}
-
-.start-container { text-align: center; }
-
-/* ── Screen: Game ───────────────────────────────────────────── */
-#game-screen {
-  min-height: 100vh;
-  padding: 1rem;
-}
-
-/* Top bar */
-.game-top-bar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 1rem;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-.game-top-bar h2 {
-  font-size: 1.3rem;
-  color: var(--cream);
-}
-.round-badge {
-  background: var(--indigo);
-  color: var(--cream);
-  font-weight: 700;
-  font-size: 0.85rem;
-  padding: 0.4rem 1rem;
-  border-radius: 100px;
-  border: 1px solid rgba(255,248,225,0.2);
-}
-
-/* News ticker */
-.news-ticker-container {
-  background: linear-gradient(135deg, rgba(183,28,28,0.15), rgba(26,35,126,0.15));
-  border: 1px solid rgba(183,28,28,0.3);
-  border-radius: 10px;
-  padding: 0.6rem 1rem;
-  margin-bottom: 1rem;
-  overflow: hidden;
-  position: relative;
-}
-.news-ticker-label {
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  background: var(--deep-red);
-  color: #fff;
-  font-weight: 700;
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  display: flex;
-  align-items: center;
-  padding: 0 0.7rem;
-  z-index: 2;
-  text-shadow: 0 1px 2px rgba(0,0,0,0.3);
-}
-.news-ticker-text {
-  color: var(--cream);
-  font-size: 0.88rem;
-  font-weight: 500;
-  padding-left: 4.5rem;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  text-shadow: 0 1px 2px rgba(0,0,0,0.5);
-}
-
-/* Metrics dashboard */
-.metrics-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 0.75rem;
-  margin-bottom: 1.25rem;
-}
-.metric-card {
-  background: var(--bg2);
-  border: 1px solid var(--bg3);
-  border-radius: 12px;
-  padding: 0.9rem;
-  text-align: center;
-}
-.metric-card .metric-label {
-  font-size: 0.72rem;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  margin-bottom: 0.3rem;
-}
-.metric-card .metric-value {
-  font-size: 1.5rem;
-  font-weight: 800;
-  color: var(--cream);
-}
-.metric-card .metric-sub {
-  font-size: 0.72rem;
-  color: var(--text-muted);
-  margin-top: 0.15rem;
-}
-.metric-card.danger .metric-value { color: #EF5350; }
-.metric-card.warning .metric-value { color: var(--saffron); }
-.metric-card.good .metric-value { color: #66BB6A; }
-
-/* Epidemic curve */
-.epi-curve-container {
-  background: var(--bg2);
-  border: 1px solid var(--bg3);
-  border-radius: var(--radius);
-  padding: 1rem;
-  margin-bottom: 1.25rem;
-}
-.epi-curve-container h3 {
-  font-size: 0.85rem;
-  color: var(--text-muted);
-  margin-bottom: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-.epi-curve-svg {
-  width: 100%;
-  height: 160px;
-}
-
-/* Hospital & Trust bars */
-.bar-meters {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.75rem;
-  margin-bottom: 1.25rem;
-}
-.bar-meter {
-  background: var(--bg2);
-  border: 1px solid var(--bg3);
-  border-radius: 12px;
-  padding: 0.9rem;
-}
-.bar-meter .bar-label {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 0.5rem;
-}
-.bar-meter .bar-label span:first-child {
-  font-size: 0.78rem;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-.bar-meter .bar-label span:last-child {
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: var(--cream);
-}
-.bar-track {
-  background: var(--bg);
-  border-radius: 6px;
-  height: 12px;
-  overflow: hidden;
-}
-.bar-fill {
-  height: 100%;
-  border-radius: 6px;
-  transition: width 0.8s ease, background 0.5s ease;
-}
-.bar-fill.green { background: linear-gradient(90deg, #43A047, #66BB6A); }
-.bar-fill.amber { background: linear-gradient(90deg, #FF8F00, #FFB300); }
-.bar-fill.red { background: linear-gradient(90deg, #C62828, #EF5350); }
-.bar-fill.blue { background: linear-gradient(90deg, var(--indigo), #3949AB); }
-
-/* Budget allocation section */
-.allocation-section {
-  background: var(--bg2);
-  border: 1px solid var(--bg3);
-  border-radius: var(--radius);
-  padding: 1.25rem;
-  margin-bottom: 1.25rem;
-}
-.allocation-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 1rem;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-.allocation-header h3 {
-  font-size: 1rem;
-  color: var(--cream);
-}
-.budget-remaining {
-  background: var(--bg);
-  padding: 0.4rem 1rem;
-  border-radius: 8px;
-  font-weight: 700;
-  font-size: 0.95rem;
-  color: var(--saffron);
-  border: 1px solid rgba(255,111,0,0.3);
-}
-
-/* Action cards */
-.action-cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-  gap: 0.75rem;
-}
-.action-card {
-  background: var(--bg);
-  border: 2px solid var(--bg3);
-  border-radius: 12px;
-  padding: 1rem;
-  cursor: pointer;
-  transition: all 0.3s;
-  position: relative;
-}
-.action-card:hover {
-  border-color: var(--bg4);
-  transform: translateY(-2px);
-}
-.action-card.selected {
-  border-color: var(--saffron);
-  background: rgba(255,111,0,0.08);
-}
-.action-card .action-icon {
-  font-size: 1.6rem;
-  margin-bottom: 0.5rem;
-  display: inline-flex;
-  line-height: 1;
-}
-.action-card .action-icon svg { width: 1em; height: 1em; }
-.action-card .action-name {
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: var(--cream);
-  margin-bottom: 0.3rem;
-  text-shadow: 0 1px 3px rgba(0,0,0,0.5);
-}
-.action-card .action-desc {
-  font-size: 0.78rem;
-  color: var(--text-muted);
-  line-height: 1.45;
-  margin-bottom: 0.6rem;
-}
-.action-card .action-slider-row {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-.action-card .action-slider-row input[type="range"] {
-  flex: 1;
-  accent-color: var(--saffron);
-  height: 6px;
-}
-.action-card .action-amount {
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--saffron);
-  min-width: 2.5rem;
-  text-align: right;
-}
-
-/* Confirm button */
-.confirm-row {
-  text-align: center;
-  margin-top: 1rem;
-}
-
-/* Narrative panel */
-.narrative-panel {
-  background: linear-gradient(135deg, rgba(255,248,225,0.06), rgba(255,111,0,0.04));
-  border: 1px solid rgba(255,111,0,0.2);
-  border-radius: var(--radius);
-  padding: 1.25rem;
-  margin-bottom: 1.25rem;
-  position: relative;
-}
-.narrative-panel::before {
-  content: '✦';
-  position: absolute;
-  top: -8px;
-  left: 50%;
-  transform: translateX(-50%);
-  color: var(--saffron);
-  font-size: 1rem;
-  background: var(--bg);
-  padding: 0 0.5rem;
-}
-.narrative-panel p {
-  color: var(--cream);
-  font-size: 0.92rem;
-  text-align: center;
-  line-height: 1.7;
-  text-shadow: 0 1px 2px rgba(0,0,0,0.3);
-}
-
-/* ── Screen: Results ────────────────────────────────────────── */
-#results-screen {
-  min-height: 100vh;
-  padding: 2rem 1rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.results-header {
-  text-align: center;
-  margin-bottom: 2rem;
-}
-.results-header h1 {
-  font-size: clamp(1.8rem, 4vw, 2.8rem);
-  font-weight: 800;
-  margin-bottom: 0.5rem;
-}
-.results-header .outcome-good {
-  background: linear-gradient(135deg, #66BB6A, #43A047);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-.results-header .outcome-ok {
-  background: linear-gradient(135deg, var(--saffron), #FFB300);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-.results-header .outcome-bad {
-  background: linear-gradient(135deg, #EF5350, var(--deep-red));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-.results-header p {
-  color: var(--text-muted);
-  font-size: 1.05rem;
-  max-width: 600px;
-  margin: 0 auto;
-}
-
-/* Result stats */
-.results-stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 1rem;
-  max-width: 800px;
-  margin: 0 auto 2rem;
-}
-.result-stat {
-  background: var(--bg2);
-  border: 1px solid var(--bg3);
-  border-radius: var(--radius);
-  padding: 1.25rem;
-  text-align: center;
-}
-.result-stat .stat-value {
-  font-size: 2rem;
-  font-weight: 800;
-  color: var(--cream);
-}
-.result-stat .stat-label {
-  font-size: 0.78rem;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin-top: 0.3rem;
-}
-.result-stat.stat-good .stat-value { color: #66BB6A; }
-.result-stat.stat-warn .stat-value { color: var(--saffron); }
-.result-stat.stat-bad .stat-value { color: #EF5350; }
-
-/* Lessons */
-.lessons-card {
-  background: var(--bg2);
-  border: 1px solid var(--bg3);
-  border-radius: var(--radius);
-  padding: 1.5rem;
-  max-width: 700px;
-  margin: 0 auto 2rem;
-}
-.lessons-card h3 {
-  color: var(--saffron);
-  font-size: 1rem;
-  margin-bottom: 1rem;
-}
-.lesson-item {
-  display: flex;
-  gap: 0.75rem;
-  margin-bottom: 0.85rem;
-  align-items: flex-start;
-}
-.lesson-item .lesson-icon {
-  font-size: 1.2rem;
-  flex-shrink: 0;
-  margin-top: 0.1rem;
-  display: inline-flex;
-  line-height: 1;
-}
-.lesson-item .lesson-icon svg { width: 1em; height: 1em; }
-.lesson-item .lesson-text {
-  font-size: 0.9rem;
-  color: var(--text-muted);
-  line-height: 1.55;
-}
-.lesson-item .lesson-text strong {
-  color: var(--cream);
-}
-
-/* Village outcome SVG */
-.village-outcome {
-  max-width: 600px;
-  margin: 0 auto 2rem;
-  text-align: center;
-}
-.village-outcome svg {
-  width: 100%;
-  max-height: 180px;
-}
-
-.results-buttons {
-  display: flex;
-  gap: 1rem;
-  justify-content: center;
-  flex-wrap: wrap;
-}
-
-/* ── R0 Visual ──────────────────────────────────────────────── */
-.r0-display {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  justify-content: center;
-  margin-bottom: 0.5rem;
-}
-.r0-label {
-  font-size: 0.75rem;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-.r0-value {
-  font-size: 1.3rem;
-  font-weight: 800;
-}
-.r0-high { color: #EF5350; }
-.r0-med { color: var(--saffron); }
-.r0-low { color: #66BB6A; }
-.r0-dots {
-  display: flex;
-  gap: 3px;
-}
-.r0-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  transition: background 0.3s;
-}
-
-/* ── Responsive ─────────────────────────────────────────────── */
-@media (max-width: 600px) {
-  .metrics-grid { grid-template-columns: repeat(2, 1fr); }
-  .bar-meters { grid-template-columns: 1fr; }
-  .action-cards { grid-template-columns: 1fr; }
-  .concept-grid { grid-template-columns: 1fr; }
-  .results-stats { grid-template-columns: repeat(2, 1fr); }
-}
-
-/* This page declares one palette and no dark block: in dark mode the site
-   chrome paints the body #0F172A while these tokens stay. The inks above are
-   right on the light surface and about 3:1 on the dark one, so the dark theme
-   takes the brighter pair. */
-@media (prefers-color-scheme: dark){:root{--im-accent:#38BDF8;--im-secondary-accent:#A5B4FC;--im-success:#6EE7B7;}}
-[data-theme="dark"],body.dark-mode,html.dark{--im-accent:#38BDF8;--im-secondary-accent:#A5B4FC;--im-success:#6EE7B7;}
-</style>
-<style>
-/* ===== ImpactMojo Design System ===== */
-:root {
-    --im-primary-bg: #0F172A;
-    --im-secondary-bg: #1E293B;
-    --im-accent: #0369A1;
-    --im-accent-hover: #0284C7;
-    --im-secondary-accent: #4F46E5;
-    --im-success: #047857;
-    --im-text-primary: #F1F5F9;
-    --im-text-secondary: #CBD5E1;
-    --im-text-muted: #94A3B8;
-    --im-card-bg: #1E293B;
-    --im-hover-bg: #334155;
-    --im-border: #334155;
-    --im-nav-bg: rgba(15, 23, 42, 0.95);
-    --im-gradient: linear-gradient(135deg, #0EA5E9 0%, #6366F1 100%);
-}
-[data-theme="light"] {
-    --im-primary-bg: #F8FAFC;
-    --im-secondary-bg: #FFFFFF;
-    --im-accent: #0284C7;
-    --im-accent-hover: #0369A1;
-    --im-text-primary: #0F172A;
-    --im-text-secondary: #475569;
-    --im-text-muted: #94A3B8;
-    --im-card-bg: #FFFFFF;
-    --im-hover-bg: #F1F5F9;
-    --im-border: #E2E8F0;
-    --im-nav-bg: rgba(248, 250, 252, 0.95);
-}
-
-/* ImpactMojo Top Bar */
-.im-topbar {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 9999;
-    background: var(--im-nav-bg, rgba(15, 23, 42, 0.95));
-    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-    border-bottom: 1px solid var(--im-border, #334155);
-    padding: 0.5rem 1rem;
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 0.75rem; flex-wrap: wrap;
-    font-family: 'Inter', sans-serif;
-}
-.im-topbar a { text-decoration: none; }
-.im-topbar-left {
-    display: flex; align-items: center; gap: 0.75rem;
-}
-.im-topbar-home {
-    display: flex; align-items: center; gap: 0.5rem;
-    color: var(--im-text-primary, #F1F5F9);
-    font-weight: 700; font-size: 1rem;
-    background: var(--im-gradient);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    background-clip: text;
-}
-.im-topbar-home svg { width: 24px; height: 24px; flex-shrink: 0; }
-.im-topbar-right {
-    display: flex; align-items: center; gap: 0.5rem;
-}
-.im-premium-btn {
-    background: var(--im-gradient);
-    color: #fff !important;
-    padding: 0.35rem 0.85rem;
-    border-radius: 6px;
-    font-size: 0.8rem;
-    font-weight: 600;
-    display: flex; align-items: center; gap: 0.35rem;
-    transition: opacity 0.2s;
-    -webkit-text-fill-color: #fff;
-}
-.im-browse-btn { display: inline-flex; align-items: center; gap: 0.4rem; font-family: 'Inter', sans-serif; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; color: var(--im-text, #1C1917); background: var(--im-surface, #FFFFFF); border: 1.5px solid var(--im-border, #E2E8F0); padding: 0.5rem 1rem; border-radius: 0.5rem; text-decoration: none; transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease; }
-.im-browse-btn:hover { background: #027AB8; color: #FFFFFF; border-color: var(--im-accent, #0EA5E9); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(14, 165, 233, 0.25); }
-.im-browse-btn svg { width: 14px; height: 14px; }
-@media (prefers-color-scheme: dark) { .im-browse-btn { color: rgba(255,255,255,0.9); background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.18); } .im-browse-btn:hover { background: #027AB8; border-color: var(--im-accent, #0EA5E9); color: #FFFFFF; } }
-.im-premium-btn:hover { opacity: 0.9; }
-.im-premium-btn svg { width: 14px; height: 14px; }
-
-/* Theme Selector - 3 mode */
-.im-theme-selector {
-    display: flex; gap: 2px;
-    background: var(--im-card-bg, #1E293B);
-    border: 1px solid var(--im-border, #334155);
-    border-radius: 8px; padding: 2px;
-}
-.im-theme-btn {
-    background: transparent; border: none;
-    color: var(--im-text-secondary, #94A3B8);
-    padding: 6px; border-radius: 5px; cursor: pointer;
-    transition: all 0.2s; display: flex; align-items: center;
-    justify-content: center; width: 30px; height: 30px;
-}
-.im-theme-btn:hover {
-    background: var(--im-hover-bg, #334155);
-    color: var(--im-text-primary, #F1F5F9);
-}
-.im-theme-btn.active {
-    background: #027AB8;
-    color: #fff;
-}
-.im-theme-btn svg { width: 16px; height: 16px; }
-
-/* Paper Plane */
-.im-paper-plane {
-    position: fixed; top: 15%; right: 8%;
-    width: 120px; height: 120px;
-    opacity: 0.15; z-index: 0;
-    pointer-events: none;
-    animation: im-fly 25s ease-in-out infinite;
-}
-[data-theme="light"] .im-paper-plane { opacity: 0.2; }
-@keyframes im-fly {
-    0%, 100% { transform: translate(0, 0) rotate(0deg); }
-    20% { transform: translate(60px, -40px) rotate(12deg); }
-    40% { transform: translate(120px, 30px) rotate(-8deg); }
-    60% { transform: translate(40px, 60px) rotate(15deg); }
-    80% { transform: translate(-30px, 20px) rotate(-5deg); }
-}
-
-/* ImpactMojo Footer */
-.im-footer {
-    background: var(--im-secondary-bg, #1E293B);
-    border-top: 1px solid var(--im-border, #334155);
-    padding: 2rem 1rem; margin-top: auto;
-    font-family: 'Inter', sans-serif;
-    color: var(--im-text-secondary, #94A3B8);
-}
-.im-footer-content {
-    max-width: 1100px; margin: 0 auto;
-}
-.im-footer-made {
-    text-align: center; margin-bottom: 1.5rem;
-    font-size: 0.9rem; color: var(--im-text-muted, #64748B);
-}
-.im-footer-made a { color: var(--im-accent, #0EA5E9); }
-.im-footer-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 1.5rem; margin-bottom: 1.5rem;
-}
-.im-footer-section h4 {
-    font-family: 'Inter', sans-serif;
-    color: var(--im-text-primary, #F1F5F9);
-    font-size: 0.9rem; margin-bottom: 0.75rem;
-    font-weight: 600;
-}
-.im-footer-section ul { list-style: none; padding: 0; margin: 0; }
-.im-footer-section li { margin-bottom: 0.4rem; }
-.im-footer-section a {
-    color: var(--im-text-secondary, #94A3B8);
-    text-decoration: none; font-size: 0.85rem;
-    transition: color 0.2s;
-}
-.im-footer-section a:hover { color: var(--im-accent, #0EA5E9); }
-.im-footer-bottom {
-    text-align: center; padding-top: 1rem;
-    border-top: 1px solid var(--im-border, #334155);
-    font-size: 0.8rem; color: var(--im-text-muted, #64748B);
-}
-.im-footer-bottom p { margin: 0.25rem 0; }
-.im-footer-bottom a { color: var(--im-accent, #0EA5E9); text-decoration: none; }
-
-/* Mobile Responsive */
-@media (max-width: 768px) {
-    .im-topbar { padding: 0.4rem 0.75rem; gap: 0.5rem; }
-    .im-topbar-home { font-size: 0.85rem; }
-    .im-topbar-home svg { width: 20px; height: 20px; }
-    .im-premium-btn { padding: 0.3rem 0.6rem; font-size: 0.75rem; }
-    .im-theme-btn { width: 26px; height: 26px; padding: 4px; }
-    .im-theme-btn svg { width: 14px; height: 14px; }
-    .im-paper-plane { width: 80px; height: 80px; top: 10%; right: 5%; }
-    .im-footer-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
-}
-@media (max-width: 480px) {
-    .im-footer-grid { grid-template-columns: 1fr; }
-    .im-topbar-home span { display: none; }
-}
-
-/* ImpactMojo Global Font Overrides */
-body { font-family: 'Inter', sans-serif !important; }
-h1, h2, h3, h4, h5, h6 { font-family: 'Inter', sans-serif !important; }
-code, pre, .monospace, kbd, samp { font-family: 'JetBrains Mono', monospace !important; }
-/* Phone: the bar carries six controls and ran 100px past the screen, cutting off Premium and the theme buttons. Browse is hidden (the logo goes home), Premium becomes an icon, and the system-theme button goes (light and dark stay), so the bar stays on one row. */
-@media (max-width: 640px) {
-    .im-topbar { flex-wrap: nowrap; }
-    .im-topbar-right { flex: 1 1 0; min-width: 0; flex-wrap: nowrap; justify-content: flex-end; gap: 0.3rem; }
-    .im-browse-btn { display: none !important; }
-    .im-premium-btn { font-size: 0 !important; gap: 0 !important; padding: 0.45rem !important; min-width: 36px; min-height: 36px; justify-content: center; }
-    .im-premium-btn svg { width: 18px; height: 18px; }
-    .im-theme-btn[data-imtheme="system"] { display: none; }
-    .im-theme-btn { width: 34px; height: 34px; }
-    .im-topbar-home, .im-topbar-right .auth-logged-out, .im-topbar-right .auth-logged-in { display: inline-flex; align-items: center; min-height: 36px; }
-    .tab-btn { min-height: 40px; }
-}
+.welcome-header p{margin-top:10px;font-size:1.08rem}.tag{font-weight:600;color:var(--ink2)}
+.concept-grid{border-top:2px solid var(--ink)}.concept-card{display:grid;grid-template-columns:26px minmax(0,1fr);column-gap:14px;padding:13px 0;border-bottom:1px solid var(--hair)}.concept-card .icon{grid-row:1/3;padding-top:1px;color:var(--link)}.concept-card p{margin-top:2px;color:var(--ink2)}
+.start-container{position:sticky;bottom:0;padding:12px 0;background:var(--paper)}
+#game-screen:not(.hidden){gap:14px}.game-top-bar{display:flex;justify-content:space-between;align-items:baseline;gap:14px;order:-9}.game-top-bar h2{font-size:1.5rem}.round-badge{font-weight:700;white-space:nowrap}
+.metrics-grid{order:-8;display:flex;justify-content:space-between;gap:8px 16px;padding:10px 0 12px;border-top:2px solid var(--ink);border-bottom:1px solid var(--hair)}.metric-label{font-size:.86rem;font-weight:600;color:var(--ink2)}.metric-value{font:700 1.45rem/1.15 Amaranth,Inter,sans-serif;font-variant-numeric:tabular-nums}.metric-sub{font-size:.8rem;line-height:1.35;color:var(--ink3)}.warning .metric-value{color:var(--i-amber)}.danger .metric-value{color:var(--i-red)}
+.news-ticker-container{order:-7;padding:11px 16px;border:2px solid transparent;border-radius:12px;background:var(--t-red);line-height:1.45}.news-ticker-label{display:inline;margin-right:8px;font-weight:700;color:var(--i-red)}.news-ticker-text{display:inline}
+.narrative-panel{order:-6;color:var(--ink2);line-height:1.5}
+.allocation-section{order:-5;padding:16px 20px 0;border-radius:14px;background:var(--t-blue)}.allocation-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 14px}.allocation-header h3{font:700 1.3rem/1.2 Amaranth,Inter,sans-serif}.budget-remaining{font-weight:700;color:var(--i-green);font-variant-numeric:tabular-nums}
+.action-card{display:grid;grid-template-columns:22px minmax(0,1fr);column-gap:10px;padding:10px 0 2px;border-top:1px solid var(--strong)}.action-cards{margin-top:10px}.action-icon{color:var(--link)}.action-name{font-weight:700;line-height:1.4}.action-desc{grid-column:2;font-size:.9rem;line-height:1.4;color:var(--ink2)}.action-slider-row{grid-column:1/3;display:flex;align-items:center;gap:16px}.action-amount{min-width:3.2em;text-align:right;font:700 1.15rem/1 Amaranth,Inter,sans-serif;font-variant-numeric:tabular-nums}
+.confirm-row{z-index:2;position:sticky;bottom:0;padding:12px 0 16px;background:var(--t-blue)}
+.r0-display{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding-top:10px}.r0-label{font-weight:600}.r0-value{font:700 1.5rem/1 Amaranth,Inter,sans-serif;font-variant-numeric:tabular-nums}.r0-high{color:var(--i-red)}.r0-med{color:var(--i-amber)}.r0-low{color:var(--i-green)}.r0-dots{display:flex;gap:5px}.r0-dot{width:13px;height:13px;border-radius:50%}
+.epi-curve-svg{display:block;width:100%;height:auto;margin-top:8px}
+.bar-meters{display:grid;gap:14px}.bar-label{display:flex;justify-content:space-between;font-weight:600}.bar-track{height:12px;margin-top:6px;border-radius:6px;background:var(--track);overflow:hidden}.bar-fill{height:100%;border-radius:6px;transition:width .7s cubic-bezier(.23,1,.32,1)}.bar-fill.green{background:var(--s-green)}.bar-fill.blue{background:var(--s-blue)}.bar-fill.amber{background:var(--s-amber)}.bar-fill.red{background:var(--s-red)}
+.results-header p{margin-top:10px;font-size:1.08rem}.outcome-good{color:var(--i-green)}.outcome-ok{color:var(--i-amber)}.outcome-bad{color:var(--i-red)}
+.results-stats{display:flex;justify-content:space-between;gap:10px;padding:14px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--hair)}.stat-value{font:700 1.5rem/1.1 Amaranth,Inter,sans-serif;font-variant-numeric:tabular-nums}.stat-label{line-height:1.3;font-size:.82rem;font-weight:600;color:var(--ink2)}.stat-good .stat-value{color:var(--i-green)}.stat-warn .stat-value{color:var(--i-amber)}.stat-bad .stat-value{color:var(--i-red)}
+.lessons-card h3,.epi-curve-container h3{font:700 1.3rem/1.2 Amaranth,Inter,sans-serif}.lesson-item{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--hair)}.lesson-icon{color:var(--link)}
+@media (min-width:481px){.action-card{grid-template-columns:22px minmax(0,1.25fr) minmax(0,1fr);padding:8px 0;align-items:center}.action-icon{align-self:start}.action-desc{font-size:.86rem}.action-slider-row{grid-column:3;grid-row:1/3;gap:10px}.action-amount{min-width:2.6em}}
+@media (max-width:480px){.narrative-panel{order:-4}.results-stats{flex-wrap:wrap;justify-content:flex-start;gap:12px 26px}.metrics-grid{display:grid;grid-template-columns:1fr 1fr}.allocation-section{padding:14px 16px 0}}
 </style>
 <!-- Google Analytics -->
 <script async src="/js/ga-load.js"></script>
@@ -931,11 +60,6 @@ code, pre, .monospace, kbd, samp { font-family: 'JetBrains Mono', monospace !imp
 
 <meta name="robots" content="index, follow">
 
-<style>
-/* Body clears fixed im-topbar (added by site-wide audit fix) */
-body { padding-top: 56px; }
-@media (max-width: 768px) { body { padding-top: 52px; } }
-</style>
 <link rel="icon" type="image/png" href="/assets/images/favicon.png">
 <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
 <script type="application/ld+json">
@@ -954,45 +78,15 @@ body { padding-top: 56px; }
 }
 </script>
 </head>
-<body>
-<!-- ImpactMojo Top Bar -->
-<div class="im-topbar" id="imTopbar">
-    <div class="im-topbar-left">
-        <a href="../index.html" class="im-topbar-home">
-            <img src="/assets/images/ImpactMojo%20Logo.png" alt="ImpactMojo" width="24" height="24" style="border-radius:4px;">
-            <span>ImpactMojo</span>
-        </a>
-    </div>
-    <div class="im-topbar-right">
-        <a href="/catalog.html" class="im-browse-btn" title="Browse all content"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Browse</a>
-    
-        <a href="../premium.html" class="im-premium-btn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-            Membership
-        </a>
-        <div class="im-theme-selector" aria-label="Theme selection">
-            <button class="im-theme-btn" data-imtheme="system" title="System theme" aria-label="Use system theme">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-            </button>
-            <button class="im-theme-btn" data-imtheme="light" title="Light theme" aria-label="Use light theme">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-            </button>
-            <button class="im-theme-btn" data-imtheme="dark" title="Dark theme" aria-label="Use dark theme">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-            </button>
-        </div>
-    </div>
-</div>
-
-
+<body class="gs">
+<a href="#main-content" class="skip-link">Skip to the game</a>
+<main class="gs-main" id="main-content">
+<div class="gs-view"><div class="gs-scene" data-scene="clinic"></div></div>
+<div class="gs-side" tabindex="-1">
+<p class="gs-bar gs-new" data-keep><a href="/Games/">All simulations</a><b>Epidemic Response Challenge</b></p>
 <!-- ═══════════════════ WELCOME SCREEN ═══════════════════ -->
-<div id="welcome-screen" class="fade-in">
-  <div class="container">
-    <a href="/game-library.html" class="back-link">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-      Back to Games
-    </a>
-
+<div id="welcome-screen" class="screen">
+  
     <div class="welcome-header">
       <div class="tag">Public Health Simulation</div>
       <h1>Epidemic Response Challenge</h1>
@@ -1000,130 +94,43 @@ body { padding-top: 56px; }
     </div>
 
     <!-- Pattachitra Hero Art -->
-    <div class="hero-art">
-      <svg viewBox="0 0 700 220" xmlns="http://www.w3.org/2000/svg">
-        <!-- Background -->
-        <rect width="700" height="220" fill="#1A237E" rx="14"/>
-        <!-- Decorative border -->
-        <rect x="4" y="4" width="692" height="212" fill="none" stroke="#FF6F00" stroke-width="2" rx="12"/>
-        <rect x="10" y="10" width="680" height="200" fill="none" stroke="#B71C1C" stroke-width="1.5" rx="10"/>
-        <!-- Floral corner patterns -->
-        <g fill="none" stroke="#FF6F00" stroke-width="1.5" opacity="0.7">
-          <circle cx="30" cy="30" r="8"/><circle cx="30" cy="30" r="4"/>
-          <circle cx="670" cy="30" r="8"/><circle cx="670" cy="30" r="4"/>
-          <circle cx="30" cy="190" r="8"/><circle cx="30" cy="190" r="4"/>
-          <circle cx="670" cy="190" r="8"/><circle cx="670" cy="190" r="4"/>
-          <line x1="22" y1="30" x2="12" y2="30"/><line x1="38" y1="30" x2="48" y2="30"/>
-          <line x1="30" y1="22" x2="30" y2="12"/><line x1="30" y1="38" x2="30" y2="48"/>
-        </g>
-        <!-- Village huts -->
-        <g transform="translate(60, 120)">
-          <polygon points="0,50 30,20 60,50" fill="none" stroke="#FFF8E1" stroke-width="2"/>
-          <rect x="18" y="38" width="24" height="12" fill="none" stroke="#FFF8E1" stroke-width="1.5"/>
-          <rect x="25" y="42" width="10" height="8" fill="#FF6F00" opacity="0.4"/>
-        </g>
-        <g transform="translate(130, 130)">
-          <polygon points="0,40 25,15 50,40" fill="none" stroke="#FFF8E1" stroke-width="2"/>
-          <rect x="15" y="30" width="20" height="10" fill="none" stroke="#FFF8E1" stroke-width="1.5"/>
-        </g>
-        <!-- Trees (medicinal plants) -->
-        <g transform="translate(200, 100)">
-          <line x1="15" y1="70" x2="15" y2="45" stroke="#33691E" stroke-width="3"/>
-          <ellipse cx="15" cy="40" rx="18" ry="22" fill="#33691E" stroke="#FFF8E1" stroke-width="1.5"/>
-          <circle cx="8" cy="35" r="3" fill="#FF6F00" opacity="0.6"/>
-          <circle cx="22" cy="42" r="2.5" fill="#B71C1C" opacity="0.6"/>
-        </g>
-        <!-- Healer figure (center) -->
-        <g transform="translate(310, 55)">
-          <!-- Head -->
-          <circle cx="40" cy="20" r="16" fill="none" stroke="#FFF8E1" stroke-width="2.5"/>
-          <!-- Body -->
-          <line x1="40" y1="36" x2="40" y2="85" stroke="#FFF8E1" stroke-width="2.5"/>
-          <!-- Arms holding bowl -->
-          <line x1="40" y1="55" x2="15" y2="65" stroke="#FFF8E1" stroke-width="2"/>
-          <line x1="40" y1="55" x2="65" y2="65" stroke="#FFF8E1" stroke-width="2"/>
-          <!-- Healing bowl -->
-          <ellipse cx="40" cy="70" rx="14" ry="6" fill="none" stroke="#FF6F00" stroke-width="2"/>
-          <path d="M30,67 Q40,60 50,67" fill="none" stroke="#FF6F00" stroke-width="1.5"/>
-          <!-- Rising steam/healing energy -->
-          <path d="M35,60 Q33,52 36,45" fill="none" stroke="#66BB6A" stroke-width="1" opacity="0.7"/>
-          <path d="M40,58 Q38,48 41,42" fill="none" stroke="#66BB6A" stroke-width="1" opacity="0.7"/>
-          <path d="M45,60 Q43,52 46,45" fill="none" stroke="#66BB6A" stroke-width="1" opacity="0.7"/>
-          <!-- Legs -->
-          <line x1="40" y1="85" x2="28" y2="115" stroke="#FFF8E1" stroke-width="2"/>
-          <line x1="40" y1="85" x2="52" y2="115" stroke="#FFF8E1" stroke-width="2"/>
-          <!-- Crown/headdress -->
-          <path d="M24,12 L32,4 L40,10 L48,4 L56,12" fill="none" stroke="#FF6F00" stroke-width="2"/>
-        </g>
-        <!-- People (community) -->
-        <g transform="translate(460, 110)" opacity="0.85">
-          <circle cx="15" cy="15" r="8" fill="none" stroke="#FFF8E1" stroke-width="1.5"/>
-          <line x1="15" y1="23" x2="15" y2="50" stroke="#FFF8E1" stroke-width="1.5"/>
-          <line x1="15" y1="35" x2="5" y2="42" stroke="#FFF8E1" stroke-width="1.5"/>
-          <line x1="15" y1="35" x2="25" y2="42" stroke="#FFF8E1" stroke-width="1.5"/>
-        </g>
-        <g transform="translate(510, 115)" opacity="0.7">
-          <circle cx="12" cy="12" r="7" fill="none" stroke="#FFF8E1" stroke-width="1.5"/>
-          <line x1="12" y1="19" x2="12" y2="42" stroke="#FFF8E1" stroke-width="1.5"/>
-          <line x1="12" y1="28" x2="4" y2="34" stroke="#FFF8E1" stroke-width="1.5"/>
-          <line x1="12" y1="28" x2="20" y2="34" stroke="#FFF8E1" stroke-width="1.5"/>
-        </g>
-        <g transform="translate(555, 108)" opacity="0.6">
-          <circle cx="12" cy="12" r="7" fill="none" stroke="#FFF8E1" stroke-width="1.5"/>
-          <line x1="12" y1="19" x2="12" y2="45" stroke="#FFF8E1" stroke-width="1.5"/>
-        </g>
-        <!-- Disease particles (scattered) -->
-        <g fill="#B71C1C" opacity="0.5">
-          <circle cx="260" cy="60" r="4"/>
-          <circle cx="430" cy="80" r="3"/>
-          <circle cx="500" cy="50" r="3.5"/>
-          <circle cx="160" cy="75" r="2.5"/>
-          <circle cx="600" cy="95" r="3"/>
-        </g>
-        <!-- Bottom decorative pattern -->
-        <g fill="none" stroke="#FF6F00" stroke-width="1" opacity="0.4">
-          <path d="M50,195 Q80,180 110,195 Q140,210 170,195 Q200,180 230,195 Q260,210 290,195 Q320,180 350,195 Q380,210 410,195 Q440,180 470,195 Q500,210 530,195 Q560,180 590,195 Q620,210 650,195"/>
-        </g>
-        <!-- Title -->
-        <text x="350" y="198" text-anchor="middle" fill="#FFF8E1" font-size="11" font-weight="600" letter-spacing="0.15em" opacity="0.6">The Epidemic Chronicle</text>
-      </svg>
-    </div>
+    
 
     <div class="concept-grid">
       <div class="concept-card">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14h2"/><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2"/><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></svg></div>
+        <div class="icon"><i data-icon="Activity" data-size="24"></i></div>
         <h3>Surveillance</h3>
         <p>Detect cases early. Data drives decisions. Without testing, you fly blind.</p>
       </div>
       <div class="concept-card">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V8l9-5 9 5v13"/><path d="M9 12h6M12 9v6"/><path d="M3 21h18"/></svg></div>
+        <div class="icon"><i data-icon="Building" data-size="24"></i></div>
         <h3>Treatment</h3>
         <p>Hospitals save lives but are reactive. Capacity can be overwhelmed fast.</p>
       </div>
       <div class="concept-card">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2l4 4M21 5l-3-3"/><path d="M14 8l-9 9 0 4 4 0 9-9"/><path d="M11 11l3 3M9 13l3 3"/></svg></div>
+        <div class="icon"><i data-icon="Shield" data-size="24"></i></div>
         <h3>Prevention</h3>
         <p>Vaccines and prevention reduce R0 but take time to scale up.</p>
       </div>
       <div class="concept-card">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 17l-3-3 4-4 4 4-2 3"/><path d="M14 8l-2-2-3 3"/><path d="M16 16l3-3-7-7"/></svg></div>
+        <div class="icon"><i data-icon="User" data-size="24"></i></div>
         <h3>Community</h3>
         <p>Health workers and trust are force multipliers. People must cooperate.</p>
       </div>
     </div>
 
-    <div style="font-size:0.8rem;color:#64748B;margin-top:1rem;">Inspired by Pattachitra art of the scroll-painting traditions of Eastern India</div>
+    
     <div class="start-container">
       <button class="btn-primary" onclick="startGame()">
-        Begin Response ▸
+        Begin Response
       </button>
     </div>
-  </div>
+  
 </div>
 
 <!-- ═══════════════════ GAME SCREEN ═══════════════════ -->
-<div id="game-screen" class="hidden">
-  <div class="container">
+<div id="game-screen" class="screen hidden">
+  
     <div class="game-top-bar">
       <h2>Epidemic Response</h2>
       <div class="round-badge" id="round-badge">Week 1 / 10</div>
@@ -1167,25 +174,25 @@ body { padding-top: 56px; }
     </div>
 
     <!-- Epidemic Curve -->
-    <div class="epi-curve-container pattachitra-border">
+    <div class="epi-curve-container">
       <h3>Epidemic Curve - Detected Cases Per Week</h3>
-      <svg class="epi-curve-svg" id="epi-curve" viewBox="0 0 500 160">
+      <svg class="epi-curve-svg" id="epi-curve" viewBox="0 -4 500 164" role="img" aria-label="Detected cases in each week so far">
         <defs>
           <linearGradient id="curveGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#EF5350" stop-opacity="0.6"/>
-            <stop offset="100%" stop-color="#EF5350" stop-opacity="0.05"/>
+            <stop offset="0%" stop-color="var(--s-red)" stop-opacity="0.6"/>
+            <stop offset="100%" stop-color="var(--s-red)" stop-opacity="0.05"/>
           </linearGradient>
         </defs>
         <!-- Grid lines -->
-        <line x1="30" y1="35" x2="500" y2="35" stroke="#334155" stroke-width="0.5" stroke-dasharray="4"/>
-        <line x1="30" y1="70" x2="500" y2="70" stroke="#334155" stroke-width="0.5" stroke-dasharray="4"/>
-        <line x1="30" y1="105" x2="500" y2="105" stroke="#334155" stroke-width="0.5" stroke-dasharray="4"/>
+        <line x1="30" y1="35" x2="500" y2="35" stroke="var(--hair)" stroke-width="0.5" stroke-dasharray="4"/>
+        <line x1="30" y1="70" x2="500" y2="70" stroke="var(--hair)" stroke-width="0.5" stroke-dasharray="4"/>
+        <line x1="30" y1="105" x2="500" y2="105" stroke="var(--hair)" stroke-width="0.5" stroke-dasharray="4"/>
         <!-- Y-axis label -->
-        <text x="4" y="70" fill="#64748B" font-size="8" text-anchor="middle" transform="rotate(-90,4,70)">Cases</text>
+        <text x="12" y="70" fill="var(--ink3)" font-size="13" text-anchor="middle" transform="rotate(-90,12,70)">Cases</text>
         <!-- X-axis week labels (populated by JS) -->
         <g id="epi-x-labels"></g>
         <path id="epi-area" d="" fill="url(#curveGrad)"/>
-        <path id="epi-line" d="" fill="none" stroke="#EF5350" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path id="epi-line" d="" fill="none" stroke="var(--s-red)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
     </div>
 
@@ -1227,21 +234,25 @@ body { padding-top: 56px; }
       </div>
       <div class="confirm-row">
         <button class="btn-primary" id="confirm-btn" onclick="confirmRound()">
-          Confirm Allocation ▸
+          Confirm Allocation
         </button>
       </div>
     </div>
 
-  </div>
+  
 </div>
 
 <!-- ═══════════════════ RESULTS SCREEN ═══════════════════ -->
-<div id="results-screen" class="hidden">
-  <div class="container" id="results-content">
-    <!-- Populated by JS -->
-  </div>
+<div id="results-screen" class="screen hidden">
+  <div class="stack" id="results-content"></div>
+  
 </div>
+</div>
+</main>
 
+<script src="/js/game-shell.js"></script>
+<script src="/js/game-art.js"></script>
+<script src="/js/game-art-clinic.js"></script>
 <script>
 // ═══════════════════════════════════════════════════════════
 // EPIDEMIC RESPONSE CHALLENGE - Game Engine
@@ -1251,35 +262,35 @@ const ACTIONS = [
   {
     id: 'surveillance',
     name: 'Surveillance & Testing',
-    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14h2"/><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2"/><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></svg>`,
+    icon: IMXIcon("Activity", 22),
     desc: 'Ramp up testing to detect cases early and improve data quality.',
     effect: 'Increases detection rate; better data informs response.'
   },
   {
     id: 'treatment',
     name: 'Treatment & Hospitals',
-    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V8l9-5 9 5v13"/><path d="M9 12h6M12 9v6"/><path d="M3 21h18"/></svg>`,
+    icon: IMXIcon("Building", 22),
     desc: 'Expand hospital beds, supply medicines, train clinical staff.',
     effect: 'Reduces mortality; increases hospital capacity.'
   },
   {
     id: 'prevention',
     name: 'Prevention & Vaccines',
-    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2l4 4M21 5l-3-3"/><path d="M14 8l-9 9 0 4 4 0 9-9"/><path d="M11 11l3 3M9 13l3 3"/></svg>`,
+    icon: IMXIcon("Shield", 22),
     desc: 'Distribute vaccines, promote hygiene, implement containment zones.',
     effect: 'Reduces R₀ over time; slow to scale but powerful.'
   },
   {
     id: 'community',
     name: 'Community Health Workers',
-    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 17l-3-3 4-4 4 4-2 3"/><path d="M14 8l-2-2-3 3"/><path d="M16 16l3-3-7-7"/></svg>`,
+    icon: IMXIcon("User", 22),
     desc: 'Deploy door-to-door outreach, contact tracing, trust building.',
     effect: 'Boosts community trust; strengthens all other interventions.'
   },
   {
     id: 'communication',
     name: 'Communication & Awareness',
-    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-5v12L3 14z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>`,
+    icon: IMXIcon("Chat", 22),
     desc: 'Counter misinformation, public education, media campaigns.',
     effect: 'Reduces misinformation; maintains community cooperation.'
   }
@@ -1387,6 +398,7 @@ function renderRound() {
   }
 
   // Metrics
+  scene();
   updateMetrics();
   updateEpiCurve();
   updateBars();
@@ -1396,6 +408,12 @@ function renderRound() {
   // Week budget (base 15, less as budget runs low)
   s.weekBudget = Math.min(15, Math.max(3, Math.floor(s.totalBudget * 0.15)));
   document.getElementById('week-budget').textContent = `₹${s.weekBudget}L available`;
+}
+
+// tells the drawing how the week stands; the rules never read it back
+function scene() {
+  const s = state;
+  if (window.GameArt) GameArt.set({ n: s.newCases, use: s.hospitalUsage, trust: s.trust, r: s.effectiveR0, sv: s.surveillanceEffect, tr: s.treatmentEffect, pr: s.preventionEffect, co: s.communityEffect, cm: s.communicationEffect });
 }
 
 function updateMetrics() {
@@ -1435,8 +453,8 @@ function updateR0Display() {
   let dotsHTML = '';
   for (let i = 0; i < 10; i++) {
     const color = i < dotCount
-      ? (s.effectiveR0 > 2 ? '#EF5350' : s.effectiveR0 > 1 ? '#FFB300' : '#66BB6A')
-      : '#334155';
+      ? (s.effectiveR0 > 2 ? 'var(--s-red)' : s.effectiveR0 > 1 ? 'var(--s-amber)' : 'var(--s-green)')
+      : 'var(--track)';
     dotsHTML += `<div class="r0-dot" style="background:${color}"></div>`;
   }
   dotsEl.innerHTML = dotsHTML;
@@ -1480,7 +498,7 @@ function updateEpiCurve() {
   const labelsG = document.getElementById('epi-x-labels');
   labelsG.innerHTML = data.map((_, i) => {
     const x = leftPad + barW * i + barW / 2;
-    return `<text x="${x}" y="${h - 2}" text-anchor="middle" fill="#64748B" font-size="8">W${i + 1}</text>`;
+    return `<text x="${x}" y="${h + 14}" text-anchor="middle" fill="var(--ink3)" font-size="13">W${i + 1}</text>`;
   }).join('');
 }
 
@@ -1512,7 +530,7 @@ function renderActionCards() {
       <div class="action-name">${a.name}</div>
       <div class="action-desc">${a.desc}</div>
       <div class="action-slider-row">
-        <input type="range" min="0" max="${state.weekBudget}" value="0" step="1"
+        <input type="range" aria-label="${a.name}, in lakh rupees" min="0" max="${state.weekBudget}" value="0" step="1"
           id="slider-${a.id}"
           oninput="updateAllocation('${a.id}', this.value)">
         <span class="action-amount" id="amt-${a.id}">₹0L</span>
@@ -1686,98 +704,33 @@ function showResults() {
   }
 
   if (spendingPcts.prevention < 15) {
-    lessons.push({ icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2l4 4M21 5l-3-3"/><path d="M14 8l-9 9 0 4 4 0 9-9"/><path d="M11 11l3 3M9 13l3 3"/></svg>`, text: '<strong>Prevention was underfunded.</strong> Investing in vaccines and prevention early reduces R₀ more effectively than any other intervention. Prevention is always cheaper than cure.' });
+    lessons.push({ icon: IMXIcon("Shield", 22), text: '<strong>Prevention was underfunded.</strong> Investing in vaccines and prevention early reduces R₀ more effectively than any other intervention. Prevention is always cheaper than cure.' });
   }
   if (spendingPcts.surveillance < 10) {
-    lessons.push({ icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14h2"/><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2"/><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></svg>`, text: '<strong>Surveillance gaps left you flying blind.</strong> Without adequate testing, true case counts were unknown, leading to delayed response. Data is the foundation of epidemic control.' });
+    lessons.push({ icon: IMXIcon("Activity", 22), text: '<strong>Surveillance gaps left you flying blind.</strong> Without adequate testing, true case counts were unknown, leading to delayed response. Data is the foundation of epidemic control.' });
   }
   if (s.trust < 40) {
-    lessons.push({ icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 17l-3-3 4-4 4 4-2 3"/><path d="M14 8l-2-2-3 3"/><path d="M16 16l3-3-7-7"/></svg>`, text: '<strong>Community trust collapsed.</strong> When people don\'t trust the health system, they hide symptoms, reject vaccines, and follow misinformation. Trust is a public health infrastructure.' });
+    lessons.push({ icon: IMXIcon("User", 22), text: '<strong>Community trust collapsed.</strong> When people don\'t trust the health system, they hide symptoms, reject vaccines, and follow misinformation. Trust is a public health infrastructure.' });
   }
   if (s.hospitalUsage > 85) {
-    lessons.push({ icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V8l9-5 9 5v13"/><path d="M9 12h6M12 9v6"/><path d="M3 21h18"/></svg>`, text: '<strong>Hospitals were overwhelmed.</strong> When capacity is exceeded, mortality spikes for all conditions, the epidemic disease and every other. Treatment capacity needs proactive investment.' });
+    lessons.push({ icon: IMXIcon("Building", 22), text: '<strong>Hospitals were overwhelmed.</strong> When capacity is exceeded, mortality spikes for all conditions, the epidemic disease and every other. Treatment capacity needs proactive investment.' });
   }
   if (spendingPcts.communication < 10) {
-    lessons.push({ icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-5v12L3 14z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>`, text: '<strong>Communication was neglected.</strong> Misinformation fills the vacuum when official channels are quiet. Proactive communication prevents panic and maintains cooperation.' });
+    lessons.push({ icon: IMXIcon("Chat", 22), text: '<strong>Communication was neglected.</strong> Misinformation fills the vacuum when official channels are quiet. Proactive communication prevents panic and maintains cooperation.' });
   }
 
   // Always include these core lessons
-  lessons.push({ icon: '⚖️', text: '<strong>No single intervention is sufficient.</strong> Epidemics require a balanced portfolio of surveillance, treatment, prevention, community engagement, and communication working together.' });
-  lessons.push({ icon: '⏱️', text: '<strong>Timing matters enormously.</strong> Early investment in prevention has compound returns. The same resources deployed in week 1 vs week 7 have vastly different impacts due to exponential growth.' });
+  lessons.push({ icon: IMXIcon('Widget', 22), text: '<strong>No single intervention is sufficient.</strong> Epidemics require a balanced portfolio of surveillance, treatment, prevention, community engagement, and communication working together.' });
+  lessons.push({ icon: IMXIcon('Clock', 22), text: '<strong>Timing matters enormously.</strong> Early investment in prevention has compound returns. The same resources deployed in week 1 vs week 7 have vastly different impacts due to exponential growth.' });
 
-  // Village outcome SVG
-  const villageHealth = score >= 70 ? 'thriving' : score >= 40 ? 'recovering' : 'struggling';
-  const treeFill = score >= 70 ? '#33691E' : score >= 40 ? '#FF6F00' : '#B71C1C';
-  const skyColor = score >= 70 ? '#1A237E' : score >= 40 ? '#4A148C' : '#3E2723';
 
   const resultsHTML = `
-    <a href="/game-library.html" class="back-link">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-      Back to Games
-    </a>
-
     <div class="results-header">
       <h1 class="${outcomeClass}">${outcomeTitle}</h1>
       <p>${outcomeDesc}</p>
     </div>
 
     <!-- Village Outcome Art -->
-    <div class="village-outcome pattachitra-border">
-      <svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg">
-        <rect width="600" height="180" fill="${skyColor}" rx="10"/>
-        <rect x="4" y="4" width="592" height="172" fill="none" stroke="#FF6F00" stroke-width="1.5" rx="8"/>
-        <!-- Ground -->
-        <rect x="0" y="130" width="600" height="50" fill="#33691E" opacity="0.3" rx="0"/>
-        <!-- Huts -->
-        <g transform="translate(60, 80)">
-          <polygon points="0,50 30,20 60,50" fill="none" stroke="#FFF8E1" stroke-width="2"/>
-          <rect x="18" y="38" width="24" height="12" fill="none" stroke="#FFF8E1" stroke-width="1.5"/>
-          ${score >= 40 ? '<rect x="25" y="42" width="10" height="8" fill="#FF6F00" opacity="0.5"/>' : ''}
-        </g>
-        <g transform="translate(150, 85)">
-          <polygon points="0,45 25,18 50,45" fill="none" stroke="#FFF8E1" stroke-width="2"/>
-          <rect x="15" y="35" width="20" height="10" fill="none" stroke="#FFF8E1" stroke-width="1.5"/>
-        </g>
-        <!-- Trees -->
-        <g transform="translate(250, 70)">
-          <line x1="15" y1="60" x2="15" y2="35" stroke="${treeFill}" stroke-width="3"/>
-          <ellipse cx="15" cy="30" rx="16" ry="20" fill="${treeFill}" stroke="#FFF8E1" stroke-width="1.5"/>
-        </g>
-        <g transform="translate(420, 75)">
-          <line x1="12" y1="55" x2="12" y2="32" stroke="${treeFill}" stroke-width="2.5"/>
-          <ellipse cx="12" cy="28" rx="14" ry="18" fill="${treeFill}" stroke="#FFF8E1" stroke-width="1.5"/>
-        </g>
-        <!-- People -->
-        ${score >= 40 ? `
-        <g transform="translate(310, 85)" opacity="0.9">
-          <circle cx="15" cy="12" r="7" fill="none" stroke="#FFF8E1" stroke-width="1.5"/>
-          <line x1="15" y1="19" x2="15" y2="45" stroke="#FFF8E1" stroke-width="1.5"/>
-          <line x1="15" y1="28" x2="5" y2="35" stroke="#FFF8E1" stroke-width="1.5"/>
-          <line x1="15" y1="28" x2="25" y2="35" stroke="#FFF8E1" stroke-width="1.5"/>
-          <line x1="15" y1="45" x2="8" y2="58" stroke="#FFF8E1" stroke-width="1.5"/>
-          <line x1="15" y1="45" x2="22" y2="58" stroke="#FFF8E1" stroke-width="1.5"/>
-        </g>
-        <g transform="translate(350, 90)" opacity="0.8">
-          <circle cx="12" cy="10" r="6" fill="none" stroke="#FFF8E1" stroke-width="1.5"/>
-          <line x1="12" y1="16" x2="12" y2="38" stroke="#FFF8E1" stroke-width="1.5"/>
-          <line x1="12" y1="24" x2="4" y2="30" stroke="#FFF8E1" stroke-width="1.5"/>
-          <line x1="12" y1="24" x2="20" y2="30" stroke="#FFF8E1" stroke-width="1.5"/>
-        </g>` : ''}
-        ${score >= 70 ? `
-        <g transform="translate(380, 88)" opacity="0.7">
-          <circle cx="10" cy="10" r="6" fill="none" stroke="#FFF8E1" stroke-width="1.5"/>
-          <line x1="10" y1="16" x2="10" y2="40" stroke="#FFF8E1" stroke-width="1.5"/>
-        </g>
-        <!-- Sun/hope -->
-        <circle cx="520" cy="40" r="18" fill="#FF6F00" opacity="0.4"/>
-        <circle cx="520" cy="40" r="12" fill="#FFB300" opacity="0.5"/>
-        ` : ''}
-        <!-- Status text -->
-        <text x="300" y="168" text-anchor="middle" fill="#FFF8E1" font-size="11" font-weight="600" letter-spacing="0.1em" opacity="0.7">VILLAGE ${villageHealth.toUpperCase()}</text>
-        <!-- Bottom decorative -->
-        <path d="M30,175 Q60,165 90,175 Q120,185 150,175 Q180,165 210,175 Q240,185 270,175 Q300,165 330,175 Q360,185 390,175 Q420,165 450,175 Q480,185 510,175 Q540,165 570,175" fill="none" stroke="#FF6F00" stroke-width="1" opacity="0.3"/>
-      </svg>
-    </div>
 
     <div class="results-stats">
       <div class="result-stat ${s.totalCases < 500 ? 'stat-good' : s.totalCases < 3000 ? 'stat-warn' : 'stat-bad'}">
@@ -1803,12 +756,12 @@ function showResults() {
     </div>
 
     <!-- Final Epidemic Curve -->
-    <div class="epi-curve-container pattachitra-border" style="max-width:700px;margin:0 auto 2rem;">
+    <div class="epi-curve-container">
       <h3>Final Epidemic Curve - Weekly Cases</h3>
-      <svg class="epi-curve-svg" viewBox="0 0 500 140" preserveAspectRatio="none" id="final-epi-curve"></svg>
+      <svg class="epi-curve-svg" viewBox="0 -18 500 176" id="final-epi-curve" role="img" aria-label="Cases in each week"></svg>
     </div>
 
-    <div class="lessons-card pattachitra-border">
+    <div class="lessons-card">
       <h3>Lessons from the Outbreak</h3>
       ${lessons.map(l => `
         <div class="lesson-item">
@@ -1818,13 +771,14 @@ function showResults() {
       `).join('')}
     </div>
 
-    <div class="results-buttons">
-      <button class="btn-primary" onclick="resetGame()">Play Again ▸</button>
-      <a href="/game-library.html" class="btn-secondary">Back to Games</a>
+    <div class="acts">
+      <button class="btn-primary" onclick="resetGame()">Play Again</button>
+      <a href="/Games/" class="btn btn-secondary">Back to Games</a>
     </div>
   `;
 
   document.getElementById('results-content').innerHTML = resultsHTML;
+  scene();
 
   // Draw final epidemic curve
   setTimeout(() => drawFinalCurve(), 100);
@@ -1861,82 +815,29 @@ function drawFinalCurve() {
   svg.innerHTML = `
     <defs>
       <linearGradient id="finalGrad" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#EF5350" stop-opacity="0.5"/>
-        <stop offset="100%" stop-color="#EF5350" stop-opacity="0.05"/>
+        <stop offset="0%" stop-color="var(--s-red)" stop-opacity="0.5"/>
+        <stop offset="100%" stop-color="var(--s-red)" stop-opacity="0.05"/>
       </linearGradient>
     </defs>
-    <line x1="0" y1="35" x2="500" y2="35" stroke="#334155" stroke-width="0.5" stroke-dasharray="4"/>
-    <line x1="0" y1="70" x2="500" y2="70" stroke="#334155" stroke-width="0.5" stroke-dasharray="4"/>
-    <line x1="0" y1="105" x2="500" y2="105" stroke="#334155" stroke-width="0.5" stroke-dasharray="4"/>
+    <line x1="0" y1="35" x2="500" y2="35" stroke="var(--hair)" stroke-width="0.5" stroke-dasharray="4"/>
+    <line x1="0" y1="70" x2="500" y2="70" stroke="var(--hair)" stroke-width="0.5" stroke-dasharray="4"/>
+    <line x1="0" y1="105" x2="500" y2="105" stroke="var(--hair)" stroke-width="0.5" stroke-dasharray="4"/>
     <path d="${areaD}" fill="url(#finalGrad)"/>
-    <path d="${lineD}" fill="none" stroke="#EF5350" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-    ${areaPts.map((p, i) => `<circle cx="${p.x}" cy="${p.y}" r="3.5" fill="#EF5350" stroke="#0F172A" stroke-width="1.5"/>`).join('')}
-    ${areaPts.map((p, i) => `<text x="${p.x}" y="${p.y - 8}" text-anchor="middle" fill="#94A3B8" font-size="9">${data[i]}</text>`).join('')}
-    ${areaPts.map((p, i) => `<text x="${p.x}" y="${h - 2}" text-anchor="middle" fill="#64748B" font-size="8">W${i + 1}</text>`).join('')}
+    <path d="${lineD}" fill="none" stroke="var(--s-red)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    ${areaPts.map((p, i) => `<circle cx="${p.x}" cy="${p.y}" r="3.5" fill="var(--s-red)" stroke="var(--paper)" stroke-width="1.5"/>`).join('')}
+    ${areaPts.map((p, i) => `<text x="${p.x}" y="${p.y - 8}" text-anchor="middle" fill="var(--ink2)" font-size="13">${data[i]}</text>`).join('')}
+    ${areaPts.map((p, i) => `<text x="${p.x}" y="${h + 14}" text-anchor="middle" fill="var(--ink3)" font-size="13">W${i + 1}</text>`).join('')}
   `;
 }
 
 function resetGame() {
   document.getElementById('results-screen').classList.add('hidden');
   document.getElementById('welcome-screen').classList.remove('hidden');
+  initState(); scene();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 </script>
-<script src="../js/game-shell.js?v=9"></script>
-<!-- ImpactMojo Theme Toggle JS -->
 <script src="/js/theme.js"></script>
-<!-- ImpactMojo Paper Plane -->
-<script src="/js/planes.js" defer></script>
-<!-- ImpactMojo Footer -->
-<footer class="im-footer" role="contentinfo">
-<div class="im-footer-content">
-<p class="im-footer-made">Made with &#10084; by <a href="https://www.pinpointventures.in" rel="noopener noreferrer" target="_blank">PinPoint Ventures</a></p>
-<div class="im-footer-grid">
-<div class="im-footer-section">
-<h4>About ImpactMojo</h4>
-<ul>
-<li><a href="../about.html">About Us</a></li>
-<li><a href="../contact.html">Contact</a></li>
-<li><a href="https://github.com/ImpactMojo/ImpactMojo" rel="noopener noreferrer" target="_blank">GitHub</a></li>
-<li><a href="../transparency.html">Transparency</a></li>
-</ul>
-</div>
-<div class="im-footer-section">
-<h4>Legal</h4>
-<ul>
-<li><a href="../privacy-policy.html">Privacy Policy</a></li>
-<li><a href="../terms-of-service.html">Terms of Service</a></li>
-<li><a href="../disclaimer.html">Disclaimer</a></li>
-<li><a href="../data-protection.html">Data Protection</a></li>
-</ul>
-</div>
-<div class="im-footer-section">
-<h4>Quick Links</h4>
-<ul>
-<li><a href="../catalog.html">All Courses</a></li>
-<li><a href="../premium.html">Membership</a></li>
-<li><a href="../coaching.html">Coaching</a></li>
-</ul>
-</div>
-<div class="im-footer-section">
-<h4>Resources</h4>
-<ul>
-<li><a href="../handouts.html">Handouts</a></li>
-<li><a href="../blog.html">Blog</a></li>
-<li><a href="../faq.html">FAQ</a></li>
-<li><a href="../sitemap.html">Sitemap</a></li>
-<li><a href="/docs/" rel="noopener noreferrer" target="_blank">Documentation</a></li>
-</ul>
-</div>
-</div>
-<div class="im-footer-bottom">
-<p>&copy; 2026 ImpactMojo. All content for educational purposes only.</p>
-<p>Released under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" rel="noopener noreferrer license" target="_blank">CC BY-NC-ND 4.0</a> | Supported by <a href="https://www.pinpointventures.in" rel="noopener noreferrer" target="_blank">PinPoint Ventures</a></p>
-</div>
-</div>
-</footer>
-
-
 <!-- Supabase Auth -->
 <script src="/js/vendor/supabase-js-2.114.0.js"></script>
 <script src="/js/state-manager.js"></script>

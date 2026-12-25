@@ -12,15 +12,16 @@
 The words are in games_studios_text.py. Everything countable is read: puzzles
 from data/puzzles.json, totals from data/counts.json, plan prices from
 premium.html (and compared with js/premium.js), the plan each tool needs from
-the tool's own page, the example budget from the ToR Builder's example. The
+the tool's own page, the Pro Studio samples from data/pro-studio-samples.json. The
 build stops when a game, Studio or Pro tool is on disk and not in the words, or
 the other way round. So when a Studio stops asking for a plan, rerunning this
 takes its name out of the sentence about export on both Studio pages.
 
 The pictures in assets/images/landing/games/ are drawn by
-scripts/landing/sims/render.mjs from scenes.mjs, 2:1; a new game needs a scene
-there, named after its file. Those in pro/ are screenshots of the tools with
-their examples loaded, 16:10.
+scripts/landing/sims/render.mjs, 2:1, from the scene each game shows
+(js/game-art-<scene>.js); a new game needs a line there and in SIM_FIT.
+The decision at the top of Games/index.html uses the numbers in
+Games/commons-crisis-game.html, and the build stops if they change there.
 """
 import hashlib
 import html
@@ -36,10 +37,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import games_studios_text as T  # noqa: E402
+from pro_studio import body as pro_studio_body  # noqa: E402
 
 e = lambda s: html.escape(str(s), quote=True)
 read = lambda p: (ROOT / p).read_text(encoding="utf-8")
 COUNTS = json.loads(read("data/counts.json"))
+LATE = []  # totals in counts.json that no longer match; the build writes the page and --check fails
 ONES = ("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen "
         "sixteen seventeen eighteen nineteen").split()
 TENS = "- - twenty thirty forty fifty sixty seventy eighty ninety".split()
@@ -57,6 +60,11 @@ def words(n):
         return TENS[n // 10] + ("-" + ONES[n % 10] if n % 10 else "")
     need(n < 1000, "no words for %d" % n)
     return ONES[n // 100] + " hundred" + (" and " + words(n % 100) if n % 100 else "")
+
+
+def total(key, n):
+    if COUNTS[key] != n:
+        LATE.append("counts.json says %s is %d and there are %d" % (key, COUNTS[key], n))
 
 
 Words = lambda n: words(n)[0].upper() + words(n)[1:]
@@ -102,7 +110,7 @@ def share():
     return mod
 
 
-def page(path, name, title, desc, og, body, scripts=(), inline=""):
+def page(path, name, title, desc, og, body, scripts=(), inline="", css=()):
     js = ["/js/theme.js", *scripts]
     text = "\n".join([
         '<!DOCTYPE html>', '<html lang="en">', '<head>', '<meta charset="UTF-8">',
@@ -118,7 +126,7 @@ def page(path, name, title, desc, og, body, scripts=(), inline=""):
         '<link href="/assets/images/favicon.png" rel="icon" type="image/png">',
         '<link href="/assets/images/apple-touch-icon.png" rel="apple-touch-icon">',
         *('<link rel="stylesheet" href="%s">' % stamped(c) for c in
-          ("/css/fonts.css", "/css/site-chrome.css", "/css/landing.css", "/css/landing-games.css")),
+          ("/css/fonts.css", "/css/site-chrome.css", "/css/landing.css", "/css/landing-games.css", *css)),
         '</head>', '<body class="lp">', '<a href="#main-content" class="skip-link">Skip to content</a>',
         '<main class="page" id="main-content">', body, '</main>',
         *(['<script>%s</script>' % inline] if inline else []),
@@ -132,30 +140,51 @@ def page(path, name, title, desc, og, body, scripts=(), inline=""):
 def simulations():
     disk = {p.stem for p in (ROOT / "Games").glob("*.html")} - {"index"}
     used = [k for _, l in T.SIM_GROUPS for k in l]
-    need(disk == set(T.SIMS) == set(used) and len(used) == len(disk),
-         "Games/ and the words disagree: %s" % sorted(disk ^ set(T.SIMS) | set(T.SIMS) ^ set(used)))
+    need(disk == set(T.SIMS) == set(used) == set(T.SIM_FIT) and len(used) == len(disk),
+         "Games/ and the words disagree: %s" % sorted(disk ^ set(T.SIMS) | set(T.SIMS) ^ set(used) | set(T.SIMS) ^ set(T.SIM_FIT)))
     need(len(disk) == COUNTS["game-simulations"], "counts.json game-simulations is not %d" % len(disk))
+    need(all(set(f[2].split()) <= {k for k, _ in T.SIM_SUBJECTS} for f in T.SIM_FIT.values()), "a game has an unknown subject")
+    rules = read("Games/commons-crisis-game.html")
+    for r in ("var TOTAL_ROUNDS = 12;", "var MAX_RESOURCE = 1000;", "var REGEN_RATE = 0.10;", "var MAX_EXTRACTION = 100;",
+              "MAX_EXTRACTION * (0.7 + Math.random() * 0.2)", "MAX_EXTRACTION * (0.4 + Math.random() * 0.1)",
+              "sustainablePerPerson * (0.7 + Math.random() * 0.3)", "var karthikBase = 30;"):
+        need(r in rules, "Commons Crisis no longer has %r, so the season on Games/index.html is out of date" % r)
 
-    def card(k):
+    def row(k):
         q, n = T.SIMS[k]
-        return ('<li><a href="/Games/%s.html">%s<b>%s</b><span>%s</span></a></li>'
-                % (k, picture("assets/images/landing/games/%s.webp" % k, "art"), e(q), e(n)))
-    out = ['<section class="hero"><h1>Simulations</h1>',
-           '<p class="lede">%s games that put you in charge and let you live with the result. Play one alone in a few '
-           'minutes, or put it on a projector and argue about it with a class.</p>' % Words(len(disk)),
-           '<p class="note">They are free and open without an account. For something shorter, the '
-           '<a href="/game-library.html">Game Library</a> has %d puzzles.</p></section>'
-           % (COUNTS["games"] - len(disk))]
+        length, mins, subj, two, room = T.SIM_FIT[k]
+        return ('<li data-k="%s" data-t="%d" data-s="%s" data-r="%s" data-2="%s" data-c="%s"><a href="/Games/%s.html"><b>%s</b><span>%s</span></a></li>'
+                % (k, mins, subj, e(length), e(two), e(room), k, e(q), e(n)))
+    lists = []
     for i, (name, keys) in enumerate(T.SIM_GROUPS):
-        tag, cls = ("ol", "gal four") if i == 0 else ("ul", "gal four" if len(keys) % 4 == 3 else "gal")
-        out.append('<h2>%s</h2>' % e(name))
-        if i == 0:
-            out.append('<p class="note">Everyone gains if all cooperate, and each player gains more by not cooperating. '
-                       'Play these in order: two players, then five, then nations, then a sea that can run out.</p>')
-        out.append('<%s class="%s">\n%s\n</%s>' % (tag, cls, "\n".join(card(k) for k in keys), tag))
+        tag = "ol" if i == 0 else "ul"
+        note = ('<p>Everyone gains if all cooperate, and each player gains more by not cooperating. '
+                'Play these in order: two players, then five, then nations, then a sea that can run out.</p>') if i == 0 else ""
+        lists.append('<section><h3>%s</h3>%s<%s>\n%s\n</%s></section>' % (e(name), note, tag, "\n".join(row(k) for k in keys), tag))
+    first = T.SIM_GROUPS[0][1][0]
+    q, n = T.SIMS[first]
+    length, mins, _, _, room = T.SIM_FIT[first]
+    opt = lambda l: "".join('<option value="%s">%s</option>' % o for o in l)
+    take = "".join('<button type="button" data-n="%d">%s</button>' % (v, t) for v, t in ((0, "None"), (30, "30 fish"), (60, "60 fish"), (100, "100 fish")))
+    body = f"""<section class="hero sea"><div class="sea-say"><h1>Simulations</h1>
+<p class="lede">{Words(len(disk))} games that put you in charge and let you live with the result. Play one alone in a few minutes, or put it on a projector and argue about it with a class.</p>
+<div class="turn" id="turn"><p class="ques" id="ques">Five families share one sea with 1,000 fish in it. The number left in the water grows by a tenth each season. How many does your family take?</p>
+<div class="takes" role="group" aria-labelledby="ques" hidden>{take}</div>
+<p class="told" id="told" role="status"></p>
+<p class="go"><a class="btn" href="/Games/commons-crisis-game.html">Play all twelve seasons</a><button type="button" class="next" id="later" hidden>See season twelve</button></p></div></div>
+<div class="sea-view" data-scene="commons"><noscript><img src="/assets/images/landing/games/commons-crisis-game.webp" width="960" height="480" alt="Five fishing boats with their nets in a shared sea."></noscript></div></section>
+<h2>Find one to play</h2>
+<form class="wish" id="wish" hidden><label>I have <select id="wt"><option value="">any amount of time</option><option value="10">about 10 minutes</option><option value="20">about 20 minutes</option></select></label> <label>to play <select id="ww"><option value="1">on my own</option><option value="2">with one other person</option><option value="c" selected>with a class and one screen</option></select></label> <label>and talk about <select id="ws"><option value="">anything</option>{opt(T.SIM_SUBJECTS)}</select></label></form>
+<div class="play-one"><div class="big-one" id="one"><a class="view" id="oneView" href="/Games/{first}.html" tabindex="-1" aria-hidden="true"><img id="oneImg" src="/assets/images/landing/games/{first}.webp" width="960" height="480" alt="" loading="lazy"></a>
+<div class="tell"><div><h3 id="oneName">{e(n)}</h3><p class="ques" id="oneQ">{e(q)}</p></div><div><p id="oneTip">{e(room)}</p><p class="note" id="oneLen">{e(length)}, about {mins} minutes. Free, without an account.</p>
+<p class="go"><a class="btn" id="oneGo" href="/Games/{first}.html">Play</a><button type="button" class="next" id="another" hidden>Show me another</button></p></div></div></div>
+<div class="all-of"><p class="cnt" id="fits" role="status"></p><div class="cols">
+{chr(10).join(lists)}</div></div></div>
+<p class="cont wide">For something shorter, the <a href="/game-library.html">Game Library</a> has {COUNTS["games"] - len(disk)} puzzles.</p>"""
     d = ("%s games you play in the browser, each built around one idea from economics or development practice. "
          "You make the choices and watch the consequences." % Words(len(disk)))
-    return page("Games/index.html", "Simulations", "Simulations | ImpactMojo", d, ("Simulations | ImpactMojo", d), "\n".join(out))
+    return page("Games/index.html", "Simulations", "Simulations | ImpactMojo", d, ("Simulations | ImpactMojo", d), body,
+                ("/js/game-art.js", "/js/game-art-commons.js", "/js/simulations.js"), css=("/css/game-art.css",))
 
 
 # ---------- game library ----------
@@ -253,7 +282,7 @@ def free_studio():
     tools = [t for _, _, l in T.STUDIO for t in l]
     labs = [k for _, _, k in tools if k[0] != "/"]
     need(set(labs) == disk and len(labs) == len(disk), "Labs/ and the words disagree: %s" % sorted(disk ^ set(labs)))
-    need(len(tools) == COUNTS["labs"], "counts.json labs is not %d" % len(tools))
+    total("labs", len(tools))
     need({k for _, _, k in tools if k[0] == "/"} == {"/premium-tools/%s.html" % f for f in T.FREE_PAGES}, "the free pages disagree")
     studios_are_free()
     index = {x["url"]: x["description"] for x in json.loads(read("data/search-index.json"))}
@@ -301,69 +330,22 @@ q.addEventListener('input',go);g.addEventListener('change',go)})();'''
 
 
 # ---------- pro studio ----------
-def example_budget():
-    src = read("premium-tools/tor-builder.html")
-    body = src[src.index("function loadExample()"):]
-    body = body[:body.index("\n}")]
-    rows = [(n.replace("&", "and"), int(d), int(r)) for n, d, r in re.findall(r"addCostRow\('([^']+)',(\d+),(\d+)\)", body)]
-    pct = int(re.search(r"\('contingency'\)\.value='(\d+)'", body)[1])
-    need(rows and "Bihar" in body and "midline" in body.lower(), "the ToR Builder's example has changed: reread the budget caption")
-    return rows, pct
-
-
 def pro_studio():
+    """The samples are what the tools returned to pro_studio_samples.mjs; pro_studio.py draws them."""
     price = plans()
     disk = {p.stem for p in (ROOT / "premium-tools").glob("*.html")} - {"index"}
-    need(disk == set(T.PRO) | set(T.FREE_PAGES), "premium-tools/ and the words disagree: %s" % sorted(disk ^ (set(T.PRO) | set(T.FREE_PAGES))))
-    need(len(T.PRO) == COUNTS["premium-tools"], "counts.json premium-tools is not %d" % len(T.PRO))
+    listed = set(T.PRO) | set(T.FREE_PAGES) | set(T.READ_PAGES)
+    need(disk == listed, "premium-tools/ and the words disagree: %s" % sorted(disk ^ listed))
+    need([k for _, _, l in T.PRO_JOBS for k in l] == list(T.PRO), "PRO_JOBS and PRO list different tools")
+    total("premium-tools", len(T.PRO))
     need(not any(gate("premium-tools/%s.html" % f) for f in T.FREE_PAGES), "a tool described as free asks for a plan")
     plan = {k: gate("premium-tools/%s.html" % k) for k in T.PRO}
-    need({k for k, v in plan.items() if not v} == set(T.NO_PLAN), "the tools without a plan and T.NO_PLAN disagree: %s" % plan)
-    notes = json.loads(read("premium-tools/field-notes-data/notes.json"))
-    notes = notes if isinstance(notes, list) else notes["notes"]
-    note = next(n["text"] for n in notes if n["text"].startswith("Went back to a village"))
-    topic = "I want to understand how cash transfers affect school enrollment in rural India"
-    need(topic in read("premium-tools/rq-builder.html"), "the Research Question Builder's example has changed")
-    say = {"rq-builder": topic, "field-notes": note.split(". ")[0] + "."}
-    fill = {"recipes": Words(len(json.loads(read("data/viz-cookbook.json")))), "notes": Words(len(notes))}
-
-    def tool(k, paid="With the plan"):
-        name, line, free, adds = T.PRO[k]
-        if k in say:
-            pic = '<span class="shot say"><q>%s</q></span>' % e(say[k])
-        elif k == "viz-cookbook":
-            pic = picture("assets/images/cookbook/jmp-water-ladder-distribution.webp", "shot whole")
-        else:
-            pic = picture("assets/images/landing/pro/%s.webp" % k)
-        more = "<dt>%s</dt><dd>%s</dd>" % (paid, e(adds)) if adds else ""
-        return ('<li><a href="/premium-tools/%s.html">%s<b>%s</b></a><p>%s</p><dl><dt>Free</dt><dd>%s</dd>%s</dl></li>'
-                % (k, pic, e(name), e(line.format(**fill)), e(free), more))
-    on = lambda p: [k for k in T.PRO if plan[k] == p and k not in T.OWN_KEY]
-    prac, prof = on("Practitioner"), on("Professional")
-    own = {plan[k] for k in T.OWN_KEY}
-    need(len(prac) + len(prof) + len(T.OWN_KEY) + len(T.NO_PLAN) == len(T.PRO) and own == {"Professional"}, "a tool has an unexpected plan: %s" % plan)
-    grid = lambda ks, **kw: '<ul class="tools%s">\n%s\n</ul>' % (" pair" if len(ks) in (2, 4) else "", "\n".join(tool(k, **kw) for k in ks))
-    rows, pct = example_budget()
-    sub = sum(d * r for _, d, r in rows)
-    tr = "".join("<tr><td>%s</td><td>%d</td><td>%s</td></tr>" % (e(n), d, rupees(d * r)) for n, d, r in rows)
-    body = f'''<section class="hero two"><div><h1>Pro Studio</h1>
-<p class="lede">{Words(len(T.PRO))} tools for the parts of the job that go out under your name. Build in any of them for free. With {words(len(prac) + len(prof))} of them, you need a plan when you want to take the finished work with you.</p>
-<p class="note">Practitioner is ₹{price["Practitioner"]} a month and Professional is ₹{price["Professional"]} a month. Professional includes everything in Practitioner. <a href="/premium.html">Compare the plans</a></p></div>
-<div class="cell"><p class="from">From the example in ToR Builder: a midline evaluation in four districts of Bihar</p><table><thead><tr><th scope="col">Indicative budget</th><th scope="col">Days</th><th scope="col">Cost, ₹</th></tr></thead><tbody>{tr}<tr><td>Contingency, {pct}%</td><td></td><td>{rupees(sub * pct / 100)}</td></tr></tbody><tfoot><tr><th scope="row">Total</th><td></td><td><b>{rupees(sub * (100 + pct) / 100)}</b></td></tr></tfoot></table><p class="cap">The programme and the rates are made up. Change the days or the rate and the total follows.</p></div></section>
-<h2>Practitioner, ₹{price["Practitioner"]} a month</h2>
-{grid(prac)}
-<h2>Professional, ₹{price["Professional"]} a month</h2>
-{grid(prof)}
-<h2>Free in full</h2>
-{grid(T.NO_PLAN)}
-<h2>Free with your own AI key</h2>
-<p class="note">The AI company charges you directly for what you use.</p>
-{grid(T.OWN_KEY, paid="With Professional")}
-<p class="cont wide">Everything in <a href="/Labs/">Free Studio</a> is free, including the Chart Selector and the DevData practice datasets.</p>'''
-    d = ("%s browser tools for research and evaluation: terms of reference, research questions, interview coding, chart recipes, "
-         "code conversion and transcription. Free to use, with export on a paid plan." % Words(len(T.PRO)))
+    need(set(plan.values()) == {"Practitioner", "Professional"}, "a Pro Studio tool has an unexpected plan: %s" % plan)
+    d = ("%s browser tools for research and evaluation: terms of reference, research questions, transcription, interview coding, "
+         "code conversion and decisions. Free to try, with downloads on a paid plan." % Words(len(T.PRO)))
     return page("premium-tools/index.html", "Pro Studio", "Pro Studio: tools for research & evaluation | ImpactMojo", d,
-                ("ImpactMojo Pro Studio", "Professional in-browser tools for research and evaluation: free to use, with export on a paid plan."), body)
+                ("ImpactMojo Pro Studio", "Write terms of reference, analyse interviews and prepare research in your browser. Free to try, with downloads on a paid plan."),
+                pro_studio_body(plan, price), css=("/css/pro-studio.css",))
 
 
 PAGES = {"Games/index.html": simulations, "game-library.html": library, "Labs/index.html": free_studio,
@@ -378,6 +360,10 @@ def main():
             stale.append(path)
             if "--check" not in sys.argv:
                 (ROOT / path).write_text(text, encoding="utf-8")
+    if LATE and "--check" in sys.argv:
+        sys.exit("FAIL - " + "; ".join(LATE))
+    for x in LATE:
+        print("NOTE - " + x)
     if "--check" in sys.argv and stale:
         sys.exit("FAIL - stale: %s\nRun python3 scripts/landing/build_games_studios.py" % ", ".join(stale))
     print("PASS - %d pages %s" % (len(PAGES), "current" if "--check" in sys.argv else "written (%d changed)" % len(stale)))

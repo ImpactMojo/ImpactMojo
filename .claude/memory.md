@@ -1429,3 +1429,9 @@ attribution matches what every other explorer here already does.
 ## Session 2026-12-25 (DevData Practice links and saving credits)
 - The three old DevData Practice links are changed and the bar with Dev Case Studies and DevData Practice is copied to the eight sister sites. Old `varnasr.github.io/dev-case-studies/` links remain on this site.
 - The owner asked for batched publishing to save credits. Every Netlify site in the 20:00 run costs 15 credits if it has a new build, so a menu-only change to a sister site should wait and travel with that site's next real change.
+
+## Session 2026-12-25 (section pages redesigned after the owner's feedback)
+- Every section page takes `css/landing.css` and is written by a builder in `scripts/landing/`; edit the builder. The Long View has 74 charts in seven rooms. Four historical charts had been drawn from invented points and now use published figures (#1538).
+- A new game needs its scene file, a line in `scripts/landing/sims/render.mjs` and entries in SIMS, SIM_GROUPS and SIM_FIT.
+- In `data/search-index.json` the Field Radio and Field Talkies rows sit directly before the theories rows, which come last. Add other rows above them, or two checks fail.
+- Left for the owner: Pro Studio prices, which webinars run and when, photographs and facts for the team, a subject reader for the case challenge answers.

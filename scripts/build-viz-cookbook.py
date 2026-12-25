@@ -70,13 +70,11 @@ CSS = '''
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c-bg:#0F172A;--c-ink:#F1F5F9;--c-soft:#B6C2D1;--c-line:#475569;--c-hair:#334155;--c-link:#7DD3FC;--c-code:#1E293B;--c-mark:#0C4A6E}}
 html[data-theme="dark"],html.dark{--c-bg:#0F172A;--c-ink:#F1F5F9;--c-soft:#B6C2D1;--c-line:#475569;--c-hair:#334155;--c-link:#7DD3FC;--c-code:#1E293B;--c-mark:#0C4A6E}
 body{margin:0;background:var(--c-bg);color:var(--c-ink);font:400 16px/1.6 'Inter',system-ui,sans-serif}
-.ck{max-width:1200px;margin:0 auto;padding:28px 20px 64px}
-.ck h1{font:700 clamp(30px,4.4vw,44px)/1.12 'Amaranth','Inter',sans-serif;margin:0 0 10px}
+.ck{padding-bottom:64px}
 .ck h2{font:700 24px/1.25 'Amaranth','Inter',sans-serif;margin:0 0 6px}
-.ck-lede{max-width:62ch;font-size:18px;margin:0 0 8px}
-.ck-note{max-width:70ch;color:var(--c-soft);font-size:15px;margin:0}
+.ck-note{max-width:none;margin-top:12px!important;color:var(--c-soft);font-size:15px;margin:0}
 .ck a{color:var(--c-link)}
-.ck-find{border-top:2px solid var(--c-ink);margin-top:28px;padding-top:16px}
+.ck-find{margin-top:32px}
 .ck-qs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding:0;border:0}
 .ck-qs legend{font-weight:600;margin-bottom:8px;padding:0}
 .ck-qs button{font:500 15px/1.2 'Inter',sans-serif;color:var(--c-ink);background:none;border:1px solid var(--c-line);border-radius:4px;padding:10px 12px;min-height:42px;cursor:pointer}
@@ -85,7 +83,7 @@ body{margin:0;background:var(--c-bg);color:var(--c-ink);font:400 16px/1.6 'Inter
 .ck-row label{display:block;font-size:14px;color:var(--c-soft)}
 .ck-row input,.ck-row select{display:block;width:100%;margin-top:4px;min-height:44px;padding:8px 10px;font:400 16px 'Inter',sans-serif;color:var(--c-ink);background:var(--c-bg);border:1px solid var(--c-line);border-radius:4px}
 .ck-count{font-size:15px;color:var(--c-soft);margin:0;padding-bottom:10px;white-space:nowrap}
-.ck-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 26px;list-style:none;margin:24px 0 0;padding:0}
+.ck-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:34px 26px;list-style:none;margin:24px 0 0;padding:0}
 .ck-item[hidden],.ck-none[hidden]{display:none}
 .ck-item button{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 .ck-pic{display:block;background:#fff;border:1px solid var(--c-hair);aspect-ratio:4/3;padding:10px}
@@ -114,7 +112,7 @@ body{margin:0;background:var(--c-bg);color:var(--c-ink);font:400 16px/1.6 'Inter
 .ck-two code{font:400 13.5px/1.6 ui-monospace,'JetBrains Mono',monospace}
 .ck-two pre{margin:0 0 12px;padding:14px;background:var(--c-code);overflow:auto;max-height:52vh;border-radius:4px}
 @media (max-width:900px){.ck-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ck-row{grid-template-columns:1fr 1fr}.ck-row .ck-w{grid-column:1/-1}.ck-count{padding:0;grid-column:1/-1}.ck-two{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:560px){.ck{padding:20px 16px 48px}.ck-lede{font-size:17px}.ck-grid{grid-template-columns:minmax(0,1fr);gap:30px}.ck-qs button{padding:9px 10px;font-size:14.5px}.ck-guide dl div{grid-template-columns:1fr}.ck-two{padding:14px}.ck-top{padding:10px 14px}}
+@media (max-width:560px){.ck-grid{grid-template-columns:minmax(0,1fr);gap:30px}.ck-qs button{padding:9px 10px;font-size:14.5px}.ck-guide dl div{grid-template-columns:1fr}.ck-two{padding:14px}.ck-top{padding:10px 14px}}
 '''
 
 JS = r'''
@@ -175,10 +173,10 @@ def body(R):
     qs = '<button type="button" data-v="" aria-pressed="true">Show all</button>' + ''.join(
         f'<button type="button" data-v="{k}" aria-pressed="false">{e(v)}</button>' for k, v in QUESTIONS)
     guide = ''.join(f'<div><dt>{a}</dt><dd>{b}</dd><dd>{c}</dd></div>' for a, b, c in GUIDE)
-    return f'''<main class="ck" id="main">
-<h1>Visualization Cookbook</h1>
-<p class="ck-lede">{len(R)} charts for survey and programme data, each with the Python that draws it. Find the one that answers your question, then change the column names to yours.</p>
-<p class="ck-note">The data in the pictures is simulated and comes from <a href="/premium-tools/devdata-practice.html">DevData Practice</a>, so you can run every recipe before you try it on your own survey. Every recipe is free to read, copy and use.</p>
+    return f'''<main class="page ck" id="main">
+<div class="hero"><h1>Visualization Cookbook</h1>
+<p class="lede">{len(R)} charts for survey and programme data, each with the Python that draws it. Find the one that answers your question, then change the column names to yours.</p>
+<p class="ck-note">The data in the pictures is simulated and comes from <a href="/premium-tools/devdata-practice.html">DevData Practice</a>, so you can run every recipe before you try it on your own survey. Every recipe is free to read, copy and use.</p></div>
 <section class="ck-find" aria-label="Find a chart">
 <fieldset class="ck-qs"><legend>What do you want to know?</legend>{qs}</fieldset>
 <div class="ck-row">
@@ -214,9 +212,11 @@ def build():
     s = PAGE.read_text(encoding='utf-8')
     s = re.sub(r'<style>.*?</style>', lambda m: f'<style>{CSS}</style>', s, count=1, flags=re.S)
     s = re.sub(r'<link rel="stylesheet" href="/css/premium-shell\.css[^>]*>\n?', '', s)
+    if '/css/landing.css' not in s:
+        s = s.replace('<style>', '<link rel="stylesheet" href="/css/landing.css">\n<style>', 1)
     a = s.index('<body')
     b = s.index('<!-- ImpactMojo auth + premium')
-    return s[:a] + '<body>\n' + body(R) + s[b:], R
+    return s[:a] + '<body class="lp">\n' + body(R) + s[b:], R
 
 
 def main():

@@ -21,315 +21,35 @@
 <meta name="twitter:description" content="Run a factory whose pollution flows downstream and learn negative externalities: why markets ignore hidden social costs and what policy can fix it.">
 <meta name="twitter:image" content="https://www.impactmojo.in/assets/og/games-externality-game-c6b37810.jpg">
 <!-- share:end -->
-<!-- ImpactMojo Fonts: Amaranth (h1, h2) + Inter (body and smaller headings) + JetBrains Mono (code); set in js/game-shell.js -->
 <link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="/css/site-chrome.css">
+<link rel="stylesheet" href="/css/game-stage.css">
+<link rel="stylesheet" href="/css/game-art.css">
 <style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:#0F172A;color:#E2E8F0;min-height:100vh;line-height:1.6;padding-top:44px}
-.screen{display:none;animation:fadeIn .5s ease}
-.screen.active{display:block}
-@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-.welcome{max-width:720px;margin:0 auto;padding:2rem 1.5rem}
-.welcome h1{font-size:2.2rem;font-weight:800;background:linear-gradient(135deg,#84CC16,#3B82F6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:.5rem}
-.welcome .sub{font-size:1.1rem;color:#94A3B8;margin-bottom:1.5rem}
-.concept-box{background:#1E293B;border:1px solid #334155;border-radius:12px;padding:1.25rem;margin-bottom:1.5rem}
-.concept-box h3{color:#84CC16;margin-bottom:.5rem}
-.agents-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-bottom:1.5rem}
-.agent-card{background:#1E293B;border:1px solid #334155;border-radius:12px;padding:1rem;transition:transform .2s}
-.agent-card:hover{transform:translateY(-3px)}
-.agent-card .avatar{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:#0F172A;margin-bottom:.5rem;font-size:.9rem}
-.agent-card .name{font-weight:700;color:#F8FAFC;font-size:.95rem}
-.agent-card .role{font-size:.75rem;color:#F59E0B;margin-bottom:.25rem}
-.agent-card .desc{font-size:.78rem;color:#94A3B8;line-height:1.4}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;background:linear-gradient(135deg,#84CC16,#65A30D);color:#0F172A;font-weight:700;font-size:1.1rem;padding:.85rem 2.5rem;border:none;border-radius:12px;cursor:pointer;transition:transform .2s,box-shadow .2s;box-shadow:0 4px 20px #84CC1633}
-.btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px #84CC1644}
-.start-wrap{text-align:center;margin-top:1rem}
-.top-bar{background:#1E293B;border-bottom:1px solid #334155;padding:.75rem 1rem;position:sticky;top:0;z-index:100}
-.top-bar-inner{max-width:900px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem}
-.stat .label{font-size:.7rem;color:#94A3B8;text-transform:uppercase;letter-spacing:.05em}
-.stat .value{font-size:1.2rem;font-weight:700;color:#F8FAFC}
-.game-area{max-width:900px;margin:0 auto;padding:1.5rem 1rem}
-.regulation-banner{background:linear-gradient(135deg,#1E40AF,#3B82F6);border-radius:12px;padding:1rem 1.5rem;margin-bottom:1.25rem;text-align:center;animation:fadeIn .6s ease;display:none}
-.regulation-banner h3{color:#F8FAFC;font-size:1.1rem}
-.regulation-banner p{color:#BFDBFE;font-size:.85rem}
-.factory-scene{display:flex;gap:1.5rem;margin-bottom:1.25rem;align-items:stretch}
-.factory-panel,.community-panel{flex:1;background:#1E293B;border:1px solid #334155;border-radius:14px;padding:1.25rem;position:relative;overflow:hidden}
-.factory-panel h3{color:#84CC16;font-size:.9rem;margin-bottom:.75rem}
-.community-panel h3{color:#EF4444;font-size:.9rem;margin-bottom:.75rem}
-.smoke{position:absolute;top:10px;right:15px;width:60px;height:60px;background:radial-gradient(circle,rgba(239,68,68,.4),transparent);border-radius:50%;filter:blur(12px);transition:all .5s ease;opacity:0}
-.slider-group{margin-bottom:1rem}
-.slider-group label{font-size:.85rem;color:#94A3B8;display:block;margin-bottom:.4rem}
-input[type=range]{width:100%;height:8px;-webkit-appearance:none;background:linear-gradient(to right,#84CC16,#EAB308,#EF4444);border-radius:4px;outline:none}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#F8FAFC;box-shadow:0 2px 8px rgba(0,0,0,.3);cursor:pointer}
-.preview{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-bottom:1rem}
-.preview-item{text-align:center;padding:.6rem;background:#0F172A;border-radius:8px}
-.preview-item .plabel{font-size:.7rem;color:#94A3B8;text-transform:uppercase}
-.preview-item .pval{font-size:1.3rem;font-weight:700}
-.pval.green{color:#84CC16}.pval.red{color:#EF4444}.pval.blue{color:#3B82F6}
-.submit-btn{width:100%;padding:.75rem;background:linear-gradient(135deg,#84CC16,#65A30D);color:#0F172A;font-weight:700;font-size:1rem;border:none;border-radius:10px;cursor:pointer;transition:transform .2s}
-.submit-btn:hover{transform:translateY(-2px)}
-.submit-btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
-.agent-reactions{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-bottom:1.25rem}
-.reaction{background:#1E293B;border:1px solid #334155;border-radius:10px;padding:.75rem;font-size:.8rem;line-height:1.4}
-.reaction .rname{font-weight:700;margin-bottom:.25rem}
-.history-table{width:100%;border-collapse:collapse;margin-top:1rem;font-size:.8rem}
-.history-table th,.history-table td{padding:.5rem .6rem;text-align:center;border-bottom:1px solid #1E293B}
-.history-table th{background:#1E293B;color:#94A3B8;font-size:.7rem;text-transform:uppercase;position:sticky;top:50px}
-.results{max-width:720px;margin:0 auto;padding:2rem 1.5rem}
-.results h2{font-size:1.8rem;font-weight:800;color:#F8FAFC;margin-bottom:1rem}
-.result-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.75rem;margin-bottom:1.5rem}
-.result-card{background:#1E293B;border-radius:12px;padding:1rem;text-align:center}
-.result-card .rlabel{font-size:.75rem;color:#64748B;text-transform:uppercase}
-.result-card .rval{font-size:1.6rem;font-weight:700}
-.insight-card{background:#1E293B;border:1px solid #334155;border-radius:12px;padding:1.25rem;margin-bottom:1rem}
-.insight-card h3{color:#3B82F6;font-size:1rem;margin-bottom:.5rem}
-.insight-card p{color:#94A3B8;font-size:.88rem;line-height:1.5}
-/* Story intro screen */
-.story-intro{max-width:820px;margin:0 auto;padding:2rem 1.5rem;text-align:center}
-.story-intro .story-art{margin:0 auto 1.5rem;max-width:100%;overflow:hidden;border-radius:16px;border:2px solid #334155;background:#1A1A2E}
-.story-intro .story-art svg{width:100%;height:auto;min-height:300px}
-.story-intro .narrative{background:#1E293B;border:1px solid #334155;border-radius:12px;padding:1.5rem;margin-bottom:1.5rem;text-align:left}
-.story-intro .narrative p{font-size:1.05rem;color:#CBD5E1;line-height:1.8;font-style:italic}
-.story-intro .narrative p strong{color:#FF6B35;font-style:normal}
-/* End screen art */
-.end-art{margin:0 auto 1.5rem;max-width:100%;overflow:hidden;border-radius:16px;border:2px solid #334155;background:#1A1A2E}
-.end-art svg{width:100%;height:auto;min-height:250px}
-@media(max-width:640px){
-  .agents-grid,.agent-reactions{grid-template-columns:1fr}
-  .factory-scene{flex-direction:column}
-  .preview{grid-template-columns:1fr}
-  .result-grid{grid-template-columns:1fr}
-  .top-bar-inner{justify-content:center}
-}
-/* ── Light mode overrides ── */
-body.light-mode {background:#FFFBF5;color:#1E293B}
-body.light-mode .welcome .sub{color:#78350F}
-body.light-mode .concept-box{background:#FFFFFF;border-color:#E7DDD0;color:#1E293B}
-body.light-mode .concept-box h3{color:#15803D}
-body.light-mode .agent-card{background:#FFFFFF;border-color:#E7DDD0}
-body.light-mode .agent-card .name{color:#1E293B}
-body.light-mode .agent-card .desc{color:#78350F}
-body.light-mode .top-bar{background:#FFFBF5;border-bottom-color:#E7DDD0}
-body.light-mode .stat .label{color:#78350F}
-body.light-mode .stat .value{color:#1E293B}
-body.light-mode .factory-panel,body.light-mode .community-panel{background:#FFFFFF;border-color:#E7DDD0}
-body.light-mode .slider-group label{color:#78350F}
-body.light-mode .preview-item{background:#FFF8F0;border:1px solid #E7DDD0}
-body.light-mode .preview-item .plabel{color:#78350F}
-body.light-mode .reaction{background:#FFFFFF;border-color:#E7DDD0;color:#1E293B}
-body.light-mode .reaction .rname{color:#1E293B}
-body.light-mode .history-table th{background:#FFF3E6;color:#78350F}
-body.light-mode .history-table td{border-bottom-color:#E7DDD0;color:#3D2E1C}
-body.light-mode .result-card{background:#FFFFFF;border:1px solid #E7DDD0}
-body.light-mode .result-card .rlabel{color:#78350F}
-body.light-mode .insight-card{background:#FFF8F0;border-color:#D97706}
-body.light-mode .insight-card h3{color:#B45309}
-body.light-mode .insight-card p{color:#78350F}
-body.light-mode .story-intro .narrative{background:#FFFFFF;border-color:#E7DDD0}
-body.light-mode .story-intro .narrative p{color:#3D2E1C}
-body.light-mode .story-intro .narrative p strong{color:#B45309}
-body.light-mode .end-art{background:#FFF8F0;border-color:#E7DDD0}
-body.light-mode .regulation-banner{background:linear-gradient(135deg,#DBEAFE,#93C5FD)}
-body.light-mode .regulation-banner h3{color:#1E3A5F}
-body.light-mode .regulation-banner p{color:#1E40AF}
-
-/* This page declares one palette and no dark block: in dark mode the site
-   chrome paints the body #0F172A while these tokens stay. The inks above are
-   right on the light surface and about 3:1 on the dark one, so the dark theme
-   takes the brighter pair. */
-@media (prefers-color-scheme: dark){:root{--im-accent:#38BDF8;--im-secondary-accent:#A5B4FC;--im-success:#6EE7B7;}}
-[data-theme="dark"],body.dark-mode,html.dark{--im-accent:#38BDF8;--im-secondary-accent:#A5B4FC;--im-success:#6EE7B7;}
-</style>
-<style>
-/* ===== ImpactMojo Design System ===== */
-:root {
-    --im-primary-bg: #0F172A;
-    --im-secondary-bg: #1E293B;
-    --im-accent: #0369A1;
-    --im-accent-hover: #0284C7;
-    --im-secondary-accent: #4F46E5;
-    --im-success: #047857;
-    --im-text-primary: #F1F5F9;
-    --im-text-secondary: #CBD5E1;
-    --im-text-muted: #94A3B8;
-    --im-card-bg: #1E293B;
-    --im-hover-bg: #334155;
-    --im-border: #334155;
-    --im-nav-bg: rgba(15, 23, 42, 0.95);
-    --im-gradient: linear-gradient(135deg, #0EA5E9 0%, #6366F1 100%);
-}
-[data-theme="light"] {
-    --im-primary-bg: #F8FAFC;
-    --im-secondary-bg: #FFFFFF;
-    --im-accent: #0284C7;
-    --im-accent-hover: #0369A1;
-    --im-text-primary: #0F172A;
-    --im-text-secondary: #475569;
-    --im-text-muted: #94A3B8;
-    --im-card-bg: #FFFFFF;
-    --im-hover-bg: #F1F5F9;
-    --im-border: #E2E8F0;
-    --im-nav-bg: rgba(248, 250, 252, 0.95);
-}
-
-/* ImpactMojo Top Bar */
-.im-topbar {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 9999;
-    background: var(--im-nav-bg, rgba(15, 23, 42, 0.95));
-    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-    border-bottom: 1px solid var(--im-border, #334155);
-    padding: 0.5rem 1rem;
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 0.75rem; flex-wrap: wrap;
-    font-family: 'Inter', sans-serif;
-}
-.im-topbar a { text-decoration: none; }
-.im-topbar-left {
-    display: flex; align-items: center; gap: 0.75rem;
-}
-.im-topbar-home {
-    display: flex; align-items: center; gap: 0.5rem;
-    color: var(--im-text-primary, #F1F5F9);
-    font-weight: 700; font-size: 1rem;
-    background: var(--im-gradient);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    background-clip: text;
-}
-.im-topbar-home svg { width: 24px; height: 24px; flex-shrink: 0; }
-.im-topbar-right {
-    display: flex; align-items: center; gap: 0.5rem;
-}
-.im-premium-btn {
-    background: var(--im-gradient);
-    color: #fff !important;
-    padding: 0.35rem 0.85rem;
-    border-radius: 6px;
-    font-size: 0.8rem;
-    font-weight: 600;
-    display: flex; align-items: center; gap: 0.35rem;
-    transition: opacity 0.2s;
-    -webkit-text-fill-color: #fff;
-}
-.im-premium-btn:hover { opacity: 0.9; }
-.im-premium-btn svg { width: 14px; height: 14px; }
-
-/* Theme Selector - 3 mode */
-.im-theme-selector {
-    display: flex; gap: 2px;
-    background: var(--im-card-bg, #1E293B);
-    border: 1px solid var(--im-border, #334155);
-    border-radius: 8px; padding: 2px;
-}
-.im-theme-btn {
-    background: transparent; border: none;
-    color: var(--im-text-secondary, #94A3B8);
-    padding: 6px; border-radius: 5px; cursor: pointer;
-    transition: all 0.2s; display: flex; align-items: center;
-    justify-content: center; width: 30px; height: 30px;
-}
-.im-theme-btn:hover {
-    background: var(--im-hover-bg, #334155);
-    color: var(--im-text-primary, #F1F5F9);
-}
-.im-theme-btn.active {
-    background: #027AB8;
-    color: #fff;
-}
-.im-theme-btn svg { width: 16px; height: 16px; }
-
-/* Paper Plane */
-.im-paper-plane {
-    position: fixed; top: 15%; right: 8%;
-    width: 120px; height: 120px;
-    opacity: 0.15; z-index: 0;
-    pointer-events: none;
-    animation: im-fly 25s ease-in-out infinite;
-}
-[data-theme="light"] .im-paper-plane { opacity: 0.2; }
-@keyframes im-fly {
-    0%, 100% { transform: translate(0, 0) rotate(0deg); }
-    20% { transform: translate(60px, -40px) rotate(12deg); }
-    40% { transform: translate(120px, 30px) rotate(-8deg); }
-    60% { transform: translate(40px, 60px) rotate(15deg); }
-    80% { transform: translate(-30px, 20px) rotate(-5deg); }
-}
-
-/* ImpactMojo Footer */
-.im-footer {
-    background: var(--im-secondary-bg, #1E293B);
-    border-top: 1px solid var(--im-border, #334155);
-    padding: 2rem 1rem; margin-top: auto;
-    font-family: 'Inter', sans-serif;
-    color: var(--im-text-secondary, #94A3B8);
-}
-.im-footer-content {
-    max-width: 1100px; margin: 0 auto;
-}
-.im-footer-made {
-    text-align: center; margin-bottom: 1.5rem;
-    font-size: 0.9rem; color: var(--im-text-muted, #64748B);
-}
-.im-footer-made a { color: var(--im-accent, #0EA5E9); }
-.im-footer-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 1.5rem; margin-bottom: 1.5rem;
-}
-.im-footer-section h4 {
-    font-family: 'Inter', sans-serif;
-    color: var(--im-text-primary, #F1F5F9);
-    font-size: 0.9rem; margin-bottom: 0.75rem;
-    font-weight: 600;
-}
-.im-footer-section ul { list-style: none; padding: 0; margin: 0; }
-.im-footer-section li { margin-bottom: 0.4rem; }
-.im-footer-section a {
-    color: var(--im-text-secondary, #94A3B8);
-    text-decoration: none; font-size: 0.85rem;
-    transition: color 0.2s;
-}
-.im-footer-section a:hover { color: var(--im-accent, #0EA5E9); }
-.im-footer-bottom {
-    text-align: center; padding-top: 1rem;
-    border-top: 1px solid var(--im-border, #334155);
-    font-size: 0.8rem; color: var(--im-text-muted, #64748B);
-}
-.im-footer-bottom p { margin: 0.25rem 0; }
-.im-footer-bottom a { color: var(--im-accent, #0EA5E9); text-decoration: none; }
-
-/* Mobile Responsive */
-@media (max-width: 768px) {
-    .im-topbar { padding: 0.4rem 0.75rem; gap: 0.5rem; }
-    .im-topbar-home { font-size: 0.85rem; }
-    .im-topbar-home svg { width: 20px; height: 20px; }
-    .im-premium-btn { padding: 0.3rem 0.6rem; font-size: 0.75rem; }
-    .im-theme-btn { width: 26px; height: 26px; padding: 4px; }
-    .im-theme-btn svg { width: 14px; height: 14px; }
-    .im-paper-plane { width: 80px; height: 80px; top: 10%; right: 5%; }
-    .im-footer-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
-}
-@media (max-width: 480px) {
-    .im-footer-grid { grid-template-columns: 1fr; }
-    .im-topbar-home span { display: none; }
-}
-
-/* ImpactMojo Global Font Overrides */
-body { font-family: 'Inter', sans-serif !important; }
-h1, h2, h3, h4, h5, h6 { font-family: 'Inter', sans-serif !important; }
-code, pre, .monospace, kbd, samp { font-family: 'JetBrains Mono', monospace !important; }
-/* Phone: the bar carries six controls and ran 100px past the screen, cutting off Premium and the theme buttons. Browse is hidden (the logo goes home), Premium becomes an icon, and the system-theme button goes (light and dark stay), so the bar stays on one row. */
-@media (max-width: 640px) {
-    .im-topbar { flex-wrap: nowrap; }
-    .im-topbar-right { flex: 1 1 0; min-width: 0; flex-wrap: nowrap; justify-content: flex-end; gap: 0.3rem; }
-    .im-browse-btn { display: none !important; }
-    .im-premium-btn { font-size: 0 !important; gap: 0 !important; padding: 0.45rem !important; min-width: 36px; min-height: 36px; justify-content: center; }
-    .im-premium-btn svg { width: 18px; height: 18px; }
-    .im-theme-btn[data-imtheme="system"] { display: none; }
-    .im-theme-btn { width: 34px; height: 34px; }
-    .im-topbar-home, .im-topbar-right .auth-logged-out, .im-topbar-right .auth-logged-in { display: inline-flex; align-items: center; min-height: 36px; }
-    .tab-btn { min-height: 40px; }
-}
+#story-intro.active{padding-top:clamp(4px,7vh,70px)}
+#story-intro .btn{margin-top:26px}
+.welcome{display:grid;gap:20px}
+.top{margin-bottom:14px}.tax-on{color:var(--i-blue)}
+#reg-banner{display:none;margin-bottom:14px}
+.regulation-banner h3{color:var(--i-blue)}
+.make{padding:16px 20px 20px;border-radius:14px;background:var(--t-blue)}
+.make label{font-weight:600;color:var(--ink2)}#prod-display{font:700 2.5rem/1 Amaranth,Inter,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.make h3,.town h3{font:700 1.4rem/1.15 Amaranth,Inter,sans-serif;margin-bottom:6px!important}
+.preview{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 14px}
+.plabel{font-size:.85rem;color:var(--ink2)}.pval{font-size:1.25rem;font-weight:700;font-variant-numeric:tabular-nums}
+.pval.green{color:var(--i-green)}.pval.red{color:var(--i-red)}.pval.blue{color:var(--i-blue)}
+#submit-btn{width:100%;margin-top:14px}
+.town{margin-top:18px}
+#community-msg{margin-top:10px!important;color:var(--ink2)}
+#agent-reactions{margin-top:18px;gap:0;border-top:1px solid var(--hair)}
+.reaction{padding:9px 0;border-bottom:1px solid var(--hair);line-height:1.5}.rname{font-weight:700}
+.scroll-x{margin-top:18px}
+#history-body:empty{display:none}.scroll-x:has(#history-body:empty){display:none}
+.results{display:grid;gap:22px}
+.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 18px;padding:16px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--hair)}
+.rlabel{font-size:.85rem;color:var(--ink3)}.rval{font-size:1.35rem;font-weight:700;font-variant-numeric:tabular-nums}
+.insight-card p,.concept-box p{margin-top:6px!important}
+@media (max-width:480px){.result-grid{grid-template-columns:1fr 1fr}}
 </style>
 <!-- Google Analytics -->
 <script async src="/js/ga-load.js"></script>
@@ -355,302 +75,20 @@ code, pre, .monospace, kbd, samp { font-family: 'JetBrains Mono', monospace !imp
   }
 }
 </script>
-<style>
-.back-link{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;color:inherit;text-decoration:none;margin-bottom:12px;transition:opacity .2s}
-.back-link:hover{opacity:1;text-decoration:none}
-</style>
 </head>
-<body>
-
-<div class="im-topbar" id="imTopbar">
-    <div class="im-topbar-left">
-        <a href="/" class="im-topbar-home">
-            <img src="/assets/images/ImpactMojo%20Logo.png" alt="ImpactMojo" width="24" height="24" style="border-radius:4px;">
-            <span>ImpactMojo</span>
-        </a>
-    </div>
-    <div class="im-topbar-right">
-        <a href="/catalog.html" class="im-browse-btn" title="Browse all content"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Browse</a>
-        <a href="/premium.html" class="im-premium-btn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-            Membership
-        </a>
-    </div>
-</div>
-
+<body class="gs tabs">
+<a href="#main-content" class="skip-link">Skip to the game</a>
+<main class="gs-main" id="main-content">
+<div class="gs-view"><div class="gs-scene" data-scene="externality"></div></div>
+<div class="gs-side" tabindex="-1">
+<p class="gs-bar gs-new" data-keep><a href="/Games/">All simulations</a><b>The Externality Game</b></p>
 <div id="story-intro" class="screen active">
-  <a href="/game-library.html" class="back-link">← Back to Games</a>
-<div class="story-intro">
-  <h1 style="font-size:2.2rem;font-weight:800;background:linear-gradient(135deg,#FF6B35,#00BFA5);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:1rem">The Hidden Cost: A Forest Fable</h1>
-  <div class="story-art">
-    <svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <pattern id="gond-dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.2" fill="rgba(255,255,255,0.35)"/></pattern>
-        <pattern id="gond-dots-dark" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1" fill="rgba(0,0,0,0.25)"/></pattern>
-        <pattern id="gond-lines" width="8" height="8" patternUnits="userSpaceOnUse"><line x1="0" y1="4" x2="8" y2="4" stroke="rgba(255,255,255,0.2)" stroke-width="1"/></pattern>
-        <pattern id="gond-scales" width="12" height="10" patternUnits="userSpaceOnUse"><path d="M0 10 Q6 0 12 10" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="0.8"/></pattern>
-        <pattern id="gond-waves" width="20" height="6" patternUnits="userSpaceOnUse"><path d="M0 3 Q5 0 10 3 T20 3" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1"/></pattern>
-        <pattern id="smoke-dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.5" fill="rgba(0,0,0,0.2)"/></pattern>
-      </defs>
-
-      <!-- Sky gradient background -->
-      <rect width="800" height="400" fill="#1A237E"/>
-      <rect width="800" height="400" fill="url(#gond-dots)" opacity="0.3"/>
-
-      <!-- Sun with Gond rays -->
-      <circle cx="400" cy="45" r="30" fill="#FFB300"/>
-      <circle cx="400" cy="45" r="30" fill="url(#gond-dots-dark)"/>
-      <g stroke="#FFB300" stroke-width="2" fill="none">
-        <line x1="400" y1="5" x2="400" y2="0"/><line x1="430" y1="20" x2="445" y2="10"/>
-        <line x1="435" y1="45" x2="450" y2="45"/><line x1="430" y1="70" x2="445" y2="80"/>
-        <line x1="400" y1="85" x2="400" y2="95"/><line x1="370" y1="70" x2="355" y2="80"/>
-        <line x1="365" y1="45" x2="350" y2="45"/><line x1="370" y1="20" x2="355" y2="10"/>
-      </g>
-      <!-- Small decorative dots around sun -->
-      <circle cx="400" cy="0" r="2" fill="#FFB300"/><circle cx="448" cy="8" r="2" fill="#FFB300"/>
-      <circle cx="455" cy="45" r="2" fill="#FFB300"/><circle cx="448" cy="82" r="2" fill="#FFB300"/>
-      <circle cx="400" cy="98" r="2" fill="#FFB300"/><circle cx="352" cy="82" r="2" fill="#FFB300"/>
-      <circle cx="345" cy="45" r="2" fill="#FFB300"/><circle cx="352" cy="8" r="2" fill="#FFB300"/>
-
-      <!-- === FACTORY (left side) === -->
-      <!-- Factory main building -->
-      <rect x="30" y="160" width="160" height="130" rx="4" fill="#64748B"/>
-      <rect x="30" y="160" width="160" height="130" rx="4" fill="url(#gond-dots)"/>
-      <!-- Factory windows with Gond dot borders -->
-      <rect x="50" y="185" width="25" height="20" rx="2" fill="#FFB300"/><rect x="50" y="185" width="25" height="20" rx="2" fill="url(#gond-dots-dark)"/>
-      <rect x="85" y="185" width="25" height="20" rx="2" fill="#FFB300"/><rect x="85" y="185" width="25" height="20" rx="2" fill="url(#gond-dots-dark)"/>
-      <rect x="120" y="185" width="25" height="20" rx="2" fill="#FFB300"/><rect x="120" y="185" width="25" height="20" rx="2" fill="url(#gond-dots-dark)"/>
-      <rect x="50" y="215" width="25" height="20" rx="2" fill="#FFB300"/><rect x="50" y="215" width="25" height="20" rx="2" fill="url(#gond-dots-dark)"/>
-      <rect x="85" y="215" width="25" height="20" rx="2" fill="#FFB300"/><rect x="85" y="215" width="25" height="20" rx="2" fill="url(#gond-dots-dark)"/>
-      <rect x="120" y="215" width="25" height="20" rx="2" fill="#FFB300"/><rect x="120" y="215" width="25" height="20" rx="2" fill="url(#gond-dots-dark)"/>
-      <!-- Factory door -->
-      <rect x="90" y="255" width="40" height="35" rx="3" fill="#1A237E"/><rect x="90" y="255" width="40" height="35" rx="3" fill="url(#gond-dots)"/>
-      <!-- Chimney 1 -->
-      <rect x="55" y="120" width="22" height="45" fill="#475569"/><rect x="55" y="120" width="22" height="45" fill="url(#gond-lines)"/>
-      <rect x="50" y="115" width="32" height="8" rx="2" fill="#64748B"/>
-      <!-- Chimney 2 -->
-      <rect x="140" y="130" width="22" height="35" fill="#475569"/><rect x="140" y="130" width="22" height="35" fill="url(#gond-lines)"/>
-      <rect x="135" y="125" width="32" height="8" rx="2" fill="#64748B"/>
-      <!-- Factory label - Rupee sign (profit) -->
-      <text x="110" y="250" text-anchor="middle" font-size="18" font-weight="bold" fill="#84CC16">₹₹₹</text>
-
-      <!-- === SMOKE (Gond-style, transforming into dark clouds) === -->
-      <!-- Smoke from chimney 1 - curling up with dot patterns -->
-      <path d="M66 115 Q55 95 68 80 Q80 65 65 50 Q52 38 65 25" fill="none" stroke="#94A3B8" stroke-width="10" stroke-linecap="round" opacity="0.6"/>
-      <path d="M66 115 Q55 95 68 80 Q80 65 65 50 Q52 38 65 25" fill="none" stroke="url(#smoke-dots)" stroke-width="10" stroke-linecap="round"/>
-      <ellipse cx="60" cy="30" rx="28" ry="16" fill="#78909C" opacity="0.5"/><ellipse cx="60" cy="30" rx="28" ry="16" fill="url(#gond-dots-dark)"/>
-
-      <!-- Smoke from chimney 2 -->
-      <path d="M151 125 Q160 105 148 90 Q135 72 150 58 Q162 45 155 30" fill="none" stroke="#94A3B8" stroke-width="9" stroke-linecap="round" opacity="0.5"/>
-      <path d="M151 125 Q160 105 148 90 Q135 72 150 58 Q162 45 155 30" fill="none" stroke="url(#smoke-dots)" stroke-width="9" stroke-linecap="round"/>
-
-      <!-- Smoke merging and spreading right (dark clouds over village) -->
-      <ellipse cx="250" cy="55" rx="50" ry="22" fill="#546E7A" opacity="0.45"/><ellipse cx="250" cy="55" rx="50" ry="22" fill="url(#gond-dots-dark)"/>
-      <ellipse cx="340" cy="50" rx="55" ry="25" fill="#455A64" opacity="0.5"/><ellipse cx="340" cy="50" rx="55" ry="25" fill="url(#gond-dots-dark)"/>
-      <ellipse cx="440" cy="55" rx="60" ry="28" fill="#37474F" opacity="0.55"/><ellipse cx="440" cy="55" rx="60" ry="28" fill="url(#gond-dots-dark)"/>
-      <ellipse cx="550" cy="50" rx="65" ry="30" fill="#37474F" opacity="0.6"/><ellipse cx="550" cy="50" rx="65" ry="30" fill="url(#gond-dots-dark)"/>
-      <ellipse cx="660" cy="55" rx="60" ry="26" fill="#455A64" opacity="0.55"/><ellipse cx="660" cy="55" rx="60" ry="26" fill="url(#gond-dots-dark)"/>
-      <!-- Toxic rain drops from clouds (Gond tear-drop shapes) -->
-      <path d="M520 78 L524 92 Q522 96 518 92 Z" fill="#D32F2F" opacity="0.6"/><circle cx="521" cy="88" r="1" fill="#fff" opacity="0.4"/>
-      <path d="M580 82 L584 96 Q582 100 578 96 Z" fill="#D32F2F" opacity="0.5"/><circle cx="581" cy="92" r="1" fill="#fff" opacity="0.4"/>
-      <path d="M650 76 L654 90 Q652 94 648 90 Z" fill="#D32F2F" opacity="0.55"/><circle cx="651" cy="86" r="1" fill="#fff" opacity="0.4"/>
-      <path d="M700 80 L704 94 Q702 98 698 94 Z" fill="#D32F2F" opacity="0.5"/>
-
-      <!-- === CENTRAL TREE (half alive, half dead) - Gond style === -->
-      <!-- Trunk with bark pattern -->
-      <rect x="388" y="180" width="24" height="110" rx="3" fill="#795548"/>
-      <rect x="388" y="180" width="24" height="110" rx="3" fill="url(#gond-lines)"/>
-      <!-- Root system - Gond decorative -->
-      <path d="M390 290 Q370 310 355 320" stroke="#795548" stroke-width="4" fill="none"/>
-      <path d="M410 290 Q430 310 445 320" stroke="#795548" stroke-width="4" fill="none"/>
-      <path d="M400 290 Q400 315 400 325" stroke="#795548" stroke-width="3" fill="none"/>
-      <!-- Dot decorations on roots -->
-      <circle cx="365" cy="315" r="2" fill="#FF6B35"/><circle cx="435" cy="315" r="2" fill="#FF6B35"/><circle cx="400" cy="320" r="2" fill="#FF6B35"/>
-
-      <!-- LEFT branches (alive - green side, facing factory but healthy) -->
-      <path d="M395 210 Q370 190 350 175" stroke="#388E3C" stroke-width="5" fill="none"/>
-      <path d="M393 230 Q365 220 345 210" stroke="#388E3C" stroke-width="4" fill="none"/>
-      <!-- Green foliage clusters (Gond style - circles with dot fills) -->
-      <circle cx="345" cy="170" r="22" fill="#388E3C"/><circle cx="345" cy="170" r="22" fill="url(#gond-dots)"/>
-      <circle cx="330" cy="185" r="18" fill="#43A047"/><circle cx="330" cy="185" r="18" fill="url(#gond-dots)"/>
-      <circle cx="355" cy="155" r="16" fill="#2E7D32"/><circle cx="355" cy="155" r="16" fill="url(#gond-dots)"/>
-      <circle cx="340" cy="205" r="15" fill="#388E3C"/><circle cx="340" cy="205" r="15" fill="url(#gond-dots)"/>
-      <circle cx="365" cy="175" r="14" fill="#4CAF50"/><circle cx="365" cy="175" r="14" fill="url(#gond-dots)"/>
-      <!-- Gond leaf decorations on green side -->
-      <path d="M320 165 Q315 155 325 155" stroke="#FFB300" stroke-width="1.5" fill="#FFB300" opacity="0.8"/>
-      <path d="M350 145 Q345 135 355 135" stroke="#FF6B35" stroke-width="1.5" fill="#FF6B35" opacity="0.8"/>
-      <!-- Small Gond bird on green branch -->
-      <ellipse cx="348" cy="195" rx="7" ry="5" fill="#FF6B35"/><ellipse cx="348" cy="195" rx="7" ry="5" fill="url(#gond-dots-dark)"/>
-      <circle cx="354" cy="192" r="3" fill="#FF6B35"/><circle cx="356" cy="191" r="1" fill="#fff"/>
-      <path d="M341 195 L336 192 L341 194" fill="#FFB300"/>
-      <line x1="347" y1="200" x2="345" y2="206" stroke="#795548" stroke-width="1"/>
-      <line x1="350" y1="200" x2="352" y2="206" stroke="#795548" stroke-width="1"/>
-
-      <!-- RIGHT branches (dead - withered side, facing village) -->
-      <path d="M407 210 Q430 185 455 175" stroke="#5D4037" stroke-width="4" fill="none"/>
-      <path d="M409 225 Q435 215 458 210" stroke="#5D4037" stroke-width="3" fill="none"/>
-      <path d="M408 200 Q425 175 440 160" stroke="#5D4037" stroke-width="3" fill="none"/>
-      <!-- Bare branch tips -->
-      <line x1="455" y1="175" x2="465" y2="168" stroke="#5D4037" stroke-width="2"/>
-      <line x1="455" y1="175" x2="460" y2="180" stroke="#5D4037" stroke-width="1.5"/>
-      <line x1="458" y1="210" x2="470" y2="205" stroke="#5D4037" stroke-width="1.5"/>
-      <line x1="440" y1="160" x2="448" y2="150" stroke="#5D4037" stroke-width="2"/>
-      <line x1="440" y1="160" x2="445" y2="165" stroke="#5D4037" stroke-width="1.5"/>
-      <!-- A few dead/brown leaves falling -->
-      <path d="M460 180 Q465 175 462 172" stroke="#795548" stroke-width="1.5" fill="#8D6E63" opacity="0.7"/>
-      <path d="M468 195 Q473 190 470 187" stroke="#795548" stroke-width="1" fill="#8D6E63" opacity="0.6" transform="rotate(30 468 195)"/>
-
-      <!-- === RIVER (flowing from factory side to village, polluted) === -->
-      <!-- River bed -->
-      <path d="M0 330 Q100 310 200 325 Q300 340 400 330 Q500 320 600 335 Q700 345 800 325 L800 400 L0 400 Z" fill="#00BFA5"/>
-      <path d="M0 330 Q100 310 200 325 Q300 340 400 330 Q500 320 600 335 Q700 345 800 325 L800 400 L0 400 Z" fill="url(#gond-waves)"/>
-      <!-- Pollution gradient in river (clean left, dirty right) -->
-      <path d="M350 330 Q450 322 550 335 Q650 345 800 328 L800 400 L350 400 Z" fill="#4E342E" opacity="0.4"/>
-      <path d="M350 330 Q450 322 550 335 Q650 345 800 328 L800 400 L350 400 Z" fill="url(#gond-dots-dark)"/>
-      <path d="M500 333 Q600 340 700 340 Q750 338 800 330 L800 400 L500 400 Z" fill="#3E2723" opacity="0.3"/>
-
-      <!-- Factory waste pipe -->
-      <rect x="185" y="285" width="50" height="12" rx="4" fill="#475569"/>
-      <rect x="185" y="285" width="50" height="12" rx="4" fill="url(#gond-lines)"/>
-      <path d="M235 291 Q250 291 255 310 Q258 325 260 330" stroke="#8D6E63" stroke-width="5" fill="none" opacity="0.7"/>
-      <ellipse cx="260" cy="333" rx="12" ry="6" fill="#5D4037" opacity="0.5"/>
-
-      <!-- === GOND FISH (decorated, in the river) === -->
-      <!-- Fish 1 - Healthy (left/clean water) -->
-      <g transform="translate(100,350)">
-        <path d="M0 0 Q15 -15 35 -8 Q45 -5 50 0 Q45 5 35 8 Q15 15 0 0 Z" fill="#FF6B35"/>
-        <path d="M0 0 Q15 -15 35 -8 Q45 -5 50 0 Q45 5 35 8 Q15 15 0 0 Z" fill="url(#gond-scales)"/>
-        <circle cx="40" cy="-2" r="3" fill="#fff"/><circle cx="41" cy="-2" r="1.5" fill="#1A237E"/>
-        <!-- Gond scale pattern inside fish -->
-        <circle cx="20" cy="-2" r="1.5" fill="rgba(255,255,255,0.4)"/>
-        <circle cx="25" cy="2" r="1.5" fill="rgba(255,255,255,0.4)"/>
-        <circle cx="15" cy="2" r="1.5" fill="rgba(255,255,255,0.4)"/>
-        <circle cx="30" cy="-4" r="1.2" fill="rgba(255,255,255,0.4)"/>
-        <circle cx="10" cy="-1" r="1.2" fill="rgba(255,255,255,0.4)"/>
-        <!-- Tail decoration -->
-        <path d="M0 0 L-8 -6 L-5 0 L-8 6 Z" fill="#FFB300"/>
-        <circle cx="-5" cy="0" r="1" fill="#fff" opacity="0.5"/>
-        <!-- Fin -->
-        <path d="M20 -8 Q25 -15 30 -8" fill="#D32F2F" opacity="0.7"/>
-      </g>
-
-      <!-- Fish 2 - Healthy (left/clean water) -->
-      <g transform="translate(180,365) scale(-0.8,0.8)">
-        <path d="M0 0 Q15 -15 35 -8 Q45 -5 50 0 Q45 5 35 8 Q15 15 0 0 Z" fill="#00BFA5"/>
-        <path d="M0 0 Q15 -15 35 -8 Q45 -5 50 0 Q45 5 35 8 Q15 15 0 0 Z" fill="url(#gond-scales)"/>
-        <circle cx="40" cy="-2" r="3" fill="#fff"/><circle cx="41" cy="-2" r="1.5" fill="#1A237E"/>
-        <circle cx="20" cy="-2" r="1.5" fill="rgba(255,255,255,0.4)"/>
-        <circle cx="25" cy="2" r="1.5" fill="rgba(255,255,255,0.4)"/>
-        <circle cx="15" cy="2" r="1.5" fill="rgba(255,255,255,0.4)"/>
-        <path d="M0 0 L-8 -6 L-5 0 L-8 6 Z" fill="#FFB300"/>
-        <path d="M20 -8 Q25 -15 30 -8" fill="#FF6B35" opacity="0.7"/>
-      </g>
-
-      <!-- Fish 3 - Sick/dead (right/polluted water) floating belly up -->
-      <g transform="translate(600,360) scale(1,-1)">
-        <path d="M0 0 Q15 -15 35 -8 Q45 -5 50 0 Q45 5 35 8 Q15 15 0 0 Z" fill="#78909C" opacity="0.7"/>
-        <path d="M0 0 Q15 -15 35 -8 Q45 -5 50 0 Q45 5 35 8 Q15 15 0 0 Z" fill="url(#gond-dots-dark)"/>
-        <circle cx="40" cy="-2" r="3" fill="#ccc"/><circle cx="41" cy="-2" r="1.5" fill="#666"/>
-        <path d="M0 0 L-8 -6 L-5 0 L-8 6 Z" fill="#90A4AE"/>
-        <!-- X eye -->
-        <line x1="39" y1="-4" x2="43" y2="0" stroke="#D32F2F" stroke-width="1"/><line x1="43" y1="-4" x2="39" y2="0" stroke="#D32F2F" stroke-width="1"/>
-      </g>
-
-      <!-- Fish 4 - Sick (right side) -->
-      <g transform="translate(700,375) scale(-0.7,-0.7)">
-        <path d="M0 0 Q15 -15 35 -8 Q45 -5 50 0 Q45 5 35 8 Q15 15 0 0 Z" fill="#78909C" opacity="0.6"/>
-        <path d="M0 0 L-8 -6 L-5 0 L-8 6 Z" fill="#90A4AE" opacity="0.6"/>
-        <line x1="39" y1="-4" x2="43" y2="0" stroke="#D32F2F" stroke-width="1.2"/><line x1="43" y1="-4" x2="39" y2="0" stroke="#D32F2F" stroke-width="1.2"/>
-      </g>
-
-      <!-- === VILLAGE (right side) === -->
-      <!-- Hut 1 -->
-      <path d="M580 250 L610 215 L640 250 Z" fill="#FF6B35"/><path d="M580 250 L610 215 L640 250 Z" fill="url(#gond-dots)"/>
-      <rect x="590" y="250" width="40" height="40" fill="#D84315"/><rect x="590" y="250" width="40" height="40" fill="url(#gond-dots)"/>
-      <rect x="603" y="265" width="14" height="25" rx="2" fill="#1A237E"/>
-      <!-- Hut 2 -->
-      <path d="M660 255 L685 225 L710 255 Z" fill="#FF6B35"/><path d="M660 255 L685 225 L710 255 Z" fill="url(#gond-dots)"/>
-      <rect x="668" y="255" width="34" height="35" fill="#D84315"/><rect x="668" y="255" width="34" height="35" fill="url(#gond-dots)"/>
-      <rect x="679" y="268" width="12" height="22" rx="2" fill="#1A237E"/>
-
-      <!-- === GOND-STYLE PEOPLE (village side) === -->
-      <!-- Person 1 - standing, looking worried -->
-      <g transform="translate(555,240)">
-        <circle cx="0" cy="0" r="8" fill="#8D6E63"/><circle cx="0" cy="0" r="8" fill="url(#gond-dots)"/>
-        <line x1="0" y1="8" x2="0" y2="35" stroke="#8D6E63" stroke-width="3"/>
-        <line x1="0" y1="15" x2="-10" y2="28" stroke="#8D6E63" stroke-width="2.5"/>
-        <line x1="0" y1="15" x2="10" y2="25" stroke="#8D6E63" stroke-width="2.5"/>
-        <line x1="0" y1="35" x2="-6" y2="50" stroke="#8D6E63" stroke-width="2.5"/>
-        <line x1="0" y1="35" x2="6" y2="50" stroke="#8D6E63" stroke-width="2.5"/>
-        <!-- Dot decoration on body -->
-        <circle cx="0" cy="20" r="1.2" fill="#FF6B35"/><circle cx="0" cy="26" r="1.2" fill="#FF6B35"/>
-        <!-- Sad expression -->
-        <circle cx="-3" cy="-2" r="1" fill="#fff"/><circle cx="3" cy="-2" r="1" fill="#fff"/>
-        <path d="M-3 3 Q0 1 3 3" stroke="#fff" stroke-width="0.8" fill="none"/>
-      </g>
-
-      <!-- Person 2 - child, coughing -->
-      <g transform="translate(640,265)">
-        <circle cx="0" cy="0" r="6" fill="#A1887F"/><circle cx="0" cy="0" r="6" fill="url(#gond-dots)"/>
-        <line x1="0" y1="6" x2="0" y2="22" stroke="#A1887F" stroke-width="2.5"/>
-        <line x1="0" y1="10" x2="-7" y2="18" stroke="#A1887F" stroke-width="2"/>
-        <line x1="0" y1="10" x2="8" y2="15" stroke="#A1887F" stroke-width="2"/>
-        <line x1="0" y1="22" x2="-5" y2="32" stroke="#A1887F" stroke-width="2"/>
-        <line x1="0" y1="22" x2="5" y2="32" stroke="#A1887F" stroke-width="2"/>
-        <!-- Cough marks -->
-        <text x="10" y="8" font-size="7" fill="#D32F2F" opacity="0.8">*</text>
-        <text x="15" y="5" font-size="5" fill="#D32F2F" opacity="0.6">*</text>
-      </g>
-
-      <!-- Person 3 - sitting by river, looking at dead fish -->
-      <g transform="translate(730,280)">
-        <circle cx="0" cy="0" r="7" fill="#8D6E63"/><circle cx="0" cy="0" r="7" fill="url(#gond-dots)"/>
-        <path d="M0 7 Q0 20 -5 30 L5 30 Q0 20 0 7" fill="#8D6E63"/>
-        <line x1="0" y1="12" x2="-12" y2="20" stroke="#8D6E63" stroke-width="2.5"/>
-        <line x1="0" y1="12" x2="10" y2="22" stroke="#8D6E63" stroke-width="2.5"/>
-        <!-- Dot decorations -->
-        <circle cx="0" cy="15" r="1" fill="#FFB300"/><circle cx="0" cy="20" r="1" fill="#FFB300"/>
-      </g>
-
-      <!-- === GOND DECORATIVE BORDER ELEMENTS === -->
-      <!-- Bottom border pattern -->
-      <g opacity="0.6">
-        <circle cx="20" cy="395" r="3" fill="#FF6B35"/><circle cx="40" cy="395" r="3" fill="#FFB300"/>
-        <circle cx="60" cy="395" r="3" fill="#00BFA5"/><circle cx="80" cy="395" r="3" fill="#FF6B35"/>
-        <circle cx="100" cy="395" r="3" fill="#FFB300"/><circle cx="120" cy="395" r="3" fill="#00BFA5"/>
-        <circle cx="680" cy="395" r="3" fill="#FF6B35"/><circle cx="700" cy="395" r="3" fill="#FFB300"/>
-        <circle cx="720" cy="395" r="3" fill="#D32F2F"/><circle cx="740" cy="395" r="3" fill="#FF6B35"/>
-        <circle cx="760" cy="395" r="3" fill="#FFB300"/><circle cx="780" cy="395" r="3" fill="#D32F2F"/>
-      </g>
-
-      <!-- Gond-style corner peacock feather motifs -->
-      <g transform="translate(10,100)" opacity="0.5">
-        <ellipse cx="8" cy="0" rx="8" ry="18" fill="none" stroke="#00BFA5" stroke-width="1.5"/>
-        <ellipse cx="8" cy="0" rx="4" ry="10" fill="#00BFA5" opacity="0.3"/>
-        <circle cx="8" cy="-5" r="2.5" fill="#1A237E"/><circle cx="8" cy="-5" r="1.2" fill="#FFB300"/>
-      </g>
-      <g transform="translate(778,100) scale(-1,1)" opacity="0.5">
-        <ellipse cx="8" cy="0" rx="8" ry="18" fill="none" stroke="#D32F2F" stroke-width="1.5"/>
-        <ellipse cx="8" cy="0" rx="4" ry="10" fill="#D32F2F" opacity="0.3"/>
-        <circle cx="8" cy="-5" r="2.5" fill="#1A237E"/><circle cx="8" cy="-5" r="1.2" fill="#FFB300"/>
-      </g>
-
-      <!-- Arrow showing flow from factory to village (the externality) -->
-      <g opacity="0.4">
-        <path d="M200 155 Q300 140 380 155" stroke="#D32F2F" stroke-width="2" fill="none" stroke-dasharray="6 3"/>
-        <path d="M420 155 Q500 140 550 160" stroke="#D32F2F" stroke-width="2" fill="none" stroke-dasharray="6 3"/>
-        <polygon points="550,155 560,160 550,165" fill="#D32F2F"/>
-      </g>
-
-      <!-- Labels -->
-      <text x="110" y="310" text-anchor="middle" font-size="11" fill="#84CC16" font-weight="bold" font-family="sans-serif">Profit</text>
-      <text x="680" y="310" text-anchor="middle" font-size="11" fill="#D32F2F" font-weight="bold" font-family="sans-serif">Hidden Cost</text>
-      <text x="400" y="310" text-anchor="middle" font-size="10" fill="#FFB300" font-weight="bold" font-family="sans-serif">Externality</text>
-    </svg>
-  </div>
+  <div class="story-intro">
+  <h1>The Hidden Cost</h1>
+  
   <div class="narrative">
-    <p>In <strong>Kanpur</strong>, the leather factories bring prosperity, but the <strong>Ganga</strong> carries their waste downstream. The factory counts its profits. The village counts its sick. The cost is real, but invisible on any balance sheet. <strong>This is an externality.</strong></p>
-    <div style="font-size:0.8rem;color:#64748B;margin-top:1rem;">Inspired by Gond art of the indigenous communities of Central India</div>
+    <p class="lead">In <strong>Kanpur</strong>, the leather factories bring prosperity, but the <strong>Ganga</strong> carries their waste downstream. The factory counts its profits. The village counts its sick. The cost is real, but invisible on any balance sheet. <strong>This is an externality.</strong></p>
+    
   </div>
   <div class="start-wrap"><button class="btn" onclick="showWelcome()">Start Production &rarr;</button></div>
 </div>
@@ -659,7 +97,7 @@ code, pre, .monospace, kbd, samp { font-family: 'JetBrains Mono', monospace !imp
 <div id="welcome-screen" class="screen">
 <div class="welcome">
   <h1>The Externality Game</h1>
-  <p class="sub">Discover the hidden costs of production, and why markets alone can't fix them.</p>
+  <p class="lead">Discover the hidden costs of production, and why markets alone can't fix them.</p>
   <div class="concept-box">
     <h3>What Are Externalities?</h3>
     <p>When a factory produces goods, it creates profit for the owner, but also pollution for the community. This pollution is a <strong>negative externality</strong>: a cost imposed on others not reflected in the market price. Without regulation, factories over-produce because they don't pay the full social cost.</p>
@@ -670,24 +108,24 @@ code, pre, .monospace, kbd, samp { font-family: 'JetBrains Mono', monospace !imp
     <strong>Rounds 5–8:</strong> A Pigouvian tax of ₹3/unit is enacted, now you pay the social cost.<br>
     <strong>Your goal:</strong> Maximise profit, but watch what happens to the community.</p>
   </div>
-  <div class="agents-grid">
+  <div class="who">
     <div class="agent-card">
-      <div class="avatar" style="background:#84CC16">A</div>
-      <div class="name">Ashok</div>
-      <div class="role">Factory Owner, Kanpur</div>
-      <div class="desc">Maximises private profit. "Treating waste costs money: the river absorbs it for free."</div>
+      <div class="dot" style="background:var(--c-lime)">A</div>
+      <div class="n">Ashok</div>
+      <div class="r">Factory Owner, Kanpur</div>
+      <div class="d">Maximises private profit. "Treating waste costs money: the river absorbs it for free."</div>
     </div>
     <div class="agent-card">
-      <div class="avatar" style="background:#3B82F6">N</div>
-      <div class="name">Nalini</div>
-      <div class="role">Environmental Scientist, Chennai</div>
-      <div class="desc">Champions Pigouvian taxes. "If polluters paid the true cost, the market would self-correct."</div>
+      <div class="dot" style="background:var(--c-blue)">N</div>
+      <div class="n">Nalini</div>
+      <div class="r">Environmental Scientist, Chennai</div>
+      <div class="d">Champions Pigouvian taxes. "If polluters paid the true cost, the market would self-correct."</div>
     </div>
     <div class="agent-card">
-      <div class="avatar" style="background:#EF4444">B</div>
-      <div class="name">Bina</div>
-      <div class="role">Community Organiser, Varanasi</div>
-      <div class="desc">Bears the cost. "Fishermen in my community lost livelihoods to river pollution."</div>
+      <div class="dot" style="background:var(--c-red)">B</div>
+      <div class="n">Bina</div>
+      <div class="r">Community Organiser, Varanasi</div>
+      <div class="d">Bears the cost. "Fishermen in my community lost livelihoods to river pollution."</div>
     </div>
   </div>
   <div class="start-wrap"><button class="btn" onclick="startGame()">Start Production</button></div>
@@ -695,20 +133,19 @@ code, pre, .monospace, kbd, samp { font-family: 'JetBrains Mono', monospace !imp
 </div>
 
 <div id="game-screen" class="screen">
-  <div class="top-bar"><div class="top-bar-inner">
-    <div class="stat"><div class="label">Round</div><div class="value" id="round-num">1 / 8</div></div>
-    <div class="stat"><div class="label">Total Profit</div><div class="value" style="color:#84CC16" id="total-profit">₹0</div></div>
-    <div class="stat"><div class="label">Total Social Cost</div><div class="value" style="color:#EF4444" id="total-social">₹0</div></div>
-    <div class="stat"><div class="label">Phase</div><div class="value" style="color:#3B82F6" id="phase-label">No Regulation</div></div>
+  <div class="top"><div class="hud facts">
+    <div><div class="k">Round</div><div class="v" id="round-num">1 / 8</div></div>
+    <div><div class="k">Total Profit</div><div class="v" style="color:var(--i-green)" id="total-profit">₹0</div></div>
+    <div><div class="k">Total Social Cost</div><div class="v" style="color:var(--i-red)" id="total-social">₹0</div></div>
+    <div><div class="k">Phase</div><div class="v" style="color:var(--i-blue)" id="phase-label">No Regulation</div></div>
   </div></div>
   <div class="game-area">
-    <div class="regulation-banner" id="reg-banner">
+    <div class="regulation-banner block" id="reg-banner">
       <h3>Regulation Enacted, Pigouvian Tax: ₹3/unit</h3>
       <p>The government has imposed a tax equal to the marginal social cost of pollution.</p>
     </div>
     <div class="factory-scene">
-      <div class="factory-panel">
-        <div class="smoke" id="smoke"></div>
+      <div class="make">
         <h3>Your Factory</h3>
         <div class="slider-group">
           <label for="prod-slider">Production Level: <strong id="prod-display">50</strong> units</label>
@@ -719,21 +156,20 @@ code, pre, .monospace, kbd, samp { font-family: 'JetBrains Mono', monospace !imp
           <div class="preview-item"><div class="plabel" id="cost-label">Prod Cost</div><div class="pval red" id="prev-cost">₹0</div></div>
           <div class="preview-item"><div class="plabel">Your Profit</div><div class="pval blue" id="prev-profit">₹0</div></div>
         </div>
-        <button class="submit-btn" id="submit-btn" onclick="submitRound()">Produce</button>
+        <button class="btn" id="submit-btn" onclick="submitRound()">Produce</button>
       </div>
-      <div class="community-panel">
+      <div class="town">
         <h3>Community Impact</h3>
         <div class="preview">
           <div class="preview-item"><div class="plabel">Pollution Cost</div><div class="pval red" id="prev-pollution">₹0</div></div>
           <div class="preview-item"><div class="plabel">Net Welfare</div><div class="pval blue" id="prev-welfare">₹0</div></div>
           <div class="preview-item"><div class="plabel">Optimal Level</div><div class="pval green">~83 units</div></div>
         </div>
-        <p style="font-size:.8rem;color:#94A3B8;margin-top:.5rem" id="community-msg">The community watches your decisions.</p>
+        <p id="community-msg">The community watches your decisions.</p>
       </div>
     </div>
     <div class="agent-reactions" id="agent-reactions" style="display:none"></div>
-    <div style="overflow-x:auto">
-      <table class="history-table"><thead><tr>
+    <div class="scroll-x" tabindex="0" role="region" aria-label="Rounds so far"><table class="history-table"><thead><tr>
         <th>Round</th><th>Phase</th><th>Production</th><th>Revenue</th><th>Cost</th><th>Profit</th><th>Social Cost</th><th>Welfare</th>
       </tr></thead><tbody id="history-body"></tbody></table>
     </div>
@@ -743,7 +179,7 @@ code, pre, .monospace, kbd, samp { font-family: 'JetBrains Mono', monospace !imp
 <div id="end-screen" class="screen">
 <div class="results">
   <h2>Production Complete</h2>
-  <div class="end-art" id="end-art"></div>
+  
   <div class="result-grid" id="result-grid"></div>
   <div class="insight-card">
     <h3>What Is a Pigouvian Tax?</h3>
@@ -762,11 +198,18 @@ code, pre, .monospace, kbd, samp { font-family: 'JetBrains Mono', monospace !imp
   <div class="start-wrap"><button class="btn" onclick="resetGame()">Play Again</button></div>
 </div>
 </div>
+</div>
+</main>
 
-<script src="../js/game-agents.js"></script>
+<script src="/js/game-shell.js"></script>
+<script src="/js/game-art.js"></script>
+<script src="/js/game-art-externality.js"></script>
+<script src="/js/game-agents.js"></script>
 <script>
 var S={round:1,totalRounds:8,totalProfit:0,totalSocial:0,history:[],pre:[],post:[]};
 var agents;try{agents=new IMGameAgents('externality-game')}catch(e){agents=null}
+
+function scene(s){if(window.GameArt)GameArt.set(s)}
 
 function calc(q,tax){var r=q*8,c=q*q*0.03,t=tax?q*3:0;return{rev:r,cost:c,tax:t,profit:r-c-t}}
 
@@ -779,8 +222,7 @@ function updatePreview(){
   document.getElementById('prev-pollution').textContent='₹'+Math.round(sc);
   document.getElementById('prev-welfare').textContent='₹'+Math.round(c.rev-c.cost-sc);
   document.getElementById('cost-label').textContent=tax?'Cost + Tax':'Prod Cost';
-  var sm=document.getElementById('smoke'),i=q/100;
-  sm.style.opacity=i*.8;sm.style.width=(40+i*60)+'px';sm.style.height=(40+i*60)+'px';
+  if(document.getElementById('game-screen').classList.contains('active')&&S.round<=S.totalRounds)scene({q:q,tax:tax});
   var m=document.getElementById('community-msg');
   m.textContent=q<30?'The river is relatively clean. Community is content.':q<60?'Some pollution. Fishermen report declining catches.':q<85?'Heavy pollution. Health complaints rising.':'Severe pollution crisis. Drinking water contaminated.';
 }
@@ -792,7 +234,7 @@ function submitRound(){
   S.history.push({round:S.round,phase:tax?'Tax':'Free',q:q,profit:c.profit,social:sc,welfare:w});
   document.getElementById('total-profit').textContent='₹'+Math.round(S.totalProfit);
   document.getElementById('total-social').textContent='₹'+Math.round(S.totalSocial);
-  var row='<tr><td>'+S.round+'</td><td>'+(tax?'<span style="color:#3B82F6">Tax</span>':'Free')+'</td><td>'+q+'</td><td>₹'+Math.round(c.rev)+'</td><td>₹'+Math.round(c.cost+c.tax)+'</td><td style="color:#84CC16">₹'+Math.round(c.profit)+'</td><td style="color:#EF4444">₹'+Math.round(sc)+'</td><td style="color:#3B82F6">₹'+Math.round(w)+'</td></tr>';
+  var row='<tr><td>'+S.round+'</td><td>'+(tax?'<span style="color:var(--i-blue)">Tax</span>':'Free')+'</td><td>'+q+'</td><td>₹'+Math.round(c.rev)+'</td><td>₹'+Math.round(c.cost+c.tax)+'</td><td style="color:var(--i-green)">₹'+Math.round(c.profit)+'</td><td style="color:var(--i-red)">₹'+Math.round(sc)+'</td><td style="color:var(--i-blue)">₹'+Math.round(w)+'</td></tr>';
   document.getElementById('history-body').innerHTML+=row;
   showReactions(q,tax);
   S.round++;
@@ -805,11 +247,11 @@ function submitRound(){
 function showReactions(q,tax){
   var ap=tax?Math.round(70+Math.random()*15):Math.round(90+Math.random()*10);
   var r=[
-    {n:'Ashok',c:'#84CC16',t:tax?'Tax cuts my margins. Reduced to '+ap+' units.':q>80?'Smart. Max output while you can. I\'m at '+ap+'.':'Why hold back? No rules, max profit. I\'m at '+ap+'.'},
-    {n:'Nalini',c:'#3B82F6',t:tax?'Tax is working, production moving toward social optimum.':q>80?q+' units = ₹'+(q*3)+' social cost. We need regulation.':'Responsible, but without regulation others won\'t follow.'},
-    {n:'Bina',c:'#EF4444',t:tax?'At least they pay for the damage now.':q>70?'My community is suffering. ₹'+(q*3)+' in damage.':'Thank you for restraint, but one factory isn\'t enough.'}
+    {n:'Ashok',c:'var(--c-lime)',t:tax?'Tax cuts my margins. Reduced to '+ap+' units.':q>80?'Smart. Max output while you can. I\'m at '+ap+'.':'Why hold back? No rules, max profit. I\'m at '+ap+'.'},
+    {n:'Nalini',c:'var(--c-blue)',t:tax?'Tax is working, production moving toward social optimum.':q>80?q+' units = ₹'+(q*3)+' social cost. We need regulation.':'Responsible, but without regulation others won\'t follow.'},
+    {n:'Bina',c:'var(--c-red)',t:tax?'At least they pay for the damage now.':q>70?'My community is suffering. ₹'+(q*3)+' in damage.':'Thank you for restraint, but one factory isn\'t enough.'}
   ];
-  var h='';r.forEach(function(x){h+='<div class="reaction"><div class="rname" style="color:'+x.c+'">'+x.n+'</div>'+x.t+'</div>'});
+  var h='';r.forEach(function(x){h+='<div class="reaction"><div class="rname" style="color:'+x.c.replace('--c-lime','--i-green').replace('--c-','--i-')+'">'+x.n+'</div>'+x.t+'</div>'});
   var el=document.getElementById('agent-reactions');el.innerHTML=h;el.style.display='grid';
 }
 
@@ -821,13 +263,13 @@ function showEnd(){
   document.getElementById('end-screen').classList.add('active');
   var ap=Math.round(avg(S.pre)),at=Math.round(avg(S.post));
   var reduced=at<ap;
-  document.getElementById('end-art').innerHTML=reduced?getCleanEndSVG():getPollutedEndSVG();
-  var h='<div class="result-card"><div class="rlabel">Total Profit</div><div class="rval" style="color:#84CC16">₹'+Math.round(S.totalProfit)+'</div></div>';
-  h+='<div class="result-card"><div class="rlabel">Total Social Cost</div><div class="rval" style="color:#EF4444">₹'+Math.round(S.totalSocial)+'</div></div>';
-  h+='<div class="result-card"><div class="rlabel">Avg (No Tax)</div><div class="rval" style="color:#F59E0B">'+ap+' units</div></div>';
-  h+='<div class="result-card"><div class="rlabel">Avg (With Tax)</div><div class="rval" style="color:#3B82F6">'+at+' units</div></div>';
-  h+='<div class="result-card"><div class="rlabel">Change</div><div class="rval" style="color:#8B5CF6">'+(at-ap>0?'+':'')+(at-ap)+' units</div></div>';
-  h+='<div class="result-card"><div class="rlabel">Social Optimum</div><div class="rval" style="color:#10B981">~83 units</div></div>';
+  scene({end:reduced?'clean':'foul'});
+  var h='<div class="result-card"><div class="rlabel">Total Profit</div><div class="rval" style="color:var(--i-green)">₹'+Math.round(S.totalProfit)+'</div></div>';
+  h+='<div class="result-card"><div class="rlabel">Total Social Cost</div><div class="rval" style="color:var(--i-red)">₹'+Math.round(S.totalSocial)+'</div></div>';
+  h+='<div class="result-card"><div class="rlabel">Avg (No Tax)</div><div class="rval" style="color:var(--i-amber)">'+ap+' units</div></div>';
+  h+='<div class="result-card"><div class="rlabel">Avg (With Tax)</div><div class="rval" style="color:var(--i-blue)">'+at+' units</div></div>';
+  h+='<div class="result-card"><div class="rlabel">Change</div><div class="rval" style="color:var(--i-violet)">'+(at-ap>0?'+':'')+(at-ap)+' units</div></div>';
+  h+='<div class="result-card"><div class="rlabel">Social Optimum</div><div class="rval" style="color:var(--i-green)">~83 units</div></div>';
   document.getElementById('result-grid').innerHTML=h;
 }
 
@@ -835,114 +277,10 @@ function showWelcome(){document.getElementById('story-intro').classList.remove('
 
 function startGame(){document.getElementById('welcome-screen').classList.remove('active');document.getElementById('game-screen').classList.add('active');updatePreview()}
 
-function getCleanEndSVG(){return '<svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg">'+
-'<defs><pattern id="ed" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.2" fill="rgba(255,255,255,0.35)"/></pattern>'+
-'<pattern id="ew" width="20" height="6" patternUnits="userSpaceOnUse"><path d="M0 3 Q5 0 10 3 T20 3" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1"/></pattern>'+
-'<pattern id="es" width="12" height="10" patternUnits="userSpaceOnUse"><path d="M0 10 Q6 0 12 10" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="0.8"/></pattern>'+
-'<pattern id="edd" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1" fill="rgba(0,0,0,0.2)"/></pattern></defs>'+
-/* Sky */
-'<rect width="800" height="300" fill="#1A237E"/><rect width="800" height="300" fill="url(#ed)" opacity="0.2"/>'+
-/* Clear sun */
-'<circle cx="400" cy="40" r="28" fill="#FFB300"/><circle cx="400" cy="40" r="28" fill="url(#edd)"/>'+
-'<g stroke="#FFB300" stroke-width="2"><line x1="400" y1="5" x2="400" y2="0"/><line x1="430" y1="18" x2="440" y2="10"/><line x1="432" y1="40" x2="445" y2="40"/><line x1="430" y1="62" x2="440" y2="70"/><line x1="400" y1="75" x2="400" y2="82"/><line x1="370" y1="62" x2="360" y2="70"/><line x1="368" y1="40" x2="355" y2="40"/><line x1="370" y1="18" x2="360" y2="10"/></g>'+
-/* Healthy tree (full green, Gond style) */
-'<rect x="388" y="120" width="24" height="90" rx="3" fill="#795548"/>'+
-'<path d="M395 145 Q365 125 345 115" stroke="#388E3C" stroke-width="5" fill="none"/>'+
-'<path d="M405 145 Q435 125 455 115" stroke="#388E3C" stroke-width="5" fill="none"/>'+
-'<path d="M393 165 Q360 155 340 150" stroke="#388E3C" stroke-width="4" fill="none"/>'+
-'<path d="M407 165 Q440 155 460 150" stroke="#388E3C" stroke-width="4" fill="none"/>'+
-'<circle cx="340" cy="110" r="22" fill="#388E3C"/><circle cx="340" cy="110" r="22" fill="url(#ed)"/>'+
-'<circle cx="365" cy="100" r="18" fill="#43A047"/><circle cx="365" cy="100" r="18" fill="url(#ed)"/>'+
-'<circle cx="400" cy="95" r="20" fill="#2E7D32"/><circle cx="400" cy="95" r="20" fill="url(#ed)"/>'+
-'<circle cx="435" cy="100" r="18" fill="#43A047"/><circle cx="435" cy="100" r="18" fill="url(#ed)"/>'+
-'<circle cx="460" cy="110" r="22" fill="#388E3C"/><circle cx="460" cy="110" r="22" fill="url(#ed)"/>'+
-'<circle cx="350" cy="130" r="15" fill="#4CAF50"/><circle cx="350" cy="130" r="15" fill="url(#ed)"/>'+
-'<circle cx="450" cy="130" r="15" fill="#4CAF50"/><circle cx="450" cy="130" r="15" fill="url(#ed)"/>'+
-/* Gond flowers on tree */
-'<circle cx="370" cy="95" r="4" fill="#FF6B35"/><circle cx="370" cy="95" r="2" fill="#FFB300"/>'+
-'<circle cx="430" cy="98" r="4" fill="#FF6B35"/><circle cx="430" cy="98" r="2" fill="#FFB300"/>'+
-'<circle cx="400" cy="88" r="4" fill="#D32F2F"/><circle cx="400" cy="88" r="2" fill="#FFB300"/>'+
-/* Gond birds flying */
-'<path d="M250 60 Q260 50 270 60" stroke="#FF6B35" stroke-width="2" fill="none"/>'+
-'<path d="M280 55 Q290 45 300 55" stroke="#FF6B35" stroke-width="2" fill="none"/>'+
-'<path d="M500 50 Q510 40 520 50" stroke="#FFB300" stroke-width="2" fill="none"/>'+
-'<path d="M530 58 Q540 48 550 58" stroke="#FFB300" stroke-width="2" fill="none"/>'+
-/* Clean river */
-'<path d="M0 230 Q200 215 400 225 Q600 235 800 220 L800 300 L0 300 Z" fill="#00BFA5"/>'+
-'<path d="M0 230 Q200 215 400 225 Q600 235 800 220 L800 300 L0 300 Z" fill="url(#ew)"/>'+
-/* Healthy fish */
-'<g transform="translate(200,260)"><path d="M0 0 Q15 -15 35 -8 Q45 -5 50 0 Q45 5 35 8 Q15 15 0 0 Z" fill="#FF6B35"/><path d="M0 0 Q15 -15 35 -8 Q45 -5 50 0 Q45 5 35 8 Q15 15 0 0 Z" fill="url(#es)"/><circle cx="40" cy="-2" r="3" fill="#fff"/><circle cx="41" cy="-2" r="1.5" fill="#1A237E"/><path d="M0 0 L-8 -6 L-5 0 L-8 6 Z" fill="#FFB300"/><path d="M20 -8 Q25 -14 30 -8" fill="#D32F2F" opacity="0.7"/><circle cx="20" cy="-1" r="1.5" fill="rgba(255,255,255,0.4)"/><circle cx="25" cy="2" r="1.5" fill="rgba(255,255,255,0.4)"/><circle cx="15" cy="2" r="1.5" fill="rgba(255,255,255,0.4)"/></g>'+
-'<g transform="translate(500,270) scale(-1,1)"><path d="M0 0 Q15 -15 35 -8 Q45 -5 50 0 Q45 5 35 8 Q15 15 0 0 Z" fill="#00BFA5"/><path d="M0 0 Q15 -15 35 -8 Q45 -5 50 0 Q45 5 35 8 Q15 15 0 0 Z" fill="url(#es)"/><circle cx="40" cy="-2" r="3" fill="#fff"/><circle cx="41" cy="-2" r="1.5" fill="#1A237E"/><path d="M0 0 L-8 -6 L-5 0 L-8 6 Z" fill="#FFB300"/><circle cx="20" cy="-1" r="1.5" fill="rgba(255,255,255,0.4)"/><circle cx="25" cy="2" r="1.5" fill="rgba(255,255,255,0.4)"/></g>'+
-'<g transform="translate(350,275)"><path d="M0 0 Q12 -12 28 -6 Q36 -4 40 0 Q36 4 28 6 Q12 12 0 0 Z" fill="#FFB300"/><path d="M0 0 Q12 -12 28 -6 Q36 -4 40 0 Q36 4 28 6 Q12 12 0 0 Z" fill="url(#es)"/><circle cx="33" cy="-1" r="2.5" fill="#fff"/><circle cx="34" cy="-1" r="1.2" fill="#1A237E"/><path d="M0 0 L-6 -5 L-4 0 L-6 5 Z" fill="#FF6B35"/></g>'+
-/* Happy villagers */
-'<g transform="translate(150,170)"><circle cx="0" cy="0" r="8" fill="#8D6E63"/><circle cx="0" cy="0" r="8" fill="url(#ed)"/><line x1="0" y1="8" x2="0" y2="35" stroke="#8D6E63" stroke-width="3"/><line x1="0" y1="15" x2="-12" y2="8" stroke="#8D6E63" stroke-width="2.5"/><line x1="0" y1="15" x2="12" y2="8" stroke="#8D6E63" stroke-width="2.5"/><line x1="0" y1="35" x2="-6" y2="50" stroke="#8D6E63" stroke-width="2.5"/><line x1="0" y1="35" x2="6" y2="50" stroke="#8D6E63" stroke-width="2.5"/><circle cx="-3" cy="-2" r="1" fill="#fff"/><circle cx="3" cy="-2" r="1" fill="#fff"/><path d="M-3 3 Q0 5 3 3" stroke="#fff" stroke-width="0.8" fill="none"/><circle cx="0" cy="20" r="1.2" fill="#FF6B35"/><circle cx="0" cy="26" r="1.2" fill="#FF6B35"/></g>'+
-'<g transform="translate(650,175)"><circle cx="0" cy="0" r="7" fill="#A1887F"/><circle cx="0" cy="0" r="7" fill="url(#ed)"/><line x1="0" y1="7" x2="0" y2="28" stroke="#A1887F" stroke-width="2.5"/><line x1="0" y1="12" x2="-10" y2="6" stroke="#A1887F" stroke-width="2"/><line x1="0" y1="12" x2="10" y2="6" stroke="#A1887F" stroke-width="2"/><line x1="0" y1="28" x2="-5" y2="40" stroke="#A1887F" stroke-width="2"/><line x1="0" y1="28" x2="5" y2="40" stroke="#A1887F" stroke-width="2"/><path d="M-2 2 Q0 4 2 2" stroke="#fff" stroke-width="0.8" fill="none"/></g>'+
-/* Small village huts */
-'<path d="M100 185 L120 160 L140 185 Z" fill="#FF6B35"/><path d="M100 185 L120 160 L140 185 Z" fill="url(#ed)"/>'+
-'<rect x="105" y="185" width="30" height="28" fill="#D84315"/><rect x="105" y="185" width="30" height="28" fill="url(#ed)"/>'+
-'<path d="M660 190 L680 165 L700 190 Z" fill="#FF6B35"/><path d="M660 190 L680 165 L700 190 Z" fill="url(#ed)"/>'+
-'<rect x="665" y="190" width="30" height="28" fill="#D84315"/><rect x="665" y="190" width="30" height="28" fill="url(#ed)"/>'+
-/* Bottom dots */
-'<g opacity="0.6"><circle cx="50" cy="295" r="3" fill="#00BFA5"/><circle cx="70" cy="295" r="3" fill="#388E3C"/><circle cx="90" cy="295" r="3" fill="#FFB300"/><circle cx="710" cy="295" r="3" fill="#00BFA5"/><circle cx="730" cy="295" r="3" fill="#388E3C"/><circle cx="750" cy="295" r="3" fill="#FFB300"/></g>'+
-/* Caption */
-'<text x="400" y="25" text-anchor="middle" font-size="13" fill="#84CC16" font-weight="bold" font-family="sans-serif">The tax worked. The river breathes again.</text>'+
-'</svg>'}
 
-function getPollutedEndSVG(){return '<svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg">'+
-'<defs><pattern id="pd" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.2" fill="rgba(255,255,255,0.25)"/></pattern>'+
-'<pattern id="pw" width="20" height="6" patternUnits="userSpaceOnUse"><path d="M0 3 Q5 0 10 3 T20 3" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="1"/></pattern>'+
-'<pattern id="pdd" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1" fill="rgba(0,0,0,0.3)"/></pattern></defs>'+
-/* Dark sky */
-'<rect width="800" height="300" fill="#0D1117"/><rect width="800" height="300" fill="url(#pd)" opacity="0.15"/>'+
-/* No sun - covered by smoke clouds */
-'<ellipse cx="200" cy="45" rx="70" ry="28" fill="#37474F" opacity="0.7"/><ellipse cx="200" cy="45" rx="70" ry="28" fill="url(#pdd)"/>'+
-'<ellipse cx="350" cy="40" rx="80" ry="32" fill="#263238" opacity="0.75"/><ellipse cx="350" cy="40" rx="80" ry="32" fill="url(#pdd)"/>'+
-'<ellipse cx="520" cy="45" rx="75" ry="30" fill="#37474F" opacity="0.7"/><ellipse cx="520" cy="45" rx="75" ry="30" fill="url(#pdd)"/>'+
-'<ellipse cx="680" cy="42" rx="65" ry="26" fill="#263238" opacity="0.65"/><ellipse cx="680" cy="42" rx="65" ry="26" fill="url(#pdd)"/>'+
-/* Dead tree (Gond bare branches) */
-'<rect x="388" y="120" width="24" height="95" rx="3" fill="#5D4037"/>'+
-'<path d="M395 145 Q365 120 340 105" stroke="#5D4037" stroke-width="4" fill="none"/>'+
-'<path d="M405 145 Q435 120 460 105" stroke="#5D4037" stroke-width="4" fill="none"/>'+
-'<path d="M393 165 Q360 150 335 145" stroke="#5D4037" stroke-width="3" fill="none"/>'+
-'<path d="M407 165 Q440 150 465 145" stroke="#5D4037" stroke-width="3" fill="none"/>'+
-'<line x1="340" y1="105" x2="330" y2="95" stroke="#5D4037" stroke-width="2"/>'+
-'<line x1="340" y1="105" x2="345" y2="95" stroke="#5D4037" stroke-width="1.5"/>'+
-'<line x1="460" y1="105" x2="470" y2="95" stroke="#5D4037" stroke-width="2"/>'+
-'<line x1="460" y1="105" x2="455" y2="95" stroke="#5D4037" stroke-width="1.5"/>'+
-'<line x1="335" y1="145" x2="325" y2="140" stroke="#5D4037" stroke-width="1.5"/>'+
-'<line x1="465" y1="145" x2="475" y2="140" stroke="#5D4037" stroke-width="1.5"/>'+
-/* Falling dead leaves */
-'<path d="M350 130 Q355 125 352 122" fill="#8D6E63" opacity="0.6"/>'+
-'<path d="M440 125 Q445 120 442 117" fill="#795548" opacity="0.5" transform="rotate(20 440 125)"/>'+
-'<path d="M370 150 Q375 145 372 142" fill="#8D6E63" opacity="0.4" transform="rotate(-15 370 150)"/>'+
-/* Polluted dark river */
-'<path d="M0 230 Q200 220 400 228 Q600 236 800 222 L800 300 L0 300 Z" fill="#4E342E"/>'+
-'<path d="M0 230 Q200 220 400 228 Q600 236 800 222 L800 300 L0 300 Z" fill="url(#pw)"/>'+
-'<path d="M0 235 Q200 225 400 232 Q600 240 800 226 L800 300 L0 300 Z" fill="#3E2723" opacity="0.5"/>'+
-/* Dead fish floating belly up */
-'<g transform="translate(200,250) scale(1,-1)"><path d="M0 0 Q15 -15 35 -8 Q45 -5 50 0 Q45 5 35 8 Q15 15 0 0 Z" fill="#78909C" opacity="0.6"/><path d="M0 0 L-8 -6 L-5 0 L-8 6 Z" fill="#90A4AE" opacity="0.5"/><line x1="39" y1="-3" x2="43" y2="1" stroke="#D32F2F" stroke-width="1.2"/><line x1="43" y1="-3" x2="39" y2="1" stroke="#D32F2F" stroke-width="1.2"/></g>'+
-'<g transform="translate(450,255) scale(-0.9,-0.9)"><path d="M0 0 Q15 -15 35 -8 Q45 -5 50 0 Q45 5 35 8 Q15 15 0 0 Z" fill="#78909C" opacity="0.55"/><path d="M0 0 L-8 -6 L-5 0 L-8 6 Z" fill="#90A4AE" opacity="0.5"/><line x1="39" y1="-3" x2="43" y2="1" stroke="#D32F2F" stroke-width="1.2"/><line x1="43" y1="-3" x2="39" y2="1" stroke="#D32F2F" stroke-width="1.2"/></g>'+
-'<g transform="translate(620,260) scale(0.8,-0.8)"><path d="M0 0 Q15 -15 35 -8 Q45 -5 50 0 Q45 5 35 8 Q15 15 0 0 Z" fill="#78909C" opacity="0.5"/><path d="M0 0 L-8 -6 L-5 0 L-8 6 Z" fill="#90A4AE" opacity="0.4"/></g>'+
-/* Sick villagers */
-'<g transform="translate(150,170)"><circle cx="0" cy="0" r="8" fill="#8D6E63"/><circle cx="0" cy="0" r="8" fill="url(#pd)"/><line x1="0" y1="8" x2="0" y2="35" stroke="#8D6E63" stroke-width="3"/><line x1="0" y1="15" x2="-10" y2="28" stroke="#8D6E63" stroke-width="2.5"/><line x1="0" y1="15" x2="10" y2="25" stroke="#8D6E63" stroke-width="2.5"/><line x1="0" y1="35" x2="-6" y2="50" stroke="#8D6E63" stroke-width="2.5"/><line x1="0" y1="35" x2="6" y2="50" stroke="#8D6E63" stroke-width="2.5"/><circle cx="-3" cy="-2" r="1" fill="#fff"/><circle cx="3" cy="-2" r="1" fill="#fff"/><path d="M-3 3 Q0 1 3 3" stroke="#fff" stroke-width="0.8" fill="none"/><text x="12" y="5" font-size="7" fill="#D32F2F">*</text><text x="17" y="2" font-size="5" fill="#D32F2F">*</text></g>'+
-'<g transform="translate(650,175)"><circle cx="0" cy="0" r="7" fill="#A1887F"/><circle cx="0" cy="0" r="7" fill="url(#pd)"/><line x1="0" y1="7" x2="-3" y2="28" stroke="#A1887F" stroke-width="2.5"/><line x1="0" y1="12" x2="-10" y2="22" stroke="#A1887F" stroke-width="2"/><line x1="0" y1="12" x2="8" y2="22" stroke="#A1887F" stroke-width="2"/><line x1="-3" y1="28" x2="-8" y2="40" stroke="#A1887F" stroke-width="2"/><line x1="-3" y1="28" x2="3" y2="40" stroke="#A1887F" stroke-width="2"/><path d="M-2 2 Q0 0.5 2 2" stroke="#fff" stroke-width="0.8" fill="none"/></g>'+
-/* Damaged huts */
-'<path d="M100 185 L120 162 L140 185 Z" fill="#5D4037" opacity="0.7"/><path d="M100 185 L120 162 L140 185 Z" fill="url(#pd)"/>'+
-'<rect x="105" y="185" width="30" height="28" fill="#4E342E" opacity="0.7"/><rect x="105" y="185" width="30" height="28" fill="url(#pd)"/>'+
-'<path d="M660 188 L680 165 L700 190 Z" fill="#5D4037" opacity="0.7"/><path d="M660 188 L680 165 L700 190 Z" fill="url(#pd)"/>'+
-'<rect x="665" y="190" width="30" height="28" fill="#4E342E" opacity="0.7"/><rect x="665" y="190" width="30" height="28" fill="url(#pd)"/>'+
-/* Toxic rain drops */
-'<path d="M300 75 L304 90 Q302 94 298 90 Z" fill="#D32F2F" opacity="0.5"/>'+
-'<path d="M450 70 L454 85 Q452 89 448 85 Z" fill="#D32F2F" opacity="0.45"/>'+
-'<path d="M580 72 L584 87 Q582 91 578 87 Z" fill="#D32F2F" opacity="0.5"/>'+
-'<path d="M180 78 L184 93 Q182 97 178 93 Z" fill="#D32F2F" opacity="0.4"/>'+
-/* Bottom dots */
-'<g opacity="0.4"><circle cx="50" cy="295" r="3" fill="#D32F2F"/><circle cx="70" cy="295" r="3" fill="#5D4037"/><circle cx="90" cy="295" r="3" fill="#D32F2F"/><circle cx="710" cy="295" r="3" fill="#D32F2F"/><circle cx="730" cy="295" r="3" fill="#5D4037"/><circle cx="750" cy="295" r="3" fill="#D32F2F"/></g>'+
-/* Caption */
-'<text x="400" y="25" text-anchor="middle" font-size="13" fill="#D32F2F" font-weight="bold" font-family="sans-serif">The river remembers what the balance sheet forgot.</text>'+
-'</svg>'}
 
 function resetGame(){
+  scene({q:50,tax:false,end:''});
   S={round:1,totalRounds:8,totalProfit:0,totalSocial:0,history:[],pre:[],post:[]};
   document.getElementById('end-screen').classList.remove('active');document.getElementById('story-intro').classList.add('active');
   document.getElementById('history-body').innerHTML='';document.getElementById('agent-reactions').style.display='none';
@@ -952,61 +290,7 @@ function resetGame(){
   document.getElementById('prod-slider').value=50;
 }
 </script>
-<script src="../js/game-shell.js?v=9"></script>
-<!-- ImpactMojo Theme Toggle JS -->
 <script src="/js/theme.js"></script>
-<!-- ImpactMojo Paper Plane -->
-<script src="/js/planes.js" defer></script>
-<!-- ImpactMojo Footer -->
-<footer class="im-footer" role="contentinfo">
-<div class="im-footer-content">
-<p class="im-footer-made">Made with &#10084; by <a href="https://www.pinpointventures.in" rel="noopener noreferrer" target="_blank">PinPoint Ventures</a></p>
-<div class="im-footer-grid">
-<div class="im-footer-section">
-<h4>About ImpactMojo</h4>
-<ul>
-<li><a href="../about.html">About Us</a></li>
-<li><a href="../contact.html">Contact</a></li>
-<li><a href="https://github.com/ImpactMojo/ImpactMojo" rel="noopener noreferrer" target="_blank">GitHub</a></li>
-<li><a href="../transparency.html">Transparency</a></li>
-</ul>
-</div>
-<div class="im-footer-section">
-<h4>Legal</h4>
-<ul>
-<li><a href="../privacy-policy.html">Privacy Policy</a></li>
-<li><a href="../terms-of-service.html">Terms of Service</a></li>
-<li><a href="../disclaimer.html">Disclaimer</a></li>
-<li><a href="../data-protection.html">Data Protection</a></li>
-</ul>
-</div>
-<div class="im-footer-section">
-<h4>Quick Links</h4>
-<ul>
-<li><a href="../catalog.html">All Courses</a></li>
-<li><a href="../premium.html">Membership</a></li>
-<li><a href="../coaching.html">Coaching</a></li>
-</ul>
-</div>
-<div class="im-footer-section">
-<h4>Resources</h4>
-<ul>
-<li><a href="../handouts.html">Handouts</a></li>
-<li><a href="../blog.html">Blog</a></li>
-<li><a href="../faq.html">FAQ</a></li>
-<li><a href="../sitemap.html">Sitemap</a></li>
-<li><a href="/docs/" rel="noopener noreferrer" target="_blank">Documentation</a></li>
-</ul>
-</div>
-</div>
-<div class="im-footer-bottom">
-<p>&copy; 2026 ImpactMojo. All content for educational purposes only.</p>
-<p>Released under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" rel="noopener noreferrer license" target="_blank">CC BY-NC-ND 4.0</a> | Supported by <a href="https://www.pinpointventures.in" rel="noopener noreferrer" target="_blank">PinPoint Ventures</a></p>
-</div>
-</div>
-</footer>
-
-
 <!-- Supabase Auth -->
 <script src="/js/vendor/supabase-js-2.114.0.js"></script>
 <script src="/js/state-manager.js"></script>

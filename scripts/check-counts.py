@@ -216,11 +216,8 @@ TERMS = [
     # Renamed from "data dives" in v10.258.0; both prose counts had drifted
     # to 6 and 7 against an actual 11, because nothing was checking them.
     (r"data\s+notes", "data-notes"),
+    (r"investigations", "data-notes"),
     (r"law\s+guides", "law-guides"),
-    # The hub page's own hero chip, counting the cards below it. It read 16
-    # against 17 cards before the Facilitator Kits card was added, so it was
-    # already stale by one and nothing on the page or in CI could say so.
-    (r"libraries", "libraries"),
     # Workshop kits published as Markdown for a live-workshop tool. Both
     # names are in use: "facilitator kits" on their own page, "workshop
     # kits" in the blog post that introduced them.
@@ -293,6 +290,7 @@ LABEL_KEYS = [
     ("deep dives", "deep-dives"),
     ("annotated reading lists", "deep-dives"),
     ("data notes", "data-notes"),
+    ("investigations", "data-notes"),
     ("dataverse tools", "dataverse"),
     ("data tools", "dataverse"),
     ("law guides", "law-guides"),
@@ -324,7 +322,7 @@ TILE_LABEL_RES = [
 ]
 
 # The same tile, written the other way round: the label element first and the
-# number second. libraries.html does this
+# number second. libraries.html, removed in December 2026, did this
 #   <span class="lib-n">Reading Companions</span><span class="lib-c">149</span>
 # and it drifted to 149/89/321 against a canonical 163/90/328 without the guard
 # noticing, because the only label-first rule here was hardcoded to the
@@ -368,6 +366,7 @@ TILE_TERMS = {
     "reading companions": "reading-companions",
     "deep dives": "deep-dives",
     "data notes": "data-notes",
+    "investigations": "data-notes",
     "handouts": "handouts",
     "timelines": "timelines",
     "practice packs": "practice-packs",

@@ -1,13 +1,25 @@
 (function () {
-  var d = document, chips = d.querySelectorAll('[data-dt]'), all = [].slice.call(d.querySelectorAll('.dv'));
-  chips.forEach(function (b) {
-    b.onclick = function () {
-      var t = b.dataset.dt, n = 0;
-      chips.forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
-      function fits(x) { return !t || (t === '@region' ? !!x.dataset.r : x.dataset.t === t); }
-      all.forEach(function (x) { x.hidden = !fits(x); if (!x.hidden) n++; });
-      d.getElementById('dcount').textContent = !t ? '' : n + (n === 1 ? ' review' : ' reviews') +
-        (fits(d.getElementById('latest')) ? ', and the latest review above is on this subject too' : '');
-    };
+  // A link to /DeepDives/#caste-lists opens that question. Opening one keeps its address.
+  var d = document, all = d.querySelectorAll('.dq');
+  function fromHash() {
+    var x = d.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (!x || !x.classList.contains('dq')) return;
+    x.open = true;
+    x.scrollIntoView();
+  }
+  all.forEach(function (x) {
+    x.querySelector('summary').addEventListener('click', function () {
+      if (x.open) return;
+      history.replaceState(null, '', '#' + x.id);
+      all.forEach(function (o) {
+        if (o === x || !o.open) return;
+        // Closing a panel above the one just chosen must not move it under the pointer.
+        var top = x.getBoundingClientRect().top;
+        o.open = false;
+        scrollBy({ top: x.getBoundingClientRect().top - top, behavior: 'instant' });
+      });
+    });
   });
+  addEventListener('hashchange', fromHash);
+  fromHash();
 })();

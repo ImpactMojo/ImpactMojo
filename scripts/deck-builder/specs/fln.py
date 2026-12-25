@@ -157,7 +157,7 @@ RTE = "Right of Children to Free and Compulsory Education Act 2009 (No. 35 of 20
 DECK = {
     "slug": "fln",
     "title": "Foundational Literacy & Numeracy 101",
-    "description": ("Foundational Literacy &amp; Numeracy 101: a free foundational course for development "
+    "description": ("Foundational Literacy & Numeracy 101: a free foundational course for development "
                     "practitioners in South Asia. Learning profiles and learning poverty, how children "
                     "learn to read in alphabetic and akshara scripts, early number sense, ASER 2024, "
                     "FLS 2022, PARAKH, EGRA and EGMA, NEP 2020, NIPUN Bharat, Vidya Pravesh and the RTE "

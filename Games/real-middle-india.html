@@ -21,393 +21,6 @@
 <meta name="twitter:description" content="Live ten rounds as a median Indian household on ₹25,000 a month, facing shocks and choices that reveal the precarity of India's real middle class.">
 <meta name="twitter:image" content="https://www.impactmojo.in/assets/og/games-real-middle-india-d52fa569.jpg">
 <!-- share:end -->
-<style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --bg:#0F172A;--bg2:#1E293B;--bg3:#334155;--bg4:#475569;
-  --text:#F8FAFC;--text2:#CBD5E1;--text3:#94A3B8;
-  --saffron:#F97316;--saffron-light:#FB923C;--saffron-bg:rgba(249,115,22,.22);
-  --green:#10B981;--green-light:#34D399;--green-bg:rgba(5,150,105,.22);
-  --blue:#3B82F6;--blue-bg:rgba(59,130,246,.22);
-  --red:#EF4444;--red-light:#F87171;--red-bg:rgba(239,68,68,.22);
-  --amber:#F59E0B;--amber-bg:rgba(245,158,11,.22);
-  --purple:#A855F7;--purple-bg:rgba(168,85,247,.22);
-  --teal:#14B8A6;
-  --radius:14px;--radius-sm:10px;
-  --shadow:0 8px 32px rgba(0,0,0,.45);
-  --transition:all .35s cubic-bezier(.4,0,.2,1);
-}
-html{font-size:16px;scroll-behavior:smooth}
-body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;line-height:1.6}
-h1,h2,h3,h4{font-family:'Inter',sans-serif}
-code,pre,kbd,.monospace{font-family:'JetBrains Mono',monospace}
-
-.hidden{display:none!important}
-.screen{min-height:100vh;padding:2rem 1rem;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.container{max-width:960px;width:100%;margin:0 auto}
-
-h1{font-size:2.6rem;font-weight:800;letter-spacing:-.03em;line-height:1.15}
-h2{font-size:1.5rem;font-weight:700}
-h3{font-size:1.15rem;font-weight:600}
-
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.9rem 2.2rem;border:none;border-radius:var(--radius-sm);font-size:1.05rem;font-weight:600;cursor:pointer;transition:var(--transition);text-decoration:none;position:relative;overflow:hidden}
-.btn-primary{background:linear-gradient(135deg,var(--saffron),#EA580C);color:#fff;box-shadow:0 4px 16px rgba(249,115,22,.35)}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(249,115,22,.5)}
-.btn-secondary{background:var(--bg3);color:var(--text);border:1px solid var(--bg4)}
-.btn-secondary:hover{background:var(--bg4);transform:translateY(-1px)}
-.btn:active{transform:translateY(0)}
-
-/* ── Welcome ── */
-#welcome .hero{padding:3rem 0 1.5rem;text-align:center}
-#welcome .hero h1 .grad{background:linear-gradient(135deg,var(--saffron-light),var(--amber),var(--green-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-#welcome .hero .subtitle{color:var(--text2);font-size:1.1rem;max-width:640px;margin:.8rem auto 0;line-height:1.7}
-
-.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin:2rem 0}
-.stat-card{background:var(--bg2);border:1px solid var(--bg3);border-radius:var(--radius-sm);padding:1.2rem;text-align:center;transition:var(--transition)}
-.stat-card:hover{border-color:var(--saffron);transform:translateY(-2px)}
-.stat-card .num{font-size:1.8rem;font-weight:800;color:var(--saffron-light)}
-.stat-card .label{color:var(--text3);font-size:.85rem;margin-top:.25rem}
-
-.info-box{background:linear-gradient(135deg,rgba(249,115,22,.16),rgba(20,184,166,.16));border:1px solid rgba(249,115,22,.2);border-radius:var(--radius);padding:1.5rem;margin:1.5rem 0;color:var(--text2);line-height:1.7}
-.info-box strong{color:var(--saffron-light)}
-
-.household-intro-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem;margin:1.5rem 0}
-.hh-intro{background:var(--bg2);border:1px solid var(--bg3);border-radius:var(--radius-sm);padding:1rem;text-align:center;font-size:.9rem}
-.hh-intro .emoji{font-size:1.6rem;margin-bottom:.3rem}
-.hh-intro .hh-name{font-weight:700;color:var(--text)}
-.hh-intro .hh-income{color:var(--text3);font-size:.8rem}
-
-/* ── Game Screen ── */
-.game-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-bottom:1rem}
-.round-badge{font-size:1.3rem;font-weight:800;color:var(--saffron-light)}
-
-/* Status bar */
-.status-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-bottom:1.5rem}
-.status-item{background:var(--bg2);border:1px solid var(--bg3);border-radius:var(--radius-sm);padding:1rem;text-align:center}
-.status-item .s-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--text3);margin-bottom:.25rem}
-.status-item .s-value{font-size:1.5rem;font-weight:800}
-.s-income{color:var(--green-light)}
-.s-savings{color:var(--im-ink-warn, #92400E)}
-.s-percentile{color:var(--saffron-light)}
-
-/* Distribution Bar */
-.dist-section{margin-bottom:1.5rem}
-.dist-section h3{margin-bottom:.6rem;color:var(--text2);font-size:.9rem;text-transform:uppercase;letter-spacing:.05em}
-.dist-bar-container{position:relative;height:56px;background:var(--bg2);border-radius:var(--radius);overflow:visible;border:1px solid var(--bg3)}
-.dist-gradient{height:100%;border-radius:var(--radius);background:linear-gradient(90deg,#7C2D12 0%,#DC2626 15%,#F97316 30%,#EAB308 50%,#22C55E 70%,#06B6D4 85%,#8B5CF6 100%);opacity:.6}
-.dist-labels{display:flex;justify-content:space-between;margin-top:.4rem;font-size:.7rem;color:var(--text3)}
-.dist-marker{position:absolute;top:-8px;transition:left .8s cubic-bezier(.4,0,.2,1);z-index:10}
-.dist-marker .marker-pin{width:3px;height:72px;background:var(--text);border-radius:2px;margin:0 auto}
-.dist-marker .marker-label{position:absolute;top:-22px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:.7rem;font-weight:700;color:var(--text);background: #BB5005;padding:2px 8px;border-radius:4px}
-.dist-marker.hh-marker .marker-pin{width:2px;height:56px;opacity:.6}
-.dist-marker.hh-marker .marker-label{background:var(--bg4);color:var(--text2);font-size:.6rem;top:auto;bottom:-20px}
-
-/* Scenario Card */
-.scenario-card{background:var(--bg2);border:1px solid var(--bg3);border-radius:var(--radius);padding:2rem;margin-bottom:1.5rem;position:relative;overflow:hidden}
-.scenario-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--saffron),var(--amber))}
-.scenario-icon{font-size:3rem;margin-bottom:.8rem}
-.scenario-card h2{margin-bottom:.5rem}
-.scenario-card .desc{color:var(--text2);margin-bottom:1.5rem;font-size:1.05rem;line-height:1.7}
-
-.choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-.choice-btn{background:var(--bg);border:2px solid var(--bg3);border-radius:var(--radius-sm);padding:1.2rem;cursor:pointer;transition:var(--transition);text-align:left;font-size:.95rem;color:var(--text);line-height:1.5}
-.choice-btn:hover{border-color:var(--saffron);background:rgba(249,115,22,.1);transform:translateY(-2px)}
-.choice-btn.selected{border-color:var(--saffron);background:rgba(249,115,22,.18)}
-.choice-btn .choice-label{font-weight:700;margin-bottom:.3rem;display:block}
-.choice-btn .choice-meta{font-size:.8rem;color:var(--text3)}
-
-/* Outcome */
-.outcome-card{background:var(--bg2);border:1px solid var(--bg3);border-radius:var(--radius);padding:1.5rem;margin-bottom:1.5rem;text-align:center}
-.outcome-card .outcome-text{font-size:1.1rem;line-height:1.7;color:var(--text2);margin:.8rem 0}
-.outcome-card .change-display{display:flex;justify-content:center;gap:2rem;margin:1rem 0}
-.change-item{text-align:center}
-.change-item .c-label{font-size:.75rem;color:var(--text3);text-transform:uppercase;letter-spacing:.04em}
-.change-item .c-value{font-size:1.4rem;font-weight:800}
-.c-positive{color:var(--green-light)}
-.c-negative{color:var(--red-light)}
-.c-neutral{color:var(--text3)}
-
-.insight-box{background:linear-gradient(135deg,rgba(249,115,22,.18),rgba(239,68,68,.15));border-left:3px solid var(--saffron);border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:1rem 1.2rem;margin:1rem 0;font-size:.9rem;color:var(--text2);line-height:1.6;font-style:italic}
-
-/* Trajectory Chart */
-.chart-section{margin:1.5rem 0}
-.chart-section h3{margin-bottom:.6rem;color:var(--text2);font-size:.9rem;text-transform:uppercase;letter-spacing:.05em}
-.chart-container{background:var(--bg2);border:1px solid var(--bg3);border-radius:var(--radius);padding:1rem;position:relative}
-canvas#trajectoryChart{width:100%;height:200px}
-
-/* Comparison households */
-.hh-comparison{margin-top:1rem}
-.hh-row{display:flex;align-items:center;gap:.6rem;padding:.4rem 0;font-size:.85rem;border-bottom:1px solid rgba(51,65,85,.4)}
-.hh-row:last-child{border:none}
-.hh-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
-.hh-row .hh-r-name{width:100px;color:var(--text3);flex-shrink:0}
-.hh-row .hh-r-income{font-weight:700;color:var(--text)}
-.hh-row .hh-r-pct{color:var(--text3);margin-left:auto;font-size:.8rem}
-
-/* ── End Screen ── */
-#endscreen .end-hero{text-align:center;margin-bottom:2rem}
-#endscreen .end-hero h1 .grad{background:linear-gradient(135deg,var(--saffron-light),var(--amber),var(--green-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-
-.final-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1rem;margin:1.5rem 0}
-.final-stat{background:var(--bg2);border:1px solid var(--bg3);border-radius:var(--radius-sm);padding:1.2rem;text-align:center}
-.final-stat .fs-value{font-size:1.6rem;font-weight:800}
-.final-stat .fs-label{font-size:.78rem;color:var(--text3);text-transform:uppercase;letter-spacing:.04em;margin-top:.2rem}
-
-.journey-summary{background:var(--bg2);border:1px solid var(--bg3);border-radius:var(--radius);padding:1.5rem;margin:1.5rem 0}
-.journey-summary h3{margin-bottom:.8rem}
-.journey-step{display:flex;gap:.8rem;padding:.6rem 0;border-bottom:1px solid rgba(51,65,85,.3);font-size:.9rem}
-.journey-step:last-child{border:none}
-.journey-step .j-round{color:var(--saffron-light);font-weight:700;flex-shrink:0;width:24px}
-.journey-step .j-choice{color:var(--text2)}
-.journey-step .j-impact{margin-left:auto;font-weight:700;flex-shrink:0}
-
-.ending-insight{background:linear-gradient(135deg,rgba(249,115,22,.2),rgba(20,184,166,.15));border:1px solid rgba(249,115,22,.25);border-radius:var(--radius);padding:2rem;margin:2rem 0;text-align:center}
-.ending-insight h3{color:var(--saffron-light);margin-bottom:.8rem;font-size:1.2rem}
-.ending-insight p{color:var(--text2);line-height:1.8;max-width:700px;margin:0 auto}
-
-.structural-facts{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.5rem 0}
-.struct-fact{background:var(--bg2);border:1px solid var(--bg3);border-radius:var(--radius-sm);padding:1rem}
-.struct-fact .sf-icon{font-size:1.5rem;margin-bottom:.4rem}
-.struct-fact .sf-text{font-size:.85rem;color:var(--text2);line-height:1.6}
-
-@media(max-width:640px){
-  h1{font-size:1.8rem}
-  .status-bar{grid-template-columns:1fr}
-  .choice-grid{grid-template-columns:1fr}
-  .stat-grid{grid-template-columns:1fr 1fr}
-  .household-intro-grid{grid-template-columns:1fr 1fr}
-  .structural-facts{grid-template-columns:1fr}
-  .change-display{flex-direction:column;gap:.8rem!important}
-  .hh-row .hh-r-name{width:70px}
-  .scenario-card{padding:1.2rem}
-  .final-stats{grid-template-columns:1fr 1fr}
-}
-@keyframes fadeIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-@keyframes slideUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
-@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
-.animate-in{animation:fadeIn .5s ease both}
-.animate-up{animation:slideUp .6s ease both}
-
-/* ── Story Intro ── */
-#story-intro{background:linear-gradient(180deg,#0a0a1a 0%,#1a0a0a 50%,#0a1a0a 100%)}
-#story-intro .story-container{max-width:860px;width:100%;margin:0 auto;text-align:center}
-#story-intro .madhubani-art{margin:0 auto 2rem;max-width:800px;width:100%}
-#story-intro .madhubani-art svg{width:100%;height:auto;min-height:300px;filter:drop-shadow(0 4px 24px rgba(198,40,40,.25))}
-#story-intro .story-narrative{font-size:1.2rem;line-height:2;color:#e0c9a6;max-width:680px;margin:0 auto 2rem;font-style:italic;text-shadow:0 1px 8px rgba(0,0,0,.5)}
-#story-intro .story-narrative strong{color:#F9A825;font-style:normal}
-.story-btn{display:inline-flex;align-items:center;gap:.6rem;padding:1.1rem 2.8rem;background:linear-gradient(135deg,#C62828,#E65100);color:#fff;border:2px solid #F9A825;border-radius:var(--radius-sm);font-size:1.15rem;font-weight:700;cursor:pointer;transition:var(--transition);letter-spacing:.02em;text-shadow:0 1px 2px rgba(0,0,0,.4);box-shadow:0 4px 20px rgba(198,40,40,.4)}
-.story-btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 8px 32px rgba(198,40,40,.6);border-color:#fff}
-
-/* ── End Story Art ── */
-.end-story-art{margin:2rem auto;max-width:800px;width:100%}
-.end-story-art svg{width:100%;height:auto;min-height:280px;filter:drop-shadow(0 4px 20px rgba(198,40,40,.2))}
-
-/* This page declares one palette and no dark block: in dark mode the site
-   chrome paints the body #0F172A while these tokens stay. The inks above are
-   right on the light surface and about 3:1 on the dark one, so the dark theme
-   takes the brighter pair. */
-@media (prefers-color-scheme: dark){:root{--green:#6EE7B7;--im-accent:#38BDF8;--im-secondary-accent:#A5B4FC;--im-success:#6EE7B7;--red:#FCA5A5;}}
-[data-theme="dark"],body.dark-mode,html.dark{--green:#6EE7B7;--im-accent:#38BDF8;--im-secondary-accent:#A5B4FC;--im-success:#6EE7B7;--red:#FCA5A5;}
-
-/* Ink, not fill: the saturated token stays for backgrounds. */
-:root{--im-ink-warn:#92400E;}
-@media (prefers-color-scheme: dark){:root{--im-ink-warn:#FCD34D;}}
-[data-theme="dark"],body.dark-mode,html.dark{--im-ink-warn:#FCD34D;}
-</style>
-<style>
-/* ===== ImpactMojo Design System ===== */
-:root {
-    --im-primary-bg: #0F172A;
-    --im-secondary-bg: #1E293B;
-    --im-accent: #0369A1;
-    --im-accent-hover: #0284C7;
-    --im-secondary-accent: #4F46E5;
-    --im-success: #047857;
-    --im-text-primary: #F1F5F9;
-    --im-text-secondary: #CBD5E1;
-    --im-text-muted: #94A3B8;
-    --im-card-bg: #1E293B;
-    --im-hover-bg: #334155;
-    --im-border: #334155;
-    --im-nav-bg: rgba(15, 23, 42, 0.95);
-    --im-gradient: linear-gradient(135deg, #0EA5E9 0%, #6366F1 100%);
-}
-[data-theme="light"] {
-    --im-primary-bg: #F8FAFC;
-    --im-secondary-bg: #FFFFFF;
-    --im-accent: #0284C7;
-    --im-accent-hover: #0369A1;
-    --im-text-primary: #0F172A;
-    --im-text-secondary: #475569;
-    --im-text-muted: #94A3B8;
-    --im-card-bg: #FFFFFF;
-    --im-hover-bg: #F1F5F9;
-    --im-border: #E2E8F0;
-    --im-nav-bg: rgba(248, 250, 252, 0.95);
-}
-
-/* ImpactMojo Top Bar */
-.im-topbar {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 9999;
-    background: var(--im-nav-bg, rgba(15, 23, 42, 0.95));
-    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-    border-bottom: 1px solid var(--im-border, #334155);
-    padding: 0.5rem 1rem;
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 0.75rem; flex-wrap: wrap;
-    font-family: 'Inter', sans-serif;
-}
-.im-topbar a { text-decoration: none; }
-.im-topbar-left {
-    display: flex; align-items: center; gap: 0.75rem;
-}
-.im-topbar-home {
-    display: flex; align-items: center; gap: 0.5rem;
-    color: var(--im-text-primary, #F1F5F9);
-    font-weight: 700; font-size: 1rem;
-    background: var(--im-gradient);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    background-clip: text;
-}
-.im-topbar-home svg { width: 24px; height: 24px; flex-shrink: 0; }
-.im-topbar-right {
-    display: flex; align-items: center; gap: 0.5rem;
-}
-.im-premium-btn {
-    background: var(--im-gradient);
-    color: #fff !important;
-    padding: 0.35rem 0.85rem;
-    border-radius: 6px;
-    font-size: 0.8rem;
-    font-weight: 600;
-    display: flex; align-items: center; gap: 0.35rem;
-    transition: opacity 0.2s;
-    -webkit-text-fill-color: #fff;
-}
-.im-browse-btn { display: inline-flex; align-items: center; gap: 0.4rem; font-family: 'Inter', sans-serif; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; color: var(--im-text, #1C1917); background: var(--im-surface, #FFFFFF); border: 1.5px solid var(--im-border, #E2E8F0); padding: 0.5rem 1rem; border-radius: 0.5rem; text-decoration: none; transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease; }
-.im-browse-btn:hover { background: #027AB8; color: #FFFFFF; border-color: var(--im-accent, #0EA5E9); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(14, 165, 233, 0.25); }
-.im-browse-btn svg { width: 14px; height: 14px; }
-@media (prefers-color-scheme: dark) { .im-browse-btn { color: rgba(255,255,255,0.9); background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.18); } .im-browse-btn:hover { background: #027AB8; border-color: var(--im-accent, #0EA5E9); color: #FFFFFF; } }
-.im-premium-btn:hover { opacity: 0.9; }
-.im-premium-btn svg { width: 14px; height: 14px; }
-
-/* Theme Selector - 3 mode */
-.im-theme-selector {
-    display: flex; gap: 2px;
-    background: var(--im-card-bg, #1E293B);
-    border: 1px solid var(--im-border, #334155);
-    border-radius: 8px; padding: 2px;
-}
-.im-theme-btn {
-    background: transparent; border: none;
-    color: var(--im-text-secondary, #94A3B8);
-    padding: 6px; border-radius: 5px; cursor: pointer;
-    transition: all 0.2s; display: flex; align-items: center;
-    justify-content: center; width: 30px; height: 30px;
-}
-.im-theme-btn:hover {
-    background: var(--im-hover-bg, #334155);
-    color: var(--im-text-primary, #F1F5F9);
-}
-.im-theme-btn.active {
-    background: #027AB8;
-    color: #fff;
-}
-.im-theme-btn svg { width: 16px; height: 16px; }
-
-/* Paper Plane */
-.im-paper-plane {
-    position: fixed; top: 15%; right: 8%;
-    width: 120px; height: 120px;
-    opacity: 0.15; z-index: 0;
-    pointer-events: none;
-    animation: im-fly 25s ease-in-out infinite;
-}
-[data-theme="light"] .im-paper-plane { opacity: 0.2; }
-@keyframes im-fly {
-    0%, 100% { transform: translate(0, 0) rotate(0deg); }
-    20% { transform: translate(60px, -40px) rotate(12deg); }
-    40% { transform: translate(120px, 30px) rotate(-8deg); }
-    60% { transform: translate(40px, 60px) rotate(15deg); }
-    80% { transform: translate(-30px, 20px) rotate(-5deg); }
-}
-
-/* ImpactMojo Footer */
-.im-footer {
-    background: var(--im-secondary-bg, #1E293B);
-    border-top: 1px solid var(--im-border, #334155);
-    padding: 2rem 1rem; margin-top: auto;
-    font-family: 'Inter', sans-serif;
-    color: var(--im-text-secondary, #94A3B8);
-}
-.im-footer-content {
-    max-width: 1100px; margin: 0 auto;
-}
-.im-footer-made {
-    text-align: center; margin-bottom: 1.5rem;
-    font-size: 0.9rem; color: var(--im-text-muted, #64748B);
-}
-.im-footer-made a { color: var(--im-accent, #0EA5E9); }
-.im-footer-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 1.5rem; margin-bottom: 1.5rem;
-}
-.im-footer-section h4 {
-    font-family: 'Inter', sans-serif;
-    color: var(--im-text-primary, #F1F5F9);
-    font-size: 0.9rem; margin-bottom: 0.75rem;
-    font-weight: 600;
-}
-.im-footer-section ul { list-style: none; padding: 0; margin: 0; }
-.im-footer-section li { margin-bottom: 0.4rem; }
-.im-footer-section a {
-    color: var(--im-text-secondary, #94A3B8);
-    text-decoration: none; font-size: 0.85rem;
-    transition: color 0.2s;
-}
-.im-footer-section a:hover { color: var(--im-accent, #0EA5E9); }
-.im-footer-bottom {
-    text-align: center; padding-top: 1rem;
-    border-top: 1px solid var(--im-border, #334155);
-    font-size: 0.8rem; color: var(--im-text-muted, #64748B);
-}
-.im-footer-bottom p { margin: 0.25rem 0; }
-.im-footer-bottom a { color: var(--im-accent, #0EA5E9); text-decoration: none; }
-
-/* Mobile Responsive */
-@media (max-width: 768px) {
-    .im-topbar { padding: 0.4rem 0.75rem; gap: 0.5rem; }
-    .im-topbar-home { font-size: 0.85rem; }
-    .im-topbar-home svg { width: 20px; height: 20px; }
-    .im-premium-btn { padding: 0.3rem 0.6rem; font-size: 0.75rem; }
-    .im-theme-btn { width: 26px; height: 26px; padding: 4px; }
-    .im-theme-btn svg { width: 14px; height: 14px; }
-    .im-paper-plane { width: 80px; height: 80px; top: 10%; right: 5%; }
-    .im-footer-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
-}
-@media (max-width: 480px) {
-    .im-footer-grid { grid-template-columns: 1fr; }
-    .im-topbar-home span { display: none; }
-}
-
-/* ImpactMojo Global Font Overrides */
-body { font-family: 'Inter', sans-serif !important; }
-h1, h2, h3, h4, h5, h6 { font-family: 'Inter', sans-serif !important; }
-code, pre, .monospace, kbd, samp { font-family: 'JetBrains Mono', monospace !important; }
-/* Phone: the bar carries six controls and ran 100px past the screen, cutting off Premium and the theme buttons. Browse is hidden (the logo goes home), Premium becomes an icon, and the system-theme button goes (light and dark stay), so the bar stays on one row. */
-@media (max-width: 640px) {
-    .im-topbar { flex-wrap: nowrap; }
-    .im-topbar-right { flex: 1 1 0; min-width: 0; flex-wrap: nowrap; justify-content: flex-end; gap: 0.3rem; }
-    .im-browse-btn { display: none !important; }
-    .im-premium-btn { font-size: 0 !important; gap: 0 !important; padding: 0.45rem !important; min-width: 36px; min-height: 36px; justify-content: center; }
-    .im-premium-btn svg { width: 18px; height: 18px; }
-    .im-theme-btn[data-imtheme="system"] { display: none; }
-    .im-theme-btn { width: 34px; height: 34px; }
-    .im-topbar-home, .im-topbar-right .auth-logged-out, .im-topbar-right .auth-logged-in { display: inline-flex; align-items: center; min-height: 36px; }
-    .tab-btn { min-height: 40px; }
-}
-</style>
 <!-- Google Analytics -->
 <script async src="/js/ga-load.js"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('consent','default',{analytics_storage:(function(){try{var v=localStorage.getItem('im-analytics-consent');if(v==='granted'||v==='denied')return v;if(localStorage.getItem('cookieConsent')==='true')return 'granted'}catch(e){}return 'denied'})(),ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('config','G-JRCMEB9TBW');</script>
@@ -415,15 +28,42 @@ code, pre, .monospace, kbd, samp { font-family: 'JetBrains Mono', monospace !imp
 
 <meta name="robots" content="index, follow">
 
-<style>
-/* Body clears fixed im-topbar (added by site-wide audit fix) */
-body { padding-top: 56px; }
-@media (max-width: 768px) { body { padding-top: 52px; } }
-</style>
 <link rel="icon" type="image/png" href="/assets/images/favicon.png">
 <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="/css/site-chrome.css">
+<link rel="stylesheet" href="/css/game-stage.css">
+<link rel="stylesheet" href="/css/game-art.css">
+<style>
+.screen:not(.hidden),.stack{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);align-content:start}
+.intro:not(.hidden){padding-top:clamp(4px,8vh,80px)}
+@media (max-width:999px){.intro:not(.hidden){padding-top:0}}
+.screen>:is(.btn-start,.btn-restart,.btn-story,.btn-primary,.btn){justify-self:start}
+.big{font:700 3rem/1 Amaranth,Inter,sans-serif;font-variant-numeric:tabular-nums}
+.k,.label{font-size:.86rem;font-weight:600;color:var(--ink2);line-height:1.3}.v,.value{font:700 1.5rem/1.15 Amaranth,Inter,sans-serif;font-variant-numeric:tabular-nums}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+
+.hero p{margin-top:6px}.hero .subtitle{margin-top:12px;font-size:1.08rem}.hero h1+p{font-weight:600;color:var(--ink2)}
+.stat-grid{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:12px 18px;padding:14px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--hair)}.stat-card .num{font:700 1.6rem/1.1 Amaranth,Inter,sans-serif}.stat-card .label{max-width:9.5em;font-size:.84rem}
+.fine{font-size:.88rem;line-height:1.5;color:var(--ink3)}.info-box{padding:16px 20px;border-radius:14px;background:var(--t-blue)}
+.household-intro-grid{border-top:1px solid var(--hair)}.hh-intro{display:grid;grid-template-columns:24px 8em 1fr;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--hair)}.hh-name{font-weight:700}.hh-intro .emoji{display:grid;color:var(--ink3)}.hh-income{color:var(--ink2)}
+.go{position:sticky;bottom:0;padding:12px 0;background:var(--paper)}
+#game:not(.hidden){gap:14px}.game-header{display:flex;justify-content:space-between;font-weight:700}.game-header>:last-child{font-weight:600;color:var(--ink2)}
+.status-bar{display:flex;justify-content:space-between;gap:12px;padding:10px 0 12px;border-top:2px solid var(--ink);border-bottom:1px solid var(--hair)}.s-label,.c-label,.fs-label{font-size:.86rem;font-weight:600;color:var(--ink2)}.s-value{font:700 1.4rem/1.2 Amaranth,Inter,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+#scenarioArea{display:grid;gap:14px;order:-1}.game-header{order:-3}.status-bar{order:-2}
+.scenario-card,.outcome-card{padding:18px 20px;border-radius:14px;background:var(--t-blue)}.scenario-card{display:grid;grid-template-columns:32px minmax(0,1fr);gap:4px 10px;align-items:center}.scenario-icon{display:grid;color:var(--link)}.scenario-icon svg{width:30px;height:30px}.scenario-card h2,.outcome-card h2{font-size:1.5rem}.scenario-card>.desc,.choice-grid{grid-column:1/3}.desc{margin-top:4px!important}
+.choice-grid{display:grid;gap:10px;margin-top:10px}.choice-btn{display:grid;gap:3px;min-height:60px;padding:12px 16px;border:2px solid var(--strong);border-radius:10px;background:var(--paper);color:var(--ink);text-align:left;transition:border-color .15s,background-color .15s}.choice-btn:active{transform:translateY(1px)}@media (hover:hover){.choice-btn:hover{border-color:var(--fill)}}.choice-label{font-weight:700}.choice-meta{font-size:.92rem;color:var(--ink2);font-variant-numeric:tabular-nums}
+.outcome-text{margin-top:8px!important;font-size:1.08rem}.change-display{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 18px;margin-top:14px}.c-value{font:700 1.4rem/1.2 Amaranth,Inter,sans-serif;font-variant-numeric:tabular-nums}.c-positive{color:var(--i-green)}.c-negative{color:var(--i-red)}.insight-box{margin-top:16px;padding-top:14px;border-top:1px solid var(--strong);line-height:1.5}
+.dist-section h3,.chart-section h3,.journey-summary h3,.ending-insight h3,.sub{font:700 1.3rem/1.25 Amaranth,Inter,sans-serif}.dist-bar-container{position:relative;height:16px;margin:44px 0 10px!important;border-radius:8px;background:var(--track)}.dist-marker{position:absolute;top:0;z-index:2;transition:left .7s cubic-bezier(.23,1,.32,1)}.marker-pin{width:18px;height:18px;margin:-1px 0 0 -9px;border:3px solid var(--paper);border-radius:50%;background:var(--ink)}.marker-label{position:absolute;bottom:24px;left:0;translate:-50% 0;padding:2px 9px;border-radius:6px;background:var(--ink);color:var(--paper);font-weight:700;font-size:.9rem}.hh-marker{z-index:1}.hh-marker .marker-label{display:none}
+.dist-labels{display:flex;justify-content:space-between;gap:8px;font-size:.8rem;line-height:1.3;color:var(--ink2)}.dist-labels span+span{text-align:center}.dist-labels span:last-child{text-align:right}
+.hh-row{display:grid;grid-template-columns:20px minmax(0,1fr) auto 5em;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--hair);font-variant-numeric:tabular-nums}.hh-dot{width:14px;height:14px;border-radius:50%}.hh-r-name{font-weight:600}.hh-r-name .gs-i{display:none}.hh-r-pct{text-align:right;font-weight:700}.hh-r-income{text-align:right}
+.chart-container{margin-top:8px}.gs-main .chart-container canvas{max-width:none}
+.end-hero{display:grid;gap:10px}.final-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,auto));justify-content:space-between;gap:12px 18px;padding:14px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--hair)}.fs-value{font:700 1.45rem/1.15 Amaranth,Inter,sans-serif;font-variant-numeric:tabular-nums}
+.journey-step{display:grid;grid-template-columns:1.4em minmax(0,1fr) auto;gap:10px;padding:9px 0;border-bottom:1px solid var(--hair);line-height:1.45}.j-round{font-weight:700;color:var(--ink3)}.j-impact{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}.journey-summary .hh-row{grid-template-columns:24px minmax(0,1fr) auto 5.4em}
+.ending-insight{order:-1;padding:18px 20px;border-radius:14px;background:var(--t-amber)}.ending-insight p{margin-top:8px}.final-stats{order:-2}
+.structural-facts{border-top:1px solid var(--hair)}.struct-fact{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--hair)}.sf-icon{color:var(--link)}
+@media (max-width:480px){.stat-grid{grid-template-columns:1fr 1fr}.stat-card .label{max-width:none}.dist-labels{font-size:.72rem;gap:5px}.s-value{font-size:1.18rem}.s-label{font-size:.8rem}.scenario-card,.outcome-card{padding:15px 16px}.hh-row{gap:8px;grid-template-columns:16px minmax(0,1fr) auto 4.4em}.journey-summary .hh-row{grid-template-columns:20px minmax(0,1fr) auto;font-size:.94rem}.journey-summary .hh-row .hh-r-pct{grid-column:3}}
+</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -439,521 +79,32 @@ body { padding-top: 56px; }
   }
 }
 </script>
-<style>
-.back-link{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;color:inherit;text-decoration:none;margin-bottom:12px;transition:opacity .2s}
-.back-link:hover{opacity:1;text-decoration:none}
-</style>
 </head>
-<body>
-<!-- ImpactMojo Top Bar -->
-<div class="im-topbar" id="imTopbar">
-    <div class="im-topbar-left">
-        <a href="../index.html" class="im-topbar-home">
-            <img src="/assets/images/ImpactMojo%20Logo.png" alt="ImpactMojo" width="24" height="24" style="border-radius:4px;">
-            <span>ImpactMojo</span>
-        </a>
-    </div>
-    <div class="im-topbar-right">
-        <a href="/catalog.html" class="im-browse-btn" title="Browse all content"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Browse</a>
-    
-        <a href="../premium.html" class="im-premium-btn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-            Membership
-        </a>
-        <div class="im-theme-selector" aria-label="Theme selection">
-            <button class="im-theme-btn" data-imtheme="system" title="System theme" aria-label="Use system theme">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-            </button>
-            <button class="im-theme-btn" data-imtheme="light" title="Light theme" aria-label="Use light theme">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-            </button>
-            <button class="im-theme-btn" data-imtheme="dark" title="Dark theme" aria-label="Use dark theme">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-            </button>
-        </div>
-    </div>
-</div>
-
-
+<body class="gs">
+<a href="#main-content" class="skip-link">Skip to the game</a>
+<main class="gs-main" id="main-content">
+<div class="gs-view"><div class="gs-scene" data-scene="middle"></div></div>
+<div class="gs-side" tabindex="-1">
+<p class="gs-bar gs-new" data-keep><a href="/Games/">All simulations</a><b>The Real Middle</b></p>
 <!-- ══════════ STORY INTRO SCREEN ══════════ -->
-<div id="story-intro" class="screen">
-  <a href="/game-library.html" class="back-link">← Back to Games</a>
-<div class="story-container">
-  <div class="madhubani-art">
-    <svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Madhubani folk art depicting India's inequality: a divided village">
-      <defs>
-        <pattern id="crosshatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-          <line x1="0" y1="0" x2="0" y2="8" stroke="#000" stroke-width="0.7" opacity="0.4"/>
-        </pattern>
-        <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse">
-          <circle cx="3" cy="3" r="1.2" fill="#000" opacity="0.35"/>
-        </pattern>
-        <pattern id="dots-white" width="5" height="5" patternUnits="userSpaceOnUse">
-          <circle cx="2.5" cy="2.5" r="1" fill="#F9A825" opacity="0.5"/>
-        </pattern>
-      </defs>
+<div id="story-intro" class="screen intro">
+  
+  
 
-      <!-- Background -->
-      <rect width="800" height="400" fill="#FFF8E1"/>
-
-      <!-- ═══ OUTER BORDER — Fish and Flower Motifs ═══ -->
-      <!-- Top border band -->
-      <rect x="0" y="0" width="800" height="28" fill="#C62828" stroke="#000" stroke-width="2"/>
-      <rect x="0" y="372" width="800" height="28" fill="#C62828" stroke="#000" stroke-width="2"/>
-      <rect x="0" y="28" width="18" height="344" fill="#2E7D32" stroke="#000" stroke-width="1.5"/>
-      <rect x="782" y="28" width="18" height="344" fill="#2E7D32" stroke="#000" stroke-width="1.5"/>
-
-      <!-- Top border fish motifs -->
-      <g transform="translate(80,14)" stroke="#000" stroke-width="1.5">
-        <ellipse cx="0" cy="0" rx="18" ry="7" fill="#E65100"/>
-        <polygon points="18,-7 28,0 18,7" fill="#F9A825" stroke="#000" stroke-width="1"/>
-        <circle cx="-8" cy="-1" r="2" fill="#000"/>
-        <line x1="-4" y1="0" x2="14" y2="0" stroke="#000" stroke-width="0.8"/>
-        <line x1="4" y1="-5" x2="4" y2="5" stroke="#000" stroke-width="0.5"/>
-        <line x1="9" y1="-4" x2="9" y2="4" stroke="#000" stroke-width="0.5"/>
-      </g>
-      <g transform="translate(240,14)" stroke="#000" stroke-width="1.5">
-        <ellipse cx="0" cy="0" rx="18" ry="7" fill="#1565C0"/>
-        <polygon points="18,-7 28,0 18,7" fill="#F9A825" stroke="#000" stroke-width="1"/>
-        <circle cx="-8" cy="-1" r="2" fill="#000"/>
-        <line x1="-4" y1="0" x2="14" y2="0" stroke="#000" stroke-width="0.8"/>
-        <line x1="4" y1="-5" x2="4" y2="5" stroke="#000" stroke-width="0.5"/>
-        <line x1="9" y1="-4" x2="9" y2="4" stroke="#000" stroke-width="0.5"/>
-      </g>
-      <g transform="translate(560,14) scale(-1,1)" stroke="#000" stroke-width="1.5">
-        <ellipse cx="0" cy="0" rx="18" ry="7" fill="#E65100"/>
-        <polygon points="18,-7 28,0 18,7" fill="#F9A825" stroke="#000" stroke-width="1"/>
-        <circle cx="-8" cy="-1" r="2" fill="#000"/>
-        <line x1="-4" y1="0" x2="14" y2="0" stroke="#000" stroke-width="0.8"/>
-      </g>
-      <g transform="translate(720,14) scale(-1,1)" stroke="#000" stroke-width="1.5">
-        <ellipse cx="0" cy="0" rx="18" ry="7" fill="#1565C0"/>
-        <polygon points="18,-7 28,0 18,7" fill="#F9A825" stroke="#000" stroke-width="1"/>
-        <circle cx="-8" cy="-1" r="2" fill="#000"/>
-        <line x1="-4" y1="0" x2="14" y2="0" stroke="#000" stroke-width="0.8"/>
-      </g>
-
-      <!-- Top border flower/lotus motifs -->
-      <g transform="translate(160,14)">
-        <circle cx="0" cy="0" r="8" fill="#F9A825" stroke="#000" stroke-width="1.5"/>
-        <circle cx="0" cy="0" r="3" fill="#C62828"/>
-        <ellipse cx="0" cy="-9" rx="3" ry="5" fill="#E65100" stroke="#000" stroke-width="0.8"/>
-        <ellipse cx="0" cy="9" rx="3" ry="5" fill="#E65100" stroke="#000" stroke-width="0.8"/>
-        <ellipse cx="-9" cy="0" rx="5" ry="3" fill="#E65100" stroke="#000" stroke-width="0.8"/>
-        <ellipse cx="9" cy="0" rx="5" ry="3" fill="#E65100" stroke="#000" stroke-width="0.8"/>
-      </g>
-      <g transform="translate(400,14)">
-        <circle cx="0" cy="0" r="9" fill="#F9A825" stroke="#000" stroke-width="1.5"/>
-        <circle cx="0" cy="0" r="4" fill="#C62828"/>
-        <ellipse cx="0" cy="-10" rx="3.5" ry="5.5" fill="#2E7D32" stroke="#000" stroke-width="0.8"/>
-        <ellipse cx="0" cy="10" rx="3.5" ry="5.5" fill="#2E7D32" stroke="#000" stroke-width="0.8"/>
-        <ellipse cx="-10" cy="0" rx="5.5" ry="3.5" fill="#2E7D32" stroke="#000" stroke-width="0.8"/>
-        <ellipse cx="10" cy="0" rx="5.5" ry="3.5" fill="#2E7D32" stroke="#000" stroke-width="0.8"/>
-      </g>
-      <g transform="translate(640,14)">
-        <circle cx="0" cy="0" r="8" fill="#F9A825" stroke="#000" stroke-width="1.5"/>
-        <circle cx="0" cy="0" r="3" fill="#C62828"/>
-        <ellipse cx="0" cy="-9" rx="3" ry="5" fill="#E65100" stroke="#000" stroke-width="0.8"/>
-        <ellipse cx="0" cy="9" rx="3" ry="5" fill="#E65100" stroke="#000" stroke-width="0.8"/>
-        <ellipse cx="-9" cy="0" rx="5" ry="3" fill="#E65100" stroke="#000" stroke-width="0.8"/>
-        <ellipse cx="9" cy="0" rx="5" ry="3" fill="#E65100" stroke="#000" stroke-width="0.8"/>
-      </g>
-
-      <!-- Bottom border fish -->
-      <g transform="translate(120,386)" stroke="#000" stroke-width="1.5">
-        <ellipse cx="0" cy="0" rx="18" ry="7" fill="#2E7D32"/>
-        <polygon points="18,-7 28,0 18,7" fill="#F9A825" stroke="#000" stroke-width="1"/>
-        <circle cx="-8" cy="-1" r="2" fill="#000"/>
-      </g>
-      <g transform="translate(350,386)" stroke="#000" stroke-width="1.5">
-        <ellipse cx="0" cy="0" rx="18" ry="7" fill="#1565C0"/>
-        <polygon points="18,-7 28,0 18,7" fill="#F9A825" stroke="#000" stroke-width="1"/>
-        <circle cx="-8" cy="-1" r="2" fill="#000"/>
-      </g>
-      <g transform="translate(450,386) scale(-1,1)" stroke="#000" stroke-width="1.5">
-        <ellipse cx="0" cy="0" rx="18" ry="7" fill="#2E7D32"/>
-        <polygon points="18,-7 28,0 18,7" fill="#F9A825" stroke="#000" stroke-width="1"/>
-        <circle cx="-8" cy="-1" r="2" fill="#000"/>
-      </g>
-      <g transform="translate(680,386) scale(-1,1)" stroke="#000" stroke-width="1.5">
-        <ellipse cx="0" cy="0" rx="18" ry="7" fill="#1565C0"/>
-        <polygon points="18,-7 28,0 18,7" fill="#F9A825" stroke="#000" stroke-width="1"/>
-        <circle cx="-8" cy="-1" r="2" fill="#000"/>
-      </g>
-
-      <!-- Side border dot patterns -->
-      <circle cx="9" cy="60" r="3" fill="#F9A825" stroke="#000" stroke-width="0.8"/>
-      <circle cx="9" cy="90" r="3" fill="#E65100" stroke="#000" stroke-width="0.8"/>
-      <circle cx="9" cy="120" r="3" fill="#F9A825" stroke="#000" stroke-width="0.8"/>
-      <circle cx="9" cy="150" r="3" fill="#E65100" stroke="#000" stroke-width="0.8"/>
-      <circle cx="9" cy="180" r="3" fill="#F9A825" stroke="#000" stroke-width="0.8"/>
-      <circle cx="9" cy="210" r="3" fill="#E65100" stroke="#000" stroke-width="0.8"/>
-      <circle cx="9" cy="240" r="3" fill="#F9A825" stroke="#000" stroke-width="0.8"/>
-      <circle cx="9" cy="270" r="3" fill="#E65100" stroke="#000" stroke-width="0.8"/>
-      <circle cx="9" cy="300" r="3" fill="#F9A825" stroke="#000" stroke-width="0.8"/>
-      <circle cx="9" cy="330" r="3" fill="#E65100" stroke="#000" stroke-width="0.8"/>
-      <circle cx="9" cy="360" r="3" fill="#F9A825" stroke="#000" stroke-width="0.8"/>
-      <circle cx="791" cy="60" r="3" fill="#F9A825" stroke="#000" stroke-width="0.8"/>
-      <circle cx="791" cy="90" r="3" fill="#E65100" stroke="#000" stroke-width="0.8"/>
-      <circle cx="791" cy="120" r="3" fill="#F9A825" stroke="#000" stroke-width="0.8"/>
-      <circle cx="791" cy="150" r="3" fill="#E65100" stroke="#000" stroke-width="0.8"/>
-      <circle cx="791" cy="180" r="3" fill="#F9A825" stroke="#000" stroke-width="0.8"/>
-      <circle cx="791" cy="210" r="3" fill="#E65100" stroke="#000" stroke-width="0.8"/>
-      <circle cx="791" cy="240" r="3" fill="#F9A825" stroke="#000" stroke-width="0.8"/>
-      <circle cx="791" cy="270" r="3" fill="#E65100" stroke="#000" stroke-width="0.8"/>
-      <circle cx="791" cy="300" r="3" fill="#F9A825" stroke="#000" stroke-width="0.8"/>
-      <circle cx="791" cy="330" r="3" fill="#E65100" stroke="#000" stroke-width="0.8"/>
-      <circle cx="791" cy="360" r="3" fill="#F9A825" stroke="#000" stroke-width="0.8"/>
-
-      <!-- ═══ GROUND LINE ═══ -->
-      <rect x="18" y="320" width="764" height="52" fill="#8B6914" stroke="#000" stroke-width="1.5"/>
-      <rect x="18" y="320" width="764" height="52" fill="url(#crosshatch)"/>
-
-      <!-- ═══ SUN — watching over both sides ═══ -->
-      <g transform="translate(400,80)">
-        <!-- Sun rays -->
-        <line x1="0" y1="-50" x2="0" y2="-35" stroke="#F9A825" stroke-width="3"/>
-        <line x1="35" y1="-35" x2="25" y2="-25" stroke="#F9A825" stroke-width="3"/>
-        <line x1="-35" y1="-35" x2="-25" y2="-25" stroke="#F9A825" stroke-width="3"/>
-        <line x1="50" y1="0" x2="35" y2="0" stroke="#F9A825" stroke-width="3"/>
-        <line x1="-50" y1="0" x2="-35" y2="0" stroke="#F9A825" stroke-width="3"/>
-        <line x1="35" y1="35" x2="25" y2="25" stroke="#F9A825" stroke-width="2.5"/>
-        <line x1="-35" y1="35" x2="-25" y2="25" stroke="#F9A825" stroke-width="2.5"/>
-        <!-- Triangular rays between lines -->
-        <polygon points="0,-48 8,-38 -8,-38" fill="#E65100" stroke="#000" stroke-width="0.8"/>
-        <polygon points="34,-34 28,-20 20,-28" fill="#E65100" stroke="#000" stroke-width="0.8"/>
-        <polygon points="-34,-34 -28,-20 -20,-28" fill="#E65100" stroke="#000" stroke-width="0.8"/>
-        <polygon points="48,0 38,8 38,-8" fill="#E65100" stroke="#000" stroke-width="0.8"/>
-        <polygon points="-48,0 -38,8 -38,-8" fill="#E65100" stroke="#000" stroke-width="0.8"/>
-        <!-- Sun face -->
-        <circle cx="0" cy="0" r="28" fill="#F9A825" stroke="#000" stroke-width="2.5"/>
-        <circle cx="0" cy="0" r="20" fill="#E65100" stroke="#000" stroke-width="1.5"/>
-        <circle cx="0" cy="0" r="12" fill="#F9A825" stroke="#000" stroke-width="1"/>
-        <!-- Eyes -->
-        <ellipse cx="-7" cy="-4" rx="3.5" ry="4.5" fill="#000"/>
-        <circle cx="-6" cy="-5" r="1.2" fill="#fff"/>
-        <ellipse cx="7" cy="-4" rx="3.5" ry="4.5" fill="#000"/>
-        <circle cx="8" cy="-5" r="1.2" fill="#fff"/>
-        <!-- Mouth — slight concern -->
-        <path d="M-6,6 Q0,3 6,6" stroke="#000" stroke-width="1.5" fill="none"/>
-        <!-- Dot pattern fill ring -->
-        <circle cx="0" cy="0" r="24" fill="url(#dots)" opacity="0.3"/>
-      </g>
-
-      <!-- ═══ CENTRAL TREE — connecting both sides ═══ -->
-      <g transform="translate(400,200)">
-        <!-- Trunk -->
-        <rect x="-12" y="20" width="24" height="100" fill="#8B4513" stroke="#000" stroke-width="2"/>
-        <rect x="-12" y="20" width="24" height="100" fill="url(#crosshatch)"/>
-        <!-- Roots spreading both sides -->
-        <path d="M-12,120 Q-40,130 -60,125" stroke="#8B4513" stroke-width="5" fill="none"/>
-        <path d="M12,120 Q40,130 60,125" stroke="#8B4513" stroke-width="5" fill="none"/>
-        <path d="M-12,115 Q-30,125 -45,122" stroke="#000" stroke-width="1" fill="none"/>
-        <path d="M12,115 Q30,125 45,122" stroke="#000" stroke-width="1" fill="none"/>
-        <!-- Canopy — large, spreading both directions -->
-        <ellipse cx="0" cy="-10" rx="80" ry="55" fill="#2E7D32" stroke="#000" stroke-width="2.5"/>
-        <ellipse cx="-40" cy="5" rx="50" ry="40" fill="#1B5E20" stroke="#000" stroke-width="2"/>
-        <ellipse cx="40" cy="5" rx="50" ry="40" fill="#1B5E20" stroke="#000" stroke-width="2"/>
-        <ellipse cx="0" cy="-25" rx="55" ry="35" fill="#2E7D32" stroke="#000" stroke-width="1.5"/>
-        <!-- Leaf/dot patterns inside canopy -->
-        <circle cx="-30" cy="-20" r="3" fill="#F9A825" stroke="#000" stroke-width="0.6"/>
-        <circle cx="-15" cy="-30" r="3" fill="#E65100" stroke="#000" stroke-width="0.6"/>
-        <circle cx="10" cy="-15" r="3" fill="#F9A825" stroke="#000" stroke-width="0.6"/>
-        <circle cx="30" cy="-25" r="3" fill="#C62828" stroke="#000" stroke-width="0.6"/>
-        <circle cx="-20" cy="0" r="2.5" fill="#F9A825" stroke="#000" stroke-width="0.6"/>
-        <circle cx="20" cy="-5" r="2.5" fill="#E65100" stroke="#000" stroke-width="0.6"/>
-        <circle cx="0" cy="-40" r="2.5" fill="#F9A825" stroke="#000" stroke-width="0.6"/>
-        <circle cx="-45" cy="0" r="2" fill="#F9A825" stroke="#000" stroke-width="0.5"/>
-        <circle cx="45" cy="0" r="2" fill="#C62828" stroke="#000" stroke-width="0.5"/>
-        <circle cx="-10" cy="10" r="2" fill="#E65100" stroke="#000" stroke-width="0.5"/>
-        <circle cx="10" cy="12" r="2" fill="#F9A825" stroke="#000" stroke-width="0.5"/>
-        <!-- Crosshatch fill on canopy -->
-        <ellipse cx="0" cy="-10" rx="80" ry="55" fill="url(#dots)" opacity="0.2"/>
-      </g>
-
-      <!-- ═══ PROSPEROUS SIDE (left) ═══ -->
-
-      <!-- Large House with decorated facade -->
-      <g transform="translate(120,215)">
-        <!-- House body -->
-        <rect x="-55" y="0" width="110" height="105" fill="#E65100" stroke="#000" stroke-width="2.5"/>
-        <rect x="-55" y="0" width="110" height="105" fill="url(#crosshatch)"/>
-        <!-- Decorated roof — pointed -->
-        <polygon points="-65,-5 0,-55 65,-5" fill="#C62828" stroke="#000" stroke-width="2.5"/>
-        <polygon points="-50,-5 0,-42 50,-5" fill="url(#dots)"/>
-        <!-- Roof decorations — flower at peak -->
-        <circle cx="0" cy="-45" r="7" fill="#F9A825" stroke="#000" stroke-width="1.5"/>
-        <circle cx="0" cy="-45" r="3" fill="#C62828"/>
-        <!-- Door — decorated arch -->
-        <rect x="-14" y="55" width="28" height="50" fill="#8B4513" stroke="#000" stroke-width="2"/>
-        <path d="M-14,55 Q0,38 14,55" fill="#F9A825" stroke="#000" stroke-width="1.5"/>
-        <circle cx="0" cy="47" r="3" fill="#F9A825" stroke="#000" stroke-width="0.8"/>
-        <!-- Windows with decorative frames -->
-        <rect x="-45" y="20" width="22" height="20" fill="#1565C0" stroke="#000" stroke-width="1.5"/>
-        <line x1="-34" y1="20" x2="-34" y2="40" stroke="#000" stroke-width="1"/>
-        <line x1="-45" y1="30" x2="-23" y2="30" stroke="#000" stroke-width="1"/>
-        <rect x="23" y="20" width="22" height="20" fill="#1565C0" stroke="#000" stroke-width="1.5"/>
-        <line x1="34" y1="20" x2="34" y2="40" stroke="#000" stroke-width="1"/>
-        <line x1="23" y1="30" x2="45" y2="30" stroke="#000" stroke-width="1"/>
-        <!-- Wall decorations — Madhubani dots and flowers -->
-        <circle cx="-34" cy="65" r="4" fill="#F9A825" stroke="#000" stroke-width="0.8"/>
-        <circle cx="-34" cy="65" r="1.5" fill="#C62828"/>
-        <circle cx="34" cy="65" r="4" fill="#F9A825" stroke="#000" stroke-width="0.8"/>
-        <circle cx="34" cy="65" r="1.5" fill="#C62828"/>
-        <circle cx="-34" cy="85" r="3" fill="#2E7D32" stroke="#000" stroke-width="0.6"/>
-        <circle cx="34" cy="85" r="3" fill="#2E7D32" stroke="#000" stroke-width="0.6"/>
-        <!-- Upper floor ornament -->
-        <rect x="-50" y="-2" width="100" height="4" fill="#F9A825" stroke="#000" stroke-width="0.8"/>
-      </g>
-
-      <!-- Decorated Well on prosperous side -->
-      <g transform="translate(215,300)">
-        <ellipse cx="0" cy="0" rx="22" ry="10" fill="#1565C0" stroke="#000" stroke-width="2"/>
-        <rect x="-22" y="0" width="44" height="20" fill="#94A3B8" stroke="#000" stroke-width="1.5"/>
-        <ellipse cx="0" cy="20" rx="22" ry="8" fill="#78909C" stroke="#000" stroke-width="1.5"/>
-        <!-- Well wall decoration -->
-        <circle cx="-10" cy="10" r="2.5" fill="#F9A825" stroke="#000" stroke-width="0.5"/>
-        <circle cx="10" cy="10" r="2.5" fill="#F9A825" stroke="#000" stroke-width="0.5"/>
-        <circle cx="0" cy="8" r="2" fill="#E65100" stroke="#000" stroke-width="0.5"/>
-        <!-- Well posts and rope -->
-        <rect x="-24" y="-25" width="4" height="25" fill="#8B4513" stroke="#000" stroke-width="1"/>
-        <rect x="20" y="-25" width="4" height="25" fill="#8B4513" stroke="#000" stroke-width="1"/>
-        <line x1="-22" y1="-25" x2="22" y2="-25" stroke="#8B4513" stroke-width="3"/>
-        <line x1="0" y1="-25" x2="0" y2="-10" stroke="#000" stroke-width="1" stroke-dasharray="2,2"/>
-      </g>
-
-      <!-- Cattle on prosperous side -->
-      <g transform="translate(65,295)">
-        <!-- Cow body -->
-        <ellipse cx="0" cy="0" rx="25" ry="14" fill="#F5F5DC" stroke="#000" stroke-width="2"/>
-        <ellipse cx="0" cy="0" rx="25" ry="14" fill="url(#dots)"/>
-        <!-- Head -->
-        <ellipse cx="-28" cy="-8" rx="10" ry="9" fill="#F5F5DC" stroke="#000" stroke-width="1.5"/>
-        <!-- Horns -->
-        <path d="M-32,-16 Q-36,-28 -30,-22" stroke="#000" stroke-width="2" fill="none"/>
-        <path d="M-24,-16 Q-20,-28 -26,-22" stroke="#000" stroke-width="2" fill="none"/>
-        <!-- Eye -->
-        <circle cx="-31" cy="-8" r="1.5" fill="#000"/>
-        <!-- Legs -->
-        <line x1="-12" y1="14" x2="-12" y2="25" stroke="#000" stroke-width="2.5"/>
-        <line x1="12" y1="14" x2="12" y2="25" stroke="#000" stroke-width="2.5"/>
-        <line x1="-5" y1="14" x2="-5" y2="24" stroke="#000" stroke-width="2"/>
-        <line x1="5" y1="14" x2="5" y2="24" stroke="#000" stroke-width="2"/>
-        <!-- Tail -->
-        <path d="M25,0 Q35,-10 30,-18" stroke="#000" stroke-width="1.5" fill="none"/>
-        <!-- Decorative bell -->
-        <circle cx="-28" cy="2" r="3" fill="#F9A825" stroke="#000" stroke-width="0.8"/>
-      </g>
-
-      <!-- ═══ PEACOCK on prosperous side ═══ -->
-      <g transform="translate(200,245)">
-        <!-- Tail fan — detailed eye feathers -->
-        <g transform="translate(0,-15)">
-          <!-- Fan shape -->
-          <path d="M0,10 Q-55,-50 -40,-65" stroke="#1565C0" stroke-width="1.5" fill="none"/>
-          <path d="M0,10 Q-35,-55 -20,-70" stroke="#1565C0" stroke-width="1.5" fill="none"/>
-          <path d="M0,10 Q-10,-60 0,-72" stroke="#1565C0" stroke-width="1.5" fill="none"/>
-          <path d="M0,10 Q15,-55 20,-70" stroke="#1565C0" stroke-width="1.5" fill="none"/>
-          <path d="M0,10 Q40,-45 35,-62" stroke="#1565C0" stroke-width="1.5" fill="none"/>
-          <!-- Eye feather spots -->
-          <g>
-            <ellipse cx="-38" cy="-58" rx="7" ry="9" fill="#1565C0" stroke="#000" stroke-width="1.2"/>
-            <ellipse cx="-38" cy="-58" rx="4" ry="6" fill="#2E7D32"/>
-            <circle cx="-38" cy="-58" r="2.5" fill="#F9A825" stroke="#000" stroke-width="0.6"/>
-          </g>
-          <g>
-            <ellipse cx="-18" cy="-66" rx="7" ry="9" fill="#1565C0" stroke="#000" stroke-width="1.2"/>
-            <ellipse cx="-18" cy="-66" rx="4" ry="6" fill="#2E7D32"/>
-            <circle cx="-18" cy="-66" r="2.5" fill="#F9A825" stroke="#000" stroke-width="0.6"/>
-          </g>
-          <g>
-            <ellipse cx="2" cy="-69" rx="7" ry="9" fill="#1565C0" stroke="#000" stroke-width="1.2"/>
-            <ellipse cx="2" cy="-69" rx="4" ry="6" fill="#2E7D32"/>
-            <circle cx="2" cy="-69" r="2.5" fill="#F9A825" stroke="#000" stroke-width="0.6"/>
-          </g>
-          <g>
-            <ellipse cx="22" cy="-65" rx="7" ry="9" fill="#1565C0" stroke="#000" stroke-width="1.2"/>
-            <ellipse cx="22" cy="-65" rx="4" ry="6" fill="#2E7D32"/>
-            <circle cx="22" cy="-65" r="2.5" fill="#F9A825" stroke="#000" stroke-width="0.6"/>
-          </g>
-          <g>
-            <ellipse cx="37" cy="-56" rx="7" ry="9" fill="#1565C0" stroke="#000" stroke-width="1.2"/>
-            <ellipse cx="37" cy="-56" rx="4" ry="6" fill="#2E7D32"/>
-            <circle cx="37" cy="-56" r="2.5" fill="#F9A825" stroke="#000" stroke-width="0.6"/>
-          </g>
-        </g>
-        <!-- Body -->
-        <ellipse cx="0" cy="10" rx="14" ry="10" fill="#1565C0" stroke="#000" stroke-width="2"/>
-        <ellipse cx="0" cy="10" rx="14" ry="10" fill="url(#dots)"/>
-        <!-- Neck -->
-        <path d="M-5,2 Q-10,-18 -6,-30" stroke="#000" stroke-width="2" fill="none"/>
-        <path d="M-1,2 Q-6,-18 -2,-30" stroke="#000" stroke-width="2" fill="none"/>
-        <rect x="-9" y="-30" width="8" height="14" rx="4" fill="#1565C0" stroke="none"/>
-        <!-- Head -->
-        <circle cx="-5" cy="-32" r="7" fill="#1565C0" stroke="#000" stroke-width="1.5"/>
-        <!-- Crown feathers -->
-        <line x1="-5" y1="-39" x2="-5" y2="-48" stroke="#1565C0" stroke-width="1.5"/>
-        <circle cx="-5" cy="-49" r="2" fill="#F9A825" stroke="#000" stroke-width="0.6"/>
-        <line x1="-9" y1="-38" x2="-12" y2="-46" stroke="#1565C0" stroke-width="1.2"/>
-        <circle cx="-12" cy="-47" r="1.8" fill="#F9A825" stroke="#000" stroke-width="0.5"/>
-        <line x1="-1" y1="-38" x2="2" y2="-46" stroke="#1565C0" stroke-width="1.2"/>
-        <circle cx="2" cy="-47" r="1.8" fill="#F9A825" stroke="#000" stroke-width="0.5"/>
-        <!-- Eye -->
-        <circle cx="-8" cy="-33" r="1.8" fill="#000"/>
-        <circle cx="-7.5" cy="-33.5" r="0.6" fill="#fff"/>
-        <!-- Beak -->
-        <polygon points="-12,-31 -17,-29 -12,-28" fill="#F9A825" stroke="#000" stroke-width="0.8"/>
-        <!-- Legs -->
-        <line x1="-4" y1="20" x2="-6" y2="30" stroke="#000" stroke-width="1.8"/>
-        <line x1="4" y1="20" x2="6" y2="30" stroke="#000" stroke-width="1.8"/>
-        <!-- Feet -->
-        <path d="M-9,30 L-6,30 L-3,30" stroke="#000" stroke-width="1.2" fill="none"/>
-        <path d="M3,30 L6,30 L9,30" stroke="#000" stroke-width="1.2" fill="none"/>
-      </g>
-
-      <!-- Woman with decorated vessel (prosperous side) -->
-      <g transform="translate(155,285)">
-        <!-- Body/sari -->
-        <polygon points="0,-25 -12,35 12,35" fill="#C62828" stroke="#000" stroke-width="1.5"/>
-        <polygon points="0,-25 -12,35 12,35" fill="url(#dots-white)"/>
-        <!-- Head -->
-        <circle cx="0" cy="-32" r="9" fill="#D2691E" stroke="#000" stroke-width="1.5"/>
-        <!-- Hair -->
-        <path d="M-8,-36 Q0,-44 8,-36" fill="#000" stroke="#000" stroke-width="1"/>
-        <!-- Eyes -->
-        <circle cx="-3" cy="-33" r="1" fill="#000"/>
-        <circle cx="3" cy="-33" r="1" fill="#000"/>
-        <!-- Decorated water vessel on head -->
-        <ellipse cx="0" cy="-44" rx="8" ry="5" fill="#E65100" stroke="#000" stroke-width="1.5"/>
-        <rect x="-6" y="-56" width="12" height="12" rx="2" fill="#C62828" stroke="#000" stroke-width="1.5"/>
-        <circle cx="0" cy="-50" r="2" fill="#F9A825" stroke="#000" stroke-width="0.5"/>
-        <line x1="-5" y1="-48" x2="5" y2="-48" stroke="#F9A825" stroke-width="0.8"/>
-        <line x1="-5" y1="-53" x2="5" y2="-53" stroke="#F9A825" stroke-width="0.8"/>
-        <!-- Arms -->
-        <line x1="-5" y1="-15" x2="-15" y2="-5" stroke="#D2691E" stroke-width="2"/>
-        <line x1="5" y1="-15" x2="15" y2="-5" stroke="#D2691E" stroke-width="2"/>
-        <!-- Jewelry dot -->
-        <circle cx="0" cy="-29" r="1.2" fill="#F9A825"/>
-      </g>
-
-      <!-- Lotus flowers on prosperous side ground -->
-      <g transform="translate(70,318)">
-        <ellipse cx="0" cy="0" rx="10" ry="4" fill="#2E7D32" stroke="#000" stroke-width="0.8"/>
-        <ellipse cx="-6" cy="-4" rx="4" ry="8" fill="#C62828" stroke="#000" stroke-width="0.8"/>
-        <ellipse cx="0" cy="-6" rx="4" ry="10" fill="#E65100" stroke="#000" stroke-width="0.8"/>
-        <ellipse cx="6" cy="-4" rx="4" ry="8" fill="#C62828" stroke="#000" stroke-width="0.8"/>
-        <circle cx="0" cy="-6" r="2.5" fill="#F9A825" stroke="#000" stroke-width="0.5"/>
-      </g>
-
-      <!-- ═══ SPARSE SIDE (right) ═══ -->
-
-      <!-- Small Hut -->
-      <g transform="translate(640,260)">
-        <!-- Hut body — simple mud walls -->
-        <rect x="-30" y="0" width="60" height="60" fill="#A0522D" stroke="#000" stroke-width="2"/>
-        <rect x="-30" y="0" width="60" height="60" fill="url(#crosshatch)"/>
-        <!-- Simple thatched roof -->
-        <polygon points="-38,-5 0,-35 38,-5" fill="#8B6914" stroke="#000" stroke-width="2"/>
-        <line x1="-28" y1="-5" x2="0" y2="-28" stroke="#000" stroke-width="0.6"/>
-        <line x1="28" y1="-5" x2="0" y2="-28" stroke="#000" stroke-width="0.6"/>
-        <line x1="-18" y1="-5" x2="0" y2="-22" stroke="#000" stroke-width="0.4"/>
-        <line x1="18" y1="-5" x2="0" y2="-22" stroke="#000" stroke-width="0.4"/>
-        <!-- Simple door — no decoration -->
-        <rect x="-8" y="30" width="16" height="30" fill="#5D4037" stroke="#000" stroke-width="1.5"/>
-        <!-- No windows, just a small vent -->
-        <rect x="14" y="12" width="10" height="8" fill="#3E2723" stroke="#000" stroke-width="1"/>
-      </g>
-
-      <!-- Dry cracked land -->
-      <g transform="translate(580,330)" stroke="#8B6914" stroke-width="1" fill="none">
-        <path d="M0,0 L5,-8 L10,0"/>
-        <path d="M20,2 L23,-5 L28,0"/>
-        <path d="M40,0 L45,-6 L50,2"/>
-        <path d="M60,-2 L63,-8 L68,0"/>
-        <path d="M80,0 L84,-5 L90,2"/>
-        <path d="M15,8 L18,2 L22,8"/>
-        <path d="M50,10 L54,4 L58,10"/>
-        <path d="M75,8 L78,3 L82,9"/>
-      </g>
-
-      <!-- Crow on sparse side -->
-      <g transform="translate(700,220)">
-        <!-- Body -->
-        <ellipse cx="0" cy="0" rx="12" ry="8" fill="#212121" stroke="#000" stroke-width="1.5"/>
-        <!-- Head -->
-        <circle cx="-12" cy="-6" r="6" fill="#212121" stroke="#000" stroke-width="1.5"/>
-        <!-- Beak -->
-        <polygon points="-18,-7 -26,-5 -18,-3" fill="#424242" stroke="#000" stroke-width="1"/>
-        <!-- Eye -->
-        <circle cx="-14" cy="-7" r="1.5" fill="#fff"/>
-        <circle cx="-14.5" cy="-7" r="0.8" fill="#000"/>
-        <!-- Wing detail -->
-        <path d="M-5,0 Q5,-8 15,-2" stroke="#424242" stroke-width="1.5" fill="none"/>
-        <path d="M-3,2 Q7,-5 14,0" stroke="#333" stroke-width="1" fill="none"/>
-        <!-- Tail -->
-        <polygon points="12,-2 22,-5 20,3" fill="#333" stroke="#000" stroke-width="1"/>
-        <!-- Legs -->
-        <line x1="-3" y1="8" x2="-5" y2="16" stroke="#000" stroke-width="1.5"/>
-        <line x1="3" y1="8" x2="5" y2="16" stroke="#000" stroke-width="1.5"/>
-        <path d="M-8,16 L-5,16 L-2,16" stroke="#000" stroke-width="1" fill="none"/>
-        <path d="M2,16 L5,16 L8,16" stroke="#000" stroke-width="1" fill="none"/>
-      </g>
-
-      <!-- Woman with plain pot (sparse side) -->
-      <g transform="translate(580,285)">
-        <!-- Body/plain sari -->
-        <polygon points="0,-25 -10,35 10,35" fill="#795548" stroke="#000" stroke-width="1.5"/>
-        <!-- Head -->
-        <circle cx="0" cy="-32" r="8" fill="#8D6E63" stroke="#000" stroke-width="1.5"/>
-        <!-- Hair -->
-        <path d="M-7,-36 Q0,-42 7,-36" fill="#000" stroke="#000" stroke-width="1"/>
-        <!-- Eyes — tired -->
-        <line x1="-3" y1="-33" x2="-1" y2="-32" stroke="#000" stroke-width="1"/>
-        <line x1="1" y1="-32" x2="3" y2="-33" stroke="#000" stroke-width="1"/>
-        <!-- Plain clay pot on head -->
-        <ellipse cx="0" cy="-43" rx="7" ry="4" fill="#A0522D" stroke="#000" stroke-width="1.5"/>
-        <rect x="-5" y="-52" width="10" height="9" rx="1" fill="#8B4513" stroke="#000" stroke-width="1.5"/>
-        <!-- Arms carrying second pot -->
-        <line x1="5" y1="-15" x2="18" y2="-10" stroke="#8D6E63" stroke-width="2"/>
-        <ellipse cx="22" cy="-10" rx="5" ry="4" fill="#8B4513" stroke="#000" stroke-width="1"/>
-        <line x1="-5" y1="-15" x2="-12" y2="-5" stroke="#8D6E63" stroke-width="2"/>
-      </g>
-
-      <!-- Withered small tree on sparse side -->
-      <g transform="translate(730,275)">
-        <line x1="0" y1="0" x2="0" y2="45" stroke="#8B4513" stroke-width="4"/>
-        <line x1="0" y1="10" x2="-15" y2="-5" stroke="#8B4513" stroke-width="2.5"/>
-        <line x1="0" y1="15" x2="12" y2="0" stroke="#8B4513" stroke-width="2"/>
-        <line x1="0" y1="25" x2="-10" y2="15" stroke="#8B4513" stroke-width="1.5"/>
-        <!-- A few sparse leaves -->
-        <circle cx="-16" cy="-6" r="4" fill="#6D4C1F" stroke="#000" stroke-width="0.6" opacity="0.7"/>
-        <circle cx="13" cy="-1" r="3.5" fill="#6D4C1F" stroke="#000" stroke-width="0.6" opacity="0.7"/>
-      </g>
-
-      <!-- ═══ DIVIDING LINE — subtle, from tree ═══ -->
-      <line x1="400" y1="280" x2="400" y2="370" stroke="#000" stroke-width="0.8" stroke-dasharray="4,4" opacity="0.4"/>
-
-      <!-- Text labels subtly embedded -->
-      <text x="150" y="365" font-family="serif" font-size="11" fill="#000" opacity="0.6" text-anchor="middle" font-style="italic">Prosperity</text>
-      <text x="650" y="365" font-family="serif" font-size="11" fill="#000" opacity="0.6" text-anchor="middle" font-style="italic">Scarcity</text>
-    </svg>
-  </div>
-
-  <p class="story-narrative">
+  <p class="story-narrative open">
     India's middle class is a story of <strong>perception</strong>. What does <strong>'middle'</strong> actually mean in a land of a billion dreams? Stand in line with the nation and discover where you <strong>really belong</strong>.
   </p>
 
-  <button class="story-btn" onclick="goToWelcome()">Discover Your Place &rarr;</button>
-</div>
+  <button class="btn" onclick="goToWelcome()">Discover Your Place &rarr;</button>
+
 </div>
 
 <!-- ══════════ WELCOME SCREEN ══════════ -->
 <div id="welcome" class="screen hidden">
-<div class="container">
+
   <div class="hero">
-    <div style="font-size:3rem;margin-bottom:.5rem"><img src="https://cdn.jsdelivr.net/npm/sargam-icons@1.6.7/Icons/Line/si_Home.svg" width="40" height="40" alt="" class="imx-sargam-icon" aria-hidden="true"></div>
     <h1><span class="grad">The Real Middle</span></h1>
-    <p style="color:var(--saffron-light);font-weight:600;font-size:1.1rem;margin-top:.4rem">Inequality, Mobility &amp; the Precarity of India's Middle Class</p>
+    <p>Inequality, Mobility &amp; the Precarity of India's Middle Class</p>
     <p class="subtitle">You are a household earning ₹25,000/month, roughly India's median. Over 10 rounds, face life events that shape your economic destiny. One wrong turn can change everything.</p>
   </div>
 
@@ -963,33 +114,33 @@ body { padding-top: 56px; }
     <div class="stat-card"><div class="num">6×</div><div class="label">Top 10% / Bottom 50% Gap</div></div>
     <div class="stat-card"><div class="num">60M</div><div class="label">Pushed to Poverty by Health Shocks/Year</div></div>
   </div>
-  <p style="font-size:.72rem;color:var(--text3);margin-top:.5rem">Figures are stylised for gameplay, in the range of PRICE ICE 360&deg; household-income surveys, World Inequality Database estimates for India, and published health-shock impoverishment studies (early 2020s). They illustrate the shape of the distribution, not a single year&rsquo;s statistics.</p>
+  <p class="fine">Figures are stylised for gameplay, in the range of PRICE ICE 360&deg; household-income surveys, World Inequality Database estimates for India, and published health-shock impoverishment studies (early 2020s). They illustrate the shape of the distribution, not a single year&rsquo;s statistics.</p>
 
   <div class="info-box">
     <strong>How it works:</strong> Each round presents a life event common to Indian households, job changes, medical emergencies, education choices, inflation. Your decisions affect your income and savings. Five comparison households travel alongside you, showing how inequality compounds over time.
   </div>
 
-  <h3 style="color:var(--text2);margin-bottom:.4rem">Comparison Households</h3>
+  <h3>Comparison Households</h3>
   <div class="household-intro-grid">
-    <div class="hh-intro"><div class="emoji"><img src="https://cdn.jsdelivr.net/npm/sargam-icons@1.6.7/Icons/Line/si_User.svg" width="28" height="28" alt="" class="imx-sargam-icon" aria-hidden="true"></div><div class="hh-name">Lakshmi</div><div class="hh-income">₹12K/mo: Rural worker</div></div>
-    <div class="hh-intro"><div class="emoji"><img src="https://cdn.jsdelivr.net/npm/sargam-icons@1.6.7/Icons/Line/si_User.svg" width="28" height="28" alt="" class="imx-sargam-icon" aria-hidden="true"></div><div class="hh-name">Raju</div><div class="hh-income">₹18K/mo: Factory worker</div></div>
-    <div class="hh-intro"><div class="emoji"><img src="https://cdn.jsdelivr.net/npm/sargam-icons@1.6.7/Icons/Line/si_User.svg" width="28" height="28" alt="" class="imx-sargam-icon" aria-hidden="true"></div><div class="hh-name">Priya</div><div class="hh-income">₹35K/mo: Office clerk</div></div>
-    <div class="hh-intro"><div class="emoji"><img src="https://cdn.jsdelivr.net/npm/sargam-icons@1.6.7/Icons/Line/si_User.svg" width="28" height="28" alt="" class="imx-sargam-icon" aria-hidden="true"></div><div class="hh-name">Arjun</div><div class="hh-income">₹75K/mo: IT professional</div></div>
-    <div class="hh-intro"><div class="emoji"><img src="https://cdn.jsdelivr.net/npm/sargam-icons@1.6.7/Icons/Line/si_User.svg" width="28" height="28" alt="" class="imx-sargam-icon" aria-hidden="true"></div><div class="hh-name">Mehta family</div><div class="hh-income">₹1.8L/mo: Business owners</div></div>
+    <div class="hh-intro"><div class="emoji"><i data-icon="User"></i></div><div class="hh-name">Lakshmi</div><div class="hh-income">₹12K/mo: Rural worker</div></div>
+    <div class="hh-intro"><div class="emoji"><i data-icon="User"></i></div><div class="hh-name">Raju</div><div class="hh-income">₹18K/mo: Factory worker</div></div>
+    <div class="hh-intro"><div class="emoji"><i data-icon="User"></i></div><div class="hh-name">Priya</div><div class="hh-income">₹35K/mo: Office clerk</div></div>
+    <div class="hh-intro"><div class="emoji"><i data-icon="User"></i></div><div class="hh-name">Arjun</div><div class="hh-income">₹75K/mo: IT professional</div></div>
+    <div class="hh-intro"><div class="emoji"><i data-icon="User"></i></div><div class="hh-name">Mehta family</div><div class="hh-income">₹1.8L/mo: Business owners</div></div>
   </div>
 
-  <div style="text-align:center;margin-top:2rem">
-    <button class="btn btn-primary" onclick="startGame()" style="font-size:1.15rem;padding:1rem 3rem">Begin Your Journey</button>
+  <div class="go">
+    <button class="btn btn-primary" onclick="startGame()">Begin Your Journey</button>
   </div>
-</div>
+
 </div>
 
 <!-- ══════════ GAME SCREEN ══════════ -->
 <div id="game" class="screen hidden">
-<div class="container">
+
   <div class="game-header">
     <div class="round-badge" id="roundLabel">Round 1 / 10</div>
-    <div style="font-size:.85rem;color:var(--text3)" id="yearLabel">Year 1</div>
+    <div id="yearLabel">Year 1</div>
   </div>
 
   <!-- Status -->
@@ -1032,28 +183,29 @@ body { padding-top: 56px; }
       <canvas id="trajectoryChart" width="900" height="200"></canvas>
     </div>
   </div>
-</div>
+
 </div>
 
 <!-- ══════════ END SCREEN ══════════ -->
 <div id="endscreen" class="screen hidden">
-<div class="container">
+
   <div class="end-hero">
-    <div style="font-size:3rem;margin-bottom:.5rem"><img src="https://cdn.jsdelivr.net/npm/sargam-icons@1.6.7/Icons/Line/si_Bar_chart.svg" width="40" height="40" alt="" class="imx-sargam-icon" aria-hidden="true"></div>
     <h1><span class="grad">Your Journey Through</span><br><span class="grad">India's Income Ladder</span></h1>
   </div>
-  <div id="endContent"></div>
-</div>
-</div>
+  <div id="endContent" class="stack"></div>
 
+</div>
+</div>
+</main>
+
+<script src="/js/game-shell.js"></script>
+<script src="/js/game-art.js"></script>
+<script src="/js/game-art-middle.js"></script>
 <script>
 /* ═══════════════════════════════════════════
    THE REAL MIDDLE — Game Logic
    ═══════════════════════════════════════════ */
 
-function IMXIcon(name, size) {
-  return '<img src="https://cdn.jsdelivr.net/npm/sargam-icons@1.6.7/Icons/Line/si_' + name + '.svg" width="' + size + '" height="' + size + '" alt="" class="imx-sargam-icon" aria-hidden="true">';
-}
 
 var scenarios = [
   { title:"Job Offer", desc:"A better-paying job in a nearby city. Moving would cost ₹50,000: first month's rent, deposit, and travel.", icon:IMXIcon('Briefcase', 40),
@@ -1110,11 +262,11 @@ var scenarios = [
 
 /* Comparison Households */
 var households = [
-  {name:"Lakshmi", emoji:IMXIcon('User', 20), income:12000, savings:20000, color:"#F87171", history:[12000]},
-  {name:"Raju", emoji:IMXIcon('User', 20), income:18000, savings:60000, color:"#FB923C", history:[18000]},
-  {name:"Priya", emoji:IMXIcon('User', 20), income:35000, savings:250000, color:"#A78BFA", history:[35000]},
-  {name:"Arjun", emoji:IMXIcon('User', 20), income:75000, savings:800000, color:"#38BDF8", history:[75000]},
-  {name:"Mehta", emoji:IMXIcon('User', 20), income:180000, savings:5000000, color:"#34D399", history:[180000]}
+  {name:"Lakshmi", emoji:IMXIcon('User', 20), income:12000, savings:20000, color:"var(--c-red)", history:[12000]},
+  {name:"Raju", emoji:IMXIcon('User', 20), income:18000, savings:60000, color:"var(--c-amber)", history:[18000]},
+  {name:"Priya", emoji:IMXIcon('User', 20), income:35000, savings:250000, color:"var(--c-violet)", history:[35000]},
+  {name:"Arjun", emoji:IMXIcon('User', 20), income:75000, savings:800000, color:"var(--c-sky)", history:[75000]},
+  {name:"Mehta", emoji:IMXIcon('User', 20), income:180000, savings:5000000, color:"var(--c-green)", history:[180000]}
 ];
 
 /* Household AI responses to scenarios */
@@ -1151,6 +303,14 @@ var state = {
   choices: [],
   phase: "choose" // "choose" or "outcome"
 };
+
+// a household's colour, dark enough or light enough for a line in the chart
+function lineInk(c) { return IMXInk({ red: 'i-red', amber: 'i-amber', violet: 'i-violet', sky: 'i-blue', green: 'i-green' }[c.slice(8, -1)]); }
+
+// tells the drawing where each household stands; the rules never read it back
+function scene() {
+  if (window.GameArt) GameArt.set({ p: getPercentile(state.income), sav: state.savings, round: state.history.length - 1, hh: households.map(function(h) { return getPercentile(h.income); }) });
+}
 
 function getPercentile(monthlyIncome) {
   if (monthlyIncome <= 0) return 0;
@@ -1331,9 +491,9 @@ function showOutcome(sc, ch, idx, incomeChange, savingsChange, success, outcomeT
   html += '</div>';
 
   if (state.round < 9) {
-    html += '<div style="text-align:center;margin-top:1rem"><button class="btn btn-primary" onclick="nextRound()">Next Round →</button></div>';
+    html += '<div><button class="btn btn-primary" onclick="nextRound()">Next Round →</button></div>';
   } else {
-    html += '<div style="text-align:center;margin-top:1rem"><button class="btn btn-primary" onclick="showEnd()">See Your Final Results →</button></div>';
+    html += '<div><button class="btn btn-primary" onclick="showEnd()">See Your Final Results →</button></div>';
   }
 
   document.getElementById("scenarioArea").innerHTML = html;
@@ -1346,6 +506,7 @@ function nextRound() {
 }
 
 function updateStatus() {
+  scene();
   document.getElementById("incomeDisplay").textContent = formatINR(state.income) + "/mo";
   document.getElementById("savingsDisplay").textContent = formatINR(state.savings);
   var pct = getPercentile(state.income);
@@ -1379,10 +540,10 @@ function updateDistBar() {
 }
 
 function renderHouseholds() {
-  var html = '<div style="font-size:.85rem;color:var(--text3);margin-bottom:.4rem;text-transform:uppercase;letter-spacing:.05em;font-weight:600">Comparison Households</div>';
+  var html = '<div class="hh-r-name">Comparison Households</div>';
   // Player first
-  html += '<div class="hh-row"><div class="hh-dot" style="background:var(--saffron)"></div>';
-  html += '<div class="hh-r-name" style="color:var(--saffron-light);font-weight:700">You</div>';
+  html += '<div class="hh-row"><div class="hh-dot" style="background:var(--ink)"></div>';
+  html += '<div class="hh-r-name">You</div>';
   html += '<div class="hh-r-income">' + formatINR(state.income) + '/mo</div>';
   html += '<div class="hh-r-pct">Top ' + (100 - getPercentile(state.income)) + '%</div></div>';
 
@@ -1402,7 +563,7 @@ function drawChart() {
   var canvas = document.getElementById("trajectoryChart");
   var ctx = canvas.getContext("2d");
   var dpr = window.devicePixelRatio || 1;
-  var w = canvas.parentElement.clientWidth - 32;
+  var w = canvas.parentElement.clientWidth;
   var h = 200;
   canvas.width = w * dpr;
   canvas.height = h * dpr;
@@ -1423,7 +584,7 @@ function drawChart() {
   min = Math.max(0, min - 5000);
   max = max + 10000;
 
-  var padL = 60, padR = 10, padT = 15, padB = 25;
+  var padL = 52, padR = 10, padT = 15, padB = 25;
   var chartW = w - padL - padR;
   var chartH = h - padT - padB;
   var points = state.history.length;
@@ -1433,26 +594,25 @@ function drawChart() {
   function y(v) { return padT + chartH - ((v - min) / (max - min)) * chartH; }
 
   // Background
-  ctx.fillStyle = "#1E293B";
-  ctx.fillRect(0, 0, w, h);
+  
 
   // Grid lines
-  ctx.strokeStyle = "rgba(71,85,105,.4)";
-  ctx.lineWidth = 0.5;
+  ctx.strokeStyle = IMXInk('hair');
+  ctx.lineWidth = 1;
   var gridLines = 4;
   for (var g = 0; g <= gridLines; g++) {
     var gy = padT + (g / gridLines) * chartH;
     ctx.beginPath(); ctx.moveTo(padL, gy); ctx.lineTo(w - padR, gy); ctx.stroke();
     var val = max - (g / gridLines) * (max - min);
-    ctx.fillStyle = "#94A3B8";
-    ctx.font = "10px system-ui";
+    ctx.fillStyle = IMXInk('ink2');
+    ctx.font = "13px Inter, system-ui";
     ctx.textAlign = "right";
-    ctx.fillText("₹" + Math.round(val / 1000) + "K", padL - 6, gy + 4);
+    ctx.fillText("₹" + Math.round(val / 1000) + "K", padL - 8, gy + 4);
   }
 
   // X labels
   ctx.textAlign = "center";
-  ctx.fillStyle = "#94A3B8";
+  ctx.fillStyle = IMXInk('ink2');
   for (var lbl = 0; lbl < maxPts; lbl++) {
     ctx.fillText("R" + lbl, x(lbl), h - 4);
   }
@@ -1464,9 +624,9 @@ function drawChart() {
   for (var hh = 0; hh < households.length; hh++) {
     var data = households[hh].history;
     ctx.beginPath();
-    ctx.strokeStyle = colors[hh];
-    ctx.lineWidth = 1.5;
-    ctx.globalAlpha = 0.5;
+    ctx.strokeStyle = lineInk(colors[hh]);
+    ctx.lineWidth = 2;
+    ctx.globalAlpha = 1;
     for (var p = 0; p < data.length; p++) {
       if (p === 0) ctx.moveTo(x(p), y(data[p]));
       else ctx.lineTo(x(p), y(data[p]));
@@ -1477,350 +637,26 @@ function drawChart() {
 
   // Draw player line
   ctx.beginPath();
-  ctx.strokeStyle = "#F97316";
+  ctx.strokeStyle = IMXInk('ink');
   ctx.lineWidth = 3;
-  ctx.shadowColor = "rgba(249,115,22,.5)";
-  ctx.shadowBlur = 8;
   for (var p = 0; p < state.history.length; p++) {
     if (p === 0) ctx.moveTo(x(p), y(state.history[p]));
     else ctx.lineTo(x(p), y(state.history[p]));
   }
   ctx.stroke();
-  ctx.shadowBlur = 0;
 
   // Player dot at end
   var lastIdx = state.history.length - 1;
   ctx.beginPath();
   ctx.arc(x(lastIdx), y(state.history[lastIdx]), 5, 0, Math.PI * 2);
-  ctx.fillStyle = "#F97316";
+  ctx.fillStyle = IMXInk('ink');
   ctx.fill();
-  ctx.strokeStyle = "#fff";
+  ctx.strokeStyle = IMXInk('paper');
   ctx.lineWidth = 2;
   ctx.stroke();
 }
 
 /* ═══ End Screen Story Art ═══ */
-function getEndStoryArt(savings, income) {
-  // Three variants: debt/fallen, treadmill/stagnant, climbed/rose
-  var variant = 'treadmill';
-  if (savings < 0) variant = 'debt';
-  else if (income > 40000) variant = 'climbed';
-
-  var svg = '<svg viewBox="0 0 800 350" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Madhubani art showing your journey outcome">';
-  svg += '<defs>';
-  svg += '<pattern id="xh2" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="0.5" opacity="0.3"/></pattern>';
-  svg += '<pattern id="dt2" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1" fill="#000" opacity="0.25"/></pattern>';
-  svg += '</defs>';
-  svg += '<rect width="800" height="350" fill="#FFF8E1"/>';
-
-  // Border — top and bottom with lotus chain
-  svg += '<rect x="0" y="0" width="800" height="20" fill="#C62828" stroke="#000" stroke-width="1.5"/>';
-  svg += '<rect x="0" y="330" width="800" height="20" fill="#C62828" stroke="#000" stroke-width="1.5"/>';
-  // Border lotus chain — top
-  for (var bl = 0; bl < 8; bl++) {
-    var bx = 50 + bl * 100;
-    svg += '<circle cx="'+bx+'" cy="10" r="6" fill="#F9A825" stroke="#000" stroke-width="1"/>';
-    svg += '<circle cx="'+bx+'" cy="10" r="2.5" fill="#C62828"/>';
-    svg += '<ellipse cx="'+(bx-7)+'" cy="10" rx="4" ry="2.5" fill="#E65100" stroke="#000" stroke-width="0.6"/>';
-    svg += '<ellipse cx="'+(bx+7)+'" cy="10" rx="4" ry="2.5" fill="#E65100" stroke="#000" stroke-width="0.6"/>';
-  }
-  // Border lotus chain — bottom
-  for (var bl = 0; bl < 8; bl++) {
-    var bx = 50 + bl * 100;
-    svg += '<circle cx="'+bx+'" cy="340" r="6" fill="#F9A825" stroke="#000" stroke-width="1"/>';
-    svg += '<circle cx="'+bx+'" cy="340" r="2.5" fill="#2E7D32"/>';
-    svg += '<ellipse cx="'+(bx-7)+'" cy="340" rx="4" ry="2.5" fill="#E65100" stroke="#000" stroke-width="0.6"/>';
-    svg += '<ellipse cx="'+(bx+7)+'" cy="340" rx="4" ry="2.5" fill="#E65100" stroke="#000" stroke-width="0.6"/>';
-  }
-  // Side borders
-  svg += '<rect x="0" y="20" width="14" height="310" fill="#2E7D32" stroke="#000" stroke-width="1"/>';
-  svg += '<rect x="786" y="20" width="14" height="310" fill="#2E7D32" stroke="#000" stroke-width="1"/>';
-  // Side border dots
-  for (var sd = 0; sd < 8; sd++) {
-    var sy = 40 + sd * 38;
-    svg += '<circle cx="7" cy="'+sy+'" r="2.5" fill="#F9A825" stroke="#000" stroke-width="0.5"/>';
-    svg += '<circle cx="793" cy="'+sy+'" r="2.5" fill="#F9A825" stroke="#000" stroke-width="0.5"/>';
-  }
-
-  // Ground
-  svg += '<rect x="14" y="270" width="772" height="60" fill="#8B6914" stroke="#000" stroke-width="1"/>';
-  svg += '<rect x="14" y="270" width="772" height="60" fill="url(#xh2)"/>';
-
-  if (variant === 'debt') {
-    // ═══ DEBT: Broken wheel, wilted tree, figure bent under weight ═══
-
-    // Stormy sky effect
-    svg += '<rect x="14" y="20" width="772" height="250" fill="#E8D5B0" opacity="0.5"/>';
-
-    // Broken cart wheel
-    svg += '<g transform="translate(200,230)">';
-    svg += '<circle cx="0" cy="0" r="40" fill="none" stroke="#5D4037" stroke-width="4"/>';
-    svg += '<circle cx="0" cy="0" r="8" fill="#5D4037" stroke="#000" stroke-width="1.5"/>';
-    // Spokes — one broken
-    svg += '<line x1="0" y1="-8" x2="0" y2="-38" stroke="#5D4037" stroke-width="2.5"/>';
-    svg += '<line x1="8" y1="0" x2="38" y2="0" stroke="#5D4037" stroke-width="2.5"/>';
-    svg += '<line x1="0" y1="8" x2="0" y2="38" stroke="#5D4037" stroke-width="2.5"/>';
-    svg += '<line x1="-8" y1="0" x2="-25" y2="0" stroke="#5D4037" stroke-width="2.5"/>'; // broken spoke
-    svg += '<line x1="-25" y1="0" x2="-30" y2="8" stroke="#5D4037" stroke-width="2"/>'; // broken angle
-    svg += '<line x1="6" y1="-6" x2="27" y2="-27" stroke="#5D4037" stroke-width="2"/>';
-    svg += '<line x1="-6" y1="6" x2="-27" y2="27" stroke="#5D4037" stroke-width="2"/>';
-    svg += '<circle cx="0" cy="0" r="40" fill="url(#dt2)" opacity="0.3"/>';
-    svg += '</g>';
-
-    // Wilted/dead tree
-    svg += '<g transform="translate(400,120)">';
-    svg += '<rect x="-8" y="0" width="16" height="150" fill="#5D4037" stroke="#000" stroke-width="1.5"/>';
-    svg += '<rect x="-8" y="0" width="16" height="150" fill="url(#xh2)"/>';
-    svg += '<line x1="-8" y1="30" x2="-45" y2="5" stroke="#5D4037" stroke-width="4"/>';
-    svg += '<line x1="8" y1="25" x2="40" y2="0" stroke="#5D4037" stroke-width="3.5"/>';
-    svg += '<line x1="-8" y1="60" x2="-35" y2="45" stroke="#5D4037" stroke-width="3"/>';
-    svg += '<line x1="8" y1="55" x2="30" y2="40" stroke="#5D4037" stroke-width="2.5"/>';
-    // No leaves — bare branches
-    // Falling leaf
-    svg += '<path d="M50,20 Q55,25 48,32" fill="#8B6914" stroke="#000" stroke-width="0.8"/>';
-    svg += '</g>';
-
-    // Figure bent under burden
-    svg += '<g transform="translate(580,200)">';
-    // Large sack on back
-    svg += '<ellipse cx="10" cy="-20" rx="28" ry="22" fill="#795548" stroke="#000" stroke-width="2"/>';
-    svg += '<ellipse cx="10" cy="-20" rx="28" ry="22" fill="url(#xh2)"/>';
-    svg += '<text x="10" y="-16" font-family="serif" font-size="10" fill="#000" text-anchor="middle" font-weight="bold" opacity="0.6">DEBT</text>';
-    // Body — hunched
-    svg += '<path d="M0,0 Q5,-35 15,-40" stroke="#8D6E63" stroke-width="6" fill="none"/>';
-    // Head — bowed
-    svg += '<circle cx="-3" cy="5" r="10" fill="#8D6E63" stroke="#000" stroke-width="1.5"/>';
-    svg += '<path d="M-10,0 Q-3,-8 4,0" fill="#000" stroke="#000" stroke-width="0.8"/>';
-    // Legs
-    svg += '<line x1="10" y1="-35" x2="0" y2="70" stroke="#8D6E63" stroke-width="3"/>';
-    svg += '<line x1="10" y1="-35" x2="20" y2="70" stroke="#8D6E63" stroke-width="3"/>';
-    // Walking stick
-    svg += '<line x1="-12" y1="-5" x2="-25" y2="70" stroke="#5D4037" stroke-width="2.5"/>';
-    svg += '</g>';
-
-    // Scattered coins (empty)
-    svg += '<circle cx="300" cy="265" r="6" fill="none" stroke="#8B6914" stroke-width="1.5"/>';
-    svg += '<circle cx="320" cy="260" r="5" fill="none" stroke="#8B6914" stroke-width="1.2"/>';
-    svg += '<circle cx="340" cy="268" r="4" fill="none" stroke="#8B6914" stroke-width="1"/>';
-
-    // Fish motif — upside down (bad fortune)
-    svg += '<g transform="translate(680,100) rotate(180)" stroke="#000" stroke-width="1.5">';
-    svg += '<ellipse cx="0" cy="0" rx="20" ry="9" fill="#C62828"/>';
-    svg += '<polygon points="20,-9 32,0 20,9" fill="#E65100" stroke="#000" stroke-width="1"/>';
-    svg += '<circle cx="-9" cy="-1" r="2.5" fill="#000"/>';
-    svg += '<line x1="-4" y1="0" x2="16" y2="0" stroke="#000" stroke-width="0.8"/>';
-    svg += '</g>';
-
-    // Dark birds circling
-    svg += '<path d="M100,60 Q105,55 110,60 Q115,55 120,60" stroke="#333" stroke-width="1.5" fill="none"/>';
-    svg += '<path d="M130,45 Q135,40 140,45 Q145,40 150,45" stroke="#333" stroke-width="1.5" fill="none"/>';
-    svg += '<path d="M700,55 Q705,50 710,55 Q715,50 720,55" stroke="#333" stroke-width="1.2" fill="none"/>';
-
-  } else if (variant === 'climbed') {
-    // ═══ CLIMBED: Prosperous scene — lotus pond, bulbul, decorated house ═══
-
-    // Bright sky
-    svg += '<rect x="14" y="20" width="772" height="250" fill="#FFF3E0" opacity="0.3"/>';
-
-    // Sun — radiant
-    svg += '<g transform="translate(400,70)">';
-    svg += '<circle cx="0" cy="0" r="30" fill="#F9A825" stroke="#000" stroke-width="2.5"/>';
-    svg += '<circle cx="0" cy="0" r="22" fill="#E65100" stroke="#000" stroke-width="1.5"/>';
-    svg += '<circle cx="0" cy="0" r="14" fill="#F9A825" stroke="#000" stroke-width="1"/>';
-    svg += '<circle cx="0" cy="0" r="26" fill="url(#dt2)" opacity="0.25"/>';
-    // Rays
-    for (var ri = 0; ri < 12; ri++) {
-      var ra = ri * 30;
-      var rx1 = Math.cos(ra*Math.PI/180)*33;
-      var ry1 = Math.sin(ra*Math.PI/180)*33;
-      var rx2 = Math.cos(ra*Math.PI/180)*48;
-      var ry2 = Math.sin(ra*Math.PI/180)*48;
-      svg += '<line x1="'+rx1+'" y1="'+ry1+'" x2="'+rx2+'" y2="'+ry2+'" stroke="#F9A825" stroke-width="2.5"/>';
-    }
-    // Smile
-    svg += '<circle cx="-7" cy="-3" r="2.5" fill="#000"/>';
-    svg += '<circle cx="7" cy="-3" r="2.5" fill="#000"/>';
-    svg += '<path d="M-6,5 Q0,12 6,5" stroke="#000" stroke-width="1.5" fill="none"/>';
-    svg += '</g>';
-
-    // Lotus pond
-    svg += '<ellipse cx="400" cy="268" rx="180" ry="25" fill="#1565C0" stroke="#000" stroke-width="1.5" opacity="0.5"/>';
-    svg += '<ellipse cx="400" cy="268" rx="180" ry="25" fill="url(#dt2)" opacity="0.3"/>';
-    // Lotuses in pond
-    var lotusXs = [300, 370, 430, 500];
-    for (var li = 0; li < lotusXs.length; li++) {
-      var lx = lotusXs[li];
-      var ly = 258 + (li % 2 === 0 ? -3 : 3);
-      svg += '<ellipse cx="'+lx+'" cy="'+(ly+8)+'" rx="12" ry="4" fill="#2E7D32" stroke="#000" stroke-width="0.6"/>';
-      svg += '<ellipse cx="'+(lx-6)+'" cy="'+(ly)+'" rx="4.5" ry="9" fill="#C62828" stroke="#000" stroke-width="0.8"/>';
-      svg += '<ellipse cx="'+lx+'" cy="'+(ly-2)+'" rx="4.5" ry="11" fill="#E65100" stroke="#000" stroke-width="0.8"/>';
-      svg += '<ellipse cx="'+(lx+6)+'" cy="'+(ly)+'" rx="4.5" ry="9" fill="#C62828" stroke="#000" stroke-width="0.8"/>';
-      svg += '<circle cx="'+lx+'" cy="'+(ly-2)+'" r="3" fill="#F9A825" stroke="#000" stroke-width="0.5"/>';
-    }
-
-    // Red-vented bulbul — common garden bird of rural India
-    svg += '<g transform="translate(150,210)">';
-    // Body — brown/olive with white breast
-    svg += '<ellipse cx="0" cy="5" rx="12" ry="16" fill="#795548" stroke="#000" stroke-width="1.8"/>';
-    svg += '<ellipse cx="0" cy="10" rx="9" ry="10" fill="#EFEBE9" stroke="#000" stroke-width="1"/>';
-    // Red vent patch — signature feature
-    svg += '<ellipse cx="0" cy="20" rx="5" ry="4" fill="#D32F2F" stroke="#000" stroke-width="0.8"/>';
-    // Wing
-    svg += '<path d="M-10,2 Q-18,10 -14,20" stroke="#5D4037" stroke-width="2" fill="none"/>';
-    svg += '<path d="M10,2 Q18,10 14,20" stroke="#5D4037" stroke-width="2" fill="none"/>';
-    // Neck and head
-    svg += '<path d="M-4,-6 Q-3,-14 0,-18 Q3,-14 4,-6" fill="#3E2723"/>';
-    svg += '<circle cx="0" cy="-22" r="9" fill="#3E2723" stroke="#000" stroke-width="1.5"/>';
-    // Pointed crest — bulbul signature
-    svg += '<path d="M-2,-30 Q0,-42 2,-30" fill="#1A1A1A" stroke="#000" stroke-width="0.8"/>';
-    // Eye
-    svg += '<circle cx="5" cy="-23" r="2" fill="#FFF" stroke="#000" stroke-width="0.6"/>';
-    svg += '<circle cx="5.5" cy="-23" r="0.8" fill="#000"/>';
-    // Beak — small, slightly curved
-    svg += '<path d="M8,-22 L14,-23 L8,-20Z" fill="#333" stroke="#000" stroke-width="0.6"/>';
-    // Tail — long, dark with white tips
-    svg += '<path d="M-4,20 L-8,42" stroke="#3E2723" stroke-width="2"/>';
-    svg += '<path d="M4,20 L8,42" stroke="#3E2723" stroke-width="2"/>';
-    svg += '<circle cx="-8" cy="43" r="1.5" fill="#EFEBE9"/>';
-    svg += '<circle cx="8" cy="43" r="1.5" fill="#EFEBE9"/>';
-    // Feet
-    svg += '<line x1="-4" y1="20" x2="-6" y2="28" stroke="#5D4037" stroke-width="1.2"/>';
-    svg += '<line x1="4" y1="20" x2="6" y2="28" stroke="#5D4037" stroke-width="1.2"/>';
-    svg += '</g>';
-
-    // Decorated house
-    svg += '<g transform="translate(650,170)">';
-    svg += '<rect x="-45" y="0" width="90" height="100" fill="#E65100" stroke="#000" stroke-width="2"/>';
-    svg += '<rect x="-45" y="0" width="90" height="100" fill="url(#xh2)"/>';
-    svg += '<polygon points="-55,-5 0,-45 55,-5" fill="#C62828" stroke="#000" stroke-width="2"/>';
-    svg += '<circle cx="0" cy="-35" r="6" fill="#F9A825" stroke="#000" stroke-width="1"/>';
-    svg += '<circle cx="0" cy="-35" r="2.5" fill="#C62828"/>';
-    svg += '<rect x="-10" y="55" width="20" height="45" fill="#8B4513" stroke="#000" stroke-width="1.5"/>';
-    svg += '<path d="M-10,55 Q0,42 10,55" fill="#F9A825" stroke="#000" stroke-width="1"/>';
-    svg += '<rect x="-38" y="15" width="18" height="16" fill="#1565C0" stroke="#000" stroke-width="1"/>';
-    svg += '<line x1="-29" y1="15" x2="-29" y2="31" stroke="#000" stroke-width="0.8"/>';
-    svg += '<line x1="-38" y1="23" x2="-20" y2="23" stroke="#000" stroke-width="0.8"/>';
-    svg += '<rect x="20" y="15" width="18" height="16" fill="#1565C0" stroke="#000" stroke-width="1"/>';
-    // Wall flowers
-    svg += '<circle cx="-29" cy="50" r="4" fill="#F9A825" stroke="#000" stroke-width="0.6"/>';
-    svg += '<circle cx="-29" cy="50" r="1.5" fill="#C62828"/>';
-    svg += '<circle cx="29" cy="50" r="4" fill="#F9A825" stroke="#000" stroke-width="0.6"/>';
-    svg += '<circle cx="29" cy="50" r="1.5" fill="#C62828"/>';
-    svg += '</g>';
-
-    // Fish motifs — swimming right (good fortune)
-    svg += '<g transform="translate(100,130)" stroke="#000" stroke-width="1.5">';
-    svg += '<ellipse cx="0" cy="0" rx="20" ry="9" fill="#2E7D32"/>';
-    svg += '<polygon points="20,-9 32,0 20,9" fill="#F9A825" stroke="#000" stroke-width="1"/>';
-    svg += '<circle cx="-9" cy="-1" r="2.5" fill="#000"/>';
-    svg += '<line x1="-4" y1="0" x2="16" y2="0" stroke="#000" stroke-width="0.8"/>';
-    svg += '<line x1="5" y1="-6" x2="5" y2="6" stroke="#000" stroke-width="0.5"/>';
-    svg += '<line x1="10" y1="-5" x2="10" y2="5" stroke="#000" stroke-width="0.5"/>';
-    svg += '</g>';
-
-    // Birds in sky
-    svg += '<path d="M250,40 Q255,35 260,40 Q265,35 270,40" stroke="#1565C0" stroke-width="1.5" fill="none"/>';
-    svg += '<path d="M520,50 Q525,45 530,50 Q535,45 540,50" stroke="#1565C0" stroke-width="1.5" fill="none"/>';
-
-  } else {
-    // ═══ TREADMILL: Figure on a wheel, same place ═══
-
-    // Neutral sky
-    svg += '<rect x="14" y="20" width="772" height="250" fill="#F5E6C8" opacity="0.3"/>';
-
-    // Large wheel/chakra — spinning in place
-    svg += '<g transform="translate(400,180)">';
-    svg += '<circle cx="0" cy="0" r="70" fill="none" stroke="#8B6914" stroke-width="3"/>';
-    svg += '<circle cx="0" cy="0" r="60" fill="none" stroke="#A0522D" stroke-width="1.5"/>';
-    svg += '<circle cx="0" cy="0" r="15" fill="#E65100" stroke="#000" stroke-width="2"/>';
-    svg += '<circle cx="0" cy="0" r="8" fill="#F9A825" stroke="#000" stroke-width="1"/>';
-    svg += '<circle cx="0" cy="0" r="15" fill="url(#dt2)" opacity="0.3"/>';
-    // Spokes
-    for (var si = 0; si < 8; si++) {
-      var sa = si * 45;
-      var sx2 = Math.cos(sa*Math.PI/180)*68;
-      var sy2 = Math.sin(sa*Math.PI/180)*68;
-      svg += '<line x1="0" y1="0" x2="'+sx2+'" y2="'+sy2+'" stroke="#8B6914" stroke-width="2"/>';
-    }
-    // Decorative dots on rim
-    for (var di = 0; di < 12; di++) {
-      var da = di * 30;
-      var dx = Math.cos(da*Math.PI/180)*65;
-      var dy = Math.sin(da*Math.PI/180)*65;
-      svg += '<circle cx="'+dx+'" cy="'+dy+'" r="3" fill="#F9A825" stroke="#000" stroke-width="0.6"/>';
-    }
-    svg += '</g>';
-
-    // Figure walking on wheel
-    svg += '<g transform="translate(400,108)">';
-    // Body
-    svg += '<polygon points="0,-20 -10,30 10,30" fill="#C62828" stroke="#000" stroke-width="1.5"/>';
-    svg += '<polygon points="0,-20 -10,30 10,30" fill="url(#dt2)"/>';
-    // Head
-    svg += '<circle cx="0" cy="-28" r="10" fill="#D2691E" stroke="#000" stroke-width="1.5"/>';
-    svg += '<path d="M-8,-32 Q0,-40 8,-32" fill="#000" stroke="#000" stroke-width="0.8"/>';
-    svg += '<circle cx="-3" cy="-28" r="1.2" fill="#000"/>';
-    svg += '<circle cx="3" cy="-28" r="1.2" fill="#000"/>';
-    svg += '<path d="M-3,-24 Q0,-22 3,-24" stroke="#000" stroke-width="0.8" fill="none"/>';
-    // Arms reaching forward
-    svg += '<line x1="-5" y1="-10" x2="-22" y2="-15" stroke="#D2691E" stroke-width="2.5"/>';
-    svg += '<line x1="5" y1="-10" x2="22" y2="-5" stroke="#D2691E" stroke-width="2.5"/>';
-    // Legs walking
-    svg += '<line x1="-4" y1="30" x2="-12" y2="48" stroke="#D2691E" stroke-width="2.5"/>';
-    svg += '<line x1="4" y1="30" x2="14" y2="46" stroke="#D2691E" stroke-width="2.5"/>';
-    svg += '</g>';
-
-    // Milestone markers — same number on both sides
-    svg += '<g transform="translate(140,240)">';
-    svg += '<rect x="-3" y="0" width="6" height="30" fill="#795548" stroke="#000" stroke-width="1"/>';
-    svg += '<rect x="-12" y="-5" width="24" height="14" fill="#F5F5DC" stroke="#000" stroke-width="1"/>';
-    svg += '<text x="0" y="5" font-family="serif" font-size="8" fill="#000" text-anchor="middle">START</text>';
-    svg += '</g>';
-    svg += '<g transform="translate(660,240)">';
-    svg += '<rect x="-3" y="0" width="6" height="30" fill="#795548" stroke="#000" stroke-width="1"/>';
-    svg += '<rect x="-12" y="-5" width="24" height="14" fill="#F5F5DC" stroke="#000" stroke-width="1"/>';
-    svg += '<text x="0" y="5" font-family="serif" font-size="8" fill="#000" text-anchor="middle">START</text>';
-    svg += '</g>';
-
-    // Arrow going in circle
-    svg += '<path d="M140,160 Q270,80 400,100 Q530,120 660,160" stroke="#E65100" stroke-width="1.5" fill="none" stroke-dasharray="6,4"/>';
-    svg += '<path d="M660,160 Q600,200 550,200 Q500,200 480,180" stroke="#E65100" stroke-width="1.5" fill="none" stroke-dasharray="6,4"/>';
-
-    // Decorative tree — medium, not thriving not dead
-    svg += '<g transform="translate(120,165)">';
-    svg += '<rect x="-6" y="0" width="12" height="105" fill="#8B4513" stroke="#000" stroke-width="1.5"/>';
-    svg += '<rect x="-6" y="0" width="12" height="105" fill="url(#xh2)"/>';
-    svg += '<ellipse cx="0" cy="-15" rx="35" ry="30" fill="#6B8E23" stroke="#000" stroke-width="1.5"/>';
-    svg += '<ellipse cx="0" cy="-15" rx="35" ry="30" fill="url(#dt2)" opacity="0.2"/>';
-    svg += '<circle cx="-12" cy="-18" r="2" fill="#F9A825" stroke="#000" stroke-width="0.4"/>';
-    svg += '<circle cx="10" cy="-10" r="2" fill="#E65100" stroke="#000" stroke-width="0.4"/>';
-    svg += '</g>';
-
-    svg += '<g transform="translate(680,165)">';
-    svg += '<rect x="-6" y="0" width="12" height="105" fill="#8B4513" stroke="#000" stroke-width="1.5"/>';
-    svg += '<rect x="-6" y="0" width="12" height="105" fill="url(#xh2)"/>';
-    svg += '<ellipse cx="0" cy="-15" rx="35" ry="30" fill="#6B8E23" stroke="#000" stroke-width="1.5"/>';
-    svg += '<ellipse cx="0" cy="-15" rx="35" ry="30" fill="url(#dt2)" opacity="0.2"/>';
-    svg += '<circle cx="-8" cy="-20" r="2" fill="#F9A825" stroke="#000" stroke-width="0.4"/>';
-    svg += '<circle cx="12" cy="-12" r="2" fill="#E65100" stroke="#000" stroke-width="0.4"/>';
-    svg += '</g>';
-
-    // Fish motifs in corners
-    svg += '<g transform="translate(60,50)" stroke="#000" stroke-width="1.2">';
-    svg += '<ellipse cx="0" cy="0" rx="16" ry="7" fill="#1565C0"/>';
-    svg += '<polygon points="16,-7 24,0 16,7" fill="#F9A825" stroke="#000" stroke-width="0.8"/>';
-    svg += '<circle cx="-7" cy="-1" r="2" fill="#000"/>';
-    svg += '</g>';
-    svg += '<g transform="translate(740,50) scale(-1,1)" stroke="#000" stroke-width="1.2">';
-    svg += '<ellipse cx="0" cy="0" rx="16" ry="7" fill="#1565C0"/>';
-    svg += '<polygon points="16,-7 24,0 16,7" fill="#F9A825" stroke="#000" stroke-width="0.8"/>';
-    svg += '<circle cx="-7" cy="-1" r="2" fill="#000"/>';
-    svg += '</g>';
-  }
-
-  svg += '</svg>';
-  return svg;
-}
 
 /* ═══ End Screen ═══ */
 function showEnd() {
@@ -1845,7 +681,7 @@ function showEnd() {
   html += '</div>';
 
   // Final distribution bar
-  html += '<div class="dist-section" style="margin:2rem 0">';
+  html += '<div class="dist-section">';
   html += '<h3>Your Final Position in India\'s Income Distribution</h3>';
   html += '<div class="dist-bar-container" id="endDistBar"><div class="dist-gradient"></div>';
   html += '<div class="dist-marker" style="left:' + pct + '%"><div class="marker-label">You</div><div class="marker-pin"></div></div>';
@@ -1882,7 +718,7 @@ function showEnd() {
   for (var a = 0; a < allHH.length; a++) {
     var diff = allHH[a].final - allHH[a].income;
     html += '<div class="hh-row">';
-    html += '<div style="width:24px;text-align:center">' + allHH[a].emoji + '</div>';
+    html += '<div>' + allHH[a].emoji + '</div>';
     html += '<div class="hh-r-name">' + allHH[a].name + '</div>';
     html += '<div class="hh-r-income">' + formatINR(allHH[a].income) + ' → ' + formatINR(allHH[a].final) + '</div>';
     html += '<div class="hh-r-pct ' + (diff >= 0 ? 'c-positive' : 'c-negative') + '">' + formatChange(diff) + '</div>';
@@ -1905,11 +741,9 @@ function showEnd() {
 
   html += '<div class="ending-insight"><h3>' + insightTitle + '</h3><p>' + insightText + '</p></div>';
 
-  // End screen Madhubani story art based on outcome
-  html += '<div class="end-story-art">' + getEndStoryArt(state.savings, state.income) + '</div>';
 
   // Structural facts
-  html += '<h3 style="color:var(--text2);margin-bottom:.6rem">The Structural Reality</h3>';
+  html += '<h3 class="sub">The Structural Reality</h3>';
   html += '<div class="structural-facts">';
   html += '<div class="struct-fact"><div class="sf-icon">' + IMXIcon('Heart', 24) + '</div><div class="sf-text"><strong>Healthcare:</strong> households paid 43.4% of India\'s health spending out of pocket in 2022-23 (National Health Accounts). Health costs pushed about 55 million Indians into poverty in 2011-12.</div></div>';
   html += '<div class="struct-fact"><div class="sf-icon">' + IMXIcon('Book', 24) + '</div><div class="sf-text"><strong>Education:</strong> A child born in the top 20% is 6x more likely to complete college than one born in the bottom 20%.</div></div>';
@@ -1917,11 +751,11 @@ function showEnd() {
   html += '<div class="struct-fact"><div class="sf-icon">' + IMXIcon('Home', 24) + '</div><div class="sf-text"><strong>Social Mobility:</strong> Intergenerational income elasticity in India is ~0.5, meaning your parents\' income strongly predicts yours. Caste and geography compound this.</div></div>';
   html += '</div>';
 
-  html += '<div class="info-box" style="margin-top:2rem;text-align:center">';
+  html += '<div class="info-box">';
   html += '<strong>The game\'s core lesson:</strong> Individual choices matter, but structural forces (healthcare access, education quality, social safety nets, asset inequality) matter far more. Personal aspiration is not enough: building a real middle class requires public investment.';
   html += '</div>';
 
-  html += '<div style="text-align:center;margin-top:2rem"><button class="btn btn-primary" onclick="resetGame()">Play Again</button></div>';
+  html += '<div><button class="btn btn-primary" onclick="resetGame()">Play Again</button></div>';
 
   document.getElementById("endContent").innerHTML = html;
 
@@ -1934,7 +768,7 @@ function drawEndChart() {
   if (!canvas) return;
   var ctx = canvas.getContext("2d");
   var dpr = window.devicePixelRatio || 1;
-  var w = canvas.parentElement.clientWidth - 32;
+  var w = canvas.parentElement.clientWidth;
   var h = 220;
   canvas.width = w * dpr;
   canvas.height = h * dpr;
@@ -1954,31 +788,30 @@ function drawEndChart() {
   min = Math.max(0, min - 5000);
   max = max + 10000;
 
-  var padL = 60, padR = 20, padT = 15, padB = 25;
+  var padL = 52, padR = 66, padT = 15, padB = 25;
   var chartW = w - padL - padR;
   var chartH = h - padT - padB;
-  var maxPts = 11;
+  var maxPts = 11; var names = [];
 
   function x(i) { return padL + (i / (maxPts - 1)) * chartW; }
   function y(v) { return padT + chartH - ((v - min) / (max - min)) * chartH; }
 
-  ctx.fillStyle = "#1E293B";
-  ctx.fillRect(0, 0, w, h);
+  
 
-  ctx.strokeStyle = "rgba(71,85,105,.4)";
-  ctx.lineWidth = 0.5;
+  ctx.strokeStyle = IMXInk('hair');
+  ctx.lineWidth = 1;
   for (var g = 0; g <= 4; g++) {
     var gy = padT + (g / 4) * chartH;
     ctx.beginPath(); ctx.moveTo(padL, gy); ctx.lineTo(w - padR, gy); ctx.stroke();
     var val = max - (g / 4) * (max - min);
-    ctx.fillStyle = "#94A3B8";
-    ctx.font = "10px system-ui";
+    ctx.fillStyle = IMXInk('ink2');
+    ctx.font = "13px Inter, system-ui";
     ctx.textAlign = "right";
-    ctx.fillText("₹" + Math.round(val / 1000) + "K", padL - 6, gy + 4);
+    ctx.fillText("₹" + Math.round(val / 1000) + "K", padL - 8, gy + 4);
   }
 
   ctx.textAlign = "center";
-  ctx.fillStyle = "#94A3B8";
+  ctx.fillStyle = IMXInk('ink2');
   for (var lbl = 0; lbl < maxPts; lbl++) {
     ctx.fillText("R" + lbl, x(lbl), h - 4);
   }
@@ -1986,9 +819,9 @@ function drawEndChart() {
   for (var hh = 0; hh < households.length; hh++) {
     var data = households[hh].history;
     ctx.beginPath();
-    ctx.strokeStyle = households[hh].color;
+    ctx.strokeStyle = lineInk(households[hh].color);
     ctx.lineWidth = 2;
-    ctx.globalAlpha = 0.5;
+    ctx.globalAlpha = 1;
     for (var p = 0; p < data.length; p++) {
       if (p === 0) ctx.moveTo(x(p), y(data[p]));
       else ctx.lineTo(x(p), y(data[p]));
@@ -1997,48 +830,50 @@ function drawEndChart() {
     ctx.globalAlpha = 1;
 
     // Label at end
-    ctx.fillStyle = households[hh].color;
-    ctx.font = "10px system-ui";
+    ctx.fillStyle = lineInk(households[hh].color);
+    ctx.font = "13px Inter, system-ui";
     ctx.textAlign = "left";
-    ctx.fillText(households[hh].name, x(data.length - 1) + 8, y(data[data.length - 1]) + 3);
+    names.push([households[hh].name, ctx.fillStyle, y(data[data.length - 1]) + 4]);
   }
 
   // Player
   ctx.beginPath();
-  ctx.strokeStyle = "#F97316";
+  ctx.strokeStyle = IMXInk('ink');
   ctx.lineWidth = 3;
-  ctx.shadowColor = "rgba(249,115,22,.5)";
-  ctx.shadowBlur = 8;
   for (var p = 0; p < state.history.length; p++) {
     if (p === 0) ctx.moveTo(x(p), y(state.history[p]));
     else ctx.lineTo(x(p), y(state.history[p]));
   }
   ctx.stroke();
-  ctx.shadowBlur = 0;
 
   ctx.beginPath();
   ctx.arc(x(state.history.length - 1), y(state.history[state.history.length - 1]), 5, 0, Math.PI * 2);
-  ctx.fillStyle = "#F97316";
+  ctx.fillStyle = IMXInk('ink');
   ctx.fill();
-  ctx.strokeStyle = "#fff";
+  ctx.strokeStyle = IMXInk('paper');
   ctx.lineWidth = 2;
   ctx.stroke();
 
-  ctx.fillStyle = "#F97316";
-  ctx.font = "bold 11px system-ui";
+  ctx.fillStyle = IMXInk('ink');
+  ctx.font = "bold 13px Inter, system-ui";
   ctx.textAlign = "left";
-  ctx.fillText("You", x(state.history.length - 1) + 8, y(state.history[state.history.length - 1]) + 4);
+  names.push(["You", ctx.fillStyle, y(state.history[state.history.length - 1]) + 4]);
+  names.sort(function(a, b) { return b[2] - a[2]; }).forEach(function(n, i) {
+    if (i && n[2] > names[i - 1][2] - 15) n[2] = names[i - 1][2] - 15;
+    ctx.fillStyle = n[1]; ctx.font = (n[0] === "You" ? "bold " : "") + "13px Inter, system-ui"; ctx.fillText(n[0], x(maxPts - 1) + 10, n[2]);
+  });
 }
 
 function resetGame() {
   state = { round:0, income:25000, savings:150000, history:[25000], savingsHistory:[150000], choices:[], phase:"choose" };
   households = [
-    {name:"Lakshmi", emoji:IMXIcon('User', 20), income:12000, savings:20000, color:"#F87171", history:[12000]},
-    {name:"Raju", emoji:IMXIcon('User', 20), income:18000, savings:60000, color:"#FB923C", history:[18000]},
-    {name:"Priya", emoji:IMXIcon('User', 20), income:35000, savings:250000, color:"#A78BFA", history:[35000]},
-    {name:"Arjun", emoji:IMXIcon('User', 20), income:75000, savings:800000, color:"#38BDF8", history:[75000]},
-    {name:"Mehta", emoji:IMXIcon('User', 20), income:180000, savings:5000000, color:"#34D399", history:[180000]}
+    {name:"Lakshmi", emoji:IMXIcon('User', 20), income:12000, savings:20000, color:"var(--c-red)", history:[12000]},
+    {name:"Raju", emoji:IMXIcon('User', 20), income:18000, savings:60000, color:"var(--c-amber)", history:[18000]},
+    {name:"Priya", emoji:IMXIcon('User', 20), income:35000, savings:250000, color:"var(--c-violet)", history:[35000]},
+    {name:"Arjun", emoji:IMXIcon('User', 20), income:75000, savings:800000, color:"var(--c-sky)", history:[75000]},
+    {name:"Mehta", emoji:IMXIcon('User', 20), income:180000, savings:5000000, color:"var(--c-green)", history:[180000]}
   ];
+  scene();
   document.getElementById("endscreen").classList.add("hidden");
   document.getElementById("story-intro").classList.remove("hidden");
   window.scrollTo({top:0, behavior:'smooth'});
@@ -2050,61 +885,7 @@ window.addEventListener("resize", function() {
   if (!document.getElementById("endscreen").classList.contains("hidden")) drawEndChart();
 });
 </script>
-<script src="../js/game-shell.js?v=9"></script>
-<!-- ImpactMojo Theme Toggle JS -->
 <script src="/js/theme.js"></script>
-<!-- ImpactMojo Paper Plane -->
-<script src="/js/planes.js" defer></script>
-<!-- ImpactMojo Footer -->
-<footer class="im-footer" role="contentinfo">
-<div class="im-footer-content">
-<p class="im-footer-made">Made with &#10084; by <a href="https://www.pinpointventures.in" rel="noopener noreferrer" target="_blank">PinPoint Ventures</a></p>
-<div class="im-footer-grid">
-<div class="im-footer-section">
-<h4>About ImpactMojo</h4>
-<ul>
-<li><a href="../about.html">About Us</a></li>
-<li><a href="../contact.html">Contact</a></li>
-<li><a href="https://github.com/ImpactMojo/ImpactMojo" rel="noopener noreferrer" target="_blank">GitHub</a></li>
-<li><a href="../transparency.html">Transparency</a></li>
-</ul>
-</div>
-<div class="im-footer-section">
-<h4>Legal</h4>
-<ul>
-<li><a href="../privacy-policy.html">Privacy Policy</a></li>
-<li><a href="../terms-of-service.html">Terms of Service</a></li>
-<li><a href="../disclaimer.html">Disclaimer</a></li>
-<li><a href="../data-protection.html">Data Protection</a></li>
-</ul>
-</div>
-<div class="im-footer-section">
-<h4>Quick Links</h4>
-<ul>
-<li><a href="../catalog.html">All Courses</a></li>
-<li><a href="../premium.html">Membership</a></li>
-<li><a href="../coaching.html">Coaching</a></li>
-</ul>
-</div>
-<div class="im-footer-section">
-<h4>Resources</h4>
-<ul>
-<li><a href="../handouts.html">Handouts</a></li>
-<li><a href="../blog.html">Blog</a></li>
-<li><a href="../faq.html">FAQ</a></li>
-<li><a href="../sitemap.html">Sitemap</a></li>
-<li><a href="/docs/" rel="noopener noreferrer" target="_blank">Documentation</a></li>
-</ul>
-</div>
-</div>
-<div class="im-footer-bottom">
-<p>&copy; 2026 ImpactMojo. All content for educational purposes only.</p>
-<p>Released under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" rel="noopener noreferrer license" target="_blank">CC BY-NC-ND 4.0</a> | Supported by <a href="https://www.pinpointventures.in" rel="noopener noreferrer" target="_blank">PinPoint Ventures</a></p>
-</div>
-</div>
-</footer>
-
-
 <!-- Supabase Auth -->
 <script src="/js/vendor/supabase-js-2.114.0.js"></script>
 <script src="/js/state-manager.js"></script>

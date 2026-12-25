@@ -15,25 +15,25 @@ GROUPS = [
 ]
 PATHS = [
     ("I run a programme", [
-        ("intervention", "Start with designs that have already worked at scale, and what made them hold."),
-        ("mel", "Turn your own design into a theory of change with indicators you can collect."),
-        ("social-protection", "Learn which government entitlements your families should already be receiving."),
-        ("nvc-rj", "Staff, partners and communities will disagree. This is how to hold those conversations.")]),
+        ("intervention", "This course studies programmes that worked for large populations, and why they lasted."),
+        ("mel", "You write a theory of change for your own programme and choose indicators you can collect."),
+        ("social-protection", "It explains which government benefits the families you work with are already owed."),
+        ("nvc-rj", "It teaches ways to handle disagreement among staff, partners and communities.")]),
     ("I measure results", [
-        ("mel", "Get the questions and indicators right before choosing a method."),
-        ("causal", "Learn what a comparison has to satisfy before you can say the programme caused the change."),
-        ("gender-mel", "Measure who decides, as well as who attended."),
-        ("dataviz", "Put the result in a chart that a busy reader understands.")]),
+        ("mel", "This course covers the questions and indicators that come before a choice of method."),
+        ("causal", "It sets out what a comparison must satisfy before a change can be credited to a programme."),
+        ("gender-mel", "It adds measures of who makes decisions to the count of who attended."),
+        ("dataviz", "It shows how to put a result in a chart that readers can follow.")]),
     ("I work on policy or law", [
-        ("pubpol", "See how the state is built and how money moves through it."),
-        ("law", "Read the rights and judgments that bind that state."),
-        ("social-protection", "Apply both to schemes, one entitlement at a time."),
-        ("pubchoice", "Ask why sensible rules still produce bad results.")]),
+        ("pubpol", "This course explains how the Indian state is organised and how money moves through it."),
+        ("law", "It covers the constitutional rights and the judgments that bind the state."),
+        ("social-protection", "It applies policy and law to welfare schemes, one entitlement at a time."),
+        ("pubchoice", "It asks why sensible rules can still produce bad results.")]),
     ("I work on gender and rights", [
-        ("gender", "Read the arguments first, in the words of the people who made them."),
-        ("law", "Know which of those claims a court will enforce."),
-        ("nothing-about-us", "Carry the rights frame into disability, where most programmes have not."),
-        ("gender-mel", "Check whether your own work changes who holds power.")]),
+        ("gender", "This course begins with feminist theory, read in the authors' own texts."),
+        ("law", "It shows which rights a court will enforce."),
+        ("nothing-about-us", "It applies a rights approach to disability."),
+        ("gender-mel", "It helps you check whether your own work has changed who holds power.")]),
 ]
 # Two courses count an opening and a closing section that carry no number.
 UNNUMBERED = {"livelihoods": ("Framing the Field", "Synthesis & Tensions")}

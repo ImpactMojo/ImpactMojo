@@ -21,395 +21,39 @@
 <meta name="twitter:description" content="Solve 12 timed economics brain-teasers, from Delhi's cobra bounty to Grameen Bank, testing how you reason about incentives in real-world situations.">
 <meta name="twitter:image" content="https://www.impactmojo.in/assets/og/games-econ-concepts-game-af1e4187.jpg">
 <!-- share:end -->
-<!-- ImpactMojo Fonts: Amaranth (h1, h2) + Inter (body and smaller headings) + JetBrains Mono (code); set in js/game-shell.js -->
 <link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="/css/site-chrome.css">
+<link rel="stylesheet" href="/css/game-stage.css">
+<link rel="stylesheet" href="/css/game-art.css">
 <style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --bg:#0F172A;--bg2:#1E293B;--bg3:#334155;
-  --text:#F8FAFC;--text2:#94A3B8;--text3:#64748B;
-  --blue:#3B82F6;--purple:#A855F7;--amber:#F59E0B;
-  --red:#EF4444;--green:#22C55E;--teal:#14B8A6;
-  --pink:#EC4899;--orange:#F97316;--indigo:#6366F1;
-  --cyan:#06B6D4;--lime:#84CC16;--rose:#F43F5E;
-  --radius:12px;--radius-lg:16px;
-}
-body{
-  font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
-  background:var(--bg);color:var(--text);
-  min-height:100vh;overflow-x:hidden;
-  display:flex;flex-direction:column;align-items:center;
-}
-button{cursor:pointer;font-family:inherit;border:none;outline:none}
-.screen{display:none;width:100%;max-width:720px;padding:20px;animation:fadeUp .4s ease}
-.screen.active{display:flex;flex-direction:column;align-items:center}
-@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
-@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
-@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
-@keyframes slideUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
-@keyframes confettiFall{0%{transform:translateY(-10px) rotate(0deg);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
-@keyframes glow{0%,100%{box-shadow:0 0 8px rgba(34,197,94,.3)}50%{box-shadow:0 0 24px rgba(34,197,94,.6)}}
-@keyframes barShrink{from{width:100%}to{width:0%}}
+.tabs .screen.active,.stack{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);align-content:start}
+.tabs .intro.active{padding-top:clamp(4px,8vh,80px)}
+@media (max-width:999px){.tabs .intro.active{padding-top:0}}
+.screen>:is(.btn-start,.btn-restart,.btn-story,.btn-primary,.btn){justify-self:start}
+.big{font:700 3rem/1 Amaranth,Inter,sans-serif;font-variant-numeric:tabular-nums}
+.k,.label{font-size:.86rem;font-weight:600;color:var(--ink2);line-height:1.3}.v,.value{font:700 1.5rem/1.15 Amaranth,Inter,sans-serif;font-variant-numeric:tabular-nums}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
 
-/* ===== STORY INTRO ===== */
-#story-intro{text-align:center;padding-top:30px}
-#story-intro .story-art{width:100%;max-width:800px;margin:0 auto 24px}
-#story-intro .story-art svg{width:100%;height:auto;min-height:300px}
-#story-intro .narrative{font-size:1.1rem;line-height:1.75;color:var(--text2);max-width:600px;margin:0 auto 32px;padding:0 12px}
-#story-intro .narrative em{color:var(--im-ink-warn, #92400E);font-style:normal;font-weight:600}
-.btn-challenge{
-  padding:16px 48px;border-radius:var(--radius);font-size:1.15rem;font-weight:700;
-  background:linear-gradient(135deg,#C62828,#E65100,#F9A825);color:#fff;
-  transition:transform .15s,box-shadow .15s;
-  box-shadow:0 4px 20px rgba(198,40,40,.4);
-  border:2px solid #C62828;
-}
-.btn-challenge:hover{transform:translateY(-2px);box-shadow:0 6px 28px rgba(198,40,40,.55)}
-
-/* ===== END SCREEN STORY ART ===== */
-.end-story-art{width:100%;max-width:700px;margin:0 auto 20px}
-.end-story-art svg{width:100%;height:auto;min-height:250px}
-
-/* ===== WELCOME ===== */
-#welcome{text-align:center;padding-top:60px}
-.logo-icon{font-size:64px;margin-bottom:16px}
-#welcome h1{font-size:2.4rem;font-weight:800;margin-bottom:8px;background:linear-gradient(135deg,var(--blue),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-#welcome .subtitle{font-size:1.1rem;color:var(--text2);margin-bottom:32px}
-.cat-preview{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:40px}
-.cat-chip{padding:6px 14px;border-radius:20px;font-size:.78rem;font-weight:600;color:#fff;opacity:.9;text-shadow:0 1px 2px rgba(0,0,0,0.3)}
-.stats-row{display:flex;gap:24px;justify-content:center;margin-bottom:36px;color:var(--text2);font-size:.9rem}
-.stats-row span{display:flex;align-items:center;gap:6px}
-.btn-primary{
-  padding:16px 48px;border-radius:var(--radius);font-size:1.15rem;font-weight:700;
-  background:linear-gradient(135deg,var(--blue),var(--purple));color:#fff;
-  transition:transform .15s,box-shadow .15s;
-  box-shadow:0 4px 20px rgba(99,102,241,.4);
-}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 28px rgba(99,102,241,.55)}
-
-/* ===== HUD ===== */
-.hud{
-  width:100%;display:flex;justify-content:space-between;align-items:center;
-  padding:12px 16px;background:var(--bg2);border-radius:var(--radius);margin-bottom:16px;
-  flex-wrap:wrap;gap:8px;
-}
-.hud-item{display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--text2)}
-.hud-item .val{color:var(--text);font-weight:700;font-size:1rem}
-.progress-wrap{width:100%;height:6px;background:var(--bg3);border-radius:3px;margin-bottom:12px;overflow:hidden}
-.progress-bar{height:100%;background:linear-gradient(90deg,var(--blue),var(--purple));border-radius:3px;transition:width .4s ease}
-
-/* ===== TIMER ===== */
-.timer-wrap{width:100%;height:5px;background:var(--bg3);border-radius:3px;margin-bottom:20px;overflow:hidden}
-.timer-bar{height:100%;background:var(--green);border-radius:3px;transition:background .3s}
-.timer-bar.warn{background:var(--amber)}
-.timer-bar.danger{background:var(--red)}
-
-/* ===== PUZZLE ===== */
-.cat-badge{
-  display:inline-block;padding:6px 16px;border-radius:20px;font-size:.8rem;
-  font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:16px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,0.3);
-}
-.question-text{font-size:1.35rem;font-weight:600;line-height:1.5;text-align:center;margin-bottom:28px;max-width:640px}
-.options{display:flex;flex-direction:column;gap:12px;width:100%;max-width:560px}
-.option-card{
-  display:flex;align-items:center;gap:14px;padding:16px 20px;
-  background:var(--bg2);border:2px solid var(--bg3);border-radius:var(--radius);
-  cursor:pointer;transition:all .2s;font-size:1rem;text-align:left;color:var(--text);
-}
-.option-card:hover:not(.disabled){border-color:var(--blue);background:rgba(59,130,246,.15);transform:translateX(4px)}
-.option-card .letter{
-  width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;
-  font-weight:700;font-size:.9rem;background:var(--bg3);color:var(--text);flex-shrink:0;
-  transition:all .2s;
-}
-.option-card:hover:not(.disabled) .letter{background: #196CF4;color:#fff}
-.option-card.correct{border-color:var(--im-ink-good, #047857);background:rgba(34,197,94,.2);animation:glow .6s ease}
-.option-card.correct .letter{background: #17843F;color:#fff}
-.option-card.wrong{border-color:var(--im-ink-bad, #991B1B);background:rgba(239,68,68,.2);animation:shake .4s ease}
-.option-card.wrong .letter{background: #E71414;color:#fff}
-.option-card.disabled{cursor:default;opacity:.6}
-.option-card.disabled.correct{opacity:1}
-.option-card.reveal-correct{border-color:var(--im-ink-good, #047857);background:rgba(34,197,94,.18);opacity:1}
-.option-card.reveal-correct .letter{background: #17843F;color:#fff}
-
-/* ===== EXPLANATION ===== */
-.explanation-card{
-  width:100%;max-width:600px;margin-top:24px;padding:24px;
-  background:linear-gradient(135deg,var(--bg2),rgba(30,41,59,.95));
-  border:1px solid var(--bg3);border-radius:var(--radius-lg);
-  animation:slideUp .45s ease;
-  border-left:4px solid var(--blue);
-}
-.explanation-card h3{font-size:1rem;color:var(--blue);margin-bottom:10px;font-weight:700}
-.explanation-card p{font-size:.95rem;line-height:1.65;color:var(--text2)}
-.btn-next{
-  margin-top:24px;padding:14px 40px;border-radius:var(--radius);
-  font-size:1rem;font-weight:700;background:var(--bg2);color:var(--text);
-  border:2px solid var(--bg3);transition:all .2s;
-}
-.btn-next:hover{border-color:var(--blue);background:rgba(59,130,246,.1)}
-
-/* ===== RESULT FEEDBACK ===== */
-.result-flash{
-  position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;z-index:100;
-  display:flex;align-items:center;justify-content:center;
-}
-.result-flash .icon{font-size:80px;animation:pulse .5s ease}
-
-/* ===== CONFETTI ===== */
-.confetti-piece{
-  position:fixed;top:-10px;width:10px;height:10px;z-index:99;
-  border-radius:2px;animation:confettiFall linear forwards;pointer-events:none;
-}
-
-/* ===== END SCREEN ===== */
-#end{text-align:center;padding-top:40px}
-#end h1{font-size:2rem;font-weight:800;margin-bottom:8px}
-#end .final-score{font-size:3.5rem;font-weight:900;background:linear-gradient(135deg,var(--amber),var(--orange));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin:12px 0}
-.end-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:400px;margin:24px auto}
-.end-stat{background:var(--bg2);padding:16px;border-radius:var(--radius);text-align:center}
-.end-stat .label{font-size:.8rem;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
-.end-stat .value{font-size:1.4rem;font-weight:700}
-.cat-results{width:100%;max-width:480px;margin:24px auto;text-align:left}
-.cat-results h3{font-size:.9rem;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px;text-align:center}
-.cat-result-row{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-radius:8px;margin-bottom:6px;background:var(--bg2)}
-.cat-result-row .name{font-size:.9rem;font-weight:600}
-.cat-result-row .result{font-size:.85rem;font-weight:700}
-.cat-result-row .result.pass{color:var(--im-ink-good, #047857)}
-.cat-result-row .result.fail{color:var(--im-ink-bad, #991B1B)}
-.end-buttons{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap;justify-content:center}
-.btn-share{
-  padding:14px 32px;border-radius:var(--radius);font-size:1rem;font-weight:700;
-  background:var(--bg2);color:var(--text);border:2px solid var(--bg3);transition:all .2s;
-}
-.btn-share:hover{border-color:var(--im-ink-good, #047857);background:rgba(34,197,94,.1)}
-
-/* ===== STREAK INDICATOR ===== */
-.streak-badge{
-  display:inline-flex;align-items:center;gap:4px;padding:3px 10px;
-  border-radius:12px;font-size:.75rem;font-weight:700;
-  background:linear-gradient(135deg,var(--amber),var(--orange));color:#fff;
-  animation:pulse .6s ease;
-}
-
-/* ===== RESPONSIVE ===== */
-@media(max-width:600px){
-  .screen{padding:14px}
-  #welcome h1{font-size:1.8rem}
-  .question-text{font-size:1.1rem}
-  .option-card{padding:13px 15px;font-size:.92rem}
-  .option-card .letter{width:30px;height:30px;font-size:.8rem}
-  .hud{padding:10px 12px}
-  .end-stats{grid-template-columns:1fr 1fr}
-  #end .final-score{font-size:2.6rem}
-}
-
-/* This page declares one palette and no dark block: in dark mode the site
-   chrome paints the body #0F172A while these tokens stay. The inks above are
-   right on the light surface and about 3:1 on the dark one, so the dark theme
-   takes the brighter pair. */
-@media (prefers-color-scheme: dark){:root{--im-accent:#38BDF8;--im-secondary-accent:#A5B4FC;--im-success:#6EE7B7;--indigo:#A5B4FC;--red:#FCA5A5;}}
-[data-theme="dark"],body.dark-mode,html.dark{--im-accent:#38BDF8;--im-secondary-accent:#A5B4FC;--im-success:#6EE7B7;--indigo:#A5B4FC;--red:#FCA5A5;}
-
-/* Ink, not fill: the saturated token stays for backgrounds. */
-:root{--im-ink-bad:#991B1B;--im-ink-good:#047857;--im-ink-warn:#92400E;}
-@media (prefers-color-scheme: dark){:root{--im-ink-bad:#FCA5A5;--im-ink-good:#6EE7B7;--im-ink-warn:#FCD34D;}}
-[data-theme="dark"],body.dark-mode,html.dark{--im-ink-bad:#FCA5A5;--im-ink-good:#6EE7B7;--im-ink-warn:#FCD34D;}
-</style>
-<style>
-/* ===== ImpactMojo Design System ===== */
-:root {
-    --im-primary-bg: #0F172A;
-    --im-secondary-bg: #1E293B;
-    --im-accent: #0369A1;
-    --im-accent-hover: #0284C7;
-    --im-secondary-accent: #4F46E5;
-    --im-success: #047857;
-    --im-text-primary: #F1F5F9;
-    --im-text-secondary: #CBD5E1;
-    --im-text-muted: #94A3B8;
-    --im-card-bg: #1E293B;
-    --im-hover-bg: #334155;
-    --im-border: #334155;
-    --im-nav-bg: rgba(15, 23, 42, 0.95);
-    --im-gradient: linear-gradient(135deg, #0EA5E9 0%, #6366F1 100%);
-}
-[data-theme="light"] {
-    --im-primary-bg: #F8FAFC;
-    --im-secondary-bg: #FFFFFF;
-    --im-accent: #0284C7;
-    --im-accent-hover: #0369A1;
-    --im-text-primary: #0F172A;
-    --im-text-secondary: #475569;
-    --im-text-muted: #94A3B8;
-    --im-card-bg: #FFFFFF;
-    --im-hover-bg: #F1F5F9;
-    --im-border: #E2E8F0;
-    --im-nav-bg: rgba(248, 250, 252, 0.95);
-}
-
-/* ImpactMojo Top Bar */
-.im-topbar {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 9999;
-    background: var(--im-nav-bg, rgba(15, 23, 42, 0.95));
-    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-    border-bottom: 1px solid var(--im-border, #334155);
-    padding: 0.5rem 1rem;
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 0.75rem; flex-wrap: wrap;
-    font-family: 'Inter', sans-serif;
-}
-.im-topbar a { text-decoration: none; }
-.im-topbar-left {
-    display: flex; align-items: center; gap: 0.75rem;
-}
-.im-topbar-home {
-    display: flex; align-items: center; gap: 0.5rem;
-    color: var(--im-text-primary, #F1F5F9);
-    font-weight: 700; font-size: 1rem;
-    background: var(--im-gradient);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    background-clip: text;
-}
-.im-topbar-home svg { width: 24px; height: 24px; flex-shrink: 0; }
-.im-topbar-right {
-    display: flex; align-items: center; gap: 0.5rem;
-}
-.im-premium-btn {
-    background: var(--im-gradient);
-    color: #fff !important;
-    padding: 0.35rem 0.85rem;
-    border-radius: 6px;
-    font-size: 0.8rem;
-    font-weight: 600;
-    display: flex; align-items: center; gap: 0.35rem;
-    transition: opacity 0.2s;
-    -webkit-text-fill-color: #fff;
-}
-.im-browse-btn { display: inline-flex; align-items: center; gap: 0.4rem; font-family: 'Inter', sans-serif; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; color: var(--im-text, #1C1917); background: var(--im-surface, #FFFFFF); border: 1.5px solid var(--im-border, #E2E8F0); padding: 0.5rem 1rem; border-radius: 0.5rem; text-decoration: none; transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease; }
-.im-browse-btn:hover { background: #027AB8; color: #FFFFFF; border-color: var(--im-accent, #0EA5E9); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(14, 165, 233, 0.25); }
-.im-browse-btn svg { width: 14px; height: 14px; }
-@media (prefers-color-scheme: dark) { .im-browse-btn { color: rgba(255,255,255,0.9); background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.18); } .im-browse-btn:hover { background: #027AB8; border-color: var(--im-accent, #0EA5E9); color: #FFFFFF; } }
-.im-premium-btn:hover { opacity: 0.9; }
-.im-premium-btn svg { width: 14px; height: 14px; }
-
-/* Theme Selector - 3 mode */
-.im-theme-selector {
-    display: flex; gap: 2px;
-    background: var(--im-card-bg, #1E293B);
-    border: 1px solid var(--im-border, #334155);
-    border-radius: 8px; padding: 2px;
-}
-.im-theme-btn {
-    background: transparent; border: none;
-    color: var(--im-text-secondary, #94A3B8);
-    padding: 6px; border-radius: 5px; cursor: pointer;
-    transition: all 0.2s; display: flex; align-items: center;
-    justify-content: center; width: 30px; height: 30px;
-}
-.im-theme-btn:hover {
-    background: var(--im-hover-bg, #334155);
-    color: var(--im-text-primary, #F1F5F9);
-}
-.im-theme-btn.active {
-    background: #027AB8;
-    color: #fff;
-}
-.im-theme-btn svg { width: 16px; height: 16px; }
-
-/* Paper Plane */
-.im-paper-plane {
-    position: fixed; top: 15%; right: 8%;
-    width: 120px; height: 120px;
-    opacity: 0.15; z-index: 0;
-    pointer-events: none;
-    animation: im-fly 25s ease-in-out infinite;
-}
-[data-theme="light"] .im-paper-plane { opacity: 0.2; }
-@keyframes im-fly {
-    0%, 100% { transform: translate(0, 0) rotate(0deg); }
-    20% { transform: translate(60px, -40px) rotate(12deg); }
-    40% { transform: translate(120px, 30px) rotate(-8deg); }
-    60% { transform: translate(40px, 60px) rotate(15deg); }
-    80% { transform: translate(-30px, 20px) rotate(-5deg); }
-}
-
-/* ImpactMojo Footer */
-.im-footer {
-    background: var(--im-secondary-bg, #1E293B);
-    border-top: 1px solid var(--im-border, #334155);
-    padding: 2rem 1rem; margin-top: auto;
-    font-family: 'Inter', sans-serif;
-    color: var(--im-text-secondary, #94A3B8);
-}
-.im-footer-content {
-    max-width: 1100px; margin: 0 auto;
-}
-.im-footer-made {
-    text-align: center; margin-bottom: 1.5rem;
-    font-size: 0.9rem; color: var(--im-text-muted, #64748B);
-}
-.im-footer-made a { color: var(--im-accent, #0EA5E9); }
-.im-footer-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 1.5rem; margin-bottom: 1.5rem;
-}
-.im-footer-section h4 {
-    font-family: 'Inter', sans-serif;
-    color: var(--im-text-primary, #F1F5F9);
-    font-size: 0.9rem; margin-bottom: 0.75rem;
-    font-weight: 600;
-}
-.im-footer-section ul { list-style: none; padding: 0; margin: 0; }
-.im-footer-section li { margin-bottom: 0.4rem; }
-.im-footer-section a {
-    color: var(--im-text-secondary, #94A3B8);
-    text-decoration: none; font-size: 0.85rem;
-    transition: color 0.2s;
-}
-.im-footer-section a:hover { color: var(--im-accent, #0EA5E9); }
-.im-footer-bottom {
-    text-align: center; padding-top: 1rem;
-    border-top: 1px solid var(--im-border, #334155);
-    font-size: 0.8rem; color: var(--im-text-muted, #64748B);
-}
-.im-footer-bottom p { margin: 0.25rem 0; }
-.im-footer-bottom a { color: var(--im-accent, #0EA5E9); text-decoration: none; }
-
-/* Mobile Responsive */
-@media (max-width: 768px) {
-    .im-topbar { padding: 0.4rem 0.75rem; gap: 0.5rem; }
-    .im-topbar-home { font-size: 0.85rem; }
-    .im-topbar-home svg { width: 20px; height: 20px; }
-    .im-premium-btn { padding: 0.3rem 0.6rem; font-size: 0.75rem; }
-    .im-theme-btn { width: 26px; height: 26px; padding: 4px; }
-    .im-theme-btn svg { width: 14px; height: 14px; }
-    .im-paper-plane { width: 80px; height: 80px; top: 10%; right: 5%; }
-    .im-footer-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
-}
-@media (max-width: 480px) {
-    .im-footer-grid { grid-template-columns: 1fr; }
-    .im-topbar-home span { display: none; }
-}
-
-/* ImpactMojo Global Font Overrides */
-body { font-family: 'Inter', sans-serif !important; }
-h1, h2, h3, h4, h5, h6 { font-family: 'Inter', sans-serif !important; }
-code, pre, .monospace, kbd, samp { font-family: 'JetBrains Mono', monospace !important; }
-/* Phone: the bar carries six controls and ran 100px past the screen, cutting off Premium and the theme buttons. Browse is hidden (the logo goes home), Premium becomes an icon, and the system-theme button goes (light and dark stay), so the bar stays on one row. */
-@media (max-width: 640px) {
-    .im-topbar { flex-wrap: nowrap; }
-    .im-topbar-right { flex: 1 1 0; min-width: 0; flex-wrap: nowrap; justify-content: flex-end; gap: 0.3rem; }
-    .im-browse-btn { display: none !important; }
-    .im-premium-btn { font-size: 0 !important; gap: 0 !important; padding: 0.45rem !important; min-width: 36px; min-height: 36px; justify-content: center; }
-    .im-premium-btn svg { width: 18px; height: 18px; }
-    .im-theme-btn[data-imtheme="system"] { display: none; }
-    .im-theme-btn { width: 34px; height: 34px; }
-    .im-topbar-home, .im-topbar-right .auth-logged-out, .im-topbar-right .auth-logged-in { display: inline-flex; align-items: center; min-height: 36px; }
-    .tab-btn { min-height: 40px; }
-}
+.narrative{margin:0!important}.narrative em{font-style:normal;font-weight:700;color:var(--link)}
+.subtitle{margin-top:-10px!important;font-size:1.1rem;color:var(--ink2)}
+.cat-preview{display:flex;flex-wrap:wrap;gap:8px}.cat-chip,.cat-badge{display:inline-block;padding:7px 13px;border-radius:8px;color:#fff;font-weight:600;font-size:.94rem;line-height:1.3}
+.stats-row{display:flex;flex-wrap:wrap;gap:8px 24px;padding:12px 0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);font-weight:600}.stats-row span{display:inline-flex;align-items:center;gap:7px}
+.hud{align-items:center}.hud-item{display:flex;align-items:center;gap:6px;font-weight:600;color:var(--ink2)}.hud-item .val{font:700 1.4rem/1 Amaranth,Inter,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}.streak-badge{padding:3px 10px;border-radius:8px;background:var(--t-amber);color:var(--i-amber);font-size:.92rem}
+.progress-wrap,.timer-wrap{height:6px;border-radius:3px;background:var(--track);overflow:hidden}.timer-wrap{height:14px;border-radius:7px;margin-top:-8px}.progress-bar,.timer-bar{height:100%;background:var(--s-green);transition:width .3s ease-out}.timer-bar{background:var(--fill);transition:none}.timer-bar.warn{background:var(--s-amber)}.timer-bar.danger{background:var(--s-red)}
+.tabs #game.active{gap:14px}.cat-badge{justify-self:start}.question-text{font:700 1.55rem/1.25 Amaranth,Inter,sans-serif;text-wrap:pretty}
+.options{display:grid;gap:9px}.gs-side .option-card{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:center;min-height:56px;padding:10px 16px 10px 12px;border:0;border-radius:12px;background:var(--t-blue);color:var(--ink);text-align:left;line-height:1.4;transition:background-color .15s ease-out,transform .1s ease-out}
+.letter{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--fill);color:var(--onfill);font-weight:700}
+@media (hover:hover){.gs-side .option-card:not(.disabled):hover{background:color-mix(in srgb,var(--t-blue) 82%,var(--fill))}}.gs-side .option-card:not(.disabled):active{transform:scale(.99)}
+.gs-side .option-card.disabled{cursor:default;background:var(--t-slate);color:var(--ink2)}.option-card.disabled .letter{background:var(--track);color:var(--ink)}
+.gs-side .option-card:is(.correct,.reveal-correct){background:var(--t-green);color:var(--ink);font-weight:600}.option-card:is(.correct,.reveal-correct) .letter{background:var(--c-green);color:#fff}
+.gs-side .option-card.wrong{background:var(--t-red);color:var(--ink)}.option-card.wrong .letter{background:var(--c-red);color:#fff}
+.explanation-card h3{font:700 1.3rem/1.2 Amaranth,Inter,sans-serif}.explanation-card p{margin-top:6px;font-size:1.02rem}
+#btnNext{justify-self:start}
+.final-score{font:700 4rem/1 Amaranth,Inter,sans-serif;color:var(--link);font-variant-numeric:tabular-nums}.final-score+p{margin-top:-14px!important;color:var(--ink2)}
+.end-stats{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:12px 20px;padding:14px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--hair)}
+.cat-result-row{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px solid var(--hair);font-weight:600}.cat-result-row .name{color:var(--ink)!important}.result{font-variant-numeric:tabular-nums}.result.pass{color:var(--i-green)}.result.fail{color:var(--i-red)}
+.end-buttons{display:flex;flex-wrap:wrap;gap:12px}
+@media (max-width:480px){.end-stats{grid-template-columns:1fr 1fr}.question-text{font-size:1.38rem}}
 </style>
 <!-- Google Analytics -->
 <script async src="/js/ga-load.js"></script>
@@ -418,11 +62,6 @@ code, pre, .monospace, kbd, samp { font-family: 'JetBrains Mono', monospace !imp
 
 <meta name="robots" content="index, follow">
 
-<style>
-/* Body clears fixed im-topbar (added by site-wide audit fix) */
-body { padding-top: 56px; }
-@media (max-width: 768px) { body { padding-top: 52px; } }
-</style>
 <link rel="icon" type="image/png" href="/assets/images/favicon.png">
 <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
 <script type="application/ld+json">
@@ -440,529 +79,34 @@ body { padding-top: 56px; }
   }
 }
 </script>
-<style>
-.back-link{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;color:inherit;text-decoration:none;margin-bottom:12px;transition:opacity .2s}
-.back-link:hover{opacity:1;text-decoration:none}
-</style>
 </head>
-<body>
-<!-- ImpactMojo Top Bar -->
-<div class="im-topbar" id="imTopbar">
-    <div class="im-topbar-left">
-        <a href="../index.html" class="im-topbar-home">
-            <img src="/assets/images/ImpactMojo%20Logo.png" alt="ImpactMojo" width="24" height="24" style="border-radius:4px;">
-            <span>ImpactMojo</span>
-        </a>
-    </div>
-    <div class="im-topbar-right">
-        <a href="/catalog.html" class="im-browse-btn" title="Browse all content"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Browse</a>
-    
-        <a href="../premium.html" class="im-premium-btn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-            Membership
-        </a>
-        <div class="im-theme-selector" aria-label="Theme selection">
-            <button class="im-theme-btn" data-imtheme="system" title="System theme" aria-label="Use system theme">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-            </button>
-            <button class="im-theme-btn" data-imtheme="light" title="Light theme" aria-label="Use light theme">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-            </button>
-            <button class="im-theme-btn" data-imtheme="dark" title="Dark theme" aria-label="Use dark theme">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-            </button>
-        </div>
-    </div>
-</div>
-
-
+<body class="gs tabs">
+<a href="#main-content" class="skip-link">Skip to the game</a>
+<main class="gs-main" id="main-content">
+<div class="gs-view"><div class="gs-scene" data-scene="econ"></div></div>
+<div class="gs-side" tabindex="-1">
+<p class="gs-bar gs-new" data-keep><a href="/Games/">All simulations</a><b>Econ Concepts Puzzle</b></p>
 <!-- STORY INTRO SCREEN -->
-<div id="story-intro" class="screen active">
-  <a href="/game-library.html" class="back-link">← Back to Games</a>
-  <div class="story-art">
-    <svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Madhubani Tree of Knowledge illustration">
-      <!-- ====== MADHUBANI BORDER — alternating fish and flower motifs ====== -->
-      <!-- Outer border lines -->
-      <rect x="2" y="2" width="796" height="396" fill="none" stroke="#1A1A1A" stroke-width="3"/>
-      <rect x="8" y="8" width="784" height="384" fill="none" stroke="#1A1A1A" stroke-width="1.5"/>
-      <!-- Top border fish motifs -->
-      <g id="border-fish" fill="none" stroke="#1565C0" stroke-width="1.5">
-        <path d="M50,5 Q60,0 70,5 Q60,10 50,5Z" fill="#1565C0" opacity="0.6"/><circle cx="67" cy="5" r="1" fill="#1A1A1A"/>
-        <path d="M170,5 Q180,0 190,5 Q180,10 170,5Z" fill="#1565C0" opacity="0.6"/><circle cx="187" cy="5" r="1" fill="#1A1A1A"/>
-        <path d="M290,5 Q300,0 310,5 Q300,10 290,5Z" fill="#1565C0" opacity="0.6"/><circle cx="307" cy="5" r="1" fill="#1A1A1A"/>
-        <path d="M410,5 Q420,0 430,5 Q420,10 410,5Z" fill="#1565C0" opacity="0.6"/><circle cx="427" cy="5" r="1" fill="#1A1A1A"/>
-        <path d="M530,5 Q540,0 550,5 Q540,10 530,5Z" fill="#1565C0" opacity="0.6"/><circle cx="547" cy="5" r="1" fill="#1A1A1A"/>
-        <path d="M650,5 Q660,0 670,5 Q660,10 650,5Z" fill="#1565C0" opacity="0.6"/><circle cx="667" cy="5" r="1" fill="#1A1A1A"/>
-      </g>
-      <!-- Top border flower motifs between fish -->
-      <g fill="#C62828" stroke="#1A1A1A" stroke-width="0.8">
-        <g transform="translate(110,5)"><circle cx="0" cy="0" r="4" fill="#F9A825"/><circle cx="5" cy="0" r="2.5"/><circle cx="-5" cy="0" r="2.5"/><circle cx="0" cy="5" r="2.5"/><circle cx="0" cy="-5" r="2.5"/></g>
-        <g transform="translate(230,5)"><circle cx="0" cy="0" r="4" fill="#F9A825"/><circle cx="5" cy="0" r="2.5"/><circle cx="-5" cy="0" r="2.5"/><circle cx="0" cy="5" r="2.5"/><circle cx="0" cy="-5" r="2.5"/></g>
-        <g transform="translate(350,5)"><circle cx="0" cy="0" r="4" fill="#F9A825"/><circle cx="5" cy="0" r="2.5"/><circle cx="-5" cy="0" r="2.5"/><circle cx="0" cy="5" r="2.5"/><circle cx="0" cy="-5" r="2.5"/></g>
-        <g transform="translate(470,5)"><circle cx="0" cy="0" r="4" fill="#F9A825"/><circle cx="5" cy="0" r="2.5"/><circle cx="-5" cy="0" r="2.5"/><circle cx="0" cy="5" r="2.5"/><circle cx="0" cy="-5" r="2.5"/></g>
-        <g transform="translate(590,5)"><circle cx="0" cy="0" r="4" fill="#F9A825"/><circle cx="5" cy="0" r="2.5"/><circle cx="-5" cy="0" r="2.5"/><circle cx="0" cy="5" r="2.5"/><circle cx="0" cy="-5" r="2.5"/></g>
-        <g transform="translate(710,5)"><circle cx="0" cy="0" r="4" fill="#F9A825"/><circle cx="5" cy="0" r="2.5"/><circle cx="-5" cy="0" r="2.5"/><circle cx="0" cy="5" r="2.5"/><circle cx="0" cy="-5" r="2.5"/></g>
-      </g>
-      <!-- Bottom border fish -->
-      <g fill="none" stroke="#1565C0" stroke-width="1.5">
-        <path d="M50,395 Q60,390 70,395 Q60,400 50,395Z" fill="#1565C0" opacity="0.6"/><circle cx="67" cy="395" r="1" fill="#1A1A1A"/>
-        <path d="M170,395 Q180,390 190,395 Q180,400 170,395Z" fill="#1565C0" opacity="0.6"/><circle cx="187" cy="395" r="1" fill="#1A1A1A"/>
-        <path d="M290,395 Q300,390 310,395 Q300,400 290,395Z" fill="#1565C0" opacity="0.6"/><circle cx="307" cy="395" r="1" fill="#1A1A1A"/>
-        <path d="M410,395 Q420,390 430,395 Q420,400 410,395Z" fill="#1565C0" opacity="0.6"/><circle cx="427" cy="395" r="1" fill="#1A1A1A"/>
-        <path d="M530,395 Q540,390 550,395 Q540,400 530,395Z" fill="#1565C0" opacity="0.6"/><circle cx="547" cy="395" r="1" fill="#1A1A1A"/>
-        <path d="M650,395 Q660,390 670,395 Q660,400 650,395Z" fill="#1565C0" opacity="0.6"/><circle cx="667" cy="395" r="1" fill="#1A1A1A"/>
-      </g>
-      <!-- Side border dots -->
-      <g fill="#C62828">
-        <circle cx="5" cy="50" r="2"/><circle cx="5" cy="100" r="2"/><circle cx="5" cy="150" r="2"/><circle cx="5" cy="200" r="2"/><circle cx="5" cy="250" r="2"/><circle cx="5" cy="300" r="2"/><circle cx="5" cy="350" r="2"/>
-        <circle cx="795" cy="50" r="2"/><circle cx="795" cy="100" r="2"/><circle cx="795" cy="150" r="2"/><circle cx="795" cy="200" r="2"/><circle cx="795" cy="250" r="2"/><circle cx="795" cy="300" r="2"/><circle cx="795" cy="350" r="2"/>
-      </g>
-
-      <!-- ====== BACKGROUND FILL ====== -->
-      <rect x="12" y="12" width="776" height="376" fill="#FFF8E1" rx="2"/>
-
-      <!-- ====== SUN WITH FACE above the tree ====== -->
-      <g transform="translate(400,55)">
-        <!-- Sun rays - triangular -->
-        <g fill="#F9A825" stroke="#1A1A1A" stroke-width="1.2">
-          <polygon points="0,-38 -6,-50 6,-50"/>
-          <polygon points="0,38 -6,50 6,50"/>
-          <polygon points="-38,0 -50,-6 -50,6"/>
-          <polygon points="38,0 50,-6 50,6"/>
-          <polygon points="-27,-27 -38,-30 -30,-38"/>
-          <polygon points="27,-27 38,-30 30,-38"/>
-          <polygon points="-27,27 -38,30 -30,38"/>
-          <polygon points="27,27 38,30 30,38"/>
-          <!-- Extra rays -->
-          <polygon points="-18,-34 -26,-44 -14,-44"/>
-          <polygon points="18,-34 26,-44 14,-44"/>
-          <polygon points="-34,-18 -44,-26 -44,-14"/>
-          <polygon points="34,-18 44,-26 44,-14"/>
-        </g>
-        <!-- Sun disc -->
-        <circle cx="0" cy="0" r="30" fill="#F9A825" stroke="#1A1A1A" stroke-width="2"/>
-        <!-- Crosshatch fill inside sun -->
-        <line x1="-20" y1="-15" x2="20" y2="-15" stroke="#E65100" stroke-width="0.5" opacity="0.4"/>
-        <line x1="-22" y1="-8" x2="22" y2="-8" stroke="#E65100" stroke-width="0.5" opacity="0.4"/>
-        <line x1="-24" y1="0" x2="24" y2="0" stroke="#E65100" stroke-width="0.5" opacity="0.3"/>
-        <line x1="-22" y1="8" x2="22" y2="8" stroke="#E65100" stroke-width="0.5" opacity="0.4"/>
-        <line x1="-20" y1="15" x2="20" y2="15" stroke="#E65100" stroke-width="0.5" opacity="0.4"/>
-        <line x1="-15" y1="-20" x2="-15" y2="20" stroke="#E65100" stroke-width="0.5" opacity="0.3"/>
-        <line x1="0" y1="-25" x2="0" y2="25" stroke="#E65100" stroke-width="0.5" opacity="0.3"/>
-        <line x1="15" y1="-20" x2="15" y2="20" stroke="#E65100" stroke-width="0.5" opacity="0.3"/>
-        <!-- Sun face -->
-        <ellipse cx="-9" cy="-5" rx="4" ry="5" fill="#1A1A1A"/>
-        <circle cx="-8" cy="-6" r="1.5" fill="#FFF8E1"/>
-        <ellipse cx="9" cy="-5" rx="4" ry="5" fill="#1A1A1A"/>
-        <circle cx="10" cy="-6" r="1.5" fill="#FFF8E1"/>
-        <path d="M-10,8 Q0,18 10,8" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round"/>
-        <!-- Nose dot -->
-        <circle cx="0" cy="3" r="1.5" fill="#1A1A1A"/>
-      </g>
-
-      <!-- ====== TREE OF KNOWLEDGE ====== -->
-      <!-- Tree trunk with crosshatch -->
-      <g>
-        <rect x="385" y="150" width="30" height="160" fill="#8D6E63" stroke="#1A1A1A" stroke-width="2" rx="3"/>
-        <!-- Trunk crosshatch decoration -->
-        <line x1="388" y1="160" x2="412" y2="180" stroke="#5D4037" stroke-width="0.8"/>
-        <line x1="412" y1="160" x2="388" y2="180" stroke="#5D4037" stroke-width="0.8"/>
-        <line x1="388" y1="185" x2="412" y2="205" stroke="#5D4037" stroke-width="0.8"/>
-        <line x1="412" y1="185" x2="388" y2="205" stroke="#5D4037" stroke-width="0.8"/>
-        <line x1="388" y1="210" x2="412" y2="230" stroke="#5D4037" stroke-width="0.8"/>
-        <line x1="412" y1="210" x2="388" y2="230" stroke="#5D4037" stroke-width="0.8"/>
-        <line x1="388" y1="235" x2="412" y2="255" stroke="#5D4037" stroke-width="0.8"/>
-        <line x1="412" y1="235" x2="388" y2="255" stroke="#5D4037" stroke-width="0.8"/>
-        <line x1="388" y1="260" x2="412" y2="280" stroke="#5D4037" stroke-width="0.8"/>
-        <line x1="412" y1="260" x2="388" y2="280" stroke="#5D4037" stroke-width="0.8"/>
-        <line x1="388" y1="285" x2="412" y2="305" stroke="#5D4037" stroke-width="0.8"/>
-        <line x1="412" y1="285" x2="388" y2="305" stroke="#5D4037" stroke-width="0.8"/>
-        <!-- Dot pattern on trunk -->
-        <circle cx="395" cy="170" r="1" fill="#5D4037"/><circle cx="405" cy="175" r="1" fill="#5D4037"/>
-        <circle cx="395" cy="195" r="1" fill="#5D4037"/><circle cx="405" cy="200" r="1" fill="#5D4037"/>
-        <circle cx="395" cy="220" r="1" fill="#5D4037"/><circle cx="405" cy="225" r="1" fill="#5D4037"/>
-        <circle cx="395" cy="245" r="1" fill="#5D4037"/><circle cx="405" cy="250" r="1" fill="#5D4037"/>
-        <circle cx="395" cy="270" r="1" fill="#5D4037"/><circle cx="405" cy="275" r="1" fill="#5D4037"/>
-        <circle cx="395" cy="295" r="1" fill="#5D4037"/><circle cx="405" cy="300" r="1" fill="#5D4037"/>
-      </g>
-
-      <!-- ====== 12 BRANCHES with concept symbols ====== -->
-      <!-- Branch 1: Supply & Demand - Scales (left upper) -->
-      <g stroke="#1A1A1A" stroke-width="1.8">
-        <path d="M395,170 Q340,130 290,100" fill="none" stroke="#2E7D32" stroke-width="3"/>
-        <g transform="translate(285,95)">
-          <circle r="14" fill="#2E7D32" stroke="#1A1A1A" stroke-width="1.5"/>
-          <!-- Scales icon -->
-          <line x1="0" y1="-8" x2="0" y2="6" stroke="#FFF8E1" stroke-width="1.5"/>
-          <line x1="-8" y1="-4" x2="8" y2="-4" stroke="#FFF8E1" stroke-width="1.5"/>
-          <path d="M-8,-4 L-10,2 -6,2Z" fill="#FFF8E1" stroke="none"/>
-          <path d="M8,-4 L6,2 10,2Z" fill="#FFF8E1" stroke="none"/>
-          <!-- Crosshatch inside circle -->
-          <line x1="-6" y1="4" x2="6" y2="4" stroke="#1B5E20" stroke-width="0.4"/>
-          <line x1="-4" y1="7" x2="4" y2="7" stroke="#1B5E20" stroke-width="0.4"/>
-        </g>
-      </g>
-      <!-- Branch 2: Game Theory - Handshake (left) -->
-      <g>
-        <path d="M390,185 Q330,170 270,155" fill="none" stroke="#2E7D32" stroke-width="3"/>
-        <g transform="translate(265,150)">
-          <circle r="14" fill="#7B1FA2" stroke="#1A1A1A" stroke-width="1.5"/>
-          <path d="M-6,-2 Q-2,-6 2,-2 Q6,-6 8,-2 L4,4 0,2 -4,4Z" fill="#FFF8E1" stroke="#FFF8E1" stroke-width="0.8"/>
-          <line x1="-5" y1="6" x2="5" y2="6" stroke="#4A148C" stroke-width="0.4"/>
-          <line x1="-3" y1="8" x2="3" y2="8" stroke="#4A148C" stroke-width="0.4"/>
-        </g>
-      </g>
-      <!-- Branch 3: Behavioral Econ - Brain (left mid) -->
-      <g>
-        <path d="M388,200 Q320,210 260,210" fill="none" stroke="#2E7D32" stroke-width="3"/>
-        <g transform="translate(255,210)">
-          <circle r="14" fill="#F9A825" stroke="#1A1A1A" stroke-width="1.5"/>
-          <path d="M-4,-6 Q-8,-3 -6,2 Q-8,6 -3,7 Q0,9 3,7 Q8,6 6,2 Q8,-3 4,-6 Q0,-8 -4,-6Z" fill="#FFF8E1" stroke="#FFF8E1" stroke-width="0.8"/>
-          <path d="M0,-5 Q-2,0 0,3" fill="none" stroke="#F57F17" stroke-width="0.8"/>
-          <line x1="-3" y1="-1" x2="3" y2="-1" stroke="#F57F17" stroke-width="0.6"/>
-        </g>
-      </g>
-      <!-- Branch 4: Market Failure - Factory (left lower) -->
-      <g>
-        <path d="M390,220 Q340,250 290,260" fill="none" stroke="#2E7D32" stroke-width="3"/>
-        <g transform="translate(285,260)">
-          <circle r="14" fill="#00897B" stroke="#1A1A1A" stroke-width="1.5"/>
-          <rect x="-6" y="-4" width="12" height="10" fill="#FFF8E1" stroke="#FFF8E1" stroke-width="0.5" rx="1"/>
-          <rect x="-3" y="-8" width="3" height="5" fill="#FFF8E1" stroke="#FFF8E1" stroke-width="0.5"/>
-          <line x1="-4" y1="0" x2="-4" y2="6" stroke="#00695C" stroke-width="0.5"/>
-          <line x1="0" y1="0" x2="0" y2="6" stroke="#00695C" stroke-width="0.5"/>
-          <line x1="4" y1="0" x2="4" y2="6" stroke="#00695C" stroke-width="0.5"/>
-        </g>
-      </g>
-      <!-- Branch 5: Dev Econ - Sprouting plant (lower left) -->
-      <g>
-        <path d="M393,240 Q360,280 320,300" fill="none" stroke="#2E7D32" stroke-width="3"/>
-        <g transform="translate(315,300)">
-          <circle r="14" fill="#2E7D32" stroke="#1A1A1A" stroke-width="1.5"/>
-          <line x1="0" y1="6" x2="0" y2="-2" stroke="#FFF8E1" stroke-width="1.5"/>
-          <path d="M0,-2 Q-6,-8 -2,-10" fill="none" stroke="#FFF8E1" stroke-width="1.2"/>
-          <path d="M0,-2 Q6,-7 3,-9" fill="none" stroke="#FFF8E1" stroke-width="1.2"/>
-          <ellipse cx="-4" cy="-8" rx="3" ry="2" fill="#FFF8E1" opacity="0.7"/>
-          <ellipse cx="5" cy="-7" rx="3" ry="2" fill="#FFF8E1" opacity="0.7"/>
-        </g>
-      </g>
-      <!-- Branch 6: Incentives - Snake/Cobra (far left lower) -->
-      <g>
-        <path d="M395,250 Q370,290 350,320" fill="none" stroke="#2E7D32" stroke-width="3"/>
-        <g transform="translate(345,320)">
-          <circle r="14" fill="#E65100" stroke="#1A1A1A" stroke-width="1.5"/>
-          <path d="M-3,6 Q-5,0 -3,-4 Q0,-8 3,-4 Q5,0 3,6" fill="none" stroke="#FFF8E1" stroke-width="1.5"/>
-          <circle cx="-2" cy="-4" r="1" fill="#FFF8E1"/>
-          <circle cx="2" cy="-4" r="1" fill="#FFF8E1"/>
-          <path d="M-1,-6 L0,-8 L1,-6" fill="#FFF8E1" stroke="none"/>
-        </g>
-      </g>
-      <!-- Branch 7: Comp. Advantage - Arrows crossing (right upper) -->
-      <g>
-        <path d="M405,170 Q460,130 510,100" fill="none" stroke="#2E7D32" stroke-width="3"/>
-        <g transform="translate(515,95)">
-          <circle r="14" fill="#283593" stroke="#1A1A1A" stroke-width="1.5"/>
-          <line x1="-7" y1="4" x2="7" y2="-4" stroke="#FFF8E1" stroke-width="1.5" marker-end="none"/>
-          <polygon points="7,-4 3,-6 5,-1" fill="#FFF8E1"/>
-          <line x1="7" y1="4" x2="-7" y2="-4" stroke="#FFF8E1" stroke-width="1.5"/>
-          <polygon points="-7,-4 -3,-6 -5,-1" fill="#FFF8E1"/>
-          <line x1="-5" y1="7" x2="5" y2="7" stroke="#1A237E" stroke-width="0.4"/>
-        </g>
-      </g>
-      <!-- Branch 8: Behavioral 2 - Piggy bank (right) -->
-      <g>
-        <path d="M410,185 Q470,170 530,155" fill="none" stroke="#2E7D32" stroke-width="3"/>
-        <g transform="translate(535,150)">
-          <circle r="14" fill="#F9A825" stroke="#1A1A1A" stroke-width="1.5"/>
-          <ellipse cx="0" cy="1" rx="8" ry="6" fill="#FFF8E1" stroke="#FFF8E1" stroke-width="0.5"/>
-          <rect x="-2" y="-4" width="4" height="2" fill="#FFF8E1" rx="1"/>
-          <circle cx="-4" cy="-1" r="1" fill="#F57F17"/>
-          <line x1="-5" y1="6" x2="-3" y2="8" stroke="#FFF8E1" stroke-width="1"/>
-          <line x1="5" y1="6" x2="3" y2="8" stroke="#FFF8E1" stroke-width="1"/>
-        </g>
-      </g>
-      <!-- Branch 9: Market Structure - Network nodes (right mid) -->
-      <g>
-        <path d="M412,200 Q480,210 540,210" fill="none" stroke="#2E7D32" stroke-width="3"/>
-        <g transform="translate(545,210)">
-          <circle r="14" fill="#0097A7" stroke="#1A1A1A" stroke-width="1.5"/>
-          <circle cx="0" cy="0" r="3" fill="#FFF8E1"/>
-          <circle cx="-7" cy="-5" r="2" fill="#FFF8E1"/>
-          <circle cx="7" cy="-5" r="2" fill="#FFF8E1"/>
-          <circle cx="-7" cy="5" r="2" fill="#FFF8E1"/>
-          <circle cx="7" cy="5" r="2" fill="#FFF8E1"/>
-          <line x1="0" y1="0" x2="-7" y2="-5" stroke="#FFF8E1" stroke-width="0.8"/>
-          <line x1="0" y1="0" x2="7" y2="-5" stroke="#FFF8E1" stroke-width="0.8"/>
-          <line x1="0" y1="0" x2="-7" y2="5" stroke="#FFF8E1" stroke-width="0.8"/>
-          <line x1="0" y1="0" x2="7" y2="5" stroke="#FFF8E1" stroke-width="0.8"/>
-        </g>
-      </g>
-      <!-- Branch 10: Public Choice - Ballot/Vote (right lower) -->
-      <g>
-        <path d="M410,220 Q460,250 510,260" fill="none" stroke="#2E7D32" stroke-width="3"/>
-        <g transform="translate(515,260)">
-          <circle r="14" fill="#C2185B" stroke="#1A1A1A" stroke-width="1.5"/>
-          <rect x="-6" y="-7" width="12" height="14" fill="#FFF8E1" rx="1"/>
-          <line x1="-3" y1="-3" x2="3" y2="-3" stroke="#C2185B" stroke-width="0.8"/>
-          <line x1="-3" y1="0" x2="3" y2="0" stroke="#C2185B" stroke-width="0.8"/>
-          <line x1="-3" y1="3" x2="3" y2="3" stroke="#C2185B" stroke-width="0.8"/>
-          <path d="M-2,2 L0,4 L4,-2" fill="none" stroke="#2E7D32" stroke-width="1.2"/>
-        </g>
-      </g>
-      <!-- Branch 11: Info Econ - Scroll/diploma (lower right) -->
-      <g>
-        <path d="M407,240 Q440,280 480,300" fill="none" stroke="#2E7D32" stroke-width="3"/>
-        <g transform="translate(485,300)">
-          <circle r="14" fill="#E91E63" stroke="#1A1A1A" stroke-width="1.5"/>
-          <rect x="-5" y="-6" width="10" height="12" fill="#FFF8E1" rx="1"/>
-          <ellipse cx="-5" cy="-6" rx="2" ry="1.5" fill="#FFF8E1" stroke="#E91E63" stroke-width="0.5"/>
-          <ellipse cx="-5" cy="6" rx="2" ry="1.5" fill="#FFF8E1" stroke="#E91E63" stroke-width="0.5"/>
-          <line x1="-2" y1="-3" x2="3" y2="-3" stroke="#C2185B" stroke-width="0.5"/>
-          <line x1="-2" y1="0" x2="3" y2="0" stroke="#C2185B" stroke-width="0.5"/>
-          <line x1="-2" y1="3" x2="3" y2="3" stroke="#C2185B" stroke-width="0.5"/>
-        </g>
-      </g>
-      <!-- Branch 12: Dev Econ 2 - Road/path (far right lower) -->
-      <g>
-        <path d="M405,250 Q430,290 450,320" fill="none" stroke="#2E7D32" stroke-width="3"/>
-        <g transform="translate(455,320)">
-          <circle r="14" fill="#2E7D32" stroke="#1A1A1A" stroke-width="1.5"/>
-          <path d="M-3,7 Q-5,0 -2,-5 Q0,-8 2,-5 Q5,0 3,7" fill="#FFF8E1" stroke="#FFF8E1" stroke-width="0.8"/>
-          <line x1="0" y1="-4" x2="0" y2="5" stroke="#2E7D32" stroke-width="0.8" stroke-dasharray="1.5,1.5"/>
-        </g>
-      </g>
-
-      <!-- ====== TREE CROWN - Madhubani foliage with crosshatch ====== -->
-      <g>
-        <!-- Large leaf shapes forming canopy -->
-        <path d="M400,150 Q350,100 300,105 Q340,85 400,90 Q460,85 500,105 Q450,100 400,150Z" fill="#2E7D32" stroke="#1A1A1A" stroke-width="1.5"/>
-        <!-- Crosshatch inside canopy -->
-        <line x1="330" y1="100" x2="370" y2="100" stroke="#1B5E20" stroke-width="0.5"/>
-        <line x1="340" y1="105" x2="380" y2="105" stroke="#1B5E20" stroke-width="0.5"/>
-        <line x1="350" y1="110" x2="390" y2="110" stroke="#1B5E20" stroke-width="0.5"/>
-        <line x1="420" y1="100" x2="470" y2="100" stroke="#1B5E20" stroke-width="0.5"/>
-        <line x1="420" y1="105" x2="460" y2="105" stroke="#1B5E20" stroke-width="0.5"/>
-        <line x1="420" y1="110" x2="450" y2="110" stroke="#1B5E20" stroke-width="0.5"/>
-        <!-- Dot fill in canopy -->
-        <circle cx="340" cy="97" r="1.2" fill="#1B5E20"/><circle cx="360" cy="93" r="1.2" fill="#1B5E20"/>
-        <circle cx="380" cy="96" r="1.2" fill="#1B5E20"/><circle cx="420" cy="96" r="1.2" fill="#1B5E20"/>
-        <circle cx="440" cy="93" r="1.2" fill="#1B5E20"/><circle cx="460" cy="97" r="1.2" fill="#1B5E20"/>
-        <!-- Small leaves on canopy -->
-        <ellipse cx="335" cy="108" rx="10" ry="5" fill="#388E3C" stroke="#1A1A1A" stroke-width="0.8" transform="rotate(-20,335,108)"/>
-        <ellipse cx="465" cy="108" rx="10" ry="5" fill="#388E3C" stroke="#1A1A1A" stroke-width="0.8" transform="rotate(20,465,108)"/>
-        <ellipse cx="400" cy="92" rx="12" ry="5" fill="#388E3C" stroke="#1A1A1A" stroke-width="0.8"/>
-      </g>
-
-      <!-- ====== ROOTS with paisley and fish patterns ====== -->
-      <g stroke="#1A1A1A" stroke-width="1.5">
-        <!-- Left roots -->
-        <path d="M390,310 Q370,330 330,340 Q310,345 300,350" fill="none" stroke="#8D6E63" stroke-width="3"/>
-        <path d="M392,310 Q380,340 360,350 Q340,358 330,360" fill="none" stroke="#8D6E63" stroke-width="2.5"/>
-        <path d="M388,310 Q360,335 320,345" fill="none" stroke="#8D6E63" stroke-width="2"/>
-        <!-- Right roots -->
-        <path d="M410,310 Q430,330 470,340 Q490,345 500,350" fill="none" stroke="#8D6E63" stroke-width="3"/>
-        <path d="M408,310 Q420,340 440,350 Q460,358 470,360" fill="none" stroke="#8D6E63" stroke-width="2.5"/>
-        <path d="M412,310 Q440,335 480,345" fill="none" stroke="#8D6E63" stroke-width="2"/>
-      </g>
-      <!-- Paisley motifs among roots -->
-      <g fill="#C62828" stroke="#1A1A1A" stroke-width="1">
-        <!-- Left paisley -->
-        <path d="M310,350 Q295,340 300,325 Q305,335 315,340Z" fill="#C62828"/>
-        <circle cx="303" cy="333" r="1.5" fill="#F9A825"/>
-        <circle cx="307" cy="338" r="1" fill="#F9A825"/>
-        <!-- Right paisley -->
-        <path d="M490,350 Q505,340 500,325 Q495,335 485,340Z" fill="#C62828"/>
-        <circle cx="497" cy="333" r="1.5" fill="#F9A825"/>
-        <circle cx="493" cy="338" r="1" fill="#F9A825"/>
-      </g>
-      <!-- Fish motif among roots (left) -->
-      <g transform="translate(280,355)">
-        <path d="M0,0 Q10,-8 20,0 Q10,8 0,0Z" fill="#1565C0" stroke="#1A1A1A" stroke-width="1"/>
-        <circle cx="16" cy="0" r="1.5" fill="#1A1A1A"/>
-        <line x1="5" y1="-3" x2="5" y2="3" stroke="#1A1A1A" stroke-width="0.5"/>
-        <line x1="8" y1="-4" x2="8" y2="4" stroke="#1A1A1A" stroke-width="0.5"/>
-        <line x1="11" y1="-3" x2="11" y2="3" stroke="#1A1A1A" stroke-width="0.5"/>
-      </g>
-      <!-- Fish motif among roots (right) -->
-      <g transform="translate(500,355)">
-        <path d="M20,0 Q10,-8 0,0 Q10,8 20,0Z" fill="#1565C0" stroke="#1A1A1A" stroke-width="1"/>
-        <circle cx="4" cy="0" r="1.5" fill="#1A1A1A"/>
-        <line x1="9" y1="-3" x2="9" y2="3" stroke="#1A1A1A" stroke-width="0.5"/>
-        <line x1="12" y1="-4" x2="12" y2="4" stroke="#1A1A1A" stroke-width="0.5"/>
-        <line x1="15" y1="-3" x2="15" y2="3" stroke="#1A1A1A" stroke-width="0.5"/>
-      </g>
-
-      <!-- ====== LEFT ELEPHANT (Madhubani style) ====== -->
-      <g transform="translate(100,220)">
-        <!-- Body -->
-        <ellipse cx="40" cy="40" rx="35" ry="28" fill="#1565C0" stroke="#1A1A1A" stroke-width="2"/>
-        <!-- Madhubani crosshatch decoration on body -->
-        <line x1="15" y1="32" x2="65" y2="32" stroke="#0D47A1" stroke-width="0.6"/>
-        <line x1="12" y1="38" x2="68" y2="38" stroke="#0D47A1" stroke-width="0.6"/>
-        <line x1="12" y1="44" x2="68" y2="44" stroke="#0D47A1" stroke-width="0.6"/>
-        <line x1="15" y1="50" x2="65" y2="50" stroke="#0D47A1" stroke-width="0.6"/>
-        <!-- Head -->
-        <ellipse cx="78" cy="25" rx="20" ry="22" fill="#1565C0" stroke="#1A1A1A" stroke-width="2"/>
-        <!-- Ear -->
-        <ellipse cx="65" cy="18" rx="10" ry="14" fill="#2E7D32" stroke="#1A1A1A" stroke-width="1.2"/>
-        <ellipse cx="65" cy="18" rx="6" ry="9" fill="#1565C0" stroke="#1A1A1A" stroke-width="0.6"/>
-        <!-- Eye -->
-        <circle cx="85" cy="20" r="3" fill="#FFF8E1" stroke="#1A1A1A" stroke-width="0.8"/>
-        <circle cx="86" cy="20" r="1.2" fill="#1A1A1A"/>
-        <!-- Trunk (curled upward — auspicious) -->
-        <path d="M95,30 Q105,35 108,50 Q110,58 105,62 Q100,58 102,50 Q100,40 95,35" fill="#1565C0" stroke="#1A1A1A" stroke-width="1.5"/>
-        <!-- Tusk -->
-        <path d="M90,35 Q95,42 92,48" fill="none" stroke="#FFF8E1" stroke-width="2"/>
-        <!-- Decorative headpiece (Madhubani style) -->
-        <circle cx="78" cy="5" r="5" fill="#F9A825" stroke="#1A1A1A" stroke-width="0.8"/>
-        <circle cx="78" cy="5" r="2.5" fill="#C62828"/>
-        <path d="M73,5 L68,0 M83,5 L88,0" stroke="#F9A825" stroke-width="1.2"/>
-        <!-- Legs -->
-        <rect x="15" y="62" width="10" height="25" rx="3" fill="#1565C0" stroke="#1A1A1A" stroke-width="1.2"/>
-        <rect x="50" y="62" width="10" height="25" rx="3" fill="#1565C0" stroke="#1A1A1A" stroke-width="1.2"/>
-        <!-- Tail -->
-        <path d="M5,40 Q-5,35 -2,28" fill="none" stroke="#1A1A1A" stroke-width="1.5"/>
-        <circle cx="-2" cy="26" r="2" fill="#2E7D32" stroke="#1A1A1A" stroke-width="0.6"/>
-      </g>
-
-      <!-- ====== RIGHT PEACOCK (mirror) ====== -->
-      <g transform="translate(660,240) scale(-1,1)">
-        <!-- Peacock body -->
-        <ellipse cx="0" cy="20" rx="16" ry="22" fill="#1565C0" stroke="#1A1A1A" stroke-width="1.5"/>
-        <line x1="-10" y1="10" x2="10" y2="10" stroke="#0D47A1" stroke-width="0.5"/>
-        <line x1="-12" y1="15" x2="12" y2="15" stroke="#0D47A1" stroke-width="0.5"/>
-        <line x1="-12" y1="20" x2="12" y2="20" stroke="#0D47A1" stroke-width="0.5"/>
-        <line x1="-10" y1="25" x2="10" y2="25" stroke="#0D47A1" stroke-width="0.5"/>
-        <line x1="-8" y1="30" x2="8" y2="30" stroke="#0D47A1" stroke-width="0.5"/>
-        <circle cx="4" cy="-8" r="10" fill="#1565C0" stroke="#1A1A1A" stroke-width="1.5"/>
-        <circle cx="7" cy="-10" r="2.5" fill="#FFF8E1" stroke="#1A1A1A" stroke-width="0.8"/>
-        <circle cx="8" cy="-10" r="1" fill="#1A1A1A"/>
-        <path d="M13,-8 L20,-7 L13,-5" fill="#F9A825" stroke="#1A1A1A" stroke-width="0.8"/>
-        <line x1="0" y1="-18" x2="-2" y2="-28" stroke="#1565C0" stroke-width="1.2"/>
-        <circle cx="-2" cy="-30" r="2.5" fill="#2E7D32" stroke="#1A1A1A" stroke-width="0.6"/>
-        <line x1="4" y1="-18" x2="4" y2="-30" stroke="#1565C0" stroke-width="1.2"/>
-        <circle cx="4" cy="-32" r="2.5" fill="#2E7D32" stroke="#1A1A1A" stroke-width="0.6"/>
-        <line x1="8" y1="-17" x2="10" y2="-28" stroke="#1565C0" stroke-width="1.2"/>
-        <circle cx="10" cy="-30" r="2.5" fill="#2E7D32" stroke="#1A1A1A" stroke-width="0.6"/>
-        <g>
-          <path d="M-10,15 Q-55,-30 -30,-60" fill="none" stroke="#2E7D32" stroke-width="2"/>
-          <path d="M-12,20 Q-65,-15 -45,-55" fill="none" stroke="#2E7D32" stroke-width="2"/>
-          <path d="M-14,25 Q-70,0 -55,-40" fill="none" stroke="#2E7D32" stroke-width="2"/>
-          <path d="M-14,28 Q-72,15 -60,-25" fill="none" stroke="#2E7D32" stroke-width="2"/>
-          <path d="M-13,32 Q-68,30 -58,-10" fill="none" stroke="#2E7D32" stroke-width="2"/>
-          <g transform="translate(-32,-60)">
-            <ellipse rx="7" ry="9" fill="#1565C0" stroke="#1A1A1A" stroke-width="0.8"/>
-            <ellipse rx="4" ry="5.5" fill="#2E7D32"/>
-            <ellipse rx="2" ry="3" fill="#F9A825"/>
-            <circle r="1.2" fill="#1A1A1A"/>
-          </g>
-          <g transform="translate(-47,-55)">
-            <ellipse rx="7" ry="9" fill="#1565C0" stroke="#1A1A1A" stroke-width="0.8"/>
-            <ellipse rx="4" ry="5.5" fill="#2E7D32"/>
-            <ellipse rx="2" ry="3" fill="#F9A825"/>
-            <circle r="1.2" fill="#1A1A1A"/>
-          </g>
-          <g transform="translate(-57,-40)">
-            <ellipse rx="7" ry="9" fill="#1565C0" stroke="#1A1A1A" stroke-width="0.8"/>
-            <ellipse rx="4" ry="5.5" fill="#2E7D32"/>
-            <ellipse rx="2" ry="3" fill="#F9A825"/>
-            <circle r="1.2" fill="#1A1A1A"/>
-          </g>
-          <g transform="translate(-62,-25)">
-            <ellipse rx="7" ry="9" fill="#1565C0" stroke="#1A1A1A" stroke-width="0.8"/>
-            <ellipse rx="4" ry="5.5" fill="#2E7D32"/>
-            <ellipse rx="2" ry="3" fill="#F9A825"/>
-            <circle r="1.2" fill="#1A1A1A"/>
-          </g>
-          <g transform="translate(-60,-10)">
-            <ellipse rx="7" ry="9" fill="#1565C0" stroke="#1A1A1A" stroke-width="0.8"/>
-            <ellipse rx="4" ry="5.5" fill="#2E7D32"/>
-            <ellipse rx="2" ry="3" fill="#F9A825"/>
-            <circle r="1.2" fill="#1A1A1A"/>
-          </g>
-        </g>
-        <line x1="-4" y1="40" x2="-8" y2="55" stroke="#1A1A1A" stroke-width="1.5"/>
-        <line x1="4" y1="40" x2="8" y2="55" stroke="#1A1A1A" stroke-width="1.5"/>
-        <path d="M-12,55 L-8,55 L-5,52" fill="none" stroke="#1A1A1A" stroke-width="1"/>
-        <path d="M5,52 L8,55 L12,55" fill="none" stroke="#1A1A1A" stroke-width="1"/>
-      </g>
-
-      <!-- ====== LOTUS POND at the base ====== -->
-      <g transform="translate(400,370)">
-        <!-- Water with dot pattern -->
-        <path d="M-180,5 Q-120,-5 -60,5 Q0,-5 60,5 Q120,-5 180,5" fill="none" stroke="#1565C0" stroke-width="1" opacity="0.5"/>
-        <path d="M-180,10 Q-120,0 -60,10 Q0,0 60,10 Q120,0 180,10" fill="none" stroke="#1565C0" stroke-width="0.8" opacity="0.4"/>
-        <!-- Water dots -->
-        <circle cx="-100" cy="8" r="1" fill="#1565C0" opacity="0.4"/>
-        <circle cx="-50" cy="6" r="1" fill="#1565C0" opacity="0.4"/>
-        <circle cx="0" cy="8" r="1" fill="#1565C0" opacity="0.4"/>
-        <circle cx="50" cy="6" r="1" fill="#1565C0" opacity="0.4"/>
-        <circle cx="100" cy="8" r="1" fill="#1565C0" opacity="0.4"/>
-        <!-- Central lotus (large, layered) -->
-        <g transform="translate(0,-5)">
-          <!-- Outer petals -->
-          <ellipse cx="-14" cy="0" rx="9" ry="5" fill="#C62828" stroke="#1A1A1A" stroke-width="0.8" transform="rotate(-30,-14,0)"/>
-          <ellipse cx="14" cy="0" rx="9" ry="5" fill="#C62828" stroke="#1A1A1A" stroke-width="0.8" transform="rotate(30,14,0)"/>
-          <ellipse cx="-8" cy="-3" rx="9" ry="5" fill="#E53935" stroke="#1A1A1A" stroke-width="0.8" transform="rotate(-15,-8,-3)"/>
-          <ellipse cx="8" cy="-3" rx="9" ry="5" fill="#E53935" stroke="#1A1A1A" stroke-width="0.8" transform="rotate(15,8,-3)"/>
-          <!-- Inner petals -->
-          <ellipse cx="-4" cy="-4" rx="7" ry="4" fill="#EF5350" stroke="#1A1A1A" stroke-width="0.6" transform="rotate(-8,-4,-4)"/>
-          <ellipse cx="4" cy="-4" rx="7" ry="4" fill="#EF5350" stroke="#1A1A1A" stroke-width="0.6" transform="rotate(8,4,-4)"/>
-          <ellipse cx="0" cy="-5" rx="6" ry="3.5" fill="#FFCDD2" stroke="#1A1A1A" stroke-width="0.6"/>
-          <!-- Center -->
-          <circle cx="0" cy="-5" r="3" fill="#F9A825" stroke="#1A1A1A" stroke-width="0.6"/>
-          <circle cx="-1" cy="-6" r="0.8" fill="#1A1A1A"/>
-          <circle cx="1" cy="-6" r="0.8" fill="#1A1A1A"/>
-          <circle cx="0" cy="-4" r="0.8" fill="#1A1A1A"/>
-          <!-- Dot decoration on petals -->
-          <circle cx="-10" cy="-1" r="0.8" fill="#FFCDD2"/>
-          <circle cx="10" cy="-1" r="0.8" fill="#FFCDD2"/>
-          <circle cx="-6" cy="-2" r="0.8" fill="#FFCDD2"/>
-          <circle cx="6" cy="-2" r="0.8" fill="#FFCDD2"/>
-        </g>
-        <!-- Left lotus bud -->
-        <g transform="translate(-80,-2)">
-          <ellipse cx="-3" cy="0" rx="5" ry="3" fill="#C62828" stroke="#1A1A1A" stroke-width="0.6" transform="rotate(-20,-3,0)"/>
-          <ellipse cx="3" cy="0" rx="5" ry="3" fill="#C62828" stroke="#1A1A1A" stroke-width="0.6" transform="rotate(20,3,0)"/>
-          <ellipse cx="0" cy="-2" rx="4" ry="2.5" fill="#EF5350" stroke="#1A1A1A" stroke-width="0.5"/>
-          <circle cx="0" cy="-2" r="1.5" fill="#F9A825"/>
-        </g>
-        <!-- Right lotus bud -->
-        <g transform="translate(80,-2)">
-          <ellipse cx="-3" cy="0" rx="5" ry="3" fill="#C62828" stroke="#1A1A1A" stroke-width="0.6" transform="rotate(-20,-3,0)"/>
-          <ellipse cx="3" cy="0" rx="5" ry="3" fill="#C62828" stroke="#1A1A1A" stroke-width="0.6" transform="rotate(20,3,0)"/>
-          <ellipse cx="0" cy="-2" rx="4" ry="2.5" fill="#EF5350" stroke="#1A1A1A" stroke-width="0.5"/>
-          <circle cx="0" cy="-2" r="1.5" fill="#F9A825"/>
-        </g>
-        <!-- Lily pads -->
-        <ellipse cx="-130" cy="3" rx="15" ry="6" fill="#2E7D32" stroke="#1A1A1A" stroke-width="0.6" opacity="0.7"/>
-        <line x1="-130" y1="-2" x2="-130" y2="8" stroke="#1B5E20" stroke-width="0.4"/>
-        <ellipse cx="130" cy="3" rx="15" ry="6" fill="#2E7D32" stroke="#1A1A1A" stroke-width="0.6" opacity="0.7"/>
-        <line x1="130" y1="-2" x2="130" y2="8" stroke="#1B5E20" stroke-width="0.4"/>
-      </g>
-
-      <!-- ====== Title text ====== -->
-      <text x="400" y="388" text-anchor="middle" font-family="serif" font-size="11" fill="#5D4037" font-style="italic" letter-spacing="1">The Tree of Economic Wisdom</text>
-    </svg>
-  </div>
-  <p class="narrative">
+<div id="story-intro" class="screen intro active">
+  
+  <p class="narrative open">
     Economics uses graphs and equations to tell the story of <em>human choices</em>.
     From Delhi's cobra bounty to Grameen Bank's revolution, every concept here was born from real life.
     Test your understanding of the forces that shape our world.
   </p>
-  <button class="btn-challenge" onclick="showScreen('welcome')">Accept the Challenge &rarr;</button>
+  <button class="btn" onclick="showScreen('welcome')">Accept the Challenge &rarr;</button>
 </div>
 
 <!-- WELCOME SCREEN -->
 <div id="welcome" class="screen">
-  <div class="logo-icon"><img src="https://cdn.jsdelivr.net/npm/sargam-icons@1.6.7/Icons/Line/si_Lamp.svg" width="64" height="64" alt="" class="imx-sargam-icon" aria-hidden="true"></div>
+  
   <h1>Econ Concepts Puzzle</h1>
   <p class="subtitle">12 Economics Brain-Teasers: Real-World Reasoning</p>
   <div class="cat-preview" id="catPreview"></div>
   <div class="stats-row">
-    <span><img src="https://cdn.jsdelivr.net/npm/sargam-icons@1.6.7/Icons/Line/si_Book.svg" width="16" height="16" alt="" class="imx-sargam-icon" aria-hidden="true"> 12 Puzzles</span>
-    <span><img src="https://cdn.jsdelivr.net/npm/sargam-icons@1.6.7/Icons/Line/si_Clock.svg" width="16" height="16" alt="" class="imx-sargam-icon" aria-hidden="true"> 30s Each</span>
-    <span><img src="https://cdn.jsdelivr.net/npm/sargam-icons@1.6.7/Icons/Line/si_Star.svg" width="16" height="16" alt="" class="imx-sargam-icon" aria-hidden="true"> 1800 Max Points</span>
+    <span><i data-icon="Book"></i> 12 Puzzles</span>
+    <span><i data-icon="Clock"></i> 30s Each</span>
+    <span><i data-icon="Star"></i> 1800 Max Points</span>
   </div>
   <button class="btn-primary" onclick="startGame()">Start Challenge</button>
 </div>
@@ -970,11 +114,11 @@ body { padding-top: 56px; }
 <!-- GAME SCREEN -->
 <div id="game" class="screen">
   <div class="hud">
-    <div class="hud-item"><img src="https://cdn.jsdelivr.net/npm/sargam-icons@1.6.7/Icons/Line/si_Star.svg" width="16" height="16" alt="" class="imx-sargam-icon" aria-hidden="true"> <span class="val" id="hudScore">0</span></div>
+    <div class="hud-item"><i data-icon="Star"></i> <span class="val" id="hudScore">0</span></div>
     <div class="hud-item" id="hudStreakWrap" style="display:none">
       <span class="streak-badge" id="hudStreak"></span>
     </div>
-    <div class="hud-item"><img src="https://cdn.jsdelivr.net/npm/sargam-icons@1.6.7/Icons/Line/si_Check_circle.svg" width="16" height="16" alt="" class="imx-sargam-icon" aria-hidden="true"> <span class="val" id="hudAccuracy">0%</span></div>
+    <div class="hud-item"><i data-icon="Check_circle"></i> <span class="val" id="hudAccuracy">0%</span></div>
     <div class="hud-item">Q<span class="val" id="hudQ">1/12</span></div>
   </div>
   <div class="progress-wrap"><div class="progress-bar" id="progressBar" style="width:0%"></div></div>
@@ -994,190 +138,15 @@ body { padding-top: 56px; }
 <!-- END SCREEN -->
 <div id="end" class="screen">
   <!-- HIGH SCORE ART: Flourishing tree with all branches blooming -->
-  <div class="end-story-art" id="endArtHigh" style="display:none">
-    <svg viewBox="0 0 700 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flourishing Tree of Knowledge">
-      <!-- Background -->
-      <rect x="0" y="0" width="700" height="320" fill="#FFF8E1" rx="8"/>
-      <!-- Madhubani border -->
-      <rect x="3" y="3" width="694" height="314" fill="none" stroke="#1A1A1A" stroke-width="2"/>
-      <rect x="7" y="7" width="686" height="306" fill="none" stroke="#C62828" stroke-width="0.8" stroke-dasharray="6,3"/>
-      <!-- Corner flowers -->
-      <g fill="#C62828" stroke="#1A1A1A" stroke-width="0.6">
-        <g transform="translate(15,15)"><circle r="4" fill="#F9A825"/><circle cx="5" cy="0" r="2.5"/><circle cx="-5" cy="0" r="2.5"/><circle cx="0" cy="5" r="2.5"/><circle cx="0" cy="-5" r="2.5"/></g>
-        <g transform="translate(685,15)"><circle r="4" fill="#F9A825"/><circle cx="5" cy="0" r="2.5"/><circle cx="-5" cy="0" r="2.5"/><circle cx="0" cy="5" r="2.5"/><circle cx="0" cy="-5" r="2.5"/></g>
-        <g transform="translate(15,305)"><circle r="4" fill="#F9A825"/><circle cx="5" cy="0" r="2.5"/><circle cx="-5" cy="0" r="2.5"/><circle cx="0" cy="5" r="2.5"/><circle cx="0" cy="-5" r="2.5"/></g>
-        <g transform="translate(685,305)"><circle r="4" fill="#F9A825"/><circle cx="5" cy="0" r="2.5"/><circle cx="-5" cy="0" r="2.5"/><circle cx="0" cy="5" r="2.5"/><circle cx="0" cy="-5" r="2.5"/></g>
-      </g>
-      <!-- Flourishing tree trunk -->
-      <rect x="335" y="120" width="30" height="130" fill="#8D6E63" stroke="#1A1A1A" stroke-width="2" rx="3"/>
-      <line x1="338" y1="130" x2="362" y2="150" stroke="#5D4037" stroke-width="0.7"/>
-      <line x1="362" y1="130" x2="338" y2="150" stroke="#5D4037" stroke-width="0.7"/>
-      <line x1="338" y1="160" x2="362" y2="180" stroke="#5D4037" stroke-width="0.7"/>
-      <line x1="362" y1="160" x2="338" y2="180" stroke="#5D4037" stroke-width="0.7"/>
-      <line x1="338" y1="190" x2="362" y2="210" stroke="#5D4037" stroke-width="0.7"/>
-      <line x1="362" y1="190" x2="338" y2="210" stroke="#5D4037" stroke-width="0.7"/>
-      <line x1="338" y1="220" x2="362" y2="240" stroke="#5D4037" stroke-width="0.7"/>
-      <line x1="362" y1="220" x2="338" y2="240" stroke="#5D4037" stroke-width="0.7"/>
-      <!-- FULL BLOOMING CANOPY - large and lush -->
-      <ellipse cx="350" cy="85" rx="130" ry="65" fill="#2E7D32" stroke="#1A1A1A" stroke-width="2"/>
-      <!-- Canopy crosshatch -->
-      <line x1="250" y1="70" x2="450" y2="70" stroke="#1B5E20" stroke-width="0.5"/>
-      <line x1="240" y1="80" x2="460" y2="80" stroke="#1B5E20" stroke-width="0.5"/>
-      <line x1="235" y1="90" x2="465" y2="90" stroke="#1B5E20" stroke-width="0.5"/>
-      <line x1="240" y1="100" x2="460" y2="100" stroke="#1B5E20" stroke-width="0.5"/>
-      <line x1="250" y1="110" x2="450" y2="110" stroke="#1B5E20" stroke-width="0.5"/>
-      <line x1="270" y1="55" x2="270" y2="125" stroke="#1B5E20" stroke-width="0.4"/>
-      <line x1="310" y1="40" x2="310" y2="135" stroke="#1B5E20" stroke-width="0.4"/>
-      <line x1="350" y1="25" x2="350" y2="140" stroke="#1B5E20" stroke-width="0.4"/>
-      <line x1="390" y1="40" x2="390" y2="135" stroke="#1B5E20" stroke-width="0.4"/>
-      <line x1="430" y1="55" x2="430" y2="125" stroke="#1B5E20" stroke-width="0.4"/>
-      <!-- Blooming flowers all over canopy -->
-      <g fill="#C62828" stroke="#1A1A1A" stroke-width="0.5">
-        <g transform="translate(270,55)"><circle r="5" fill="#C62828"/><circle r="2.5" fill="#F9A825"/><circle cx="0" cy="-5" r="1.5" fill="#E65100"/><circle cx="0" cy="5" r="1.5" fill="#E65100"/><circle cx="-5" cy="0" r="1.5" fill="#E65100"/><circle cx="5" cy="0" r="1.5" fill="#E65100"/></g>
-        <g transform="translate(310,40)"><circle r="5" fill="#C62828"/><circle r="2.5" fill="#F9A825"/><circle cx="0" cy="-5" r="1.5" fill="#E65100"/><circle cx="0" cy="5" r="1.5" fill="#E65100"/><circle cx="-5" cy="0" r="1.5" fill="#E65100"/><circle cx="5" cy="0" r="1.5" fill="#E65100"/></g>
-        <g transform="translate(350,30)"><circle r="6" fill="#C62828"/><circle r="3" fill="#F9A825"/><circle cx="0" cy="-6" r="2" fill="#E65100"/><circle cx="0" cy="6" r="2" fill="#E65100"/><circle cx="-6" cy="0" r="2" fill="#E65100"/><circle cx="6" cy="0" r="2" fill="#E65100"/></g>
-        <g transform="translate(390,40)"><circle r="5" fill="#C62828"/><circle r="2.5" fill="#F9A825"/><circle cx="0" cy="-5" r="1.5" fill="#E65100"/><circle cx="0" cy="5" r="1.5" fill="#E65100"/><circle cx="-5" cy="0" r="1.5" fill="#E65100"/><circle cx="5" cy="0" r="1.5" fill="#E65100"/></g>
-        <g transform="translate(430,55)"><circle r="5" fill="#C62828"/><circle r="2.5" fill="#F9A825"/><circle cx="0" cy="-5" r="1.5" fill="#E65100"/><circle cx="0" cy="5" r="1.5" fill="#E65100"/><circle cx="-5" cy="0" r="1.5" fill="#E65100"/><circle cx="5" cy="0" r="1.5" fill="#E65100"/></g>
-        <g transform="translate(245,80)"><circle r="4" fill="#E65100"/><circle r="2" fill="#F9A825"/></g>
-        <g transform="translate(290,70)"><circle r="4" fill="#E65100"/><circle r="2" fill="#F9A825"/></g>
-        <g transform="translate(330,60)"><circle r="4" fill="#E65100"/><circle r="2" fill="#F9A825"/></g>
-        <g transform="translate(370,60)"><circle r="4" fill="#E65100"/><circle r="2" fill="#F9A825"/></g>
-        <g transform="translate(410,70)"><circle r="4" fill="#E65100"/><circle r="2" fill="#F9A825"/></g>
-        <g transform="translate(455,80)"><circle r="4" fill="#E65100"/><circle r="2" fill="#F9A825"/></g>
-        <g transform="translate(260,100)"><circle r="3.5" fill="#C62828"/><circle r="1.5" fill="#F9A825"/></g>
-        <g transform="translate(440,100)"><circle r="3.5" fill="#C62828"/><circle r="1.5" fill="#F9A825"/></g>
-      </g>
-      <!-- Dot fill in canopy spaces -->
-      <g fill="#1B5E20" opacity="0.6">
-        <circle cx="280" cy="90" r="1"/><circle cx="300" cy="95" r="1"/><circle cx="320" cy="85" r="1"/>
-        <circle cx="340" cy="75" r="1"/><circle cx="360" cy="75" r="1"/><circle cx="380" cy="85" r="1"/>
-        <circle cx="400" cy="95" r="1"/><circle cx="420" cy="90" r="1"/>
-        <circle cx="260" cy="110" r="1"/><circle cx="300" cy="115" r="1"/><circle cx="350" cy="120" r="1"/>
-        <circle cx="400" cy="115" r="1"/><circle cx="440" cy="110" r="1"/>
-      </g>
-      <!-- Roots -->
-      <path d="M340,250 Q310,270 270,280" fill="none" stroke="#8D6E63" stroke-width="3"/>
-      <path d="M345,250 Q320,275 290,285" fill="none" stroke="#8D6E63" stroke-width="2.5"/>
-      <path d="M360,250 Q390,270 430,280" fill="none" stroke="#8D6E63" stroke-width="3"/>
-      <path d="M355,250 Q380,275 410,285" fill="none" stroke="#8D6E63" stroke-width="2.5"/>
-      <!-- Small deer left (Madhubani style chital/spotted deer) -->
-      <g transform="translate(95,260) scale(0.7)">
-        <ellipse cx="0" cy="0" rx="16" ry="10" fill="#8D6E63" stroke="#1A1A1A" stroke-width="1.2"/>
-        <!-- Spots -->
-        <circle cx="-5" cy="-3" r="1.5" fill="#FFF8E1"/><circle cx="3" cy="-2" r="1.5" fill="#FFF8E1"/>
-        <circle cx="-2" cy="3" r="1.5" fill="#FFF8E1"/><circle cx="7" cy="1" r="1.5" fill="#FFF8E1"/>
-        <!-- Neck and head -->
-        <path d="M14,-2 Q18,-12 16,-20" fill="none" stroke="#8D6E63" stroke-width="4"/>
-        <circle cx="16" cy="-24" r="5" fill="#8D6E63" stroke="#1A1A1A" stroke-width="1"/>
-        <circle cx="18" cy="-25" r="1.2" fill="#1A1A1A"/>
-        <!-- Antlers -->
-        <path d="M14,-28 Q10,-38 8,-42 M10,-38 L6,-36" fill="none" stroke="#5D4037" stroke-width="1.2"/>
-        <path d="M18,-28 Q22,-38 24,-42 M22,-38 L26,-36" fill="none" stroke="#5D4037" stroke-width="1.2"/>
-        <!-- Legs -->
-        <line x1="-8" y1="8" x2="-8" y2="22" stroke="#1A1A1A" stroke-width="1.2"/>
-        <line x1="8" y1="8" x2="8" y2="22" stroke="#1A1A1A" stroke-width="1.2"/>
-      </g>
-      <!-- Small deer right (mirrored) -->
-      <g transform="translate(605,260) scale(-0.7,0.7)">
-        <ellipse cx="0" cy="0" rx="16" ry="10" fill="#8D6E63" stroke="#1A1A1A" stroke-width="1.2"/>
-        <circle cx="-5" cy="-3" r="1.5" fill="#FFF8E1"/><circle cx="3" cy="-2" r="1.5" fill="#FFF8E1"/>
-        <circle cx="-2" cy="3" r="1.5" fill="#FFF8E1"/><circle cx="7" cy="1" r="1.5" fill="#FFF8E1"/>
-        <path d="M14,-2 Q18,-12 16,-20" fill="none" stroke="#8D6E63" stroke-width="4"/>
-        <circle cx="16" cy="-24" r="5" fill="#8D6E63" stroke="#1A1A1A" stroke-width="1"/>
-        <circle cx="18" cy="-25" r="1.2" fill="#1A1A1A"/>
-        <path d="M14,-28 Q10,-38 8,-42 M10,-38 L6,-36" fill="none" stroke="#5D4037" stroke-width="1.2"/>
-        <path d="M18,-28 Q22,-38 24,-42 M22,-38 L26,-36" fill="none" stroke="#5D4037" stroke-width="1.2"/>
-        <line x1="-8" y1="8" x2="-8" y2="22" stroke="#1A1A1A" stroke-width="1.2"/>
-        <line x1="8" y1="8" x2="8" y2="22" stroke="#1A1A1A" stroke-width="1.2"/>
-      </g>
-      <!-- Lotus at base -->
-      <g transform="translate(350,295)">
-        <ellipse cx="-8" cy="0" rx="6" ry="3.5" fill="#C62828" stroke="#1A1A1A" stroke-width="0.6" transform="rotate(-20,-8,0)"/>
-        <ellipse cx="8" cy="0" rx="6" ry="3.5" fill="#C62828" stroke="#1A1A1A" stroke-width="0.6" transform="rotate(20,8,0)"/>
-        <ellipse cx="-3" cy="-2" rx="5" ry="3" fill="#E53935" stroke="#1A1A1A" stroke-width="0.5"/>
-        <ellipse cx="3" cy="-2" rx="5" ry="3" fill="#E53935" stroke="#1A1A1A" stroke-width="0.5"/>
-        <ellipse cx="0" cy="-3" rx="4" ry="2.5" fill="#FFCDD2" stroke="#1A1A1A" stroke-width="0.5"/>
-        <circle cx="0" cy="-3" r="2" fill="#F9A825"/>
-      </g>
-      <!-- Text -->
-      <text x="350" y="310" text-anchor="middle" font-family="serif" font-size="10" fill="#2E7D32" font-weight="bold" letter-spacing="1">All Branches Bloom: Wisdom Flourishes</text>
-    </svg>
-  </div>
+  
 
   <!-- LOW SCORE ART: Tree with some bare branches -->
-  <div class="end-story-art" id="endArtLow" style="display:none">
-    <svg viewBox="0 0 700 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Growing Tree of Knowledge">
-      <!-- Background -->
-      <rect x="0" y="0" width="700" height="320" fill="#FFF8E1" rx="8"/>
-      <!-- Border -->
-      <rect x="3" y="3" width="694" height="314" fill="none" stroke="#1A1A1A" stroke-width="2"/>
-      <rect x="7" y="7" width="686" height="306" fill="none" stroke="#8D6E63" stroke-width="0.8" stroke-dasharray="6,3"/>
-      <!-- Corner dots -->
-      <circle cx="15" cy="15" r="3" fill="#8D6E63"/><circle cx="685" cy="15" r="3" fill="#8D6E63"/>
-      <circle cx="15" cy="305" r="3" fill="#8D6E63"/><circle cx="685" cy="305" r="3" fill="#8D6E63"/>
-      <!-- Tree trunk -->
-      <rect x="335" y="120" width="30" height="130" fill="#8D6E63" stroke="#1A1A1A" stroke-width="2" rx="3"/>
-      <line x1="338" y1="130" x2="362" y2="150" stroke="#5D4037" stroke-width="0.7"/>
-      <line x1="362" y1="130" x2="338" y2="150" stroke="#5D4037" stroke-width="0.7"/>
-      <line x1="338" y1="160" x2="362" y2="180" stroke="#5D4037" stroke-width="0.7"/>
-      <line x1="362" y1="160" x2="338" y2="180" stroke="#5D4037" stroke-width="0.7"/>
-      <line x1="338" y1="190" x2="362" y2="210" stroke="#5D4037" stroke-width="0.7"/>
-      <line x1="362" y1="190" x2="338" y2="210" stroke="#5D4037" stroke-width="0.7"/>
-      <line x1="338" y1="220" x2="362" y2="240" stroke="#5D4037" stroke-width="0.7"/>
-      <line x1="362" y1="220" x2="338" y2="240" stroke="#5D4037" stroke-width="0.7"/>
-      <!-- PARTIAL CANOPY - smaller, with bare branches showing -->
-      <ellipse cx="350" cy="95" rx="90" ry="50" fill="#2E7D32" stroke="#1A1A1A" stroke-width="2" opacity="0.7"/>
-      <!-- Sparse crosshatch -->
-      <line x1="285" y1="80" x2="415" y2="80" stroke="#1B5E20" stroke-width="0.4" opacity="0.5"/>
-      <line x1="275" y1="90" x2="425" y2="90" stroke="#1B5E20" stroke-width="0.4" opacity="0.5"/>
-      <line x1="280" y1="100" x2="420" y2="100" stroke="#1B5E20" stroke-width="0.4" opacity="0.5"/>
-      <!-- BARE BRANCHES extending beyond canopy -->
-      <path d="M290,95 Q240,60 220,40" fill="none" stroke="#8D6E63" stroke-width="2.5"/>
-      <path d="M280,100 Q235,85 210,70" fill="none" stroke="#8D6E63" stroke-width="2"/>
-      <path d="M410,95 Q460,60 480,40" fill="none" stroke="#8D6E63" stroke-width="2.5"/>
-      <path d="M420,100 Q465,85 490,70" fill="none" stroke="#8D6E63" stroke-width="2"/>
-      <path d="M270,110 Q230,120 200,115" fill="none" stroke="#8D6E63" stroke-width="2"/>
-      <path d="M430,110 Q470,120 500,115" fill="none" stroke="#8D6E63" stroke-width="2"/>
-      <!-- A few flowers but sparse -->
-      <g fill="#C62828" stroke="#1A1A1A" stroke-width="0.5">
-        <g transform="translate(320,60)"><circle r="4" fill="#C62828"/><circle r="2" fill="#F9A825"/></g>
-        <g transform="translate(380,60)"><circle r="4" fill="#C62828"/><circle r="2" fill="#F9A825"/></g>
-        <g transform="translate(350,50)"><circle r="5" fill="#C62828"/><circle r="2.5" fill="#F9A825"/><circle cx="0" cy="-5" r="1.5" fill="#E65100"/><circle cx="0" cy="5" r="1.5" fill="#E65100"/></g>
-      </g>
-      <!-- Small buds on bare branches (potential for growth) -->
-      <g fill="#388E3C" stroke="#1A1A1A" stroke-width="0.5">
-        <ellipse cx="225" cy="42" rx="4" ry="2.5" transform="rotate(-40,225,42)"/>
-        <ellipse cx="215" cy="72" rx="3.5" ry="2" transform="rotate(-20,215,72)"/>
-        <ellipse cx="475" cy="42" rx="4" ry="2.5" transform="rotate(40,475,42)"/>
-        <ellipse cx="485" cy="72" rx="3.5" ry="2" transform="rotate(20,485,72)"/>
-        <ellipse cx="205" cy="115" rx="3.5" ry="2"/>
-        <ellipse cx="495" cy="115" rx="3.5" ry="2"/>
-      </g>
-      <!-- Sparse dots -->
-      <g fill="#1B5E20" opacity="0.4">
-        <circle cx="300" cy="85" r="1"/><circle cx="340" cy="80" r="1"/><circle cx="360" cy="80" r="1"/><circle cx="400" cy="85" r="1"/>
-      </g>
-      <!-- Roots (same as high) -->
-      <path d="M340,250 Q310,270 270,280" fill="none" stroke="#8D6E63" stroke-width="3"/>
-      <path d="M345,250 Q320,275 290,285" fill="none" stroke="#8D6E63" stroke-width="2.5"/>
-      <path d="M360,250 Q390,270 430,280" fill="none" stroke="#8D6E63" stroke-width="3"/>
-      <path d="M355,250 Q380,275 410,285" fill="none" stroke="#8D6E63" stroke-width="2.5"/>
-      <!-- Simple lotus -->
-      <g transform="translate(350,295)">
-        <ellipse cx="-5" cy="0" rx="5" ry="3" fill="#C62828" stroke="#1A1A1A" stroke-width="0.5" transform="rotate(-15,-5,0)"/>
-        <ellipse cx="5" cy="0" rx="5" ry="3" fill="#C62828" stroke="#1A1A1A" stroke-width="0.5" transform="rotate(15,5,0)"/>
-        <ellipse cx="0" cy="-2" rx="4" ry="2.5" fill="#EF5350" stroke="#1A1A1A" stroke-width="0.5"/>
-        <circle cx="0" cy="-2" r="1.5" fill="#F9A825"/>
-      </g>
-      <!-- Text -->
-      <text x="350" y="310" text-anchor="middle" font-family="serif" font-size="10" fill="#8D6E63" font-weight="bold" letter-spacing="1">Some Branches Bare: Room to Grow</text>
-    </svg>
-  </div>
+  
 
-  <div class="logo-icon"><img src="https://cdn.jsdelivr.net/npm/sargam-icons@1.6.7/Icons/Line/si_Star.svg" width="64" height="64" alt="" class="imx-sargam-icon" aria-hidden="true"></div>
+  
   <h1>Challenge Complete!</h1>
   <div class="final-score" id="finalScore">0</div>
-  <p style="color:var(--text2);margin-bottom:8px">points earned</p>
+  <p>points earned</p>
   <div class="end-stats">
     <div class="end-stat"><div class="label">Accuracy</div><div class="value" id="endAccuracy">0%</div></div>
     <div class="end-stat"><div class="label">Best Streak</div><div class="value" id="endStreak">0</div></div>
@@ -1186,11 +155,16 @@ body { padding-top: 56px; }
   </div>
   <div class="cat-results" id="catResults"></div>
   <div class="end-buttons">
-    <button class="btn-share" onclick="shareResults()"><img src="https://cdn.jsdelivr.net/npm/sargam-icons@1.6.7/Icons/Line/si_Clipboard.svg" width="16" height="16" alt="" class="imx-sargam-icon" aria-hidden="true"> Copy Results</button>
+    <button class="btn btn-secondary" onclick="shareResults()"><i data-icon="Clipboard"></i> Copy Results</button>
     <button class="btn-primary" onclick="restartGame()">Play Again</button>
   </div>
 </div>
+</div>
+</main>
 
+<script src="/js/game-shell.js"></script>
+<script src="/js/game-art.js"></script>
+<script src="/js/game-art-econ.js"></script>
 <script>
 var puzzles = [
   {
@@ -1280,16 +254,16 @@ var puzzles = [
 ];
 
 var catColors = {
-  "Supply & Demand": "var(--blue)",
-  "Game Theory": "var(--purple)",
-  "Behavioral Economics": "var(--amber)",
-  "Market Failure": "var(--teal)",
-  "Development Economics": "var(--green)",
-  "Incentives": "var(--orange)",
-  "Comparative Advantage": "var(--indigo)",
-  "Market Structure": "var(--cyan)",
-  "Public Choice": "var(--pink)",
-  "Information Economics": "var(--rose)"
+  "Supply & Demand": "var(--c-blue)",
+  "Game Theory": "var(--c-violet)",
+  "Behavioral Economics": "var(--c-amber)",
+  "Market Failure": "var(--c-green)",
+  "Development Economics": "var(--c-lime)",
+  "Incentives": "var(--c-red)",
+  "Comparative Advantage": "var(--c-violet)",
+  "Market Structure": "var(--c-sky)",
+  "Public Choice": "var(--c-pink)",
+  "Information Economics": "var(--c-pink)"
 };
 
 var state = {
@@ -1306,6 +280,10 @@ var state = {
   shuffledOrder: []
 };
 
+// tells the drawing what happened; the rules never read it back
+function scene(more) {
+    if (window.GameArt) GameArt.set(Object.assign({ right: state.correctCount, done: state.results.length }, more));
+}
 function shuffleArray(arr) {
   var a = arr.slice();
   for (var i = a.length - 1; i > 0; i--) {
@@ -1352,6 +330,7 @@ function getCurrentPuzzle() {
 function loadPuzzle() {
   var p = getCurrentPuzzle();
   state.answered = false;
+    scene({ q: state.shuffledOrder[state.current], end: false });
   state.timeLeft = 30;
 
   document.getElementById("hudScore").textContent = state.score;
@@ -1421,6 +400,7 @@ function timeOut() {
   state.totalTime += 30;
   updateStreakHud();
   showExplanation(false);
+    scene({});
 }
 
 function selectAnswer(idx) {
@@ -1448,7 +428,7 @@ function selectAnswer(idx) {
     var points = Math.round((100 + timeBonus) * multiplier);
     state.score += points;
     state.correctCount++;
-    spawnConfetti();
+    
   } else {
     state.streak = 0;
   }
@@ -1460,6 +440,7 @@ function selectAnswer(idx) {
   updateStreakHud();
 
   showExplanation(isCorrect);
+    scene({});
 }
 
 function updateAccuracyHud() {
@@ -1503,15 +484,7 @@ function nextPuzzle() {
 function showEnd() {
   try{var _pk='im-puzzle-progress';var _pp=JSON.parse(localStorage.getItem(_pk)||'{}');_pp['sim-econ-concepts']={done:true,ts:Date.now()};localStorage.setItem(_pk,JSON.stringify(_pp));}catch(_e){}
   showScreen("end");
-  // Show appropriate tree art based on performance
-  var highThreshold = 8; // 8+ correct out of 12 = flourishing
-  if (state.correctCount >= highThreshold) {
-    document.getElementById("endArtHigh").style.display = "block";
-    document.getElementById("endArtLow").style.display = "none";
-  } else {
-    document.getElementById("endArtHigh").style.display = "none";
-    document.getElementById("endArtLow").style.display = "block";
-  }
+    scene({ q: -1, end: true });
   document.getElementById("finalScore").textContent = state.score;
   document.getElementById("endAccuracy").textContent = Math.round((state.correctCount / 12) * 100) + "%";
   document.getElementById("endStreak").textContent = state.bestStreak;
@@ -1542,7 +515,7 @@ function shareResults() {
   var text = "Econ Concepts Puzzle\n" +
     "Score: " + state.score + " | " + state.correctCount + "/12 correct\n" +
     "Accuracy: " + Math.round((state.correctCount / 12) * 100) + "% | Best streak: " + state.bestStreak + "\n" +
-    "impactmojo.com";
+    "impactmojo.in/games/econ-concepts-game.html";
   if (navigator.clipboard) {
     navigator.clipboard.writeText(text).then(function() { alert("Results copied to clipboard!"); });
   } else {
@@ -1554,81 +527,10 @@ function restartGame() {
   startGame();
 }
 
-function spawnConfetti() {
-  var colors = ["#3B82F6","#A855F7","#F59E0B","#22C55E","#EF4444","#EC4899","#F97316","#06B6D4"];
-  for (var i = 0; i < 40; i++) {
-    var piece = document.createElement("div");
-    piece.className = "confetti-piece";
-    piece.style.left = Math.random() * 100 + "vw";
-    piece.style.background = colors[Math.floor(Math.random() * colors.length)];
-    piece.style.width = (6 + Math.random() * 8) + "px";
-    piece.style.height = (6 + Math.random() * 8) + "px";
-    piece.style.animationDuration = (1.5 + Math.random() * 2) + "s";
-    piece.style.animationDelay = (Math.random() * 0.5) + "s";
-    document.body.appendChild(piece);
-    (function(el) {
-      setTimeout(function() { if (el.parentNode) el.parentNode.removeChild(el); }, 4000);
-    })(piece);
-  }
-}
 
 init();
 </script>
-<script src="../js/game-shell.js?v=9"></script>
-<!-- ImpactMojo Theme Toggle JS -->
 <script src="/js/theme.js"></script>
-<!-- ImpactMojo Paper Plane -->
-<script src="/js/planes.js" defer></script>
-<!-- ImpactMojo Footer -->
-<footer class="im-footer" role="contentinfo">
-<div class="im-footer-content">
-<p class="im-footer-made">Made with &#10084; by <a href="https://www.pinpointventures.in" rel="noopener noreferrer" target="_blank">PinPoint Ventures</a></p>
-<div class="im-footer-grid">
-<div class="im-footer-section">
-<h4>About ImpactMojo</h4>
-<ul>
-<li><a href="../about.html">About Us</a></li>
-<li><a href="../contact.html">Contact</a></li>
-<li><a href="https://github.com/ImpactMojo/ImpactMojo" rel="noopener noreferrer" target="_blank">GitHub</a></li>
-<li><a href="../transparency.html">Transparency</a></li>
-</ul>
-</div>
-<div class="im-footer-section">
-<h4>Legal</h4>
-<ul>
-<li><a href="../privacy-policy.html">Privacy Policy</a></li>
-<li><a href="../terms-of-service.html">Terms of Service</a></li>
-<li><a href="../disclaimer.html">Disclaimer</a></li>
-<li><a href="../data-protection.html">Data Protection</a></li>
-</ul>
-</div>
-<div class="im-footer-section">
-<h4>Quick Links</h4>
-<ul>
-<li><a href="../catalog.html">All Courses</a></li>
-<li><a href="../premium.html">Membership</a></li>
-<li><a href="../coaching.html">Coaching</a></li>
-</ul>
-</div>
-<div class="im-footer-section">
-<h4>Resources</h4>
-<ul>
-<li><a href="../handouts.html">Handouts</a></li>
-<li><a href="../blog.html">Blog</a></li>
-<li><a href="../faq.html">FAQ</a></li>
-<li><a href="../sitemap.html">Sitemap</a></li>
-<li><a href="/docs/" rel="noopener noreferrer" target="_blank">Documentation</a></li>
-</ul>
-</div>
-</div>
-<div class="im-footer-bottom">
-<p>&copy; 2026 ImpactMojo. All content for educational purposes only.</p>
-<p>Released under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" rel="noopener noreferrer license" target="_blank">CC BY-NC-ND 4.0</a> | Supported by <a href="https://www.pinpointventures.in" rel="noopener noreferrer" target="_blank">PinPoint Ventures</a></p>
-</div>
-</div>
-</footer>
-
-
 <!-- Supabase Auth -->
 <script src="/js/vendor/supabase-js-2.114.0.js"></script>
 <script src="/js/state-manager.js"></script>

@@ -1,0 +1,136 @@
+/* By the numbers: the landing, a page for each figure, and the pictures.
+   Pages carry <body class="lp"> and <main class="page nums"> and load
+   css/landing.css first. Each figure sits on a ground named by a pal-* class.
+   The classes inside a drawing (a, b, c, k, w, f and the line versions la, lb,
+   lk, lw) take their colour from that ground. scripts/by-the-numbers/render.mjs
+   loads this file too, so the downloaded picture matches the page. */
+.pal-navy   {--bg:#12337a;--fg:#fff;--fg2:#dbe6ff;--a:#ffc64d;--ona:#1c1300;--b:#3f66bd;--onb:#fff;--c:#9dbdff;--onc:#0b1a3a;--k:#07173a;--w:#f5f8ff;--f:#2a4f9f}
+.pal-violet {--bg:#4c1d95;--fg:#fff;--fg2:#eae1ff;--a:#ffd166;--ona:#1c1300;--b:#7d55c9;--onb:#fff;--c:#c9b1ff;--onc:#220a4a;--k:#230a52;--w:#fbf8ff;--f:#6536b3}
+.pal-green  {--bg:#065f46;--fg:#fff;--fg2:#d3f6e8;--a:#ffd166;--ona:#1c1300;--b:#2f8d70;--onb:#fff;--c:#8fe3c4;--onc:#03291f;--k:#032e22;--w:#f0fff9;--f:#1b775b}
+.pal-amber  {--bg:#fcd34d;--fg:#251700;--fg2:#4a3200;--a:#a3300d;--ona:#fff;--b:#dfa416;--onb:#251700;--c:#fff6d6;--onc:#251700;--k:#5a2f00;--w:#fffaf0;--f:#eabb34}
+.pal-sky    {--bg:#d6e7ff;--fg:#0f172a;--fg2:#334155;--a:#1d4ed8;--ona:#fff;--b:#9fbdec;--onb:#0f172a;--c:#fde3a7;--onc:#251700;--k:#1e2f5c;--w:#fff;--f:#bcd2f5}
+.pal-lilac  {--bg:#e9e2ff;--fg:#160a33;--fg2:#3f3560;--a:#6d28d9;--ona:#fff;--b:#bdaaf0;--onb:#160a33;--c:#f7c8dc;--onc:#160a33;--k:#2e1065;--w:#fff;--f:#d3c6f7}
+.pal-mint   {--bg:#cff2e2;--fg:#04211a;--fg2:#24483d;--a:#047857;--ona:#fff;--b:#8dd0b5;--onb:#04211a;--c:#f3d695;--onc:#251700;--k:#064e3b;--w:#fff;--f:#b0e2cd}
+.pal-sand   {--bg:#ffe9bd;--fg:#251700;--fg2:#523a17;--a:#b0480a;--ona:#fff;--b:#e6bf76;--onb:#251700;--c:#c9defd;--onc:#0f172a;--k:#5b2c06;--w:#fffdf7;--f:#f2d59b}
+:root[data-theme="dark"] .pal-sky,html.dark .pal-sky{--bg:#172b54;--fg:#eef4ff;--fg2:#c2d1ee;--a:#8bbcff;--ona:#07132b;--b:#3b5a97;--onb:#fff;--c:#d9b768;--onc:#1c1300;--k:#0a142b;--w:#e3ecff;--f:#254073}
+:root[data-theme="dark"] .pal-lilac,html.dark .pal-lilac{--bg:#2c2157;--fg:#f4efff;--fg2:#d2c7f0;--a:#c0a6ff;--ona:#160a33;--b:#594799;--onb:#fff;--c:#dc97b9;--onc:#160a33;--k:#120b2b;--w:#ede6ff;--f:#3e3073}
+:root[data-theme="dark"] .pal-mint,html.dark .pal-mint{--bg:#0f3d30;--fg:#eafff7;--fg2:#bfe3d6;--a:#68e4b6;--ona:#04211a;--b:#32765f;--onb:#fff;--c:#cfae66;--onc:#1c1300;--k:#9fd3c0;--w:#e4fff5;--f:#1f5545}
+:root[data-theme="dark"] .pal-sand,html.dark .pal-sand{--bg:#402d13;--fg:#fff5e2;--fg2:#e4d1ae;--a:#ffb860;--ona:#251700;--b:#7c6031;--onb:#fff;--c:#8facdf;--onc:#0f172a;--k:#170f04;--w:#fff3dc;--f:#5a4320}
+@media (prefers-color-scheme:dark){
+:root:not([data-theme]) .pal-sky{--bg:#172b54;--fg:#eef4ff;--fg2:#c2d1ee;--a:#8bbcff;--ona:#07132b;--b:#3b5a97;--onb:#fff;--c:#d9b768;--onc:#1c1300;--k:#0a142b;--w:#e3ecff;--f:#254073}
+:root:not([data-theme]) .pal-lilac{--bg:#2c2157;--fg:#f4efff;--fg2:#d2c7f0;--a:#c0a6ff;--ona:#160a33;--b:#594799;--onb:#fff;--c:#dc97b9;--onc:#160a33;--k:#120b2b;--w:#ede6ff;--f:#3e3073}
+:root:not([data-theme]) .pal-mint{--bg:#0f3d30;--fg:#eafff7;--fg2:#bfe3d6;--a:#68e4b6;--ona:#04211a;--b:#32765f;--onb:#fff;--c:#cfae66;--onc:#1c1300;--k:#9fd3c0;--w:#e4fff5;--f:#1f5545}
+:root:not([data-theme]) .pal-sand{--bg:#402d13;--fg:#fff5e2;--fg2:#e4d1ae;--a:#ffb860;--ona:#251700;--b:#7c6031;--onb:#fff;--c:#8facdf;--onc:#0f172a;--k:#170f04;--w:#fff3dc;--f:#5a4320}
+}
+[class*="pal-"]{background:var(--bg);color:var(--fg)}
+
+/* The drawings */
+.pix svg{display:block;width:100%;height:auto;overflow:visible}
+.pix .a{fill:var(--a)}.pix .b{fill:var(--b)}.pix .c{fill:var(--c)}.pix .k{fill:var(--k)}.pix .w{fill:var(--w)}.pix .f{fill:var(--f)}
+.pix :is(.la,.lb,.lk,.lw,.da,.db,.dc,.sa,.sb){fill:none}
+.pix :is(.la,.lb,.lk,.lw){stroke-width:4}
+.pix .la,.pix .da,.pix .sa{stroke:var(--a)}.pix .lb,.pix .sb{stroke:var(--b)}.pix .lk{stroke:var(--k)}.pix .lw{stroke:var(--w)}.pix .db{stroke:var(--b)}.pix .dc{stroke:var(--c)}
+.pix :is(.da,.db,.dc){stroke-width:14;stroke-linecap:round}
+.pix .thin{stroke-width:3.4}.pix .hair{stroke-width:1.5}.pix .thinline{stroke-width:1.6}.pix .thick{stroke-width:7;stroke-linecap:round}
+.pix .t{fill:var(--fg);font-family:Inter,system-ui,sans-serif;font-weight:600}
+.pix .t.on{fill:var(--ona)}.pix .t.off,.pix .t.onb{fill:var(--onb)}.pix .t.onc{fill:var(--onc)}.pix .t.onk{fill:var(--w)}
+
+/* Page */
+main.nums{--edge:max(20px,var(--im-edge,clamp(16px,3vw,48px)));padding-bottom:0}
+main.nums .hero{margin-bottom:0!important;padding:clamp(22px,2.6vw,36px) 0 clamp(18px,2vw,28px)}
+main.nums .hero h1{font-size:clamp(2.2rem,4vw,3.2rem)}
+main.nums .hero .lede{margin-top:10px;max-width:none}
+main.nums .crumb{margin-bottom:10px;font-size:.95rem}
+main.nums .crumb a{display:inline-block;padding:10px 0}
+main.nums .bleed{margin-inline:calc(-1*var(--edge));padding-inline:var(--edge)}
+main.nums .huge{display:block;font-family:var(--head);font-weight:700;line-height:.95;letter-spacing:-.02em}
+main.nums .tell{display:block;font-family:var(--sans);font-weight:500;letter-spacing:0;text-wrap:pretty}
+main.nums .where{color:var(--fg2);font-weight:600;font-size:1rem}
+
+/* The large figure */
+.stage{display:grid;gap:22px 5vw;align-items:center;padding-block:clamp(22px,3vw,44px)}
+.stage h2{margin-top:10px;color:var(--fg)}
+.stage .huge{font-size:clamp(3.4rem,8.6vw,7.6rem)}
+.stage .huge.lg{font-size:clamp(2.7rem,6.2vw,5.4rem)}
+.stage .tell{margin-top:16px;font-size:clamp(1.16rem,1.75vw,1.6rem);line-height:1.38}
+.stage .key,.stage .src{margin-top:14px;color:var(--fg2);font-size:.98rem;line-height:1.5}
+.stage .src{margin-top:6px}
+.stage .go{margin-top:22px;gap:10px 12px}
+main.nums .solid,main.nums .line{display:inline-flex;align-items:center;min-height:46px;padding:10px 18px;border-radius:10px;font:600 1rem/1.2 var(--sans);text-decoration:none;border:2px solid var(--fg)}
+main.nums .solid{background:var(--fg);color:var(--bg)}
+main.nums .line{background:transparent;color:var(--fg)}
+main.nums .solid:hover,main.nums .line:hover{text-decoration:underline;text-underline-offset:.2em}
+main.nums [class*="pal-"] :focus-visible,main.nums a[class*="pal-"]:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
+@media(min-width:900px){
+  .stage{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);min-height:min(calc(100svh - 230px),860px)}
+  .stage .pix svg{max-height:min(calc(100svh - 290px),760px)}
+}
+.js .stage.wait>*{visibility:hidden}
+
+/* Choosing */
+.pick{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;padding-block:24px 6px}
+.pick .chips{display:flex;flex-wrap:wrap;gap:8px}
+.pick .chips button{min-height:44px;padding:8px 15px;border:1px solid var(--strong);border-radius:10px;background:none;font:600 .97rem/1.2 var(--sans);color:var(--ink)}
+.pick .chips button[aria-pressed=true]{background:var(--fill);border-color:var(--fill);color:var(--onfill)}
+.pick label{display:flex;align-items:center;gap:10px;font-weight:600}
+.pick select{min-height:44px;padding:8px 12px;border:1px solid var(--strong);border-radius:10px;background:var(--paper);color:var(--ink)}
+.pick .cnt{margin:0;min-height:0;font-size:.97rem}
+html:not(.js) .pick{display:none}
+@media(max-width:699px){.pick .chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*var(--edge));padding:4px var(--edge)}.pick .chips button{flex:none}.pick{gap:12px}.pick .chips{max-width:100vw}}
+
+/* The groups: blocks of solid colour that fill the width in rows of different shapes */
+main.nums .qset{padding:clamp(34px,4vw,60px) 0 0;margin:0}
+main.nums .qset>h2{font-size:clamp(1.7rem,3.2vw,2.5rem);font-weight:700;margin-bottom:18px}
+.quilt{display:flex;flex-wrap:wrap;gap:6px;margin-inline:calc(-1*var(--edge))}
+.quilt .row{display:contents}
+@media(min-width:1180px){html:not(.few) .quilt .row{display:flex;gap:6px;flex:1 0 100%;min-width:0}html:not(.few) .quilt .row .bit{flex-basis:0}}
+.bit{container-type:inline-size;flex:1 1 300px;min-width:0;display:flex;text-decoration:none!important;scroll-margin-top:84px}
+.bit.m{flex:1 1 380px}.bit.l{flex:1.85 1 560px}
+.bit .in{flex:1;min-width:0;display:flex;flex-direction:column;gap:18px;padding:22px clamp(20px,5cqi,34px) 26px}
+.bit .pix{margin:auto 0;transition:transform .35s ease}
+.bit .huge{font-size:clamp(2.5rem,13cqi,4.6rem);margin-top:6px}
+.bit .huge.lg{font-size:clamp(2.1rem,10.5cqi,3.6rem)}
+.bit .tell{margin-top:10px;font-size:1.06rem;line-height:1.45;max-width:36em}
+.bit:hover .tell,.bit:focus-visible .tell{text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+@container (min-width:560px){
+  .bit .in{flex-direction:row;align-items:center;gap:clamp(24px,4cqi,56px);padding-block:26px}
+  .bit .in>.wd{flex:1 1 0;min-width:0}
+  .bit .in>.pix{flex:1.6 1 0;min-width:0}
+  .bit .huge{font-size:clamp(2.7rem,6.6cqi,5.4rem)}.bit .huge.lg{font-size:clamp(2rem,4.7cqi,3.9rem)}
+  .bit .tell{font-size:clamp(1.06rem,1.7cqi,1.35rem)}
+}
+@container (min-width:760px){.bit .in>.pix{flex-grow:2.35}}
+@container (min-width:1100px){.bit .in>.pix{flex:none;width:min(62%,820px)}}
+@media(max-width:699px){.bit,.bit.m,.bit.l{flex-basis:100%}.quilt{gap:4px}}
+.none{padding:40px 0;font-size:1.1rem}
+
+/* A figure's own page */
+.facts{display:grid;gap:clamp(30px,4vw,64px);padding-block:clamp(30px,4vw,60px)}
+.facts h2{font-size:clamp(1.4rem,2.3vw,1.8rem);font-weight:700}
+.facts h2:not(:first-child){margin-top:34px}
+.facts p{margin-top:12px}.facts .top{font-size:clamp(1.12rem,1.5vw,1.3rem);line-height:1.5}
+.facts ul{padding-left:1.15em;margin-top:12px}.facts li{margin-bottom:9px;overflow-wrap:anywhere}
+.facts .scroll{overflow-x:auto;max-height:460px;margin-top:14px;border-block:2px solid var(--ink)}
+.facts table{border-collapse:collapse;width:100%;font-size:.95rem}
+.facts :is(th,td){padding:9px 18px 9px 0;border-bottom:1px solid var(--hair);text-align:left;vertical-align:top}
+.facts thead th{position:sticky;top:0;background:var(--paper);font-weight:600;vertical-align:bottom}
+.facts .n{text-align:right;font-variant-numeric:tabular-nums}.facts tr>:last-child{padding-right:2px}
+.facts .hi td{font-weight:700}
+@media(min-width:1000px){.facts{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+.barsx{margin-top:16px;display:grid;gap:9px;padding:0!important;list-style:none}
+.barsx li{display:grid;grid-template-columns:minmax(92px,30%) 1fr;gap:2px 14px;align-items:center;margin:0}
+.barsx i{display:flex;align-items:center;gap:10px;font-style:normal;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.barsx i::before{content:"";height:24px;width:calc((100% - 5.2em)*var(--v));min-width:2px;background:var(--shelf)}
+.barsx .hot{font-weight:700}.barsx .hot i::before{background:var(--link)}
+.colsx{display:block;width:100%;height:auto;margin-top:16px}
+.colsx rect{fill:var(--shelf)}.colsx .hot{fill:var(--link)}.colsx text{fill:var(--ink);font:600 15px Inter,system-ui,sans-serif}
+main.nums .next>h2{font-size:clamp(1.5rem,2.6vw,2.1rem);font-weight:700;margin-bottom:18px}
+
+/* The pictures put themselves together as they come into view */
+@media (prefers-reduced-motion:no-preference){
+  .js .pix .u{transition:opacity .4s ease,transform .5s cubic-bezier(.2,.8,.3,1);transition-delay:calc(var(--i)*55ms)}
+  .js .pix:not(.in) .u{opacity:0;transform:translateY(12px)}
+  .bit:hover .pix{transform:scale(1.02)}
+}
+@media (prefers-reduced-motion:reduce){.bit .pix{transition:none}}
+@media print{.js .pix .u{opacity:1!important;transform:none!important}.pick,.stage .go{display:none}}

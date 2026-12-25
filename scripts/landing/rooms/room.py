@@ -1,11 +1,10 @@
-"""The Data Room: a state sheet, questions, every explorer, and the By the numbers block."""
+"""The Data Room: a state sheet, questions, and every explorer."""
 import re
 
 from . import states
 from .lib import E, ROOT, fail, js, load
 
 FIRST = "Bihar"  # the state written into the page; a reader picks another
-CARDS = re.compile(r"<!-- by-the-numbers:start -->.*?<!-- by-the-numbers:end -->", re.S)
 ONES = "no one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
 TENS = "x x twenty thirty forty fifty".split()
 
@@ -44,10 +43,9 @@ def build():
     rows = states.sheet()
     ex = src["explorers"]
     by_id = {x["id"]: x for x in ex}
-    explorers = [x for x in ex if x.get("kind") != "tracker"]
     want = load("data/counts.json")["data-explorers"]
-    if len(explorers) != want or len(ex) != want + 1:
-        fail(f"data/counts.json says {want} data explorers and data/explorers.json lists {len(explorers)} beside the scheme tracker")
+    if len(ex) != want:
+        fail(f"data/counts.json says {want} data explorers and data/explorers.json lists {len(ex)}")
     for x in ex:
         if not (ROOT / x["url"].lstrip("/")).exists():
             fail(f"data/explorers.json: {x['url']} is not a page")
@@ -58,9 +56,6 @@ def build():
             f'<li><a href="{x["url"]}"><b>{E(x["title"].replace(" Explorer", ""))}</b><span>{line(x["line"])}</span><small>{E(x["source"].split(" · ")[0])}</small></a></li>'
             for x in ex if x["topic"] == t) + "</ul></section>"
         for t in dict.fromkeys(x["topic"] for x in ex))
-    cards = CARDS.search((ROOT / "explorers.html").read_text(encoding="utf-8"))
-    if not cards:
-        fail("explorers.html has lost its by-the-numbers markers, which scripts/by-the-numbers/build.py writes between")
     main = f"""<div class="hero"><h1>The Data Room</h1>
 <p class="lede">Pick a place and see how its people live, learn, work and wait. Each figure opens the explorer it came from.</p></div>
 <div class="sheetbox" id="sheet"><div class="pickst"><label for="stsel">Your state or union territory</label><select id="stsel" autocomplete="off">{options}</select>
@@ -70,11 +65,10 @@ def build():
 </ol></div>
 <h2>Start with a question</h2>
 <ul class="qs">{questions}</ul>
-<h2>All {want} explorers and the scheme tracker</h2>
+<h2>All {want} explorers</h2>
 <div class="topics">
 {topics}
 </div>
-{cards.group(0)}
 <h2>Why one room?</h2>
 <p class="note">A single survey is a snapshot. Placed side by side, these {word(want)} follow one life. A child sits in an under-equipped classroom (UDISE+), struggles to read a simple paragraph (ASER), falls further behind the syllabus each year (NAS) and in most cases never reaches college (AISHE). The same child grows into the worker counted by PLFS, the migrant traced in the Census, the resident of a city the LEAP index scores and the voter tallied by the Election Commission. The IHDS shows the caste line still drawn in that household, the Energy explorer shows the power it runs on, and the Happy Planet Index sets the life it gets against what it costs the planet.</p>
 <h2>Where the figures come from</h2>

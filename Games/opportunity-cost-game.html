@@ -21,387 +21,34 @@
 <meta name="twitter:description" content="Split a development budget across health, education and livelihoods, and learn opportunity cost: every rupee spent here is a rupee not spent there.">
 <meta name="twitter:image" content="https://www.impactmojo.in/assets/og/games-opportunity-cost-game-a3892fda.jpg">
 <!-- share:end -->
-<!-- ImpactMojo Fonts: Amaranth (h1, h2) + Inter (body and smaller headings) + JetBrains Mono (code); set in js/game-shell.js -->
 <link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="/css/site-chrome.css">
+<link rel="stylesheet" href="/css/game-stage.css">
+<link rel="stylesheet" href="/css/game-art.css">
 <style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --bg:#0F172A;--bg2:#1E293B;--bg3:#334155;
-  --text:#F1F5F9;--text2:#94A3B8;--text3:#64748B;
-  --cyan:#06B6D4;--cyan-dim:#0891B2;--cyan-glow:rgba(6,182,212,.25);
-  --violet:#8B5CF6;--violet-dim:#7C3AED;--violet-glow:rgba(139,92,246,.25);
-  --amber:#F59E0B;--amber-dim:#F59E0B;--amber-glow:rgba(245,158,11,.25);
-  --green:#10B981;--red:#EF4444;
-  --radius:12px;--radius-sm:8px;
-}
-html{font-size:16px}
-body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;line-height:1.6}
-button{font-family:inherit;cursor:pointer;border:none;outline:none}
-.screen{display:none;animation:fadeIn .4s ease}
-.screen.active{display:block}
-@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
-@keyframes countUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-@keyframes slideIn{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:translateX(0)}}
+.tabs .screen.active,.stack{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);align-content:start}
+.tabs .intro.active{padding-top:clamp(4px,8vh,80px)}
+@media (max-width:999px){.tabs .intro.active{padding-top:0}}
+.screen>:is(.btn-start,.btn-restart,.btn-story,.btn-primary,.btn){justify-self:start}
+.big{font:700 3rem/1 Amaranth,Inter,sans-serif;font-variant-numeric:tabular-nums}
+.k,.label{font-size:.86rem;font-weight:600;color:var(--ink2);line-height:1.3}.v,.value{font:700 1.5rem/1.15 Amaranth,Inter,sans-serif;font-variant-numeric:tabular-nums}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
 
-/* Layout */
-.container{max-width:900px;margin:0 auto;padding:24px 20px}
-
-/* Welcome Screen */
-.welcome-header{text-align:center;padding:40px 0 24px}
-.welcome-header h1{font-size:2.4rem;font-weight:800;background:linear-gradient(135deg,var(--cyan),var(--violet),var(--amber));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:8px}
-.welcome-header .subtitle{color:var(--text2);font-size:1.1rem}
-.concept-box{background:var(--bg2);border:1px solid var(--bg3);border-radius:var(--radius);padding:24px;margin:20px 0}
-.concept-box h3{color:var(--cyan);margin-bottom:8px;font-size:1.05rem}
-.concept-box p{color:var(--text2);font-size:.95rem}
-.concept-box .highlight{color:var(--im-ink-warn, #92400E);font-weight:600}
-.agent-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0}
-.agent-card{background:var(--bg2);border-radius:var(--radius);padding:20px;border:1px solid var(--bg3);transition:border-color .2s}
-.agent-card:hover{border-color:var(--cyan)}
-.agent-avatar{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4rem;font-weight:700;margin-bottom:12px}
-.agent-card:first-child .agent-avatar{background:linear-gradient(135deg,var(--cyan),var(--violet))}
-.agent-card:last-child .agent-avatar{background:linear-gradient(135deg,var(--amber),var(--red))}
-.agent-card h4{font-size:1rem;margin-bottom:4px}
-.agent-card .role{color:var(--text3);font-size:.82rem;margin-bottom:8px}
-.agent-card p{color:var(--text2);font-size:.88rem}
-.btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 36px;border-radius:var(--radius);font-size:1rem;font-weight:600;transition:all .2s}
-.btn-primary{background:linear-gradient(135deg,var(--cyan),var(--violet));color:#fff}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(6,182,212,.3)}
-.btn-primary:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
-.center-btn{text-align:center;margin:32px 0}
-
-/* Game Screen */
-.game-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:12px}
-.round-badge{background:var(--bg2);border:1px solid var(--bg3);border-radius:var(--radius-sm);padding:8px 16px;font-size:.9rem;color:var(--text2)}
-.round-badge span{color:var(--cyan);font-weight:700}
-.score-badge{background:var(--bg2);border:1px solid var(--bg3);border-radius:var(--radius-sm);padding:8px 16px;font-size:.9rem;color:var(--text2)}
-.score-badge span{color:var(--im-ink-warn, #92400E);font-weight:700}
-
-/* Allocation UI */
-.alloc-panel{background:var(--bg2);border:1px solid var(--bg3);border-radius:var(--radius);padding:24px;margin-bottom:20px}
-.alloc-panel h3{font-size:1rem;margin-bottom:16px;color:var(--text2)}
-.alloc-bar-container{position:relative;height:56px;border-radius:var(--radius-sm);overflow:hidden;margin-bottom:20px;background:var(--bg3);user-select:none;touch-action:none}
-.alloc-segment{position:absolute;top:0;height:100%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.95rem;color:#fff;transition:width .05s}
-.alloc-segment.health{background:linear-gradient(90deg,#0891B2,var(--cyan));left:0}
-.alloc-segment.education{background:linear-gradient(90deg,var(--violet-dim),var(--violet))}
-.alloc-segment.livelihoods{background:linear-gradient(90deg,var(--amber-dim),var(--amber))}
-.alloc-handle{position:absolute;top:0;width:6px;height:100%;background:rgba(255,255,255,.8);cursor:col-resize;z-index:5;transform:translateX(-3px)}
-.alloc-handle:hover,.alloc-handle.dragging{background:#fff;box-shadow:0 0 12px rgba(255,255,255,.5)}
-
-.sector-details{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
-.sector-detail{background:var(--bg);border-radius:var(--radius-sm);padding:16px;text-align:center}
-.sector-detail .label{font-size:.78rem;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
-.sector-detail .amount{font-size:1.8rem;font-weight:800;margin-bottom:4px}
-.sector-detail .impact-preview{font-size:.85rem;font-weight:600}
-.sector-detail.health .amount{color:var(--cyan)}
-.sector-detail.health .impact-preview{color:var(--cyan-dim)}
-.sector-detail.education .amount{color:var(--violet)}
-.sector-detail.education .impact-preview{color:var(--violet-dim)}
-.sector-detail.livelihoods .amount{color:var(--im-ink-warn, #92400E)}
-.sector-detail.livelihoods .impact-preview{color:var(--amber-dim)}
-
-/* Diminishing returns curve */
-.curve-panel{background:var(--bg2);border:1px solid var(--bg3);border-radius:var(--radius);padding:20px;margin-bottom:20px}
-.curve-panel h3{font-size:.9rem;color:var(--text3);margin-bottom:12px}
-.curve-canvas{width:100%;height:180px;display:block}
-
-/* Results */
-.results-panel{background:var(--bg2);border:1px solid var(--bg3);border-radius:var(--radius);padding:24px;margin-bottom:20px;animation:fadeIn .5s ease}
-.results-panel h3{font-size:1.05rem;margin-bottom:16px}
-.result-row{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-radius:var(--radius-sm);margin-bottom:8px;background:var(--bg)}
-.result-row .name{font-weight:600;min-width:90px}
-.result-row .alloc-mini{display:flex;gap:6px;flex:1;margin:0 16px}
-.result-row .alloc-mini span{font-size:.8rem;padding:3px 8px;border-radius:4px;font-weight:600}
-.result-row .alloc-mini .h{background:rgba(6,182,212,.22);color:#05A0BC}
-.result-row .alloc-mini .e{background:rgba(139,92,246,.22);color:#7C4FDE}
-.result-row .alloc-mini .l{background:rgba(245,158,11,.22);color:#D48A09}
-.result-row .impact-val{font-weight:800;font-size:1.1rem;min-width:60px;text-align:right}
-.result-row.player .impact-val{color:var(--im-ink-good, #047857)}
-.result-row.pallavi .impact-val{color:var(--cyan)}
-.result-row.suresh .impact-val{color:var(--im-ink-warn, #92400E)}
-.result-row .reasoning{font-size:.78rem;color:var(--text3);margin-top:4px}
-
-/* Educational callout */
-.edu-callout{background:linear-gradient(135deg,rgba(6,182,212,.18),rgba(139,92,246,.18));border:1px solid rgba(6,182,212,.3);border-radius:var(--radius);padding:20px;margin:20px 0;animation:slideIn .5s ease}
-.edu-callout h4{color:var(--cyan);margin-bottom:6px;font-size:.95rem}
-.edu-callout p{color:var(--text2);font-size:.9rem}
-
-/* Cumulative chart */
-.chart-panel{background:var(--bg2);border:1px solid var(--bg3);border-radius:var(--radius);padding:20px;margin-bottom:20px}
-.chart-panel h3{font-size:.9rem;color:var(--text3);margin-bottom:12px}
-.chart-canvas{width:100%;height:220px;display:block}
-
-/* End Screen */
-.end-header{text-align:center;padding:32px 0 20px}
-.end-header h2{font-size:2rem;font-weight:800;margin-bottom:8px}
-.final-scores{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin:24px 0}
-.final-score-card{background:var(--bg2);border-radius:var(--radius);padding:24px;text-align:center;border:2px solid transparent;transition:border-color .3s}
-.final-score-card.winner{border-color:var(--im-ink-good, #047857)}
-.final-score-card .rank{font-size:.8rem;color:var(--text3);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
-.final-score-card .name{font-size:1.1rem;font-weight:700;margin-bottom:4px}
-.final-score-card .score{font-size:2.2rem;font-weight:800}
-.final-score-card.player .score{color:var(--im-ink-good, #047857)}
-.final-score-card.pallavi .score{color:var(--cyan)}
-.final-score-card.suresh .score{color:var(--im-ink-warn, #92400E)}
-.optimal-box{background:linear-gradient(135deg,rgba(16,185,129,.18),rgba(6,182,212,.18));border:1px solid rgba(16,185,129,.3);border-radius:var(--radius);padding:24px;margin:24px 0}
-.optimal-box h3{color:var(--im-ink-good, #047857);margin-bottom:8px}
-.optimal-box p{color:var(--text2);font-size:.92rem;margin-bottom:8px}
-.optimal-box .formula{background:var(--bg);border-radius:var(--radius-sm);padding:12px 16px;font-family:'JetBrains Mono',monospace;font-size:.88rem;color:var(--cyan);margin:12px 0}
-
-/* Story Screens */
-.story-screen{position:fixed;top:0;left:0;width:100%;height:100%;background:#0A0A14;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;justify-content:safe center;overflow-y:auto;opacity:0;transition:opacity .8s ease;pointer-events:none}
-/* The back link used to sit beside the story in the same flex row, so on a phone it overlapped the illustration.
-   It now sits on its own row above the story, clear of the shared top bar. */
-.story-screen>.back-link{align-self:flex-start;flex-shrink:0;margin:60px 0 0 16px;color:#F0C75E;text-decoration:underline;text-underline-offset:3px}
-/* The story screens are dark in both themes, but js/game-shell.js forces dark ink on every p, span and a
-   in the light theme (#3D2E1C, 1.4:1 on #0A0A14). Keep the light ink here. */
-body.light-mode .story-screen :is(p,span,li,small,label),body.light-mode .story-modal-overlay :is(p,span,li,small,label){color:#FFF8DC!important}
-body.light-mode #story-intro .back-link{color:#F0C75E!important}
-.story-screen.visible{opacity:1;pointer-events:all}
-.story-content{max-width:860px;width:90%;text-align:center;padding:20px}
-.story-content .story-narrative{color:#FFF8DC;font-size:1.15rem;line-height:1.8;margin:24px 0;font-style:italic;max-width:700px;margin-left:auto;margin-right:auto}
-.story-content .btn-story{display:inline-flex;align-items:center;gap:8px;padding:14px 36px;border-radius:var(--radius);font-size:1.05rem;font-weight:600;background:linear-gradient(135deg,#8B4513,#DAA520);color:#FFF8DC;border:1px solid #DAA520;cursor:pointer;transition:all .3s;font-family:inherit}
-.story-content .btn-story:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(218,165,32,.3)}
-.story-svg-container{margin:0 auto;max-width:800px}
-.story-svg-container svg{width:100%;height:auto;filter:drop-shadow(0 4px 20px rgba(218,165,32,.15))}
-
-/* Mid-game story modal */
-.story-modal-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(10,10,20,.95);z-index:900;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .6s ease;pointer-events:none}
-.story-modal-overlay.visible{opacity:1;pointer-events:all}
-.story-modal{max-width:820px;width:90%;background:var(--bg2);border:1px solid #DAA520;border-radius:var(--radius);padding:32px;text-align:center}
-.story-modal .story-narrative{color:#FFF8DC;font-size:1.05rem;line-height:1.7;margin:20px 0;font-style:italic}
-.story-modal .btn-story{display:inline-flex;align-items:center;gap:8px;padding:12px 32px;border-radius:var(--radius);font-size:1rem;font-weight:600;background:linear-gradient(135deg,#8B4513,#DAA520);color:#FFF8DC;border:1px solid #DAA520;cursor:pointer;transition:all .3s;font-family:inherit}
-.story-modal .btn-story:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(218,165,32,.3)}
-
-/* End screen story art */
-.end-story-art{margin:0 auto 32px;max-width:800px;text-align:center}
-.end-story-art .story-narrative{color:#FFF8DC;font-size:1rem;line-height:1.7;margin:16px 0;font-style:italic}
-.end-story-art svg{width:100%;height:auto;filter:drop-shadow(0 4px 20px rgba(218,165,32,.15))}
-
-/* Kalamkari animation */
-@keyframes kalamkariFadeIn{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
-.kalamkari-animate{animation:kalamkariFadeIn 1.2s ease-out forwards}
-
-/* Responsive */
-@media(max-width:640px){
-  .welcome-header h1{font-size:1.8rem}
-  .agent-cards{grid-template-columns:1fr}
-  .sector-details{grid-template-columns:1fr}
-  .sector-detail{display:flex;align-items:center;gap:12px;text-align:left}
-  .sector-detail .amount{font-size:1.4rem;margin:0}
-  .final-scores{grid-template-columns:1fr}
-  .result-row{flex-direction:column;align-items:flex-start;gap:8px}
-  .result-row .alloc-mini{margin:0}
-  .game-top{flex-direction:column;align-items:stretch;text-align:center}
-  .story-content .story-narrative{font-size:1rem}
-}
-
-/* This page declares one palette and no dark block: in dark mode the site
-   chrome paints the body #0F172A while these tokens stay. The inks above are
-   right on the light surface and about 3:1 on the dark one, so the dark theme
-   takes the brighter pair. */
-@media (prefers-color-scheme: dark){:root{--green:#6EE7B7;--im-accent:#38BDF8;--im-secondary-accent:#A5B4FC;--im-success:#6EE7B7;--red:#FCA5A5;}}
-[data-theme="dark"],body.dark-mode,html.dark{--green:#6EE7B7;--im-accent:#38BDF8;--im-secondary-accent:#A5B4FC;--im-success:#6EE7B7;--red:#FCA5A5;}
-
-/* Ink, not fill: the saturated token stays for backgrounds. */
-:root{--im-ink-good:#047857;--im-ink-warn:#92400E;}
-@media (prefers-color-scheme: dark){:root{--im-ink-good:#6EE7B7;--im-ink-warn:#FCD34D;}}
-[data-theme="dark"],body.dark-mode,html.dark{--im-ink-good:#6EE7B7;--im-ink-warn:#FCD34D;}
-</style>
-<style>
-/* ===== ImpactMojo Design System ===== */
-:root {
-    --im-primary-bg: #0F172A;
-    --im-secondary-bg: #1E293B;
-    --im-accent: #0369A1;
-    --im-accent-hover: #0284C7;
-    --im-secondary-accent: #4F46E5;
-    --im-success: #047857;
-    --im-text-primary: #F1F5F9;
-    --im-text-secondary: #CBD5E1;
-    --im-text-muted: #94A3B8;
-    --im-card-bg: #1E293B;
-    --im-hover-bg: #334155;
-    --im-border: #334155;
-    --im-nav-bg: rgba(15, 23, 42, 0.95);
-    --im-gradient: linear-gradient(135deg, #0EA5E9 0%, #6366F1 100%);
-}
-[data-theme="light"] {
-    --im-primary-bg: #F8FAFC;
-    --im-secondary-bg: #FFFFFF;
-    --im-accent: #0284C7;
-    --im-accent-hover: #0369A1;
-    --im-text-primary: #0F172A;
-    --im-text-secondary: #475569;
-    --im-text-muted: #94A3B8;
-    --im-card-bg: #FFFFFF;
-    --im-hover-bg: #F1F5F9;
-    --im-border: #E2E8F0;
-    --im-nav-bg: rgba(248, 250, 252, 0.95);
-}
-
-/* ImpactMojo Top Bar */
-.im-topbar {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 9999;
-    background: var(--im-nav-bg, rgba(15, 23, 42, 0.95));
-    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-    border-bottom: 1px solid var(--im-border, #334155);
-    padding: 0.5rem 1rem;
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 0.75rem; flex-wrap: wrap;
-    font-family: 'Inter', sans-serif;
-}
-.im-topbar a { text-decoration: none; }
-.im-topbar-left {
-    display: flex; align-items: center; gap: 0.75rem;
-}
-.im-topbar-home {
-    display: flex; align-items: center; gap: 0.5rem;
-    color: var(--im-text-primary, #F1F5F9);
-    font-weight: 700; font-size: 1rem;
-    background: var(--im-gradient);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    background-clip: text;
-}
-.im-topbar-home svg { width: 24px; height: 24px; flex-shrink: 0; }
-.im-topbar-right {
-    display: flex; align-items: center; gap: 0.5rem;
-}
-.im-premium-btn {
-    background: var(--im-gradient);
-    color: #fff !important;
-    padding: 0.35rem 0.85rem;
-    border-radius: 6px;
-    font-size: 0.8rem;
-    font-weight: 600;
-    display: flex; align-items: center; gap: 0.35rem;
-    transition: opacity 0.2s;
-    -webkit-text-fill-color: #fff;
-}
-.im-browse-btn { display: inline-flex; align-items: center; gap: 0.4rem; font-family: 'Inter', sans-serif; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; color: var(--im-text, #1C1917); background: var(--im-surface, #FFFFFF); border: 1.5px solid var(--im-border, #E2E8F0); padding: 0.5rem 1rem; border-radius: 0.5rem; text-decoration: none; transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease; }
-.im-browse-btn:hover { background: #027AB8; color: #FFFFFF; border-color: var(--im-accent, #0EA5E9); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(14, 165, 233, 0.25); }
-.im-browse-btn svg { width: 14px; height: 14px; }
-@media (prefers-color-scheme: dark) { .im-browse-btn { color: rgba(255,255,255,0.9); background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.18); } .im-browse-btn:hover { background: #027AB8; border-color: var(--im-accent, #0EA5E9); color: #FFFFFF; } }
-.im-premium-btn:hover { opacity: 0.9; }
-.im-premium-btn svg { width: 14px; height: 14px; }
-
-/* Theme Selector - 3 mode */
-.im-theme-selector {
-    display: flex; gap: 2px;
-    background: var(--im-card-bg, #1E293B);
-    border: 1px solid var(--im-border, #334155);
-    border-radius: 8px; padding: 2px;
-}
-.im-theme-btn {
-    background: transparent; border: none;
-    color: var(--im-text-secondary, #94A3B8);
-    padding: 6px; border-radius: 5px; cursor: pointer;
-    transition: all 0.2s; display: flex; align-items: center;
-    justify-content: center; width: 30px; height: 30px;
-}
-.im-theme-btn:hover {
-    background: var(--im-hover-bg, #334155);
-    color: var(--im-text-primary, #F1F5F9);
-}
-.im-theme-btn.active {
-    background: #027AB8;
-    color: #fff;
-}
-.im-theme-btn svg { width: 16px; height: 16px; }
-
-/* Paper Plane */
-.im-paper-plane {
-    position: fixed; top: 15%; right: 8%;
-    width: 120px; height: 120px;
-    opacity: 0.15; z-index: 0;
-    pointer-events: none;
-    animation: im-fly 25s ease-in-out infinite;
-}
-[data-theme="light"] .im-paper-plane { opacity: 0.2; }
-@keyframes im-fly {
-    0%, 100% { transform: translate(0, 0) rotate(0deg); }
-    20% { transform: translate(60px, -40px) rotate(12deg); }
-    40% { transform: translate(120px, 30px) rotate(-8deg); }
-    60% { transform: translate(40px, 60px) rotate(15deg); }
-    80% { transform: translate(-30px, 20px) rotate(-5deg); }
-}
-
-/* ImpactMojo Footer */
-.im-footer {
-    background: var(--im-secondary-bg, #1E293B);
-    border-top: 1px solid var(--im-border, #334155);
-    padding: 2rem 1rem; margin-top: auto;
-    font-family: 'Inter', sans-serif;
-    color: var(--im-text-secondary, #94A3B8);
-}
-.im-footer-content {
-    max-width: 1100px; margin: 0 auto;
-}
-.im-footer-made {
-    text-align: center; margin-bottom: 1.5rem;
-    font-size: 0.9rem; color: var(--im-text-muted, #64748B);
-}
-.im-footer-made a { color: var(--im-accent, #0EA5E9); }
-.im-footer-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 1.5rem; margin-bottom: 1.5rem;
-}
-.im-footer-section h4 {
-    font-family: 'Inter', sans-serif;
-    color: var(--im-text-primary, #F1F5F9);
-    font-size: 0.9rem; margin-bottom: 0.75rem;
-    font-weight: 600;
-}
-.im-footer-section ul { list-style: none; padding: 0; margin: 0; }
-.im-footer-section li { margin-bottom: 0.4rem; }
-.im-footer-section a {
-    color: var(--im-text-secondary, #94A3B8);
-    text-decoration: none; font-size: 0.85rem;
-    transition: color 0.2s;
-}
-.im-footer-section a:hover { color: var(--im-accent, #0EA5E9); }
-.im-footer-bottom {
-    text-align: center; padding-top: 1rem;
-    border-top: 1px solid var(--im-border, #334155);
-    font-size: 0.8rem; color: var(--im-text-muted, #64748B);
-}
-.im-footer-bottom p { margin: 0.25rem 0; }
-.im-footer-bottom a { color: var(--im-accent, #0EA5E9); text-decoration: none; }
-
-/* Mobile Responsive */
-@media (max-width: 768px) {
-    .im-topbar { padding: 0.4rem 0.75rem; gap: 0.5rem; }
-    .im-topbar-home { font-size: 0.85rem; }
-    .im-topbar-home svg { width: 20px; height: 20px; }
-    .im-premium-btn { padding: 0.3rem 0.6rem; font-size: 0.75rem; }
-    .im-theme-btn { width: 26px; height: 26px; padding: 4px; }
-    .im-theme-btn svg { width: 14px; height: 14px; }
-    .im-paper-plane { width: 80px; height: 80px; top: 10%; right: 5%; }
-    .im-footer-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
-}
-@media (max-width: 480px) {
-    .im-footer-grid { grid-template-columns: 1fr; }
-    .im-topbar-home span { display: none; }
-}
-
-/* ImpactMojo Global Font Overrides */
-body { font-family: 'Inter', sans-serif !important; }
-h1, h2, h3, h4, h5, h6 { font-family: 'Inter', sans-serif !important; }
-code, pre, .monospace, kbd, samp { font-family: 'JetBrains Mono', monospace !important; }
-/* Phone: the bar carries six controls and ran 100px past the screen, cutting off Premium and the theme buttons. Browse is hidden (the logo goes home), Premium becomes an icon, and the system-theme button goes (light and dark stay), so the bar stays on one row. */
-@media (max-width: 640px) {
-    .im-topbar { flex-wrap: nowrap; }
-    .im-topbar-right { flex: 1 1 0; min-width: 0; flex-wrap: nowrap; justify-content: flex-end; gap: 0.3rem; }
-    .im-browse-btn { display: none !important; }
-    .im-premium-btn { font-size: 0 !important; gap: 0 !important; padding: 0.45rem !important; min-width: 36px; min-height: 36px; justify-content: center; }
-    .im-premium-btn svg { width: 18px; height: 18px; }
-    .im-theme-btn[data-imtheme="system"] { display: none; }
-    .im-theme-btn { width: 34px; height: 34px; }
-    .im-topbar-home, .im-topbar-right .auth-logged-out, .im-topbar-right .auth-logged-in { display: inline-flex; align-items: center; min-height: 36px; }
-    .tab-btn { min-height: 40px; }
-}
+#story-intro .story-content{padding-top:clamp(4px,8vh,80px)}@media (max-width:999px){#story-intro .story-content{padding-top:0}}.btn-story{margin-top:20px}
+.story-modal-overlay{display:none}.story-modal-overlay.visible{display:block}
+.subtitle{margin-top:10px!important;font-size:1.12rem;color:var(--ink2)}.concept-box p{margin-top:8px}.highlight{font-weight:700}
+.center-btn{position:sticky;bottom:0;z-index:2;padding:10px 0;background:var(--paper)}
+.game-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 18px;padding-bottom:10px;border-bottom:2px solid var(--ink);font-weight:600}.game-top span{font:700 1.35rem/1 Amaranth,Inter,sans-serif;font-variant-numeric:tabular-nums}
+.tabs #screen-game.active{gap:16px}#round-results{display:grid;gap:18px;order:-1;scroll-margin-top:170px}#round-results[style*="none"]{display:none}.game-top{order:-2}#screen-game:has(#round-results:not([style*="none"])) :is(.alloc-panel,.curve-panel,.go){display:none}
+.alloc-bar-container{position:relative;height:64px;margin:14px 0 0;border-radius:12px;background:var(--track);touch-action:none;user-select:none}.alloc-segment{position:absolute;inset:0 auto 0 0;display:grid;place-items:center;overflow:hidden;color:#fff;font:700 1.35rem/1 Amaranth,Inter,sans-serif}.alloc-segment.health{background:var(--c-sky);border-radius:12px 0 0 12px}.alloc-segment.education{background:var(--c-violet)}.alloc-segment.livelihoods{background:var(--c-amber);border-radius:0 12px 12px 0}
+.alloc-handle{position:absolute;top:-6px;bottom:-6px;width:44px;margin-left:-22px;cursor:ew-resize;touch-action:none;z-index:1}.alloc-handle::before{content:"";position:absolute;inset:0 15px;border:3px solid var(--paper);border-radius:8px;background:var(--ink)}.alloc-handle:focus-visible,.alloc-handle.dragging{outline:3px solid var(--s-sky);outline-offset:-8px;border-radius:14px}
+.sector-details{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}.sector-detail .label{font-weight:700;font-size:.95rem}.health .label{color:var(--i-blue)}.education .label{color:var(--i-violet)}.livelihoods .label{color:var(--i-amber)}.amount{font:700 2.3rem/1.1 Amaranth,Inter,sans-serif;font-variant-numeric:tabular-nums}.impact-preview{font-size:.94rem;color:var(--ink2);font-variant-numeric:tabular-nums}
+.gs-main canvas.curve-canvas{height:190px}.gs-main canvas.chart-canvas{height:220px}
+.result-row{display:grid;grid-template-columns:minmax(0,1fr) auto 3.6rem;gap:6px 14px;align-items:center;padding:11px 0;border-bottom:1px solid var(--hair)}.result-row .name{font-weight:700}.reasoning{font-size:.9rem;line-height:1.4;color:var(--ink2)}.alloc-mini{display:flex;gap:4px}.alloc-mini span{min-width:46px;padding:4px 6px;border-radius:6px;font-size:.86rem;font-weight:700;text-align:center;background:var(--t-blue);color:var(--i-blue)}.alloc-mini .e{background:var(--t-violet);color:var(--i-violet)}.alloc-mini .l{background:var(--t-amber);color:var(--i-amber)}.impact-val{font:700 1.45rem/1 Amaranth,Inter,sans-serif;text-align:right;font-variant-numeric:tabular-nums}
+.edu-callout{padding:16px 20px;border-radius:14px;background:var(--t-green)}.edu-callout p,.optimal-box p{margin-top:8px}
+#screen-end .story-narrative{margin:0!important;font:700 1.28rem/1.4 Amaranth,Inter,sans-serif}.end-header{order:-1}.final-scores{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:14px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--hair)}.rank{font-size:.88rem;font-weight:600;color:var(--ink2)}.final-score-card .name{font-weight:700}.final-score-card .score{font:700 1.9rem/1.15 Amaranth,Inter,sans-serif;font-variant-numeric:tabular-nums}.winner .score{color:var(--i-green)}
+.optimal-box h3{font:700 1.4rem/1.2 Amaranth,Inter,sans-serif}.formula{margin:10px 0;padding:12px 16px;border-radius:10px;background:var(--t-slate);font-size:.95rem;font-variant-numeric:tabular-nums}code{font:600 .95em ui-monospace,Menlo,monospace}
+@media (max-width:480px){.result-row{grid-template-columns:minmax(0,1fr) auto}.result-row>:first-child{grid-column:1/3}.sector-details{gap:8px}.amount{font-size:1.9rem}.gs-main canvas.curve-canvas{height:170px}}
 </style>
 <!-- Google Analytics -->
 <script async src="/js/ga-load.js"></script>
@@ -410,11 +57,6 @@ code, pre, .monospace, kbd, samp { font-family: 'JetBrains Mono', monospace !imp
 
 <meta name="robots" content="index, follow">
 
-<style>
-/* Body clears fixed im-topbar (added by site-wide audit fix) */
-body { padding-top: 56px; }
-@media (max-width: 768px) { body { padding-top: 52px; } }
-</style>
 <link rel="icon" type="image/png" href="/assets/images/favicon.png">
 <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
 <script type="application/ld+json">
@@ -432,483 +74,34 @@ body { padding-top: 56px; }
   }
 }
 </script>
-<style>
-.back-link{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;color:inherit;text-decoration:none;margin-bottom:12px;transition:opacity .2s}
-.back-link:hover{opacity:1;text-decoration:none}
-</style>
 </head>
-<body>
-<!-- ImpactMojo Top Bar -->
-<div class="im-topbar" id="imTopbar">
-    <div class="im-topbar-left">
-        <a href="../index.html" class="im-topbar-home">
-            <img src="/assets/images/ImpactMojo%20Logo.png" alt="ImpactMojo" width="24" height="24" style="border-radius:4px;">
-            <span>ImpactMojo</span>
-        </a>
-    </div>
-    <div class="im-topbar-right">
-        <a href="/catalog.html" class="im-browse-btn" title="Browse all content"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Browse</a>
-    
-        <a href="../premium.html" class="im-premium-btn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-            Membership
-        </a>
-        <div class="im-theme-selector" aria-label="Theme selection">
-            <button class="im-theme-btn" data-imtheme="system" title="System theme" aria-label="Use system theme">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-            </button>
-            <button class="im-theme-btn" data-imtheme="light" title="Light theme" aria-label="Use light theme">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-            </button>
-            <button class="im-theme-btn" data-imtheme="dark" title="Dark theme" aria-label="Use dark theme">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-            </button>
-        </div>
-    </div>
-</div>
-
-
+<body class="gs tabs">
+<a href="#main-content" class="skip-link">Skip to the game</a>
+<main class="gs-main" id="main-content">
+<div class="gs-view"><div class="gs-scene" data-scene="opportunity"></div></div>
+<div class="gs-side" tabindex="-1">
+<p class="gs-bar gs-new" data-keep><a href="/Games/">All simulations</a><b>The Opportunity Cost Game</b></p>
 <!-- ===== STORY INTRO SCREEN ===== -->
 <div id="story-intro" class="story-screen">
-  <a href="/game-library.html" class="back-link">← Back to Games</a>
-<div class="story-content">
-  <div class="story-svg-container kalamkari-animate">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" style="min-height:300px">
-      <defs>
-        <!-- Kalamkari bark texture pattern -->
-        <pattern id="bark-texture" x="0" y="0" width="6" height="6" patternUnits="userSpaceOnUse">
-          <line x1="0" y1="0" x2="6" y2="6" stroke="#5C3317" stroke-width="0.5" opacity="0.6"/>
-          <line x1="3" y1="0" x2="9" y2="6" stroke="#6B4226" stroke-width="0.3" opacity="0.4"/>
-        </pattern>
-        <!-- Paisley fill pattern -->
-        <pattern id="paisley-fill" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
-          <circle cx="5" cy="5" r="1.5" fill="#DAA520" opacity="0.3"/>
-          <path d="M10,2 Q14,5 10,10 Q6,5 10,2Z" fill="none" stroke="#8B4513" stroke-width="0.5" opacity="0.4"/>
-          <circle cx="15" cy="15" r="1" fill="#556B2F" opacity="0.3"/>
-        </pattern>
-        <!-- Floral scrollwork pattern for border -->
-        <pattern id="border-vine" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
-          <path d="M0,20 Q10,10 20,20 Q30,30 40,20" fill="none" stroke="#8B4513" stroke-width="0.8"/>
-          <circle cx="10" cy="15" r="2" fill="#800020" opacity="0.6"/>
-          <circle cx="30" cy="25" r="2" fill="#800020" opacity="0.6"/>
-          <path d="M18,18 Q20,14 22,18" fill="none" stroke="#556B2F" stroke-width="0.5"/>
-        </pattern>
-        <!-- Leaf vein pattern -->
-        <pattern id="leaf-veins" x="0" y="0" width="8" height="8" patternUnits="userSpaceOnUse">
-          <line x1="4" y1="0" x2="4" y2="8" stroke="#3D5C1E" stroke-width="0.3" opacity="0.5"/>
-          <line x1="0" y1="4" x2="4" y2="2" stroke="#3D5C1E" stroke-width="0.2" opacity="0.4"/>
-          <line x1="8" y1="4" x2="4" y2="2" stroke="#3D5C1E" stroke-width="0.2" opacity="0.4"/>
-        </pattern>
-      </defs>
-
-      <!-- ====== FLORAL BORDER ====== -->
-      <!-- Top border vine -->
-      <path d="M30,18 Q60,4 90,18 Q120,32 150,18 Q180,4 210,18 Q240,32 270,18 Q300,4 330,18 Q360,32 390,18 Q420,4 450,18 Q480,32 510,18 Q540,4 570,18 Q600,32 630,18 Q660,4 690,18 Q720,32 750,18" fill="none" stroke="#8B4513" stroke-width="1.2"/>
-      <path d="M30,22 Q60,8 90,22 Q120,36 150,22 Q180,8 210,22 Q240,36 270,22 Q300,8 330,22 Q360,36 390,22 Q420,8 450,22 Q480,36 510,22 Q540,8 570,22 Q600,36 630,22 Q660,8 690,22 Q720,36 750,22" fill="none" stroke="#800020" stroke-width="0.6"/>
-      <!-- Top border flowers -->
-      <g fill="#800020" stroke="#8B4513" stroke-width="0.5">
-        <circle cx="90" cy="14" r="4"/><circle cx="84" cy="16" r="2.5"/><circle cx="96" cy="16" r="2.5"/><circle cx="88" cy="10" r="2.5"/><circle cx="92" cy="10" r="2.5"/>
-        <circle cx="270" cy="14" r="4"/><circle cx="264" cy="16" r="2.5"/><circle cx="276" cy="16" r="2.5"/><circle cx="268" cy="10" r="2.5"/><circle cx="272" cy="10" r="2.5"/>
-        <circle cx="450" cy="14" r="4"/><circle cx="444" cy="16" r="2.5"/><circle cx="456" cy="16" r="2.5"/><circle cx="448" cy="10" r="2.5"/><circle cx="452" cy="10" r="2.5"/>
-        <circle cx="630" cy="14" r="4"/><circle cx="624" cy="16" r="2.5"/><circle cx="636" cy="16" r="2.5"/><circle cx="628" cy="10" r="2.5"/><circle cx="632" cy="10" r="2.5"/>
-      </g>
-      <!-- Top border leaves -->
-      <g fill="#556B2F" stroke="#3D5C1E" stroke-width="0.5" opacity="0.8">
-        <ellipse cx="120" cy="12" rx="6" ry="3" transform="rotate(20,120,12)"/>
-        <ellipse cx="180" cy="20" rx="6" ry="3" transform="rotate(-15,180,20)"/>
-        <ellipse cx="330" cy="12" rx="6" ry="3" transform="rotate(25,330,12)"/>
-        <ellipse cx="390" cy="20" rx="6" ry="3" transform="rotate(-10,390,20)"/>
-        <ellipse cx="510" cy="12" rx="6" ry="3" transform="rotate(15,510,12)"/>
-        <ellipse cx="570" cy="20" rx="6" ry="3" transform="rotate(-20,570,20)"/>
-        <ellipse cx="690" cy="12" rx="6" ry="3" transform="rotate(10,690,12)"/>
-      </g>
-
-      <!-- Bottom border vine -->
-      <path d="M30,480 Q60,466 90,480 Q120,494 150,480 Q180,466 210,480 Q240,494 270,480 Q300,466 330,480 Q360,494 390,480 Q420,466 450,480 Q480,494 510,480 Q540,466 570,480 Q600,494 630,480 Q660,466 690,480 Q720,494 750,480" fill="none" stroke="#8B4513" stroke-width="1.2"/>
-      <g fill="#800020" stroke="#8B4513" stroke-width="0.5">
-        <circle cx="150" cy="480" r="3.5"/><circle cx="145" cy="478" r="2"/><circle cx="155" cy="478" r="2"/>
-        <circle cx="390" cy="480" r="3.5"/><circle cx="385" cy="478" r="2"/><circle cx="395" cy="478" r="2"/>
-        <circle cx="630" cy="480" r="3.5"/><circle cx="625" cy="478" r="2"/><circle cx="635" cy="478" r="2"/>
-      </g>
-
-      <!-- Left border vine -->
-      <path d="M18,30 Q4,60 18,90 Q32,120 18,150 Q4,180 18,210 Q32,240 18,270 Q4,300 18,330 Q32,360 18,390 Q4,420 18,450 Q32,465 18,480" fill="none" stroke="#8B4513" stroke-width="1"/>
-      <g fill="#556B2F" stroke="#3D5C1E" stroke-width="0.4">
-        <ellipse cx="14" cy="90" rx="3" ry="6" transform="rotate(10,14,90)"/>
-        <ellipse cx="14" cy="210" rx="3" ry="6" transform="rotate(-10,14,210)"/>
-        <ellipse cx="14" cy="330" rx="3" ry="6" transform="rotate(10,14,330)"/>
-      </g>
-      <!-- Right border vine -->
-      <path d="M782,30 Q796,60 782,90 Q768,120 782,150 Q796,180 782,210 Q768,240 782,270 Q796,300 782,330 Q768,360 782,390 Q796,420 782,450 Q768,465 782,480" fill="none" stroke="#8B4513" stroke-width="1"/>
-      <g fill="#556B2F" stroke="#3D5C1E" stroke-width="0.4">
-        <ellipse cx="786" cy="150" rx="3" ry="6" transform="rotate(-10,786,150)"/>
-        <ellipse cx="786" cy="270" rx="3" ry="6" transform="rotate(10,786,270)"/>
-        <ellipse cx="786" cy="390" rx="3" ry="6" transform="rotate(-10,786,390)"/>
-      </g>
-
-      <!-- Corner medallions -->
-      <g stroke="#8B4513" stroke-width="0.8" fill="none">
-        <!-- Top-left -->
-        <circle cx="24" cy="24" r="10"/><circle cx="24" cy="24" r="6"/><circle cx="24" cy="24" r="2" fill="#DAA520"/>
-        <path d="M24,14 Q28,19 24,24 Q20,19 24,14Z" fill="#800020" opacity="0.5"/>
-        <path d="M34,24 Q29,28 24,24 Q29,20 34,24Z" fill="#800020" opacity="0.5"/>
-        <path d="M24,34 Q20,29 24,24 Q28,29 24,34Z" fill="#800020" opacity="0.5"/>
-        <path d="M14,24 Q19,20 24,24 Q19,28 14,24Z" fill="#800020" opacity="0.5"/>
-        <!-- Top-right -->
-        <circle cx="776" cy="24" r="10"/><circle cx="776" cy="24" r="6"/><circle cx="776" cy="24" r="2" fill="#DAA520"/>
-        <path d="M776,14 Q780,19 776,24 Q772,19 776,14Z" fill="#800020" opacity="0.5"/>
-        <path d="M786,24 Q781,28 776,24 Q781,20 786,24Z" fill="#800020" opacity="0.5"/>
-        <!-- Bottom-left -->
-        <circle cx="24" cy="476" r="10"/><circle cx="24" cy="476" r="6"/><circle cx="24" cy="476" r="2" fill="#DAA520"/>
-        <path d="M24,466 Q28,471 24,476 Q20,471 24,466Z" fill="#800020" opacity="0.5"/>
-        <path d="M34,476 Q29,480 24,476 Q29,472 34,476Z" fill="#800020" opacity="0.5"/>
-        <!-- Bottom-right -->
-        <circle cx="776" cy="476" r="10"/><circle cx="776" cy="476" r="6"/><circle cx="776" cy="476" r="2" fill="#DAA520"/>
-        <path d="M776,466 Q780,471 776,476 Q772,471 776,466Z" fill="#800020" opacity="0.5"/>
-        <path d="M766,476 Q771,472 776,476 Q771,480 766,476Z" fill="#800020" opacity="0.5"/>
-      </g>
-
-      <!-- ====== GROUND LINE ====== -->
-      <path d="M120,400 Q200,405 300,398 Q400,392 500,398 Q600,405 680,400" fill="none" stroke="#8B4513" stroke-width="1.5"/>
-      <path d="M140,404 Q250,410 400,402 Q550,395 660,404" fill="none" stroke="#5C3317" stroke-width="0.8"/>
-
-      <!-- ====== ROOTS WITH PAISLEY ====== -->
-      <g stroke="#8B4513" stroke-width="1.5" fill="none">
-        <!-- Main roots -->
-        <path d="M400,400 Q370,430 340,450 Q310,465 280,470"/>
-        <path d="M400,400 Q380,435 360,455 Q340,470 310,475"/>
-        <path d="M400,400 Q420,430 450,448 Q480,462 510,465"/>
-        <path d="M400,400 Q430,435 460,455 Q490,468 520,470"/>
-        <path d="M400,400 Q395,440 388,460 Q382,475 380,480"/>
-        <path d="M400,400 Q405,440 412,460 Q418,475 420,478"/>
-      </g>
-      <!-- Paisley shapes in roots -->
-      <g fill="none" stroke="#DAA520" stroke-width="0.8">
-        <path d="M310,460 Q320,445 330,460 Q320,470 310,460Z"/>
-        <path d="M315,462 Q320,452 325,462" fill="#DAA520" opacity="0.2"/>
-        <circle cx="320" cy="458" r="1.5" fill="#DAA520" opacity="0.4"/>
-        <path d="M470,455 Q480,440 490,455 Q480,468 470,455Z"/>
-        <path d="M475,457 Q480,447 485,457" fill="#DAA520" opacity="0.2"/>
-        <circle cx="480" cy="453" r="1.5" fill="#DAA520" opacity="0.4"/>
-        <path d="M380,468 Q390,455 400,468 Q390,478 380,468Z"/>
-        <path d="M385,470 Q390,460 395,470" fill="#DAA520" opacity="0.2"/>
-        <circle cx="390" cy="466" r="1.5" fill="#DAA520" opacity="0.4"/>
-      </g>
-      <!-- Root tendrils -->
-      <g stroke="#5C3317" stroke-width="0.6" fill="none" opacity="0.7">
-        <path d="M280,470 Q270,472 260,468"/><path d="M280,470 Q275,478 268,480"/>
-        <path d="M510,465 Q520,462 530,465"/><path d="M510,465 Q515,472 525,475"/>
-        <path d="M340,450 Q330,448 322,442"/>
-        <path d="M450,448 Q460,445 468,440"/>
-      </g>
-
-      <!-- ====== TRUNK ====== -->
-      <path d="M380,400 Q375,350 370,300 Q365,250 368,200 Q370,170 375,150" fill="#8B4513" stroke="#5C3317" stroke-width="1"/>
-      <path d="M420,400 Q425,350 428,300 Q432,250 430,200 Q428,170 425,150" fill="#8B4513" stroke="#5C3317" stroke-width="1"/>
-      <!-- Trunk fill -->
-      <path d="M380,400 Q375,350 370,300 Q365,250 368,200 Q370,170 375,150 L425,150 Q428,170 430,200 Q432,250 428,300 Q425,350 420,400 Z" fill="url(#bark-texture)" stroke="#5C3317" stroke-width="1.2"/>
-      <!-- Bark detail lines -->
-      <g stroke="#5C3317" stroke-width="0.5" opacity="0.6">
-        <path d="M385,390 Q387,360 386,340"/>
-        <path d="M390,380 Q393,350 392,320"/>
-        <path d="M395,395 Q398,360 397,330"/>
-        <path d="M400,385 Q402,355 401,325"/>
-        <path d="M405,395 Q407,365 406,335"/>
-        <path d="M410,390 Q412,360 411,330"/>
-        <path d="M415,385 Q416,355 415,325"/>
-        <path d="M388,300 Q392,270 390,240"/>
-        <path d="M395,290 Q398,260 396,230"/>
-        <path d="M402,295 Q405,265 403,235"/>
-        <path d="M410,300 Q413,270 411,240"/>
-        <path d="M415,290 Q417,260 416,230"/>
-        <path d="M392,230 Q395,200 394,180"/>
-        <path d="M400,225 Q403,195 401,175"/>
-        <path d="M408,230 Q410,200 409,180"/>
-      </g>
-      <!-- Trunk knots -->
-      <ellipse cx="395" cy="320" rx="6" ry="4" fill="none" stroke="#5C3317" stroke-width="0.8"/>
-      <ellipse cx="405" cy="260" rx="5" ry="3" fill="none" stroke="#5C3317" stroke-width="0.8"/>
-
-      <!-- ====== BRANCHING POINT ====== -->
-      <path d="M375,150 Q380,140 400,130 Q420,140 425,150" fill="#8B4513" stroke="#5C3317" stroke-width="1"/>
-
-      <!-- ====== LEFT BRANCH — HEALTH (Cyan/Teal accents) ====== -->
-      <g id="branch-health">
-        <!-- Main branch -->
-        <path d="M375,150 Q340,120 300,100 Q260,82 230,70" fill="none" stroke="#8B4513" stroke-width="4"/>
-        <path d="M375,150 Q340,125 300,108 Q260,92 230,82" fill="none" stroke="#5C3317" stroke-width="0.6"/>
-        <!-- Sub-branches -->
-        <path d="M340,118 Q320,100 300,85 Q285,75 270,68" fill="none" stroke="#8B4513" stroke-width="2.5"/>
-        <path d="M310,105 Q290,90 270,82" fill="none" stroke="#8B4513" stroke-width="1.8"/>
-        <path d="M300,100 Q280,108 258,102" fill="none" stroke="#8B4513" stroke-width="1.5"/>
-        <path d="M270,88 Q250,78 235,72" fill="none" stroke="#8B4513" stroke-width="1.2"/>
-        <!-- Heart-shaped leaves (Health) -->
-        <g fill="#556B2F" stroke="#3D5C1E" stroke-width="0.6">
-          <path d="M230,70 Q225,60 230,55 Q235,60 240,55 Q245,60 240,70 L230,70Z"/><!-- heart leaf -->
-          <line x1="235" y1="56" x2="235" y2="70" stroke="#3D5C1E" stroke-width="0.3"/>
-          <path d="M232,62 L235,60" stroke="#3D5C1E" stroke-width="0.2"/>
-          <path d="M238,62 L235,60" stroke="#3D5C1E" stroke-width="0.2"/>
-        </g>
-        <g fill="#556B2F" stroke="#3D5C1E" stroke-width="0.6">
-          <path d="M268,65 Q263,55 268,50 Q273,55 278,50 Q283,55 278,65 L268,65Z"/>
-          <line x1="273" y1="52" x2="273" y2="65" stroke="#3D5C1E" stroke-width="0.3"/>
-          <path d="M270,58 L273,56" stroke="#3D5C1E" stroke-width="0.2"/>
-          <path d="M276,58 L273,56" stroke="#3D5C1E" stroke-width="0.2"/>
-        </g>
-        <g fill="#556B2F" stroke="#3D5C1E" stroke-width="0.6">
-          <path d="M255,98 Q250,88 255,83 Q260,88 265,83 Q270,88 265,98 L255,98Z"/>
-          <line x1="260" y1="85" x2="260" y2="98" stroke="#3D5C1E" stroke-width="0.3"/>
-        </g>
-        <g fill="#6B8E3D" stroke="#3D5C1E" stroke-width="0.6">
-          <path d="M290,80 Q285,70 290,65 Q295,70 300,65 Q305,70 300,80 L290,80Z"/>
-          <line x1="295" y1="67" x2="295" y2="80" stroke="#3D5C1E" stroke-width="0.3"/>
-        </g>
-        <!-- Open hand leaf -->
-        <g fill="#556B2F" stroke="#3D5C1E" stroke-width="0.5" transform="translate(240,82) scale(0.7)">
-          <path d="M0,15 Q-2,8 0,0 Q2,8 4,0 Q5,8 8,2 Q7,10 10,5 Q8,12 12,8 Q9,14 6,18 L0,15Z"/>
-        </g>
-        <!-- Medicine vessel (small pot) -->
-        <g transform="translate(248,58)" stroke="#1A237E" stroke-width="0.8" fill="none">
-          <path d="M0,8 Q0,3 3,0 Q6,0 8,3 Q9,6 8,8 L0,8Z" fill="#1A237E" opacity="0.3"/>
-          <line x1="4" y1="0" x2="4" y2="-3"/>
-          <circle cx="4" cy="-4" r="1.5" fill="#DAA520" opacity="0.6"/>
-          <path d="M1,5 L7,5" stroke-width="0.4"/>
-          <path d="M1,6.5 L7,6.5" stroke-width="0.4"/>
-        </g>
-        <!-- Another medicine vessel -->
-        <g transform="translate(280,72)" stroke="#1A237E" stroke-width="0.7" fill="none">
-          <ellipse cx="4" cy="6" rx="4" ry="3" fill="#1A237E" opacity="0.25"/>
-          <path d="M1,4 Q1,1 4,0 Q7,1 7,4" fill="#1A237E" opacity="0.2"/>
-          <line x1="4" y1="0" x2="4" y2="-2.5"/>
-          <path d="M2.5,-2.5 L5.5,-2.5" stroke-width="0.5"/>
-        </g>
-        <!-- Health label -->
-        <text x="240" y="48" fill="#FFF8DC" font-size="11" font-weight="600" font-family="serif" text-anchor="middle" opacity="0.85">Health</text>
-      </g>
-
-      <!-- ====== CENTER BRANCH — EDUCATION (Violet accents) ====== -->
-      <g id="branch-education">
-        <!-- Main branch -->
-        <path d="M400,130 Q400,100 400,75 Q400,55 400,42" fill="none" stroke="#8B4513" stroke-width="4"/>
-        <path d="M395,130 Q395,100 395,75" fill="none" stroke="#5C3317" stroke-width="0.6"/>
-        <!-- Sub-branches -->
-        <path d="M400,90 Q380,70 365,55" fill="none" stroke="#8B4513" stroke-width="2"/>
-        <path d="M400,90 Q420,70 435,55" fill="none" stroke="#8B4513" stroke-width="2"/>
-        <path d="M400,70 Q388,55 378,45" fill="none" stroke="#8B4513" stroke-width="1.5"/>
-        <path d="M400,70 Q412,55 422,45" fill="none" stroke="#8B4513" stroke-width="1.5"/>
-        <path d="M400,55 Q395,42 392,35" fill="none" stroke="#8B4513" stroke-width="1.2"/>
-        <path d="M400,55 Q405,42 408,35" fill="none" stroke="#8B4513" stroke-width="1.2"/>
-        <!-- Book-shaped leaves -->
-        <g fill="#556B2F" stroke="#3D5C1E" stroke-width="0.5">
-          <!-- Book leaf 1 -->
-          <rect x="357" y="42" width="14" height="10" rx="1" fill="#556B2F"/>
-          <line x1="364" y1="42" x2="364" y2="52" stroke="#3D5C1E" stroke-width="0.6"/>
-          <line x1="359" y1="44" x2="363" y2="44" stroke="#3D5C1E" stroke-width="0.3"/>
-          <line x1="359" y1="46" x2="363" y2="46" stroke="#3D5C1E" stroke-width="0.3"/>
-          <line x1="365" y1="44" x2="369" y2="44" stroke="#3D5C1E" stroke-width="0.3"/>
-          <line x1="365" y1="46" x2="369" y2="46" stroke="#3D5C1E" stroke-width="0.3"/>
-        </g>
-        <g fill="#6B8E3D" stroke="#3D5C1E" stroke-width="0.5">
-          <!-- Book leaf 2 -->
-          <rect x="428" y="42" width="14" height="10" rx="1"/>
-          <line x1="435" y1="42" x2="435" y2="52" stroke="#3D5C1E" stroke-width="0.6"/>
-          <line x1="430" y1="44" x2="434" y2="44" stroke="#3D5C1E" stroke-width="0.3"/>
-          <line x1="430" y1="46" x2="434" y2="46" stroke="#3D5C1E" stroke-width="0.3"/>
-          <line x1="436" y1="44" x2="440" y2="44" stroke="#3D5C1E" stroke-width="0.3"/>
-          <line x1="436" y1="46" x2="440" y2="46" stroke="#3D5C1E" stroke-width="0.3"/>
-        </g>
-        <!-- Scroll leaves -->
-        <g fill="#556B2F" stroke="#3D5C1E" stroke-width="0.5">
-          <path d="M375,40 Q372,34 376,30 Q380,26 384,30 L384,40 Q380,42 375,40Z"/>
-          <path d="M377,32 Q379,30 381,32" stroke-width="0.3" fill="none"/>
-          <path d="M377,35 L381,35" stroke-width="0.3"/>
-          <path d="M377,37 L381,37" stroke-width="0.3"/>
-        </g>
-        <g fill="#6B8E3D" stroke="#3D5C1E" stroke-width="0.5">
-          <path d="M416,40 Q413,34 417,30 Q421,26 425,30 L425,40 Q421,42 416,40Z"/>
-          <path d="M418,32 Q420,30 422,32" stroke-width="0.3" fill="none"/>
-          <path d="M418,35 L422,35" stroke-width="0.3"/>
-          <path d="M418,37 L422,37" stroke-width="0.3"/>
-        </g>
-        <!-- Regular leaves with veins -->
-        <g fill="#556B2F" stroke="#3D5C1E" stroke-width="0.5">
-          <ellipse cx="392" cy="32" rx="5" ry="9" transform="rotate(-10,392,32)"/>
-          <line x1="392" y1="24" x2="392" y2="40" stroke="#3D5C1E" stroke-width="0.3"/>
-          <path d="M390,28 L392,27" stroke-width="0.2"/><path d="M394,28 L392,27" stroke-width="0.2"/>
-          <path d="M390,33 L392,32" stroke-width="0.2"/><path d="M394,33 L392,32" stroke-width="0.2"/>
-        </g>
-        <g fill="#6B8E3D" stroke="#3D5C1E" stroke-width="0.5">
-          <ellipse cx="408" cy="32" rx="5" ry="9" transform="rotate(10,408,32)"/>
-          <line x1="408" y1="24" x2="408" y2="40" stroke="#3D5C1E" stroke-width="0.3"/>
-          <path d="M406,28 L408,27" stroke-width="0.2"/><path d="M410,28 L408,27" stroke-width="0.2"/>
-        </g>
-        <!-- Diya (oil lamp) -->
-        <g transform="translate(395,58)" stroke="#DAA520" stroke-width="0.7" fill="none">
-          <path d="M0,8 Q2,4 5,3 Q8,4 10,8 L8,10 Q5,9 2,10 Z" fill="#DAA520" opacity="0.35"/>
-          <path d="M5,3 Q5,0 5,-1" stroke="#DAA520" stroke-width="0.5"/>
-          <path d="M3,-1 Q5,-4 7,-1" fill="#F59E0B" opacity="0.6" stroke="none"/>
-          <circle cx="5" cy="-2.5" r="1" fill="#F59E0B" opacity="0.5"/>
-        </g>
-        <!-- Education label -->
-        <text x="400" y="25" fill="#FFF8DC" font-size="11" font-weight="600" font-family="serif" text-anchor="middle" opacity="0.85">Education</text>
-      </g>
-
-      <!-- ====== RIGHT BRANCH — LIVELIHOODS (Amber accents) ====== -->
-      <g id="branch-livelihoods">
-        <!-- Main branch -->
-        <path d="M425,150 Q460,120 500,100 Q540,82 570,70" fill="none" stroke="#8B4513" stroke-width="4"/>
-        <path d="M425,150 Q460,125 500,108 Q540,92 570,82" fill="none" stroke="#5C3317" stroke-width="0.6"/>
-        <!-- Sub-branches -->
-        <path d="M460,118 Q480,100 500,85 Q515,75 530,68" fill="none" stroke="#8B4513" stroke-width="2.5"/>
-        <path d="M490,105 Q510,90 530,82" fill="none" stroke="#8B4513" stroke-width="1.8"/>
-        <path d="M500,100 Q520,108 542,102" fill="none" stroke="#8B4513" stroke-width="1.5"/>
-        <path d="M530,88 Q550,78 565,72" fill="none" stroke="#8B4513" stroke-width="1.2"/>
-        <!-- Grain-shaped leaves -->
-        <g fill="#556B2F" stroke="#3D5C1E" stroke-width="0.5">
-          <path d="M565,68 Q560,58 565,50 Q568,54 570,50 Q575,58 570,68 Z"/>
-          <line x1="567" y1="52" x2="567" y2="66" stroke="#3D5C1E" stroke-width="0.3"/>
-          <path d="M563,56 L567,54" stroke-width="0.2"/>
-          <path d="M571,56 L567,54" stroke-width="0.2"/>
-          <path d="M564,60 L567,58" stroke-width="0.2"/>
-          <path d="M570,60 L567,58" stroke-width="0.2"/>
-        </g>
-        <g fill="#6B8E3D" stroke="#3D5C1E" stroke-width="0.5">
-          <path d="M530,65 Q525,55 530,48 Q533,52 535,48 Q540,55 535,65 Z"/>
-          <line x1="532" y1="50" x2="532" y2="63" stroke="#3D5C1E" stroke-width="0.3"/>
-        </g>
-        <g fill="#556B2F" stroke="#3D5C1E" stroke-width="0.5">
-          <path d="M540,98 Q535,88 540,82 Q543,86 545,82 Q550,88 545,98 Z"/>
-          <line x1="542" y1="84" x2="542" y2="96" stroke="#3D5C1E" stroke-width="0.3"/>
-        </g>
-        <!-- Tool shapes (small sickle) -->
-        <g transform="translate(550,60)" stroke="#8B4513" stroke-width="0.8" fill="none">
-          <path d="M0,10 L0,4"/>
-          <path d="M0,4 Q3,0 7,2 Q5,4 2,5" fill="#8B4513" opacity="0.3"/>
-        </g>
-        <!-- Coins -->
-        <g transform="translate(505,72)">
-          <ellipse cx="0" cy="0" rx="5" ry="4" fill="#DAA520" opacity="0.5" stroke="#8B4513" stroke-width="0.5"/>
-          <ellipse cx="0" cy="0" rx="3" ry="2" fill="none" stroke="#8B4513" stroke-width="0.4"/>
-          <text x="0" y="1.5" fill="#8B4513" font-size="4" text-anchor="middle" font-weight="bold">Rs</text>
-        </g>
-        <g transform="translate(520,65)">
-          <ellipse cx="0" cy="0" rx="4.5" ry="3.5" fill="#DAA520" opacity="0.45" stroke="#8B4513" stroke-width="0.5"/>
-          <ellipse cx="0" cy="0" rx="2.5" ry="1.5" fill="none" stroke="#8B4513" stroke-width="0.4"/>
-        </g>
-        <!-- More leaves -->
-        <g fill="#6B8E3D" stroke="#3D5C1E" stroke-width="0.5">
-          <ellipse cx="500" cy="80" rx="4" ry="8" transform="rotate(20,500,80)"/>
-          <line x1="500" y1="73" x2="500" y2="87" stroke="#3D5C1E" stroke-width="0.3"/>
-          <path d="M498,77 L500,76" stroke-width="0.2"/><path d="M502,77 L500,76" stroke-width="0.2"/>
-        </g>
-        <!-- Livelihoods label -->
-        <text x="558" y="48" fill="#FFF8DC" font-size="11" font-weight="600" font-family="serif" text-anchor="middle" opacity="0.85">Livelihoods</text>
-      </g>
-
-      <!-- ====== SMALL FIGURES AT BASE ====== -->
-      <!-- Figure 1 — looking left at Health branch -->
-      <g transform="translate(350,378)" stroke="#1A237E" stroke-width="1" fill="none">
-        <!-- Head -->
-        <circle cx="0" cy="0" r="5" fill="#FFF8DC" stroke="#8B4513" stroke-width="0.8"/>
-        <!-- Face profile detail -->
-        <circle cx="-1.5" cy="-1" r="0.6" fill="#1A237E"/><!-- eye -->
-        <path d="M-3,1 Q-2,2 -1,1" stroke="#8B4513" stroke-width="0.4"/><!-- smile -->
-        <!-- Body with clothing pattern -->
-        <path d="M-4,5 L-5,20 L5,20 L4,5 Z" fill="#1A237E" opacity="0.3" stroke="#1A237E" stroke-width="0.6"/>
-        <!-- Clothing lines -->
-        <line x1="-3" y1="8" x2="3" y2="8" stroke="#DAA520" stroke-width="0.3"/>
-        <line x1="-3" y1="11" x2="3" y2="11" stroke="#DAA520" stroke-width="0.3"/>
-        <line x1="-3" y1="14" x2="3" y2="14" stroke="#DAA520" stroke-width="0.3"/>
-        <!-- Arms reaching up-left -->
-        <path d="M-4,7 Q-10,0 -14,-5" stroke="#8B4513" stroke-width="0.8"/>
-        <path d="M4,7 Q0,2 -4,0" stroke="#8B4513" stroke-width="0.8"/>
-        <!-- Legs -->
-        <line x1="-3" y1="20" x2="-4" y2="26" stroke="#8B4513" stroke-width="0.8"/>
-        <line x1="3" y1="20" x2="4" y2="26" stroke="#8B4513" stroke-width="0.8"/>
-      </g>
-
-      <!-- Figure 2 — looking up at Education branch -->
-      <g transform="translate(400,380)" stroke="#800020" stroke-width="1" fill="none">
-        <circle cx="0" cy="0" r="5" fill="#FFF8DC" stroke="#8B4513" stroke-width="0.8"/>
-        <circle cx="0" cy="-1.5" r="0.6" fill="#800020"/>
-        <path d="M-1.5,1 Q0,2.5 1.5,1" stroke="#8B4513" stroke-width="0.4"/>
-        <path d="M-4,5 L-5,20 L5,20 L4,5 Z" fill="#800020" opacity="0.25" stroke="#800020" stroke-width="0.6"/>
-        <line x1="-3" y1="8" x2="3" y2="8" stroke="#DAA520" stroke-width="0.3"/>
-        <line x1="-3" y1="11" x2="3" y2="11" stroke="#DAA520" stroke-width="0.3"/>
-        <line x1="-3" y1="14" x2="3" y2="14" stroke="#DAA520" stroke-width="0.3"/>
-        <path d="M-4,7 Q-6,0 -3,-4" stroke="#8B4513" stroke-width="0.8"/>
-        <path d="M4,7 Q6,0 3,-4" stroke="#8B4513" stroke-width="0.8"/>
-        <line x1="-3" y1="20" x2="-4" y2="26" stroke="#8B4513" stroke-width="0.8"/>
-        <line x1="3" y1="20" x2="4" y2="26" stroke="#8B4513" stroke-width="0.8"/>
-      </g>
-
-      <!-- Figure 3 — looking right at Livelihoods branch -->
-      <g transform="translate(450,378)" stroke="#556B2F" stroke-width="1" fill="none">
-        <circle cx="0" cy="0" r="5" fill="#FFF8DC" stroke="#8B4513" stroke-width="0.8"/>
-        <circle cx="1.5" cy="-1" r="0.6" fill="#556B2F"/>
-        <path d="M1,1 Q2,2 3,1" stroke="#8B4513" stroke-width="0.4"/>
-        <path d="M-4,5 L-5,20 L5,20 L4,5 Z" fill="#556B2F" opacity="0.25" stroke="#556B2F" stroke-width="0.6"/>
-        <line x1="-3" y1="8" x2="3" y2="8" stroke="#DAA520" stroke-width="0.3"/>
-        <line x1="-3" y1="11" x2="3" y2="11" stroke="#DAA520" stroke-width="0.3"/>
-        <line x1="-3" y1="14" x2="3" y2="14" stroke="#DAA520" stroke-width="0.3"/>
-        <path d="M4,7 Q10,0 14,-5" stroke="#8B4513" stroke-width="0.8"/>
-        <path d="M-4,7 Q0,2 4,0" stroke="#8B4513" stroke-width="0.8"/>
-        <line x1="-3" y1="20" x2="-4" y2="26" stroke="#8B4513" stroke-width="0.8"/>
-        <line x1="3" y1="20" x2="4" y2="26" stroke="#8B4513" stroke-width="0.8"/>
-      </g>
-
-      <!-- ====== DECORATIVE SCROLLWORK ON TRUNK ====== -->
-      <g stroke="#DAA520" stroke-width="0.5" fill="none" opacity="0.5">
-        <path d="M390,350 Q385,345 390,340 Q395,345 390,350Z"/>
-        <path d="M400,330 Q395,325 400,320 Q405,325 400,330Z"/>
-        <path d="M395,370 Q390,365 395,360 Q400,365 395,370Z"/>
-        <path d="M405,350 Q400,345 405,340 Q410,345 405,350Z"/>
-      </g>
-
-      <!-- ====== ADDITIONAL FLORAL DETAILS ====== -->
-      <!-- Flowers at branch tips -->
-      <g fill="#800020" stroke="#8B4513" stroke-width="0.4" opacity="0.7">
-        <!-- Health branch flower -->
-        <circle cx="232" cy="62" r="2.5"/><circle cx="228" cy="60" r="1.8"/><circle cx="236" cy="60" r="1.8"/>
-        <circle cx="229" cy="64" r="1.8"/><circle cx="235" cy="64" r="1.8"/>
-        <circle cx="232" cy="62" r="1.2" fill="#DAA520"/>
-        <!-- Education branch flower -->
-        <circle cx="400" cy="36" r="2.5"/><circle cx="396" cy="34" r="1.8"/><circle cx="404" cy="34" r="1.8"/>
-        <circle cx="397" cy="38" r="1.8"/><circle cx="403" cy="38" r="1.8"/>
-        <circle cx="400" cy="36" r="1.2" fill="#DAA520"/>
-        <!-- Livelihoods branch flower -->
-        <circle cx="568" cy="62" r="2.5"/><circle cx="564" cy="60" r="1.8"/><circle cx="572" cy="60" r="1.8"/>
-        <circle cx="565" cy="64" r="1.8"/><circle cx="571" cy="64" r="1.8"/>
-        <circle cx="568" cy="62" r="1.2" fill="#DAA520"/>
-      </g>
-
-      <!-- Scattered small buds -->
-      <g fill="#800020" opacity="0.5">
-        <circle cx="310" cy="95" r="1.5"/><circle cx="490" cy="95" r="1.5"/>
-        <circle cx="250" cy="78" r="1.2"/><circle cx="550" cy="78" r="1.2"/>
-        <circle cx="380" cy="52" r="1.2"/><circle cx="420" cy="52" r="1.2"/>
-      </g>
-    </svg>
-  </div>
-  <p class="story-narrative">A programme director stands before the Tree of Development. Three branches reach toward the sky: Health, Education, Livelihoods. Every rupee given to one branch is a rupee denied to another. The tree can only flourish if choices are wise.</p>
+  <div class="story-content">
+  
+  <p class="story-narrative open">A programme director stands before the Tree of Development. Three branches reach toward the sky: Health, Education, Livelihoods. Every rupee given to one branch is a rupee denied to another. The tree can only flourish if choices are wise.</p>
   <button class="btn-story" onclick="dismissStoryIntro()">Begin the Story &rarr;</button>
 </div>
 </div>
 
 <!-- ===== MID-GAME STORY MODAL ===== -->
-<div id="story-midgame" class="story-modal-overlay">
-<div class="story-modal">
-  <div class="story-svg-container kalamkari-animate" id="midgame-svg-container">
-    <!-- Dynamically generated based on player allocations -->
-  </div>
-  <p class="story-narrative" id="midgame-narrative">Halfway through your tenure. The branches show your priorities. But remember: the tree needs balance to stand.</p>
+<div id="story-midgame" class="story-modal-overlay over">
+<div class="flow">
+  
+  <p class="story-narrative open" id="midgame-narrative">Halfway through your tenure. The branches show your priorities. But remember: the tree needs balance to stand.</p>
   <button class="btn-story" onclick="dismissMidgameStory()">Continue &rarr;</button>
 </div>
 </div>
 
 <!-- ===== WELCOME SCREEN ===== -->
 <div id="screen-welcome" class="screen">
-<div class="container">
+
   <div class="welcome-header">
     <h1>The Opportunity Cost Game</h1>
     <p class="subtitle">Every rupee spent here is a rupee not spent there. Choose wisely.</p>
@@ -924,30 +117,30 @@ body { padding-top: 56px; }
     <p>You are a <span class="highlight">development programme director</span> with <span class="highlight">100 budget units</span> each round. Across 6 rounds, allocate your budget among three sectors: Health, Education, and Livelihoods. Each sector follows <span class="highlight">diminishing returns</span>, so the more you invest in one area, the less each additional unit delivers. Your goal: <span class="highlight">maximise total impact</span>.</p>
   </div>
 
-  <div class="agent-cards">
+  <div class="who">
     <div class="agent-card">
-      <div class="agent-avatar">P</div>
-      <h4>Pallavi</h4>
-      <div class="role">The Diversifier</div>
-      <p>Believes in balanced portfolios. Never puts more than 40% in a single sector. "Spread your risks, spread your impact."</p>
+      <div class="dot">P</div>
+      <h4 class="n">Pallavi</h4>
+      <div class="r">The Diversifier</div>
+      <p class="d">Believes in balanced portfolios. Never puts more than 40% in a single sector. "Spread your risks, spread your impact."</p>
     </div>
     <div class="agent-card">
-      <div class="agent-avatar">S</div>
-      <h4>Suresh</h4>
-      <div class="role">The Concentrator</div>
-      <p>Puts 70-90% into whatever he thinks yields the highest return. "Go big or go home: focus wins."</p>
+      <div class="dot">S</div>
+      <h4 class="n">Suresh</h4>
+      <div class="r">The Concentrator</div>
+      <p class="d">Puts 70-90% into whatever he thinks yields the highest return. "Go big or go home: focus wins."</p>
     </div>
   </div>
 
   <div class="center-btn">
     <button class="btn btn-primary" onclick="startGame()">Begin Allocating</button>
   </div>
-</div>
+
 </div>
 
 <!-- ===== GAME SCREEN ===== -->
 <div id="screen-game" class="screen">
-<div class="container">
+
   <div class="game-top">
     <div class="round-badge">Round <span id="round-num">1</span> / 6</div>
     <div class="score-badge">Cumulative Impact: <span id="cum-score">0.0</span></div>
@@ -960,8 +153,8 @@ body { padding-top: 56px; }
       <div class="alloc-segment health" id="seg-health"><span id="seg-health-label">34</span></div>
       <div class="alloc-segment education" id="seg-education"><span id="seg-education-label">33</span></div>
       <div class="alloc-segment livelihoods" id="seg-livelihoods"><span id="seg-livelihoods-label">33</span></div>
-      <div class="alloc-handle" id="handle-1"></div>
-      <div class="alloc-handle" id="handle-2"></div>
+      <div class="alloc-handle" id="handle-1" tabindex="0" role="slider" aria-label="Divider between Health and Education" aria-valuemin="0" aria-valuemax="100"></div>
+      <div class="alloc-handle" id="handle-2" tabindex="0" role="slider" aria-label="Divider between Education and Livelihoods" aria-valuemin="0" aria-valuemax="100"></div>
     </div>
     <div class="sector-details">
       <div class="sector-detail health">
@@ -994,7 +187,7 @@ body { padding-top: 56px; }
     <canvas class="curve-canvas" id="curve-canvas"></canvas>
   </div>
 
-  <div class="center-btn">
+  <div class="center-btn go">
     <button class="btn btn-primary" id="btn-allocate" onclick="submitAllocation()">Allocate Budget</button>
   </div>
 
@@ -1041,18 +234,18 @@ body { padding-top: 56px; }
       <button class="btn btn-primary" id="btn-next" onclick="nextRound()">Next Round</button>
     </div>
   </div>
-</div>
+
 </div>
 
 <!-- ===== END SCREEN ===== -->
 <div id="screen-end" class="screen">
-<div class="container">
+
   <!-- End-screen Kalamkari story art -->
   <div class="end-story-art" id="end-story-art"></div>
 
   <div class="end-header">
     <h2>Game Complete</h2>
-    <p style="color:var(--text2)">6 rounds of development allocation: here are the final standings.</p>
+    <p>6 rounds of development allocation: here are the final standings.</p>
   </div>
 
   <div class="final-scores" id="final-scores"></div>
@@ -1071,7 +264,7 @@ body { padding-top: 56px; }
       All-in on one: 1 x (100 * 0.5) = 50.0 per round
     </div>
     <p>Diversification wins by <strong>66%</strong>. The same arithmetic applies to development work. The World Bank, UNDP, and national planning commissions must balance competing priorities precisely because concentrated investment hits diminishing returns faster than a diversified portfolio.</p>
-    <p style="margin-top:12px">Real-world parallel: India's Five Year Plans evolved from heavy-industry concentration (First and Second Plans) toward more balanced sectoral allocation, mirroring the lesson this game teaches.</p>
+    <p>Real-world parallel: India's Five Year Plans evolved from heavy-industry concentration (First and Second Plans) toward more balanced sectoral allocation, mirroring the lesson this game teaches.</p>
   </div>
 
   <div class="edu-callout">
@@ -1082,10 +275,15 @@ body { padding-top: 56px; }
   <div class="center-btn">
     <button class="btn btn-primary" onclick="resetGame()">Play Again</button>
   </div>
-</div>
-</div>
 
-<script src="../js/game-agents.js"></script>
+</div>
+</div>
+</main>
+
+<script src="/js/game-shell.js"></script>
+<script src="/js/game-art.js"></script>
+<script src="/js/game-art-opportunity.js"></script>
+<script src="/js/game-agents.js"></script>
 <script>
 (function(){
 'use strict';
@@ -1108,134 +306,10 @@ window.dismissStoryIntro = function(){
 // ── Mid-game Story ──
 var midgameShown = false;
 
-function buildMidgameSVG() {
-  // Analyze player allocations from first 3 rounds
-  var totH = 0, totE = 0, totL = 0;
-  for (var i = 0; i < state.history.length; i++) {
-    var a = state.history[i].player_alloc;
-    totH += a.health; totE += a.education; totL += a.livelihoods;
-  }
-  var maxAlloc = Math.max(totH, totE, totL);
-  var minAlloc = Math.min(totH, totE, totL);
-  // Normalize branch sizes: scale 0.4 to 1.0
-  var scaleH = 0.4 + 0.6 * (totH / (maxAlloc || 1));
-  var scaleE = 0.4 + 0.6 * (totE / (maxAlloc || 1));
-  var scaleL = 0.4 + 0.6 * (totL / (maxAlloc || 1));
-
-  var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 350" style="min-height:220px">';
-  svg += '<defs>';
-  svg += '<pattern id="mid-bark" x="0" y="0" width="6" height="6" patternUnits="userSpaceOnUse">';
-  svg += '<line x1="0" y1="0" x2="6" y2="6" stroke="#5C3317" stroke-width="0.5" opacity="0.6"/>';
-  svg += '</pattern>';
-  svg += '</defs>';
-
-  // Floral top border
-  svg += '<path d="M30,15 Q80,5 130,15 Q180,25 230,15 Q280,5 330,15 Q380,25 430,15 Q480,5 530,15 Q580,25 630,15 Q680,5 730,15 Q755,20 770,15" fill="none" stroke="#8B4513" stroke-width="1"/>';
-  svg += '<g fill="#800020" stroke="#8B4513" stroke-width="0.4" opacity="0.6">';
-  svg += '<circle cx="130" cy="12" r="3"/><circle cx="330" cy="12" r="3"/><circle cx="530" cy="12" r="3"/><circle cx="730" cy="12" r="3"/>';
-  svg += '</g>';
-
-  // Ground
-  svg += '<path d="M150,280 Q300,288 400,280 Q500,272 650,280" fill="none" stroke="#8B4513" stroke-width="1.2"/>';
-
-  // Roots
-  svg += '<g stroke="#8B4513" stroke-width="1.2" fill="none">';
-  svg += '<path d="M400,280 Q370,300 340,315"/><path d="M400,280 Q430,300 460,315"/>';
-  svg += '<path d="M400,280 Q395,310 390,325"/><path d="M400,280 Q405,310 410,325"/>';
-  svg += '</g>';
-  // Paisley in roots
-  svg += '<g fill="none" stroke="#DAA520" stroke-width="0.6"><path d="M350,310 Q358,298 366,310 Q358,318 350,310Z"/><circle cx="358" cy="307" r="1.2" fill="#DAA520" opacity="0.3"/></g>';
-  svg += '<g fill="none" stroke="#DAA520" stroke-width="0.6"><path d="M440,310 Q448,298 456,310 Q448,318 440,310Z"/><circle cx="448" cy="307" r="1.2" fill="#DAA520" opacity="0.3"/></g>';
-
-  // Trunk
-  svg += '<path d="M385,280 Q382,230 380,190 Q378,160 382,140 L418,140 Q422,160 420,190 Q418,230 415,280 Z" fill="url(#mid-bark)" stroke="#5C3317" stroke-width="1"/>';
-  // Bark lines
-  svg += '<g stroke="#5C3317" stroke-width="0.4" opacity="0.5">';
-  for (var bk = 0; bk < 6; bk++) {
-    var bx = 388 + bk * 5;
-    svg += '<path d="M' + bx + ',270 Q' + (bx+1) + ',230 ' + bx + ',200"/>';
-  }
-  svg += '</g>';
-
-  // Health branch (left) — scaled
-  var hOpacity = scaleH < 0.6 ? '0.5' : '1';
-  svg += '<g opacity="' + hOpacity + '" transform="translate(400,140) scale(' + scaleH + ')">';
-  svg += '<g transform="translate(-400,-140)">';
-  svg += '<path d="M382,140 Q340,110 290,90 Q250,75 220,65" fill="none" stroke="#8B4513" stroke-width="3.5"/>';
-  svg += '<path d="M330,108 Q300,90 270,78" fill="none" stroke="#8B4513" stroke-width="2"/>';
-  // Heart leaves
-  svg += '<g fill="#556B2F" stroke="#3D5C1E" stroke-width="0.5">';
-  svg += '<path d="M220,63 Q215,53 220,48 Q225,53 230,48 Q235,53 230,63 L220,63Z"/>';
-  svg += '<line x1="225" y1="50" x2="225" y2="63" stroke="#3D5C1E" stroke-width="0.3"/>';
-  svg += '<path d="M268,72 Q263,62 268,57 Q273,62 278,57 Q283,62 278,72 L268,72Z"/>';
-  svg += '</g>';
-  // Medicine vessel
-  svg += '<g transform="translate(240,55)" stroke="#1A237E" stroke-width="0.7" fill="none">';
-  svg += '<path d="M0,7 Q0,2 3,0 Q6,0 7,3 Q7.5,5 7,7 Z" fill="#1A237E" opacity="0.25"/>';
-  svg += '<line x1="3.5" y1="0" x2="3.5" y2="-2.5"/><circle cx="3.5" cy="-3.5" r="1.3" fill="#DAA520" opacity="0.5"/>';
-  svg += '</g>';
-  svg += '<text x="235" y="45" fill="#FFF8DC" font-size="10" font-family="serif" text-anchor="middle" opacity="0.8">Health</text>';
-  svg += '</g></g>';
-
-  // Education branch (center) — scaled
-  var eOpacity = scaleE < 0.6 ? '0.5' : '1';
-  svg += '<g opacity="' + eOpacity + '" transform="translate(400,140) scale(' + scaleE + ')">';
-  svg += '<g transform="translate(-400,-140)">';
-  svg += '<path d="M400,140 Q400,100 400,70 Q400,50 400,38" fill="none" stroke="#8B4513" stroke-width="3.5"/>';
-  svg += '<path d="M400,85 Q380,65 365,52" fill="none" stroke="#8B4513" stroke-width="2"/>';
-  svg += '<path d="M400,85 Q420,65 435,52" fill="none" stroke="#8B4513" stroke-width="2"/>';
-  // Book leaves
-  svg += '<g fill="#556B2F" stroke="#3D5C1E" stroke-width="0.4">';
-  svg += '<rect x="358" y="42" width="12" height="9" rx="1"/><line x1="364" y1="42" x2="364" y2="51" stroke="#3D5C1E" stroke-width="0.5"/>';
-  svg += '<rect x="430" y="42" width="12" height="9" rx="1"/><line x1="436" y1="42" x2="436" y2="51" stroke="#3D5C1E" stroke-width="0.5"/>';
-  svg += '</g>';
-  // Scroll leaf
-  svg += '<g fill="#6B8E3D" stroke="#3D5C1E" stroke-width="0.4">';
-  svg += '<path d="M393,35 Q390,28 395,24 Q400,28 397,35 Z"/>';
-  svg += '<path d="M403,35 Q406,28 401,24 Q396,28 399,35 Z"/>';
-  svg += '</g>';
-  // Diya
-  svg += '<g transform="translate(396,55)" stroke="#DAA520" stroke-width="0.6">';
-  svg += '<path d="M0,7 Q2,3 4,2 Q6,3 8,7 L6,8 Q4,7.5 2,8 Z" fill="#DAA520" opacity="0.3"/>';
-  svg += '<path d="M4,2 Q4,-1 4,-2" stroke-width="0.4"/>';
-  svg += '<path d="M2.5,-2 Q4,-4.5 5.5,-2" fill="#F59E0B" opacity="0.5" stroke="none"/>';
-  svg += '</g>';
-  svg += '<text x="400" y="22" fill="#FFF8DC" font-size="10" font-family="serif" text-anchor="middle" opacity="0.8">Education</text>';
-  svg += '</g></g>';
-
-  // Livelihoods branch (right) — scaled
-  var lOpacity = scaleL < 0.6 ? '0.5' : '1';
-  svg += '<g opacity="' + lOpacity + '" transform="translate(400,140) scale(' + scaleL + ')">';
-  svg += '<g transform="translate(-400,-140)">';
-  svg += '<path d="M418,140 Q460,110 510,90 Q550,75 580,65" fill="none" stroke="#8B4513" stroke-width="3.5"/>';
-  svg += '<path d="M470,108 Q500,90 530,78" fill="none" stroke="#8B4513" stroke-width="2"/>';
-  // Grain leaves
-  svg += '<g fill="#556B2F" stroke="#3D5C1E" stroke-width="0.5">';
-  svg += '<path d="M575,63 Q570,53 575,47 Q578,51 580,47 Q585,53 580,63 Z"/>';
-  svg += '<line x1="577" y1="49" x2="577" y2="61" stroke="#3D5C1E" stroke-width="0.3"/>';
-  svg += '<path d="M530,72 Q525,62 530,56 Q533,60 535,56 Q540,62 535,72 Z"/>';
-  svg += '</g>';
-  // Coins
-  svg += '<g transform="translate(510,68)">';
-  svg += '<ellipse cx="0" cy="0" rx="4.5" ry="3.5" fill="#DAA520" opacity="0.45" stroke="#8B4513" stroke-width="0.5"/>';
-  svg += '<text x="0" y="1.5" fill="#8B4513" font-size="3.5" text-anchor="middle" font-weight="bold">Rs</text>';
-  svg += '</g>';
-  svg += '<text x="560" y="45" fill="#FFF8DC" font-size="10" font-family="serif" text-anchor="middle" opacity="0.8">Livelihoods</text>';
-  svg += '</g></g>';
-
-  // Bottom floral border
-  svg += '<path d="M30,338 Q80,328 130,338 Q180,348 230,338 Q280,328 330,338 Q380,348 430,338 Q480,328 530,338 Q580,348 630,338 Q680,328 730,338 Q755,343 770,338" fill="none" stroke="#8B4513" stroke-width="1"/>';
-  svg += '<g fill="#800020" stroke="#8B4513" stroke-width="0.4" opacity="0.6">';
-  svg += '<circle cx="180" cy="338" r="2.5"/><circle cx="430" cy="338" r="2.5"/><circle cx="680" cy="338" r="2.5"/>';
-  svg += '</g>';
-
-  svg += '</svg>';
-  return svg;
-}
 
 function showMidgameStory() {
-  var container = document.getElementById('midgame-svg-container');
-  container.innerHTML = buildMidgameSVG();
+  
+  
   var overlay = document.getElementById('story-midgame');
   overlay.classList.add('visible');
   midgameShown = true;
@@ -1269,285 +343,10 @@ function buildEndStorySVG() {
     endType = 'suboptimal';
   }
 
-  var narrative;
-  var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" style="min-height:280px">';
-  svg += '<defs>';
-  svg += '<pattern id="end-bark" x="0" y="0" width="6" height="6" patternUnits="userSpaceOnUse">';
-  svg += '<line x1="0" y1="0" x2="6" y2="6" stroke="#5C3317" stroke-width="0.5" opacity="0.6"/>';
-  svg += '</pattern>';
-  svg += '</defs>';
-
-  // Floral border top
-  svg += '<path d="M25,15 Q70,3 115,15 Q160,27 205,15 Q250,3 295,15 Q340,27 385,15 Q430,3 475,15 Q520,27 565,15 Q610,3 655,15 Q700,27 745,15 Q760,10 775,15" fill="none" stroke="#8B4513" stroke-width="1.2"/>';
-  svg += '<g fill="#800020" stroke="#8B4513" stroke-width="0.5" opacity="0.7">';
-  svg += '<circle cx="115" cy="12" r="3.5"/><circle cx="109" cy="10" r="2"/><circle cx="121" cy="10" r="2"/>';
-  svg += '<circle cx="385" cy="12" r="3.5"/><circle cx="379" cy="10" r="2"/><circle cx="391" cy="10" r="2"/>';
-  svg += '<circle cx="655" cy="12" r="3.5"/><circle cx="649" cy="10" r="2"/><circle cx="661" cy="10" r="2"/>';
-  svg += '</g>';
-  svg += '<g fill="#556B2F" stroke="#3D5C1E" stroke-width="0.4" opacity="0.7">';
-  svg += '<ellipse cx="160" cy="18" rx="5" ry="2.5" transform="rotate(-15,160,18)"/>';
-  svg += '<ellipse cx="295" cy="10" rx="5" ry="2.5" transform="rotate(15,295,10)"/>';
-  svg += '<ellipse cx="475" cy="10" rx="5" ry="2.5" transform="rotate(-10,475,10)"/>';
-  svg += '<ellipse cx="565" cy="18" rx="5" ry="2.5" transform="rotate(10,565,18)"/>';
-  svg += '</g>';
-
-  // Corner medallions
-  svg += '<g stroke="#8B4513" stroke-width="0.7" fill="none">';
-  svg += '<circle cx="20" cy="20" r="8"/><circle cx="20" cy="20" r="4"/><circle cx="20" cy="20" r="1.5" fill="#DAA520"/>';
-  svg += '<circle cx="780" cy="20" r="8"/><circle cx="780" cy="20" r="4"/><circle cx="780" cy="20" r="1.5" fill="#DAA520"/>';
-  svg += '<circle cx="20" cy="400" r="8"/><circle cx="20" cy="400" r="4"/><circle cx="20" cy="400" r="1.5" fill="#DAA520"/>';
-  svg += '<circle cx="780" cy="400" r="8"/><circle cx="780" cy="400" r="4"/><circle cx="780" cy="400" r="1.5" fill="#DAA520"/>';
-  svg += '</g>';
-
-  // Ground
-  svg += '<path d="M120,330 Q260,338 400,330 Q540,322 680,330" fill="none" stroke="#8B4513" stroke-width="1.5"/>';
-
-  // Roots
-  svg += '<g stroke="#8B4513" stroke-width="1.3" fill="none">';
-  svg += '<path d="M400,330 Q365,355 330,375"/><path d="M400,330 Q435,355 470,375"/>';
-  svg += '<path d="M400,330 Q390,365 385,385"/><path d="M400,330 Q410,365 415,385"/>';
-  svg += '</g>';
-  // Paisley roots
-  svg += '<g fill="none" stroke="#DAA520" stroke-width="0.7">';
-  svg += '<path d="M345,368 Q355,355 365,368 Q355,378 345,368Z"/><circle cx="355" cy="365" r="1.5" fill="#DAA520" opacity="0.3"/>';
-  svg += '<path d="M440,368 Q450,355 460,368 Q450,378 440,368Z"/><circle cx="450" cy="365" r="1.5" fill="#DAA520" opacity="0.3"/>';
-  svg += '</g>';
-
-  // Bottom floral border
-  svg += '<path d="M25,405 Q70,393 115,405 Q160,417 205,405 Q250,393 295,405 Q340,417 385,405 Q430,393 475,405 Q520,417 565,405 Q610,393 655,405 Q700,417 745,405 Q760,410 775,405" fill="none" stroke="#8B4513" stroke-width="1.2"/>';
-  svg += '<g fill="#800020" stroke="#8B4513" stroke-width="0.4" opacity="0.6">';
-  svg += '<circle cx="205" cy="405" r="3"/><circle cx="475" cy="405" r="3"/><circle cx="745" cy="405" r="3"/>';
-  svg += '</g>';
-
-  if (endType === 'balanced') {
-    narrative = 'The Tree of Development stands tall and proud. Three branches of equal strength reach skyward, laden with fruit and blossom. Birds nest in every bough. Your wisdom in balancing priorities has created something that will endure.';
-
-    // Upright trunk
-    svg += '<path d="M383,330 Q380,270 378,210 Q377,170 380,140 L420,140 Q423,170 422,210 Q420,270 417,330 Z" fill="url(#end-bark)" stroke="#5C3317" stroke-width="1.2"/>';
-    // Bark detail
-    svg += '<g stroke="#5C3317" stroke-width="0.4" opacity="0.5">';
-    for (var b = 0; b < 7; b++) svg += '<path d="M' + (386+b*4.5) + ',320 Q' + (387+b*4.5) + ',270 ' + (386+b*4.5) + ',220"/>';
-    svg += '</g>';
-
-    // Three equal flourishing branches
-    // Health (left)
-    svg += '<path d="M380,140 Q335,108 280,85 Q240,70 200,58" fill="none" stroke="#8B4513" stroke-width="4"/>';
-    svg += '<path d="M320,105 Q290,88 260,75" fill="none" stroke="#8B4513" stroke-width="2.5"/>';
-    svg += '<path d="M290,92 Q265,100 245,95" fill="none" stroke="#8B4513" stroke-width="1.8"/>';
-    // Lush leaves
-    svg += '<g fill="#556B2F" stroke="#3D5C1E" stroke-width="0.5">';
-    svg += '<path d="M200,56 Q195,46 200,41 Q205,46 210,41 Q215,46 210,56 L200,56Z"/>';
-    svg += '<ellipse cx="245" cy="70" rx="6" ry="10" transform="rotate(-20,245,70)"/><line x1="245" y1="61" x2="245" y2="79" stroke="#3D5C1E" stroke-width="0.3"/>';
-    svg += '<ellipse cx="270" cy="78" rx="5" ry="8" transform="rotate(15,270,78)"/>';
-    svg += '<path d="M258,90 Q253,80 258,75 Q263,80 268,75 Q273,80 268,90 L258,90Z"/>';
-    svg += '</g>';
-    svg += '<g fill="#6B8E3D" stroke="#3D5C1E" stroke-width="0.4">';
-    svg += '<ellipse cx="220" cy="62" rx="5" ry="9" transform="rotate(-10,220,62)"/>';
-    svg += '<ellipse cx="300" cy="85" rx="4" ry="7" transform="rotate(25,300,85)"/>';
-    svg += '</g>';
-    // Flowers blooming
-    svg += '<g fill="#800020" stroke="#8B4513" stroke-width="0.4">';
-    svg += '<circle cx="205" cy="50" r="3"/><circle cx="200" cy="48" r="2"/><circle cx="210" cy="48" r="2"/><circle cx="201" cy="53" r="2"/><circle cx="209" cy="53" r="2"/><circle cx="205" cy="50" r="1.5" fill="#DAA520"/>';
-    svg += '<circle cx="248" cy="65" r="2.5"/><circle cx="244" cy="63" r="1.5"/><circle cx="252" cy="63" r="1.5"/><circle cx="248" cy="65" r="1" fill="#DAA520"/>';
-    svg += '</g>';
-    // Bird on branch
-    svg += '<g transform="translate(230,55)" fill="#1A237E" stroke="#1A237E" stroke-width="0.5">';
-    svg += '<ellipse cx="0" cy="0" rx="4" ry="2.5"/><circle cx="-4" cy="-1.5" r="1.5"/>';
-    svg += '<path d="M-5.5,-1.5 L-7,-1" stroke-width="0.6"/>';
-    svg += '<path d="M3,0 Q6,-2 8,-1" fill="none" stroke-width="0.5"/>';
-    svg += '<line x1="-1" y1="2.5" x2="-1.5" y2="5" stroke-width="0.4"/>';
-    svg += '<line x1="1" y1="2.5" x2="1.5" y2="5" stroke-width="0.4"/>';
-    svg += '</g>';
-
-    // Education (center)
-    svg += '<path d="M400,140 Q400,100 400,65 Q400,45 400,32" fill="none" stroke="#8B4513" stroke-width="4"/>';
-    svg += '<path d="M400,80 Q378,60 362,48" fill="none" stroke="#8B4513" stroke-width="2.5"/>';
-    svg += '<path d="M400,80 Q422,60 438,48" fill="none" stroke="#8B4513" stroke-width="2.5"/>';
-    svg += '<g fill="#556B2F" stroke="#3D5C1E" stroke-width="0.4">';
-    svg += '<rect x="354" y="38" width="14" height="10" rx="1"/><line x1="361" y1="38" x2="361" y2="48" stroke="#3D5C1E" stroke-width="0.5"/>';
-    svg += '<rect x="432" y="38" width="14" height="10" rx="1"/><line x1="439" y1="38" x2="439" y2="48" stroke="#3D5C1E" stroke-width="0.5"/>';
-    svg += '</g>';
-    svg += '<g fill="#6B8E3D" stroke="#3D5C1E" stroke-width="0.4">';
-    svg += '<ellipse cx="395" cy="28" rx="5" ry="10" transform="rotate(-8,395,28)"/>';
-    svg += '<ellipse cx="405" cy="28" rx="5" ry="10" transform="rotate(8,405,28)"/>';
-    svg += '<ellipse cx="385" cy="55" rx="4" ry="7" transform="rotate(-15,385,55)"/>';
-    svg += '<ellipse cx="415" cy="55" rx="4" ry="7" transform="rotate(15,415,55)"/>';
-    svg += '</g>';
-    // Flower at top
-    svg += '<g fill="#800020" stroke="#8B4513" stroke-width="0.4">';
-    svg += '<circle cx="400" cy="28" r="3"/><circle cx="396" cy="26" r="2"/><circle cx="404" cy="26" r="2"/><circle cx="397" cy="31" r="2"/><circle cx="403" cy="31" r="2"/><circle cx="400" cy="28" r="1.5" fill="#DAA520"/>';
-    svg += '</g>';
-    // Bird
-    svg += '<g transform="translate(430,42)" fill="#800020" stroke="#800020" stroke-width="0.5">';
-    svg += '<ellipse cx="0" cy="0" rx="3.5" ry="2"/><circle cx="-3.5" cy="-1" r="1.3"/>';
-    svg += '<path d="M-5,-1 L-6.5,-0.5" stroke-width="0.5"/>';
-    svg += '<path d="M2.5,0 Q5,-1.5 6.5,-0.5" fill="none" stroke-width="0.5"/>';
-    svg += '</g>';
-
-    // Livelihoods (right)
-    svg += '<path d="M420,140 Q465,108 520,85 Q560,70 600,58" fill="none" stroke="#8B4513" stroke-width="4"/>';
-    svg += '<path d="M480,105 Q510,88 540,75" fill="none" stroke="#8B4513" stroke-width="2.5"/>';
-    svg += '<path d="M510,92 Q535,100 555,95" fill="none" stroke="#8B4513" stroke-width="1.8"/>';
-    svg += '<g fill="#556B2F" stroke="#3D5C1E" stroke-width="0.5">';
-    svg += '<path d="M595,56 Q590,46 595,41 Q598,45 600,41 Q605,46 600,56 Z"/><line x1="597" y1="43" x2="597" y2="54" stroke="#3D5C1E" stroke-width="0.3"/>';
-    svg += '<path d="M540,70 Q535,60 540,55 Q543,59 545,55 Q550,60 545,70 Z"/>';
-    svg += '</g>';
-    svg += '<g fill="#6B8E3D" stroke="#3D5C1E" stroke-width="0.4">';
-    svg += '<ellipse cx="565" cy="68" rx="5" ry="9" transform="rotate(15,565,68)"/>';
-    svg += '<ellipse cx="500" cy="82" rx="4" ry="7" transform="rotate(-20,500,82)"/>';
-    svg += '</g>';
-    // Flowers
-    svg += '<g fill="#800020" stroke="#8B4513" stroke-width="0.4">';
-    svg += '<circle cx="598" cy="50" r="3"/><circle cx="594" cy="48" r="2"/><circle cx="602" cy="48" r="2"/><circle cx="595" cy="53" r="2"/><circle cx="601" cy="53" r="2"/><circle cx="598" cy="50" r="1.5" fill="#DAA520"/>';
-    svg += '</g>';
-    // Bird
-    svg += '<g transform="translate(575,58)" fill="#556B2F" stroke="#556B2F" stroke-width="0.5">';
-    svg += '<ellipse cx="0" cy="0" rx="4" ry="2.5"/><circle cx="4" cy="-1.5" r="1.5"/>';
-    svg += '<path d="M5.5,-1.5 L7,-1" stroke-width="0.6"/>';
-    svg += '<path d="M-3,0 Q-6,-2 -8,-1" fill="none" stroke-width="0.5"/>';
-    svg += '</g>';
-
-  } else if (endType === 'concentrated') {
-    narrative = 'The tree leans heavily to one side. A single mighty branch dominates, full of leaves, while the other two are thin and bare. The wind pushes against it, and the roots strain. Concentration brought strength in one area, but the tree is unstable.';
-
-    // Determine dominant sector
-    var dominant = totH >= totE && totH >= totL ? 'health' : (totE >= totL ? 'education' : 'livelihoods');
-    var tiltX = dominant === 'health' ? -12 : (dominant === 'livelihoods' ? 12 : 0);
-
-    // Tilted trunk
-    svg += '<path d="M' + (383+tiltX*0.3) + ',330 Q' + (380+tiltX*0.5) + ',270 ' + (378+tiltX*0.7) + ',210 Q' + (377+tiltX*0.8) + ',170 ' + (380+tiltX) + ',140 L' + (420+tiltX) + ',140 Q' + (423+tiltX*0.8) + ',170 ' + (422+tiltX*0.7) + ',210 Q' + (420+tiltX*0.5) + ',270 ' + (417+tiltX*0.3) + ',330 Z" fill="url(#end-bark)" stroke="#5C3317" stroke-width="1.2"/>';
-
-    // Big branch (dominant) and small branches (others)
-    var hScale = dominant === 'health' ? 1.2 : 0.4;
-    var eScale = dominant === 'education' ? 1.2 : 0.4;
-    var lScale = dominant === 'livelihoods' ? 1.2 : 0.4;
-
-    // Health (left)
-    svg += '<g transform="translate(' + (400+tiltX) + ',140) scale(' + hScale + ')"><g transform="translate(' + (-400-tiltX) + ',-140)">';
-    svg += '<path d="M' + (380+tiltX) + ',140 Q' + (335+tiltX) + ',108 ' + (280+tiltX) + ',85 Q' + (240+tiltX) + ',70 ' + (200+tiltX) + ',58" fill="none" stroke="#8B4513" stroke-width="4"/>';
-    if (hScale > 0.5) {
-      svg += '<path d="M' + (320+tiltX) + ',105 Q' + (290+tiltX) + ',88 ' + (260+tiltX) + ',75" fill="none" stroke="#8B4513" stroke-width="2"/>';
-      svg += '<g fill="#556B2F" stroke="#3D5C1E" stroke-width="0.5">';
-      svg += '<path d="M' + (200+tiltX) + ',56 Q' + (195+tiltX) + ',46 ' + (200+tiltX) + ',41 Q' + (205+tiltX) + ',46 ' + (210+tiltX) + ',41 Q' + (215+tiltX) + ',46 ' + (210+tiltX) + ',56 Z"/>';
-      svg += '<ellipse cx="' + (250+tiltX) + '" cy="72" rx="6" ry="10"/>';
-      svg += '<ellipse cx="' + (275+tiltX) + '" cy="80" rx="5" ry="8"/>';
-      svg += '</g>';
-      if (hScale > 1) {
-        svg += '<g fill="#800020" stroke="#8B4513" stroke-width="0.4">';
-        svg += '<circle cx="' + (205+tiltX) + '" cy="50" r="3"/><circle cx="' + (201+tiltX) + '" cy="48" r="2"/><circle cx="' + (209+tiltX) + '" cy="48" r="2"/><circle cx="' + (205+tiltX) + '" cy="50" r="1.5" fill="#DAA520"/>';
-        svg += '</g>';
-      }
-    } else {
-      // Withered — just thin bare branch
-      svg += '<g stroke="#8B4513" stroke-width="0.3" opacity="0.5"><line x1="' + (240+tiltX) + '" y1="72" x2="' + (235+tiltX) + '" y2="68"/></g>';
-    }
-    svg += '</g></g>';
-
-    // Education (center)
-    svg += '<g transform="translate(' + (400+tiltX) + ',140) scale(' + eScale + ')"><g transform="translate(' + (-400-tiltX) + ',-140)">';
-    svg += '<path d="M' + (400+tiltX) + ',140 Q' + (400+tiltX) + ',100 ' + (400+tiltX) + ',65 Q' + (400+tiltX) + ',45 ' + (400+tiltX) + ',32" fill="none" stroke="#8B4513" stroke-width="4"/>';
-    if (eScale > 0.5) {
-      svg += '<path d="M' + (400+tiltX) + ',80 Q' + (378+tiltX) + ',60 ' + (362+tiltX) + ',48" fill="none" stroke="#8B4513" stroke-width="2"/>';
-      svg += '<path d="M' + (400+tiltX) + ',80 Q' + (422+tiltX) + ',60 ' + (438+tiltX) + ',48" fill="none" stroke="#8B4513" stroke-width="2"/>';
-      svg += '<g fill="#556B2F" stroke="#3D5C1E" stroke-width="0.4">';
-      svg += '<rect x="' + (355+tiltX) + '" y="38" width="12" height="9" rx="1"/>';
-      svg += '<rect x="' + (433+tiltX) + '" y="38" width="12" height="9" rx="1"/>';
-      svg += '<ellipse cx="' + (395+tiltX) + '" cy="28" rx="5" ry="10"/>';
-      svg += '<ellipse cx="' + (405+tiltX) + '" cy="28" rx="5" ry="10"/>';
-      svg += '</g>';
-      if (eScale > 1) {
-        svg += '<g fill="#800020" stroke="#8B4513" stroke-width="0.4">';
-        svg += '<circle cx="' + (400+tiltX) + '" cy="28" r="3"/><circle cx="' + (396+tiltX) + '" cy="26" r="2"/><circle cx="' + (404+tiltX) + '" cy="26" r="2"/><circle cx="' + (400+tiltX) + '" cy="28" r="1.5" fill="#DAA520"/>';
-        svg += '</g>';
-      }
-    }
-    svg += '</g></g>';
-
-    // Livelihoods (right)
-    svg += '<g transform="translate(' + (400+tiltX) + ',140) scale(' + lScale + ')"><g transform="translate(' + (-400-tiltX) + ',-140)">';
-    svg += '<path d="M' + (420+tiltX) + ',140 Q' + (465+tiltX) + ',108 ' + (520+tiltX) + ',85 Q' + (560+tiltX) + ',70 ' + (600+tiltX) + ',58" fill="none" stroke="#8B4513" stroke-width="4"/>';
-    if (lScale > 0.5) {
-      svg += '<path d="M' + (480+tiltX) + ',105 Q' + (510+tiltX) + ',88 ' + (540+tiltX) + ',75" fill="none" stroke="#8B4513" stroke-width="2"/>';
-      svg += '<g fill="#556B2F" stroke="#3D5C1E" stroke-width="0.5">';
-      svg += '<path d="M' + (595+tiltX) + ',56 Q' + (590+tiltX) + ',46 ' + (595+tiltX) + ',41 Q' + (598+tiltX) + ',45 ' + (600+tiltX) + ',41 Q' + (605+tiltX) + ',46 ' + (600+tiltX) + ',56 Z"/>';
-      svg += '<ellipse cx="' + (555+tiltX) + '" cy="68" rx="5" ry="9"/>';
-      svg += '</g>';
-      if (lScale > 1) {
-        svg += '<g fill="#800020" stroke="#8B4513" stroke-width="0.4">';
-        svg += '<circle cx="' + (598+tiltX) + '" cy="50" r="3"/><circle cx="' + (594+tiltX) + '" cy="48" r="2"/><circle cx="' + (602+tiltX) + '" cy="48" r="2"/><circle cx="' + (598+tiltX) + '" cy="50" r="1.5" fill="#DAA520"/>';
-        svg += '</g>';
-      }
-    }
-    svg += '</g></g>';
-
-    // Falling leaves for withered branches
-    svg += '<g fill="#8B4513" opacity="0.4">';
-    if (hScale < 0.6) {
-      svg += '<ellipse cx="250" cy="180" rx="3" ry="1.5" transform="rotate(45,250,180)"/>';
-      svg += '<ellipse cx="230" cy="220" rx="2.5" ry="1.2" transform="rotate(-30,230,220)"/>';
-      svg += '<ellipse cx="270" cy="250" rx="2" ry="1" transform="rotate(60,270,250)"/>';
-    }
-    if (eScale < 0.6) {
-      svg += '<ellipse cx="390" cy="180" rx="3" ry="1.5" transform="rotate(-45,390,180)"/>';
-      svg += '<ellipse cx="410" cy="220" rx="2.5" ry="1.2" transform="rotate(30,410,220)"/>';
-    }
-    if (lScale < 0.6) {
-      svg += '<ellipse cx="550" cy="180" rx="3" ry="1.5" transform="rotate(-45,550,180)"/>';
-      svg += '<ellipse cx="530" cy="220" rx="2.5" ry="1.2" transform="rotate(30,530,220)"/>';
-      svg += '<ellipse cx="560" cy="250" rx="2" ry="1" transform="rotate(-60,560,250)"/>';
-    }
-    svg += '</g>';
-
-  } else {
-    // Suboptimal — three moderate branches, some leaves falling
-    narrative = 'The tree stands, but not without struggle. Three moderate branches stretch outward, none quite reaching their full potential. A few leaves drift downward. With better balance, this tree could have thrived.';
-
-    // Normal trunk
-    svg += '<path d="M383,330 Q380,270 378,210 Q377,170 380,140 L420,140 Q423,170 422,210 Q420,270 417,330 Z" fill="url(#end-bark)" stroke="#5C3317" stroke-width="1.2"/>';
-    svg += '<g stroke="#5C3317" stroke-width="0.4" opacity="0.5">';
-    for (var b2 = 0; b2 < 6; b2++) svg += '<path d="M' + (387+b2*5) + ',320 Q' + (388+b2*5) + ',270 ' + (387+b2*5) + ',220"/>';
-    svg += '</g>';
-
-    // Three moderate branches
-    // Health
-    svg += '<path d="M380,140 Q340,112 290,92 Q260,80 235,72" fill="none" stroke="#8B4513" stroke-width="3.5"/>';
-    svg += '<path d="M320,108 Q295,95 275,85" fill="none" stroke="#8B4513" stroke-width="1.8"/>';
-    svg += '<g fill="#556B2F" stroke="#3D5C1E" stroke-width="0.5" opacity="0.8">';
-    svg += '<path d="M233,70 Q228,60 233,55 Q238,60 243,55 Q248,60 243,70 Z"/>';
-    svg += '<ellipse cx="270" cy="80" rx="5" ry="8" transform="rotate(-15,270,80)"/>';
-    svg += '</g>';
-
-    // Education
-    svg += '<path d="M400,140 Q400,105 400,75 Q400,55 400,42" fill="none" stroke="#8B4513" stroke-width="3.5"/>';
-    svg += '<path d="M400,85 Q382,68 370,56" fill="none" stroke="#8B4513" stroke-width="1.8"/>';
-    svg += '<path d="M400,85 Q418,68 430,56" fill="none" stroke="#8B4513" stroke-width="1.8"/>';
-    svg += '<g fill="#556B2F" stroke="#3D5C1E" stroke-width="0.4" opacity="0.8">';
-    svg += '<rect x="362" y="46" width="12" height="8" rx="1"/><line x1="368" y1="46" x2="368" y2="54" stroke="#3D5C1E" stroke-width="0.4"/>';
-    svg += '<rect x="424" y="46" width="12" height="8" rx="1"/><line x1="430" y1="46" x2="430" y2="54" stroke="#3D5C1E" stroke-width="0.4"/>';
-    svg += '<ellipse cx="397" cy="35" rx="4" ry="8"/><ellipse cx="403" cy="35" rx="4" ry="8"/>';
-    svg += '</g>';
-
-    // Livelihoods
-    svg += '<path d="M420,140 Q460,112 510,92 Q540,80 565,72" fill="none" stroke="#8B4513" stroke-width="3.5"/>';
-    svg += '<path d="M480,108 Q505,95 525,85" fill="none" stroke="#8B4513" stroke-width="1.8"/>';
-    svg += '<g fill="#556B2F" stroke="#3D5C1E" stroke-width="0.5" opacity="0.8">';
-    svg += '<path d="M560,70 Q555,60 560,55 Q563,59 565,55 Q570,60 565,70 Z"/>';
-    svg += '<ellipse cx="530" cy="80" rx="5" ry="8" transform="rotate(15,530,80)"/>';
-    svg += '</g>';
-
-    // Falling leaves
-    svg += '<g fill="#8B4513" opacity="0.35">';
-    svg += '<ellipse cx="260" cy="160" rx="3" ry="1.5" transform="rotate(40,260,160)"/>';
-    svg += '<ellipse cx="310" cy="200" rx="2.5" ry="1.2" transform="rotate(-35,310,200)"/>';
-    svg += '<ellipse cx="420" cy="170" rx="2.5" ry="1.2" transform="rotate(50,420,170)"/>';
-    svg += '<ellipse cx="500" cy="190" rx="3" ry="1.5" transform="rotate(-40,500,190)"/>';
-    svg += '<ellipse cx="540" cy="160" rx="2" ry="1" transform="rotate(55,540,160)"/>';
-    svg += '<ellipse cx="380" cy="210" rx="2" ry="1" transform="rotate(-25,380,210)"/>';
-    svg += '</g>';
-  }
-
-  svg += '</svg>';
-  return { svg: svg, narrative: narrative };
+  var narrative = endType === 'balanced' ? 'The Tree of Development stands tall and proud. Three branches of equal strength reach skyward, laden with fruit and blossom. Birds nest in every bough. Your wisdom in balancing priorities has created something that will endure.' :
+      endType === 'concentrated' ? 'The tree leans heavily to one side. A single mighty branch dominates, full of leaves, while the other two are thin and bare. The wind pushes against it, and the roots strain. Concentration brought strength in one area, but the tree is unstable.' :
+      'The tree stands, but not without struggle. Three moderate branches stretch outward, none quite reaching their full potential. A few leaves drift downward. With better balance, this tree could have thrived.';
+  return { narrative: narrative };
 }
 
 // ── Game State ──
@@ -1609,6 +408,11 @@ var dragging = null;
 
 function getBarWidth() { return barEl.getBoundingClientRect().width; }
 
+// tells the drawing how the budget is split; the rules never read it back
+function scene(a) {
+  if (!window.GameArt) return;
+  GameArt.set({ h: a.health, e: a.education, l: a.livelihoods, round: state.round });
+}
 function updateBarVisuals() {
   var h = state.allocHealth;
   var e = state.allocEdu;
@@ -1626,6 +430,8 @@ function updateBarVisuals() {
 
   handle1.style.left = pH + '%';
   handle2.style.left = (pH + pE) + '%';
+  handle1.setAttribute('aria-valuenow', h); handle2.setAttribute('aria-valuenow', h + e);
+  scene({ health: h, education: e, livelihoods: l });
 
   // Labels: only show if segment wide enough
   document.getElementById('seg-health-label').textContent = h > 5 ? h : '';
@@ -1691,6 +497,16 @@ function onPointerUp() {
 }
 
 barEl.addEventListener('pointerdown', onPointerDown);
+// the same two dividers from the keyboard, one unit at a time
+[handle1, handle2].forEach(function(el, i) {
+  el.addEventListener('keydown', function(ev) {
+    var d = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }[ev.key], r = barEl.getBoundingClientRect(), at;
+    if (!d) return;
+    ev.preventDefault();
+    at = (i ? state.allocHealth + state.allocEdu : state.allocHealth) + d * (ev.shiftKey ? 10 : 1);
+    dragging = i + 1; onPointerMove({ clientX: r.left + r.width * at / 100 }); dragging = null;
+  });
+});
 
 // ── Update Game UI ──
 function updateGameUI() {
@@ -1709,14 +525,14 @@ function drawCurve() {
   canvas.height = rect.height * dpr;
   ctx.scale(dpr, dpr);
   var W = rect.width, H = rect.height;
-  var pad = {top:20, right:20, bottom:30, left:45};
+  var pad = {top:20, right:20, bottom:42, left:45};
   var gW = W - pad.left - pad.right;
   var gH = H - pad.top - pad.bottom;
 
   ctx.clearRect(0, 0, W, H);
 
   // Grid
-  ctx.strokeStyle = 'rgba(148,163,184,.12)';
+  ctx.strokeStyle = IMXInk('hair');
   ctx.lineWidth = 1;
   for (var i = 0; i <= 5; i++) {
     var y = pad.top + (gH / 5) * i;
@@ -1724,7 +540,7 @@ function drawCurve() {
   }
 
   // Curve
-  ctx.strokeStyle = 'rgba(148,163,184,.5)';
+  ctx.strokeStyle = IMXInk('strong');
   ctx.lineWidth = 2;
   ctx.beginPath();
   for (var x = 0; x <= 100; x++) {
@@ -1737,9 +553,9 @@ function drawCurve() {
 
   // Markers for current allocation
   var sectors = [
-    {val: state.allocHealth, color: '#06B6D4', label: 'H'},
-    {val: state.allocEdu, color: '#8B5CF6', label: 'E'},
-    {val: state.allocLiv, color: '#F59E0B', label: 'L'}
+    {val: state.allocHealth, color: IMXInk('c-sky'), label: 'H'},
+    {val: state.allocEdu, color: IMXInk('c-violet'), label: 'E'},
+    {val: state.allocLiv, color: IMXInk('c-amber'), label: 'L'}
   ];
   sectors.forEach(function(s) {
     var imp = calcImpact(s.val);
@@ -1748,19 +564,19 @@ function drawCurve() {
     ctx.fillStyle = s.color;
     ctx.beginPath(); ctx.arc(px, py, 6, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = '#fff';
-    ctx.font = 'bold 10px sans-serif';
+    ctx.font = 'bold 12px Inter, sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText(s.label, px, py + 3.5);
   });
 
   // Axes labels
-  ctx.fillStyle = '#64748B';
-  ctx.font = '11px sans-serif';
+  ctx.fillStyle = IMXInk('ink3');
+  ctx.font = '13px Inter, sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText('0', pad.left, H - 8);
-  ctx.fillText('50', pad.left + gW * 0.5, H - 8);
-  ctx.fillText('100', pad.left + gW, H - 8);
-  ctx.fillText('Investment', W / 2, H - 2);
+  ctx.fillText('0', pad.left, H - 24);
+  ctx.fillText('50', pad.left + gW * 0.5, H - 24);
+  ctx.fillText('100', pad.left + gW, H - 24);
+  ctx.fillText('Investment', W / 2, H - 5);
 
   ctx.save();
   ctx.translate(12, pad.top + gH / 2);
@@ -1999,20 +815,20 @@ function drawCumulativeChart(canvasId) {
   ) * 1.1;
 
   // Grid
-  ctx.strokeStyle = 'rgba(148,163,184,.1)';
+  ctx.strokeStyle = IMXInk('hair');
   ctx.lineWidth = 1;
   for (var i = 0; i <= 4; i++) {
     var y = pad.top + (gH / 4) * i;
     ctx.beginPath(); ctx.moveTo(pad.left, y); ctx.lineTo(W - pad.right, y); ctx.stroke();
-    ctx.fillStyle = '#64748B';
-    ctx.font = '10px sans-serif';
+    ctx.fillStyle = IMXInk('ink3');
+    ctx.font = '13px Inter, sans-serif';
     ctx.textAlign = 'right';
     ctx.fillText(Math.round(maxVal * (1 - i / 4)), pad.left - 6, y + 4);
   }
 
   // X-axis labels
   ctx.textAlign = 'center';
-  ctx.fillStyle = '#64748B';
+  ctx.fillStyle = IMXInk('ink3');
   var numPts = state.cumPlayer.length;
   for (var r = 0; r < numPts; r++) {
     var x = pad.left + (r / Math.max(1, TOTAL_ROUNDS - 1)) * gW;
@@ -2040,18 +856,18 @@ function drawCumulativeChart(canvasId) {
     }
   }
 
-  drawLine(state.cumPlayer, '#10B981');
-  drawLine(state.cumPallavi, '#06B6D4');
-  drawLine(state.cumSuresh, '#F59E0B');
+  drawLine(state.cumPlayer, IMXInk('i-green'));
+  drawLine(state.cumPallavi, IMXInk('i-blue'));
+  drawLine(state.cumSuresh, IMXInk('i-amber'));
 
   // Legend
   var legendY = pad.top + 4;
   var legendItems = [
-    {label:'You', color:'#10B981'},
-    {label:'Pallavi', color:'#06B6D4'},
-    {label:'Suresh', color:'#F59E0B'}
+    {label:'You', color:IMXInk('i-green')},
+    {label:'Pallavi', color:IMXInk('i-blue')},
+    {label:'Suresh', color:IMXInk('i-amber')}
   ];
-  ctx.font = 'bold 11px sans-serif';
+  ctx.font = 'bold 13px Inter, sans-serif';
   var lx = W - pad.right;
   for (var li = legendItems.length - 1; li >= 0; li--) {
     var item = legendItems[li];
@@ -2088,12 +904,13 @@ window.nextRound = function() {
 function showEndScreen() {
   try{var _pk='im-puzzle-progress';var _pp=JSON.parse(localStorage.getItem(_pk)||'{}');_pp['sim-opportunity-cost']={done:true,ts:Date.now()};localStorage.setItem(_pk,JSON.stringify(_pp));}catch(_e){}
   showScreen('end');
+  var mean = function(k) { return Math.round(state.history.reduce(function(n, x) { return n + x.player_alloc[k]; }, 0) / state.history.length); };
+  scene({ health: mean('health'), education: mean('education'), livelihoods: mean('livelihoods') });
 
   // Build and insert end story art
   var endArt = buildEndStorySVG();
   var endArtEl = document.getElementById('end-story-art');
-  endArtEl.innerHTML = '<div class="kalamkari-animate">' + endArt.svg + '</div>' +
-    '<p class="story-narrative">' + endArt.narrative + '</p>';
+  endArtEl.innerHTML = '<p class="story-narrative">' + endArt.narrative + '</p>';
 
   var scores = [
     {name: 'You', score: state.playerScore, cls: 'player'},
@@ -2132,61 +949,7 @@ window.addEventListener('resize', function() {
 updateBarVisuals();
 })();
 </script>
-<script src="../js/game-shell.js?v=9"></script>
-<!-- ImpactMojo Theme Toggle JS -->
 <script src="/js/theme.js"></script>
-<!-- ImpactMojo Paper Plane -->
-<script src="/js/planes.js" defer></script>
-<!-- ImpactMojo Footer -->
-<footer class="im-footer" role="contentinfo">
-<div class="im-footer-content">
-<p class="im-footer-made">Made with &#10084; by <a href="https://www.pinpointventures.in" rel="noopener noreferrer" target="_blank">PinPoint Ventures</a></p>
-<div class="im-footer-grid">
-<div class="im-footer-section">
-<h4>About ImpactMojo</h4>
-<ul>
-<li><a href="../about.html">About Us</a></li>
-<li><a href="../contact.html">Contact</a></li>
-<li><a href="https://github.com/ImpactMojo/ImpactMojo" rel="noopener noreferrer" target="_blank">GitHub</a></li>
-<li><a href="../transparency.html">Transparency</a></li>
-</ul>
-</div>
-<div class="im-footer-section">
-<h4>Legal</h4>
-<ul>
-<li><a href="../privacy-policy.html">Privacy Policy</a></li>
-<li><a href="../terms-of-service.html">Terms of Service</a></li>
-<li><a href="../disclaimer.html">Disclaimer</a></li>
-<li><a href="../data-protection.html">Data Protection</a></li>
-</ul>
-</div>
-<div class="im-footer-section">
-<h4>Quick Links</h4>
-<ul>
-<li><a href="../catalog.html">All Courses</a></li>
-<li><a href="../premium.html">Membership</a></li>
-<li><a href="../coaching.html">Coaching</a></li>
-</ul>
-</div>
-<div class="im-footer-section">
-<h4>Resources</h4>
-<ul>
-<li><a href="../handouts.html">Handouts</a></li>
-<li><a href="../blog.html">Blog</a></li>
-<li><a href="../faq.html">FAQ</a></li>
-<li><a href="../sitemap.html">Sitemap</a></li>
-<li><a href="/docs/" rel="noopener noreferrer" target="_blank">Documentation</a></li>
-</ul>
-</div>
-</div>
-<div class="im-footer-bottom">
-<p>&copy; 2026 ImpactMojo. All content for educational purposes only.</p>
-<p>Released under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" rel="noopener noreferrer license" target="_blank">CC BY-NC-ND 4.0</a> | Supported by <a href="https://www.pinpointventures.in" rel="noopener noreferrer" target="_blank">PinPoint Ventures</a></p>
-</div>
-</div>
-</footer>
-
-
 <!-- Supabase Auth -->
 <script src="/js/vendor/supabase-js-2.114.0.js"></script>
 <script src="/js/state-manager.js"></script>

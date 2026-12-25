@@ -2,13 +2,13 @@
 
 ## What Is Research to Action?
 
-Research to Action is ImpactMojo's **visual poster album**: **7 series of 10 posters each (70 posters)** on turning research into better decisions, stronger action, and real-world impact. Each poster distils one idea into a single, shareable page, designed for workshops, classrooms, and team walls.
+Research to Action is ImpactMojo's **visual poster album**: **9 series of 10 posters each (90 posters)** on turning research into better decisions, stronger action, and real-world impact. Each poster distils one idea into a single, shareable page, designed for workshops, classrooms, and team walls.
 
 Every series forms a sequence, but each poster also stands on its own. The album is **free, browser-based, and requires no login**, and posters are free to share under the platform's usual CC BY-NC-ND terms.
 
 ---
 
-## The 7 Series
+## The 9 series
 
 | Series | Theme | What It Covers |
 |--------|-------|----------------|
@@ -19,6 +19,8 @@ Every series forms a sequence, but each poster also stands on its own. The album
 | **Series 5: Climate, Health & Resilience** | Health on a warming planet | Climate change as a public health issue, heat action plans, water and sanitation under climate stress, food systems and nutrition, vector-borne disease, climate-resilient primary health systems, early warning, gender and equity in climate vulnerability, urban heat, and adaptation to resilience |
 | **Series 6: Home Truths** | Development sector realities | Capacity building is not a workshop, the last mile is not a metaphor, dashboards do not create decisions, pilots are not proof of scale, participation is not a checkbox, innovation is not always improvement, reporting up is not learning down, frontline workers are not delivery machines, evidence theatre, and the politics of systems change |
 | **Series 7: Policy & Programme Design** | Designing for public value | Start with the problem, choose the right policy lever, targeting as a design choice, implementation systems, frontline delivery, incentives, cost-effectiveness, accountability and feedback loops, political economy, and policy intent to public value |
+| **Series 8: Using AI in Research** | Checking what a tool returns | Setting the task, checking references, protecting people in the data, transcription, back-translation, testing its coding, reading past the summary, testing its code, disclosure, and data law in India, Bangladesh and Sri Lanka |
+| **Series 9: Reading Official Data in South Asia** | Before you quote a government figure | Census years, fiscal years, poverty lines, breaks between surveys, who counts as working, time use, weights, small samples, base years, and citation |
 
 Browse the album at [/research-to-action/](/research-to-action/).
 
@@ -26,11 +28,10 @@ Browse the album at [/research-to-action/](/research-to-action/).
 
 ## How the Album Works
 
-1. **Series switcher**: tabs at the top let you pick any of the seven series; each tab shows the series name, sub-theme, and poster count
-2. **Spotlight stage**: the selected poster displays large, with its title and a one-line blurb; arrow buttons (or the left/right keyboard arrows) move through the series
-3. **Filmstrip**: a scrollable thumbnail strip below the stage lets you jump to any poster in the current series
-4. **Full-size view**: click any poster (or "View full size") to open it in a lightbox for projection or close reading
-5. **Download**: every poster has a Download button that saves the full-resolution JPG with a descriptive filename, ready for printing or slide decks
+1. **Ten problems**: buttons at the top name a problem, such as "I have to quote an official figure", and take you to the posters for it
+2. **The wall**: every poster is shown whole, with its title below it
+3. **Full-size view**: choose a poster to open it large, then use next and back, or the arrow keys
+4. **Download**: every poster has a Download button that saves the full-resolution JPG with a descriptive filename, ready for printing or slides
 
 ### Deep-Linking
 
