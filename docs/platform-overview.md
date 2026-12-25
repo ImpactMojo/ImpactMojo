@@ -138,9 +138,9 @@ They're organized by track, so you can browse all handouts related to MEL, gende
 
 ---
 
-## Research to Action (7 series, 70 posters)
+## Research to Action (9 series, 90 posters)
 
-Shareable poster series that turn research, evaluation, and policy concepts into visual explainers, ten posters per series across seven series: Research to Action, Data to Decisions, Evaluation in Practice, Research Methods Without Panic, Climate Health & Resilience, Home Truths (development-sector realities), and Policy & Programme Design.
+Shareable poster series that turn research, evaluation, and policy concepts into visual explainers, ten posters per series across nine series: Research to Action, Data to Decisions, Evaluation in Practice, Research Methods Without Panic, Climate Health & Resilience, Home Truths (development-sector realities), Policy & Programme Design, Using AI in Research, and Reading Official Data in South Asia.
 
 **How to use them:** Drop a poster into a training deck or workshop chat to anchor a concept. Print a series for the office wall. Share them on social media or in team channels as conversation starters: each one distils an idea that usually takes a lecture to explain.
 

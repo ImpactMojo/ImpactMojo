@@ -377,7 +377,7 @@ Curated, fully web-cited reading lists on the debates that shape development pra
 
 ---
 
-## Research to Action (7 series, 70 posters)
+## Research to Action (9 series, 90 posters)
 
 Shareable poster series that turn research and evaluation concepts into visual explainers: 10 posters per series. Browse the album at [/research-to-action/](/research-to-action/).
 
@@ -527,7 +527,7 @@ Eleven browser tools for research and evaluation work. Five builders are free to
 | Timelines | 6 (113 nodes, 44 eras) |
 | Practice packs | 18 |
 | Live Case Challenges | 15 |
-| Research to Action | 7 series, 70 posters |
+| Research to Action | 9 series, 90 posters |
 | Blog posts | 42 |
 | Pro Studio tools | 13 |
 | Handout pages | 90 |

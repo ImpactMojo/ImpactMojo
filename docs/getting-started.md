@@ -191,7 +191,7 @@ Now that you know how to navigate the platform, here are some good starting poin
 - **If you want historical context:** Explore the six visual timelines, citation-backed histories of development thinking, Indian policy and rights, climate policy, MEL methods, and gender and work in India
 - **If you want structured practice:** Work through a practice pack, 18 realistic exercises like building an MEL system from scratch, designing a survey instrument, or costing a programme
 - **If you want to test yourself:** Take on a Live Case Challenge, every flagship course has a matching real-world case with a two-document packet and a professional deliverable to produce
-- **If you like learning visually:** Browse the Research to Action poster album, seven series of shareable posters that each distil a research, evaluation, or policy idea into one page
+- **If you like learning visually:** Browse the Research to Action poster album, nine series of shareable posters that each distil a research, evaluation, or policy idea into one page
 - **If you need a specific resource:** Press Ctrl+K and search for it
 - **If you want to see everything:** Read the [Platform Overview](platform-overview.md) for a detailed guide to every content type
 
