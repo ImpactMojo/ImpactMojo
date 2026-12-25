@@ -847,8 +847,8 @@ var biasCorrect = 0;
 function renderBiasExercise() {
     var ex = biasExercises[biasCurrent];
     var container = document.getElementById('bias-exercises');
-    var opts = ex.options.map(function(opt) {
-        return '<button class="option" onclick="checkBiasAnswer(this, \'' + opt.replace(/'/g, "\\'") + '\')">' + opt + '</button>';
+    var opts = ex.options.map(function(opt, i) {
+        return '<button class="option" onclick="checkBiasAnswer(this, ' + i + ')">' + opt + '</button>';
     }).join('');
     container.innerHTML =
         '<div class="exercise">' +
@@ -860,8 +860,9 @@ function renderBiasExercise() {
         '</div>';
 }
 
-function checkBiasAnswer(el, selected) {
+function checkBiasAnswer(el, i) {
     var ex = biasExercises[biasCurrent];
+    var selected = ex.options[i];
     var fb = document.getElementById('biasFeedback');
     var isCorrect = (selected === ex.flaw);
     var parent = el.closest('.exercise');
@@ -919,7 +920,8 @@ function updateScalePreview() {
         '<p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:0.75rem;">Preview: &ldquo;How satisfied are you with the current water supply?&rdquo;</p>' +
         '<div class="scale-demo" style="flex-wrap:wrap;gap:0.5rem;">' + items + '</div>' +
         '<p style="font-size:0.8rem;color:var(--text-muted);margin-top:0.6rem;">' + labels.length + '-point scale' +
-        (neutral === 'no' ? ' (forced choice, no neutral)' : '') + ' · ' + labelType + ' labels</p>';
+        (neutral === 'no' ? ' (forced choice, no neutral)' : '') + ' · <span id="scaleLabelType"></span> labels</p>';
+    document.getElementById('scaleLabelType').textContent = labelType;
 }
 
 /* ===== TAB 4: SURVEY BUILDER ===== */

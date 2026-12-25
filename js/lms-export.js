@@ -131,8 +131,10 @@
       var raw = node.getAttribute(attr);
       var url = absolutise(raw, base);
       // Only same-origin assets and the known Chart.js CDN are inlined.
-      var same = url.indexOf(location.origin) === 0;
-      var isChart = url.indexOf('cdn.jsdelivr.net') !== -1;
+      var parsed;
+      try { parsed = new URL(url, location.href); } catch (e) { return Promise.resolve(); }
+      var same = parsed.origin === location.origin;
+      var isChart = parsed.origin === 'https://cdn.jsdelivr.net';
       if (!same && !isChart) return Promise.resolve();
       return fetchText(url).then(function (text) {
         replace(doc, node, text);

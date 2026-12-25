@@ -2,6 +2,12 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.441.0 - December 25, 2026 (Studios keep names exactly as typed)
+
+### Fixed
+
+- **Names with quotation marks, brackets or backslashes in the Studios** (#1494). Risk Mitigation, Policy Analysis, Stakeholder Mapping and Livelihoods Value Chain now show and save them exactly as typed. Six other Studios and four shared scripts had the same kind of code tidied.
+
 ## v10.440.0 - December 25, 2026 (A read through the whole site)
 
 ### Changed

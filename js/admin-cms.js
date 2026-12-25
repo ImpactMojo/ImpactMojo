@@ -304,11 +304,13 @@
     setNestedValue: function (obj, path, value) {
       var keys = path.split('.');
       var current = obj;
-      for (var i = 0; i < keys.length - 1; i++) {
-        if (current[keys[i]] === undefined) current[keys[i]] = {};
-        current = current[keys[i]];
+      for (var i = 0; i < keys.length; i++) {
+        var key = keys[i];
+        if (key === '__proto__' || key === 'constructor' || key === 'prototype') return;
+        if (i === keys.length - 1) { current[key] = value; return; }
+        if (current[key] === undefined) current[key] = {};
+        current = current[key];
       }
-      current[keys[keys.length - 1]] = value;
     },
 
     // =====================================================

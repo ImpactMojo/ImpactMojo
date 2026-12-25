@@ -825,9 +825,9 @@ var NEEDS = ['safety', 'respect', 'autonomy', 'belonging', 'to be heard', 'fairn
 
 function renderTripwires() {
     document.getElementById('tripwireList').innerHTML = state.tripwires.map(function(row, i) {
-        var chips = NEEDS.map(function(n) {
+        var chips = NEEDS.map(function(n, k) {
             var sel = (row.needs || []).indexOf(n) !== -1 ? ' selected' : '';
-            return '<span class="chip need-chip' + sel + '" onclick="toggleTripwireNeed(' + i + ',\'' + n.replace(/'/g, "\\'") + '\')">' + n + '</span>';
+            return '<span class="chip need-chip' + sel + '" onclick="toggleTripwireNeed(' + i + ',' + k + ')">' + n + '</span>';
         }).join('');
         var delBtn = state.tripwires.length > 1 ? '<button class="row-del" onclick="removeTripwire(' + i + ')">Remove</button>' : '';
         return '<div class="member-row">' +
@@ -842,7 +842,8 @@ function renderTripwires() {
 function updateTripwireText(i, val) {
     if (state.tripwires[i]) { state.tripwires[i].tripwire = val; saveState(); }
 }
-function toggleTripwireNeed(i, n) {
+function toggleTripwireNeed(i, k) {
+    var n = NEEDS[k];
     var row = state.tripwires[i];
     if (!row.needs) row.needs = [];
     var j = row.needs.indexOf(n);

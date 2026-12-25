@@ -880,7 +880,7 @@ function renderChain() {
         return '<tr><td><span class="chain-stage-badge">' + esc(n.stage) + '</span></td>' +
             '<td><strong>' + esc(n.actors || '&mdash;') + '</strong></td>' +
             '<td>' + esc(n.activity || '&mdash;') + '</td>' +
-            '<td>' + (n.margin === null ? '<span style="color:var(--text-muted);">&mdash;</span>' : n.margin + '%') + '</td>' +
+            '<td>' + (n.margin === null ? '<span style="color:var(--text-muted);">&mdash;</span>' : Number(n.margin) + '%') + '</td>' +
             '<td><button class="remove-btn" onclick="removeNode(' + i + ')" aria-label="Remove">&#10005;</button></td></tr>';
     }).join('');
     var html = '<div class="table-scroll"><table class="budget-table">' +
@@ -893,7 +893,7 @@ function renderChain() {
         var segs = withMargin.map(function(n, i) {
             var w = (n.margin / total * 100);
             var c = MARGIN_COLORS[i % MARGIN_COLORS.length];
-            return '<div class="margin-seg" style="width:' + w + '%;background:' + c + ';" title="' + esc(n.stage) + ': ' + n.margin + '%">' +
+            return '<div class="margin-seg" style="width:' + w + '%;background:' + c + ';" title="' + esc(n.stage) + ': ' + Number(n.margin) + '%">' +
                 (w > 8 ? Math.round(w) + '%' : '') + '</div>';
         }).join('');
         var legend = withMargin.map(function(n, i) {
@@ -986,7 +986,7 @@ function renderIndicators() {
 /* ===== UTIL ===== */
 function esc(s) {
     return String(s).replace(/&(?!(amp|lt|gt|mdash|ldquo|rdquo|hellip|rarr|larr);)/g, '&amp;')
-        .replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        .replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
 /* ===== EXPORT ===== */
