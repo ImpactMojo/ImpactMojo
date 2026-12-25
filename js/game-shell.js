@@ -512,7 +512,7 @@
     'body.light-mode button:not(.imx-theme-btn) { color: #1E293B; }' +
     'body.light-mode h1, body.light-mode h2, body.light-mode h3, body.light-mode h4 { color: #1A1207 !important; }' +
     'body.light-mode p, body.light-mode span, body.light-mode li, body.light-mode td, body.light-mode th, body.light-mode label, body.light-mode small { color: #3D2E1C !important; }' +
-    'body.light-mode a:not(.imx-gh-logo):not(.imx-gh-link):not(.imx-gf-inner a) { color: #B45309 !important; }' +
+    'body.light-mode a:not(.imx-gh-logo, .imx-gh-link, .imx-gf-inner a, .im-sc a) { color: #B45309 !important; }' +
     'body.light-mode table { border-color: #E7DDD0 !important; }' +
     'body.light-mode th { background: #FFF3E6 !important; color: #1A1207 !important; }' +
     'body.light-mode td { border-color: #E7DDD0 !important; }' +

@@ -19,6 +19,34 @@
 html:not([data-im-home]):not(:has(meta[name="im-chrome"][content="off"])) body:not(.im-sc-on):not([data-im-home]) {
   padding-top: 46px;
 }
+/* The bar is sticky, and nothing inside a scroll container sticks to the window.
+   overflow-x: hidden on <html> or <body> makes one; clip hides the same sideways
+   overflow and does not. 144 pages wrote hidden (#1537). */
+html:root, html:root body { overflow-x: clip !important; }
+
+/* Until the script runs, the reserved strip looks like the bar: its ground, its
+   rule and the wordmark in their places. The page's own older header and footer
+   carry a different menu, and used to show for a moment before the script took
+   them out. The list below is the one build() removes; change the two together.
+   (scripting: enabled) leaves both for a reader without JavaScript. */
+@media screen and (scripting: enabled) {
+  html:not([data-im-home]):not(:has(meta[name="im-chrome"][content="off"])) body:not(.im-sc-on):not([data-im-home]) {
+    --sc0-bg: #fff; --sc0-fg: #0F172A; --sc0-bd: #E7EBF0;
+  }
+  html:is([data-theme="dark"], .dark):not([data-im-home]):not(:has(meta[name="im-chrome"][content="off"])) body:not(.im-sc-on):not([data-im-home]) {
+    --sc0-bg: #0B1120; --sc0-fg: #F1F5F9; --sc0-bd: #25304A;
+  }
+  html:not([data-im-home]):not(:has(meta[name="im-chrome"][content="off"])) body:not(.im-sc-on):not([data-im-home])::after {
+    content: "ImpactMojo"; position: fixed; top: 0; left: 0; right: 0; z-index: 9999; box-sizing: border-box; height: 46px;
+    padding: 0 0 0 calc(clamp(16px, 3vw, 48px) + 33px); background: var(--sc0-bg); color: var(--sc0-fg); border-bottom: 1px solid var(--sc0-bd);
+    font: 700 19px/45px 'Amaranth', 'Inter', system-ui, sans-serif; text-align: left;
+  }
+  html:not([data-im-home]):not(:has(meta[name="im-chrome"][content="off"])) body:not(.im-sc-on):not([data-im-home])
+    :is(.im-topbar, #imTopbar, .top-nav, .site-header, header.header, .navbar, .site-nav, .main-nav, .nav-container, .masthead, .mobile-header, footer, .footer, .foot, .site-footer, .im-footer),
+  html:not([data-im-home]):not(:has(meta[name="im-chrome"][content="off"])) body:not(.im-sc-on):not([data-im-home]) > :is(header, nav) {
+    display: none !important;
+  }
+}
 @media print {
   html body:not(.im-sc-on) { padding-top: 0; }
 }
