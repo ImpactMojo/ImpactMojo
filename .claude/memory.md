@@ -191,11 +191,18 @@ The owner writes plainly, as a journalist or a professor does, and asked why the
 
 ## Session Log
 
+### Session 2026-12-25 (second): the top bar on six subdomain sites
+- `js/site-chrome.js` has a guest mode: a page with `<div data-im-bar data-theme-key="...">` gets the bar with absolute links, no footer changes and no sign-in state. impactmojo.in itself was compared with main on ten views and is unchanged.
+- `scripts/sync-guest-chrome.py` copies the bar into climate-trace-india, india-development-indicators, sdg-progress-tracker, industry-conglomerates-database, how-india-lives and PolicyDhara. Run it after any change to `js/site-chrome.js`, `css/site-chrome-guest.css`, `css/data-site.css`, `js/data-forms.js` or `js/india-outline.js`, then commit in each repository. A change to the menu here does not reach those sites until that is done.
+- The first three were redesigned (`css/data-site.css`). The owner does not want long bar charts; `js/data-forms.js` draws the replacements.
+- One draft pull request per repository, all on `claude/elegant-bohr-nnoi12`. PolicyDhara deploys from GitHub Pages, so its merge is live at once; the others wait for the 20:00 IST publish.
+- Not checked on the live sites: the sandbox cannot reach them.
+
 ### Session 2026-12-25 — Year in Review nav link, Women on Record removed
 - Added the existing blog post (blog/impactmojo-2026-year-in-review.html) to the Read group in MENU, NAV and SHEET in js/site-chrome.js. Temporary seasonal link, remove in January 2027. Merged via PR #1496.
 - Removed Women on Record card from live-projects.html. PolicyDhara stays.
 - Changelog entries added under v10.441.0 for both changes.
-- **Follow-up**: PolicyDhara (policydhara.impactmojo.in) needs the shared site chrome top bar that ImpactLex, Dev Case Studies and Development Discourses have. Visual refresh of the subdomain family sites deferred to a follow-up session.
+- **Follow-up (done the same day, see above)**: PolicyDhara (policydhara.impactmojo.in) needs the shared site chrome top bar that ImpactLex, Dev Case Studies and Development Discourses have. Visual refresh of the subdomain family sites deferred to a follow-up session.
 
 ### Session 2026-12-24 — Survey only, no changes
 - Reviewed December activity: 34 commits, 14 PRs merged since Dec 1. Platform at 107 courses, 37 studios, 25 data explorers, 347 Dataverse entries.
