@@ -280,7 +280,9 @@ window.LEAP_DATA={"meta":{"src":"LEAP Cities Index 2026 · Patnaik (2026) · Zen
         var k=this.getAttribute("data-key"),v=this.value;
         if(k==="m")S.m=parseInt(v,10);
         else if(k==="a"||k==="b")S[k]=parseInt(v,10);
-        else S[k]=v;
+        else if(k==="view")S.view=v;
+        else if(k==="tier")S.tier=v;
+        else if(k==="state")S.state=v;
         if(k==="view"){renderQuestion();}
         S.rankAll=false;
         render();
@@ -300,7 +302,7 @@ window.LEAP_DATA={"meta":{"src":"LEAP Cities Index 2026 · Patnaik (2026) · Zen
     var mName=MEAS_SHORT[S.m];
     if(S.view==="rank"){
       var n=filt().length;
-      h='<div class="q">'+esc(mName)+': '+(S.tier==="all"?"all tiers":"Tier-"+S.tier)+(S.state==="all"?", all India":", "+esc(S.state))+' ('+n+' '+(n===1?'city':'cities')+')</div>'+
+      h='<div class="q">'+esc(mName)+': '+(S.tier==="all"?"all tiers":"Tier-"+esc(S.tier))+(S.state==="all"?", all India":", "+esc(S.state))+' ('+n+' '+(n===1?'city':'cities')+')</div>'+
         '<div class="sub">Scores are relative (0–100) within the 233-city set. Bars are shaded by score.</div>'+
         (S.m>0?'<div class="why">Single-pillar ranks reshuffle the league table. A mid-table composite city can lead a pillar outright.</div>':'');
     }else if(S.view==="compare"){
@@ -386,7 +388,7 @@ window.LEAP_DATA={"meta":{"src":"LEAP Cities Index 2026 · Patnaik (2026) · Zen
     var h='<div class="searchrow"><input type="search" id="tq" placeholder="Filter by city or state…" value="'+esc(S.q)+'" aria-label="Filter table"><span class="cnt">'+rows.length+' / 233</span></div>';
     h+='<div class="tablewrap"><table class="data"><thead><tr>';
     TCOLS.forEach(function(col,i){
-      h+='<th data-c="'+i+'" class="'+(i===S.sortCol?'on':'')+'">'+esc(col[0].replace(' & ',' & '))+(i===S.sortCol?(S.sortAsc?' ▲':' ▼'):'')+'</th>';
+      h+='<th data-c="'+i+'" class="'+(i===S.sortCol?'on':'')+'">'+esc(col[0])+(i===S.sortCol?(S.sortAsc?' ▲':' ▼'):'')+'</th>';
     });
     h+='</tr></thead><tbody>';
     rows.forEach(function(c){

@@ -504,7 +504,7 @@ function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {'&':'&
 function renderChips(){
     var el = document.getElementById('chips'); var cats = ['All'].concat(CATS);
     el.innerHTML = cats.map(function(c){
-        return '<button class="chip'+(state.activeCat===c?' active':'')+'" onclick="setCat('+"'"+c.replace(/'/g,"\\'")+"'"+')">'+esc(c)+'</button>';
+        return '<button class="chip'+(state.activeCat===c?' active':'')+'" onclick="setCat('+"'"+c.replace(/\\/g,"\\\\").replace(/'/g,"\\'")+"'"+')">'+esc(c)+'</button>';
     }).join('');
 }
 function setCat(c){ state.activeCat = c; saveState(); renderChips(); renderGrid(); }

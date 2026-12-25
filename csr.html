@@ -452,15 +452,16 @@ details.tbl summary{cursor:pointer;font-size:.85rem;color:var(--acc);font-weight
     // first is an overwrite, so the page shipped that way from the first
     // paint. axe caught it; nothing on screen would have.
     var ttl=svg.querySelector('title');
-    svg.innerHTML=(ttl?ttl.outerHTML:'')+g.join('');
+    svg.innerHTML=g.join('');
+    if(ttl) svg.insertBefore(ttl,svg.firstChild);
     svg.querySelectorAll('rect[tabindex]').forEach(function(b){
       function show(){
         var r=svg.getBoundingClientRect(), p=svg.parentNode.getBoundingClientRect();
         // Two decimals on a per-person rupee figure is detail; on a
         // ₹1,484-crore total it is noise.
         var v=+b.dataset.v;
-        tip.innerHTML='<b>'+b.dataset.n+'</b><br><span class="n">'+unit+fmt(v,v<1000?2:0)+'</span>'+
-          (b.dataset.e?'<br>'+b.dataset.e:'');
+        tip.innerHTML='<b>'+esc(b.dataset.n)+'</b><br><span class="n">'+unit+fmt(v,v<1000?2:0)+'</span>'+
+          (b.dataset.e?'<br>'+esc(b.dataset.e):'');
         tip.style.opacity=1;
         tip.style.left=Math.min(p.width-200,M.l*(r.width/W))+'px';
         tip.style.top=((+b.getAttribute('y'))*(r.height/H)-6)+'px';
