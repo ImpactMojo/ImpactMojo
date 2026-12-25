@@ -126,7 +126,7 @@ def main():
         text = (ROOT / f).read_text(encoding="utf-8", errors="ignore")
         # ignore script/style bodies — templates and JS-built URLs live there
         # (replace with equivalent newlines so reported line numbers stay true)
-        text = re.sub(r"<script\b.*?</script>|<style\b.*?</style>",
+        text = re.sub(r"<script\b.*?</script\b[^>]*>|<style\b.*?</style\b[^>]*>",
                       lambda m: "\n" * m.group(0).count("\n"), text,
                       flags=re.S | re.I)
         basedir = str((ROOT / f).parent)
