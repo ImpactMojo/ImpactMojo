@@ -1,28 +1,8 @@
 <!DOCTYPE html>
-<!--
-    ╔══════════════════════════════════════════════════════════════════════════════╗
-    ║  IMPACTMOJO - EDUCATIONAL HANDOUTS PAGE                                       ║
-    ║  Version: 2.1.0 - December 5, 2025                                            ║
-    ║  Dynamic GitHub loader - fetches all handouts from Handouts/ folder           ║
-    ║                                                                                ║
-    ║  CHANGELOG v2.1.0:                                                             ║
-    ║  - Fixed full 4-section footer matching index.html                            ║
-    ║  - Fixed email display (removed Cloudflare obfuscation)                       ║
-    ║  - Completed truncated JavaScript (search listener + init)                    ║
-    ║  - Updated newsletter URL to varna.substack.com                               ║
-    ║                                                                                ║
-    ║  INCLUDED FEATURES:                                                            ║
-    ║  ✓ Google Analytics (G-JRCMEB9TBW)                                            ║
-    ║  ✓ Theme Toggle (Sun/Moon) with localStorage sync                             ║
-    ║  ✓ Auto-refresh on back/forward navigation                                    ║
-    ║  ✓ Dynamic GitHub handouts loader (84 files)                                 ║
-    ╚══════════════════════════════════════════════════════════════════════════════╝
--->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-
 <!-- Google tag (gtag.js) -->
 <script async src="/js/ga-load.js?v=7b6e3dd2"></script>
 <script>
@@ -32,16 +12,13 @@
   gtag('consent','default',{analytics_storage:(function(){try{var v=localStorage.getItem('im-analytics-consent');if(v==='granted'||v==='denied')return v;if(localStorage.getItem('cookieConsent')==='true')return 'granted'}catch(e){}return 'denied'})(),ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
   gtag('config', 'G-JRCMEB9TBW');
 </script>
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <!-- Cache Control -->
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate, max-age=0">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="-1">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta name="version" content="2.1.0.20251205">
-
 <!-- Auto-refresh on back/forward navigation -->
 <script>
 window.addEventListener('pageshow', function(event) {
@@ -50,9 +27,6 @@ window.addEventListener('pageshow', function(event) {
     }
 });
 </script>
-
-<!-- SEO Meta Tags -->
-
 <title>Learning Tracks & Handouts | ImpactMojo</title>
 <!-- share:start -->
 <link rel="canonical" href="https://www.impactmojo.in/handouts.html">
@@ -78,1597 +52,183 @@ window.addEventListener('pageshow', function(event) {
 <link href="assets/images/apple-touch-icon.png" rel="apple-touch-icon">
 <link href="manifest.json" rel="manifest">
 <meta name="theme-color" content="#0066CC">
-
-<!-- Self-hosted fonts -->
+<meta name="robots" content="index, follow">
 <link rel="stylesheet" href="/css/fonts.css?v=1a66a15d">
 <link rel="stylesheet" href="/css/site-chrome.css?v=6be2099a">
-<link rel="stylesheet" href="/css/impact-bold.css?v=0c411841">
-<link rel="stylesheet" href="/css/plain-hero.css?v=e1dc5645">
-
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-:root {
-    /* Professional Light Mode Colors - DEFAULT */
-    --primary-bg: #FFFFFF;
-    --secondary-bg: #F8FAFC;
-    --accent-color: #0369A1;
-    --accent-hover: #0284C7;
-    --secondary-accent: #4F46E5;
-    --success-color: #047857;
-    --warning-color: #92400E;
-    --danger-color: #991B1B;
-    --text-primary: #0F172A;
-    --text-secondary: #475569;
-    --text-muted: #52627A;
-    --card-bg: #FFFFFF;
-    --hover-bg: #F1F5F9;
-    --border-color: #E2E8F0;
-    --gradient-primary: linear-gradient(135deg, #0369A1 0%, #4338CA 100%);
-    --gradient-accent: linear-gradient(135deg, #0EA5E9 0%, #10B981 100%);
-    --gradient-hero: linear-gradient(180deg, rgba(14, 165, 233, 0.1) 0%, transparent 50%);
-    --nav-bg: rgba(255, 255, 255, 0.95);
-    --nav-text: #0F172A;
-    --star-color: #FCD34D;
-    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.12);
-    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07);
-    --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
-    --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.15);
-}
-
-/* Professional Dark Theme */
-body.dark-mode {
-    --primary-bg: #0F172A;
-    --secondary-bg: #1E293B;
-    --accent-color: #0EA5E9;
-    --accent-hover: #0284C7;
-    --secondary-accent: #6366F1;
-    --success-color: #10B981;
-    --warning-color: #F59E0B;
-    --danger-color: #EF4444;
-    --text-primary: #F1F5F9;
-    --text-secondary: #CBD5E1;
-    --text-muted: #94A3B8;
-    --card-bg: #1E293B;
-    --hover-bg: #334155;
-    --border-color: #334155;
-    --nav-bg: rgba(15, 23, 42, 0.95);
-    --nav-text: #F1F5F9;
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
-    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
-    --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.2);
-    --shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.3);
-}
-
-body {
-    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-    background: var(--primary-bg);
-    color: var(--text-primary);
-    line-height: 1.6;
-    min-height: 100vh;
-    transition: all 0.3s ease;
-} h1, h2, h3 {font-family: 'Amaranth', 'Inter', system-ui, sans-serif;}
-
-body::before {
-    content: '';
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-image: radial-gradient(circle at 20% 50%, rgba(14, 165, 233, 0.05) 0%, transparent 50%),
-                      radial-gradient(circle at 80% 80%, rgba(99, 102, 241, 0.05) 0%, transparent 50%);
-    pointer-events: none;
-    z-index: 1;
-}
-
-.container {
-    position: relative;
-    z-index: 2;
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 0 24px;
-}
-
-/* Header */
-.header {
-    position: fixed; left: 0; right: 0;
-    top: 0;
-    z-index: 1000;
-    background: var(--nav-bg);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border-bottom: 1px solid var(--border-color);
-    padding: 12px 0;
-}
-
-.nav-container {
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 0 24px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-
-.logo {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    text-decoration: none;
-    color: var(--text-primary);
-    transition: transform 0.3s;
-}
-
-.logo:hover { transform: translateY(-2px); }
-
-.logo-icon {
-    width: 40px;
-    height: 40px;
-    border-radius: 8px;
-    object-fit: contain;
-    display: block;
-}
-
-.logo-text-wrap {
-    display: flex;
-    flex-direction: column;
-}
-
-.logo-text {
-    font-family: 'Inter', sans-serif;
-    font-weight: 800;
-    font-size: 1.35rem;
-    background: var(--gradient-primary);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    letter-spacing: -0.5px;
-    line-height: 1;
-}
-
-.logo-tagline {
-    font-size: 0.65rem;
-    color: var(--text-secondary);
-    font-weight: 500;
-    margin-top: 2px;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
-}
-
-.nav-links {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.nav-link {
-    padding: 8px 16px;
-    border-radius: 8px;
-    color: var(--text-secondary);
-    text-decoration: none;
-    font-size: 0.9rem;
-    font-weight: 500;
-    transition: all 0.2s ease;
-}
-
-.nav-link:hover {
-    color: var(--text-primary);
-    background: var(--hover-bg);
-}
-
-.nav-link.active {
-    color: var(--accent-color);
-    background: rgba(14, 165, 233, 0.1);
-}
-
-.theme-selector {
-    display: flex;
-    gap: 4px;
-    background: var(--card-bg);
-    border: 1px solid var(--border-color);
-    border-radius: 10px;
-    padding: 4px;
-}
-
-.theme-btn {
-    background: transparent;
-    border: none;
-    color: var(--text-secondary);
-    padding: 8px;
-    border-radius: 6px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 36px;
-    height: 36px;
-}
-
-.theme-btn:hover {
-    background: var(--hover-bg);
-    color: var(--text-primary);
-}
-
-.theme-btn.active {
-    background: #0A7AAD;
-    color: white;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-}
-
-.theme-btn svg {
-    width: 18px;
-    height: 18px;
-}
-
-.mobile-menu-toggle {
-    display: none;
-    width: 44px;
-    height: 44px;
-    border-radius: 12px;
-    border: 1px solid var(--border-color);
-    background: var(--card-bg);
-    color: var(--text-primary);
-    cursor: pointer;
-    align-items: center;
-    justify-content: center;
-}
-
-.mobile-menu-toggle svg {
-    width: 24px;
-    height: 24px;
-    stroke: currentColor;
-    fill: none;
-    stroke-width: 2;
-}
-
-/* Main Content */
-.main-content {
-    padding: 60px 0;
-    min-height: calc(100vh - 200px);
-}
-
-.page-header {
-    text-align: center;
-    margin-bottom: 48px;
-}
-
-.page-title {
-    font-family: 'Inter', sans-serif;
-    font-size: 2.5rem;
-    font-weight: 700;
-    background: var(--gradient-primary);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    margin-bottom: 16px;
-}
-
-.page-subtitle {
-    font-size: 1.1rem;
-    color: var(--text-secondary);
-    max-width: 600px;
-    margin: 0 auto 24px;
-}
-
-/* Search Box */
-.search-container {
-    max-width: 500px;
-    margin: 0 auto 40px;
-}
-
-.search-box {
-    width: 100%;
-    padding: 14px 20px;
-    border: 1px solid var(--border-color);
-    border-radius: 12px;
-    background: var(--card-bg);
-    color: var(--text-primary);
-    font-size: 1rem;
-    outline: none;
-    transition: all 0.2s ease;
-}
-
-.search-box:focus {
-    border-color: var(--accent-color);
-    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
-}
-
-.search-box::placeholder {
-    color: var(--text-muted);
-}
-
-/* Category Stats */
-.stats-bar {
-    display: flex;
-    justify-content: center;
-    gap: 24px;
-    flex-wrap: wrap;
-    margin-bottom: 40px;
-}
-
-.stat-item {
-    text-align: center;
-    padding: 16px 24px;
-    background: var(--card-bg);
-    border: 1px solid var(--border-color);
-    border-radius: 12px;
-}
-
-.stat-number {
-    font-family: 'Inter', sans-serif;
-    font-size: 1.5rem;
-    font-weight: 700;
-    /* WCAG AA: sky-800 #075985 = 7.56:1 on white. Was sky-500 #0EA5E9 = 2.77:1. */
-    color: #075985;
-}
-body.dark-mode .stat-number, [data-theme="dark"] .stat-number { color: #7DD3FC; }
-
-.stat-label {
-    font-size: 0.85rem;
-    color: var(--text-secondary);
-}
-
-/* Handouts Grid */
-.handouts-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(350px, 100%), 1fr));
-    gap: 24px;
-}
-
-.category-card {
-    background: var(--card-bg);
-    border: 1px solid var(--border-color);
-    border-radius: 16px;
-    overflow: hidden;
-    transition: all 0.3s ease;
-    scroll-margin-top: 80px;
-}
-
-.category-card:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-lg);
-    border-color: var(--accent-color);
-}
-
-.category-header {
-    padding: 20px;
-    background: var(--gradient-primary);
-    color: white;
-}
-
-.category-title {
-    font-family: 'Inter', sans-serif;
-    font-size: 1.2rem;
-    font-weight: 600;
-    margin-bottom: 4px;
-}
-
-.category-count {
-    font-size: 0.85rem;
-    opacity: 0.9;
-}
-
-.category-files {
-    padding: 16px 20px;
-    max-height: 300px;
-    overflow-y: auto;
-}
-
-.file-link {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 10px 12px;
-    margin-bottom: 8px;
-    border-radius: 8px;
-    text-decoration: none;
-    color: var(--text-primary);
-    background: var(--secondary-bg);
-    transition: all 0.2s ease;
-    font-size: 0.9rem;
-}
-
-.file-link:hover {
-    background: #1F3348;
-    color: var(--accent-color);
-}
-
-.file-link svg {
-    width: 16px;
-    height: 16px;
-    stroke: var(--accent-color);
-    fill: none;
-    stroke-width: 2;
-    flex-shrink: 0;
-}
-
-.file-link span {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.subcategory-tag {
-    display: inline-block;
-    padding: 4px 10px;
-    background: rgba(14, 165, 233, 0.1);
-    border-radius: 20px;
-    font-size: 0.75rem;
-    color: var(--accent-color);
-    margin-right: 6px;
-    margin-bottom: 6px;
-}
-
-/* Loading & Empty States */
-.loading-state, .empty-state {
-    text-align: center;
-    padding: 60px 20px;
-    color: var(--text-secondary);
-}
-
-.spinner {
-    width: 40px;
-    height: 40px;
-    border: 3px solid var(--border-color);
-    border-top-color: var(--accent-color);
-    border-radius: 50%;
-    animation: spin 1s linear infinite;
-    margin: 0 auto 16px;
-}
-
-@keyframes spin {
-    to { transform: rotate(360deg); }
-}
-
-.empty-state svg {
-    width: 64px;
-    height: 64px;
-    stroke: var(--text-muted);
-    margin-bottom: 16px;
-}
-
-/* Footer - Full 4-Section Structure */
-.footer {
-    background: var(--secondary-bg);
-    border-top: 1px solid var(--border-color);
-    padding: 60px 0 40px;
-    margin-top: 60px;
-}
-
-.footer-content {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 24px;
-}
-
-.footer-sponsor {
-    text-align: center;
-    margin-bottom: 40px;
-    padding-bottom: 30px;
-    border-bottom: 1px solid var(--border-color);
-    color: var(--text-muted);
-    font-size: 0.9rem;
-}
-
-.footer-sponsor a {
-    /* WCAG AA: sky-800 #075985 = 7.56:1 on #F8FAFC bg. Was sky-500 #0EA5E9 = 2.65:1. */
-    color: #075985;
-    text-decoration: none;
-}
-body.dark-mode .footer-sponsor a, [data-theme="dark"] .footer-sponsor a { color: #7DD3FC; }
-
-.footer-sponsor a:hover {
-    text-decoration: underline;
-}
-
-.footer-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 40px;
-    margin-bottom: 40px;
-}
-
-.footer-section h4 {
-    font-family: 'Inter', sans-serif;
-    font-size: 1rem;
-    font-weight: 600;
-    color: var(--text-primary);
-    margin-bottom: 20px;
-}
-
-.footer-section ul {
-    list-style: none;
-}
-
-.footer-section li {
-    margin-bottom: 12px;
-}
-
-.footer-section a {
-    color: var(--text-secondary);
-    text-decoration: none;
-    font-size: 0.9rem;
-    transition: color 0.2s ease;
-}
-
-.footer-section a:hover {
-    color: var(--accent-color);
-}
-
-.footer-section li:not(:has(a)) {
-    color: var(--text-muted);
-    font-size: 0.9rem;
-}
-
-.footer-bottom {
-    text-align: center;
-    padding-top: 30px;
-    border-top: 1px solid var(--border-color);
-}
-
-.footer-bottom p {
-    color: var(--text-muted);
-    font-size: 0.85rem;
-    margin-bottom: 8px;
-}
-
-.footer-bottom a {
-    /* WCAG AA: sky-800 #075985 = 7.56:1 on white. Was sky-500 = 2.65:1. */
-    color: #075985;
-    text-decoration: none;
-}
-body.dark-mode .footer-bottom a, [data-theme="dark"] .footer-bottom a { color: #7DD3FC; }
-
-.footer-bottom a:hover {
-    text-decoration: underline;
-}
-
-.footer-bottom strong {
-    color: var(--text-secondary);
-}
-
-.message {
-    display: flex;
-    gap: 8px;
-}
-
-.chat-input-container {
-    display: flex;
-    gap: 8px;
-    padding: 12px 16px;
-    border-top: 1px solid var(--border-color);
-    background: var(--secondary-bg);
-}
-
-/* Mobile Responsive */
-@media (max-width: 768px) {
-    .logo-tagline { display: none; }
-    .theme-selector {
-        display: flex !important;
-        height: 40px !important;
-        min-height: 40px !important;
-        border-radius: 10px !important;
-        align-items: center !important;
-    }
-    .theme-btn {
-        width: 32px;
-        height: 32px;
-        padding: 6px;
-    }
-
-    .logo-text { font-size: 1.1rem; }
-
-    .nav-links {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        background: var(--nav-bg);
-        border-bottom: 1px solid var(--border-color);
-        flex-direction: column;
-        padding: 16px;
-        gap: 4px;
-    }
-
-    .nav-links.active {
-        display: flex;
-    }
-
-    .mobile-menu-toggle {
-        display: flex;
-    }
-
-    .nav-link {
-        width: 100%;
-        padding: 12px 16px;
-    }
-
-    .page-title {
-        font-size: 1.8rem;
-    }
-
-    .handouts-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .stats-bar {
-        gap: 12px;
-    }
-
-    .stat-item {
-        padding: 12px 16px;
-    }
-
-    .footer-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 30px;
-    }
-
-}
-
-@media (max-width: 480px) {
-    .footer-grid {
-        grid-template-columns: 1fr;
-        gap: 30px;
-    }
-}
-
-/* Paper Plane */
-.v3-paper-plane {
-    position: fixed; top: 15%; right: 8%; width: 140px; height: 140px;
-    opacity: 0.18; z-index: 0; pointer-events: none;
-    animation: v3-fly 25s ease-in-out infinite;
-}
-@keyframes v3-fly {
-    0%, 100% { transform: translate(0, 0) rotate(0deg); }
-    20% { transform: translate(60px, -40px) rotate(12deg); }
-    40% { transform: translate(120px, 30px) rotate(-8deg); }
-    60% { transform: translate(40px, 60px) rotate(15deg); }
-    80% { transform: translate(-30px, 20px) rotate(-5deg); }
-}
-body.dark-mode .v3-paper-plane { opacity: 0.10; }
-body.dark-mode .v3-blob-1 { background: radial-gradient(circle, rgba(14, 165, 233, 0.06) 0%, transparent 70%); }
-body.dark-mode .v3-blob-2 { background: radial-gradient(circle, rgba(99, 102, 241, 0.05) 0%, transparent 70%); }
-body.dark-mode .v3-blob-3 { background: radial-gradient(circle, rgba(16, 185, 129, 0.04) 0%, transparent 70%); }
-body.dark-mode .v3-blob-4 { background: radial-gradient(circle, rgba(245, 158, 11, 0.03) 0%, transparent 70%); }
-@media (max-width: 768px) { .v3-paper-plane { width: 100px; height: 100px; top: 10%; right: 5%; } }
-@media (prefers-reduced-motion: reduce) { .v3-paper-plane, .v3-blob { animation: none !important; } }
-@media print { .v3-paper-plane, .v3-organic-bg { display: none !important; } }
-
-/* Organic Background Blobs */
-.v3-organic-bg {
-    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-    pointer-events: none; z-index: -2; overflow: hidden;
-}
-.v3-blob {
-    position: absolute;
-    border-radius: 63% 37% 54% 46% / 55% 48% 52% 45%;
-    animation: v3-morph 20s ease-in-out infinite;
-}
-.v3-blob-1 { top: -120px; right: -120px; width: 450px; height: 450px; background: radial-gradient(circle, rgba(14, 165, 233, 0.12) 0%, transparent 70%); }
-.v3-blob-2 { bottom: -180px; left: -180px; width: 550px; height: 550px; background: radial-gradient(circle, rgba(99, 102, 241, 0.10) 0%, transparent 70%); border-radius: 41% 59% 38% 62% / 67% 44% 56% 33%; animation-delay: -5s; animation-direction: reverse; }
-.v3-blob-3 { top: 40%; left: 60%; width: 350px; height: 350px; background: radial-gradient(circle, rgba(16, 185, 129, 0.08) 0%, transparent 70%); border-radius: 52% 48% 61% 39% / 43% 58% 42% 57%; animation-delay: -10s; }
-.v3-blob-4 { top: 60%; right: 20%; width: 280px; height: 280px; background: radial-gradient(circle, rgba(245, 158, 11, 0.06) 0%, transparent 70%); border-radius: 38% 62% 45% 55% / 61% 39% 61% 39%; animation-delay: -15s; animation-direction: reverse; }
-@keyframes v3-morph {
-    0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); border-radius: 63% 37% 54% 46% / 55% 48% 52% 45%; }
-    25% { transform: translate(30px, -25px) rotate(5deg) scale(1.05); border-radius: 41% 59% 48% 52% / 47% 53% 47% 53%; }
-    50% { transform: translate(-20px, 35px) rotate(-3deg) scale(0.95); border-radius: 54% 46% 38% 62% / 62% 38% 62% 38%; }
-    75% { transform: translate(25px, 15px) rotate(4deg) scale(1.02); border-radius: 48% 52% 55% 45% / 38% 62% 38% 62%; }
-}
-</style>
-<style>
-/* ===== ImpactMojo Design System ===== */
-:root {
-    --im-primary-bg: #0F172A;
-    --im-secondary-bg: #1E293B;
-    --im-accent: #0369A1;
-    --im-accent-hover: #0284C7;
-    --im-secondary-accent: #4F46E5;
-    --im-success: #047857;
-    --im-text-primary: #F1F5F9;
-    --im-text-secondary: #CBD5E1;
-    --im-text-muted: #94A3B8;
-    --im-card-bg: #1E293B;
-    --im-hover-bg: #334155;
-    --im-border: #334155;
-    --im-nav-bg: rgba(15, 23, 42, 0.95);
-    --im-gradient: linear-gradient(135deg, #0EA5E9 0%, #6366F1 100%);
-}
-[data-theme="light"] {
-    --im-primary-bg: #F8FAFC;
-    --im-secondary-bg: #FFFFFF;
-    --im-accent: #0284C7;
-    --im-accent-hover: #0369A1;
-    --im-text-primary: #0F172A;
-    --im-text-secondary: #475569;
-    --im-text-muted: #94A3B8;
-    --im-card-bg: #FFFFFF;
-    --im-hover-bg: #F1F5F9;
-    --im-border: #E2E8F0;
-    --im-nav-bg: rgba(248, 250, 252, 0.95);
-}
-
-/* ImpactMojo Top Bar */
-.im-topbar {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 9999;
-    background: var(--im-nav-bg, rgba(15, 23, 42, 0.95));
-    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-    border-bottom: 1px solid var(--im-border, #334155);
-    padding: 0.5rem 1rem;
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 0.75rem; flex-wrap: wrap;
-    font-family: 'Inter', sans-serif;
-}
-.im-topbar a { text-decoration: none; }
-.im-topbar-left {
-    display: flex; align-items: center; gap: 0.75rem;
-}
-.im-topbar-home {
-    display: flex; align-items: center; gap: 0.5rem;
-    color: var(--im-text-primary, #F1F5F9);
-    font-weight: 700; font-size: 1rem;
-    background: var(--im-gradient);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    background-clip: text;
-}
-.im-topbar-home svg { width: 24px; height: 24px; flex-shrink: 0; }
-.im-topbar-right {
-    display: flex; align-items: center; gap: 0.5rem;
-}
-.im-premium-btn {
-    background: var(--im-gradient);
-    color: #fff !important;
-    padding: 0.35rem 0.85rem;
-    border-radius: 6px;
-    font-size: 0.8rem;
-    font-weight: 600;
-    display: flex; align-items: center; gap: 0.35rem;
-    transition: opacity 0.2s;
-    -webkit-text-fill-color: #fff;
-}
-.im-premium-btn:hover { opacity: 0.9; }
-.im-premium-btn svg { width: 14px; height: 14px; }
-
-/* Theme Selector - 3 mode */
-.im-theme-selector {
-    display: flex; gap: 2px;
-    background: var(--im-card-bg, #1E293B);
-    border: 1px solid var(--im-border, #334155);
-    border-radius: 8px; padding: 2px;
-}
-.im-theme-btn {
-    background: transparent; border: none;
-    color: var(--im-text-secondary, #475569);
-    padding: 6px; border-radius: 5px; cursor: pointer;
-    transition: all 0.2s; display: flex; align-items: center;
-    justify-content: center; width: 30px; height: 30px;
-}
-.im-theme-btn:hover {
-    background: var(--im-hover-bg, #334155);
-    color: var(--im-text-primary, #F1F5F9);
-}
-.im-theme-btn.active {
-    background: #027AB8;
-    color: #fff;
-}
-.im-theme-btn svg { width: 16px; height: 16px; }
-
-/* Paper Plane */
-.im-paper-plane {
-    position: fixed; top: 15%; right: 8%;
-    width: 120px; height: 120px;
-    opacity: 0.15; z-index: 0;
-    pointer-events: none;
-    animation: im-fly 25s ease-in-out infinite;
-}
-[data-theme="light"] .im-paper-plane { opacity: 0.2; }
-@keyframes im-fly {
-    0%, 100% { transform: translate(0, 0) rotate(0deg); }
-    20% { transform: translate(60px, -40px) rotate(12deg); }
-    40% { transform: translate(120px, 30px) rotate(-8deg); }
-    60% { transform: translate(40px, 60px) rotate(15deg); }
-    80% { transform: translate(-30px, 20px) rotate(-5deg); }
-}
-
-/* ImpactMojo Footer */
-.im-footer {
-    background: var(--im-secondary-bg, #1E293B);
-    border-top: 1px solid var(--im-border, #334155);
-    padding: 2rem 1rem; margin-top: auto;
-    font-family: 'Inter', sans-serif;
-    color: var(--im-text-secondary, #475569);
-}
-.im-footer-content {
-    max-width: 1100px; margin: 0 auto;
-}
-.im-footer-made {
-    text-align: center; margin-bottom: 1.5rem;
-    font-size: 0.9rem; color: var(--im-text-muted, #52627A);
-}
-.im-footer-made a { color: var(--im-accent, #0EA5E9); }
-.im-footer-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 1.5rem; margin-bottom: 1.5rem;
-}
-.im-footer-section h4 {
-    font-family: 'Inter', sans-serif;
-    color: var(--im-text-primary, #F1F5F9);
-    font-size: 0.9rem; margin-bottom: 0.75rem;
-    font-weight: 600;
-}
-.im-footer-section ul { list-style: none; padding: 0; margin: 0; }
-.im-footer-section li { margin-bottom: 0.4rem; }
-.im-footer-section a {
-    color: var(--im-text-secondary, #475569);
-    text-decoration: none; font-size: 0.85rem;
-    transition: color 0.2s;
-}
-.im-footer-section a:hover { color: var(--im-accent, #0EA5E9); }
-.im-footer-bottom {
-    text-align: center; padding-top: 1rem;
-    border-top: 1px solid var(--im-border, #334155);
-    font-size: 0.8rem; color: var(--im-text-muted, #52627A);
-}
-.im-footer-bottom p { margin: 0.25rem 0; }
-.im-footer-bottom a { color: var(--im-accent, #0EA5E9); text-decoration: none; }
-
-/* Mobile Responsive */
-@media (max-width: 768px) {
-    .im-topbar { padding: 0.4rem 0.75rem; gap: 0.5rem; }
-    .im-topbar-home { font-size: 0.85rem; }
-    .im-topbar-home svg { width: 20px; height: 20px; }
-    .im-premium-btn { padding: 0.3rem 0.6rem; font-size: 0.75rem; }
-    .im-theme-btn { width: 26px; height: 26px; padding: 4px; }
-    .im-theme-btn svg { width: 14px; height: 14px; }
-    .im-paper-plane { width: 80px; height: 80px; top: 10%; right: 5%; }
-    .im-footer-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
-}
-@media (max-width: 480px) {
-    .im-footer-grid { grid-template-columns: 1fr; }
-    .im-topbar-home span { display: none; }
-}
-
-/* ImpactMojo Global Font Overrides */
-body { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important; } h1, h2, h3 {font-family: 'Amaranth', 'Inter', system-ui, sans-serif;}
-h1, h2, h3, h4, h5, h6 { font-family: 'Inter', sans-serif !important; }
-code, pre, .monospace, kbd, samp { font-family: 'JetBrains Mono', monospace !important; }
-
-/* WCAG 2.1 AA (1.4.1 Use of Color): inline anchors in content paragraphs must be distinguishable without relying on color alone. Scoped to <main> so nav/footer button-links are unaffected. */
-main p a[href]:not([class*="btn"]):not([class*="button"]):not([role="button"]),
-main li a[href]:not([class*="btn"]):not([class*="button"]):not([role="button"]) {
-    text-decoration: underline;
-    text-underline-offset: 0.15em;
-}
-
-/* WCAG 2.1 AA contrast overrides — sky-500 #0EA5E9 fails as text on white (2.77:1).
-   Override all text uses of var(--accent-color) with sky-800 #075985 (7.56:1 on white)
-   in light mode and sky-300 #7DD3FC (8.77:1 on dark) in dark mode. Background/border
-   uses of --accent-color are unchanged so the brand identity stays the same. */
-a,
-.nav-link.active,
-.stat-value,
-.tool-card-link,
-.modal-section-title,
-.badge-status-beta,
-.badge-status-ready,
-.tier-price,
-.tier-name,
-.faq-question,
-.faq-link,
-.feature-link,
-.session-card-link,
-.tier-cta-link,
-.handout-link,
-.handout-card a {
-    color: #075985;
-}
-body.dark-mode a,
-body.dark-mode .nav-link.active,
-body.dark-mode .stat-value,
-body.dark-mode .tool-card-link,
-body.dark-mode .modal-section-title,
-body.dark-mode .badge-status-beta,
-body.dark-mode .badge-status-ready,
-body.dark-mode .tier-price,
-body.dark-mode .tier-name,
-body.dark-mode .faq-question,
-body.dark-mode .faq-link,
-body.dark-mode .feature-link,
-body.dark-mode .session-card-link,
-body.dark-mode .tier-cta-link,
-body.dark-mode .handout-link,
-body.dark-mode .handout-card a,
-[data-theme="dark"] a,
-[data-theme="dark"] .nav-link.active,
-[data-theme="dark"] .stat-value,
-[data-theme="dark"] .tool-card-link,
-[data-theme="dark"] .modal-section-title,
-[data-theme="dark"] .badge-status-beta,
-[data-theme="dark"] .badge-status-ready,
-[data-theme="dark"] .tier-price,
-[data-theme="dark"] .tier-name,
-[data-theme="dark"] .faq-question,
-[data-theme="dark"] .faq-link,
-[data-theme="dark"] .feature-link,
-[data-theme="dark"] .session-card-link,
-[data-theme="dark"] .tier-cta-link,
-[data-theme="dark"] .handout-link,
-[data-theme="dark"] .handout-card a {
-    color: #7DD3FC;
-}
-/* WCAG AA: amber-500 #F59E0B fails as text. Use amber-800 #92400E. */
-.badge-status-coming-soon, .warning-text { color: #92400E; }
-body.dark-mode .badge-status-coming-soon, body.dark-mode .warning-text,
-[data-theme="dark"] .badge-status-coming-soon, [data-theme="dark"] .warning-text { color: #FCD34D; }
-/* WCAG AA: emerald-500 #10B981 fails as text. Use emerald-800 #065F46. */
-.badge-free, .badge-status-live, .success-text { color: #065F46; }
-body.dark-mode .badge-free, body.dark-mode .badge-status-live, body.dark-mode .success-text,
-[data-theme="dark"] .badge-free, [data-theme="dark"] .badge-status-live, [data-theme="dark"] .success-text { color: #6EE7B7; }
-
-/* Phone: the bar carries six controls and ran 100px past the screen, cutting off Premium and the theme buttons. Browse is hidden (the logo goes home), Premium becomes an icon, and the system-theme button goes (light and dark stay), so the bar stays on one row. */
-@media (max-width: 640px) {
-    .im-topbar { flex-wrap: nowrap; }
-    .im-topbar-right { flex: 1 1 0; min-width: 0; flex-wrap: nowrap; justify-content: flex-end; gap: 0.3rem; }
-    .im-browse-btn { display: none !important; }
-    .im-premium-btn { font-size: 0 !important; gap: 0 !important; padding: 0.45rem !important; min-width: 36px; min-height: 36px; justify-content: center; }
-    .im-premium-btn svg { width: 18px; height: 18px; }
-    .im-theme-btn[data-imtheme="system"] { display: none; }
-    .im-theme-btn { width: 34px; height: 34px; }
-    .im-topbar-home, .im-topbar-right .auth-logged-out, .im-topbar-right .auth-logged-in { display: inline-flex; align-items: center; min-height: 36px; }
-    .tab-btn { min-height: 40px; }
-}
-</style>
-<!-- SEO meta (autogenerated) -->
-<meta name="robots" content="index, follow">
-
+<link rel="stylesheet" href="/css/landing.css?v=d0cd41f8">
+<link rel="stylesheet" href="/css/landing-rooms.css?v=8e007bc3">
 </head>
-<body class="ib">
-<a href="#main-content" class="im-skip-link">Skip to content</a><style>.im-skip-link{position:absolute;left:-9999px;top:0;background:#0369A1;color:#fff;padding:8px 16px;z-index:100000;border-radius:0 0 6px 0;font:600 .85rem/1.2 Inter,system-ui,sans-serif;text-decoration:none}.im-skip-link:focus{left:0}
-/* Theme-scoped contrast corrections. The pairs below resolve to
-   different colours per theme, so no single value clears WCAG AA in
-   both: a near-white ground needs a dark ink and a near-slate ground
-   a light one. Light values sit on the rules themselves; these carry
-   the dark ones, for the unstamped default and for either explicit
-   choice. Enforced by scripts/check-theme-contrast.py. */
-@media (prefers-color-scheme: dark) { body:not(.light-mode):not([data-theme="light"]) .file-link:hover { background: #283242; } }
-body.dark-mode .file-link:hover, [data-theme="dark"] .file-link:hover, html.dark .file-link:hover { background: #283242; }
-/* This page declares one palette and no dark block: in dark mode the site
-   chrome paints the body #0F172A while these tokens stay. The inks above are
-   right on the light surface and about 3:1 on the dark one, so the dark theme
-   takes the brighter pair. */
-@media (prefers-color-scheme: dark){:root{--im-accent:#38BDF8;--im-secondary-accent:#A5B4FC;--im-success:#6EE7B7;}}
-[data-theme="dark"],body.dark-mode,html.dark{--im-accent:#38BDF8;--im-secondary-accent:#A5B4FC;--im-success:#6EE7B7;}
-/* Track jump pills: their inks are set inline for the light page; the dark theme takes the light tint of each hue. */
-body.dark-mode .ho-jump-pill[href="#data-technology"], [data-theme="dark"] .ho-jump-pill[href="#data-technology"] { color: #7DD3FC !important; }
-body.dark-mode .ho-jump-pill[href="#gender-equity-inclusion"], [data-theme="dark"] .ho-jump-pill[href="#gender-equity-inclusion"] { color: #F9A8D4 !important; }
-body.dark-mode .ho-jump-pill[href="#policy-economics"], [data-theme="dark"] .ho-jump-pill[href="#policy-economics"] { color: #A5B4FC !important; }
-body.dark-mode .ho-jump-pill[href="#monitoring-evaluation-learning"], [data-theme="dark"] .ho-jump-pill[href="#monitoring-evaluation-learning"] { color: #6EE7B7 !important; }
-body.dark-mode .ho-jump-pill[href="#philosophy-law-governance"], [data-theme="dark"] .ho-jump-pill[href="#philosophy-law-governance"] { color: #C4B5FD !important; }
-body.dark-mode .ho-jump-pill[href="#health-communication-wellbeing"], [data-theme="dark"] .ho-jump-pill[href="#health-communication-wellbeing"] { color: #FCD34D !important; }
-</style>
-
-
-<!-- Paper Plane -->
-<svg class="v3-paper-plane" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <path d="M50,150 L150,50 L50,100 L80,130 Z" fill="none" stroke="#0EA5E9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M80,130 L150,50" stroke="#10B981" stroke-width="2" stroke-dasharray="4,4"/>
-    <circle cx="150" cy="50" r="4" fill="#6366F1"/>
-    <circle cx="40" cy="155" r="2" fill="#0EA5E9" opacity="0.6"/>
-    <circle cx="35" cy="165" r="1.5" fill="#6366F1" opacity="0.4"/>
-    <circle cx="45" cy="170" r="1" fill="#10B981" opacity="0.5"/>
-</svg>
-
-<!-- Organic Background Blobs -->
-<div class="v3-organic-bg" aria-hidden="true">
-    <div class="v3-blob v3-blob-1"></div>
-    <div class="v3-blob v3-blob-2"></div>
-    <div class="v3-blob v3-blob-3"></div>
-    <div class="v3-blob v3-blob-4"></div>
-</div>
-
-<!-- Header -->
-<header class="header">
-    <nav class="nav-container">
-        <a href="/" class="logo">
-            <img alt="ImpactMojo logo" src="/assets/images/ImpactMojo%20Logo.png" class="logo-icon" width="40" height="40">
-            <div class="logo-text-wrap">
-                <span class="logo-text">ImpactMojo</span>
-                <span class="logo-tagline">Development Know-How</span>
-            </div>
-        </a>
-        
-        <div class="nav-links" id="navLinks">
-            <a href="/" class="nav-link">Home</a>
-            <a href="/catalog" class="nav-link">Catalog</a>
-            <a href="/workshops" class="nav-link">Workshops</a>
-            <a href="/handouts" class="nav-link active">Resources</a>
-            <a href="/blog.html" class="nav-link">Blog</a>
-            <a href="/about" class="nav-link">About</a>
-        </div>
-
-        <div style="display: flex; align-items: center; gap: 8px;">
-            <a href="premium.html" class="premium-link" style="display:inline-flex;align-items:center;gap:0.35rem;padding:0.4rem 0.85rem;margin-right:0.5rem;border-radius:8px;background:linear-gradient(135deg,#0EA5E9,#6366F1);color:#fff;text-decoration:none;font-family:Inter,sans-serif;font-size:0.85rem;font-weight:600;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Membership</a>
-            <div class="theme-selector" aria-label="Theme selection">
-                <button class="theme-btn" data-theme="system" title="System theme" aria-label="Use system theme">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-                        <line x1="8" y1="21" x2="16" y2="21"></line>
-                        <line x1="12" y1="17" x2="12" y2="21"></line>
-                    </svg>
-                </button>
-                <button class="theme-btn" data-theme="light" title="Light theme" aria-label="Use light theme">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="12" cy="12" r="5"></circle>
-                        <line x1="12" y1="1" x2="12" y2="3"></line>
-                        <line x1="12" y1="21" x2="12" y2="23"></line>
-                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-                        <line x1="1" y1="12" x2="3" y2="12"></line>
-                        <line x1="21" y1="12" x2="23" y2="12"></line>
-                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-                    </svg>
-                </button>
-                <button class="theme-btn" data-theme="dark" title="Dark theme" aria-label="Use dark theme">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-                    </svg>
-                </button>
-            </div>
-            
-            <button class="mobile-menu-toggle" onclick="toggleMobileMenu()" aria-label="Toggle menu">
-                <svg viewBox="0 0 24 24">
-                    <line x1="3" y1="12" x2="21" y2="12"></line>
-                    <line x1="3" y1="6" x2="21" y2="6"></line>
-                    <line x1="3" y1="18" x2="21" y2="18"></line>
-                </svg>
-            </button>
-        </div>
-    </nav>
-</header>
-<a id="main-content" tabindex="-1"></a>
-
-<!-- Main Content -->
-<main class="main-content">
-    <div class="container">
-        <div class="page-header">
-            <section class="ph ph--blue">
-<span class="ph-bar" aria-hidden="true"></span>
-<p class="ph-eyebrow">Learning Tracks</p>
-<h1 class="ph-title">Learning tracks & handouts</h1>
-<p class="ph-lede"><span id="handoutCountText">84</span> free, downloadable resources for development professionals, organised into 6 learning tracks.</p>
-</section>
-
-            <!-- Track jump-nav (WCAG AA: darker brand text on tinted bgs;
-                 was sky-500/#0EA5E9 etc which are 2.15-2.77:1 — fail.
-                 Now sky-800/#075985 etc which give 5.94-7.56:1.) -->
-            <div class="ho-jump-nav" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-top: 1rem;">
-                <a href="#data-technology" class="ho-jump-pill" style="display:inline-flex;align-items:center;gap:0.3rem;padding:0.35rem 0.75rem;border-radius:20px;border:1px solid rgba(14,165,233,0.3);font-size:0.78rem;font-weight:600;color:#075985;text-decoration:none;transition:all 0.15s;">Data & Technology</a>
-                <a href="#gender-equity-inclusion" class="ho-jump-pill" style="display:inline-flex;align-items:center;gap:0.3rem;padding:0.35rem 0.75rem;border-radius:20px;border:1px solid rgba(236,72,153,0.3);font-size:0.78rem;font-weight:600;color:#9D174D;text-decoration:none;transition:all 0.15s;">Gender, Equity & Inclusion</a>
-                <a href="#policy-economics" class="ho-jump-pill" style="display:inline-flex;align-items:center;gap:0.3rem;padding:0.35rem 0.75rem;border-radius:20px;border:1px solid rgba(99,102,241,0.3);font-size:0.78rem;font-weight:600;color:#4338CA;text-decoration:none;transition:all 0.15s;">Policy & Economics</a>
-                <a href="#monitoring-evaluation-learning" class="ho-jump-pill" style="display:inline-flex;align-items:center;gap:0.3rem;padding:0.35rem 0.75rem;border-radius:20px;border:1px solid rgba(16,185,129,0.3);font-size:0.78rem;font-weight:600;color:#065F46;text-decoration:none;transition:all 0.15s;">MEL</a>
-                <a href="#philosophy-law-governance" class="ho-jump-pill" style="display:inline-flex;align-items:center;gap:0.3rem;padding:0.35rem 0.75rem;border-radius:20px;border:1px solid rgba(139,92,246,0.3);font-size:0.78rem;font-weight:600;color:#5B21B6;text-decoration:none;transition:all 0.15s;">Philosophy, Law & Governance</a>
-                <a href="#health-communication-wellbeing" class="ho-jump-pill" style="display:inline-flex;align-items:center;gap:0.3rem;padding:0.35rem 0.75rem;border-radius:20px;border:1px solid rgba(245,158,11,0.3);font-size:0.78rem;font-weight:600;color:#92400E;text-decoration:none;transition:all 0.15s;">Health, Communication & Wellbeing</a>
-            </div>
-            <!-- Static anchor placeholders for WCAG 2.1 4.1.2 — pa11y/axe scan
-                 the page before JS renders the actual track sections, so we
-                 need static targets. JS-rendered article IDs override these. -->
-            <span id="data-technology" style="position:absolute;left:-9999px;" aria-hidden="true"></span>
-            <span id="gender-equity-inclusion" style="position:absolute;left:-9999px;" aria-hidden="true"></span>
-            <span id="policy-economics" style="position:absolute;left:-9999px;" aria-hidden="true"></span>
-            <span id="monitoring-evaluation-learning" style="position:absolute;left:-9999px;" aria-hidden="true"></span>
-            <span id="philosophy-law-governance" style="position:absolute;left:-9999px;" aria-hidden="true"></span>
-            <span id="health-communication-wellbeing" style="position:absolute;left:-9999px;" aria-hidden="true"></span>
-        </div>
-
-        <!-- Search -->
-        <div class="search-container">
-            <label for="searchBox" class="sr-only">Search handouts</label>
-            <input type="text" id="searchBox" class="search-box" placeholder="Search handouts by topic..." aria-label="Search handouts by topic">
-        </div>
-
-        <!-- Stats -->
-        <div class="stats-bar" id="statsBar">
-            <div class="stat-item">
-                <div class="stat-number" id="totalCategories">-</div>
-                <div class="stat-label">Categories</div>
-            </div>
-            <div class="stat-item">
-                <div class="stat-number" id="totalFiles">-</div>
-                <div class="stat-label">Resources</div>
-            </div>
-        </div>
-
-        <!-- Loading State -->
-        <div class="loading-state" id="loadingState">
-            <div class="spinner"></div>
-            <p>Loading handouts...</p>
-        </div>
-
-        <!-- Empty State -->
-        <div class="empty-state" id="emptyState" style="display: none;">
-            <svg viewBox="0 0 24 24">
-                <circle cx="11" cy="11" r="8"></circle>
-                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-            <p>No handouts found matching your search. Try a different keyword.</p>
-        </div>
-
-        <!-- Handouts Grid -->
-        <div class="handouts-grid" id="handoutsGrid"></div>
-    </div>
-</main>
-
-<!-- Footer - Full 4-Section Structure -->
-<footer class="footer" id="contact">
-    <div class="footer-content">
-        <div class="footer-sponsor">
-            Made by <a href="https://www.pinpointventures.in" target="_blank" rel="noopener">PinPoint Ventures</a>
-        </div>
-        
-        <div class="footer-grid">
-            <!-- About ImpactMojo -->
-            <div class="footer-section">
-                <h4>About ImpactMojo</h4>
-                <ul>
-                    <li><a href="/about">About Us</a></li>
-                    <li><a href="/community">Community</a></li>
-                    <li><a href="/support.html">Support Us</a></li>
-                    <li><a href="/contact">Contact</a></li>
-                    <li><a href="https://github.com/ImpactMojo/ImpactMojo" target="_blank" rel="noopener">GitHub (Open Source)</a></li>
-                    <li><a href="/transparency">Transparency</a></li>
-                </ul>
-            </div>
-            
-            <!-- Legal -->
-            <div class="footer-section">
-                <h4>Legal (IT Act compliance)</h4>
-                <ul>
-                    <li><a href="/privacy-policy">Privacy Policy</a></li>
-                    <li><a href="/terms-of-service">Terms of Service</a></li>
-                    <li><a href="/disclaimer">Disclaimer</a></li>
-                    <li><a href="/grievance">Grievance Redressal</a></li>
-                    <li><a href="/refund-policy">Refund Policy</a></li>
-                    <li><a href="/data-protection">Data Protection</a></li>
-                    <li><a href="/ai-policy">AI Policy</a></li>
-                </ul>
-            </div>
-            
-            <!-- Quick Links -->
-            <div class="footer-section">
-                <h4>Quick links</h4>
-                <ul>
-                    <li><a href="/catalog">All Courses</a></li>
-                    <li><a href="/Labs/">Free Studio</a></li>
-                    <li><a href="/#games">All Games</a></li>
-                    <li><a href="/premium">Membership</a></li>
-                    <li><a href="/coaching">Coaching Services</a></li>
-                    <li><a href="/workshops">Workshops</a></li>
-                </ul>
-            </div>
-            
-            <!-- Resources -->
-            <div class="footer-section">
-                <h4>Resources</h4>
-                <ul>
-                    <li><a href="/status.html">System Status</a></li>
-                    <li><a href="/known-issues.html">Known Issues</a></li>
-                    <li><a href="/products.html">Products &amp; Kits</a></li>
-                    <li><a href="/handouts">Educational Handouts</a></li>
-                    <li><a href="/blog.html">Learning Loops Blog</a></li>
-                    <li><a href="https://varna.substack.com" target="_blank" rel="noopener">Research Newsletter</a></li>
-                    <li><a href="/faq">FAQ</a></li>
-                    <li><a href="/sitemap">Sitemap</a></li>
-<li><a href="/docs/" rel="noopener noreferrer" target="_blank">Documentation</a></li>
+<body class="lp">
+<main class="page" id="main-content">
+<div class="hero slim"><h1>Handouts</h1>
+<p class="lede">84 free sheets to print, fill in and pass round. Choose what you need the paper for, then tick the ones you want and print them together.</p></div>
+<ul class="uses"><li><button type="button" data-hk="Session notes" aria-pressed="false"><span class="fan"><img class="pp" src="/assets/images/landing/rooms/handouts/software-tools-guide-f9818b0f.webp" alt="" width="240" height="320" decoding="async"></span><b>Running a session tomorrow</b><small>Notes and discussion questions, 14 sheets</small></button></li><li><button type="button" data-hk="Problem set" aria-pressed="false"><span class="fan"><img class="pp" src="/assets/images/landing/rooms/handouts/bivariate-analysis-handout-1-5fbe783e.webp" alt="" width="240" height="320" decoding="async"></span><b>Practising on your own</b><small>Questions to work through, 15 sheets</small></button></li><li><button type="button" data-hk="Worksheet" aria-pressed="false"><span class="fan"><img class="pp" src="/assets/images/landing/rooms/handouts/bivariate-analysis-guide-a028188b.webp" alt="" width="240" height="320" decoding="async"></span><b>Planning a study or programme</b><small>Blank forms to fill in and keep, 44 sheets</small></button></li><li><button type="button" data-hk="Checklist" aria-pressed="false"><span class="fan"><img class="pp" src="/assets/images/landing/rooms/handouts/common-mistakes-guide-573b00b5.webp" alt="" width="240" height="320" decoding="async"></span><b>Checking work before it goes out</b><small>Things to tick off, 2 sheets</small></button></li><li><button type="button" data-hk="Cheat sheet" aria-pressed="false"><span class="fan"><img class="pp" src="/assets/images/landing/rooms/handouts/bivariate-quick-reference-0b84af12.webp" alt="" width="240" height="320" decoding="async"></span><b>Something to pin above the desk</b><small>Formulas, tests and terms on a page, 7 sheets</small></button></li></ul>
+<div class="find"><label for="hq">Find a handout</label><input id="hq" type="search" placeholder="Try regression, RTI or stunting" autocomplete="off"></div>
+<div class="chips" role="group" aria-label="Choose a subject"><button type="button" data-hs="" aria-pressed="true">All subjects</button><button type="button" data-hs="Data and statistics" aria-pressed="false">Data and statistics</button><button type="button" data-hs="Research and evaluation" aria-pressed="false">Research and evaluation</button><button type="button" data-hs="Economics and livelihoods" aria-pressed="false">Economics and livelihoods</button><button type="button" data-hs="Politics and policy" aria-pressed="false">Politics and policy</button><button type="button" data-hs="Law and rights" aria-pressed="false">Law and rights</button><button type="button" data-hs="Gender, caste and care" aria-pressed="false">Gender, caste and care</button><button type="button" data-hs="Health and learning" aria-pressed="false">Health and learning</button><button type="button" data-hs="Climate" aria-pressed="false">Climate</button></div>
+<p class="cnt"><span id="hcnt" aria-live="polite">84 sheets</span> <button type="button" class="lnk" id="hall" hidden>Show all the sheets</button></p>
+<ul class="hl" id="hl">
+<li class="hs" data-ht="Data and statistics">Data and statistics</li>
+<li data-t="Data and statistics" data-k="Session notes" data-tr="cross-cutting"><img class="pp" src="/assets/images/landing/rooms/handouts/software-tools-guide-f9818b0f.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Cross%20Cutting%20Resources/Software%20Tools%20Guide/software_tools_guide.html" target="_blank" rel="noopener">Excel, R, Stata and SPSS compared</a><p>Choose a statistics package and run basic checks, tests and regressions in it.</p><small>Session notes, about 15 minutes</small></div><label><input type="checkbox" data-i="0" aria-label="Add Excel, R, Stata and SPSS compared to print"></label></li>
+<li data-t="Data and statistics" data-k="Worksheet" data-tr="data-technology"><img class="pp" src="/assets/images/landing/rooms/handouts/bivariate-analysis-guide-a028188b.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Data%20and%20Technology%20Track/Bivariate%20Analysis/bivariate_analysis_guide.html" target="_blank" rel="noopener">Bivariate analysis notes</a><p>Take notes on correlation, cross-tables and group comparisons and apply them to your own project.</p><small>Worksheet, about 30 minutes</small></div><label><input type="checkbox" data-i="1" aria-label="Add Bivariate analysis notes to print"></label></li>
+<li data-t="Data and statistics" data-k="Problem set" data-tr="data-technology"><img class="pp" src="/assets/images/landing/rooms/handouts/bivariate-analysis-handout-1-5fbe783e.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Data%20and%20Technology%20Track/Bivariate%20Analysis/bivariate_analysis_handout_1.html" target="_blank" rel="noopener">Cross-tables, correlation and group comparisons</a><p>Work through chi-square, correlation, t-test and ANOVA problems by hand.</p><small>Problem set, about 75 minutes</small></div><label><input type="checkbox" data-i="2" aria-label="Add Cross-tables, correlation and group comparisons to print"></label></li>
+<li data-t="Data and statistics" data-k="Problem set" data-tr="data-technology"><img class="pp" src="/assets/images/landing/rooms/handouts/bivariate-analysis-handout-2-bc76f5ff.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Data%20and%20Technology%20Track/Bivariate%20Analysis/bivariate_analysis_handout_2.html" target="_blank" rel="noopener">Survey design, effect sizes and multiple tests</a><p>Practise correcting two-variable results for clustering, broken assumptions and repeated testing.</p><small>Problem set, about 75 minutes</small></div><label><input type="checkbox" data-i="3" aria-label="Add Survey design, effect sizes and multiple tests to print"></label></li>
+<li data-t="Data and statistics" data-k="Cheat sheet" data-tr="data-technology"><img class="pp" src="/assets/images/landing/rooms/handouts/bivariate-quick-reference-0b84af12.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Data%20and%20Technology%20Track/Bivariate%20Analysis/bivariate_quick_reference.html" target="_blank" rel="noopener">Choosing a two-variable test</a><p>Pick the right test for two variables and read its result.</p><small>Cheat sheet, about 5 minutes</small></div><label><input type="checkbox" data-i="4" aria-label="Add Choosing a two-variable test to print"></label></li>
+<li data-t="Data and statistics" data-k="Problem set" data-tr="data-technology"><img class="pp" src="/assets/images/landing/rooms/handouts/bivariate-workshop-exercises-ae30b81c.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Data%20and%20Technology%20Track/Bivariate%20Analysis/bivariate_workshop_exercises.html" target="_blank" rel="noopener">Two-variable analysis exercises</a><p>Calculate a correlation, read a regression and test two group differences on published South Asian figures.</p><small>Problem set, about 100 minutes</small></div><label><input type="checkbox" data-i="5" aria-label="Add Two-variable analysis exercises to print"></label></li>
+<li data-t="Data and statistics" data-k="Worksheet" data-tr="data-technology"><img class="pp" src="/assets/images/landing/rooms/handouts/data-literacy-handout-1-b2aa4628.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Data%20and%20Technology%20Track/Data%20Literacy/data_literacy_handout_1.html" target="_blank" rel="noopener">Reading data and spotting misleading charts</a><p>Practise basic calculations and find what a chart or headline leaves out.</p><small>Worksheet, about 60 minutes</small></div><label><input type="checkbox" data-i="6" aria-label="Add Reading data and spotting misleading charts to print"></label></li>
+<li data-t="Data and statistics" data-k="Worksheet" data-tr="data-technology"><img class="pp" src="/assets/images/landing/rooms/handouts/data-literacy-handout-2-c36be15b.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Data%20and%20Technology%20Track/Data%20Literacy/data_literacy_handout_2.html" target="_blank" rel="noopener">Finding and judging Indian data sources</a><p>Rank data sources, test their quality and reconcile figures that disagree.</p><small>Worksheet, about 60 minutes</small></div><label><input type="checkbox" data-i="7" aria-label="Add Finding and judging Indian data sources to print"></label></li>
+<li data-t="Data and statistics" data-k="Worksheet" data-tr="data-technology"><img class="pp" src="/assets/images/landing/rooms/handouts/eda-survey-handout-1-d043c6a1.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Data%20and%20Technology%20Track/EDA/eda_survey_handout_1.html" target="_blank" rel="noopener">Exploring household survey data</a><p>Check a DHS or NFHS file for errors, weights and missing values before analysis.</p><small>Worksheet, about 75 minutes</small></div><label><input type="checkbox" data-i="8" aria-label="Add Exploring household survey data to print"></label></li>
+<li data-t="Data and statistics" data-k="Worksheet" data-tr="data-technology"><img class="pp" src="/assets/images/landing/rooms/handouts/eda-survey-handout-2-147357b7.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Data%20and%20Technology%20Track/EDA/eda_survey_handout_2.html" target="_blank" rel="noopener">Charts and subgroup analysis for survey data</a><p>Choose charts for state, group and time comparisons and prepare them for publication.</p><small>Worksheet, about 75 minutes</small></div><label><input type="checkbox" data-i="9" aria-label="Add Charts and subgroup analysis for survey data to print"></label></li>
+<li data-t="Data and statistics" data-k="Checklist" data-tr="data-technology"><img class="pp" src="/assets/images/landing/rooms/handouts/common-mistakes-guide-573b00b5.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Data%20and%20Technology%20Track/Econometrics/common_mistakes_guide.html" target="_blank" rel="noopener">Common econometrics mistakes and how to check for them</a><p>Check a regression, DiD or RDD paper for frequent errors and run the diagnostic code.</p><small>Checklist, about 20 minutes</small></div><label><input type="checkbox" data-i="10" aria-label="Add Common econometrics mistakes and how to check for them to print"></label></li>
+<li data-t="Data and statistics" data-k="Cheat sheet" data-tr="data-technology"><img class="pp" src="/assets/images/landing/rooms/handouts/econometrics-formula-sheet-6363f975.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Data%20and%20Technology%20Track/Econometrics/econometrics_formula_sheet.html" target="_blank" rel="noopener">Econometrics formula sheet</a><p>Look up formulas, assumptions, tests and commands for OLS, IV, DiD, RDD and panel models.</p><small>Cheat sheet, about 10 minutes</small></div><label><input type="checkbox" data-i="11" aria-label="Add Econometrics formula sheet to print"></label></li>
+<li data-t="Data and statistics" data-k="Worksheet" data-tr="data-technology"><img class="pp" src="/assets/images/landing/rooms/handouts/econometrics-handout-1-94b118ca.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Data%20and%20Technology%20Track/Econometrics/econometrics_handout_1.html" target="_blank" rel="noopener">Causal inference and multiple regression</a><p>Learn why comparisons mislead and practise reading regression output.</p><small>Worksheet, about 60 minutes</small></div><label><input type="checkbox" data-i="12" aria-label="Add Causal inference and multiple regression to print"></label></li>
+<li data-t="Data and statistics" data-k="Session notes" data-tr="data-technology"><img class="pp" src="/assets/images/landing/rooms/handouts/econometrics-handout-2-6936e882.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Data%20and%20Technology%20Track/Econometrics/econometrics_handout_2.html" target="_blank" rel="noopener">Instrumental variables, DiD, RDD and panel methods</a><p>Compare four causal methods, their assumptions and when each one applies.</p><small>Session notes, about 45 minutes</small></div><label><input type="checkbox" data-i="13" aria-label="Add Instrumental variables, DiD, RDD and panel methods to print"></label></li>
+<li data-t="Data and statistics" data-k="Problem set" data-tr="data-technology"><img class="pp" src="/assets/images/landing/rooms/handouts/econometrics-problem-sets-be0c7705.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Data%20and%20Technology%20Track/Econometrics/econometrics_problem_sets.html" target="_blank" rel="noopener">Econometrics problem sets with code</a><p>Work through five problems in Stata and R, from OLS to fixed effects.</p><small>Problem set, about 180 minutes</small></div><label><input type="checkbox" data-i="14" aria-label="Add Econometrics problem sets with code to print"></label></li>
+<li data-t="Data and statistics" data-k="Worksheet" data-tr="data-technology"><img class="pp" src="/assets/images/landing/rooms/handouts/multivariate-analysis-handout-1-a32d0e92.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Data%20and%20Technology%20Track/Multivariate%20Analysis/multivariate_analysis_handout_1.html" target="_blank" rel="noopener">From two variables to many</a><p>Practise finding confounders and reading a multiple regression.</p><small>Worksheet, about 60 minutes</small></div><label><input type="checkbox" data-i="15" aria-label="Add From two variables to many to print"></label></li>
+<li data-t="Data and statistics" data-k="Problem set" data-tr="data-technology"><img class="pp" src="/assets/images/landing/rooms/handouts/multivariate-analysis-handout-2-393268ce.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Data%20and%20Technology%20Track/Multivariate%20Analysis/multivariate_analysis_handout_2.html" target="_blank" rel="noopener">Interactions, diagnostics and model choice</a><p>Solve problems on interaction effects, regression checks, model comparison and turning points.</p><small>Problem set, about 90 minutes</small></div><label><input type="checkbox" data-i="16" aria-label="Add Interactions, diagnostics and model choice to print"></label></li>
+<li data-t="Data and statistics" data-k="Worksheet" data-tr="data-technology"><img class="pp" src="/assets/images/landing/rooms/handouts/multivariate-analysis-template-7025d767.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Data%20and%20Technology%20Track/Multivariate%20Analysis/multivariate_analysis_template.html" target="_blank" rel="noopener">Multivariate analysis notes</a><p>Take notes on correlation, ANOVA and regression and plan an analysis of your own.</p><small>Worksheet, about 30 minutes</small></div><label><input type="checkbox" data-i="17" aria-label="Add Multivariate analysis notes to print"></label></li>
+<li data-t="Data and statistics" data-k="Problem set" data-tr="data-technology"><img class="pp" src="/assets/images/landing/rooms/handouts/multivariate-problem-sets-eb45863e.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Data%20and%20Technology%20Track/Multivariate%20Analysis/multivariate_problem_sets.html" target="_blank" rel="noopener">Multivariate analysis problem sets</a><p>Practise correlation, ANOVA and regression on published health, immunisation and water data.</p><small>Problem set, about 120 minutes</small></div><label><input type="checkbox" data-i="18" aria-label="Add Multivariate analysis problem sets to print"></label></li>
+<li data-t="Data and statistics" data-k="Cheat sheet" data-tr="data-technology"><img class="pp" src="/assets/images/landing/rooms/handouts/multivariate-quick-reference-5517923f.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Data%20and%20Technology%20Track/Multivariate%20Analysis/multivariate_quick_reference.html" target="_blank" rel="noopener">Choosing between correlation, ANOVA and regression</a><p>Choose a method, read its output and report it to different readers.</p><small>Cheat sheet, about 10 minutes</small></div><label><input type="checkbox" data-i="19" aria-label="Add Choosing between correlation, ANOVA and regression to print"></label></li>
+<li data-t="Data and statistics" data-k="Checklist" data-tr="monitoring-evaluation-learning"><img class="pp" src="/assets/images/landing/rooms/handouts/assumptions-checklist-c5514e26.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Monitoring%20Evaluation%20and%20Learning%20Track/Assumptions%20Checklist/assumptions_checklist.html" target="_blank" rel="noopener">Statistical assumptions checklist</a><p>Check the assumptions behind correlation, ANOVA and regression and choose a remedy when one fails.</p><small>Checklist, about 20 minutes</small></div><label><input type="checkbox" data-i="20" aria-label="Add Statistical assumptions checklist to print"></label></li>
+<li class="hs" data-ht="Research and evaluation">Research and evaluation</li>
+<li data-t="Research and evaluation" data-k="Worksheet" data-tr="cross-cutting"><img class="pp" src="/assets/images/landing/rooms/handouts/case-study-template-b6e03784.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Cross%20Cutting%20Resources/Case%20Studies/case_study_template.html" target="_blank" rel="noopener">Case study analysis template</a><p>Record a South Asian case, its stakeholders, its evidence and the lessons to carry elsewhere.</p><small>Worksheet, about 45 minutes</small></div><label><input type="checkbox" data-i="21" aria-label="Add Case study analysis template to print"></label></li>
+<li data-t="Research and evaluation" data-k="Worksheet" data-tr="cross-cutting"><img class="pp" src="/assets/images/landing/rooms/handouts/case-study-worksheets-5e9cc36b.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Cross%20Cutting%20Resources/Case%20Studies/case_study_worksheets.html" target="_blank" rel="noopener">Case study analysis worksheets</a><p>Work through three published South Asian studies and turn each finding into policy advice.</p><small>Worksheet, about 90 minutes</small></div><label><input type="checkbox" data-i="22" aria-label="Add Case study analysis worksheets to print"></label></li>
+<li data-t="Research and evaluation" data-k="Session notes" data-tr="cross-cutting"><img class="pp" src="/assets/images/landing/rooms/handouts/communication-guide-0dcd2d8a.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Cross%20Cutting%20Resources/Communications/communication_guide.html" target="_blank" rel="noopener">How to explain statistics to different readers</a><p>Turn one statistical result into a brief for officials, field teams, donors, researchers or residents.</p><small>Session notes, about 15 minutes</small></div><label><input type="checkbox" data-i="23" aria-label="Add How to explain statistics to different readers to print"></label></li>
+<li data-t="Research and evaluation" data-k="Worksheet" data-tr="cross-cutting"><img class="pp" src="/assets/images/landing/rooms/handouts/local-application-worksheet-2be67001.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Cross%20Cutting%20Resources/Local%20Application%20Worksheet/local_application_worksheet.html" target="_blank" rel="noopener">Local application worksheet</a><p>Map data gaps, safety nets and working conditions in your own community and plan next steps.</p><small>Worksheet, about 60 minutes</small></div><label><input type="checkbox" data-i="24" aria-label="Add Local application worksheet to print"></label></li>
+<li data-t="Research and evaluation" data-k="Session notes" data-tr="monitoring-evaluation-learning"><img class="pp" src="/assets/images/landing/rooms/handouts/ai-for-evaluators-handout-a15da5c3.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Monitoring%20Evaluation%20and%20Learning%20Track/AI%20for%20Evaluators/ai_for_evaluators_handout.html" target="_blank" rel="noopener">Using AI in evaluation safely</a><p>Copy prompt patterns for evaluation tasks and apply checks for privacy, bias and errors.</p><small>Session notes, about 20 minutes</small></div><label><input type="checkbox" data-i="25" aria-label="Add Using AI in evaluation safely to print"></label></li>
+<li data-t="Research and evaluation" data-k="Session notes" data-tr="monitoring-evaluation-learning"><img class="pp" src="/assets/images/landing/rooms/handouts/mel-key-terms-disambiguation-handout-26aff321.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Monitoring%20Evaluation%20and%20Learning%20Track/Key%20Terms%20Disambiguation/mel_key_terms_disambiguation_handout.html" target="_blank" rel="noopener">Monitoring and evaluation terms that get confused</a><p>Look up what output, outcome, impact and similar terms mean to each donor.</p><small>Session notes, about 30 minutes</small></div><label><input type="checkbox" data-i="26" aria-label="Add Monitoring and evaluation terms that get confused to print"></label></li>
+<li data-t="Research and evaluation" data-k="Worksheet" data-tr="monitoring-evaluation-learning"><img class="pp" src="/assets/images/landing/rooms/handouts/mel-handout-1-8a9d040b.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Monitoring%20Evaluation%20and%20Learning%20Track/MLE/mel_handout_1.html" target="_blank" rel="noopener">Theory of change, indicators and data collection</a><p>Draft a theory of change and choose indicators and data sources for a programme.</p><small>Worksheet, about 60 minutes</small></div><label><input type="checkbox" data-i="27" aria-label="Add Theory of change, indicators and data collection to print"></label></li>
+<li data-t="Research and evaluation" data-k="Worksheet" data-tr="monitoring-evaluation-learning"><img class="pp" src="/assets/images/landing/rooms/handouts/mel-handout-2-efbc22b9.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Monitoring%20Evaluation%20and%20Learning%20Track/MLE/mel_handout_2.html" target="_blank" rel="noopener">Evaluation methods and adaptive management</a><p>Compare evaluation designs and plan how a team will use what it learns.</p><small>Worksheet, about 75 minutes</small></div><label><input type="checkbox" data-i="28" aria-label="Add Evaluation methods and adaptive management to print"></label></li>
+<li data-t="Research and evaluation" data-k="Worksheet" data-tr="monitoring-evaluation-learning"><img class="pp" src="/assets/images/landing/rooms/handouts/qualitative-research-handout-ad570587.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Monitoring%20Evaluation%20and%20Learning%20Track/Qualitative%20Research/qualitative_research_handout.html" target="_blank" rel="noopener">Interviews, ethics and coding in qualitative research</a><p>Plan interviews, work through an ethics dilemma and code a short excerpt.</p><small>Worksheet, about 90 minutes</small></div><label><input type="checkbox" data-i="29" aria-label="Add Interviews, ethics and coding in qualitative research to print"></label></li>
+<li data-t="Research and evaluation" data-k="Worksheet" data-tr="monitoring-evaluation-learning"><img class="pp" src="/assets/images/landing/rooms/handouts/research-design-worksheet-ec97df08.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Monitoring%20Evaluation%20and%20Learning%20Track/Research%20Design%20Worksheet/research_design_worksheet.html" target="_blank" rel="noopener">Research design worksheet</a><p>Plan an impact study from question to sample size, data collection and timeline.</p><small>Worksheet, about 90 minutes</small></div><label><input type="checkbox" data-i="30" aria-label="Add Research design worksheet to print"></label></li>
+<li data-t="Research and evaluation" data-k="Cheat sheet" data-tr="quick-reference"><img class="pp" src="/assets/images/landing/rooms/handouts/quick-reference-cards-0b89f169.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Quick%20Reference%20Cards/quick_reference_cards.html" target="_blank" rel="noopener">Quick reference cards for data, safety nets and decent work</a><p>Print small cards on data feminism, South Asian safety nets and decent work.</p><small>Cheat sheet, about 10 minutes</small></div><label><input type="checkbox" data-i="31" aria-label="Add Quick reference cards for data, safety nets and decent work to print"></label></li>
+<li class="hs" data-ht="Economics and livelihoods">Economics and livelihoods</li>
+<li data-t="Economics and livelihoods" data-k="Worksheet" data-tr="policy-economics"><img class="pp" src="/assets/images/landing/rooms/handouts/collective-action-analysis-handout-a4b6e4b0.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Policy%20and%20Economics%20Track/Collective%20Action%20Analysis/collective_action_analysis_handout.html" target="_blank" rel="noopener">Collective action analysis</a><p>Diagnose why a group fails to manage a shared resource and score whether its rules are likely to hold.</p><small>Worksheet, about 60 minutes</small></div><label><input type="checkbox" data-i="32" aria-label="Add Collective action analysis to print"></label></li>
+<li data-t="Economics and livelihoods" data-k="Cheat sheet" data-tr="policy-economics"><img class="pp" src="/assets/images/landing/rooms/handouts/development-economics-handout-b337db38.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Policy%20and%20Economics%20Track/Development%20Economics/development_economics_handout.html" target="_blank" rel="noopener">Development economics: key ideas and Indian figures</a><p>Look up core concepts, India&#x27;s main indicators and the policy debates around them.</p><small>Cheat sheet, about 45 minutes</small></div><label><input type="checkbox" data-i="33" aria-label="Add Development economics: key ideas and Indian figures to print"></label></li>
+<li data-t="Economics and livelihoods" data-k="Problem set" data-tr="policy-economics"><img class="pp" src="/assets/images/landing/rooms/handouts/development-economics-problem-sets-f0504e84.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Policy%20and%20Economics%20Track/Development%20Economics/development_economics_problem_sets.html" target="_blank" rel="noopener">Development economics problem sets</a><p>Practise growth, poverty, transaction cost and cost-benefit calculations with published figures.</p><small>Problem set, about 120 minutes</small></div><label><input type="checkbox" data-i="34" aria-label="Add Development economics problem sets to print"></label></li>
+<li data-t="Economics and livelihoods" data-k="Worksheet" data-tr="policy-economics"><img class="pp" src="/assets/images/landing/rooms/handouts/livelihood-assessment-toolkit-2e571e2f.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Policy%20and%20Economics%20Track/Livelihoods/livelihood_assessment_toolkit.html" target="_blank" rel="noopener">Livelihood assessment toolkit</a><p>Record a household&#x27;s or village&#x27;s assets, risks and strategies on blank forms during fieldwork.</p><small>Worksheet, about 90 minutes</small></div><label><input type="checkbox" data-i="35" aria-label="Add Livelihood assessment toolkit to print"></label></li>
+<li data-t="Economics and livelihoods" data-k="Session notes" data-tr="policy-economics"><img class="pp" src="/assets/images/landing/rooms/handouts/livelihoods-handout-5f4af53c.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Policy%20and%20Economics%20Track/Livelihoods/livelihoods_handout.html" target="_blank" rel="noopener">Livelihoods: assets, shocks and strategies</a><p>Learn the sustainable livelihoods framework and apply it to Indian programmes.</p><small>Session notes, about 60 minutes</small></div><label><input type="checkbox" data-i="36" aria-label="Add Livelihoods: assets, shocks and strategies to print"></label></li>
+<li data-t="Economics and livelihoods" data-k="Problem set" data-tr="policy-economics"><img class="pp" src="/assets/images/landing/rooms/handouts/poverty-inequality-handout-1-98cf8871.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Policy%20and%20Economics%20Track/Poverty%20and%20Inequality/poverty_inequality_handout_1.html" target="_blank" rel="noopener">Measuring poverty and inequality</a><p>Calculate headcount, poverty gap, Gini and MPI, and see how the poverty line changes the answer.</p><small>Problem set, about 90 minutes</small></div><label><input type="checkbox" data-i="37" aria-label="Add Measuring poverty and inequality to print"></label></li>
+<li data-t="Economics and livelihoods" data-k="Problem set" data-tr="policy-economics"><img class="pp" src="/assets/images/landing/rooms/handouts/poverty-inequality-handout-2-1a8b0b26.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Policy%20and%20Economics%20Track/Poverty%20and%20Inequality/poverty_inequality_handout_2.html" target="_blank" rel="noopener">Poverty decomposition and transfer design</a><p>Split a fall in poverty into growth and distribution, and compare three transfer designs.</p><small>Problem set, about 90 minutes</small></div><label><input type="checkbox" data-i="38" aria-label="Add Poverty decomposition and transfer design to print"></label></li>
+<li data-t="Economics and livelihoods" data-k="Problem set" data-tr="thematic-areas"><img class="pp" src="/assets/images/landing/rooms/handouts/decent-work-handout-1-1b0865a3.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Thematic%20Areas/Justice%20and%20Governance/Decent%20Work/decent_work_handout_1.html" target="_blank" rel="noopener">Decent work: measuring it in India</a><p>Calculate participation, informality and pay gap rates from published labour force figures.</p><small>Problem set, about 90 minutes</small></div><label><input type="checkbox" data-i="39" aria-label="Add Decent work: measuring it in India to print"></label></li>
+<li data-t="Economics and livelihoods" data-k="Problem set" data-tr="thematic-areas"><img class="pp" src="/assets/images/landing/rooms/handouts/decent-work-handout-2-0f0ed774.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Thematic%20Areas/Justice%20and%20Governance/Decent%20Work/decent_work_handout_2.html" target="_blank" rel="noopener">Gig work, living wages and formalisation</a><p>Work out a delivery worker&#x27;s real hourly pay and design social security that moves with workers.</p><small>Problem set, about 90 minutes</small></div><label><input type="checkbox" data-i="40" aria-label="Add Gig work, living wages and formalisation to print"></label></li>
+<li data-t="Economics and livelihoods" data-k="Worksheet" data-tr="thematic-areas"><img class="pp" src="/assets/images/landing/rooms/handouts/decent-work-south-asia-46de557e.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Thematic%20Areas/Justice%20and%20Governance/Decent%20Work/decent_work_south_asia.html" target="_blank" rel="noopener">Decent work in South Asia: note-taking sheet</a><p>Record facts on farm, home-based and migrant work, and compare organising approaches across the region.</p><small>Worksheet, about 45 minutes</small></div><label><input type="checkbox" data-i="41" aria-label="Add Decent work in South Asia: note-taking sheet to print"></label></li>
+<li class="hs" data-ht="Politics and policy">Politics and policy</li>
+<li data-t="Politics and policy" data-k="Worksheet" data-tr="policy-economics"><img class="pp" src="/assets/images/landing/rooms/handouts/policy-tracking-sheet-4cf6059b.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Policy%20and%20Economics%20Track/Policy%20Tracking/policy_tracking_sheet.html" target="_blank" rel="noopener">Policy tracking sheet for South Asia</a><p>Track the status and dates of data, safety net and labour laws country by country.</p><small>Worksheet, about 30 minutes</small></div><label><input type="checkbox" data-i="42" aria-label="Add Policy tracking sheet for South Asia to print"></label></li>
+<li data-t="Politics and policy" data-k="Worksheet" data-tr="policy-economics"><img class="pp" src="/assets/images/landing/rooms/handouts/political-economy-101-handout-1-1ccee93f.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Policy%20and%20Economics%20Track/Political%20Economy/political_economy_101_handout_1.html" target="_blank" rel="noopener">Political economy: power, interests and institutions</a><p>Map who holds power over a policy and what they stand to gain or lose.</p><small>Worksheet, about 90 minutes</small></div><label><input type="checkbox" data-i="43" aria-label="Add Political economy: power, interests and institutions to print"></label></li>
+<li data-t="Politics and policy" data-k="Worksheet" data-tr="policy-economics"><img class="pp" src="/assets/images/landing/rooms/handouts/political-economy-101-handout-2-e7587942.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Policy%20and%20Economics%20Track/Political%20Economy/political_economy_101_handout_2.html" target="_blank" rel="noopener">Political economy: how reform happens</a><p>Score how ready a reform is and plan its sequence, allies and timing.</p><small>Worksheet, about 90 minutes</small></div><label><input type="checkbox" data-i="44" aria-label="Add Political economy: how reform happens to print"></label></li>
+<li data-t="Politics and policy" data-k="Worksheet" data-tr="policy-economics"><img class="pp" src="/assets/images/landing/rooms/handouts/safety-nets-south-asia-0e3c4c27.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Policy%20and%20Economics%20Track/Social%20Safety%20Nets/safety_nets_south_asia.html" target="_blank" rel="noopener">Safety nets in South Asia: note-taking sheet</a><p>Compare the main safety net programmes in five countries and add your own notes.</p><small>Worksheet, about 45 minutes</small></div><label><input type="checkbox" data-i="45" aria-label="Add Safety nets in South Asia: note-taking sheet to print"></label></li>
+<li data-t="Politics and policy" data-k="Problem set" data-tr="policy-economics"><img class="pp" src="/assets/images/landing/rooms/handouts/social-safety-nets-handout-1-404b9c7f.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Policy%20and%20Economics%20Track/Social%20Safety%20Nets/social_safety_nets_handout_1.html" target="_blank" rel="noopener">Social safety nets: targeting and coverage</a><p>Calculate coverage, targeting errors and adequacy for three ways of delivering support.</p><small>Problem set, about 90 minutes</small></div><label><input type="checkbox" data-i="46" aria-label="Add Social safety nets: targeting and coverage to print"></label></li>
+<li data-t="Politics and policy" data-k="Problem set" data-tr="policy-economics"><img class="pp" src="/assets/images/landing/rooms/handouts/social-safety-nets-handout-2-19c3dcc2.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Policy%20and%20Economics%20Track/Social%20Safety%20Nets/social_safety_nets_handout_2.html" target="_blank" rel="noopener">Digital delivery of safety nets</a><p>Work out the costs and benefits of digitising a ration system, including who is excluded.</p><small>Problem set, about 90 minutes</small></div><label><input type="checkbox" data-i="47" aria-label="Add Digital delivery of safety nets to print"></label></li>
+<li data-t="Politics and policy" data-k="Worksheet" data-tr="thematic-areas"><img class="pp" src="/assets/images/landing/rooms/handouts/community-led-dev-handout-1-4df95f58.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Thematic%20Areas/Justice%20and%20Governance/Community%20Led%20Development/community_led_dev_handout_1.html" target="_blank" rel="noopener">Community-led development: principles and participation</a><p>Assess who takes part in a community process and plan how to include those left out.</p><small>Worksheet, about 90 minutes</small></div><label><input type="checkbox" data-i="48" aria-label="Add Community-led development: principles and participation to print"></label></li>
+<li data-t="Politics and policy" data-k="Worksheet" data-tr="thematic-areas"><img class="pp" src="/assets/images/landing/rooms/handouts/community-led-dev-handout-2-759b2ba2.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Thematic%20Areas/Justice%20and%20Governance/Community%20Led%20Development/community_led_dev_handout_2.html" target="_blank" rel="noopener">Community-led development: planning, conflict and sustainability</a><p>Plan a community project, handle disputes and prepare for the end of outside funding.</p><small>Worksheet, about 90 minutes</small></div><label><input type="checkbox" data-i="49" aria-label="Add Community-led development: planning, conflict and sustainability to print"></label></li>
+<li data-t="Politics and policy" data-k="Session notes" data-tr="thematic-areas"><img class="pp" src="/assets/images/landing/rooms/handouts/historical-timeline-049230b2.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Thematic%20Areas/South%20Asia%20Region/South%20Asia%20Historical%20-%20Modern%20Policy%20Timeline/historical_timeline.html" target="_blank" rel="noopener">Timeline of social policy, work and data rights in South Asia</a><p>Place current policy debates in order, from colonial administration to the laws of 2026.</p><small>Session notes, about 20 minutes</small></div><label><input type="checkbox" data-i="50" aria-label="Add Timeline of social policy, work and data rights in South Asia to print"></label></li>
+<li data-t="Politics and policy" data-k="Facts at a glance" data-tr="thematic-areas"><img class="pp" src="/assets/images/landing/rooms/handouts/regional-dashboard-3fa7933a.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Thematic%20Areas/South%20Asia%20Region/South%20Asia%20Regional%20Dashboard/regional_dashboard.html" target="_blank" rel="noopener">Regional indicators worksheet</a><p>Fill in and compare indicators on data rights, safety nets and work for five countries.</p><small>Facts at a glance, about 40 minutes</small></div><label><input type="checkbox" data-i="51" aria-label="Add Regional indicators worksheet to print"></label></li>
+<li data-t="Politics and policy" data-k="Session notes" data-tr="philosophy-law-governance"><img class="pp" src="/assets/images/landing/rooms/handouts/post-truth-politics-handout-1-08e14511.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Philosophy%20Law%20and%20Governance%20Track/Post%20Truth%20Politics/post_truth_politics_handout_1.html" target="_blank" rel="noopener">How misinformation spreads in India</a><p>Tell misinformation from disinformation and check a claim before you share it.</p><small>Session notes, about 90 minutes</small></div><label><input type="checkbox" data-i="52" aria-label="Add How misinformation spreads in India to print"></label></li>
+<li data-t="Politics and policy" data-k="Worksheet" data-tr="philosophy-law-governance"><img class="pp" src="/assets/images/landing/rooms/handouts/post-truth-politics-handout-2-4b65cd00.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Philosophy%20Law%20and%20Governance%20Track/Post%20Truth%20Politics/post_truth_politics_handout_2.html" target="_blank" rel="noopener">Responding to misinformation</a><p>Analyse a political message and plan a response for your organisation or community.</p><small>Worksheet, about 90 minutes</small></div><label><input type="checkbox" data-i="53" aria-label="Add Responding to misinformation to print"></label></li>
+<li class="hs" data-ht="Law and rights">Law and rights</li>
+<li data-t="Law and rights" data-k="Session notes" data-tr="philosophy-law-governance"><img class="pp" src="/assets/images/landing/rooms/handouts/rights-based-approach-handout-719f17c6.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Philosophy%20Law%20and%20Governance%20Track/Rights-Based%20Approach/rights_based_approach_handout.html" target="_blank" rel="noopener">Using RTI and public interest litigation</a><p>File an information request, appeal a refusal and decide when a court petition is worth trying.</p><small>Session notes, about 45 minutes</small></div><label><input type="checkbox" data-i="54" aria-label="Add Using RTI and public interest litigation to print"></label></li>
+<li data-t="Law and rights" data-k="Session notes" data-tr="thematic-areas"><img class="pp" src="/assets/images/landing/rooms/handouts/constitution-law-handout-1-10fd1fef.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Thematic%20Areas/Constitution,%20Law,%20Justice%20and%20Jurisprudence/Constitution/constitution_law_handout_1.html" target="_blank" rel="noopener">The Indian Constitution: rights and directive principles</a><p>Learn how the Constitution was made and use its rights in two development exercises.</p><small>Session notes, about 90 minutes</small></div><label><input type="checkbox" data-i="55" aria-label="Add The Indian Constitution: rights and directive principles to print"></label></li>
+<li data-t="Law and rights" data-k="Session notes" data-tr="thematic-areas"><img class="pp" src="/assets/images/landing/rooms/handouts/constitution-law-handout-2-16724ab2.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Thematic%20Areas/Constitution,%20Law,%20Justice%20and%20Jurisprudence/Constitution/constitution_law_handout_2.html" target="_blank" rel="noopener">Courts, landmark cases and constitutional remedies</a><p>Find the right writ, court and case for a development problem in India.</p><small>Session notes, about 90 minutes</small></div><label><input type="checkbox" data-i="56" aria-label="Add Courts, landmark cases and constitutional remedies to print"></label></li>
+<li data-t="Law and rights" data-k="Worksheet" data-tr="thematic-areas"><img class="pp" src="/assets/images/landing/rooms/handouts/constitution-law-practical-skills-ab880368.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Thematic%20Areas/Constitution,%20Law,%20Justice%20and%20Jurisprudence/Constitution/constitution_law_practical_skills.html" target="_blank" rel="noopener">Legal advocacy skills: RTI, Parliament and consultations</a><p>Draft an RTI application, a parliamentary question and a comment on a draft law.</p><small>Worksheet, about 90 minutes</small></div><label><input type="checkbox" data-i="57" aria-label="Add Legal advocacy skills: RTI, Parliament and consultations to print"></label></li>
+<li data-t="Law and rights" data-k="Worksheet" data-tr="thematic-areas"><img class="pp" src="/assets/images/landing/rooms/handouts/handout-3-ai-bias-acb76f5b.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Thematic%20Areas/Digital%20Development%20Ethics/AI%20Bias%20and%20Algorithmic%20Justice/handout_3_ai_bias.html" target="_blank" rel="noopener">Bias in automated credit decisions</a><p>Discuss how lending algorithms exclude people and compare the laws that govern them.</p><small>Worksheet, about 80 minutes</small></div><label><input type="checkbox" data-i="58" aria-label="Add Bias in automated credit decisions to print"></label></li>
+<li data-t="Law and rights" data-k="Worksheet" data-tr="thematic-areas"><img class="pp" src="/assets/images/landing/rooms/handouts/handout-4-consent-3deb9a67.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Thematic%20Areas/Digital%20Development%20Ethics/Digital%20Justice%20and%20Data%20Consent/handout_4_consent.html" target="_blank" rel="noopener">Designing consent for digital programmes</a><p>Design a consent process for a health programme and compare data protection laws.</p><small>Worksheet, about 80 minutes</small></div><label><input type="checkbox" data-i="59" aria-label="Add Designing consent for digital programmes to print"></label></li>
+<li data-t="Law and rights" data-k="Worksheet" data-tr="thematic-areas"><img class="pp" src="/assets/images/landing/rooms/handouts/handout-1-surveillance-68455f46.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Thematic%20Areas/Digital%20Development%20Ethics/Digital%20Surveillance%20and%20State%20Power/handout_1_surveillance.html" target="_blank" rel="noopener">Aadhaar, surveillance and welfare</a><p>Discuss how digital identity systems affect access to welfare and privacy in South Asia.</p><small>Worksheet, about 80 minutes</small></div><label><input type="checkbox" data-i="60" aria-label="Add Aadhaar, surveillance and welfare to print"></label></li>
+<li data-t="Law and rights" data-k="Session notes" data-tr="thematic-areas"><img class="pp" src="/assets/images/landing/rooms/handouts/digital-dev-ethics-handout-1-a31668f6.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Thematic%20Areas/Digital%20Development%20Ethics/Ethics%20in%20Digital%20Work%20for%20Development/digital_dev_ethics_handout_1.html" target="_blank" rel="noopener">Ethics of digital tools in development</a><p>Learn the main risks of digital programmes and assess one case against ethical principles.</p><small>Session notes, about 90 minutes</small></div><label><input type="checkbox" data-i="61" aria-label="Add Ethics of digital tools in development to print"></label></li>
+<li data-t="Law and rights" data-k="Worksheet" data-tr="thematic-areas"><img class="pp" src="/assets/images/landing/rooms/handouts/digital-dev-ethics-handout-2-b65b661c.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Thematic%20Areas/Digital%20Development%20Ethics/Ethics%20in%20Digital%20Work%20for%20Development/digital_dev_ethics_handout_2.html" target="_blank" rel="noopener">Digital ethics exercises for programme teams</a><p>Assess a data system for surveillance, bias and consent problems, step by step.</p><small>Worksheet, about 90 minutes</small></div><label><input type="checkbox" data-i="62" aria-label="Add Digital ethics exercises for programme teams to print"></label></li>
+<li data-t="Law and rights" data-k="Worksheet" data-tr="thematic-areas"><img class="pp" src="/assets/images/landing/rooms/handouts/handout-2-platforms-40a88f67.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Thematic%20Areas/Digital%20Development%20Ethics/Platform%20Labour%20and%20Digital%20Governance/handout_2_platforms.html" target="_blank" rel="noopener">Platform work and gig worker law in South Asia</a><p>Compare how South Asian governments treat gig workers and discuss what protection should cover.</p><small>Worksheet, about 80 minutes</small></div><label><input type="checkbox" data-i="63" aria-label="Add Platform work and gig worker law in South Asia to print"></label></li>
+<li class="hs" data-ht="Gender, caste and care">Gender, caste and care</li>
+<li data-t="Gender, caste and care" data-k="Worksheet" data-tr="gender-equity-inclusion"><img class="pp" src="/assets/images/landing/rooms/handouts/data-feminism-handout-1-716a3cc7.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Gender%20Equity%20and%20Inclusion%20Track/Data%20Feminism/data_feminism_handout_1.html" target="_blank" rel="noopener">Questions to ask of any dataset about women</a><p>Learn the principles of data feminism and use them to question an official statistic.</p><small>Worksheet, about 90 minutes</small></div><label><input type="checkbox" data-i="64" aria-label="Add Questions to ask of any dataset about women to print"></label></li>
+<li data-t="Gender, caste and care" data-k="Problem set" data-tr="gender-equity-inclusion"><img class="pp" src="/assets/images/landing/rooms/handouts/data-feminism-handout-2-26dd599b.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Gender%20Equity%20and%20Inclusion%20Track/Data%20Feminism/data_feminism_handout_2.html" target="_blank" rel="noopener">Analysing data across gender, caste and class</a><p>Practise breaking an average down by more than one social group, with sample R code.</p><small>Problem set, about 90 minutes</small></div><label><input type="checkbox" data-i="65" aria-label="Add Analysing data across gender, caste and class to print"></label></li>
+<li data-t="Gender, caste and care" data-k="Worksheet" data-tr="gender-equity-inclusion"><img class="pp" src="/assets/images/landing/rooms/handouts/data-feminism-south-asia-db674dd9.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Gender%20Equity%20and%20Inclusion%20Track/Data%20Feminism/data_feminism_south_asia.html" target="_blank" rel="noopener">Data feminism notes for South Asia</a><p>Take notes on how gender data is collected, and missed, in South Asian settings.</p><small>Worksheet, about 60 minutes</small></div><label><input type="checkbox" data-i="66" aria-label="Add Data feminism notes for South Asia to print"></label></li>
+<li data-t="Gender, caste and care" data-k="Session notes" data-tr="gender-equity-inclusion"><img class="pp" src="/assets/images/landing/rooms/handouts/gender-studies-handout-af4a4f8b.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Gender%20Equity%20and%20Inclusion%20Track/Gender%20Studies/gender_studies_handout.html" target="_blank" rel="noopener">Gender studies: key ideas and Indian law</a><p>Learn the main concepts and thinkers in gender studies and the Indian legal milestones.</p><small>Session notes, about 60 minutes</small></div><label><input type="checkbox" data-i="67" aria-label="Add Gender studies: key ideas and Indian law to print"></label></li>
+<li data-t="Gender, caste and care" data-k="Cheat sheet" data-tr="gender-equity-inclusion"><img class="pp" src="/assets/images/landing/rooms/handouts/gender-studies-quick-reference-684c7a54.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Gender%20Equity%20and%20Inclusion%20Track/Gender%20Studies/gender_studies_quick_reference.html" target="_blank" rel="noopener">Gender studies quick reference</a><p>Look up terms, dates, organisations and thinkers in gender studies on one sheet.</p><small>Cheat sheet, about 15 minutes</small></div><label><input type="checkbox" data-i="68" aria-label="Add Gender studies quick reference to print"></label></li>
+<li data-t="Gender, caste and care" data-k="Session notes" data-tr="gender-equity-inclusion"><img class="pp" src="/assets/images/landing/rooms/handouts/marginalized-identities-handout-1-86932d1c.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Gender%20Equity%20and%20Inclusion%20Track/Marginalised%20Identities/marginalized_identities_handout_1.html" target="_blank" rel="noopener">Marginalised identities in India: law and data</a><p>Learn how caste, tribe, gender, religion and disability combine, and which laws apply.</p><small>Session notes, about 90 minutes</small></div><label><input type="checkbox" data-i="69" aria-label="Add Marginalised identities in India: law and data to print"></label></li>
+<li data-t="Gender, caste and care" data-k="Worksheet" data-tr="gender-equity-inclusion"><img class="pp" src="/assets/images/landing/rooms/handouts/marginalized-identities-handout-2-dcd2f2d9.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Gender%20Equity%20and%20Inclusion%20Track/Marginalised%20Identities/marginalized_identities_handout_2.html" target="_blank" rel="noopener">Checking a programme for who it leaves out</a><p>Work through a matrix and exercises to find the groups your programme does not reach.</p><small>Worksheet, about 90 minutes</small></div><label><input type="checkbox" data-i="70" aria-label="Add Checking a programme for who it leaves out to print"></label></li>
+<li data-t="Gender, caste and care" data-k="Worksheet" data-tr="health-communication-wellbeing"><img class="pp" src="/assets/images/landing/rooms/handouts/care-economy-handout-1-ddda36a9.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Health%20Communication%20and%20Wellbeing%20Track/Care%20Economy/care_economy_handout_1.html" target="_blank" rel="noopener">Unpaid care work and time use</a><p>Keep a time diary and put a rupee value on unpaid care work in three ways.</p><small>Worksheet, about 90 minutes</small></div><label><input type="checkbox" data-i="71" aria-label="Add Unpaid care work and time use to print"></label></li>
+<li data-t="Gender, caste and care" data-k="Problem set" data-tr="health-communication-wellbeing"><img class="pp" src="/assets/images/landing/rooms/handouts/care-economy-handout-2-b395dd29.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Health%20Communication%20and%20Wellbeing%20Track/Care%20Economy/care_economy_handout_2.html" target="_blank" rel="noopener">Care infrastructure: costs and time saved</a><p>Calculate the hours saved and cost per hour of water, childcare and other care investments.</p><small>Problem set, about 75 minutes</small></div><label><input type="checkbox" data-i="72" aria-label="Add Care infrastructure: costs and time saved to print"></label></li>
+<li class="hs" data-ht="Health and learning">Health and learning</li>
+<li data-t="Health and learning" data-k="Cheat sheet" data-tr="education-pedagogy"><img class="pp" src="/assets/images/landing/rooms/handouts/measuring-sel-handout-2f6979dd.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Education%20and%20Pedagogy/Measuring%20SEL/measuring_sel_handout.html" target="_blank" rel="noopener">Measuring social and emotional learning</a><p>Compare instruments for measuring social and emotional skills and plan how to adapt one for your programme.</p><small>Cheat sheet, about 25 minutes</small></div><label><input type="checkbox" data-i="73" aria-label="Add Measuring social and emotional learning to print"></label></li>
+<li data-t="Health and learning" data-k="Worksheet" data-tr="education-pedagogy"><img class="pp" src="/assets/images/landing/rooms/handouts/education-pedagogy-handout-117097a0.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Education%20and%20Pedagogy/education_pedagogy_handout.html" target="_blank" rel="noopener">Education and pedagogy: teaching approaches</a><p>Compare teaching approaches and plan a lesson around how children learn.</p><small>Worksheet, about 90 minutes</small></div><label><input type="checkbox" data-i="74" aria-label="Add Education and pedagogy: teaching approaches to print"></label></li>
+<li data-t="Health and learning" data-k="Worksheet" data-tr="education-pedagogy"><img class="pp" src="/assets/images/landing/rooms/handouts/education-pedagogy-handout-2-39891785.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Education%20and%20Pedagogy/education_pedagogy_handout_2.html" target="_blank" rel="noopener">Assessment, inclusion and classroom technology</a><p>Design an assessment, make a lesson inclusive and choose classroom technology, with published Indian evidence.</p><small>Worksheet, about 90 minutes</small></div><label><input type="checkbox" data-i="75" aria-label="Add Assessment, inclusion and classroom technology to print"></label></li>
+<li data-t="Health and learning" data-k="Worksheet" data-tr="health-communication-wellbeing"><img class="pp" src="/assets/images/landing/rooms/handouts/sbcc-campaign-planner-handout-326fa9a9.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Health%20Communication%20and%20Wellbeing%20Track/SBCC%20Campaign%20Planner/sbcc_campaign_planner_handout.html" target="_blank" rel="noopener">Behaviour change campaign planner</a><p>Plan a behaviour change campaign, from diagnosing the barrier to choosing channels and measures.</p><small>Worksheet, about 60 minutes</small></div><label><input type="checkbox" data-i="76" aria-label="Add Behaviour change campaign planner to print"></label></li>
+<li data-t="Health and learning" data-k="Worksheet" data-tr="thematic-areas"><img class="pp" src="/assets/images/landing/rooms/handouts/public-health-assessment-framework-e1928dfd.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Thematic%20Areas/Health%20and%20Wellbeing/Public%20Health/public_health_assessment_framework.html" target="_blank" rel="noopener">Health system assessment framework</a><p>Rate a district or state health system and record gaps, equity and priorities.</p><small>Worksheet, about 120 minutes</small></div><label><input type="checkbox" data-i="77" aria-label="Add Health system assessment framework to print"></label></li>
+<li data-t="Health and learning" data-k="Worksheet" data-tr="thematic-areas"><img class="pp" src="/assets/images/landing/rooms/handouts/public-health-handout-2a1fdddf.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Thematic%20Areas/Health%20and%20Wellbeing/Public%20Health/public_health_handout.html" target="_blank" rel="noopener">Public health: systems, equity and One Health</a><p>Work through health system gaps, social causes of illness and One Health with Indian examples.</p><small>Worksheet, about 90 minutes</small></div><label><input type="checkbox" data-i="78" aria-label="Add Public health: systems, equity and One Health to print"></label></li>
+<li class="hs" data-ht="Climate">Climate</li>
+<li data-t="Climate" data-k="Worksheet" data-tr="thematic-areas"><img class="pp" src="/assets/images/landing/rooms/handouts/climate-change-handout-1-967cdb7e.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Thematic%20Areas/Climate%20Change%20-%20Science,%20Mitigation,%20Adaptation,%20Resilience%20and%20Futures/Climate%20Change/climate_change_handout_1.html" target="_blank" rel="noopener">Climate science and South Asian projections</a><p>Read the main climate figures for India and the scenarios behind them.</p><small>Worksheet, about 90 minutes</small></div><label><input type="checkbox" data-i="79" aria-label="Add Climate science and South Asian projections to print"></label></li>
+<li data-t="Climate" data-k="Worksheet" data-tr="thematic-areas"><img class="pp" src="/assets/images/landing/rooms/handouts/climate-change-handout-2-8ee75040.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Thematic%20Areas/Climate%20Change%20-%20Science,%20Mitigation,%20Adaptation,%20Resilience%20and%20Futures/Climate%20Change/climate_change_handout_2.html" target="_blank" rel="noopener">Climate vulnerability, adaptation and justice</a><p>Score climate vulnerability, compare adaptation and mitigation options and test a project for fairness.</p><small>Worksheet, about 90 minutes</small></div><label><input type="checkbox" data-i="80" aria-label="Add Climate vulnerability, adaptation and justice to print"></label></li>
+<li data-t="Climate" data-k="Facts at a glance" data-tr="thematic-areas"><img class="pp" src="/assets/images/landing/rooms/handouts/climate-dashboard-south-asia-dda7c623.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Thematic%20Areas/Climate%20Change%20-%20Science,%20Mitigation,%20Adaptation,%20Resilience%20and%20Futures/Climate%20Change/climate_dashboard_south_asia.html" target="_blank" rel="noopener">South Asian climate dashboard</a><p>Look up climate trends, risks and responses for the countries of South Asia.</p><small>Facts at a glance, about 15 minutes</small></div><label><input type="checkbox" data-i="81" aria-label="Add South Asian climate dashboard to print"></label></li>
+<li data-t="Climate" data-k="Worksheet" data-tr="thematic-areas"><img class="pp" src="/assets/images/landing/rooms/handouts/environmental-justice-handout-1-190c078d.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Thematic%20Areas/Climate%20Change%20-%20Science,%20Mitigation,%20Adaptation,%20Resilience%20and%20Futures/Environmental%20Justice/environmental_justice_handout_1.html" target="_blank" rel="noopener">Environmental justice: law and frameworks</a><p>Apply Indian environmental law and justice frameworks to a pollution case.</p><small>Worksheet, about 90 minutes</small></div><label><input type="checkbox" data-i="82" aria-label="Add Environmental justice: law and frameworks to print"></label></li>
+<li data-t="Climate" data-k="Worksheet" data-tr="thematic-areas"><img class="pp" src="/assets/images/landing/rooms/handouts/environmental-justice-handout-2-3f8c0ddc.webp" alt="" width="58" height="77" loading="lazy" decoding="async"><div><a href="/Handouts/Thematic%20Areas/Climate%20Change%20-%20Science,%20Mitigation,%20Adaptation,%20Resilience%20and%20Futures/Environmental%20Justice/environmental_justice_handout_2.html" target="_blank" rel="noopener">Environmental justice: monitoring and advocacy</a><p>Plan community pollution monitoring, choose a legal route and build a campaign.</p><small>Worksheet, about 90 minutes</small></div><label><input type="checkbox" data-i="83" aria-label="Add Environmental justice: monitoring and advocacy to print"></label></li>
 </ul>
-            </div>
-        </div>
-        
-        <div class="footer-bottom">
-            <p>&#169; 2026 ImpactMojo. All content for educational purposes only. Code under MIT; content under CC BY-NC-ND 4.0.</p>
-            <p><strong>DISCLAIMER:</strong> ImpactMojo is an educational resource platform focused on learning, not credentialing.</p>
-            <p>Released under <strong>MIT License</strong> - Free and Open Source | Supported by <a href="https://www.pinpointventures.in" target="_blank" rel="noopener">PinPoint Ventures</a></p>
-            <p>Registered in India | Compliant with Information Technology Act, 2000 and IT Rules, 2011</p>
-        </div>
-    </div>
-</footer>
-
-
-
-
+<div class="tray" id="tray" hidden><span id="trn" aria-live="polite"></span><button type="button" class="btn" id="trp">Open them to print</button><button type="button" class="lnk" id="trx">Clear</button><div id="trl"></div></div>
+</main>
 <script>
-// =====================================================
-// Theme Selection System (System / Light / Dark)
-// =====================================================
-function initThemeSelector() {
-    const themeBtns = document.querySelectorAll('.theme-btn');
-    const currentTheme = localStorage.getItem('theme') || 'system';
-    
-    updateActiveThemeButton(currentTheme);
-    applyTheme(currentTheme);
-    
-    themeBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-            const theme = btn.dataset.theme;
-            localStorage.setItem('theme', theme);
-            updateActiveThemeButton(theme);
-            applyTheme(theme);
-        });
+(function () {
+  var d = document, I = function (i) { return d.getElementById(i); }, $ = function (s) { return [].slice.call(d.querySelectorAll(s)); };
+  var TRACKS = {"data-technology":"Data and technology","gender-equity-inclusion":"Gender, equity and inclusion","policy-economics":"Policy and economics","monitoring-evaluation-learning":"Monitoring, evaluation and learning","philosophy-law-governance":"Philosophy, law and governance","health-communication-wellbeing":"Health, communication and wellbeing","education-pedagogy":"Education and pedagogy","thematic-areas":"Thematic areas","cross-cutting":"Cross-cutting resources","quick-reference":"Quick reference cards"}, kind = '', topic = '', track = '', q = I('hq');
+  var rows = $('#hl li[data-k]').map(function (l) {
+    return { li: l, box: l.querySelector('input'), a: l.querySelector('a'),
+      text: (l.querySelector('div').textContent + ' ' + l.dataset.t + ' ' + TRACKS[l.dataset.tr] + ' ' + decodeURIComponent(l.querySelector('a').pathname).replace(/[_/]/g, ' ')).toLowerCase() };
+  });
+  function press(sel, on) { $(sel).forEach(function (b) { b.setAttribute('aria-pressed', on(b)); }); }
+  function list() {
+    var words = q.value.toLowerCase().split(/\s+/).filter(Boolean), n = 0, live = {};
+    rows.forEach(function (r) {
+      var s = r.li.dataset, ok = (!kind || s.k === kind) && (!topic || s.t === topic) && (!track || s.tr === track) &&
+        words.every(function (w) { return r.text.indexOf(w) > -1; });
+      r.li.hidden = !ok;
+      if (ok) { n++; live[s.t] = 1; }
     });
-}
+    $('#hl .hs').forEach(function (h) { h.hidden = !live[h.dataset.ht] || !!topic; });
+    I('hcnt').textContent = (n ? n + (n === 1 ? ' sheet' : ' sheets') : 'Nothing found. Try a shorter word.') + (track ? ' in ' + TRACKS[track] : '');
+    I('hall').hidden = !(kind || topic || track || words.length);
+    press('[data-hk]', function (b) { return b.dataset.hk === kind; });
+    press('[data-hs]', function (b) { return b.dataset.hs === topic; });
+  }
+  $('[data-hk]').forEach(function (b) { b.onclick = function () { kind = kind === b.dataset.hk ? '' : b.dataset.hk; list(); }; });
+  $('[data-hs]').forEach(function (b) { b.onclick = function () { topic = b.dataset.hs; list(); }; });
+  q.oninput = list;
+  I('hall').onclick = function () { kind = topic = track = q.value = ''; if (location.hash) history.replaceState(null, '', location.pathname + location.search); list(); q.focus(); };
+  // Other pages link to a learning track, as in handouts.html#policy-economics.
+  function fromHash(e) {
+    var h = decodeURIComponent(location.hash.slice(1));
+    if (!TRACKS[h]) return;
+    track = h; kind = topic = q.value = ''; list();
+    I('hcnt').scrollIntoView({ block: 'center' });
+  }
+  addEventListener('hashchange', fromHash);
 
-function updateActiveThemeButton(theme) {
-    document.querySelectorAll('.theme-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.theme === theme);
+  function chosen() { return rows.filter(function (r) { return r.box.checked; }); }
+  function tray() {
+    var n = chosen().length;
+    I('tray').hidden = !n; I('trl').textContent = '';
+    I('trn').textContent = n + (n === 1 ? ' sheet chosen' : ' sheets chosen');
+  }
+  I('hl').addEventListener('change', tray);
+  I('trx').onclick = function () { rows.forEach(function (r) { r.box.checked = false; }); tray(); };
+  I('trp').onclick = function () {
+    var shut = chosen().filter(function (r) { var w = window.open(r.a.href, '_blank'); if (w) w.opener = null; return !w; });
+    var box = I('trl'); box.textContent = '';
+    if (!shut.length) return;
+    // Most browsers let a page open one tab for one click, so the rest are listed as links.
+    box.appendChild(d.createTextNode('Your browser held these back. Open them one at a time: '));
+    shut.forEach(function (r, i) {
+      var a = d.createElement('a');
+      a.href = r.a.href; a.target = '_blank'; a.rel = 'noopener'; a.textContent = r.a.textContent;
+      if (i) box.appendChild(d.createTextNode(', '));
+      box.appendChild(a);
     });
-}
-
-function applyTheme(theme) {
-    if (theme === 'system') {
-        const systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        document.body.classList.toggle('dark-mode', systemTheme === 'dark');
-    } else {
-        document.body.classList.toggle('dark-mode', theme === 'dark');
-    }
-}
-
-// Listen for system theme changes
-window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-    const currentTheme = localStorage.getItem('theme') || 'system';
-    if (currentTheme === 'system') {
-        applyTheme('system');
-    }
-});
-
-// Load theme immediately to prevent flash
-(function() {
-    var savedTheme = localStorage.getItem('theme') || 'system';
-    var isDark;
-    if (savedTheme === 'dark') {
-        isDark = true;
-    } else if (savedTheme === 'light') {
-        isDark = false;
-    } else {
-        isDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    }
-    if (isDark) {
-        document.documentElement.classList.add('dark-mode');
-        document.body.classList.add('dark-mode');
-    }
+  };
+  tray(); list(); fromHash();
 })();
-
-// =====================================================
-// Mobile Menu
-// =====================================================
-
-// =====================================================
-// =====================================================
-
-
-
-
-
-
-// =====================================================
-// GitHub Handouts Loader - DYNAMIC FETCHING
-// =====================================================
-const GITHUB_CONFIG = {
-    owner: 'ImpactMojo',
-    repo: 'ImpactMojo',
-    branch: 'main',
-    rootDir: 'Handouts'
-};
-
-// Map GitHub folder names to the 6-track system
-// Each entry: { slug, displayName, color, icon, order }
-// Folders not in this map go to "Other Resources" at the bottom
-const TRACK_MAPPING = {
-    'Data and Technology Track': {
-        slug: 'data-technology',
-        displayName: 'Data & Technology',
-        color: '#0EA5E9',
-        order: 1
-    },
-    'Gender Equity and Inclusion Track': {
-        slug: 'gender-equity-inclusion',
-        displayName: 'Gender, Equity & Inclusion',
-        color: '#EC4899',
-        order: 2
-    },
-    'Policy and Economics Track': {
-        slug: 'policy-economics',
-        displayName: 'Policy & Economics',
-        color: '#6366F1',
-        order: 3
-    },
-    'Monitoring Evaluation and Learning Track': {
-        slug: 'monitoring-evaluation-learning',
-        displayName: 'Monitoring, Evaluation & Learning',
-        color: '#10B981',
-        order: 4
-    },
-    'Philosophy Law and Governance Track': {
-        slug: 'philosophy-law-governance',
-        displayName: 'Philosophy, Law & Governance',
-        color: '#8B5CF6',
-        order: 5
-    },
-    'Health Communication and Wellbeing Track': {
-        slug: 'health-communication-wellbeing',
-        displayName: 'Health, Communication & Wellbeing',
-        color: '#F59E0B',
-        order: 6
-    },
-    'Education and Pedagogy': {
-        slug: 'education-pedagogy',
-        displayName: 'Education & Pedagogy',
-        color: '#14B8A6',
-        order: 7
-    },
-    'Thematic Areas': {
-        slug: 'thematic-areas',
-        displayName: 'Thematic Areas',
-        color: '#F97316',
-        order: 8
-    },
-    'Cross Cutting Resources': {
-        slug: 'cross-cutting',
-        displayName: 'Cross-Cutting Resources',
-        color: '#475569',
-        order: 9
-    },
-    'Quick Reference Cards': {
-        slug: 'quick-reference',
-        displayName: 'Quick Reference Cards',
-        color: '#A855F7',
-        order: 10
-    }
-};
-
-// Elements
-const loadingState = document.getElementById('loadingState');
-const emptyState = document.getElementById('emptyState');
-const handoutsGrid = document.getElementById('handoutsGrid');
-const searchBox = document.getElementById('searchBox');
-const totalCategories = document.getElementById('totalCategories');
-const totalFiles = document.getElementById('totalFiles');
-
-// Store loaded data
-let allGroups = {};
-
-// Escape HTML
-function escapeHTML(str) {
-    const map = {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'};
-    return String(str).replace(/[&<>"']/g, c => map[c]);
-}
-
-// Get file type from extension
-function getFileType(path) {
-    const p = path.toLowerCase();
-    if (p.endsWith('.html') || p.endsWith('.htm')) return 'html';
-    if (p.endsWith('.md')) return 'md';
-    if (p.endsWith('.pdf')) return 'pdf';
-    if (/\.(png|jpe?g|gif|svg|webp)$/i.test(p)) return 'image';
-    return 'other';
-}
-
-// Generate URL for viewing handout files (self-hosted, root-relative)
-function getHandoutURL(path) {
-    const cleanPath = String(path).replace(/^\/?/, '');
-    return '/' + cleanPath.split('/').map(encodeURIComponent).join('/');
-}
-
-// Render category cards
-function renderCards(groups) {
-    loadingState.style.display = 'none';
-    
-    const searchTerm = (searchBox.value || '').trim().toLowerCase();
-    const filteredGroups = Object.values(groups).filter(g => {
-        if (!searchTerm) return true;
-        // Search in category title
-        if (g.title.toLowerCase().includes(searchTerm)) return true;
-        // Search in mapped display name
-        const mapped = TRACK_MAPPING[g.title];
-        if (mapped && mapped.displayName.toLowerCase().includes(searchTerm)) return true;
-        // Search in subcategories
-        if (g.subs.some(s => s.toLowerCase().includes(searchTerm))) return true;
-        // Search in file names
-        if (g.files.some(f => f.title.toLowerCase().includes(searchTerm))) return true;
-        return false;
-    });
-
-    if (!filteredGroups.length) {
-        handoutsGrid.innerHTML = '';
-        emptyState.style.display = 'block';
-        return;
-    }
-
-    emptyState.style.display = 'none';
-
-    // Sort: mapped tracks first (by order), then others alphabetically
-    filteredGroups.sort((a, b) => {
-        const mapA = TRACK_MAPPING[a.title];
-        const mapB = TRACK_MAPPING[b.title];
-        if (mapA && mapB) return mapA.order - mapB.order;
-        if (mapA) return -1;
-        if (mapB) return 1;
-        return a.title.localeCompare(b.title);
-    });
-
-    handoutsGrid.innerHTML = filteredGroups.map(g => {
-        const htmlFiles = g.files.filter(f => f.type === 'html');
-        const otherCount = g.files.length - htmlFiles.length;
-
-        // Create file links - show ALL files (every handout must be reachable)
-        let filesHTML = '';
-        if (htmlFiles.length > 0) {
-            const displayFiles = htmlFiles;
-            const moreCount = 0;
-
-            filesHTML = `<div class="category-files">
-                ${displayFiles.map(f => `
-                    <a href="${getHandoutURL(f.path)}" target="_blank" rel="noopener" class="file-link">
-                        <svg viewBox="0 0 24 24">
-                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                            <polyline points="14 2 14 8 20 8"></polyline>
-                        </svg>
-                        <span>${escapeHTML(f.title)}</span>
-                    </a>
-                `).join('')}
-                ${moreCount > 0 ? `<div style="padding: 8px 12px; color: var(--text-muted); font-size: 0.85rem;">+ ${moreCount} more resources</div>` : ''}
-            </div>`;
-        }
-
-        // Count text
-        const countText = htmlFiles.length ? 
-            `${htmlFiles.length} HTML resource${htmlFiles.length !== 1 ? 's' : ''}${otherCount ? ` + ${otherCount} other` : ''}` :
-            `${otherCount} file${otherCount !== 1 ? 's' : ''}`;
-
-        // Subcategory tags
-        const tagsHTML = g.subs.length ? 
-            `<div style="padding: 0 20px 12px;">${g.subs.slice(0, 5).map(s => `<span class="subcategory-tag">${escapeHTML(s)}</span>`).join('')}</div>` : '';
-
-        // Use TRACK_MAPPING for display name, slug, and color
-        const mapped = TRACK_MAPPING[g.title];
-        const displayTitle = mapped ? mapped.displayName : g.title.replace(/[-_]/g, ' ');
-        const anchorId = mapped ? mapped.slug : g.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
-        const borderColor = mapped ? mapped.color : 'var(--border-color)';
-
-        return `
-            <article class="category-card" id="${escapeHTML(anchorId)}" style="border-top: 3px solid ${borderColor};">
-                <div class="category-header">
-                    <div class="category-title">${escapeHTML(displayTitle)}</div>
-                    <div class="category-count">${countText}</div>
-                </div>
-                ${tagsHTML}
-                ${filesHTML}
-            </article>
-        `;
-    }).join('');
-
-    // After render, scroll to anchor if present in URL
-    if (window.location.hash) {
-        const target = document.getElementById(window.location.hash.substring(1));
-        if (target) {
-            setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
-        }
-    }
-}
-
-// Load handouts from GitHub API
-async function loadHandouts() {
-    // Group a {path} file list into track cards and render. Shared by the live
-    // GitHub-API path and the static fallback below.
-    function groupAndRender(files) {
-        const groups = {};
-        let totalFileCount = 0;
-        files.forEach(node => {
-            const type = getFileType(node.path);
-            const fileName = node.path.split('/').pop();
-            const relativePath = node.path.replace(`${GITHUB_CONFIG.rootDir}/`, '');
-            const parts = relativePath.split('/');
-            if (parts.length <= 1) return;
-            const categoryKey = parts[0];
-            if (!groups[categoryKey]) groups[categoryKey] = { title: categoryKey, subs: new Set(), files: [] };
-            parts.slice(1, -1).forEach(s => groups[categoryKey].subs.add(s));
-            groups[categoryKey].files.push({
-                title: fileName.replace(/\.[^.]+$/, '').replace(/[-_]/g, ' '),
-                path: node.path,
-                type: type
-            });
-            // Count HTML handouts only, matching the hero's canonical count
-            if (type === 'html') totalFileCount++;
-        });
-        Object.values(groups).forEach(g => { g.subs = [...g.subs]; });
-        totalCategories.textContent = Object.keys(groups).length;
-        totalFiles.textContent = totalFileCount;
-        var hct = document.getElementById('handoutCountText');
-        if (hct && totalFileCount > 0) hct.textContent = totalFileCount;
-        allGroups = groups;
-        renderCards(groups);
-    }
-
-    // Static fallback (committed data/handouts-index.json) so the gallery never
-    // renders empty when the unauthenticated GitHub API is rate-limited/offline.
-    async function loadStaticFallback() {
-        const res = await fetch('/data/handouts-index.json', { cache: 'no-cache' });
-        if (!res.ok) throw new Error('static fallback ' + res.status);
-        const idx = await res.json();
-        groupAndRender((idx.paths || []).map(p => ({ path: p })));
-    }
-
-    try {
-        const branchRes = await fetch(`https://api.github.com/repos/${GITHUB_CONFIG.owner}/${GITHUB_CONFIG.repo}/branches/${GITHUB_CONFIG.branch}`);
-        if (!branchRes.ok) throw new Error('Failed to fetch branch: ' + branchRes.status);
-        const branchData = await branchRes.json();
-        const treeSha = branchData.commit?.commit?.tree?.sha || branchData.commit?.sha;
-        if (!treeSha) throw new Error('Could not find tree SHA');
-        const treeRes = await fetch(`https://api.github.com/repos/${GITHUB_CONFIG.owner}/${GITHUB_CONFIG.repo}/git/trees/${treeSha}?recursive=1`);
-        if (!treeRes.ok) throw new Error('Failed to fetch tree: ' + treeRes.status);
-        const treeData = await treeRes.json();
-        const systemFiles = /\.(ds_store|gitkeep|gitignore)$/i;
-        const files = (treeData.tree || []).filter(node => {
-            if (node.type !== 'blob') return false;
-            if (!node.path.startsWith(`${GITHUB_CONFIG.rootDir}/`)) return false;
-            const name = node.path.split('/').pop();
-            if (systemFiles.test(name) || name.startsWith('.') || name.toLowerCase() === 'thumbs.db') return false;
-            return true;
-        });
-        if (!files.length) throw new Error('empty tree');
-        groupAndRender(files);
-    } catch (error) {
-        console.warn('Handouts: GitHub API unavailable, using static fallback —', error.message);
-        try {
-            await loadStaticFallback();
-        } catch (e2) {
-            loadingState.innerHTML = `
-            <svg viewBox="0 0 24 24" style="width: 48px; height: 48px; stroke: var(--danger-color); fill: none; margin-bottom: 16px;">
-                <circle cx="12" cy="12" r="10"></circle>
-                <line x1="12" y1="8" x2="12" y2="12"></line>
-                <line x1="12" y1="16" x2="12.01" y2="16"></line>
-            </svg>
-            <p>Couldn't load the handouts index right now.</p>
-            <p style="margin-top: 8px;"><a href="https://github.com/ImpactMojo/ImpactMojo/tree/main/Handouts" target="_blank" style="color: #0369A1;">View on GitHub directly &rarr;</a></p>`;
-        }
-    }
-}
-
-// Search functionality - debounced
-let searchTimeout;
-searchBox.addEventListener('input', function() {
-    clearTimeout(searchTimeout);
-    searchTimeout = setTimeout(() => {
-        renderCards(allGroups);
-    }, 300);
-});
-
-// =====================================================
-// Initialize Everything
-// =====================================================
-initThemeSelector();
-loadHandouts();
 </script>
-
-<!-- Language Translation (Hindi, Tamil, Bengali, Marathi) -->
-<script src="/js/search.js?v=b3470977" defer></script>
-<script defer src="js/auto-refresh.js"></script>
-<!-- ImpactMojo Theme Toggle JS -->
+<script src="/js/auto-refresh.js?v=cd7c1bcb" defer></script>
 <script src="/js/theme.js?v=ca787a55"></script>
-
-<!-- Supabase Auth -->
 <script src="/js/vendor/supabase-js-2.114.0.js"></script>
 <script src="/js/state-manager.js?v=c60b8cc8"></script>
 <script src="/js/config.js?v=7c56119b"></script>
 <script src="/js/auth.js?v=1e729646"></script>
 <script src="/js/translate-sarvam.js?v=a15ba5ec" defer></script>
-  <script src="/js/site-chrome.js?v=d6cc2af3" defer></script>
+<script src="/js/site-chrome.js?v=d6cc2af3" defer></script>
 </body>
 </html>
