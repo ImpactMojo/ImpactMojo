@@ -261,7 +261,7 @@
       ['/coaching.html', 'Coaching', 'One-to-one help with research and careers']]],
     ['About', [
       ['/about.html', 'About ImpactMojo', 'Who we are and why ImpactMojo exists'],
-      ['/walkthrough.html', 'Walkthrough', 'A short slide tour of the site'],
+      ['/walkthrough.html', 'Walkthrough', 'Slides for your organisation, with a PDF'],
       ['/brochure', 'Brochure (PDF)', 'The whole site on paper, to print and share'],
       ['/updates#whats-new', 'What&rsquo;s new', 'Recent additions and changes'],
       ['/roadmap.html', 'Roadmap', 'What we are building next'],

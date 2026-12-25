@@ -79,14 +79,14 @@ def build(head):
                 % (' data-has="%s"' % has if has else "", d["url"], esc(name(d)), esc(d["desc"]),
                    '<div class="also">%s</div>' % also if also else ""))
 
-    main = """<section class="hero two"><div><h1>The 101 Series</h1><p class="lede">%s short courses, each a deck of about 100 slides. Take one before a meeting, a field visit or a new job, and come back to it when you need the definition again.</p><p class="note">Free to read, with no login. <a href="/products/notes-101/">Printable course notes</a> cost ₹%s a course.</p></div><div class="slides">%s</div></section>
-<h2>What do you have to do this week?</h2><ul class="tasks">%s</ul>
+    main = """<section class="hero two"><div><h1>The 101 Series</h1><p class="lede">The 101 series has %s courses. Each one covers a single topic in about a hundred slides, and you can come back to any slide when you need it.</p><p class="note">Free to read, with no login. <a href="/products/notes-101/">Printable course notes</a> cost ₹%s a course.</p></div><div class="slides">%s</div></section>
+<h2>Courses for a task you have now</h2><ul class="tasks">%s</ul>
 <h2>All %d, by subject</h2><p class="find"><label for="courseSearch">Find a course</label><input id="courseSearch" type="search" placeholder="water, budget, caste" autocomplete="off"><label for="kind">Show</label><select id="kind"><option value="">Every course</option>%s</select></p><p class="cnt" id="filterStatus" role="status"></p>
 <div id="courseGrid">
 %s
 </div>
 <p class="cont wide">To learn R, Python, SQL, Stata or QGIS, go to <a href="/code/">Code School</a>. For a longer course in modules, see the <a href="/courses/">flagship courses</a>.</p>""" % (
-        words(len(decks)).capitalize(), price,
+        words(len(decks)), price,
         "".join('<figure class="slide"><img src="/assets/images/landing/slide-%s-%d.webp" width="900" height="488" alt="%s"><figcaption>Slide %d of <a href="/101-courses/%s.html">%s</a></figcaption></figure>'
                 % (u, n, a, n, u, t) for u, n, t, a in PICS),
         "".join('<li><a href="%s"><b>%s</b><span>%s</span></a></li>' % (decks[s]["url"], esc(t), esc(name(decks[s]))) for t, s in TASKS),

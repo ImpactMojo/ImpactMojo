@@ -46,7 +46,7 @@ def build(head):
     bad = text(one(r'<strong>Bad:</strong> "([^"]+)"', log, "the weak indicator"))
     good = text(one(r'<strong>Good:</strong> "(60%[^"]+)"', log, "the strong indicator"))
     pack = one(r"PACK\.price \|\| '₹(\d+)'", read("js/practice-pack-gate.js"), "the price of a pack")
-    plan = one(r"Practitioner \(₹(\d+)/month\)", read("premium.html"), "the Practitioner price")
+    plan = one(r"Practitioner - ₹(\d+)/month", read("premium.html"), "the Practitioner price")
 
     def group(kind):
         return "".join('<li><a href="/practice-packs/%s/"><b>%s</b><span>%s</span><small>About %s</small></a></li>'
