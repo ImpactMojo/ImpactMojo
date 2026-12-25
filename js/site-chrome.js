@@ -146,6 +146,7 @@
   // keep longer prefixes above shorter ones that share a start.
   var SECTIONS = [
     ['/labs/', 'Free Studio', '/Labs/'],
+    ['/premium-tools/viz-cookbook.html', 'Free Studio', '/Labs/'],
     ['/premium-tools/', 'Pro Studio', '/premium-tools/'],
     ['/practice-packs/', 'Practice Packs', '/practice-packs/'],
     ['/101-courses/', '101 Series', '/101-courses/'],

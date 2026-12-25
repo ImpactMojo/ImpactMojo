@@ -117,8 +117,8 @@
     }
 
     // ---- The list of case files ----
-    function tierLabelOf(ch) {
-        return ch.requiredTier === 'explorer' ? 'Free' : ch.requiredTier.charAt(0).toUpperCase() + ch.requiredTier.slice(1) + ' plan';
+    function tierLabelOf() {
+        return 'Free';
     }
 
     function levelOf(ch) {
