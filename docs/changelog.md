@@ -15,6 +15,7 @@ What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](h
 
 - **Out-of-date and unsourced statements** (#1488). The Labour Laws and 12A/80G digests say on their pages that the law has changed since they were written. The ASHA incentive, the tax-devolution arithmetic, the date the rural employment Act was replaced, and counts of courses, Studios and companions are corrected. Quotations and results with no source are removed, and invented cases are labelled as illustrations.
 - **Broken punctuation and wording** (#1489) in the practice packs, product pages, course quotations and blog posts.
+- **Advisory Board and account help chat** (#1493): the AI provider key a visitor enters in the Advisory Board is now encrypted before their browser keeps it, and the help chat on the account page shows a message exactly as it was typed.
 - **Pages that were hard to read on a phone** (#1490): two econometrics companions, the timelines, peer review, the theories, the handouts and the Deep Dives list.
 
 ## v10.438.0 - December 25, 2026 (Blog covers, and a better layout on phones)

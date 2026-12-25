@@ -201,7 +201,7 @@ details.tbl summary{cursor:pointer;font-size:.85rem;color:var(--acc);font-weight
   var measure = 'pp';
 
   var fmt = function(n,d){ return (n==null||isNaN(n)) ? '—' :
-    n.toLocaleString('en-IN',{minimumFractionDigits:d||0,maximumFractionDigits:d||0}); };
+    Number(n).toLocaleString('en-IN',{minimumFractionDigits:d||0,maximumFractionDigits:d||0}); };
   var esc = function(s){ return String(s).replace(/[&<>"]/g,function(c){
     return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
 
@@ -435,7 +435,7 @@ details.tbl summary{cursor:pointer;font-size:.85rem;color:var(--acc);font-weight
       var y=M.t+i*BH, w=Math.max(2,(r.v||0)/max*(W-M.l-M.r));
       // 2px surface gap between adjacent bars
       var hitA='tabindex="0" role="img" aria-label="'+esc(r.n)+': '+unit+fmt(r.v,r.d)+'" '+
-             'data-n="'+esc(r.n)+'" data-v="'+(r.v||0)+'" data-e="'+esc(r.extra||'')+'"';
+             'data-n="'+esc(r.n)+'" data-v="'+(Number(r.v)||0)+'" data-e="'+esc(r.extra||'')+'"';
       g.push('<rect class="bar" x="'+M.l+'" y="'+(y+(BH-BT)/2)+'" width="'+w+'" height="'+BT+'" rx="4"'+
              (narrowHit?' aria-hidden="true"':' '+hitA)+'/>');
       g.push('<text class="glab" x="'+(M.l-8)+'" y="'+(y+BH/2+4)+'" text-anchor="end">'+

@@ -110,7 +110,8 @@
     var messages = document.getElementById('chatMessages');
     var userMsg = document.createElement('div');
     userMsg.className = 'message';
-    userMsg.innerHTML = '<div class="bot-bubble" style="margin-left:auto;background:var(--gradient-primary);color:white;border-radius:12px;border-top-right-radius:4px;">' + message + '</div>';
+    userMsg.innerHTML = '<div class="bot-bubble" style="margin-left:auto;background:var(--gradient-primary);color:white;border-radius:12px;border-top-right-radius:4px;"></div>';
+    userMsg.firstChild.textContent = message;
     messages.appendChild(userMsg);
     input.value = '';
     setTimeout(function () {

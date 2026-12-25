@@ -1071,10 +1071,7 @@ const ImpactMojoAuth = {
             this._signInProcessed = true;
             await this.fetchProfile();
 
-            // Ensure cached profile is set for next page load
-            if (this.profile && typeof window.IMState !== 'undefined') {
-                window.IMState.cachedProfile.set(this.profile);
-            }
+            // fetchProfile() keeps its own cached copy for the next page load.
             // Update UI immediately so auth classes are applied
             this.updateUI();
 

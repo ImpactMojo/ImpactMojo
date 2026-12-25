@@ -50,7 +50,6 @@
 
     // Premium / upgrade
     PREMIUM_DISMISSED: 'impactmojo_premium_dismissed',
-    UPGRADE_PROMPTS:   'impactmojo_upgrade_prompts',
 
     // Onboarding
     TOUR_COMPLETED:  'impactmojo_tour_completed',
@@ -332,13 +331,6 @@
       set: function () { return safeSetString(KEYS.COOKIE_CONSENT, 'true'); }
     },
 
-    // ------- Premium tracking -------
-
-    upgradePrompts: {
-      get: function () { return safeGet(KEYS.UPGRADE_PROMPTS, []); },
-      set: function (arr) { return safeSet(KEYS.UPGRADE_PROMPTS, arr); }
-    },
-
     // ------- Cached auth profile -------
     // Persists profile across page navigations so tier is available
     // immediately while a fresh fetchProfile() runs in background.
@@ -424,7 +416,6 @@
   Object.freeze(IMState.lang);
   Object.freeze(IMState.tourCompleted);
   Object.freeze(IMState.cookieConsent);
-  Object.freeze(IMState.upgradePrompts);
   Object.freeze(IMState.cachedProfile);
 
   window.IMState = IMState;
