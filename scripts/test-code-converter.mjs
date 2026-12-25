@@ -46,7 +46,7 @@ for (const s of SNIPPETS) for (const t of LANGS) if (t !== s.lang) {
   const csv = t === 'spss' && /read_?\.?csv/.test(s.code);
   ok(o.left === (csv ? 1 : 0), `example "${s.title}" to ${t} is not converted in full:\n${o.code}`);
   if (t === 'python') runs.push(o.code);
-  const plain = CC.paint(o.code, t).replace(/<\/?span[^>]*>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+  const plain = CC.paint(o.code, t).map((x) => x[1]).join('');
   ok(plain === o.code, `colouring changes the code for "${s.title}" to ${t}`);
 }
 const at = process.argv.indexOf('--python');

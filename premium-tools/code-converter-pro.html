@@ -640,7 +640,7 @@ var CC = (function () {
       buf.replace(/"[^"]*"|'[^']*'/g, '').replace(/[()\[\]{}]/g, function (c) { depth += '([{'.indexOf(c) > -1 ? 1 : -1; return c; });
       if (depth <= 0 && !/(<-|=|~|\+|\\)$/.test(buf)) { out.push(buf.trim()); buf = ''; }
     });
-    if (buf.trim()) out.push(buf.trim().replace(src === 'spss' ? /\s*\.$/ : /$^/, ''));
+    if (buf.trim()) out.push(src === 'spss' ? buf.trim().replace(/\s*\.$/, '') : buf.trim());
     return out;
   }
   function isComment(s, src) { return src === 'r' || src === 'python' ? s[0] === '#' : s[0] === '*' || (src === 'stata' && s.slice(0, 2) === '//'); }
@@ -715,7 +715,7 @@ var CC = (function () {
 
   function parse(s, src, models) {
     var m, q;
-    if (isComment(s, src)) return { op: 'comment', text: s.replace(/^[#*\/]+\s*/, '').replace(src === 'spss' ? /\.$/ : /$^/, '') };
+    if (isComment(s, src)) return { op: 'comment', text: s.replace(/^[#*\/]+\s*/, '').replace(src === 'spss' ? /\.$/ : /\s+$/, '') };
     if (src === 'r') {
       if (/^(library|require)\(/.test(s)) return { op: 'skip' };
       if ((m = s.match(rx('(~V) <- (?:utils::)?read[._]csv\\( (["\'].+?["\']) .*\\)')))) return { op: 'load', data: m[1], file: quoted(m[2])[0] };
@@ -903,13 +903,20 @@ var CC = (function () {
     return { code: h.concat(body).join('\n').replace(/\n+$/, '') + '\n', done: done, left: left };
   }
 
-  /* One pass, so a highlighted word is never matched again inside its own tag. */
+  /* One pass, so a highlighted word is never matched again. Returns [class, text]
+     pairs, which the page writes as text and never as HTML. */
   function paint(code, lang) {
     var com = lang === 'stata' || lang === 'spss' ? '^\\*.*$' : '#.*$';
     var kw = 'library|import|from|as|for|in|print|summary|regress|logit|summarize|tabulate|tabstat|correlate|pwcorr|ttest|generate|rename|keep|use|clear|GET|DATA|STATA|FILE|COMPUTE|EXECUTE|REGRESSION|LOGISTIC|DESCRIPTIVES|CORRELATIONS|CROSSTABS|FREQUENCIES|MEANS|SELECT|IF|T-TEST|VARIABLES|TABLES|DEPENDENT|METHOD|ENTER|BY';
-    var re = new RegExp('(' + com + ')|("[^"\\n]*")|\\b(' + kw + ')\\b|([A-Za-z_][\\w.]*)(?=\\()|([&<>])', 'gm');
-    var esc = function (s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
-    return code.replace(re, function (a, x, str, k, fn, ch) { return ch ? esc(ch) : '<span class="' + (x ? 'cmt' : str ? 'str' : k ? 'kw' : 'fn') + '">' + esc(a) + '</span>'; });
+    var re = new RegExp('(' + com + ')|("[^"\\n]*")|\\b(' + kw + ')\\b|([A-Za-z_][\\w.]*)(?=\\()', 'gm');
+    var out = [], at = 0, m;
+    while ((m = re.exec(code))) {
+      if (m.index > at) out.push(['', code.slice(at, m.index)]);
+      out.push([m[1] ? 'cmt' : m[2] ? 'str' : m[3] ? 'kw' : 'fn', m[0]]);
+      at = m.index + m[0].length;
+    }
+    if (at < code.length) out.push(['', code.slice(at)]);
+    return out;
   }
   return { convert: convert, paint: paint };
 })();
@@ -956,7 +963,14 @@ function convertCode() {
   if (!code.trim()) { setStatus('Enter source code first.'); return; }
   var res = CC.convert(code, src, tgt);
   rawOutput = res.code;
-  document.getElementById('outDisplay').innerHTML = CC.paint(res.code, tgt);
+  var view = document.getElementById('outDisplay');
+  view.textContent = '';
+  CC.paint(res.code, tgt).forEach(function (t) {
+    var el = document.createElement('span');
+    if (t[0]) el.className = t[0];
+    el.textContent = t[1];
+    view.appendChild(el);
+  });
   setStatus((res.done === 1 ? '1 statement' : res.done + ' statements') + ' converted' + (res.left ? ', ' + res.left + ' left for you. Look for NOT CONVERTED.' : '.'));
   document.getElementById('lineCount').textContent = 'Lines: ' + code.split('\n').length;
 }
