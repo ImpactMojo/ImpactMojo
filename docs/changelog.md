@@ -19,6 +19,15 @@ What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](h
 - **Wrong and outdated statements in the law guides** (#1514). The FCRA guide gave 15 days to report changes where the rule gives 45, and asked for quarterly publication of receipts, which ended in July 2022. The child protection guide treated police checks on staff as optional. The land guide missed consent provisions in the Forest Rights Act. The NGO guide missed the 85 per cent rule on applying income, and stated imprisonment for a company law default that now carries only a fine.
 - **Judgments found in site search now open at the judgment** (#1514). They used to open at the top of the docket, and half of them could not be found.
 
+## v10.448.0 - December 25, 2026 (What we collect, stated exactly)
+
+### Changed
+
+- **The privacy policy separates what every visit sends from what analytics collects.** Pages visited and time spent are collected only after Accept. The policy no longer calls IP addresses anonymized: hosting, sign-in and forms use the address as it is.
+- **The policy says when a phone number is collected.** It is optional at sign-up and on forms, and can be removed in account settings. Only Build Circles needs a WhatsApp number, because the circles run on WhatsApp.
+- **The data protection page and the two English guides say the same**, and the guides now name Netlify and Supabase in place of a form service the site no longer uses.
+- **The privacy guide now gives 18 as the age below which we do not knowingly collect data**, as the privacy policy does. It said 13.
+
 ## v10.447.0 - December 25, 2026 (What the cookie choice does, in writing)
 
 ### Changed
