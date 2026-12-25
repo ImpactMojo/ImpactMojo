@@ -1,0 +1,38 @@
+/* The ImpactMojo bar on a subdomain site.
+
+   css/site-chrome.css holds phone rules for impactmojo.in's own page templates
+   and does not belong on another site, so a guest page links this instead. The
+   slot keeps the bar's 46px from first paint and holds a plain link home, which
+   is what a reader without scripts sees. js/site-chrome.js builds the bar in it.
+
+   Link it in <head>, and put the slot first in <body>, after any skip link:
+     <div class="im-bar-slot" data-im-bar data-theme-key="..."><a href="https://www.impactmojo.in/">ImpactMojo</a></div>
+   scripts/sync-guest-chrome.py copies this file into those repositories. */
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 300 900; font-display: swap; src: url('fonts/inter-var.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Amaranth'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/amaranth-700.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122; }
+
+.im-bar-slot { display: block; position: relative; z-index: 1200; height: 46px; margin: 0; padding: 0; }
+.im-bar-slot > a { display: flex; align-items: center; height: 46px; padding: 0 clamp(10px, 3vw, 28px); font: 700 19px/1 'Amaranth', 'Inter', system-ui, sans-serif; color: inherit; text-decoration: none; border-bottom: 1px solid currentColor; }
+/* A browser gives a button its own typeface, and some sites set headings in a
+   serif. The bar keeps one. */
+.im-bar-slot :is(button, h2, h3) { font-family: 'Inter', system-ui, sans-serif; }
+.im-bar-slot > a:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
+
+/* The groups are in the Menu sheet on a phone. The wordmark stays, because a
+   guest page has no section trail to take its place. */
+@media (max-width: 960px) { .im-bar-slot .im-sc-bar .im-sc-site { display: inline; } }
+/* The Aa panel holds the theme choice too, and the sheet holds Log in. */
+@media (max-width: 380px) { .im-bar-slot .im-sc-bar .im-sc-cycle { display: none; } }
+@media (max-width: 340px) { .im-bar-slot .im-sc-bar .im-sc-acct { display: none; } }
+@media print { .im-bar-slot { display: none; } }
+
+/* OpenDyslexic, for a site with no reading font of its own. Nothing is
+   downloaded until the reader turns it on. Same rules as css/fonts.css. */
+@font-face { font-family: 'OpenDyslexic'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/opendyslexic-400.woff2') format('woff2'); }
+@font-face { font-family: 'OpenDyslexic'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/opendyslexic-700.woff2') format('woff2'); }
+@font-face { font-family: 'OpenDyslexic'; font-style: italic; font-weight: 400; font-display: swap; src: url('fonts/opendyslexic-400-italic.woff2') format('woff2'); }
+@font-face { font-family: 'OpenDyslexic'; font-style: italic; font-weight: 700; font-display: swap; src: url('fonts/opendyslexic-700-italic.woff2') format('woff2'); }
+html.im-dyslexic, html.im-dyslexic * { font-family: 'OpenDyslexic', Verdana, Tahoma, sans-serif !important; }
+html.im-dyslexic :is(code, pre, kbd, samp, .mono) { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important; }
+html.im-dyslexic :is(p, li, dd, dt, blockquote, figcaption, td, th) { line-height: 1.7 !important; letter-spacing: 0.04em !important; word-spacing: 0.16em !important; }
+html.im-dyslexic :is(p, li, blockquote) { text-align: left !important; }
