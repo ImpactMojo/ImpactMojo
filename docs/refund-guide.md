@@ -18,6 +18,17 @@ All courses, games, labs, handouts, and resources on the free tier are permanent
 
 ---
 
+## Products you download
+
+| When | What you get |
+|------|--------------|
+| **Before we send the file** | 100% refund |
+| **After we send the file** | No refund if you change your mind |
+| **Wrong or faulty file, at any time** | The right file, or a full refund |
+| **You paid twice** | The second payment back in full |
+
+---
+
 ## Workshop Refunds
 
 | When you cancel | What you get |
