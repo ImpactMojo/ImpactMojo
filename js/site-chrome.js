@@ -366,6 +366,7 @@
       ['https://industrygroups.impactmojo.in/', 'Industrial Conglomerates', 'Projects of the Adani and Reliance groups'],
       ['https://devdiscourses.impactmojo.in/', 'Development Discourses', 'Research papers and books, sorted by access'],
       ['https://casestudies.impactmojo.in/', 'Dev Case Studies', 'What was tried, and what happened'],
+      [SITE + '/impactlex/', 'ImpactLex', 'Plain-language glossary for development work'],
       ['https://devdata.impactmojo.in/', 'DevData Practice', 'Practice datasets with an answer key']
     ];
     var inSeason = function (l) { return !/year-in-review/.test(l[0]); };
@@ -471,7 +472,7 @@
 // light page #94A3B8 fell to 4.41:1 on the Search label (#1281).
 'html[data-theme="dark"] .im-sc,html.dark .im-sc{--sc-bg:rgba(11,17,32,.85);--sc-solid:#0B1120;--sc-fg:#F1F5F9;--sc-mut:#CBD5E1;--sc-bd:#25304A;--sc-ink:#7DD3FC;--sc-sel:#38BDF8;--sc-sel-ink:#0B1120;--sc-grad:linear-gradient(135deg,#38BDF8,#A5B4FC)}',
 '@media(prefers-color-scheme:dark){html:not([data-theme]) .im-sc{--sc-bg:rgba(11,17,32,.85);--sc-solid:#0B1120;--sc-fg:#F1F5F9;--sc-mut:#CBD5E1;--sc-bd:#25304A;--sc-ink:#7DD3FC;--sc-sel:#38BDF8;--sc-sel-ink:#0B1120;--sc-grad:linear-gradient(135deg,#38BDF8,#A5B4FC)}}',
-'.im-sc-bar{position:sticky;top:0;z-index:9999;display:flex;align-items:center;gap:14px;height:46px;padding:0 clamp(10px,3vw,28px);',
+'.im-sc-bar{position:sticky;top:0;z-index:9999;display:flex;align-items:center;gap:14px;height:46px;padding:0 clamp(16px,3vw,48px);',
  'background:var(--sc-bg);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--sc-bd);',
  "font-family:'Inter',system-ui,-apple-system,sans-serif;font-size:14px;color:var(--sc-fg)}",
 // Home link: the logo and the wordmark are one target, padded out to 44px.
@@ -532,6 +533,11 @@
 '.im-sc-tbtn{flex:1;height:34px;border:0;border-radius:6px;background:transparent;color:var(--sc-fg);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;font:500 13px/1 inherit}',
 'html body .im-sc-tbtn[aria-pressed="true"]{background:var(--sc-sel);color:var(--sc-sel-ink)!important}',
 '.im-sc-tbtn[aria-pressed="true"] .im-sc-i{opacity:1}',
+// The bar shows device, light and dark side by side. Where they do not fit,
+// one button steps through the three.
+'.im-sc-right>.im-sc-theme{flex:none;padding:2px}.im-sc-right>.im-sc-theme .im-sc-tbtn{flex:none;width:32px;height:28px;padding:0}',
+'@media(min-width:601px){.im-sc-cycle{display:none}}',
+GUEST ? '@media(max-width:600px){.im-sc-cycle{display:none}}@media(max-width:700px){.im-sc-bar .im-sc-right>a.im-sc-icon,.im-sc-bar .im-sc-acct{display:none}}@media(max-width:380px){.im-sc-right>.im-sc-theme{display:none}.im-sc-cycle{display:inline-flex}}' : '@media(max-width:600px){.im-sc-right>.im-sc-theme{display:none}}',
 '.im-sc-setpanel .im-sc-btn{width:100%;height:40px;border-color:var(--sc-bd)}',
 '.im-sc-setpanel .im-sc-btn[aria-pressed="true"]{border-color:var(--sc-sel);background:color-mix(in srgb,var(--sc-sel) 14%,transparent)}',
 '.im-sc-setpanel{width:300px;max-height:calc(100vh - 64px);overflow-y:auto;overscroll-behavior:contain}',
@@ -554,10 +560,10 @@
 
 // Narrower screens: the keyboard hint goes, then the search label, then the
 // groups move into the Menu sheet and the trail back to the section appears.
-'@media(max-width:1180px){.im-sc-kbd{display:none}.im-sc-search{min-width:0}}',
+'@media(max-width:1360px){.im-sc-kbd,.im-sc-search .im-sc-label{display:none}.im-sc-search{min-width:0;padding:0 9px}}',
 '@media(max-width:1060px){.im-sc-search .im-sc-label,.im-sc-acct .im-sc-label{display:none}.im-sc-search,.im-sc-acct{padding:0 9px}}',
-'@media(min-width:961px){.im-sc-menu{display:none!important}}',
-'@media(max-width:960px){.im-sc-nav{display:none}.im-sc-trail{display:flex}.im-sc-bar .im-sc-site{display:none}}',
+'@media(min-width:1221px){.im-sc-menu{display:none!important}}',
+'@media(max-width:1220px){.im-sc-nav{display:none}.im-sc-trail{display:flex}}@media(max-width:960px){.im-sc-bar .im-sc-site{display:none}}',
 '@media(max-width:600px){.im-sc-bar{gap:6px;padding:0 10px}.im-sc-right{gap:2px}.im-sc-btn{padding:0 8px}.im-sc-signup{display:none}.im-sc-menu .im-sc-label{display:none}.im-sc-sec{max-width:38vw}}',
 // Menu sheet
 '.im-sc-sheet-wrap{position:fixed;inset:0;z-index:10001}',
@@ -605,7 +611,7 @@
 '.im-sc-cookie-set:focus-visible{outline:2px solid var(--sc-sel);outline-offset:2px}',
 '.im-sc-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#D97706;margin-left:6px;vertical-align:middle}',
 // footer
-'.im-sc-foot{background:var(--sc-bg);border-top:1px solid var(--sc-bd);color:var(--sc-fg);font-family:\'Inter\',system-ui,sans-serif;padding:24px clamp(16px,4vw,32px) 20px;margin-top:48px}',
+'.im-sc-foot{background:var(--sc-bg);border-top:1px solid var(--sc-bd);color:var(--sc-fg);font-family:\'Inter\',system-ui,sans-serif;padding:24px clamp(16px,3vw,48px) 20px;margin-top:48px}',
 'html[data-theme="dark"] .im-sc-foot,html.dark .im-sc-foot{--sc-bg:#0B1120}',
 // Phone first: the brand, then one closed row per column. From 700px four
 // columns, from 1100px the brand on a row of its own above all eight.
@@ -613,7 +619,7 @@
 // covers the first footer columns. Wide screens only: on a phone the sidebar is a
 // drawer that has to open over the footer.
 '@media(min-width:1025px){body:has(.sidebar) .im-sc-foot{position:relative;z-index:1002;background:var(--sc-solid)}}',
-'.im-sc-foot-in{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}',
+'.im-sc-foot-in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}',
 '.im-sc-foot-brand,.im-sc-foot-col[open]{grid-column:1/-1}',
 '.im-sc-foot-brand{margin-bottom:14px}',
 '.im-sc-foot-brand .im-sc-site{font-size:18px}',
@@ -637,10 +643,10 @@
 '@media(min-width:1100px){.im-sc-foot-in{grid-template-columns:minmax(0,1.3fr) repeat(7,minmax(0,1fr));gap:16px 16px}.im-sc-foot-col a{font-size:13px}',
  '.im-sc-foot-brand{display:flex;align-items:baseline;gap:8px 16px;flex-wrap:wrap}.im-sc-foot-brand p{margin:0}}',
 '@media(prefers-reduced-motion:reduce){.im-sc-foot-col summary::after{transition:none}}',
-'.im-sc-foot-contact{max-width:1200px;margin:18px auto 0;color:var(--sc-mut);font-size:13px;line-height:1.6}',
+'.im-sc-foot-contact{margin:18px 0 0;color:var(--sc-mut);font-size:13px;line-height:1.6}',
 '.im-sc-foot-contact a{color:var(--sc-ink);text-decoration:underline}',
 '.im-sc-foot-contact a:hover{text-decoration-thickness:2px}',
-'.im-sc-foot-meta{max-width:1200px;margin:16px auto 0;padding-top:14px;border-top:1px solid var(--sc-bd);color:var(--sc-mut);',
+'.im-sc-foot-meta{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--sc-bd);color:var(--sc-mut);',
  'font-size:12px;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;align-items:center}',
 '@media(max-width:699px){.im-sc-foot-meta{gap:0 18px;margin-top:10px;padding-top:10px}.im-sc-foot-contact{margin-top:14px}}',
 // Consent notice: one slim strip along the bottom edge, text and buttons on a
@@ -981,6 +987,7 @@
         '<button class="im-sc-btn im-sc-lang im-sc-icon" type="button" aria-label="Language">' + I.globe + '</button>' +
         '<button class="im-sc-btn im-sc-search" type="button" aria-label="Search ' + (mac ? '&#8984;K' : 'Ctrl K') + '">' + I.search + '<span class="im-sc-label">Search</span> ' +
           '<kbd class="im-sc-kbd" aria-hidden="true">' + (mac ? '&#8984;K' : 'Ctrl K') + '</kbd></button>') +
+        themeGroup(false) +
         '<button class="im-sc-btn im-sc-icon im-sc-cycle" type="button" data-im-cycle></button>' +
         '<div class="im-sc-setwrap">' +
           '<button class="im-sc-btn im-sc-icon im-sc-setbtn" type="button" aria-expanded="false" aria-controls="im-sc-setpanel" aria-label="Accessibility and display" title="Accessibility"><span class="im-sc-aa" aria-hidden="true">Aa</span></button>' +
@@ -1105,6 +1112,11 @@
     if (cyc) cyc.addEventListener('click', function () { applyTheme(cyc.getAttribute('data-next') || 'light'); });
     if (window.matchMedia) matchMedia('(prefers-color-scheme:dark)').addEventListener('change', function () {
       if (currentMode() === 'system') applyTheme('system', true);
+    });
+
+    // The sites' own footers list their sisters from the one list above.
+    if (GUEST) document.querySelectorAll('[data-im-family]').forEach(function (box) {
+      box.innerHTML = FAMILY.map(function (l) { return '<a href="' + l[0] + '"' + (isHere(l[0]) ? ' aria-current="page"' : '') + '>' + l[1] + '</a>'; }).join('');
     });
 
     // A guest has no session to read and no search or language of its own.

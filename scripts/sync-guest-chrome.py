@@ -5,14 +5,14 @@
     python3 scripts/sync-guest-chrome.py --check    # compare, exit 1 on a difference
 
 climatetrace, devindicators, sdgtracker, howindialives, industrygroups,
-policydhara, devdiscourses and devdata are separate repositories on their own
+policydhara, devdiscourses, casestudies and devdata are separate repositories on their own
 hosting. Each carries
 its own copy of the bar, so none of them depends on impactmojo.in being up and
 each one's Content-Security-Policy can stay at script-src 'self'. The copies are
 never edited there. Change js/site-chrome.js, css/site-chrome-guest.css or
-css/data-site.css, js/data-forms.js, js/india-outline.js or js/ga-load.js here, run this, and commit in each repository.
+css/site-row.css, css/data-site.css, js/data-forms.js, js/india-outline.js or js/ga-load.js here, run this, and commit in each repository.
 
-The site icons are copied the same way, to all eight.
+The site icons are copied the same way, to all nine.
 
 It expects the repositories cloned beside this one and names any it cannot find.
 CI cannot run it, because CI has only this repository.
@@ -45,6 +45,7 @@ SITES = {
     'how-india-lives': ('assets/site-chrome', [], GA),
     'PolicyDhara': ('public/site-chrome', READING + SERIF, []),
     'development-discourses': ('site-chrome', READING + SERIF + EXTENDED, []),
+    'dev-case-studies': ('site-chrome', READING + SERIF + EXTENDED, []),
     'devdata-practice': ('docs/site-chrome', READING + SERIF, []),
 }
 # The browser tab shows the ImpactMojo mark on every subdomain site. The two larger
@@ -67,7 +68,8 @@ def bar_css(reading):
     site's own working one."""
     src = (ROOT / 'css' / 'site-chrome-guest.css').read_text(encoding='utf-8')
     head, tail = src.split('/* OpenDyslexic, for a site with no reading font of its own.')
-    return src if reading else head.rstrip() + '\n'
+    row = (ROOT / 'css' / 'site-row.css').read_text(encoding='utf-8')
+    return (src if reading else head.rstrip()) + '\n' + row
 
 
 def icons(app):
