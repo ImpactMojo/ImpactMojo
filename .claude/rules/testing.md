@@ -290,6 +290,8 @@ Before considering any change complete:
 
 63. **Brochure**: `/brochure` redirects to `impactmojo-brochure.pdf` in the public `downloads` bucket in Supabase. After a change to `data/counts.json`, the flagship courses or the Practitioner price, run `python3 scripts/brochure/build.py OUT`, then `node scripts/brochure/render.mjs OUT`, look at both sides, and upload the PDF over the old one. Nothing compares the file with the counts. The header, footer and walkthrough link to it; `catalog.html` is out of the menu and stays because about 600 pages link to it.
 
+64. **Paper planes**: the drawing is in `index.html` (`.h-planes`), and `js/planes.js` puts the same drawing on any page that loads it. It looks for clear space beside the first `h1` and draws nothing below 1100px, in print, or where there is no room. Do not paste a plane into a page; add `<script src="/js/planes.js" defer></script>`. The small mark in decks and posters is the same plane in a `74 18 50 50` view box.
+
 ### A note on the retired maintenance Routines
 
 Between 2026-07-19 and 2026-08-04 this repo was maintained by ~12 scheduled Claude Routines (daily Supabase health, count drift, content wiring; weekly backend/i18n/link/forms/SEO; monthly fact-check). **They no longer exist**, and they left a mess worth remembering: each run pushed a `claude/routine-<name>-<date>` branch and never opened a PR, so 41 such branches accumulated carrying work that never reached `main`. The Supabase routine spent eleven days re-deriving its own history from unmerged branches and recording, in its own snapshot file, that "none of the 11 daily PRs 20260721-20260802 have ever been merged to main".

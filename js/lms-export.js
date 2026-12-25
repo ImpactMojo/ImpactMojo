@@ -28,7 +28,7 @@
     'googletagmanager', 'gtag/js', 'google-analytics', 'ga-load.js',
     'supabase', 'state-manager', 'config.js', 'auth.js',
     'site-chrome', 'translate-sarvam', 'pwa.js', 'offline.js',
-    'search.js', 'tours.js', 'feedback', 'mojini'
+    'search.js', 'tours.js', 'planes.js', 'feedback', 'mojini'
   ];
   var DROP_INLINE = [
     'gtag(', 'dataLayer', 'serviceWorker', 'supabase', 'createClient',

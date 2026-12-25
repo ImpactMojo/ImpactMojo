@@ -214,11 +214,7 @@ nav.sidebar { top: 44px; height: calc(100vh - 44px); }
 
 ### 3. Floating Paper Plane SVG
 ```html
-<svg class="paper-plane" viewBox="0 0 200 200" width="120" height="120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <path d="M50,150 L150,50 L50,100 L80,130 Z" fill="none" stroke="#667eea" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M80,130 L150,50" stroke="#48bb78" stroke-width="2" stroke-dasharray="4,4"/>
-    <circle cx="150" cy="50" r="4" fill="#667eea"/>
-</svg>
+<script src="/js/planes.js" defer></script>
 ```
 ```css
 .paper-plane {

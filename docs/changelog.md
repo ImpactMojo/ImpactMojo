@@ -21,6 +21,7 @@ What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](h
 
 ### Changed
 
+- **The homepage's paper planes are now on every page that has planes.** They sit in clear space beside the title and never cross the text. The small plane in the 101 decks is the same drawing.
 - **Chart Selector and DevData Practice are listed under Free Studio.** Both are free in full. Free Studio now has 40 tools and Pro Studio has nine.
 - **The menu offers the brochure where it listed the catalogue.** Links to the catalogue on other pages still work.
 

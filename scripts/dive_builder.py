@@ -168,7 +168,7 @@ def build(slug, title, topic, tagline, chips, curator, curator_role, curator_bio
         '  <div class="dd-cta">\n    <h3>Want to curate a Deep Dive?</h3>\n'
         '    <p>If you teach, research, or practice in development and have a reading list worth sharing — pitch us.</p>\n'
         '    <a href="/contact.html?topic=DeepDive">Pitch a Deep Dive →</a>\n  </div>\n\n'
-        '<svg class="im-paper-plane" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M50,150 L150,50 L50,100 L80,130 Z" fill="none" stroke="#0EA5E9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M80,130 L150,50" stroke="#10B981" stroke-width="2" stroke-dasharray="4,4"/><circle cx="150" cy="50" r="4" fill="#6366F1"/></svg>\n'
+        '<script src="/js/planes.js" defer></script>\n'
         '</main>\n\n')
 
     doc = head + TOPBAR + '\n\n' + body + FOOTER + '\n\n' + SCRIPTS + '\n</body>\n</html>\n'
