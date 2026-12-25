@@ -12,6 +12,7 @@ What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](h
 
 - **Chart recipes that did not run** (#1510). Thirty-four of the 63 recipes in the Visualization Cookbook stopped with an error when copied into Python. All 63 now run on the practice datasets they name, and each is shown with the chart it draws. The page is also about a third of its earlier length on a phone.
 - **Catalogue entry for the cookbook** (#1510). It promised code in R and Excel. The recipes are in Python, and the entry now says so.
+- **Statistical Code Converter** (#1513). Its first example turned into Python that stopped with an error, and some output had stray characters in it. The conversions between R, Stata, Python and SPSS are rewritten, and the results are tested. A line it cannot convert is now marked with the reason, and the output says where two packages would give different answers from the same command, as with the default t-test in R and Stata.
 
 ## v10.447.0 - December 25, 2026 (What the cookie choice does, in writing)
 
