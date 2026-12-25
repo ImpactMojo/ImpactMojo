@@ -1408,3 +1408,12 @@ attribution matches what every other explorer here already does.
 - Asked to add 2025-26 district data. It does not exist yet: `kpi/schools-basic-infra/public` (yearId 12, regionType 22) returned 0 rows in all 36 states, against 782 for yearId 11. PTR, enrolment and teacher endpoints were also empty for Bihar. State rows for yearId 12 are there.
 - The API resets connections from cloud sessions. Two routes work: Firecrawl scrape with `location.country` IN (GET only), and a temporary Supabase Edge Function called with `x-region: ap-south-1` (POST). That function was deleted. The owner then approved `udise-district-watch`, which stays deployed: no input, four fixed requests, row counts only. A weekly scheduled task calls it and reports when 2025-26 district rows appear.
 - To test for the data: call the endpoint above for one state. When rows appear, check that each state's districts add up to the counts in `data/udise-2025-26.json`, which come from the printed booklet.
+
+## Session 2026-12-25 (cookie choice on the data sites)
+- Five of the six subdomain sites loaded Google Analytics before asking: climatetrace, devindicators, sdgtracker, the industrygroups home page and four howindialives pages. PolicyDhara has none. They now carry `js/ga-load.js` through `sync-guest-chrome.py`, and the guest bar shows the consent notice on a page where `gtag` exists.
+- The Menu button is hidden on a wide screen, so Cookie settings sits in the Aa panel on a guest. The choice is kept per site, because localStorage does not cross subdomains.
+
+## Session 2026-12-25 (one design across the subdomain sites)
+- The owner asked that every subdomain site carry the bar and look alike, and that Related projects list subdomain sites only. Some Perspective, JanVayu, Experiments, OpenStacks and The Measurement Trap came off that page. Contextual links to them elsewhere stay.
+- Development Discourses and DevData Practice were added to `sync-guest-chrome.py`. Both are on GitHub Pages, so a merge there publishes at once.
+- DevData Practice is prepared for `devdata.impactmojo.in` (`docs/CNAME` in its repository). It needs a CNAME record `devdata` to `varnasr.github.io` in the impactmojo.in zone before that merge. After it works, add the site to `live-projects.html` and to the Data sites menu, and change the old address in `courses/causal/index.html`, `data/related-work.json` and `Labs/mel-lab.html`.
