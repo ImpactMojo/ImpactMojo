@@ -29,6 +29,7 @@ import flagship  # noqa: E402
 import games_studios_text as gst  # noqa: E402
 import motifs  # noqa: E402
 import packs  # noqa: E402
+from build_games_studios import words  # noqa: E402
 import series101  # noqa: E402
 from qr import ROWS  # noqa: E402
 from sargam import tile  # noqa: E402
@@ -106,8 +107,8 @@ def neet_strip():
     top, low = min(y for _, y, _ in placed) - 1.9, max(y for _, y, _ in placed) + 1.9
     dots = "".join(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="1.8" fill="{"#c2410c" if k in (lo, hi) else "#7dabd0"}"/>' for x, y, k in placed)
     axis = "".join(f'<path d="M{x_of(t):.1f} {low + 1:.2f}v1.4" stroke="#94a3b8" stroke-width=".3"/><text x="{x_of(t):.1f}" y="{low + 5.6:.2f}" text-anchor="middle" style="fill:#475569;font-weight:400">{t}%</text>' for t in range(0, 61, 10))
-    ends = "".join(f'<text x="{x_of(v[k]):.2f}" y="{-3.4:.2f}" text-anchor="{a}" style="fill:#9a3412">{e(k)} {v[k]:.0f}%</text>' for k, a in ((lo, "start"), (hi, "end")))
-    return (f'<svg class="st" viewBox="0 {top - 5:.2f} 176 {low - top + 12:.2f}">{dots}<path d="M{x_of(india):.2f} {top - 1:.2f}V{low + 1:.2f}" stroke="{INK}" stroke-width=".5"/>'
+    ends = "".join(f'<text x="{x_of(v[k]) + d:.2f}" y="1.1" text-anchor="{a}" style="fill:#9a3412">{e(k)} {v[k]:.0f}%</text>' for k, a, d in ((lo, "end", -3), (hi, "start", 3)))
+    return (f'<svg class="st" viewBox="0 {top - 5:.2f} 176 {low - top + 12:.2f}">{axis}{dots}<path d="M{x_of(india):.2f} {top - 1:.2f}V{low + 1:.2f}" stroke="{INK}" stroke-width=".5"/>'
             f'<text x="{x_of(india):.2f}" y="{top - 2:.2f}" text-anchor="middle">India {india:.0f}%</text>{ends}</svg>')
 
 
@@ -138,6 +139,9 @@ def nums(items):
     return '<ul class="nm">' + "".join(f"<li><b>{e(str(a))}</b><span>{e(b)}</span></li>" for a, b in items) + "</ul>"
 
 
+MORE_DIVES = ("politics-of-targeting", "ai-and-development")
+
+
 def build():
     flag = flagship.courses()
     if len(flag) != C["flagship-courses"]:
@@ -156,7 +160,7 @@ def build():
     studio_n = sum(len(t) for _, _, t in gst.STUDIO)
     if studio_n != C["labs"]:
         stop(f"{studio_n} Free Studio tools are listed and data/counts.json says {C['labs']}")
-    decks = {d["slug"]: d["title"] for d in json.loads(read("data/decks.json"))["decks"]}
+    decks = {d["slug"]: html.unescape(d["title"]) for d in json.loads(read("data/decks.json"))["decks"]}
     if len(decks) != C["foundational-courses"]:
         stop("the 101 decks and data/counts.json disagree")
     as_of = " ".join(re.search(r"^## v.*?([A-Z][a-z]+) \d{1,2}, (\d{4})", read("docs/changelog.md"), re.M).groups())
@@ -189,10 +193,10 @@ def build():
         return f'<li>{motifs.svg(k)}<div><h4>{e(c["title"])}</h4><p>{e(c["lede"])}</p><small>{size}</small></div></li>'
 
     def group(names):
-        return "".join(f"<h3 class='bar'>{e(g)}</h3><ul class='cs'>{''.join(course(k) for k in l.split())}</ul>" for g, l in flagship.GROUPS if g in names)
+        return "".join(f"<h3 class='bar'>{e(g)}</h3><ul class='cs{" three" if len(l.split()) == 3 else ""}'>{''.join(course(k) for k in l.split())}</ul>" for g, l in flagship.GROUPS if g in names)
     G = [g for g, _ in flagship.GROUPS]
-    p3 = head("Flagship courses", f"{C['flagship-courses']} full courses with South Asian cases. Most take {min(hours)} to {max(hours)} hours, at your own pace.") + group(G[:1] + G[2:3])
-    p4 = group(G[1:2] + G[3:]) + ('<p class="nb">Every flagship course ends with a certificate you can add to your profile, and has an AI study companion that answers questions from the course text.</p>')
+    p3 = head("Flagship courses", f"{C['flagship-courses']} full courses with South Asian cases. Most take {min(hours)} to {max(hours)} hours, at your own pace.") + group(G[:1] + [g for g, l in flagship.GROUPS if len(l.split()) == 3])
+    p4 = group([g for g, l in flagship.GROUPS[1:] if len(l.split()) != 3]) + ('<p class="nb">Finish a course while you are signed in and you earn a free completion certificate, kept on your account page. Most courses have an AI study companion that answers questions from the course text.</p>')
 
     tr = "".join(f"<div><h3>{e(name)}</h3><p>{e(', '.join(sorted(re.sub(r' 101$', '', decks[s]) for s in slugs.split())))}</p></div>" for _, name, slugs in series101.TRACKS)
     p5 = (head("Short courses", "When you have an hour and a meeting to prepare for.")
@@ -208,10 +212,13 @@ def build():
     st = "".join(f"<div><h3>{e(g)}</h3><ul>{''.join(f'<li><b>{e(n)}</b> {e(w)}</li>' for w, n, _ in t)}</ul></div>" for g, _, t in gst.STUDIO)
     p6 = head("Free Studio", f"{C['labs']} tools that each end in something you can use: a logframe, a sample size, a budget, a brief. Your work stays in your browser and exporting is free.") + f'<div class="stu">{st}</div>'
 
-    shots = ("commons-crisis-game", "gender-equity-game", "public-health-game", "counterfactual-game")
+    shots = ("commons-crisis-game", "gender-equity-game", "public-health-game", "counterfactual-game",
+             "climate-action-game", "real-middle-india", "prisoners-dilemma-game", "digital-ethics-game")
     sims = "".join(f'<li>{img(f"assets/images/landing/games/{k}.webp", 760)}<h4>{e(gst.SIMS[k][1])}</h4><p>{e(gst.SIMS[k][0])}</p></li>' for k in shots)
-    pro = [(v[0], v[1].format(recipes=find(r"(\d+) charts for survey", plain("premium-tools/index.html"), "the number of recipes"),
-                              notes=find(r"(\d+) short observations", plain("premium-tools/index.html"), "the number of field notes"))) for v in gst.PRO.values()]
+    notes = json.loads(read("premium-tools/field-notes-data/notes.json"))
+    fill = {"recipes": words(len(json.loads(read("data/viz-cookbook.json")))), "notes": words(len(notes if isinstance(notes, list) else notes["notes"]))}
+    fill = {k: x[0].upper() + x[1:] for k, x in fill.items()}
+    pro = [(v[0], v[1].format(**fill)) for v in gst.PRO.values()]
     p7 = (f'<div class="two sp"><div><h3>The Fieldwork Planner, in March 2027</h3><p>Give it your sample and your team. It finds the working days, steps round Sundays, festivals and the rains, and adds up the cost in rupees. Blue days are for fieldwork and the orange ones are holidays.</p></div>{cal()}</div>'
           + f"<h3 class='bar'>Pro Studio: {C['premium-tools']} tools for research work</h3>" + rows(pro, "rw c2")
           + f"<h3 class='bar'>Simulations and games: {C['games']} to play</h3><p class='nt'>{C['game-simulations']} simulations put you in the decision before you have to make it at work. The rest are quick puzzles for revision or the start of a session.</p>"
@@ -242,7 +249,7 @@ def build():
     cases = find(r"(\d+) case studies from \d+ countries", prem, "the number of case studies")
     lex = find(r"ImpactLex glossary \((\d+) terms\)", prem, "the number of ImpactLex terms")
     top = sorted(dives, key=lambda d: -d["reading_count"])
-    pick = [d for d in dives if d["id"] in ("farm-animal-welfare-india", "the-stunting-puzzle", "randomista-economics", "measuring-empowerment")]
+    pick = [d for d in dives if d["id"] in ("farm-animal-welfare-india", "the-stunting-puzzle", "randomista-economics", "measuring-empowerment", *MORE_DIVES)]
     p9 = (head("Reading Room", "For the book you meant to read, and the one your funder keeps quoting.")
           + rows([("Reading companions", f"{C['reading-companions']} books and papers, chapter by chapter, set beside South Asian evidence."),
                   ("Deep Dives", f"{C['deep-dives']} annotated reading lists on hard questions, with {readings:,} readings between them and a note on why each one is there."),
@@ -252,8 +259,8 @@ def build():
                   ("Timelines", f"{C['timelines']} histories to scroll through, from Indian welfare policy to how we came to measure results."),
                   ("Handouts", f"{C['handouts']} sheets to print, for a session, a training or your own desk."),
                   ("Field Radio", f"{C['field-radio']} short audio notes on monitoring, evaluation and practice, with transcripts.")], "rw tall")
-          + "<h3 class='bar'>Four Deep Dives to start with</h3><ul class='dv'>" + "".join(f"<li><h4>{e(d['title'])}</h4><p>{e(d['tagline'])}</p><small>{d['reading_count']} readings</small></li>" for d in pick) + "</ul>")
-    if len(pick) != 4:
+          + "<h3 class='bar'>Six Deep Dives to start with</h3><ul class='dv'>" + "".join(f"<li><h4>{e(d['title'])}</h4><p>{e(d['tagline'])}</p><small>{d['reading_count']} readings</small></li>" for d in pick) + "</ul>")
+    if len(pick) != 6:
         stop("a Deep Dive named in the brochure is gone")
 
     laws = [("Foreign contributions", "FCRA registration, the designated account and what the money may be spent on."), ("CSR", "The two per cent duty, Schedule VII and what a company may ask of you."),
@@ -289,7 +296,10 @@ def build():
            + "<h3 class='bar'>Membership</h3><ul class='pln'>" + "".join(f"<li><h4>{n}</h4><b>{p}</b><ul>{''.join(f'<li>{e(x)}</li>' for x in l)}</ul></li>" for n, p, l in plans) + "</ul>"
            + f"<h3 class='bar'>Things to keep and use</h3><ul class='shelf'>{goods}</ul>"
            + "<h3 class='bar'>South Asia Research Workbooks</h3>"
-           + f'<div class="two t"><p>Six workbooks for turning programme data into findings you can defend. You are handed a wage register, a survey table or a budget, you write down what it lets you say, and then you compare your reading with a worked answer.</p><p>They cost {find(r"Research workbooks (₹[0-9,]+) each", prod, "the workbook price")} each, with a price for three and for all six. Each has a free sample and exercises in the browser at workbooks.impactmojo.in.</p></div>')
+           + f'<div class="two t"><p>Six workbooks for turning programme data into findings you can defend. You are handed a wage register, a survey table or a budget, you write down what it lets you say, and then you compare your reading with a worked answer.</p><p>They cost {find(r"Research workbooks (₹[0-9,]+) each", prod, "the workbook price")} each, with a price for three and for all six. Each has a free sample and exercises in the browser at workbooks.impactmojo.in.</p></div>'
+           + "<h3 class='bar'>How to buy</h3>"
+           + rows([("In India", "Pay by UPI and send the reference on the form beside the product or plan."),
+                   ("From elsewhere", "Write to hello@impactmojo.in and pay in US dollars by PayPal or Wise.")]))
 
     p12 = (PLANES.format("pc") + '<h2>Start with one thing</h2><p class="sub">Open a course, a tool or a figure. You can begin without an account.</p>'
            + f'<div class="ct">{qr_code()}<div><b>www.impactmojo.in</b><p>hello@impactmojo.in</p></div></div>'
