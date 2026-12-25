@@ -1417,3 +1417,7 @@ attribution matches what every other explorer here already does.
 - The owner asked that every subdomain site carry the bar and look alike, and that Related projects list subdomain sites only. Some Perspective, JanVayu, Experiments, OpenStacks and The Measurement Trap came off that page. Contextual links to them elsewhere stay.
 - Development Discourses and DevData Practice were added to `sync-guest-chrome.py`. Both are on GitHub Pages, so a merge there publishes at once.
 - DevData Practice is prepared for `devdata.impactmojo.in` (`docs/CNAME` in its repository). It needs a CNAME record `devdata` to `varnasr.github.io` in the impactmojo.in zone before that merge. After it works, add the site to `live-projects.html` and to the Data sites menu, and change the old address in `courses/causal/index.html`, `data/related-work.json` and `Labs/mel-lab.html`.
+
+## Session 2026-12-25 (privacy policy and withdrawing consent)
+- The privacy policy, data protection page and `docs/privacy-guide.md` now describe the Accept or Decline choice, at the owner's request. Decline deletes the Google Analytics cookies (`analyticsOff` in `js/site-chrome.js`).
+- Left for the owner: the five translated privacy guides still say the data is anonymous and point to the opt-out add-on; the data protection page gives 26 months for analytics data, which was not checked against the setting in Google Analytics; nothing was checked against the DPDP Act.
