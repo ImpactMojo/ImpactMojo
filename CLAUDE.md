@@ -31,6 +31,7 @@ Free development education platform for South Asia. Static HTML/CSS/JS, Supabase
 ## Watch out for
 
 - **A merge builds but goes live only at 20:00 IST, once a day.** Auto-publishing is locked to save Netlify credits; see `.claude/rules/testing.md`, "Ship checklist".
+- **Publishing costs 15 credits per site, every time** (the owner's rule, 25 December 2026: save credits). Batching sites into one run does not lower it. When publishing by hand, always give "Publish locked sites" one site name, such as `impactmojo`: with the box blank it publishes every site that has a new build. That day two blank runs cost 180 credits, about 90 of them for a menu change alone.
 - `index.html` is ~620KB. Git history is its backup: do not copy pages into the repository. `Backups/` (118 dated copies) was deleted on 6 November 2026 because CodeQL kept raising alerts on their old scripts, and it is now in `.gitignore`
 - Content counts in nav, hero, cards, sidebar — update ALL occurrences
 - Stale `101.impactmojo.in` links — should point to self-hosted files
@@ -44,6 +45,7 @@ Free development education platform for South Asia. Static HTML/CSS/JS, Supabase
 - **Fixing a defect? File a `bug` issue first, then fix, then cite it as `(#NNN)` in `### Fixed`** — the public Known Issues page can only show what was filed. See `docs/bug-reporting.md`
 
 - **Eight subdomain sites carry a copy of `js/site-chrome.js`, the site icons and the shared fonts.** After changing it, or `css/site-chrome-guest.css`, `css/data-site.css`, `js/data-forms.js`, `js/india-outline.js` or `js/ga-load.js`, run `python3 scripts/sync-guest-chrome.py` with those repositories cloned beside this one, and commit in each. `--check` names a stale copy; CI cannot run it. They share one look, whose values are in `css/data-site.css`; the sites with their own stylesheet repeat those values, so a change of colour or type goes into each.
+- **A menu-only change to a sister site waits** (same rule). Merging the copied bar on its own costs 15 credits at the next publish. Edit the originals here, and copy the bar into a Netlify sister site only in a pull request that already carries a real change to that site, so a sister menu may lag for a while. `--check` reporting it stale is then expected. Development Discourses and DevData Practice are on GitHub Pages and cost nothing, so copy those at once. Before opening a menu pull request, look for one another session has already opened or merged.
 - **`live-projects.html` lists only sites on an impactmojo.in subdomain** (the owner's rule, 25 December 2026). Its pictures in `assets/images/sites/` are captures of the sites. Take them again when a design changes.
 
 ## API Keys
