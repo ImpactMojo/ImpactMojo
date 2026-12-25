@@ -2,13 +2,13 @@
 
 ## What Are the ImpactMojo Studios?
 
-ImpactMojo offers **40 interactive studios**: hands-on workbenches where you build, design, and practice real development skills. Unlike courses (which teach concepts) or games (which simulate dynamics), studios produce **tangible outputs** (a Theory of Change diagram, a MEL plan, a policy brief) that you can export and use in your actual work.
+ImpactMojo offers **41 interactive studios**: hands-on workbenches where you build, design, and practice real development skills. Unlike courses (which teach concepts) or games (which simulate dynamics), studios produce **tangible outputs** (a Theory of Change diagram, a MEL plan, a policy brief) that you can export and use in your actual work.
 
 All studios are **free, browser-based, and require no login**.
 
 ---
 
-## The 40 Studios
+## The 41 Studios
 
 ### MEL & Research Studios
 

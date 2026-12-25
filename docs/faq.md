@@ -6,7 +6,7 @@ Common questions from educators, facilitators, and practitioners.
 
 ## Is ImpactMojo really free?
 
-Yes. All 23 flagship courses (13 modules each), 84 foundational courses, 135 learning games, 40 interactive studios, 84 handouts, the ImpactLex glossary (567 terms), 208 Dev Case Studies, 760+ DevDiscourses papers, and interactive BookSummaries are completely free.
+Yes. All 23 flagship courses (13 modules each), 84 foundational courses, 135 learning games, 41 interactive studios, 84 handouts, the ImpactLex glossary (567 terms), 208 Dev Case Studies, 760+ DevDiscourses papers, and interactive BookSummaries are completely free.
 
 There are paid tiers (Practitioner, Professional, and Organization) that unlock additional tools: things like advanced studio features, PDF/PNG export, AI-powered tools, and team dashboards. But the core learning experience is free and always will be.
 
@@ -104,7 +104,7 @@ Here is a straightforward comparison:
 |---------|----------------|------------------------|------------------------|-------------------------------|
 | All 23 flagship and 84 foundational courses | Yes | Yes | Yes | Yes |
 | 135 games | Yes | Yes | Yes | Yes |
-| 40 Free Studio tools | Yes | Yes | Yes | Yes |
+| 41 Free Studio tools | Yes | Yes | Yes | Yes |
 | 84 handouts | Yes | Yes | Yes | Yes |
 | ImpactLex, DevDiscourses, Case Studies | Yes | Yes | Yes | Yes |
 | Progress tracking and certificates | – | Yes | Yes | Yes |

@@ -38,12 +38,12 @@ export function registerBCTTools(server: McpServer, data: LoadedData) {
 
   server.tool(
     "search_bcts",
-    "Search and filter 203 Behavior Change Techniques by keyword, sector, category, or evidence level. Returns compact results — use lookup_bct for full details.",
+    "Search and filter 203 Behavior Change Techniques by keyword, sector, category, or study result. Returns compact results — use lookup_bct for full details.",
     {
       query: z.string().optional().describe("Keyword search across name, definition, and South Asian context"),
       sector: z.string().optional().describe("Filter by sector: Health, WASH, Education, Nutrition, Agriculture, Livelihoods, etc."),
       category: z.string().optional().describe("Filter by category name, e.g. 'Goals & Planning', 'Nudge & Choice Architecture'"),
-      evidenceLevel: z.string().optional().describe("Filter by evidence level: Strong, Moderate, Emerging"),
+      evidenceLevel: z.string().optional().describe("Filter by the result of a listed South Asian study: Improved the outcome, Mixed results, No effect found"),
       limit: z.number().optional().default(10).describe("Max results (default 10)"),
     },
     async ({ query, sector, category, evidenceLevel, limit }) => {

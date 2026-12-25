@@ -78,23 +78,29 @@ STUDIO = [('Plan a programme','Tools to use before you write the proposal.',[
 ('A grant proposal, section by section','Grant Writing and Proposal Studio','grant-writing'),
 ('A two-page policy brief','Policy Brief Writing Studio','policy-brief'),
 ('One finding written for four kinds of reader','Impact Storytelling Studio','storytelling'),
-('A type of chart that suits your data','Chart Selector','/premium-tools/chart-selector-pro.html')])]
+('A type of chart that suits your data','Chart Selector','/premium-tools/chart-selector-pro.html'),
+('A finished chart, with the Python that draws it','Visualization Cookbook','/premium-tools/viz-cookbook.html')])]
 
+# Pro Studio by the job in hand: (id, job, tools). The first line of the page is the owner's.
+PRO_LEDE = ('Pro Studio helps you write terms of reference, analyse interviews and prepare research. '
+            'Every tool is free to try. A paid plan lets you download your work.')
+PRO_JOBS = [
+    ('plan', 'Plan a study', ['tor-builder', 'rq-builder']),
+    ('interviews', 'Work with interviews', ['vaniscribe', 'qual-insights-lab']),
+    ('analyse', 'Analyse data', ['code-converter-pro']),
+    ('decide', 'Make a decision', ['advisory-board-pro', 'ai-canvas-pro']),
+]
 # file: (name, what it does, what is free, what the plan adds)
 PRO = {
-    'tor-builder': ('ToR Builder', 'Write terms of reference for an evaluation or a study, with a costing sheet that adds itself up.', 'Fill in every section and watch the document build. Your draft stays in your browser.', 'Copy it, download it or print it.'),
-    'rq-builder': ('Research Question Builder', 'Turn a topic into a question that can be answered, using PICO or SPIDER.', 'Work through all five steps and read your question at the end.', 'Copy it or download it.'),
-    'qual-insights-lab': ('Qualitative Insights Lab', 'Code interview transcripts, write memos and compare cases side by side.', 'Code as many transcripts as you like. The work stays in your browser.', 'Export your coded data.'),
-    'viz-cookbook': ('Visualization Cookbook', '{recipes} charts for survey and programme data, each with the Python that draws it.', 'See every chart, read every recipe and copy the code.', None),
-    'code-converter-pro': ('Statistical Code Converter', 'Move an analysis between R, Python, Stata and SPSS.', 'Convert your code and read the result.', 'Copy it or download it.'),
-    'ai-canvas-pro': ('AI Strategy Canvas', 'Ten questions to answer before a programme buys or builds anything with AI in it.', 'Fill in the canvas and score it. Your answers stay in your browser.', 'Export it or print it.'),
-    'field-notes': ('Field Notes', '{notes} short observations from fieldwork in South Asia, sorted by theme.', 'Read and search all of them.', 'Copy a note into your own work.'),
-    'advisory-board-pro': ('AI Advisory Board', 'Put a hard decision to an economist, a field practitioner, a behavioural scientist and a critic, and read them argue.', 'Use it with your own API key.', 'Use it without a key.'),
-    'vaniscribe': ('VaniScribe', 'Turn recorded interviews in Indian languages into text, or straight into English.', 'Use it with your own Sarvam key and download the transcripts.', 'A notebook for long recordings, with speakers labelled.'),
+    'tor-builder': ('ToR Builder', 'Write terms of reference for an evaluation or a study. You answer short questions and the document builds beside you, with a budget that adds itself up.', 'Fill in every section and read the whole document.', 'Copy it, download it or print it.'),
+    'rq-builder': ('Research Question Builder', 'Turn a broad topic into one question a study can answer.', 'Work through all five steps and read your question at the end.', 'Copy it or download it.'),
+    'vaniscribe': ('VaniScribe', 'Turn a recorded interview in an Indian language into text, or straight into English.', 'Use it with your own key from Sarvam AI, which charges you directly, and download the transcripts.', 'A notebook for long recordings, with each speaker labelled.'),
+    'qual-insights-lab': ('Qualitative Insights Lab', 'Mark passages in your interviews with codes, write memos and compare one interview with another.', 'Code as many interviews as you like.', 'Download your coded interviews.'),
+    'code-converter-pro': ('Statistical Code Converter', 'Move an analysis between R, Stata, Python and SPSS.', 'Convert your code and read the result.', 'Copy it or download it.'),
+    'advisory-board-pro': ('AI Advisory Board', 'Put a hard decision to an economist, a field practitioner, a behavioural scientist and a critic, all played by an AI model, and read what each one says.', 'Use it with your own key from an AI company, which charges you directly.', 'Use it without a key.'),
+    'ai-canvas-pro': ('AI Strategy Canvas', 'Answer ten questions before a programme buys or builds anything with AI in it, then score the idea out of 30.', 'Fill in the canvas and score it.', 'Download it or print it.'),
 }
-# These run on the reader's own AI key and are shown apart from the plans.
-OWN_KEY = ['advisory-board-pro', 'vaniscribe']
-# In Pro Studio and free in full, so its page may not ask for a plan.
-NO_PLAN = ['viz-cookbook']
 # Free in full, so they are listed under Free Studio.
-FREE_PAGES = ['chart-selector-pro', 'devdata-practice']
+FREE_PAGES = ['chart-selector-pro', 'devdata-practice', 'viz-cookbook']
+# In the same folder and listed in the Read menu.
+READ_PAGES = ['field-notes']
