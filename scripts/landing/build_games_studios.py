@@ -17,9 +17,10 @@ build stops when a game, Studio or Pro tool is on disk and not in the words, or
 the other way round. So when a Studio stops asking for a plan, rerunning this
 takes its name out of the sentence about export on both Studio pages.
 
-The pictures in assets/images/landing/games/ and pro/ are screenshots of the
-games' own artwork and of the tools with their examples loaded, 2:1 and 16:10.
-A new game needs one, named after its file.
+The pictures in assets/images/landing/games/ are drawn by
+scripts/landing/sims/render.mjs from scenes.mjs, 2:1; a new game needs a scene
+there, named after its file. Those in pro/ are screenshots of the tools with
+their examples loaded, 16:10.
 """
 import hashlib
 import html
@@ -122,7 +123,7 @@ def page(path, name, title, desc, og, body, scripts=(), inline=""):
         '<main class="page" id="main-content">', body, '</main>',
         *(['<script>%s</script>' % inline] if inline else []),
         *('<script src="%s"></script>' % stamped(s) for s in js),
-        *('<script src="%s" defer></script>' % stamped(s) for s in ("/js/translate-sarvam.js", "/js/site-chrome.js")),
+        *('<script src="%s" defer></script>' % stamped(s) for s in ("/js/translate-sarvam.js", "/js/site-chrome.js", "/js/planes.js")),
         '</body>', '</html>', ''])
     return share().apply(path, text)
 
@@ -146,7 +147,7 @@ def simulations():
            '<a href="/game-library.html">Game Library</a> has %d puzzles.</p></section>'
            % (COUNTS["games"] - len(disk))]
     for i, (name, keys) in enumerate(T.SIM_GROUPS):
-        tag, cls = ("ol", "gal four") if i == 0 else ("ul", "gal")
+        tag, cls = ("ol", "gal four") if i == 0 else ("ul", "gal four" if len(keys) % 4 == 3 else "gal")
         out.append('<h2>%s</h2>' % e(name))
         if i == 0:
             out.append('<p class="note">Everyone gains if all cooperate, and each player gains more by not cooperating. '
@@ -341,7 +342,7 @@ def pro_studio():
     prac, prof = on("Practitioner"), on("Professional")
     own = {plan[k] for k in T.OWN_KEY}
     need(len(prac) + len(prof) + len(T.OWN_KEY) + len(T.NO_PLAN) == len(T.PRO) and own == {"Professional"}, "a tool has an unexpected plan: %s" % plan)
-    grid = lambda ks, **kw: '<ul class="tools">\n%s\n</ul>' % "\n".join(tool(k, **kw) for k in ks)
+    grid = lambda ks, **kw: '<ul class="tools%s">\n%s\n</ul>' % (" pair" if len(ks) in (2, 4) else "", "\n".join(tool(k, **kw) for k in ks))
     rows, pct = example_budget()
     sub = sum(d * r for _, d, r in rows)
     tr = "".join("<tr><td>%s</td><td>%d</td><td>%s</td></tr>" % (e(n), d, rupees(d * r)) for n, d, r in rows)

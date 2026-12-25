@@ -1284,3 +1284,76 @@ details.ax[open] > summary { border-bottom: 1px solid var(--color-border); }
 .tl-item dd { margin: 0; font-size: 0.92rem; }
 .source-list { padding-left: 1.2rem; font-size: 0.9rem; }
 .source-list li { margin-bottom: 0.4rem; }
+
+/* ---------- The homepage's look (25 December 2026) ----------
+   Fundamentals, Theories and the facilitator kits opened on dark maroon with
+   gradient type. They now open like the homepage: a pale blue wash, the title in
+   Amaranth, the paper planes at the right, and text that uses the page's width.
+   Colours are the values in css/landing.css. */
+:root {
+  --font-heading: 'Amaranth', 'Inter', system-ui, sans-serif;
+  --color-text: #0f172a; --color-text-muted: #475569; --color-link: #075985;
+  --color-bg: #ffffff; --color-bg-card: #ffffff; --color-bg-sunk: #eef4ff; --color-border: #e2e8f0;
+  --color-primary-2: #075985; --color-accent-pink: #7c3aed;
+  --fx-glow-a: #e0f2fe; --fx-glow-b: #eef2ff; --fx-fill: #0369a1; --fx-onfill: #ffffff;
+  --fx-planes: url('/assets/images/brand/planes.svg');
+}
+[data-theme="dark"] {
+  --color-text: #f1f5f9; --color-text-muted: #a3b1c6; --color-link: #7dd3fc;
+  --color-bg: #0b1120; --color-bg-card: #111a2e; --color-bg-sunk: #14213d; --color-border: #25304a;
+  --color-primary-2: #7dd3fc; --color-accent-pink: #a78bfa;
+  --fx-glow-a: rgba(56,189,248,.14); --fx-glow-b: rgba(129,140,248,.12); --fx-fill: #38bdf8; --fx-onfill: #0b1120;
+  --fx-planes: url('/assets/images/brand/planes-dark.svg');
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+  --color-text: #f1f5f9; --color-text-muted: #a3b1c6; --color-link: #7dd3fc;
+  --color-bg: #0b1120; --color-bg-card: #111a2e; --color-bg-sunk: #14213d; --color-border: #25304a;
+  --color-primary-2: #7dd3fc; --color-accent-pink: #a78bfa;
+  --fx-glow-a: rgba(56,189,248,.14); --fx-glow-b: rgba(129,140,248,.12); --fx-fill: #38bdf8; --fx-onfill: #0b1120;
+  --fx-planes: url('/assets/images/brand/planes-dark.svg');
+  }
+}
+h1, h2, h3 { font-weight: 700; }
+.hero {
+  color: var(--color-text); padding: clamp(36px, 5vw, 68px) 1.5rem clamp(28px, 3vw, 44px); text-align: left;
+  background: radial-gradient(1100px 520px at 78% 0%, var(--fx-glow-a) 0%, transparent 70%), radial-gradient(800px 420px at 8% 100%, var(--fx-glow-b) 0%, transparent 70%);
+}
+.hero::before, .hero::after { content: none; }
+.hero-inner { max-width: 1132px; }
+.hero .eyebrow { font: 600 0.95rem/1.4 var(--font-body); letter-spacing: 0; text-transform: none; color: var(--color-link); border: 0; padding: 0; margin-bottom: 0.7rem; }
+.hero h1 { font-size: clamp(2.3rem, 5vw, 3.7rem); line-height: 1.05; letter-spacing: -.02em; color: var(--color-text); max-width: 760px; }
+.hero h1 .accent { background: none; color: inherit; -webkit-text-fill-color: currentColor; }
+.hero p { color: var(--color-text-muted); max-width: 720px; }
+.hero .hero-credit { color: var(--color-text-muted); border-left: 0; border-top: 1px solid var(--color-border); padding: 1rem 0 0; max-width: none; }
+.hero .hero-credit a { color: var(--color-link); font-weight: 600; }
+.series-nav a, .series-nav a[aria-current="page"] { font-family: var(--font-body); font-weight: 600; background: var(--color-bg-card); color: var(--color-text); border-color: var(--color-border); border-radius: 10px; }
+.series-nav a:hover { background: var(--color-bg-card); border-color: var(--color-link); }
+.series-nav a[aria-current="page"] { background: var(--fx-fill); color: var(--fx-onfill); border-color: var(--fx-fill); }
+@media screen and (min-width: 1100px) {
+  .hero-inner::after { content: ""; position: absolute; z-index: -1; right: 0; top: 0; width: 310px; height: 293px; background: var(--fx-planes) no-repeat center / contain; pointer-events: none; }
+  .hero-inner { isolation: isolate; }
+}
+.wrap.tight { max-width: 1180px; }
+.section-head .kicker { font: 600 0.92rem/1.4 var(--font-body); letter-spacing: 0; text-transform: none; }
+.section-head p, .assess-lede, .assess-result > p, .rc-panel { max-width: none; }
+.credit-card, .wheel-frame, .panel, .ring-key .rk { border-radius: 16px; box-shadow: none; }
+.credit-card h3 a { color: inherit; text-decoration: none; }
+.credit-card h3 a:hover { text-decoration: underline; text-underline-offset: .14em; }
+.credit-card .who-line { font-family: var(--font-body); font-size: 0.86rem; }
+.notice { border: 0; border-radius: 16px; background: var(--color-bg-sunk); }
+.btn-ghost { font-family: var(--font-body); font-weight: 600; border-radius: 10px; }
+@media (min-width: 1000px) {
+  .credits:has(> :nth-child(5)) { grid-template-columns: repeat(3, 1fr); }
+  .credits:has(> :nth-child(5):last-child) { grid-template-columns: repeat(6, 1fr); }
+  .credits:has(> :nth-child(5):last-child) > * { grid-column: span 2; }
+  .credits:has(> :nth-child(5):last-child) > :nth-child(n+4) { grid-column: span 3; }
+}
+
+/* As wide as the bar and the footer (see "One page width" in site-chrome.css). */
+@media screen and (min-width: 1100px) {
+  .wrap, .wrap.tight { max-width: none; margin-left: 0; margin-right: 0; padding-left: var(--im-edge, 48px); padding-right: var(--im-edge, 48px); }
+  .hero-inner, .ph-in { max-width: none; margin-left: 0; margin-right: 0; }
+  .hero, .fx-hero, section.ph { padding-left: var(--im-edge, 48px); padding-right: var(--im-edge, 48px); }
+  .wrap .wrap { padding-left: 0; padding-right: 0; }
+}

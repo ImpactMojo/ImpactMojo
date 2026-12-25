@@ -54,25 +54,25 @@ def files():
 
 
 def body(kind):
-    r = lambda x, y, w, h, f="#d8d3c5": f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{f}"/>'
-    b = lambda x, y, w, h: f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="none" stroke="#8c8a82"/>'
+    r = lambda x, y, w, h, f="#dbe4f0": f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{f}"/>'
+    b = lambda x, y, w, h: f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="none" stroke="#94a3b8"/>'
     if kind == "Worksheet":
         return "".join(b(14, 58 + i * 34, 92, 26) + r(14, 52 + i * 34, 30 + i * 9, 3) for i in range(3))
     if kind == "Checklist":
         return "".join(b(14, 50 + i * 14, 8, 8) + r(28, 53 + i * 14, 50 + (i * 37) % 28, 3)
-                       + (f'<path d="M15.5 {54 + i * 14}l2.5 3l4 -7" stroke="#075985" stroke-width="2" fill="none"/>' if i < 3 else "")
+                       + (f'<path d="M15.5 {54 + i * 14}l2.5 3l4 -7" stroke="#1d4ed8" stroke-width="2" fill="none"/>' if i < 3 else "")
                        for i in range(7))
     if kind == "Cheat sheet":
-        return "".join(b(14 + (i % 2) * 48, 50 + (i // 2) * 32, 44, 28) + r(18 + (i % 2) * 48, 55 + (i // 2) * 32, 22, 3, "#075985")
+        return "".join(b(14 + (i % 2) * 48, 50 + (i // 2) * 32, 44, 28) + r(18 + (i % 2) * 48, 55 + (i // 2) * 32, 22, 3, "#1d4ed8")
                        + r(18 + (i % 2) * 48, 62 + (i // 2) * 32, 34, 2.5) + r(18 + (i % 2) * 48, 68 + (i // 2) * 32, 28, 2.5) for i in range(6))
     if kind == "Problem set":
-        return "".join(f'<text x="14" y="{60 + i * 32}" font-size="11" font-weight="700" fill="#075985">{i + 1}</text>'
+        return "".join(f'<text x="14" y="{60 + i * 32}" font-size="11" font-weight="700" fill="#1d4ed8">{i + 1}</text>'
                        + r(28, 53 + i * 32, 74, 3) + r(28, 60 + i * 32, 56, 3)
-                       + f'<path d="M28 {72 + i * 32}H104" stroke="#8c8a82" stroke-dasharray="2 2"/>' for i in range(3))
+                       + f'<path d="M28 {72 + i * 32}H104" stroke="#94a3b8" stroke-dasharray="2 2"/>' for i in range(3))
     if kind == "Session notes":
         return "".join(r(14, 50 + i * 7, 92 if i % 5 != 4 else 52, 2.6) for i in range(14))
     if kind == "Facts at a glance":
-        return "".join(r(14 + i * 13, 140 - q, 9, q, "#075985" if i == 4 else "#d8d3c5") for i, q in enumerate((30, 46, 38, 62, 80, 54, 70)))
+        return "".join(r(14 + i * 13, 140 - q, 9, q, "#1d4ed8" if i == 4 else "#dbe4f0") for i, q in enumerate((30, 46, 38, 62, 80, 54, 70)))
     fail(f"data/handouts-cards.json: no sheet is drawn for the kind {kind!r}")
 
 
@@ -82,9 +82,9 @@ def sheet(title, kind):
         if len(lines[-1]) + len(w) > 17 and lines[-1]:
             lines.append("")
         lines[-1] = (lines[-1] + " " + w).strip()
-    text = "".join(f'<text x="14" y="{20 + i * 11}" font-size="9.5" font-weight="700" fill="#16181b">{E(x)}</text>' for i, x in enumerate(lines[:3]))
-    return (f'<svg viewBox="0 0 120 160"><rect width="120" height="160" fill="#fffdf8"/>{text}'
-            f'<path d="M14 44H106" stroke="#16181b" stroke-width="1.5"/>{body(kind)}</svg>')
+    text = "".join(f'<text x="14" y="{20 + i * 11}" font-size="9.5" font-weight="700" fill="#1e293b">{E(x)}</text>' for i, x in enumerate(lines[:3]))
+    return (f'<svg viewBox="0 0 120 160"><rect width="120" height="160" fill="#ffffff"/>{text}'
+            f'<path d="M14 44H106" stroke="#1e293b" stroke-width="1.5"/>{body(kind)}</svg>')
 
 
 def build():

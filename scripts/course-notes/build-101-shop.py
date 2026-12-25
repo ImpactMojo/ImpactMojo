@@ -201,16 +201,15 @@ def link_deck(text, slug):
 
 
 
-def _share():
-    """The share-tag pass (scripts/build-social-tags.py), applied to every page
-    this script writes, so a rebuild keeps the canonical, Open Graph and card
-    tags instead of stripping them."""
+def _load(name):
+    """Another script, used by this one: the share tags (so a rebuild keeps the
+    canonical, Open Graph and card tags) and the covers on the buy pages."""
     import importlib.util as _u
-    from pathlib import Path as _P
-    _sp = _u.spec_from_file_location("build_social_tags", _P(__file__).resolve().parents[2] / "scripts" / "build-social-tags.py")
+    _sp = _u.spec_from_file_location(name.split("/")[-1].replace("-", "_")[:-3], ROOT / "scripts" / name)
     _m = _u.module_from_spec(_sp)
     _sp.loader.exec_module(_m)
     return _m
+
 
 def main():
     check = "--check" in sys.argv
@@ -276,10 +275,12 @@ def main():
     k = last[-1] if last else sm.rindex("</urlset>")
     want[sm_path] = sm[:k] + "".join(f"  <url><loc>https://www.impactmojo.in{u.lower()}</loc><lastmod>2026-10-10</lastmod></url>\n" for u in urls) + sm[k:]
 
-    share = _share()
+    share = _load("build-social-tags.py")
+    covers = _load("product-covers/buy-pages.py")
     for p in list(want):
         if p.suffix == ".html" and "/products/notes-101/" in p.as_posix():
-            want[p] = share.apply(p.relative_to(ROOT).as_posix(), want[p])
+            slug = p.parent.name
+            want[p] = share.apply(p.relative_to(ROOT).as_posix(), covers.dress(want[p], ["101/" + d["slug"] for d in rows[4:8]] if slug == "notes-101" else f"101/{slug}.webp"))
     stale = []
     for p, text in want.items():
         cur = p.read_text(encoding="utf-8") if p.exists() else None

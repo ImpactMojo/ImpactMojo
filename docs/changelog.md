@@ -2,6 +2,31 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.455.0 - December 25, 2026 (Covers, full-width pages and fuller menus)
+
+### For Learners
+
+- **Fundamentals**: the Wheel of Power, the Power Cube and the other concept explorers are in the Learn menu again.
+- **Covers on every product**: the PDFs you buy or download now open with the cover shown on the Products page.
+- **Reading Room**: 28 cover patterns where a handful used to repeat, so neighbouring books are easier to tell apart.
+- **A longer brochure**: twelve pages on the courses, tools, data and products, with prices and how to buy. It is in the Membership menu.
+- **Live projects**: ImpactLex joins the list, and the ten sites now share one top bar, one footer and one look.
+
+### Changed
+
+- **The section pages follow the homepage.** They use its colours, type and paper planes, with one set of line icons and no heavy bold.
+- **Simulations have new drawings.** Each shows the choice the game puts to you.
+- **Blog posts have new covers**, drawn in the same line style as the rest of the site.
+- **Buy pages show the cover beside the price.**
+- **The buttons for device, light and dark sit side by side in the top bar.** On a narrow screen one button steps through the three.
+
+### Fixed
+
+- **Pages and footers that stopped halfway across the screen** (#1533). Sections, tables and footers now run the width of the window. Long articles keep a comfortable reading width. The top bar no longer spills over at middle widths.
+- **Pages that no menu led to** (#1534). Case challenges, the Skills Profiler, survey instruments, Timelines, Marginalia and others are in the menus, and the Known issues page has its top bar back.
+- **Repeated covers and wrong page counts** (#1535). Page counts on product pages now match the files, and two blog pictures are described correctly.
+- **Course notes that printed HTML codes in their headings** (#1531). The headings are clean in the files on sale, and two question banks are described correctly.
+
 ## v10.454.0 - December 25, 2026 (Section pages rebuilt)
 
 ### For Learners

@@ -22,7 +22,7 @@ for (const kind of existsSync(join(root, dir)) ? readdirSync(join(root, dir)) : 
 const todo = pics.filter((p) => !existsSync(join(root, p.file)));
 if (todo.length) {
   const font = (family, file) => `@font-face{font-family:"${family}";font-weight:200 900;src:url(data:font/woff2;base64,${readFileSync(join(root, 'assets/fonts', file)).toString('base64')})}`;
-  const css = font('Book', 'source-serif-4-var.woff2') + font('BookX', 'source-serif-4-var-ext.woff2') +
+  const css = font('Book', 'amaranth-700.woff2') + font('BookX', 'inter-var-ext.woff2') +
     font('Label', 'inter-var.woff2') + font('LabelX', 'inter-var-ext.woff2') +
     'body{margin:0}svg{display:block;width:100%;height:100%;font-family:Book,BookX}.an{font-family:Label,LabelX}#p{overflow:hidden}';
   const browser = await chromium.launch({ executablePath: process.env.CHROME || '/opt/pw-browsers/chromium' });

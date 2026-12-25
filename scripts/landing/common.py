@@ -83,4 +83,4 @@ def page(head, main, script=""):
     return stamp(clean_head(head) + '<body class="lp">\n<a class="lp-skip" href="#main-content">Skip to content</a>\n'
                  '<main class="page" id="main-content" tabindex="-1">\n%s\n</main>\n%s'
                  '<script src="/js/translate-sarvam.js" defer></script>\n'
-                 '<script src="/js/site-chrome.js" defer></script>\n</body>\n</html>\n' % (main.strip(), js))
+                 '<script src="/js/site-chrome.js" defer></script>\n<script src="/js/planes.js" defer></script>\n</body>\n</html>\n' % (main.strip(), js))

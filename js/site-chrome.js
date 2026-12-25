@@ -221,12 +221,18 @@
       ['/101-courses/', '101 Series', '84 short courses, each a slide deck'],
       ['/code/', 'Code School', 'R, Python and SQL in your browser'],
       ['/practice-packs/', 'Practice Packs', 'Worked exercises by topic'],
+      ['/fundamentals/', 'Concept explorers', 'The Wheel of Power, the Power Cube and nine more'],
+      ['/theories/', 'Theories of Development', 'Twelve arguments about how development happens'],
       ['/Games/', 'Simulations', 'Play out a policy or a programme'],
-      ['/game-library.html', 'Game Library', 'Classroom games and activities']]],
+      ['/game-library.html', 'Game Library', 'Classroom games and activities'],
+      ['/challenges.html', 'Case challenges', 'Practice cases with a scoring guide'],
+      ['/skills-profiler.html', 'Skills Profiler', 'A free check of what you know, in 40 questions']]],
     ['Tools', [
       ['/Labs/', 'Free Studio', 'Browser tools for the work itself'],
       ['/premium-tools/', 'Pro Studio', 'Research tools, exports with Membership'],
       ['/law-guides/', 'Law guides', 'Indian laws for the social sector'],
+      ['/survey-instruments.html', 'Survey instruments', 'Tested scales, with what to check before use'],
+      ['/bct-repository.html', 'NudgeKit', '203 behaviour change techniques'],
       ['/libraries.html', 'Libraries', 'Every collection in one place']]],
     ['Data', [
       ['/explorers.html', 'Data Room', 'Charts you can explore and quote'],
@@ -234,15 +240,25 @@
       ['/dataverse.html', 'Dataverse', 'Datasets, papers and tools from around the world'],
       ['/field-radio.html', 'Field Radio', 'Short audio notes on development practice'],
       ['/field-talkies.html', 'Field Talkies', 'Video explainers on the hard parts of practice'],
+      ['/the-long-view.html', 'The Long View', 'Charts drawn by hand from cited evidence'],
+      ['/scheme-tracker.html', 'Scheme Tracker', 'What was announced, beside what the audit found'],
+      ['/DataNotes/', 'Data Notes', 'Short investigations built from public data'],
       ['/live-projects.html', 'Related projects', 'Our data sites and reading libraries']]],
     ['Read', [
       ['/BookSummaries/', 'Reading Companions', 'Companions to key books'],
       ['/DeepDives/', 'Deep Dives', 'Curated readings on one question'],
       ['/handouts.html', 'Handouts', 'Printable notes by track'],
+      ['/impactlex/', 'ImpactLex', 'A dictionary of development terms'],
+      ['/timelines/', 'Timelines', 'Histories of theory, policy and methods'],
+      ['/specials/marginalia/', 'Marginalia', 'Cartoon essays on development work'],
+      ['/research-to-action/', 'Research to Action', 'Posters on asking and answering better questions'],
       ['/blog.html', 'Blog', 'Essays and updates'],
       ['/blog/impactmojo-2026-year-in-review.html', '2026 Year in Review', 'What ImpactMojo built this year']]],
     ['Membership', [
       ['/premium.html', 'Plans', 'What Membership adds'],
+      ['/workshops.html', 'Team workshops', 'Three-day workshops for organisations'],
+      ['/events.html', 'Webinars', 'Small live sessions and clinics'],
+      ['/coaching.html', 'Coaching', 'One-to-one help with research and careers'],
       ['/walkthrough.html', 'Site walkthrough', 'A slide tour of the whole site'],
       ['/brochure', 'Brochure (PDF)', 'One sheet to print, fold and share'],
       ['/updates#whats-new', 'What&rsquo;s new', 'Recent additions and changes']]]
@@ -251,16 +267,20 @@
     ['Learn', [
       ['/courses/', 'Flagship courses'], ['/101-courses/', '101 Series'], ['/code/', 'Code School'],
       ['/practice-packs/', 'Practice Packs'], ['/Games/', 'Simulations'], ['/game-library.html', 'Game Library'],
+      ['/fundamentals/', 'Concept explorers'], ['/theories/', 'Theories of Development'], ['/challenges.html', 'Case challenges'], ['/skills-profiler.html', 'Skills Profiler'],
       ['/teach.html', 'Teach with ImpactMojo'], ['/facilitator-kits/', 'Facilitator Kits'],
       ['/teaching-principles.html', 'Teaching Principles']]],
     ['Tools', [
       ['/Labs/', 'Free Studio'], ['/premium-tools/', 'Pro Studio'], ['/law-guides/', 'Law guides'],
-      ['/law-guides/development-law-docket.html', 'Law Docket'], ['/libraries.html', 'Libraries'], ['/products.html', 'Products']]],
+      ['/law-guides/development-law-docket.html', 'Law Docket'], ['/survey-instruments.html', 'Survey instruments'], ['/bct-repository.html', 'NudgeKit'],
+      ['/libraries.html', 'Libraries'], ['/products.html', 'Products']]],
     ['Data', [
-      ['/explorers.html', 'Data Room'], ['/by-the-numbers/', 'By the numbers'], ['/dataverse.html', 'Dataverse'], ['/fundamentals/', 'Fundamentals'],
+      ['/explorers.html', 'Data Room'], ['/by-the-numbers/', 'By the numbers'], ['/dataverse.html', 'Dataverse'],
+      ['/the-long-view.html', 'The Long View'], ['/scheme-tracker.html', 'Scheme Tracker'], ['/DataNotes/', 'Data Notes'],
       ['/field-radio.html', 'Field Radio'], ['/field-talkies.html', 'Field Talkies'], ['/live-projects.html', 'Related projects']]],
     ['Read', [
       ['/BookSummaries/', 'Reading Companions'], ['/DeepDives/', 'Deep Dives'], ['/handouts.html', 'Handouts'],
+      ['/impactlex/', 'ImpactLex'], ['/timelines/', 'Timelines'], ['/specials/marginalia/', 'Marginalia'], ['/research-to-action/', 'Research to Action'],
       ['/blog.html', 'Blog'], ['/blog/impactmojo-2026-year-in-review.html', '2026 Year in Review'], ['/dojos.html', 'Dojos &amp; Practice']]],
     ['ImpactMojo', [
       ['/about.html', 'About'], ['/walkthrough.html', 'Site walkthrough'], ['/premium.html', 'Membership'], ['/brochure', 'Brochure (PDF)'],
@@ -269,6 +289,7 @@
     ['Get involved', [
       ['/community/', 'Community'], ['/partnerships.html', 'Partnerships'],
       ['/contribute.html', 'Contribute'], ['/support.html', 'Support us'],
+      ['/workshops.html', 'Team workshops'], ['/events.html', 'Webinars'], ['/coaching.html', 'Coaching'],
       ['https://github.com/ImpactMojo/ImpactMojo', 'GitHub']]],
     ['Help', [
       ['/contact.html', 'Contact'], ['/faq.html', 'FAQ'], ['/sitemap.html', 'Sitemap'],
@@ -307,20 +328,26 @@
   var SHEET = [
     ['Learn', [
       ['Courses', [['/courses/', 'Flagship courses'], ['/101-courses/', '101 Series'], ['/code/', 'Code School'], ['/practice-packs/', 'Practice Packs']]],
-      ['Games', [['/Games/', 'Simulations'], ['/game-library.html', 'Game Library']]],
+      ['Concepts', [['/fundamentals/', 'Concept explorers'], ['/theories/', 'Theories of Development']]],
+      ['Games and practice', [['/Games/', 'Simulations'], ['/game-library.html', 'Game Library'], ['/challenges.html', 'Case challenges'], ['/skills-profiler.html', 'Skills Profiler']]],
       ['Teaching', [['/teach.html', 'Teach with ImpactMojo', 'Run a course or workshop with our material'], ['/facilitator-kits/', 'Facilitator Kits', 'Workshop kits you can edit and run yourself'], ['/teaching-principles.html', 'Teaching Principles', 'How every course, Studio and game is designed']]]]],
     ['Tools', [
       ['Studios and products', [['/Labs/', 'Free Studio'], ['/premium-tools/', 'Pro Studio'], ['/products.html', 'Products', 'Everything you can buy, in one place']]],
       ['Law', [['/law-guides/', 'Law guides'], ['/law-guides/development-law-docket.html', 'Law Docket', 'Court judgments that changed development work']]],
-      ['/libraries.html', 'Libraries']]],
+      ['Research libraries', [['/survey-instruments.html', 'Survey instruments'], ['/bct-repository.html', 'NudgeKit'], ['/libraries.html', 'Libraries']]]]],
     ['Data', [
-      ['/explorers.html', 'Data Room'], ['/by-the-numbers/', 'By the numbers'], ['/dataverse.html', 'Dataverse'], ['/fundamentals/', 'Fundamentals', 'Development frameworks, made interactive'], ['/field-radio.html', 'Field Radio', 'Short audio notes on development practice'], ['/field-talkies.html', 'Field Talkies', 'Video explainers on the hard parts of practice']]],
+      ['/explorers.html', 'Data Room'], ['/by-the-numbers/', 'By the numbers'], ['/dataverse.html', 'Dataverse'],
+      ['Charts and investigations', [['/the-long-view.html', 'The Long View'], ['/scheme-tracker.html', 'Scheme Tracker'], ['/DataNotes/', 'Data Notes']]],
+      ['/field-radio.html', 'Field Radio', 'Short audio notes on development practice'], ['/field-talkies.html', 'Field Talkies', 'Video explainers on the hard parts of practice']]],
     ['Read', [
-      ['/BookSummaries/', 'Reading Companions'], ['/DeepDives/', 'Deep Dives'], ['/handouts.html', 'Handouts'],
-      ['/blog.html', 'Blog'], ['/blog/impactmojo-2026-year-in-review.html', '2026 Year in Review', 'What ImpactMojo built this year'], ['/dojos.html', 'Dojos &amp; Practice', '90-minute skill sessions, in person and online']]],
+      ['Books and readings', [['/BookSummaries/', 'Reading Companions'], ['/DeepDives/', 'Deep Dives'], ['/impactlex/', 'ImpactLex']]],
+      ['Print and history', [['/handouts.html', 'Handouts'], ['/timelines/', 'Timelines'], ['/research-to-action/', 'Research to Action']]],
+      ['Blog and essays', [['/blog.html', 'Blog'], ['/specials/marginalia/', 'Marginalia'], ['/blog/impactmojo-2026-year-in-review.html', '2026 Year in Review', 'What ImpactMojo built this year']]],
+      ['/dojos.html', 'Dojos &amp; Practice', '90-minute skill sessions, in person and online']]],
     ['ImpactMojo', [
       ['About us', [['/about.html', 'About', 'Who we are and why ImpactMojo exists'], ['/walkthrough.html', 'Site walkthrough', 'A slide tour of the whole site'], ['/impact-dashboard.html', 'Impact', 'What learners have done with what they learned'], ['/testimonials.html', 'Testimonials', 'What learners say about ImpactMojo'], ['/transparency.html', 'Transparency', 'Our numbers, methods and revenue'], ['/known-issues.html', 'Known issues', 'Every bug we know about, open and fixed']]],
       ['Membership and updates', [['/premium.html', 'Membership', 'What Membership adds'], ['/brochure', 'Brochure (PDF)', 'One sheet to print, fold and share'], ['/updates#whats-new', 'What&rsquo;s new'], ['/roadmap.html', 'Roadmap', 'What we are building next']]],
+      ['Work with us', [['/workshops.html', 'Team workshops'], ['/events.html', 'Webinars'], ['/coaching.html', 'Coaching']]],
       ['Get involved', [['/community/', 'Community', 'Practitioners on WhatsApp and Discord'], ['/partnerships.html', 'Partnerships', 'Who we work with, and how to partner'], ['/contribute.html', 'Contribute', 'Propose a free course of your own'], ['/support.html', 'Support us', 'Pay what you can to keep the site free'], ['https://github.com/ImpactMojo/ImpactMojo', 'GitHub', 'The open-source code behind the site']]]]],
     ['Help &amp; legal', [
       ['Help', [['/contact.html', 'Contact', 'Questions about courses, workshops or partnerships'], ['/faq.html', 'FAQ', 'Answers on courses, certificates and accounts'], ['/verify-certificate.html', 'Verify a certificate', 'Check that a certificate number is real'], ['/accessibility.html', 'Accessibility', 'Our standard, and how to report a barrier'], ['/sitemap.html', 'Sitemap', 'Every page, in one filterable map']]],
@@ -339,6 +366,7 @@
       ['https://industrygroups.impactmojo.in/', 'Industrial Conglomerates', 'Projects of the Adani and Reliance groups'],
       ['https://devdiscourses.impactmojo.in/', 'Development Discourses', 'Research papers and books, sorted by access'],
       ['https://casestudies.impactmojo.in/', 'Dev Case Studies', 'What was tried, and what happened'],
+      [SITE + '/impactlex/', 'ImpactLex', 'Plain-language glossary for development work'],
       ['https://devdata.impactmojo.in/', 'DevData Practice', 'Practice datasets with an answer key']
     ];
     var inSeason = function (l) { return !/year-in-review/.test(l[0]); };
@@ -424,7 +452,7 @@
       return '<div class="im-sc-dd">' +
         '<button class="im-sc-dd-btn" type="button" aria-expanded="false" aria-controls="' + id + '"' +
           (cur === g[0] ? ' data-current="true"' : '') + '>' + g[0] + I.chev + '</button>' +
-        '<ul class="im-sc-dd-panel" id="' + id + '" hidden>' + items + '</ul></div>';
+        '<ul class="im-sc-dd-panel' + (g[1].length > 6 ? ' im-sc-dd-two' : '') + '" id="' + id + '" hidden>' + items + '</ul></div>';
     }).join('') + '<a class="im-sc-top" href="' + SITE + '/products.html"' +
       (cur === 'Products' ? ' data-current="true" aria-current="page"' : '') + '>Products</a>';
   }
@@ -444,7 +472,7 @@
 // light page #94A3B8 fell to 4.41:1 on the Search label (#1281).
 'html[data-theme="dark"] .im-sc,html.dark .im-sc{--sc-bg:rgba(11,17,32,.85);--sc-solid:#0B1120;--sc-fg:#F1F5F9;--sc-mut:#CBD5E1;--sc-bd:#25304A;--sc-ink:#7DD3FC;--sc-sel:#38BDF8;--sc-sel-ink:#0B1120;--sc-grad:linear-gradient(135deg,#38BDF8,#A5B4FC)}',
 '@media(prefers-color-scheme:dark){html:not([data-theme]) .im-sc{--sc-bg:rgba(11,17,32,.85);--sc-solid:#0B1120;--sc-fg:#F1F5F9;--sc-mut:#CBD5E1;--sc-bd:#25304A;--sc-ink:#7DD3FC;--sc-sel:#38BDF8;--sc-sel-ink:#0B1120;--sc-grad:linear-gradient(135deg,#38BDF8,#A5B4FC)}}',
-'.im-sc-bar{position:sticky;top:0;z-index:9999;display:flex;align-items:center;gap:14px;height:46px;padding:0 clamp(10px,3vw,28px);',
+'.im-sc-bar{position:sticky;top:0;z-index:9999;display:flex;align-items:center;gap:14px;height:46px;padding:0 clamp(16px,3vw,48px);',
  'background:var(--sc-bg);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--sc-bd);',
  "font-family:'Inter',system-ui,-apple-system,sans-serif;font-size:14px;color:var(--sc-fg)}",
 // Home link: the logo and the wordmark are one target, padded out to 44px.
@@ -464,6 +492,7 @@
 '.im-sc-dd-btn .im-sc-i{width:13px;height:13px;transition:transform .15s}',
 '.im-sc-dd-btn[aria-expanded="true"] .im-sc-i{transform:rotate(180deg)}',
 '.im-sc-dd-panel{position:absolute;top:calc(100% + 6px);left:-6px;min-width:280px;margin:0;padding:6px;list-style:none;background:var(--sc-solid);border:1px solid var(--sc-bd);border-radius:12px;box-shadow:0 12px 32px rgba(15,23,42,.14);z-index:10000}',
+'.im-sc-dd-two{display:grid;grid-template-columns:1fr 1fr;width:min(600px,calc(100vw - 40px))}',
 '.im-sc-dd-panel[hidden]{display:none}',
 '.im-sc-dd-panel a{display:flex;flex-direction:column;gap:2px;padding:9px 12px;border-radius:8px;color:var(--sc-fg);text-decoration:none}',
 '.im-sc-dd-panel a b{font-weight:600;font-size:14px}',
@@ -504,6 +533,11 @@
 '.im-sc-tbtn{flex:1;height:34px;border:0;border-radius:6px;background:transparent;color:var(--sc-fg);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;font:500 13px/1 inherit}',
 'html body .im-sc-tbtn[aria-pressed="true"]{background:var(--sc-sel);color:var(--sc-sel-ink)!important}',
 '.im-sc-tbtn[aria-pressed="true"] .im-sc-i{opacity:1}',
+// The bar shows device, light and dark side by side. Where they do not fit,
+// one button steps through the three.
+'.im-sc-right>.im-sc-theme{flex:none;padding:2px}.im-sc-right>.im-sc-theme .im-sc-tbtn{flex:none;width:32px;height:28px;padding:0}',
+'@media(min-width:601px){.im-sc-cycle{display:none}}',
+GUEST ? '@media(max-width:600px){.im-sc-cycle{display:none}}@media(max-width:700px){.im-sc-bar .im-sc-right>a.im-sc-icon,.im-sc-bar .im-sc-acct{display:none}}@media(max-width:380px){.im-sc-right>.im-sc-theme{display:none}.im-sc-cycle{display:inline-flex}}' : '@media(max-width:600px){.im-sc-right>.im-sc-theme{display:none}}',
 '.im-sc-setpanel .im-sc-btn{width:100%;height:40px;border-color:var(--sc-bd)}',
 '.im-sc-setpanel .im-sc-btn[aria-pressed="true"]{border-color:var(--sc-sel);background:color-mix(in srgb,var(--sc-sel) 14%,transparent)}',
 '.im-sc-setpanel{width:300px;max-height:calc(100vh - 64px);overflow-y:auto;overscroll-behavior:contain}',
@@ -526,10 +560,10 @@
 
 // Narrower screens: the keyboard hint goes, then the search label, then the
 // groups move into the Menu sheet and the trail back to the section appears.
-'@media(max-width:1180px){.im-sc-kbd{display:none}.im-sc-search{min-width:0}}',
+'@media(max-width:1360px){.im-sc-kbd,.im-sc-search .im-sc-label{display:none}.im-sc-search{min-width:0;padding:0 9px}}',
 '@media(max-width:1060px){.im-sc-search .im-sc-label,.im-sc-acct .im-sc-label{display:none}.im-sc-search,.im-sc-acct{padding:0 9px}}',
-'@media(min-width:961px){.im-sc-menu{display:none!important}}',
-'@media(max-width:960px){.im-sc-nav{display:none}.im-sc-trail{display:flex}.im-sc-bar .im-sc-site{display:none}}',
+'@media(min-width:1221px){.im-sc-menu{display:none!important}}',
+'@media(max-width:1220px){.im-sc-nav{display:none}.im-sc-trail{display:flex}}@media(max-width:960px){.im-sc-bar .im-sc-site{display:none}}',
 '@media(max-width:600px){.im-sc-bar{gap:6px;padding:0 10px}.im-sc-right{gap:2px}.im-sc-btn{padding:0 8px}.im-sc-signup{display:none}.im-sc-menu .im-sc-label{display:none}.im-sc-sec{max-width:38vw}}',
 // Menu sheet
 '.im-sc-sheet-wrap{position:fixed;inset:0;z-index:10001}',
@@ -577,7 +611,7 @@
 '.im-sc-cookie-set:focus-visible{outline:2px solid var(--sc-sel);outline-offset:2px}',
 '.im-sc-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#D97706;margin-left:6px;vertical-align:middle}',
 // footer
-'.im-sc-foot{background:var(--sc-bg);border-top:1px solid var(--sc-bd);color:var(--sc-fg);font-family:\'Inter\',system-ui,sans-serif;padding:24px clamp(16px,4vw,32px) 20px;margin-top:48px}',
+'.im-sc-foot{background:var(--sc-bg);border-top:1px solid var(--sc-bd);color:var(--sc-fg);font-family:\'Inter\',system-ui,sans-serif;padding:24px clamp(16px,3vw,48px) 20px;margin-top:48px}',
 'html[data-theme="dark"] .im-sc-foot,html.dark .im-sc-foot{--sc-bg:#0B1120}',
 // Phone first: the brand, then one closed row per column. From 700px four
 // columns, from 1100px the brand on a row of its own above all eight.
@@ -585,7 +619,7 @@
 // covers the first footer columns. Wide screens only: on a phone the sidebar is a
 // drawer that has to open over the footer.
 '@media(min-width:1025px){body:has(.sidebar) .im-sc-foot{position:relative;z-index:1002;background:var(--sc-solid)}}',
-'.im-sc-foot-in{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}',
+'.im-sc-foot-in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}',
 '.im-sc-foot-brand,.im-sc-foot-col[open]{grid-column:1/-1}',
 '.im-sc-foot-brand{margin-bottom:14px}',
 '.im-sc-foot-brand .im-sc-site{font-size:18px}',
@@ -609,10 +643,10 @@
 '@media(min-width:1100px){.im-sc-foot-in{grid-template-columns:minmax(0,1.3fr) repeat(7,minmax(0,1fr));gap:16px 16px}.im-sc-foot-col a{font-size:13px}',
  '.im-sc-foot-brand{display:flex;align-items:baseline;gap:8px 16px;flex-wrap:wrap}.im-sc-foot-brand p{margin:0}}',
 '@media(prefers-reduced-motion:reduce){.im-sc-foot-col summary::after{transition:none}}',
-'.im-sc-foot-contact{max-width:1200px;margin:18px auto 0;color:var(--sc-mut);font-size:13px;line-height:1.6}',
+'.im-sc-foot-contact{margin:18px 0 0;color:var(--sc-mut);font-size:13px;line-height:1.6}',
 '.im-sc-foot-contact a{color:var(--sc-ink);text-decoration:underline}',
 '.im-sc-foot-contact a:hover{text-decoration-thickness:2px}',
-'.im-sc-foot-meta{max-width:1200px;margin:16px auto 0;padding-top:14px;border-top:1px solid var(--sc-bd);color:var(--sc-mut);',
+'.im-sc-foot-meta{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--sc-bd);color:var(--sc-mut);',
  'font-size:12px;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;align-items:center}',
 '@media(max-width:699px){.im-sc-foot-meta{gap:0 18px;margin-top:10px;padding-top:10px}.im-sc-foot-contact{margin-top:14px}}',
 // Consent notice: one slim strip along the bottom edge, text and buttons on a
@@ -953,6 +987,7 @@
         '<button class="im-sc-btn im-sc-lang im-sc-icon" type="button" aria-label="Language">' + I.globe + '</button>' +
         '<button class="im-sc-btn im-sc-search" type="button" aria-label="Search ' + (mac ? '&#8984;K' : 'Ctrl K') + '">' + I.search + '<span class="im-sc-label">Search</span> ' +
           '<kbd class="im-sc-kbd" aria-hidden="true">' + (mac ? '&#8984;K' : 'Ctrl K') + '</kbd></button>') +
+        themeGroup(false) +
         '<button class="im-sc-btn im-sc-icon im-sc-cycle" type="button" data-im-cycle></button>' +
         '<div class="im-sc-setwrap">' +
           '<button class="im-sc-btn im-sc-icon im-sc-setbtn" type="button" aria-expanded="false" aria-controls="im-sc-setpanel" aria-label="Accessibility and display" title="Accessibility"><span class="im-sc-aa" aria-hidden="true">Aa</span></button>' +
@@ -1077,6 +1112,11 @@
     if (cyc) cyc.addEventListener('click', function () { applyTheme(cyc.getAttribute('data-next') || 'light'); });
     if (window.matchMedia) matchMedia('(prefers-color-scheme:dark)').addEventListener('change', function () {
       if (currentMode() === 'system') applyTheme('system', true);
+    });
+
+    // The sites' own footers list their sisters from the one list above.
+    if (GUEST) document.querySelectorAll('[data-im-family]').forEach(function (box) {
+      box.innerHTML = FAMILY.map(function (l) { return '<a href="' + l[0] + '"' + (isHere(l[0]) ? ' aria-current="page"' : '') + '>' + l[1] + '</a>'; }).join('');
     });
 
     // A guest has no session to read and no search or language of its own.

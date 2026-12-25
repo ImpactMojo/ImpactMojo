@@ -1,0 +1,56 @@
+/* The second row and the footer shared by the sites on live-projects.html.
+
+   .sr-row is the row under the ImpactMojo bar: a mark, the site's name in
+   Source Serif 4 and the site's own pages. .sr-foot is the footer of the
+   subdomain sites. Both run the full width of the window, with --im-edge at
+   each side, which is also the bar's own padding, so the three line up.
+
+   scripts/sync-guest-chrome.py adds this file to the end of site-chrome.css in
+   each repository. ImpactLex links it directly. A page brings its own
+   'Source Serif 4' face. The colours are the paper and inks the sites share. */
+:root {
+  --im-edge: clamp(16px, 3vw, 48px);
+  --sr-paper: #fbfaf6; --sr-ink: #16181b; --sr-ink-2: #40454d; --sr-mut: #5b616b; --sr-line: #d8d3c5; --sr-sunk: #f2efe6; --sr-link: #075985;
+}
+html[data-theme="dark"] {
+  --sr-paper: #111418; --sr-ink: #eceae3; --sr-ink-2: #c3c5c9; --sr-mut: #a0a5ad; --sr-line: #2e343c; --sr-sunk: #1a1e24; --sr-link: #7cc4ee;
+}
+.sr-row { position: sticky; top: 0; z-index: 1100; background: var(--sr-paper); border-bottom: 1px solid var(--sr-line); color: var(--sr-ink); font-family: 'Inter', system-ui, sans-serif; }
+.sr-in { display: flex; align-items: stretch; justify-content: space-between; gap: 24px; min-height: 60px; padding-inline: var(--im-edge); }
+.sr-brand, .sr-brand:hover, .sr-brand:visited { display: flex; align-items: center; gap: 10px; flex: none; min-height: 44px; color: var(--sr-ink); text-decoration: none; }
+.sr-mark { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 2px; background: var(--sr-ink); color: var(--sr-paper); }
+.sr-mark svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.sr-name { display: block; font: 700 1.08rem/1.1 'Source Serif 4', Georgia, 'Times New Roman', serif; letter-spacing: -.02em; }
+.sr-sub { display: block; margin-top: 3px; font: 600 .6rem/1.2 'Inter', system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--sr-mut); }
+.sr-nav { display: flex; align-items: stretch; gap: 2px; margin-right: -12px; }
+.sr-nav a { position: relative; display: flex; align-items: center; padding: 0 12px; color: var(--sr-mut); font-size: .88rem; font-weight: 500; white-space: nowrap; text-decoration: none; }
+.sr-nav a:hover { color: var(--sr-ink); text-decoration: underline; text-underline-offset: .3em; }
+.sr-nav a[aria-current] { color: var(--sr-ink); font-weight: 700; }
+.sr-nav a[aria-current]::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: -1px; height: 2px; background: var(--sr-ink); }
+.sr-row :focus-visible, .sr-foot :focus-visible { outline: 2px solid var(--sr-link); outline-offset: 2px; }
+@media (max-width: 900px) {
+  .sr-row { position: static; }
+  .sr-in { flex-direction: column; gap: 0; }
+  .sr-brand { min-height: 56px; }
+  .sr-nav { margin-inline: calc(-1 * var(--im-edge)); padding-inline: calc(var(--im-edge) - 12px); overflow-x: auto; scrollbar-width: none; border-top: 1px solid var(--sr-line); }
+  .sr-nav::-webkit-scrollbar { display: none; }
+  .sr-nav a { min-height: 44px; }
+  .sr-nav a[aria-current]::after { bottom: 0; }
+}
+
+.sr-foot { margin: 56px 0 0; padding: 28px var(--im-edge) 24px; border-top: 2px solid var(--sr-ink); background: var(--sr-paper); color: var(--sr-ink-2); font: 400 .875rem/1.6 'Inter', system-ui, sans-serif; text-align: left; }
+.sr-foot a { color: var(--sr-ink-2); text-decoration: none; }
+.sr-foot a:hover { color: var(--sr-ink); text-decoration: underline; text-underline-offset: .25em; }
+.sr-cols { display: grid; grid-template-columns: minmax(220px, 1.4fr) minmax(150px, .8fr) minmax(0, 2.6fr) minmax(150px, .8fr); gap: 28px 40px; }
+.sr-cols p { margin: 10px 0 0; max-width: 34rem; }
+.sr-foot h2 { margin: 0 0 8px; font: 600 .75rem/1.4 'Inter', system-ui, sans-serif; letter-spacing: 0; color: var(--sr-mut); }
+.sr-links { display: grid; gap: 0; }
+.sr-links a { padding: 3px 0; }
+.sr-links.is-wide { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); column-gap: 24px; }
+.sr-note { margin: 24px 0 0; padding-top: 16px; border-top: 1px solid var(--sr-line); }
+.sr-note a, .sr-cols p a, .sr-base a { color: var(--sr-link); text-decoration: underline; text-underline-offset: .2em; }
+.sr-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 28px; margin: 16px 0 0; padding-top: 14px; border-top: 1px solid var(--sr-line); font-size: .8125rem; color: var(--sr-mut); }
+.sr-base > * { margin: 0; }
+@media (max-width: 1000px) { .sr-cols { grid-template-columns: 1fr 1fr; } .sr-cols > :nth-child(1), .sr-cols > :nth-child(3) { grid-column: 1 / -1; } }
+@media (max-width: 600px) { .sr-links a { min-height: 40px; display: flex; align-items: center; padding: 0; } .sr-links.is-wide { grid-template-columns: 1fr 1fr; } }
+@media print { .sr-row, .sr-foot { display: none; } }

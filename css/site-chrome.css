@@ -138,3 +138,38 @@ html body .napkin-figure img[src*="/figure-"] {
     display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto;
     padding: 0; background: #fff; border: 1px solid var(--border-color, #CBD5E1); border-radius: 12px; box-shadow: none;
 }
+
+/* ---- One page width ----------------------------------------------------------
+   The bar and the footer run the width of the window, and so does the page, by
+   the owner's rule of 25 December 2026. A page opts in with data-wide on <body>.
+   Its outer container loses its limit and takes the same edge as the bar; a
+   container inside another adds nothing. Running text stops at 72rem. A page of
+   text (data-wide="text") sets each heading in a column at the left with its text
+   beside it, so the window is used and a line stays readable. The section pages
+   carry the same edge in their own stylesheets. */
+:root { --im-edge: clamp(16px, 3vw, 48px); }
+@media screen and (min-width: 1100px) {
+  html body[data-wide] :is(.container,.wrap,.main-content,.page-main,.ph-in,.lg-wrap,.tp-wrap,.cfi-wrap,.dv-wrap,.gb-wrap,.lx-wrap,.nf-wrap,.testimonials-wrap,.timeline-wrap,.timelines-section,
+    .mp-stage,.mp-notes,.mp-cards,.ch-grid,.ki-section,.rta-hero,.rta-stage-wrap,.guides-section,.controls-section,.filter-section,.content-section,
+    .platforms-section,.guidelines-section,.faq-container,.faq-section,.tab-content,.tab-nav,.ki-strip,.ki-note,.attribution,.cta-section,main.content,main.lp) {
+    max-width: none; width: auto; margin-left: 0; margin-right: 0; box-sizing: border-box;
+    padding-left: var(--im-edge); padding-right: var(--im-edge);
+  }
+  html body[data-wide] :is(.container,.wrap,.main-content,.page-main,.ph-in,.lg-wrap,.tp-wrap,.cfi-wrap,.dv-wrap,.gb-wrap,.lx-wrap,.nf-wrap,.testimonials-wrap,.timeline-wrap,.timelines-section,
+    .mp-stage,.mp-notes,.mp-cards,.ch-grid,.ki-section,.rta-hero,.rta-stage-wrap,.guides-section,.controls-section,.filter-section,.content-section,
+    .platforms-section,.guidelines-section,.faq-container,.faq-section,.tab-content,.tab-nav,.ki-strip,.ki-note,.attribution,.cta-section,main.content,main.lp) :is(.container,.wrap,.main-content,.page-main,.ph-in,.lg-wrap,.tp-wrap,.cfi-wrap,.dv-wrap,.gb-wrap,.lx-wrap,.nf-wrap,.testimonials-wrap,.timeline-wrap,.timelines-section,
+    .mp-stage,.mp-notes,.mp-cards,.ch-grid,.ki-section,.rta-hero,.rta-stage-wrap,.guides-section,.controls-section,.filter-section,.content-section,
+    .platforms-section,.guidelines-section,.faq-container,.faq-section,.tab-content,.tab-nav,.ki-strip,.ki-note,.attribution,.cta-section,main.content,main.lp) { padding-left: 0; padding-right: 0; }
+  /* a block that limits its own width in a style attribute carries im-wide */
+  html body .im-wide { max-width: none !important; margin-left: 0 !important; margin-right: 0 !important; }
+  html body[data-wide] .ph > .ph-in { max-width: none; margin: 0; width: auto; padding: 32px var(--im-edge) 30px; }
+  html body[data-wide] :is(.container,.wrap,.main-content,.page-main,main.content) .ph > .ph-in { padding-left: clamp(20px, 3.4vw, 40px); padding-right: clamp(20px, 3.4vw, 40px); }
+  html body[data-wide] :is(p, li, blockquote) { max-width: 72rem; }
+  html body[data-wide] :is(.partner-card,.cta-section,.cta-card,.cta-box,.quote-box,.highlight-box,.guides-header,.newsletter-section,.hero,.sliding-scale-notice,.response-notice,.auth-gate,.chart-container,.pricing-highlight,.gb-drop,.im-footer-bottom) > p,
+  html body[data-wide] :is(.section-subtitle,.intro,.export-note) { margin-left: auto; margin-right: auto; }
+  html body[data-wide] > .ph:not(:has(> .ph-in)) { padding-left: var(--im-edge); padding-right: var(--im-edge); }
+  html body[data-wide] :is(.reach-band, #peerReviewExamples) { margin-left: var(--im-edge); margin-right: var(--im-edge); }
+  html body[data-wide="text"] .content-card { display: grid; grid-template-columns: 17rem minmax(0, 72rem); column-gap: 3rem; }
+  html body[data-wide="text"] .content-card > * { grid-column: 2; min-width: 0; }
+  html body[data-wide="text"] .content-card > h2:first-child { grid-column: 1; grid-row: 1 / span 60; }
+}

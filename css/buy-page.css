@@ -1,0 +1,52 @@
+/* The buy pages under products/. Loaded after css/product.css or the page's own
+   copy of it, so it sets the look and leaves the forms, prices and samples as
+   they are: the homepage's pale wash, headings in Amaranth in plain ink, the
+   product's cover beside the opening, and the paper planes in the space under it.
+   scripts/product-covers/buy-pages.py puts the cover and the note on each page. */
+:root,body.light-mode{--bg:#fff;--bg2:#fff;--hov:#eef4ff;--grad:#0369A1;--sh:none;--by-a:#e0f2fe;--by-b:#eef2ff;--by-ink:#0f172a;--by-link:#075985;--by-planes:url('/assets/images/brand/planes.svg')}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1120;--bg2:#14213d;--card:#121c33;--hov:#14213d;--bd:#2a3650;--by-a:rgba(56,189,248,.14);--by-b:rgba(129,140,248,.12);--by-ink:#f1f5f9;--by-link:#7dd3fc;--by-planes:url('/assets/images/brand/planes-dark.svg')}}
+:root[data-theme="dark"],body.dark-mode{--bg:#0b1120;--bg2:#14213d;--card:#121c33;--hov:#14213d;--bd:#2a3650;--by-a:rgba(56,189,248,.14);--by-b:rgba(129,140,248,.12);--by-ink:#f1f5f9;--by-link:#7dd3fc;--by-planes:url('/assets/images/brand/planes-dark.svg')}
+:root[data-theme="light"]{--bg:#fff;--bg2:#fff;--card:#fff;--hov:#eef4ff;--bd:#e2e8f0;--by-a:#e0f2fe;--by-b:#eef2ff;--by-ink:#0f172a;--by-link:#075985;--by-planes:url('/assets/images/brand/planes.svg')}
+body{overflow-x:clip}
+main.wrap{position:relative;isolation:isolate;max-width:none;margin:0;padding:clamp(28px,4vw,56px) max(20px,var(--im-edge,clamp(16px,3vw,48px))) 48px}
+main.wrap::before{content:"";position:absolute;z-index:-1;top:0;height:640px;inset-inline:calc(50% - 50vw);background:radial-gradient(1100px 520px at 78% 0%,var(--by-a) 0%,transparent 70%),radial-gradient(800px 420px at 8% 100%,var(--by-b) 0%,transparent 70%);-webkit-mask:linear-gradient(#000 60%,transparent);mask:linear-gradient(#000 60%,transparent)}
+main.wrap :is(h1,h2){font-family:'Amaranth',Inter,system-ui,sans-serif;font-weight:700;color:var(--by-ink);text-wrap:balance}
+main.wrap h1.title,body.dark-mode main.wrap h1.title,[data-theme="dark"] main.wrap h1.title{font-size:clamp(2rem,4.2vw,3rem);line-height:1.12;margin-bottom:14px;background:none;-webkit-text-fill-color:currentColor;color:var(--by-ink)}
+main.wrap .eyebrow{background:none;padding:0;margin-bottom:10px;text-transform:none;letter-spacing:0;font-weight:600;font-size:.95rem;color:var(--by-link)}
+main.wrap section.blk h2{font-size:clamp(1.5rem,2.6vw,1.9rem)}
+main.wrap .lede{line-height:1.6;text-wrap:pretty}
+main.wrap .price{font-family:'Amaranth',Inter,sans-serif;font-weight:700;font-size:2rem}
+main.wrap .btn{border-radius:10px;font-weight:600}
+main.wrap .btn.buy:hover{transform:none;box-shadow:none;filter:brightness(1.08)}
+main.wrap :is(.card,.diagram,.sample,.upsell){border-radius:18px}
+main.wrap .upsell{background:var(--hov);border-color:var(--bd)}
+main.wrap .statgrid .s{border:0}
+main.wrap .checklist li::before{background:none;border:2px solid var(--by-link);width:8px;height:8px;top:.55em}
+main.wrap .checklist li::after{content:none}
+/* the cover, and the note with the planes under it, make one column on the right */
+.bcover{width:190px;margin:0 0 22px}
+.bcover img{display:block;width:100%;height:auto;aspect-ratio:3/4;border-radius:4px 10px 10px 4px;box-shadow:0 1px 2px rgba(15,23,42,.18),0 14px 30px -12px rgba(15,23,42,.35)}
+.bnote{display:none}
+/* a bundle shows the files in it, fanned */
+.fan{display:grid}
+.fan img{grid-area:1/1;width:66%}
+.fan img:nth-child(1){transform:translate(46%,-2%) rotate(9deg)}.fan img:nth-child(2){transform:translate(31%,2%) rotate(4deg)}.fan img:nth-child(3){transform:translate(15%,6%) rotate(-1deg)}.fan img:nth-child(4){transform:translate(0,10%) rotate(-6deg)}
+.fan{padding-bottom:26px}
+main.wrap section.blk{clear:both}
+@media(min-width:900px){
+.bcover{float:right;width:300px;margin:6px 0 34px 56px}
+.bnote{display:block;float:right;clear:right;width:300px;margin:0 0 24px 56px}
+.bnote::before{content:"";display:block;height:230px;background:var(--by-planes) no-repeat center/contain}
+.bnote p{margin-top:10px;font:400 1.15rem/1.45 'Amaranth',Inter,sans-serif;color:var(--by-ink);text-wrap:balance}
+.bnote a{color:var(--by-link);text-decoration:underline;text-underline-offset:3px}
+main.wrap .bnote~section.blk:not(.bnote~section.blk~section.blk){clear:none;display:flow-root}
+main.wrap .checklist{column-count:2;column-gap:32px}
+main.wrap .checklist li{break-inside:avoid}
+main.wrap .faq{display:flow-root}
+}
+@media print{main.wrap::before,.bnote{display:none!important}.bcover{width:160px}}
+/* the before and after drawing keeps its red and green, in inks that read on a dark page */
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .diagram [fill="#991B1B"]{fill:#fca5a5}:root:not([data-theme="light"]) .diagram [fill="#166534"]{fill:#86efac}}
+[data-theme="dark"] .diagram [fill="#991B1B"]{fill:#fca5a5}[data-theme="dark"] .diagram [fill="#166534"]{fill:#86efac}
+/* the small label above the title is plain text here; some pages give it a dark chip of their own */
+body.dark-mode main.wrap .eyebrow,[data-theme="dark"] body main.wrap .eyebrow{background:none;color:var(--by-link)}
