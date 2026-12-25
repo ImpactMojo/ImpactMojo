@@ -29,6 +29,7 @@ What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](h
 - **Crosswords in the Game Library** (#1521): typing stopped at any square another word had already filled. All nine crosswords can now be finished from the keyboard.
 - **Site search and tool counts** (#1522): search described several section pages as they were months ago, and the number of Studio tools differed from page to page.
 - **Two paid law digests explained repealed Acts** (#1524). Labour Laws for NGOs now covers the four Labour Codes, and 12A, 12AB and 80G covers the Income-tax Act, 2025. Both are second editions that state the law on 25 December 2026.
+- **Page footers named the wrong licence** (#1525). Older pages, the handouts among them, said their content was under the MIT licence. It is CC BY-NC-ND 4.0, as the licence file says: share it with credit, without selling it or changing it.
 
 ## v10.453.0 - December 26, 2026 (Counts, repeated entries and the CSR card corrected)
 
