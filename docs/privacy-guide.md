@@ -84,7 +84,7 @@ To exercise any of these rights, email [hello@impactmojo.in](mailto:hello@impact
 
 ## Children
 
-ImpactMojo is designed for adult professionals and university students. We don't knowingly collect data from children under 13. If we discover we have, we'll delete it immediately.
+ImpactMojo is designed for adult professionals and university students. We don't knowingly collect data from children under 18. If we discover we have, we'll delete it immediately.
 
 ---
 

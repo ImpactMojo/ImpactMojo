@@ -9,6 +9,7 @@ What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](h
 - **The privacy policy separates what every visit sends from what analytics collects.** Pages visited and time spent are collected only after Accept. The policy no longer calls IP addresses anonymized: hosting, sign-in and forms use the address as it is.
 - **The policy says when a phone number is collected.** It is optional at sign-up and on forms, and can be removed in account settings. Only Build Circles needs a WhatsApp number, because the circles run on WhatsApp.
 - **The data protection page and the two English guides say the same**, and the guides now name Netlify and Supabase in place of a form service the site no longer uses.
+- **The privacy guide now gives 18 as the age below which we do not knowingly collect data**, as the privacy policy does. It said 13.
 
 ## v10.447.0 - December 25, 2026 (What the cookie choice does, in writing)
 

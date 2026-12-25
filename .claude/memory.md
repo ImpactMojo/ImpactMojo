@@ -1424,4 +1424,4 @@ attribution matches what every other explorer here already does.
 
 ## Session 2026-12-25 (what the policies say is collected)
 - Checked against the code and the database: every row in `auth.sessions` holds an IP address and browser, `guard.mjs` keys rate limits on a hashed IP, and phone is optional everywhere except `build-circles.html`. The policies and both English guides now say so. Never describe IP addresses as anonymized.
-- Left for the owner: the 26-month analytics retention figure, the translated guides, and the children's age (`docs/privacy-guide.md` says 13, the policy says 18).
+- Left for the owner: the 26-month analytics retention figure and the translated guides. The owner chose 18 for the children's age in `docs/privacy-guide.md`, matching the policy.
