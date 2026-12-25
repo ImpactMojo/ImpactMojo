@@ -15,7 +15,7 @@ const put=(p,s)=>{let old='';try{old=fs.readFileSync(R+p,'utf8')}catch{}
 const cases=[...c1,...c2], CONTACT='/contact.html?topic=DataDive';
 const orig=s=>{try{return fs.readFileSync(R+`DataNotes/${s}.html`,'utf8')}catch{return ''}};
 const day=d=>{const [y,m,x]=d.split('-');return `${+x} ${['January','February','March','April','May','June','July','August','September','October','November','December'][m-1]} ${y}`};
-const text=s=>String(s).replace(/<[^>]+>/g,'');
+const text=s=>String(s).replace(/<[^>]*>/g,'').replace(/[<>]/g,'');
 function clip(s){ if(s.length<=160) return s; const m=s.match(/[^.]+\.(?=\s|$)/g)||[]; let o=''; for(const x of m){ if((o+x).length>165) break; o+=x;} return (o||s.slice(0,157).replace(/\s\S*$/,'')+'…').trim(); }
 function head(o){
   const u=`https://www.impactmojo.in/datanotes/${o.path}`, img=o.img||(orig('index').match(/og:image" content="([^"]+)/)||[])[1]||'https://www.impactmojo.in/assets/images/ImpactMojo%20Logo.png', t=esc(o.title+' | ImpactMojo'), d=esc(o.desc);
@@ -102,7 +102,7 @@ function guess(c){const g=c.guess,x=pc(g.a,g.min,g.max);
   return `<div class="iv-guess" data-answer="${g.a}" data-f="${g.f}">
 <h2 id="g-h">${esc(g.q)}</h2>
 <form hidden><input type="range" id="g-r" aria-labelledby="g-h" min="${g.min}" max="${g.max}" step="${g.step}" value="${g.start}"><p class="iv-ends" aria-hidden="true"><span>${f(g.min,g.f)}</span><span>${f(g.max,g.f)}</span></p><output for="g-r">${f(g.start,g.f)}</output><button type="submit">Check my guess</button></form>
-<div class="iv-rail" aria-hidden="true"><span class="iv-you" hidden><b>You</b></span><span${edge(x).replace('$','iv-real')} style="left:${x.toFixed(2)}%"><b>${f(g.a,g.f)}</b></span></div>
+<div class="iv-rail" aria-hidden="true"><span class="iv-you" hidden><b>You</b></span><span${edge(x).split('$').join('iv-real')} style="left:${x.toFixed(2)}%"><b>${f(g.a,g.f)}</b></span></div>
 <p class="iv-ends" aria-hidden="true"><span>${f(g.min,g.f)}</span><span>${f(g.max,g.f)}</span></p>
 <div class="iv-answer"><p class="iv-yours"></p><p>${esc(g.ans)}</p></div></div>`;}
 function model(c){const m=M[c.slug],s={};m.c.forEach(x=>s[x.id]='k' in x?!!x.v:x.v);

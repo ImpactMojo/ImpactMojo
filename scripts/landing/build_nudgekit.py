@@ -103,7 +103,7 @@ def panel(w):
     for i in ids:
         t = T["BCT" + i]
         items.append('<li><label><input type="checkbox" value="%s"%s><span><b>%s</b> %s<span class="d">%s</span></span></label>'
-                     '<a href="#%s" aria-label="Read about %s">Read more</a></li>'
+                     '<a href="#%s" aria-label="Read more about %s">Read more</a></li>'
                      % (t["id"], " checked" if key == START and i in ("049",) else "", e(t["name"]), rate(t), e(t["definition"].rstrip(".")) + ".", t["id"], e(t["name"])))
     return ('<section class="nk-out" id="why-%s"><div class="nk-hot">%s<p>%s <span>%s, %s.</span></p></div>'
             '<h3>Techniques to consider</h3><ul class="nk-try">%s</ul></section>'
@@ -118,7 +118,7 @@ def stage():
                 % (lab, n, e(v)) for lab, n, v in zip(("Who", "does what", "and when"), ("who", "what", "when"), w0[2]))
     return ('<form class="nk" id="nk" onsubmit="return false"><div class="nk-in">'
             '<fieldset class="nk-say"><legend>The behaviour you want to see</legend>%s</fieldset>'
-            '<fieldset class="nk-why"><legend>What stands in the way</legend>%s</fieldset></div>'
+            '<fieldset class="nk-why"><legend>What stands in the way</legend>%s</fieldset><p><button class="btn" type="submit">See your plan</button></p></div>'
             '<div class="nk-outs">%s</div></form>' % (f, radios, "".join(panel(w) for w in WHY)))
 
 
@@ -140,7 +140,7 @@ def worked():
 
 
 def plan():
-    return ('<section class="nk-plan" id="plan" aria-labelledby="plan-h"><h2 id="plan-h">Your plan</h2>'
+    return ('<section class="nk-plan" id="plan" aria-labelledby="plan-h"><h2 id="plan-h" tabindex="-1">Your plan</h2>'
             '<div class="nk-sheet"><dl id="plan-out">'
             '<div><dt>The behaviour</dt><dd id="p-say">Parents of children aged 1 to 3 in rural Rajasthan bring the child to be vaccinated every month until the course is complete.</dd></div>'
             '<div><dt>What stands in the way</dt><dd id="p-why">It costs them money, time or a journey.</dd></div>'
@@ -226,6 +226,7 @@ f.addEventListener('change',function(ev){
  if(ev.target.name==='why'&&!own){var s=JSON.parse(ev.target.dataset.s);ta.forEach(function(x,i){x.value=s[i];fit(x)})}
  plan();
 });
+f.addEventListener('submit',function(ev){ev.preventDefault();$('plan').scrollIntoView();$('plan-h').focus({preventScroll:true})});
 $('copy').addEventListener('click',function(){
  var t=[].map.call(document.querySelectorAll('#plan-out>div'),function(d){var a=d.querySelector('textarea');return d.querySelector('dt').textContent+': '+(a?a.value:d.querySelector('dd').textContent)}).join('\n');
  var ok=function(){$('copied').textContent='Copied.'},no=function(){$('copied').textContent='Your browser did not allow copying. Select the text above and copy it.'};

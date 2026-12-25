@@ -266,7 +266,7 @@
   function mount(el, name) {
     var S = scenes[name]; if (!S || !el) return null;
     var k = kit(), art = S.draw(k), v = S.view || [0, 0, 960, 720], box = ' x="' + v[0] + '" y="' + v[1] + '" width="' + v[2] + '" height="' + v[3] + '"';
-    el.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + v.join(' ') + '" preserveAspectRatio="' + (el.getAttribute('data-fit') || S.fit || 'xMidYMid slice') + '" aria-hidden="true" focusable="false" class="ga">' + art + '<rect class="ga-dusk"' + box + ' fill="#7486c6"/><g class="ga-lit">' + k.lights + '</g></svg>';
+    el.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + v.join(' ') + '" preserveAspectRatio="' + (S.fit || 'xMidYMid slice') + '" aria-hidden="true" focusable="false" class="ga">' + art + '<rect class="ga-dusk"' + box + ' fill="#7486c6"/><g class="ga-lit">' + k.lights + '</g></svg>';
     var m = { el: el, now: {}, h: handle(el.firstChild), set: function (s) { for (var q in s) m.now[q] = s[q]; var say = S.update && S.update(m.now, m.h, k); if (say) el.setAttribute('aria-label', say); return m; } };
     el.setAttribute('role', 'img');
     m.set(JSON.parse(JSON.stringify(S.start || {})));
