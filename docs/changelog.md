@@ -2,6 +2,21 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.447.0 - December 25, 2026 (Related projects)
+
+### Added
+
+- **Dev Case Studies and DevData Practice** are on the Related projects page, at casestudies.impactmojo.in and devdata.impactmojo.in.
+
+### Changed
+
+- **Indian Industrial Conglomerates** is the new name of the site on the Adani and Reliance groups.
+- **The Related projects page opens with what a reader can do there.**
+
+### Fixed
+
+- **The picture on the Related projects page follows the scroll** (#1508). It used to stay on one site while the pointer rested on the list.
+
 ## v10.446.0 - December 25, 2026 (Clear diagrams inside the blog posts)
 
 ### Fixed

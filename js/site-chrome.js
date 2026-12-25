@@ -335,8 +335,10 @@
       ['https://devindicators.impactmojo.in/', 'Development Indicators', 'World Bank series for India'],
       ['https://climatetrace.impactmojo.in/', 'Climate Emissions', 'Greenhouse gases by sector and plant'],
       ['https://sdgtracker.impactmojo.in/', 'SDG Progress', 'India on the seventeen goals'],
-      ['https://industrygroups.impactmojo.in/', 'Adani and Ambani', 'Projects of two business houses'],
-      ['https://devdiscourses.impactmojo.in/', 'Development Discourses', 'Research papers and books, sorted by access']
+      ['https://industrygroups.impactmojo.in/', 'Industrial Conglomerates', 'Projects of the Adani and Reliance groups'],
+      ['https://devdiscourses.impactmojo.in/', 'Development Discourses', 'Research papers and books, sorted by access'],
+      ['https://casestudies.impactmojo.in/', 'Dev Case Studies', 'What was tried, and what happened'],
+      ['https://devdata.impactmojo.in/', 'DevData Practice', 'Practice datasets with an answer key']
     ];
     var inSeason = function (l) { return !/year-in-review/.test(l[0]); };
     [MENU, SHEET].forEach(function (m) { m.forEach(function (g) { g[1] = g[1].filter(inSeason); }); });
