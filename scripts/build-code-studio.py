@@ -255,53 +255,16 @@ def render_lesson(page):
        "tabs": tabs, "panels": "\n".join(panels), "footer": FOOTER}
 
 
-def render_index(page, others):
-    canonical = SITE + "/code/"
-    sections = []
-    for kind, title, note in page["sections"]:
-        cards = "".join('<a class="studio-card" href="/code/%s.html"><span class="studio-kind">%s</span>'
-                        '<h3>%s</h3><p>%s</p></a>'
-                        % (o["slug"], esc(o.get("tool") or ("Runs in your browser" if o["kind"] == "runnable" else "Guided")),
-                           esc(o["title"]), o["card"])
-                        for o in others if o["kind"] == kind)
-        sections.append('<h2 class="studio-section-title">%s</h2><p class="studio-section-note">%s</p>'
-                        '<div class="studio-grid">%s</div>' % (title, note, cards))
-    # The hero's quiet count line, computed from the specs so it cannot drift.
-    n_run = sum(1 for o in others if o["kind"] == "runnable")
-    n_guide = sum(1 for o in others if o["kind"] == "guide")
-    meta = ('<span>%d in-browser courses</span><span>%d guided tool courses</span>'
-            '<span>Free, with nothing to install</span>' % (n_run, n_guide))
-    # The landing page uses the shared plain hero (css/plain-hero.css); the
-    # lesson pages keep their own header.
-    head_html = head(page, canonical).replace(
-        '<link rel="stylesheet" href="/css/code-studio.css">',
-        '<link rel="stylesheet" href="/css/code-studio.css">\n    <link rel="stylesheet" href="/css/plain-hero.css">', 1)
-    return """%(head)s
-<body>
-<a href="#main-content" class="im-skip-link">Skip to content</a>
-%(topbar)s
-<a id="main-content" tabindex="-1"></a>
-<div class="container" id="main">
-    <a href="/" class="back-link">%(back)s Back to ImpactMojo</a>
-    <section class="ph ph--blue">
-        <span class="ph-bar" aria-hidden="true"></span>
-        <p class="ph-eyebrow">Free courses in data and code</p>
-        <h1 class="ph-title">%(h1)s</h1>
-        <p class="ph-lede">%(lede)s</p>
-        <p class="ph-meta">%(meta)s</p>
-    </section>
-    %(intro)s
-    %(sections)s
-</div>
-%(footer)s
-<script src="/js/code-studio.js"></script>
-<script src="/js/translate-sarvam.js" defer></script>
-<script src="/js/site-chrome.js" defer></script>
-</body>
-</html>
-""" % {"head": head_html, "topbar": TOPBAR, "back": BACK, "h1": page["h1"], "meta": meta,
-       "lede": page["lede"], "intro": page.get("intro", ""), "sections": "\n".join(sections), "footer": FOOTER}
-
+def landing_page():
+    """The landing page. scripts/landing/codeschool.py writes its body; the
+    title, description and structured data come from specs/index.py."""
+    import sys as _s
+    _s.path.insert(0, str(ROOT / "scripts" / "landing"))
+    import codeschool
+    pages = [load(p) for p in sorted(SPECS.glob("*.py")) if not p.name.startswith("_")]
+    index = next(p for p in pages if p["slug"] == "index")
+    others = [p for p in pages if p["slug"] != "index"]
+    return _share().apply("code/index.html", codeschool.build(head(index, SITE + "/code/"), others))
 
 
 def _share():
@@ -318,16 +281,14 @@ def _share():
 def main():
     check = "--check" in sys.argv
     pages = [load(p) for p in sorted(SPECS.glob("*.py")) if not p.name.startswith("_")]
-    index = [p for p in pages if p["slug"] == "index"]
     others = sorted([p for p in pages if p["slug"] != "index"], key=lambda p: p.get("order", 99))
     out = {}
     for p in others:
         out["%s.html" % p["slug"]] = render_lesson(p)
-    if index:
-        out["index.html"] = render_index(index[0], others)
     share = _share()
     for name in list(out):
         out[name] = share.apply("code/" + name, out[name])
+    out["index.html"] = landing_page()
     stale = []
     OUT.mkdir(exist_ok=True)
     for name, text in out.items():

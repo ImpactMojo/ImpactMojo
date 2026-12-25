@@ -198,11 +198,11 @@ course-relevant links. The `notebooklm` card carries a real NotebookLM URL.
 `catalog.html`, and a `<url>` in `sitemap.xml`. Learner-facing additions get a
 `### For Learners` changelog bullet (parsed by the monthly newsletter).
 
-**E7. Flagships landing card** (`courses/index.html`), `.course-card[data-track]` with
-badge, track (colour-coded), title, description, accurate `.card-meta` counts, a
-`.card-outline-list` matching the real module list, `.card-cta`, and a `.card-lexicon`
-link. Track accent colours: economics=indigo, mel=cyan, gender=pink, law=amber,
-communication=teal, philosophy=violet, practice=emerald.
+**E7. Flagships landing page** (`courses/index.html`) is written by
+`python3 scripts/landing/build_courses.py`, which reads the title, hours, modules and
+outcomes from the course's own page. Add the course to one subject in `GROUPS` in
+`scripts/landing/flagship.py` and give it a picture in `scripts/landing/motifs.py`; the
+build stops and names a course that has neither.
 
 ---
 

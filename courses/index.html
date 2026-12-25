@@ -29,984 +29,128 @@
 
 <link rel="stylesheet" href="/css/fonts.css?v=1a66a15d">
 <link rel="stylesheet" href="/css/site-chrome.css?v=6be2099a">
-<link rel="stylesheet" href="/css/plain-hero.css?v=e1dc5645">
 
-<style>
-*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-:root{
-  --cyan:#0369A1;--indigo:#4F46E5;--green:#047857;--amber:#92400E;--red:#991B1B;--pink:#EC4899;--violet:#8B5CF6;--teal:#14B8A6;
-  --ink:#0F172A;--ink-mid:#334155;--ink-light:#64748B;
-  --paper:#FBFAF7;--paper-mid:#F1F5F9;--paper-soft:#FFFFFF;
-  --border:#E7EBF0;--border-soft:#EEF2F6;
-  --grad:linear-gradient(135deg,#0EA5E9,#6366F1);
-  --shadow-card:0 1px 2px rgba(15,23,42,.05),0 12px 28px -18px rgba(15,23,42,.28);
-  --shadow-hover:0 22px 46px -18px rgba(15,23,42,.34);
-  --font-head:'Inter',system-ui,sans-serif;
-  --font-body:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono:'JetBrains Mono',monospace;
-}
-html.dark,html[data-theme="dark"]{--paper:#0B1120;--paper-mid:#161F32;--paper-soft:#111A2B;--ink:#F1F5F9;--ink-mid:#CBD5E1;--ink-light:#94A3B8;--border:#25304A;--border-soft:#1C2740;--shadow-card:0 1px 2px rgba(0,0,0,.3),0 14px 30px -18px rgba(0,0,0,.6);--shadow-hover:0 24px 48px -18px rgba(0,0,0,.72)}
-@media(prefers-color-scheme:dark){html:not([data-theme]){--paper:#0B1120;--paper-mid:#161F32;--paper-soft:#111A2B;--ink:#F1F5F9;--ink-mid:#CBD5E1;--ink-light:#94A3B8;--border:#25304A;--border-soft:#1C2740;--shadow-card:0 1px 2px rgba(0,0,0,.3),0 14px 30px -18px rgba(0,0,0,.6);--shadow-hover:0 24px 48px -18px rgba(0,0,0,.72)}}
-html,body{font-family:var(--font-body);color:var(--ink);background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-
-/* Topbar */
-.im-topbar{position:sticky;top:0;z-index:50;background:var(--paper-soft);border-bottom:1px solid var(--border);padding:14px 28px;display:flex;align-items:center;justify-content:flex-start;gap:16px;flex-wrap:wrap}
-.im-logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
-.im-logo svg{width:32px;height:32px}
-.im-logo-text{font-family:var(--font-head);font-weight:800;font-size:18px;background:linear-gradient(90deg,#0EA5E9,#6366F1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:-0.3px}
-.im-nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-left:auto}
-.im-nav-btn{font-family:var(--font-head);font-size:13px;font-weight:600;color:var(--ink-mid);text-decoration:none;padding:8px 14px;border-radius:7px;border:1px solid transparent;transition:background 0.15s,border 0.15s}
-.im-nav-btn:hover{background:var(--paper-mid);border-color:var(--border)}
-.im-premium-btn{background:linear-gradient(135deg,#F59E0B,#EF4444);color:white;border-color:transparent}
-.im-premium-btn:hover{background:linear-gradient(135deg,#EAB308,#F87171);color:white;border-color:transparent}
-
-/* 3-button theme selector in the nav */
-.im-topbar-right{display:inline-flex;align-items:center;gap:8px}
-.im-theme-selector{display:inline-flex;gap:2px;background:var(--paper-mid);border:1px solid var(--border);border-radius:9px;padding:3px;margin-left:4px}
-.im-theme-btn{background:transparent;border:none;color:var(--ink-light);width:32px;height:32px;border-radius:6px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s,color .15s}
-.im-theme-btn:hover{background:var(--paper-soft);color:var(--ink)}
-.im-theme-btn.active{background:linear-gradient(135deg,#0EA5E9,#6366F1);color:#fff}
-.im-theme-btn svg{width:16px;height:16px}
-
-/* Hero (fixed dark — never themed) */
-
-/* Filter bar */
-.filter-bar{padding:20px 28px;background:var(--paper-soft);border-bottom:1px solid var(--border);display:flex;gap:10px;align-items:center;flex-wrap:wrap;position:sticky;top:64px;z-index:40}
-.filter-label{font-family:var(--font-mono);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink-light);font-weight:600;margin-right:6px}
-.filter-chip{font-family:var(--font-head);font-size:12px;font-weight:600;padding:7px 14px;border-radius:7px;cursor:pointer;border:1px solid var(--border);background:transparent;color:var(--ink-mid);transition:all 0.15s}
-.filter-chip:hover{background:var(--paper-mid)}
-.filter-chip.active{background:linear-gradient(135deg,#0EA5E9,#6366F1);color:white;border-color:transparent}
-.filter-search{flex:1;min-width:200px;font-family:var(--font-body);font-size:14px;padding:8px 14px;border:1px solid var(--border);border-radius:7px;background:var(--paper);color:var(--ink)}
-.filter-search:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(14,165,233,0.15)}
-
-/* Course grid */
-.courses-section{padding:50px 28px;max-width:1280px;margin:0 auto}
-.section-title{font-family:var(--font-head);font-size:14px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ink-light);margin-bottom:18px;display:flex;align-items:center;gap:10px}
-.section-title::after{content:"";flex:1;height:1px;background:var(--border)}
-.course-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px, 100%),1fr));gap:24px;margin-bottom:48px}
-
-/* per-track accent colours */
-.course-card[data-track="economics"]{--accent:#4F46E5}
-.course-card[data-track="mel"]{--accent:#0369A1}
-.course-card[data-track="gender"]{--accent:#EC4899}
-.course-card[data-track="law"]{--accent:#92400E}
-.course-card[data-track="communication"]{--accent:#14B8A6}
-.course-card[data-track="philosophy"]{--accent:#8B5CF6}
-.course-card[data-track="practice"]{--accent:#047857}
-
-.course-card{position:relative;background:var(--paper-soft);border:1px solid var(--border);border-radius:18px;padding:24px 24px 22px;color:var(--ink);box-shadow:var(--shadow-card);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;display:flex;flex-direction:column;min-height:230px;overflow:hidden}
-.course-card::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--accent,#0EA5E9),transparent 85%);opacity:.85;transition:opacity .18s}
-.course-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-hover);border-color:color-mix(in srgb,var(--accent,#0EA5E9) 45%,var(--border))}
-.course-card:hover::before{opacity:1}
-.card-badge{display:inline-flex;align-items:center;gap:5px;font-family:var(--font-mono);font-size:9.5px;letter-spacing:1.2px;text-transform:uppercase;font-weight:700;padding:4px 10px;border-radius:999px;margin-bottom:14px;width:fit-content;background:color-mix(in srgb,var(--accent,#10B981) 12%,transparent);color:var(--accent,#047857);border:1px solid color-mix(in srgb,var(--accent,#10B981) 30%,transparent)}
-.card-badge::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent,#10B981)}
-.card-track{display:inline-block;font-family:var(--font-mono);font-size:9px;letter-spacing:1px;text-transform:uppercase;font-weight:700;color:var(--accent,var(--indigo));margin-bottom:8px}
-.card-title{font-family:var(--font-head);font-size:19.5px;font-weight:700;line-height:1.25;margin-bottom:10px;color:var(--ink);letter-spacing:-0.4px}
-.card-desc{font-family:var(--font-body);font-size:14px;line-height:1.55;color:var(--ink-mid);margin-bottom:14px}
-.card-meta{font-family:var(--font-mono);font-size:9.5px;letter-spacing:0.7px;text-transform:uppercase;color:var(--ink-light);margin-bottom:14px;display:flex;flex-wrap:wrap;gap:4px 8px}
-.card-meta span{white-space:nowrap}
-
-/* collapsible outline */
-.card-outline-wrap{margin:0 0 16px;flex:1}
-.card-outline-toggle{font-family:var(--font-head);font-size:12px;font-weight:700;color:var(--ink-mid);background:transparent;border:1px solid var(--border);border-radius:9px;padding:9px 13px;width:100%;text-align:left;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;transition:.15s}
-.card-outline-toggle:hover{border-color:color-mix(in srgb,var(--accent,#0EA5E9) 50%,var(--border));color:var(--accent,var(--cyan));background:color-mix(in srgb,var(--accent,#0EA5E9) 6%,transparent)}
-.card-outline-toggle .chev{transition:transform .2s;flex-shrink:0}
-.card-outline-toggle[aria-expanded="true"] .chev{transform:rotate(180deg)}
-.card-outline-list{list-style:none;margin:10px 0 0;padding:0;display:none;border-left:2px solid var(--border);padding-left:14px}
-.card-outline-list.open{display:block}
-.card-outline-list li{font-family:var(--font-body);font-size:13px;line-height:1.45;color:var(--ink-mid);padding:3px 0;display:flex;gap:8px;align-items:flex-start}
-.card-outline-list li .n{font-family:var(--font-mono);font-size:10px;color:var(--cyan);font-weight:600;min-width:18px;padding-top:2px}
-.card-nooutline{font-family:var(--font-body);font-size:13px;color:var(--ink-light);font-style:italic;margin:0 0 16px;flex:1}
-
-.card-actions{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:16px;border-top:1px solid var(--border-soft);flex-wrap:wrap}
-.card-cta{font-family:var(--font-head);font-size:13px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--accent,#0EA5E9),color-mix(in srgb,var(--accent,#6366F1) 55%,#6366F1));padding:9px 15px;border-radius:9px;text-decoration:none;transition:transform .15s,box-shadow .15s;display:inline-flex;align-items:center;gap:6px;box-shadow:0 6px 16px -8px color-mix(in srgb,var(--accent,#0EA5E9) 80%,transparent)}
-.card-cta:hover{transform:translateY(-1px);box-shadow:0 10px 22px -8px color-mix(in srgb,var(--accent,#0EA5E9) 85%,transparent)}
-.card-lexicon{font-family:var(--font-head);font-size:12.5px;font-weight:700;color:var(--ink-mid);text-decoration:none;padding:8px 13px;border:1px solid var(--border);border-radius:9px;transition:.15s}
-.card-lexicon:hover{border-color:color-mix(in srgb,var(--accent,#0EA5E9) 55%,var(--border));color:var(--accent,var(--cyan))}
-
-/* Footer */
-.foot{padding:50px 28px 32px;border-top:1px solid var(--border);text-align:center;background:var(--paper-soft)}
-.foot-cta{font-family:var(--font-head);font-size:14px;font-weight:600;color:var(--ink-mid);margin-bottom:20px}
-.foot-links{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-bottom:24px}
-.foot-links a{font-family:var(--font-head);font-size:13px;font-weight:600;color:var(--cyan);text-decoration:none}
-.foot-links a:hover{text-decoration:underline}
-.foot-meta{font-family:var(--font-mono);font-size:11px;letter-spacing:1px;color:var(--ink-light);text-transform:uppercase}
-
-@media(max-width:720px){
-  .im-topbar{justify-content:space-between;padding:12px 16px}
-  .im-nav{order:3;flex-basis:100%;margin-left:0;justify-content:center;gap:6px;margin-top:6px}
-  .im-nav-btn{padding:7px 11px;font-size:12.5px}
-  .courses-section{padding:32px 18px}
-  .filter-bar{padding:14px 18px;top:62px}
-}
-
-/* This page declares one palette and no dark block: in dark mode the site
-   chrome paints the body #0F172A while these tokens stay. The inks above are
-   right on the light surface and about 3:1 on the dark one, so the dark theme
-   takes the brighter pair. */
-@media (prefers-color-scheme: dark){:root{--accent:#6EE7B7;--green:#6EE7B7;--indigo:#A5B4FC;--red:#FCA5A5;}}
-[data-theme="dark"],body.dark-mode,html.dark{--accent:#6EE7B7;--green:#6EE7B7;--indigo:#A5B4FC;--red:#FCA5A5;}
-/* a11y: track colour as ink (text), separate from the --accent fill */
-.course-card[data-track="economics"]{--track-ink:#4F46E5}
-.course-card[data-track="mel"]{--track-ink:#0369A1}
-.course-card[data-track="gender"]{--track-ink:#BE185D}
-.course-card[data-track="law"]{--track-ink:#92400E}
-.course-card[data-track="communication"]{--track-ink:#0F766E}
-.course-card[data-track="philosophy"]{--track-ink:#6D28D9}
-.course-card[data-track="practice"]{--track-ink:#047857}
-html.dark .course-card,html[data-theme="dark"] .course-card,body.dark-mode .course-card{--track-ink:#A5B4FC}
-html.dark .course-card[data-track="mel"],html[data-theme="dark"] .course-card[data-track="mel"],body.dark-mode .course-card[data-track="mel"]{--track-ink:#7DD3FC}
-html.dark .course-card[data-track="gender"],html[data-theme="dark"] .course-card[data-track="gender"],body.dark-mode .course-card[data-track="gender"]{--track-ink:#F9A8D4}
-html.dark .course-card[data-track="law"],html[data-theme="dark"] .course-card[data-track="law"],body.dark-mode .course-card[data-track="law"]{--track-ink:#FCD34D}
-html.dark .course-card[data-track="communication"],html[data-theme="dark"] .course-card[data-track="communication"],body.dark-mode .course-card[data-track="communication"]{--track-ink:#5EEAD4}
-html.dark .course-card[data-track="philosophy"],html[data-theme="dark"] .course-card[data-track="philosophy"],body.dark-mode .course-card[data-track="philosophy"]{--track-ink:#C4B5FD}
-html.dark .course-card[data-track="practice"],html[data-theme="dark"] .course-card[data-track="practice"],body.dark-mode .course-card[data-track="practice"]{--track-ink:#6EE7B7}
-@media (prefers-color-scheme: dark){
-html:not([data-theme]) .course-card{--track-ink:#A5B4FC}
-html:not([data-theme]) .course-card[data-track="mel"]{--track-ink:#7DD3FC}
-html:not([data-theme]) .course-card[data-track="gender"]{--track-ink:#F9A8D4}
-html:not([data-theme]) .course-card[data-track="law"]{--track-ink:#FCD34D}
-html:not([data-theme]) .course-card[data-track="communication"]{--track-ink:#5EEAD4}
-html:not([data-theme]) .course-card[data-track="philosophy"]{--track-ink:#C4B5FD}
-html:not([data-theme]) .course-card[data-track="practice"]{--track-ink:#6EE7B7}
-}
-.card-track{color:var(--track-ink,var(--indigo))}
-.card-outline-toggle:hover,.card-lexicon:hover{color:var(--track-ink,var(--cyan))}
-</style>
 <link href="/assets/images/favicon.png" rel="icon" type="image/png">
+<link rel="stylesheet" href="/css/landing.css?v=00735fd8">
+<link rel="stylesheet" href="/css/landing-courses.css?v=5f8e9228">
+<script src="/js/theme.js?v=ca787a55"></script>
 </head>
-<body>
-
-<header class="im-topbar">
-  <a href="/" class="im-logo">
-    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="M50,150 L150,50 L50,100 L80,130 Z" fill="none" stroke="#0EA5E9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M80,130 L150,50" stroke="#6366F1" stroke-width="2" stroke-dasharray="4,4"/>
-      <circle cx="150" cy="50" r="4" fill="#10B981"/>
-    </svg>
-    <span class="im-logo-text">ImpactMojo</span>
-  </a>
-  <nav class="im-nav">
-    <a class="im-nav-btn" href="/">Home</a>
-    <a class="im-nav-btn" href="/101-courses/">101 Series</a>
-    <a class="im-nav-btn" href="/catalog.html">Catalog</a>
-    <a class="im-nav-btn" href="/dataverse.html">Dataverse</a>
-    <a class="im-nav-btn im-premium-btn" href="/premium.html">Membership</a>
-  </nav>
-  <div class="im-topbar-right">
-    <div class="im-theme-selector" role="group" aria-label="Theme">
-      <button class="im-theme-btn" data-imtheme="system" title="System theme" aria-label="System theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></button>
-      <button class="im-theme-btn" data-imtheme="light" title="Light theme" aria-label="Light theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></button>
-      <button class="im-theme-btn" data-imtheme="dark" title="Dark theme" aria-label="Dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
-    </div>
-  </div>
-</header>
-
-<section class="ph ph--sky">
-  <div class="ph-in" style="--ph-max:none">
-    <span class="ph-bar" aria-hidden="true"></span>
-    <p class="ph-eyebrow">Flagship courses</p>
-    <h1 class="ph-title">23 flagship courses for development practice</h1>
-    <p class="ph-lede">Self-paced courses for South Asian development practitioners, built on real case law, evidence and open-access readings, and each one ends with an auto-graded check.</p>
-    <p class="ph-meta"><span>23 flagship courses</span><span>297 modules</span><span>23 annotated lexicons</span><span>Free under CC BY-NC-ND</span></p>
-  </div>
-</section>
-
-<div class="filter-bar">
-  <span class="filter-label">Filter:</span>
-  <button class="filter-chip active" data-filter="all">All (23)</button>
-  <button class="filter-chip" data-filter="economics">Economics &amp; Policy (6)</button>
-  <button class="filter-chip" data-filter="mel">MEL &amp; Data (6)</button>
-  <button class="filter-chip" data-filter="gender">Gender &amp; Social (4)</button>
-  <button class="filter-chip" data-filter="law">Law &amp; Governance (2)</button>
-  <button class="filter-chip" data-filter="communication">Communication (1)</button>
-  <button class="filter-chip" data-filter="philosophy">Philosophy (3)</button>
-  <button class="filter-chip" data-filter="practice">Practice &amp; Design (1)</button>
-  <input type="search" class="filter-search" placeholder="Search courses by title or description..." aria-label="Search courses">
-</div>
-
-<main class="courses-section">
-  <div class="section-title">All 23 Flagship Courses</div>
-  <div class="course-grid" id="courseGrid">
-
-<!-- devecon -->
-<div class="course-card" data-track="economics">
-  <span class="card-badge">Free Flagship</span>
-  <div class="card-track">Economics &amp; Policy</div>
-  <div class="card-title">Understanding Development: An Economics Perspective</div>
-  <div class="card-desc">A comprehensive, free course exploring poverty, growth, and economic transformation in developing nations: with deep focus on South Asia and rigorous academic foundations.</div>
-  <div class="card-meta"><span>13 modules</span> &middot; <span>63 lexicon terms</span> &middot; <span>Self-paced</span></div>
-  <div class="card-outline-wrap">
-    <button class="card-outline-toggle" aria-expanded="false">Course outline (13 modules)<span class="chev" aria-hidden="true">&#9662;</span></button>
-    <ol class="card-outline-list">
-      <li><span class="n">01</span>What is Development?</li>
-      <li><span class="n">02</span>Measuring Development</li>
-      <li><span class="n">03</span>Poverty &amp; Inequality</li>
-      <li><span class="n">04</span>Growth Models</li>
-      <li><span class="n">05</span>Agriculture</li>
-      <li><span class="n">06</span>Industrialization</li>
-      <li><span class="n">07</span>Education</li>
-      <li><span class="n">08</span>Health &amp; Nutrition</li>
-      <li><span class="n">09</span>Credit &amp; Finance</li>
-      <li><span class="n">10</span>Trade &amp; Globalization</li>
-      <li><span class="n">11</span>Institutions</li>
-      <li><span class="n">12</span>RCTs &amp; Policy</li>
-      <li><span class="n">13</span>Capstone Project</li>
-    </ol>
-  </div>
-  <div class="card-actions">
-    <a class="card-cta" href="/courses/devecon/">Open course &rarr;</a>
-    <a class="card-lexicon" href="/courses/devecon/lexicon.html">Lexicon</a>
-  </div>
-</div>
-
-<!-- pubpol -->
-<div class="course-card" data-track="economics">
-  <span class="card-badge">Free Flagship</span>
-  <div class="card-track">Economics &amp; Policy</div>
-  <div class="card-title">Public Policy: Process, Design &amp; Governance in India</div>
-  <div class="card-desc">How policy gets made, implemented, and why it often doesn&rsquo;t work: covering fiscal federalism, regulatory governance, budgeting, taxation, and Indian development.</div>
-  <div class="card-meta"><span>16 modules</span> &middot; <span>75 lexicon terms</span> &middot; <span>Self-paced</span></div>
-  <div class="card-outline-wrap">
-    <button class="card-outline-toggle" aria-expanded="false">Course outline (16 modules)<span class="chev" aria-hidden="true">&#9662;</span></button>
-    <ol class="card-outline-list">
-      <li><span class="n">01</span>What is Policy?</li>
-      <li><span class="n">02</span>The Indian State</li>
-      <li><span class="n">03</span>History of Planning</li>
-      <li><span class="n">04</span>How Policy Gets Made</li>
-      <li><span class="n">05</span>Federalism</li>
-      <li><span class="n">06</span>Bureaucracy</li>
-      <li><span class="n">07</span>Fiscal Federalism</li>
-      <li><span class="n">08</span>Budgeting</li>
-      <li><span class="n">09</span>Taxation</li>
-      <li><span class="n">10</span>Regulatory Governance</li>
-      <li><span class="n">11</span>Social Policy</li>
-      <li><span class="n">12</span>Environment &amp; Land</li>
-      <li><span class="n">13</span>Evidence &amp; Evaluation</li>
-      <li><span class="n">14</span>Political Economy of Reform</li>
-      <li><span class="n">15</span>South Asia Comparative</li>
-      <li><span class="n">16</span>Capstone</li>
-    </ol>
-  </div>
-  <div class="card-actions">
-    <a class="card-cta" href="/courses/pubpol/">Open course &rarr;</a>
-    <a class="card-lexicon" href="/courses/pubpol/lexicon.html">Lexicon</a>
-  </div>
-</div>
-
-<!-- pubchoice -->
-<div class="course-card" data-track="economics">
-  <span class="card-badge">Free Flagship</span>
-  <div class="card-track">Economics &amp; Policy</div>
-  <div class="card-title">Public Choice: Decisions, Incentives &amp; Institutions</div>
-  <div class="card-desc">The mechanics of collective decision-making: voting rules, rent-seeking, bureaucracy, commons governance and institutional design, with deep South Asian case material.</div>
-  <div class="card-meta"><span>13 modules</span> &middot; <span>83 lexicon terms</span> &middot; <span>Self-paced</span></div>
-  <div class="card-outline-wrap">
-    <button class="card-outline-toggle" aria-expanded="false">Course outline (13 modules)<span class="chev" aria-hidden="true">&#9662;</span></button>
-    <ol class="card-outline-list">
-      <li><span class="n">01</span>The Public Choice Lens</li>
-      <li><span class="n">02</span>Voting Rules &amp; Their Consequences</li>
-      <li><span class="n">03</span>The Logic of Collective Action</li>
-      <li><span class="n">04</span>Rent-Seeking &amp; Capture</li>
-      <li><span class="n">05</span>Bureaucracy &amp; Principal-Agent</li>
-      <li><span class="n">06</span>Distributive Politics</li>
-      <li><span class="n">07</span>Commons &amp; the Ostrom Programme</li>
-      <li><span class="n">08</span>The IAD Framework</li>
-      <li><span class="n">09</span>Constitutional Political Economy</li>
-      <li><span class="n">10</span>Fiscal Federalism</li>
-      <li><span class="n">11</span>Public Goods &amp; Clubs</li>
-      <li><span class="n">12</span>Information &amp; Accountability</li>
-      <li><span class="n">13</span>Public Choice Diagnostic</li>
-    </ol>
-  </div>
-  <div class="card-actions">
-    <a class="card-cta" href="/courses/pubchoice/">Open course &rarr;</a>
-    <a class="card-lexicon" href="/courses/pubchoice/lexicon.html">Lexicon</a>
-  </div>
-</div>
-
-<!-- livelihoods -->
-<div class="course-card" data-track="economics">
-  <span class="card-badge">Free Flagship</span>
-  <div class="card-track">Economics &amp; Policy</div>
-  <div class="card-title">Livelihoods in India: Rural, Urban, and Skills</div>
-  <div class="card-desc">A comprehensive flagship on Indian livelihoods: rural (NRLM, SHGs, agriculture), urban (informal work, gig economy, vendors), and skills (Skill India, FLFPR). Evidence-driven and practitioner-oriented.</div>
-  <div class="card-meta"><span>17 modules</span> &middot; <span>53 lexicon terms</span> &middot; <span>Self-paced</span> &middot; <span>India-centred</span></div>
-  <div class="card-outline-wrap">
-    <button class="card-outline-toggle" aria-expanded="false">Course outline (17 modules)<span class="chev" aria-hidden="true">&#9662;</span></button>
-    <ol class="card-outline-list">
-      <li><span class="n">01</span>Framing the Field</li>
-      <li><span class="n">02</span>Why Rural Still Dominates</li>
-      <li><span class="n">03</span>NRLM &amp; SHG Federations</li>
-      <li><span class="n">04</span>Agriculture &amp; Diversification</li>
-      <li><span class="n">05</span>MGNREGA</li>
-      <li><span class="n">06</span>Financial Inclusion</li>
-      <li><span class="n">07</span>The Urbanisation Reality</li>
-      <li><span class="n">08</span>Informal &amp; Vendor Work</li>
-      <li><span class="n">09</span>Gig Economy</li>
-      <li><span class="n">10</span>Domestic Workers</li>
-      <li><span class="n">11</span>Urban Policy Tools</li>
-      <li><span class="n">12</span>Skill India: Promise vs Evidence</li>
-      <li><span class="n">13</span>Apprenticeships</li>
-      <li><span class="n">14</span>Women&rsquo;s Labour Force</li>
-      <li><span class="n">15</span>Job Matching</li>
-      <li><span class="n">16</span>Returns to Training</li>
-      <li><span class="n">17</span>Synthesis &amp; Tensions</li>
-    </ol>
-  </div>
-  <div class="card-actions">
-    <a class="card-cta" href="/courses/livelihoods/">Open course &rarr;</a>
-    <a class="card-lexicon" href="/courses/livelihoods/lexicon.html">Lexicon</a>
-  </div>
-</div>
-
-<!-- mel -->
-<div class="course-card" data-track="mel">
-  <span class="card-badge">Free Flagship</span>
-  <div class="card-track">MEL &amp; Data</div>
-  <div class="card-title">The Evidence Question: Monitoring, Evaluation &amp; Learning for Practice</div>
-  <div class="card-desc">A comprehensive course on MEL systems for development professionals: from theory of change to adaptive management, with South Asia case studies and academic rigour.</div>
-  <div class="card-meta"><span>14 modules</span> &middot; <span>65 lexicon terms</span> &middot; <span>Self-paced</span></div>
-  <div class="card-outline-wrap">
-    <button class="card-outline-toggle" aria-expanded="false">Course outline (14 modules)<span class="chev" aria-hidden="true">&#9662;</span></button>
-    <ol class="card-outline-list">
-      <li><span class="n">01</span>MEL: History &amp; Variations</li>
-      <li><span class="n">02</span>Theory of Change</li>
-      <li><span class="n">03</span>Indicator Design</li>
-      <li><span class="n">04</span>Baselines &amp; Targets</li>
-      <li><span class="n">05</span>Data Collection</li>
-      <li><span class="n">06</span>Data Quality</li>
-      <li><span class="n">07</span>Quantitative Analysis</li>
-      <li><span class="n">08</span>Qualitative Analysis</li>
-      <li><span class="n">09</span>Evaluation Design</li>
-      <li><span class="n">10</span>Learning Systems</li>
-      <li><span class="n">11</span>MEL Technology</li>
-      <li><span class="n">12</span>MEL Leadership</li>
-      <li><span class="n">13</span>Capstone Project</li>
-      <li><span class="n">14</span>Build Your MEL System</li>
-    </ol>
-  </div>
-  <div class="card-actions">
-    <a class="card-cta" href="/courses/mel/">Open course &rarr;</a>
-    <a class="card-lexicon" href="/courses/mel/lexicon.html">Lexicon</a>
-  </div>
-</div>
-
-<!-- nothing-about-us -->
-<div class="course-card" data-track="gender">
-  <span class="card-badge">Free Flagship</span>
-  <div class="card-track">Gender &amp; Social</div>
-  <div class="card-title">Nothing About Us Without Us: Disability, Justice &amp; Development</div>
-  <div class="card-desc">A South-Asia-centred course on disability: from the social model and the CRPD to counting disability, accessibility, intersectionality, movements and disability-inclusive programming. </div>
-  <div class="card-meta"><span>9 modules</span> &middot; <span>Companion lab</span> &middot; <span>Self-paced</span></div>
-  <div class="card-outline-wrap">
-    <button class="card-outline-toggle" aria-expanded="false">Course outline (9 modules)<span class="chev" aria-hidden="true">&#9662;</span></button>
-    <ol class="card-outline-list">
-      <li><span class="n">01</span>Models &amp; History</li>
-      <li><span class="n">02</span>The Rights Architecture (CRPD, RPwD)</li>
-      <li><span class="n">03</span>Counting Disability &amp; the Politics of Data</li>
-      <li><span class="n">04</span>Barriers &amp; Accessibility</li>
-      <li><span class="n">05</span>Disability &amp; Development</li>
-      <li><span class="n">06</span>Intersectionality</li>
-      <li><span class="n">07</span>Inclusive Programming &amp; MEL</li>
-      <li><span class="n">08</span>Voice, Movements &amp; Culture</li>
-      <li><span class="n">09</span>Practice, Ethics &amp; Allyship</li>
-    </ol>
-  </div>
-  <div class="card-actions">
-    <a class="card-cta" href="/courses/nothing-about-us/">Open course &rarr;</a>
-    <a class="card-lexicon" href="/courses/nothing-about-us/lexicon.html">Lexicon</a>
-  </div>
-</div>
-
-<!-- causal -->
-<div class="course-card" data-track="mel">
-  <span class="card-badge">Free Flagship</span>
-  <div class="card-track">MEL &amp; Data</div>
-  <div class="card-title">Causal Inference for Development: Designs, Estimators &amp; Judgement</div>
-  <div class="card-desc">A free, design-based course in causal inference: potential outcomes, the estimator toolkit from randomisation to synthetic control and causal machine learning, with R and Stata and Indian programme cases.</div>
-  <div class="card-meta"><span>13 modules</span> &middot; <span>60 lexicon terms</span> &middot; <span>Self-paced</span></div>
-  <div class="card-outline-wrap">
-    <button class="card-outline-toggle" aria-expanded="false">Course outline (13 modules)<span class="chev" aria-hidden="true">&#9662;</span></button>
-    <ol class="card-outline-list">
-      <li><span class="n">01</span>The Counterfactual Problem</li>
-      <li><span class="n">02</span>Selection Bias</li>
-      <li><span class="n">03</span>Causal Graphs (DAGs)</li>
-      <li><span class="n">04</span>Randomisation &amp; the RCT</li>
-      <li><span class="n">05</span>Matching &amp; Propensity Scores</li>
-      <li><span class="n">06</span>Instrumental Variables</li>
-      <li><span class="n">07</span>Regression Discontinuity</li>
-      <li><span class="n">08</span>Difference-in-Differences</li>
-      <li><span class="n">09</span>Synthetic Control</li>
-      <li><span class="n">10</span>Causal Machine Learning</li>
-      <li><span class="n">11</span>Reading an Evaluation</li>
-      <li><span class="n">12</span>No Counterfactual</li>
-      <li><span class="n">13</span>Capstone Project</li>
-    </ol>
-  </div>
-  <div class="card-actions">
-    <a class="card-cta" href="/courses/causal/">Open course &rarr;</a>
-    <a class="card-lexicon" href="/courses/causal/lexicon.html">Lexicon</a>
-  </div>
-</div>
-
-<!-- dataviz -->
-<div class="course-card" data-track="mel">
-  <span class="card-badge">Free Flagship</span>
-  <div class="card-track">MEL &amp; Data</div>
-  <div class="card-title">Seeing Data: Visualization for Impact</div>
-  <div class="card-desc">A flagship course on data visualization for development professionals: principles, design and tools to communicate data effectively for social impact, from visual encoding to M&amp;E dashboards.</div>
-  <div class="card-meta"><span>12 modules</span> &middot; <span>Self-paced</span> &middot; <span>Hands-on</span></div>
-  <div class="card-outline-wrap">
-    <button class="card-outline-toggle" aria-expanded="false">Course outline (12 modules)<span class="chev" aria-hidden="true">&#9662;</span></button>
-    <ol class="card-outline-list">
-      <li><span class="n">01</span>Why Visualize?</li>
-      <li><span class="n">02</span>Data Types &amp; Quality</li>
-      <li><span class="n">03</span>Visual Encoding</li>
-      <li><span class="n">04</span>Color &amp; Accessibility</li>
-      <li><span class="n">05</span>Chart Selection</li>
-      <li><span class="n">06</span>Design Process</li>
-      <li><span class="n">07</span>Storytelling</li>
-      <li><span class="n">08</span>Tool Survey</li>
-      <li><span class="n">09</span>Interactive Viz</li>
-      <li><span class="n">10</span>M&amp;E Dashboards</li>
-      <li><span class="n">11</span>Advanced Topics</li>
-      <li><span class="n">12</span>Capstone Project</li>
-    </ol>
-  </div>
-  <div class="card-actions">
-    <a class="card-cta" href="/courses/dataviz/">Open course &rarr;</a>
-    <a class="card-lexicon" href="/courses/dataviz/lexicon.html">Lexicon</a>
-  </div>
-</div>
-
-<!-- powerBI -->
-<div class="course-card" data-track="mel">
-  <span class="card-badge">Free Flagship</span>
-  <div class="card-track">MEL &amp; Data</div>
-  <div class="card-title">Power BI for Practitioners</div>
-  <div class="card-desc">A free, hands-on Power BI flagship for South Asian development practitioners, build honest dashboards from real survey data: Power Query, star schemas, DAX and visualisation ethics, free-tier friendly.</div>
-  <div class="card-meta"><span>8 modules</span> &middot; <span>68 lexicon terms</span> &middot; <span>Self-paced</span></div>
-  <div class="card-outline-wrap">
-    <button class="card-outline-toggle" aria-expanded="false">Course outline (8 modules)<span class="chev" aria-hidden="true">&#9662;</span></button>
-    <ol class="card-outline-list">
-      <li><span class="n">01</span>Getting Power BI Free</li>
-      <li><span class="n">02</span>Get Data</li>
-      <li><span class="n">03</span>Power Query</li>
-      <li><span class="n">04</span>Data Modelling</li>
-      <li><span class="n">05</span>DAX Foundations</li>
-      <li><span class="n">06</span>Visualisation</li>
-      <li><span class="n">07</span>Report Design</li>
-      <li><span class="n">08</span>Sharing &amp; Limits</li>
-    </ol>
-  </div>
-  <div class="card-actions">
-    <a class="card-cta" href="/courses/powerBI/powerbi.html">Open course &rarr;</a>
-    <a class="card-lexicon" href="/courses/powerBI/lexicon.html">Lexicon</a>
-  </div>
-</div>
-
-<!-- devai -->
-<div class="course-card" data-track="mel">
-  <span class="card-badge">Free Flagship</span>
-  <div class="card-track">MEL &amp; Data</div>
-  <div class="card-title">AI for Impact: Data Monitoring &amp; Evaluation in Development</div>
-  <div class="card-desc">Learn when and how to use AI tools in development M&amp;E: from data collection and computer vision to algorithmic targeting and ethical frameworks. Evidence-based, with South Asian and African case studies.</div>
-  <div class="card-meta"><span>12 modules</span> &middot; <span>60 lexicon terms</span> &middot; <span>Self-paced</span></div>
-  <div class="card-outline-wrap">
-    <button class="card-outline-toggle" aria-expanded="false">Course outline (12 modules)<span class="chev" aria-hidden="true">&#9662;</span></button>
-    <ol class="card-outline-list">
-      <li><span class="n">01</span>AI in M&amp;E: An Overview</li>
-      <li><span class="n">02</span>Needs Assessment</li>
-      <li><span class="n">03</span>AI for Data Collection</li>
-      <li><span class="n">04</span>Computer Vision &amp; Geospatial</li>
-      <li><span class="n">05</span>NLP for Qualitative Data</li>
-      <li><span class="n">06</span>Algorithmic Targeting</li>
-      <li><span class="n">07</span>Real-Time Monitoring</li>
-      <li><span class="n">08</span>Adaptive Programming</li>
-      <li><span class="n">09</span>Limits of AI in Causal Inference</li>
-      <li><span class="n">10</span>Ethics, Bias &amp; Accountability</li>
-      <li><span class="n">11</span>Context Assessment: Case Studies</li>
-      <li><span class="n">12</span>Strategy Building</li>
-    </ol>
-  </div>
-  <div class="card-actions">
-    <a class="card-cta" href="/courses/devai/">Open course &rarr;</a>
-    <a class="card-lexicon" href="/courses/devai/lexicon.html">Lexicon</a>
-  </div>
-</div>
-
-<!-- gender -->
-<div class="course-card" data-track="gender">
-  <span class="card-badge">Free Flagship</span>
-  <div class="card-track">Gender &amp; Social</div>
-  <div class="card-title">Gender Studies: Feminisms, Power &amp; Social Change</div>
-  <div class="card-desc">A flagship course on feminist theory, gender &amp; power, care work, law, movements, and development practice: with a deep South Asian focus.</div>
-  <div class="card-meta"><span>16 modules</span> &middot; <span>75 lexicon terms</span> &middot; <span>Self-paced</span></div>
-  <div class="card-outline-wrap">
-    <button class="card-outline-toggle" aria-expanded="false">Course outline (16 modules)<span class="chev" aria-hidden="true">&#9662;</span></button>
-    <ol class="card-outline-list">
-      <li><span class="n">01</span>What is Gender?</li>
-      <li><span class="n">02</span>History of Feminist Thought</li>
-      <li><span class="n">03</span>Intersectionality</li>
-      <li><span class="n">04</span>Political Economy of Gender</li>
-      <li><span class="n">05</span>Care Work &amp; Social Reproduction</li>
-      <li><span class="n">06</span>Gender &amp; Labour Markets</li>
-      <li><span class="n">07</span>Personal Laws &amp; Legal Pluralism</li>
-      <li><span class="n">08</span>Sexual Violence, Law &amp; Justice</li>
-      <li><span class="n">09</span>Women&rsquo;s Political Representation</li>
-      <li><span class="n">10</span>Women&rsquo;s Movements in India</li>
-      <li><span class="n">11</span>Gender &amp; Caste</li>
-      <li><span class="n">12</span>Masculinities &amp; Non-Conforming Identities</li>
-      <li><span class="n">13</span>Gender in Development Practice</li>
-      <li><span class="n">14</span>Gender, Media &amp; Digital Spaces</li>
-      <li><span class="n">15</span>South Asia Comparative</li>
-      <li><span class="n">16</span>Capstone Project</li>
-    </ol>
-  </div>
-  <div class="card-actions">
-    <a class="card-cta" href="/courses/gender/">Open course &rarr;</a>
-    <a class="card-lexicon" href="/courses/gender/lexicon.html">Lexicon</a>
-  </div>
-</div>
-
-<!-- sel -->
-<div class="course-card" data-track="gender">
-  <span class="card-badge">Free Flagship</span>
-  <div class="card-track">Gender &amp; Social</div>
-  <div class="card-title">Social-Emotional Learning for Development Practice</div>
-  <div class="card-desc">How social-emotional competencies shape effective development practice: drawing on CASEL, SEE Learning, WHO Life Skills, Delhi&rsquo;s Happiness Curriculum, Indian indigenous traditions and NEP 2020.</div>
-  <div class="card-meta"><span>13 modules</span> &middot; <span>60 lexicon terms</span> &middot; <span>Self-paced</span></div>
-  <div class="card-outline-wrap">
-    <button class="card-outline-toggle" aria-expanded="false">Course outline (13 modules)<span class="chev" aria-hidden="true">&#9662;</span></button>
-    <ol class="card-outline-list">
-      <li><span class="n">01</span>What is SEL?</li>
-      <li><span class="n">02</span>Self-Awareness</li>
-      <li><span class="n">03</span>Self-Management</li>
-      <li><span class="n">04</span>Social Awareness</li>
-      <li><span class="n">05</span>Relationship Skills</li>
-      <li><span class="n">06</span>Decision-Making</li>
-      <li><span class="n">07</span>NEP 2020 &amp; SEL</li>
-      <li><span class="n">08</span>Facilitation Skills</li>
-      <li><span class="n">09</span>Trauma-Informed Practice</li>
-      <li><span class="n">10</span>Conflict Resolution</li>
-      <li><span class="n">11</span>Wellbeing &amp; Burnout</li>
-      <li><span class="n">12</span>Measuring SEL</li>
-      <li><span class="n">13</span>Capstone Project</li>
-    </ol>
-  </div>
-  <div class="card-actions">
-    <a class="card-cta" href="/courses/sel/">Open course &rarr;</a>
-    <a class="card-lexicon" href="/courses/sel/lexicon.html">Lexicon</a>
-  </div>
-</div>
-
-<!-- law -->
-<div class="course-card" data-track="law">
-  <span class="card-badge">Free Flagship</span>
-  <div class="card-track">Law &amp; Governance</div>
-  <div class="card-title">Constitution &amp; Law for Development Practice</div>
-  <div class="card-desc">A practitioner&rsquo;s guide to constitutional law and rights-based frameworks across South Asia: from basic structure doctrine to PIL, Article 21, digital rights and climate justice, grounded in real case law.</div>
-  <div class="card-meta"><span>13 modules</span> &middot; <span>65 lexicon terms</span> &middot; <span>Self-paced</span></div>
-  <div class="card-outline-wrap">
-    <button class="card-outline-toggle" aria-expanded="false">Course outline (13 modules)<span class="chev" aria-hidden="true">&#9662;</span></button>
-    <ol class="card-outline-list">
-      <li><span class="n">01</span>Making of the Constitution</li>
-      <li><span class="n">02</span>Fundamental Rights</li>
-      <li><span class="n">03</span>DPSPs &amp; Duties</li>
-      <li><span class="n">04</span>Federal Structure</li>
-      <li><span class="n">05</span>Judiciary &amp; PIL</li>
-      <li><span class="n">06</span>Article 21 &amp; Life</li>
-      <li><span class="n">07</span>Social Justice</li>
-      <li><span class="n">08</span>Rights-Based Laws</li>
-      <li><span class="n">09</span>Criminal Justice</li>
-      <li><span class="n">10</span>Environmental Law</li>
-      <li><span class="n">11</span>Digital Rights</li>
-      <li><span class="n">12</span>Comparative South Asia</li>
-      <li><span class="n">13</span>Capstone</li>
-    </ol>
-  </div>
-  <div class="card-actions">
-    <a class="card-cta" href="/courses/law/">Open course &rarr;</a>
-    <a class="card-lexicon" href="/courses/law/lexicon.html">Lexicon</a>
-  </div>
-</div>
-
-<!-- poa -->
-<div class="course-card" data-track="law">
-  <span class="card-badge">Free Flagship</span>
-  <div class="card-track">Law &amp; Governance</div>
-  <div class="card-title">Politics of Aspiration: Rights, Insurance &amp; Social Mobility</div>
-  <div class="card-desc">How India&rsquo;s rights-based architecture (RTI, NREGA, Food Security, Forest Rights) creates enabling conditions for poor households to imagine and pursue better futures.</div>
-  <div class="card-meta"><span>13 modules</span> &middot; <span>60 lexicon terms</span> &middot; <span>Self-paced</span></div>
-  <div class="card-outline-wrap">
-    <button class="card-outline-toggle" aria-expanded="false">Course outline (13 modules)<span class="chev" aria-hidden="true">&#9662;</span></button>
-    <ol class="card-outline-list">
-      <li><span class="n">01</span>What is Aspiration?</li>
-      <li><span class="n">02</span>Risk &amp; Insurance</li>
-      <li><span class="n">03</span>India 1947-1991</li>
-      <li><span class="n">04</span>Right to Information</li>
-      <li><span class="n">05</span>NREGA</li>
-      <li><span class="n">06</span>Land &amp; Food Security</li>
-      <li><span class="n">07</span>Education &amp; Learning</li>
-      <li><span class="n">08</span>Gender &amp; Caste</li>
-      <li><span class="n">09</span>Migration</li>
-      <li><span class="n">10</span>South Asia Comparative</li>
-      <li><span class="n">11</span>Future Challenges</li>
-      <li><span class="n">12</span>Practitioner Synthesis</li>
-      <li><span class="n">13</span>Capstone Project</li>
-    </ol>
-  </div>
-  <div class="card-actions">
-    <a class="card-cta" href="/courses/poa/">Open course &rarr;</a>
-    <a class="card-lexicon" href="/courses/poa/lexicon.html">Lexicon</a>
-  </div>
-</div>
-
-<!-- media -->
-<div class="course-card" data-track="communication">
-  <span class="card-badge">Free Flagship</span>
-  <div class="card-track">Communication</div>
-  <div class="card-title">Media for Development: Communicating Impact</div>
-  <div class="card-desc">A rigorous course on development communication, ethical storytelling, and media impact: from exploitative imagery to participatory media, with a deep focus on Indian models.</div>
-  <div class="card-meta"><span>12 modules</span> &middot; <span>65 lexicon terms</span> &middot; <span>Self-paced</span></div>
-  <div class="card-outline-wrap">
-    <button class="card-outline-toggle" aria-expanded="false">Course outline (12 modules)<span class="chev" aria-hidden="true">&#9662;</span></button>
-    <ol class="card-outline-list">
-      <li><span class="n">01</span>The Cause-Impact Gap</li>
-      <li><span class="n">02</span>Post-Humanitarianism</li>
-      <li><span class="n">03</span>Who Tells the Story?</li>
-      <li><span class="n">04</span>Exploitative Imagery</li>
-      <li><span class="n">05</span>Consent &amp; Power</li>
-      <li><span class="n">06</span>Communicating Failure</li>
-      <li><span class="n">07</span>PARI &amp; Rural Journalism</li>
-      <li><span class="n">08</span>Khabar Lahariya</li>
-      <li><span class="n">09</span>Video Volunteers</li>
-      <li><span class="n">10</span>Data Journalism</li>
-      <li><span class="n">11</span>AI, Deepfakes &amp; Ethics</li>
-      <li><span class="n">12</span>Capstone Strategy</li>
-    </ol>
-  </div>
-  <div class="card-actions">
-    <a class="card-cta" href="/courses/media/">Open course &rarr;</a>
-    <a class="card-lexicon" href="/courses/media/lexicon.html">Lexicon</a>
-  </div>
-</div>
-
-<!-- gandhi -->
-<div class="course-card" data-track="philosophy">
-  <span class="card-badge">Free Flagship</span>
-  <div class="card-track">Philosophy</div>
-  <div class="card-title">Gandhi&rsquo;s Political Thought: Philosophy for Praxis</div>
-  <div class="card-desc">A comprehensive journey through Gandhi&rsquo;s political thought, from Swaraj and Satyagraha to Gram Swaraj and Trusteeship, with an interactive lexicon of 55+ annotated terms.</div>
-  <div class="card-meta"><span>13 modules</span> &middot; <span>55+ lexicon terms</span> &middot; <span>Self-paced</span></div>
-  <div class="card-outline-wrap">
-    <button class="card-outline-toggle" aria-expanded="false">Course outline (13 modules)<span class="chev" aria-hidden="true">&#9662;</span></button>
-    <ol class="card-outline-list">
-      <li><span class="n">01</span>What is Politics?</li>
-      <li><span class="n">02</span>Swaraj</li>
-      <li><span class="n">03</span>Satya &amp; Ahimsa</li>
-      <li><span class="n">04</span>Satyagraha</li>
-      <li><span class="n">05</span>Constructive Programme</li>
-      <li><span class="n">06</span>Tapasya &amp; Suffering</li>
-      <li><span class="n">07</span>Swadeshi &amp; Khadi</li>
-      <li><span class="n">08</span>Trusteeship</li>
-      <li><span class="n">09</span>Gram Swaraj</li>
-      <li><span class="n">10</span>The Karyakarta</li>
-      <li><span class="n">11</span>Communal Harmony</li>
-      <li><span class="n">12</span>Contemporary Applications</li>
-      <li><span class="n">13</span>Capstone Project</li>
-    </ol>
-  </div>
-  <div class="card-actions">
-    <a class="card-cta" href="/courses/gandhi/">Open course &rarr;</a>
-    <a class="card-lexicon" href="/courses/gandhi/lexicon.html">Lexicon</a>
-  </div>
-</div>
-
-<!-- social-movements -->
-<div class="course-card" data-track="philosophy">
-  <span class="card-badge">Free Flagship</span>
-  <div class="card-track">Philosophy</div>
-  <div class="card-title">Social Movements &amp; Protests: Theory and South Asian Practice</div>
-  <div class="card-desc">A rigorous, South Asia-first flagship on how movements form, act, and change society, collective action and contentious politics (Tilly, Tarrow), framing, repertoires, nonviolent resistance (Gene Sharp, Chenoweth), grounded in real cases: Chipko, Narmada, anti-caste assertion, the farmers&rsquo; protest, Shaheen Bagh, and the 2024&ndash;26 Gen Z wave (Bangladesh, Nepal, India).</div>
-  <div class="card-meta"><span>13 modules</span> &middot; <span>48 lexicon terms</span> &middot; <span>Self-paced</span></div>
-  <div class="card-outline-wrap">
-    <button class="card-outline-toggle" aria-expanded="false">Course outline (13 modules)<span class="chev" aria-hidden="true">&#9662;</span></button>
-    <ol class="card-outline-list">
-      <li><span class="n">01</span>What Is a Social Movement?</li>
-      <li><span class="n">02</span>Why Movements Emerge</li>
-      <li><span class="n">03</span>Framing and Collective Identity</li>
-      <li><span class="n">04</span>Repertoires of Contention</li>
-      <li><span class="n">05</span>Nonviolent Resistance and People Power</li>
-      <li><span class="n">06</span>Gandhi and the Freedom Struggle</li>
-      <li><span class="n">07</span>Environmental and Land Movements</li>
-      <li><span class="n">08</span>Caste, Dalit and Adivasi Assertion</li>
-      <li><span class="n">09</span>Farmers and Workers Movements</li>
-      <li><span class="n">10</span>Feminist and Gender Movements</li>
-      <li><span class="n">11</span>Digital and Networked Activism</li>
-      <li><span class="n">12</span>Repression, Backlash and Outcomes</li>
-      <li><span class="n">13</span>Movements Across South Asia + Capstone</li>
-    </ol>
-  </div>
-  <div class="card-actions">
-    <a class="card-cta" href="/courses/social-movements/">Open course &rarr;</a>
-    <a class="card-lexicon" href="/courses/social-movements/lexicon.html">Lexicon</a>
-  </div>
-</div>
-
-<!-- intervention -->
-<div class="course-card" data-track="practice">
-  <span class="card-badge">Free Flagship</span>
-  <div class="card-track">Practice &amp; Design</div>
-  <div class="card-title">Designing What Works: Development Interventions from Model to Scale</div>
-  <div class="card-desc">The missing craft between policy and evaluation: how to design a development intervention that works and survives scale. Dissects the models proven at population scale (graduation, cash transfers, ASHA, SHGs, teaching at the right level), the principles behind them, and why proven pilots collapse when multiplied. Grounded in NRLM, DBT, Pratham and BRAC.</div>
-  <div class="card-meta"><span>14 modules</span> &middot; <span>50+ lexicon terms</span> &middot; <span>South Asia focus</span></div>
-  <div class="card-outline-wrap">
-    <button class="card-outline-toggle" aria-expanded="false">Course outline (14 modules)<span class="chev" aria-hidden="true">&#9662;</span></button>
-    <ol class="card-outline-list">
-      <li><span class="n">01</span>The Intervention Mindset</li>
-      <li><span class="n">02</span>Diagnosing the Problem</li>
-      <li><span class="n">03</span>Theory of Change as Design</li>
-      <li><span class="n">04</span>Cash: Transfers &amp; Delivery Rails</li>
-      <li><span class="n">05</span>Bundles: The Graduation Approach</li>
-      <li><span class="n">06</span>Frontline Workers &amp; the Last Mile</li>
-      <li><span class="n">07</span>Institutions of the Poor: SHGs</li>
-      <li><span class="n">08</span>Getting the Level Right</li>
-      <li><span class="n">09</span>The Delivery Chain</li>
-      <li><span class="n">10</span>Incentives, Targeting &amp; Cost</li>
-      <li><span class="n">11</span>Why Things Don&rsquo;t Scale</li>
-      <li><span class="n">12</span>Pathways to Scale</li>
-      <li><span class="n">13</span>Designing for Adaptation</li>
-      <li><span class="n">14</span>Design Studio</li>
-    </ol>
-  </div>
-  <div class="card-actions">
-    <a class="card-cta" href="/courses/intervention/">Open course &rarr;</a>
-    <a class="card-lexicon" href="/courses/intervention/lexicon.html">Lexicon</a>
-  </div>
-</div>
-
-<!-- esg -->
-<div class="course-card" data-track="economics">
-  <span class="card-badge">Free Flagship</span>
-  <div class="card-track">Policy</div>
-  <div class="card-title">Sustainability, ESG &amp; Corporate Responsibility for Development Practice</div>
-  <div class="card-desc">Corporate money and corporate conduct in India. Section 135 and Schedule VII, designing a CSR portfolio against a real district, negotiating an agreement that survives a March deadline, measurement a chief financial officer will certify, human rights due diligence in the value chain, emissions and water, and reading a BRSR properly.</div>
-  <div class="card-meta"><span>13 modules</span> &middot; <span>63 lexicon terms</span> &middot; <span>South Asia focus</span></div>
-  <div class="card-outline-wrap">
-    <button class="card-outline-toggle" aria-expanded="false">Course outline (13 modules)<span class="chev" aria-hidden="true">&#9662;</span></button>
-    <ol class="card-outline-list">
-      <li><span class="n">01</span>The Corporation as a Development Actor</li>
-      <li><span class="n">02</span>Reading a Company Before You Meet It</li>
-      <li><span class="n">03</span>Designing a Portfolio Against a Real District</li>
-      <li><span class="n">04</span>Choosing and Negotiating with a Partner</li>
-      <li><span class="n">05</span>Building Measurement a CFO Will Certify</li>
-      <li><span class="n">06</span>Impact Assessment Under Rule 8(3)</li>
-      <li><span class="n">07</span>The Value Chain as a Risk Surface</li>
-      <li><span class="n">08</span>The E. What a Company Actually Emits</li>
-      <li><span class="n">09</span>The S. The Workforce a Company Does Not Employ</li>
-      <li><span class="n">10</span>The G: Governance as the Predictor</li>
-      <li><span class="n">11</span>Reading and Writing a BRSR</li>
-      <li><span class="n">12</span>Global Frameworks, Ratings and the Money</li>
-      <li><span class="n">13</span>Capstone. A Three-Year Strategy</li>
-    </ol>
-  </div>
-  <div class="card-actions">
-    <a class="card-cta" href="/courses/esg/">Open course &rarr;</a>
-    <a class="card-lexicon" href="/courses/esg/lexicon.html">Lexicon</a>
-  </div>
-</div>
-
-<!-- llms -->
-<div class="course-card" data-track="mel">
-  <span class="card-badge">Free Flagship</span>
-  <div class="card-track">MEL &amp; Data</div>
-  <div class="card-title">Language Models for Development Research</div>
-  <div class="card-desc">Using language models as a research instrument. Text as data, how a model is built and tuned, writing a codebook a model can follow, validating its coding against human coders, extraction and retrieval over evaluation reports and court judgments, agents, and what the Digital Personal Data Protection Act 2023 asks of a research team.</div>
-  <div class="card-meta"><span>13 modules</span> &middot; <span>61 lexicon terms</span> &middot; <span>South Asia focus</span></div>
-  <div class="card-outline-wrap">
-    <button class="card-outline-toggle" aria-expanded="false">Course outline (13 modules)<span class="chev" aria-hidden="true">&#9662;</span></button>
-    <ol class="card-outline-list">
-      <li><span class="n">01</span>Text as Data</li>
-      <li><span class="n">02</span>How a Language Model Works</li>
-      <li><span class="n">03</span>From Pretraining to the Assistant</li>
-      <li><span class="n">04</span>Prompting as Measurement</li>
-      <li><span class="n">05</span>Choosing and Evaluating a Model</li>
-      <li><span class="n">06</span>The Model as Coder</li>
-      <li><span class="n">07</span>Fine-Tuning and Small Models</li>
-      <li><span class="n">08</span>From Notebook to Pipeline</li>
-      <li><span class="n">09</span>Extraction and Summarisation</li>
-      <li><span class="n">10</span>Retrieval Over Your Documents</li>
-      <li><span class="n">11</span>Agents and Tool Use</li>
-      <li><span class="n">12</span>Law, Ethics and Disclosure</li>
-      <li><span class="n">13</span>Capstone: A Validated Pipeline</li>
-    </ol>
-  </div>
-  <div class="card-actions">
-    <a class="card-cta" href="/courses/llms/">Open course &rarr;</a>
-    <a class="card-lexicon" href="/courses/llms/lexicon.html">Lexicon</a>
-  </div>
-</div>
-
-<!-- gender-mel -->
-<div class="course-card" data-track="gender">
-  <span class="card-badge">Free Flagship</span>
-  <div class="card-track">Gender</div>
-  <div class="card-title">Gender-Sensitive Monitoring, Evaluation &amp; Learning</div>
-  <div class="card-desc">Counting women is not measuring gender. Analysis frameworks beyond sex-disaggregation, intersectionality as a sample-size problem, indicators that detect who decides, empowerment measured as Kabeer defined it, unpaid care read off India&rsquo;s Time Use Surveys with the denominators intact, violence measured under safety protocols, feminist evaluation, and the marker and budget systems that claim to hold anyone to account.</div>
-  <div class="card-meta"><span>13 modules</span> &middot; <span>58 lexicon terms</span> &middot; <span>South Asia focus</span></div>
-  <div class="card-outline-wrap">
-    <button class="card-outline-toggle" aria-expanded="false">Course outline (13 modules)<span class="chev" aria-hidden="true">&#9662;</span></button>
-    <ol class="card-outline-list">
-      <li><span class="n">01</span>Sex-Disaggregation Is Not Gender Analysis</li>
-      <li><span class="n">02</span>Four Frameworks, and What Each One Can Measure</li>
-      <li><span class="n">03</span>Intersectionality as a Measurement Problem</li>
-      <li><span class="n">04</span>A Theory of Change With Gender Actually In It</li>
-      <li><span class="n">05</span>Indicators Beyond the Headcount</li>
-      <li><span class="n">06</span>Measuring Empowerment Without Measuring Compliance</li>
-      <li><span class="n">07</span>Time Use and Unpaid Care: the Denominator Decides</li>
-      <li><span class="n">08</span>Measuring Violence, Safely</li>
-      <li><span class="n">09</span>Who Asks, Who Answers, Who Is Never in the Frame</li>
-      <li><span class="n">10</span>Feminist Evaluation and the Politics of a Finding</li>
-      <li><span class="n">11</span>Qualitative, Participatory and Mixed, Done Seriously</li>
-      <li><span class="n">12</span>Markers, Budgets and the Accountability Gap</li>
-      <li><span class="n">13</span>Capstone: Design a Gender-Responsive MEL System</li>
-    </ol>
-  </div>
-  <div class="card-actions">
-    <a class="card-cta" href="/courses/gender-mel/">Open course &rarr;</a>
-    <a class="card-lexicon" href="/courses/gender-mel/lexicon.html">Lexicon</a>
-  </div>
-</div>
-
-<!-- social-protection -->
-<div class="course-card" data-track="economics">
-  <span class="card-badge">Free Flagship</span>
-  <div class="card-track">Economics &amp; Policy</div>
-  <div class="card-title">Social Protection and Welfare Delivery in India</div>
-  <div class="card-desc">How India protects people against hunger, old age, illness and lost work, and whom the machinery misses. The National Food Security Act and the ration shop, identification and Aadhaar, payments to bank accounts, the 2025 rural work guarantee that replaced MGNREGA, pensions, cash for farmers and mothers, health cover, anganwadis and school meals, the Code on Social Security and e-Shram, and the courts and social audits that hold the system to account.</div>
-  <div class="card-meta"><span>13 modules</span> &middot; <span>50 lexicon terms</span> &middot; <span>India focus</span></div>
-  <div class="card-outline-wrap">
-    <button class="card-outline-toggle" aria-expanded="false">Course outline (13 modules)<span class="chev" aria-hidden="true">&#9662;</span></button>
-    <ol class="card-outline-list">
-      <li><span class="n">01</span>What Social Protection Is, and What India Spends on It</li>
-      <li><span class="n">02</span>Food Security, the NFSA and the Public Distribution System</li>
-      <li><span class="n">03</span>Who Gets Counted: Identification, Targeting and Exclusion</li>
-      <li><span class="n">04</span>Paying People: DBT, Aadhaar and the Last Mile</li>
-      <li><span class="n">05</span>Rural Work Guarantees, from MGNREGA to the 2025 Act</li>
-      <li><span class="n">06</span>Pensions for Old Age, Widowhood and Disability</li>
-      <li><span class="n">07</span>Cash for Farmers and for Women</li>
-      <li><span class="n">08</span>Health Protection and Maternity Benefits</li>
-      <li><span class="n">09</span>Children, Anganwadis and School Meals</li>
-      <li><span class="n">10</span>Informal Workers, the Social Security Code and e-Shram</li>
-      <li><span class="n">11</span>Grievances, Social Audits and the Right to Food Case</li>
-      <li><span class="n">12</span>Measuring Coverage, Adequacy and Leakage</li>
-      <li><span class="n">13</span>Capstone: Redesigning a Scheme for a Real District</li>
-    </ol>
-  </div>
-  <div class="card-actions">
-    <a class="card-cta" href="/courses/social-protection/">Open course &rarr;</a>
-    <a class="card-lexicon" href="/courses/social-protection/lexicon.html">Lexicon</a>
-  </div>
-</div>
-
-<!-- nvc-rj -->
-<div class="course-card" data-track="philosophy">
-  <span class="card-badge">Free Flagship</span>
-  <div class="card-track">Philosophy</div>
-  <div class="card-title">Nonviolence in Practice: Communication, Resistance &amp; Repair</div>
-  <div class="card-desc">Three canonical traditions of applied nonviolence taught at depth (Nonviolent Communication (Rosenberg), Non-Violent Resistance / New Authority (Omer), and Restorative Justice (Zehr)) with their indigenous and South Asian roots, feminist and decolonial critiques, and facilitation fieldcraft.</div>
-  <div class="card-meta"><span>11 modules + capstone</span> &middot; <span>48 lexicon terms</span> &middot; <span>South Asia focus</span></div>
-  <div class="card-outline-wrap">
-    <button class="card-outline-toggle" aria-expanded="false">Course outline (11 modules)<span class="chev" aria-hidden="true">&#9662;</span></button>
-    <ol class="card-outline-list">
-      <li><span class="n">01</span>The Practice of Nonviolence</li>
-      <li><span class="n">02</span>NVC Foundations</li>
-      <li><span class="n">03</span>The Four Components (OFNR)</li>
-      <li><span class="n">04</span>Empathy &amp; the Uses of Force</li>
-      <li><span class="n">05</span>NVR &amp; New Authority</li>
-      <li><span class="n">06</span>NVR in Action</li>
-      <li><span class="n">07</span>The Restorative Approach</li>
-      <li><span class="n">08</span>Restorative Practices</li>
-      <li><span class="n">09</span>Roots, Power &amp; Critique</li>
-      <li><span class="n">10</span>Choosing &amp; Combining the Practices</li>
-      <li><span class="n">11</span>Fieldcraft &amp; Facilitation</li>
-    </ol>
-  </div>
-  <div class="card-actions">
-    <a class="card-cta" href="/courses/nvc-rj/">Open course &rarr;</a>
-    <a class="card-lexicon" href="/courses/nvc-rj/lexicon.html">Lexicon</a>
-  </div>
-</div>
-
-  </div>
+<body class="lp">
+<a class="lp-skip" href="#main-content">Skip to content</a>
+<main class="page" id="main-content" tabindex="-1">
+<section class="hero two"><div><h1>Flagship courses</h1><p class="lede">Twenty-three free courses for people who design, run, fund and question development programmes in South Asia. Most take between 12 and 24 hours, at your own pace.</p>
+<p class="cont" id="continue" hidden><b></b> <span></span> <a href="/courses/">Continue</a></p></div>
+<form class="ask" data-right="2"><p class="from">A question from Gender-Sensitive Monitoring, Evaluation &amp; Learning</p><fieldset><legend>A livelihoods programme reports that 52 per cent of its participants were women. What can you conclude about its effect on gender inequality?</legend><label><input type="radio" name="q">That it reached women equitably, since the share exceeds half</label><label><input type="radio" name="q">That it is gender-transformative, because participation is the first stage of empowerment</label><label><input type="radio" name="q">Nothing on its own: it is a disaggregated output, not a measured outcome, and it says nothing about which women</label><label><input type="radio" name="q">That the sampling frame was biased towards women and the estimate needs reweighting</label></fieldset><p class="ans" role="status"></p></form></section>
+<h2>Where do you want to start?</h2><div class="picks" role="group" aria-label="Choose a starting point"><button type="button" aria-pressed="true" aria-controls="path0" data-path="0">I run a programme</button><button type="button" aria-pressed="false" aria-controls="path1" data-path="1">I measure results</button><button type="button" aria-pressed="false" aria-controls="path2" data-path="2">I work on policy or law</button><button type="button" aria-pressed="false" aria-controls="path3" data-path="3">I work on gender and rights</button></div>
+<div class="path" id="path0"><p class="sum">Four courses, about 80 hours in all. Take them in this order, or start at the one you need.</p><ol><li><a href="/courses/intervention/"><span class="pic"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#006d77"/><rect x="12" y="42" width="16" height="16" rx="0" fill="#ffddd2" /><path d="M34 50h10m-5 -5l5 5l-5 5" fill="none" stroke="#fffaf0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><rect x="52" y="18" width="10" height="10" rx="0" fill="#ffddd2" /><rect x="52" y="31" width="10" height="10" rx="0" fill="#e29578" /><rect x="52" y="44" width="10" height="10" rx="0" fill="#e29578" /><rect x="52" y="57" width="10" height="10" rx="0" fill="#e29578" /><rect x="52" y="70" width="10" height="10" rx="0" fill="#ffddd2" /><rect x="65" y="18" width="10" height="10" rx="0" fill="#e29578" /><rect x="65" y="31" width="10" height="10" rx="0" fill="#e29578" /><rect x="65" y="44" width="10" height="10" rx="0" fill="#e29578" /><rect x="65" y="57" width="10" height="10" rx="0" fill="#ffddd2" /><rect x="65" y="70" width="10" height="10" rx="0" fill="#e29578" /><rect x="78" y="18" width="10" height="10" rx="0" fill="#e29578" /><rect x="78" y="31" width="10" height="10" rx="0" fill="#e29578" /><rect x="78" y="44" width="10" height="10" rx="0" fill="#ffddd2" /><rect x="78" y="57" width="10" height="10" rx="0" fill="#e29578" /><rect x="78" y="70" width="10" height="10" rx="0" fill="#e29578" /></svg></span><b>Designing What Works</b><span class="why">Start with designs that have already worked at scale, and what made them hold.</span><small>About 21 hours</small></a></li><li><a href="/courses/mel/"><span class="pic"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#0b525b"/><path d="M22 34h50" fill="none" stroke="#fffaf0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><path d="M72 40v26H22V40" fill="none" stroke="#ffca3a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 7"/><circle cx="22" cy="34" r="11" fill="#ff595e" /><circle cx="50" cy="34" r="11" fill="#ffca3a" /><circle cx="78" cy="34" r="11" fill="#8ac926" /></svg></span><b>The Evidence Question</b><span class="why">Turn your own design into a theory of change with indicators you can collect.</span><small>About 21 hours</small></a></li><li><a href="/courses/social-protection/"><span class="pic"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#3d348b"/><path d="M14 52A36 36 0 0 1 86 52z" fill="#f7b801"/><path d="M38 52A12 34 0 0 1 62 52z" fill="#f35b04"/><path d="M50 52v26a7 7 0 0 0 14 0" fill="none" stroke="#fffaf0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></svg></span><b>Social Protection and Welfare Delivery in India</b><span class="why">Learn which government entitlements your families should already be receiving.</span><small>About 20 hours</small></a></li><li><a href="/courses/nvc-rj/"><span class="pic"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#4a4e69"/><circle cx="50.0" cy="18.0" r="8" fill="#f2e9e4" /><circle cx="72.62741699796952" cy="27.372583002030478" r="8" fill="#c9ada7" /><circle cx="82.0" cy="50.0" r="8" fill="#ffb4a2" /><circle cx="72.62741699796952" cy="72.62741699796952" r="8" fill="#f2e9e4" /><circle cx="50.00000000000001" cy="82.0" r="8" fill="#c9ada7" /><circle cx="27.37258300203048" cy="72.62741699796953" r="8" fill="#ffb4a2" /><circle cx="18.0" cy="50.00000000000001" r="8" fill="#f2e9e4" /><circle cx="27.372583002030474" cy="27.372583002030485" r="8" fill="#c9ada7" /><circle cx="50" cy="50" r="7" fill="#ffd166" /></svg></span><b>Nonviolence in Practice</b><span class="why">Staff, partners and communities will disagree. This is how to hold those conversations.</span><small>About 18 hours</small></a></li></ol></div>
+<div class="path" id="path1" hidden><p class="sum">Four courses, about 79 hours in all. Take them in this order, or start at the one you need.</p><ol><li><a href="/courses/mel/"><span class="pic"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#0b525b"/><path d="M22 34h50" fill="none" stroke="#fffaf0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><path d="M72 40v26H22V40" fill="none" stroke="#ffca3a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 7"/><circle cx="22" cy="34" r="11" fill="#ff595e" /><circle cx="50" cy="34" r="11" fill="#ffca3a" /><circle cx="78" cy="34" r="11" fill="#8ac926" /></svg></span><b>The Evidence Question</b><span class="why">Get the questions and indicators right before choosing a method.</span><small>About 21 hours</small></a></li><li><a href="/courses/causal/"><span class="pic"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#5f0f40"/><path d="M14 66L46 58L86 22" fill="none" stroke="#ffb703" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" /><path d="M46 58L86 48" fill="none" stroke="#fffaf0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 8"/><path d="M86 27v16" fill="none" stroke="#fb8b24" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><path d="M46 14v72" fill="none" stroke="#fffaf0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".5"/></svg></span><b>Causal Inference for Development</b><span class="why">Learn what a comparison has to satisfy before you can say the programme caused the change.</span><small>About 20 hours</small></a></li><li><a href="/courses/gender-mel/"><span class="pic"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#6a2c70"/><rect x="18" y="28" width="16" height="56" rx="0" fill="#f9ed69" /><rect x="42" y="52" width="16" height="32" rx="0" fill="#f08a5d" /><path d="M76 16v68" fill="none" stroke="#fffaf0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><path d="M76 18h10" fill="none" stroke="#fffaf0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M76 31h6" fill="none" stroke="#fffaf0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M76 44h10" fill="none" stroke="#fffaf0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M76 57h6" fill="none" stroke="#fffaf0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M76 70h10" fill="none" stroke="#fffaf0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M76 83h6" fill="none" stroke="#fffaf0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></svg></span><b>Gender-Sensitive Monitoring, Evaluation &amp; Learning</b><span class="why">Measure who decides, as well as who attended.</span><small>About 20 hours</small></a></li><li><a href="/courses/dataviz/"><span class="pic"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#14213d"/><rect x="16" y="56" width="13" height="28" rx="0" fill="#fca311" /><rect x="35" y="42" width="13" height="42" rx="0" fill="#e5e5e5" /><rect x="54" y="50" width="13" height="34" rx="0" fill="#fca311" /><rect x="73" y="24" width="13" height="60" rx="0" fill="#e5e5e5" /><path d="M22 44L42 28L60 36L80 12" fill="none" stroke="#4cc9f0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /></svg></span><b>Seeing Data</b><span class="why">Put the result in a chart that a busy reader understands.</span><small>About 18 hours</small></a></li></ol></div>
+<div class="path" id="path2" hidden><p class="sum">Four courses, about 84 hours in all. Take them in this order, or start at the one you need.</p><ol><li><a href="/courses/pubpol/"><span class="pic"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#7b2d26"/><path d="M14 36L50 16L86 36z" fill="#ffd166"/><rect x="20" y="42" width="10" height="30" rx="0" fill="#fffaf0" /><rect x="38" y="42" width="10" height="30" rx="0" fill="#fffaf0" /><rect x="56" y="42" width="10" height="30" rx="0" fill="#fffaf0" /><rect x="72" y="42" width="10" height="30" rx="0" fill="#fffaf0" /><rect x="14" y="76" width="72" height="8" rx="0" fill="#ffd166" /></svg></span><b>Public Policy</b><span class="why">See how the state is built and how money moves through it.</span><small>About 24 hours</small></a></li><li><a href="/courses/law/"><span class="pic"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#22333b"/><path d="M50 18v62M34 82h32M20 30h60" fill="none" stroke="#eae0d5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><path d="M20 30L10 54h20zM80 30L70 54h20z" fill="none" stroke="#c6ac8f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M8 54h24a12 10 0 0 1 -24 0z" fill="#ffb703"/><path d="M68 54h24a12 10 0 0 1 -24 0z" fill="#ffb703"/></svg></span><b>Constitution &amp; Law for Development Practice</b><span class="why">Read the rights and judgments that bind that state.</span><small>About 20 hours</small></a></li><li><a href="/courses/social-protection/"><span class="pic"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#3d348b"/><path d="M14 52A36 36 0 0 1 86 52z" fill="#f7b801"/><path d="M38 52A12 34 0 0 1 62 52z" fill="#f35b04"/><path d="M50 52v26a7 7 0 0 0 14 0" fill="none" stroke="#fffaf0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></svg></span><b>Social Protection and Welfare Delivery in India</b><span class="why">Apply both to schemes, one entitlement at a time.</span><small>About 20 hours</small></a></li><li><a href="/courses/pubchoice/"><span class="pic"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#264653"/><rect x="20" y="48" width="60" height="36" rx="3" fill="#e9c46a" /><rect x="36" y="54" width="28" height="5" rx="0" fill="#264653" /><path d="M38 16h24v34h-24z" fill="#fffaf0"/><path d="M43 30l5 6l9 -12" fill="none" stroke="#e76f51" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></svg></span><b>Public Choice</b><span class="why">Ask why sensible rules still produce bad results.</span><small>About 20 hours</small></a></li></ol></div>
+<div class="path" id="path3" hidden><p class="sum">Four courses, about 78 hours in all. Take them in this order, or start at the one you need.</p><ol><li><a href="/courses/gender/"><span class="pic"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#9d0208"/><circle cx="38" cy="40" r="22" fill="#ffba08" style="mix-blend-mode:screen" opacity=".85"/><circle cx="62" cy="40" r="22" fill="#3a86ff" style="mix-blend-mode:screen" opacity=".85"/><circle cx="50" cy="60" r="22" fill="#8338ec" style="mix-blend-mode:screen" opacity=".85"/></svg></span><b>Gender Studies</b><span class="why">Read the arguments first, in the words of the people who made them.</span><small>About 24 hours</small></a></li><li><a href="/courses/law/"><span class="pic"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#22333b"/><path d="M50 18v62M34 82h32M20 30h60" fill="none" stroke="#eae0d5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><path d="M20 30L10 54h20zM80 30L70 54h20z" fill="none" stroke="#c6ac8f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M8 54h24a12 10 0 0 1 -24 0z" fill="#ffb703"/><path d="M68 54h24a12 10 0 0 1 -24 0z" fill="#ffb703"/></svg></span><b>Constitution &amp; Law for Development Practice</b><span class="why">Know which of those claims a court will enforce.</span><small>About 20 hours</small></a></li><li><a href="/courses/nothing-about-us/"><span class="pic"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#023e8a"/><path d="M12 80L60 44V80z" fill="#ffb703"/><path d="M60 44h9v9h8v9h8v9h6v9H60z" fill="#caf0f8"/><path d="M52 20a14 14 0 1 0 14 14" fill="none" stroke="#fffaf0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><circle cx="46" cy="12" r="5" fill="#fffaf0" /><path d="M46 20v12h12" fill="none" stroke="#fffaf0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /></svg></span><b>Nothing About Us Without Us</b><span class="why">Carry the rights frame into disability, where most programmes have not.</span><small>About 14 hours</small></a></li><li><a href="/courses/gender-mel/"><span class="pic"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#6a2c70"/><rect x="18" y="28" width="16" height="56" rx="0" fill="#f9ed69" /><rect x="42" y="52" width="16" height="32" rx="0" fill="#f08a5d" /><path d="M76 16v68" fill="none" stroke="#fffaf0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><path d="M76 18h10" fill="none" stroke="#fffaf0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M76 31h6" fill="none" stroke="#fffaf0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M76 44h10" fill="none" stroke="#fffaf0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M76 57h6" fill="none" stroke="#fffaf0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M76 70h10" fill="none" stroke="#fffaf0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M76 83h6" fill="none" stroke="#fffaf0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></svg></span><b>Gender-Sensitive Monitoring, Evaluation &amp; Learning</b><span class="why">Check whether your own work changes who holds power.</span><small>About 20 hours</small></a></li></ol></div>
+<h2>All 23 flagship courses</h2><p class="note">Open a course to see its modules. Each one ends with a set of questions that marks itself.</p>
+<p class="find"><label for="find">Find a course</label><input id="find" type="search" placeholder="budget, disability, dashboard" autocomplete="off"><label for="subject">Subject</label><select id="subject"><option value="">Any subject</option><option>Economics and public policy</option><option>Evidence and data</option><option>Gender, disability and learning</option><option>Law, politics and movements</option><option>Programme practice</option></select></p><p class="cnt" role="status"></p>
+<section class="grp"><h3>Economics and public policy</h3><div><details class="row" id="course-devecon" data-k="Understand why some economies prosper while others stagnate, and what the evidence says about poverty and growth in South Asia."><summary><span class="pic"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#1f4e5f"/><path d="M18 82L84 16" fill="none" stroke="#fffaf0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6" opacity=".7"/><path d="M18 80C52 76 40 34 84 26" fill="none" stroke="#ffb703" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" /><circle cx="31" cy="74" r="6" fill="#fb8500" /><circle cx="71" cy="29" r="6" fill="#fb8500" /></svg></span><span class="tx"><b>Understanding Development</b><i>An Economics Perspective</i><span class="oc">Explain poverty traps, coordination failures and structural transformation with the models behind them.</span><small>13 modules, about 18 hours</small></span></summary><div class="more"><div><h4>You will also be able to</h4><ul><li>Evaluate what works and why, with methods from quasi-experimental designs to RCTs.</li><li>Apply the theory and the evidence to India, Bangladesh, Pakistan and the wider region.</li></ul><p class="go"><a class="btn" href="/courses/devecon/">Start the course</a><a href="/courses/devecon/lexicon.html">Lexicon</a></p></div><div><h4>Modules</h4><ol class="mods"><li>What is Development?</li><li>Measuring Development</li><li>Poverty &amp; Inequality</li><li>Growth Models</li><li>Agriculture</li><li>Industrialization</li><li>Education</li><li>Health &amp; Nutrition</li><li>Credit &amp; Finance</li><li>Trade &amp; Globalization</li><li>Institutions</li><li>RCTs &amp; Policy</li><li>Capstone Project</li></ol></div></div></details>
+<details class="row" id="course-pubpol" data-k="Understand how policy gets made and implemented in India, and why it often does not work."><summary><span class="pic"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#7b2d26"/><path d="M14 36L50 16L86 36z" fill="#ffd166"/><rect x="20" y="42" width="10" height="30" rx="0" fill="#fffaf0" /><rect x="38" y="42" width="10" height="30" rx="0" fill="#fffaf0" /><rect x="56" y="42" width="10" height="30" rx="0" fill="#fffaf0" /><rect x="72" y="42" width="10" height="30" rx="0" fill="#fffaf0" /><rect x="14" y="76" width="72" height="8" rx="0" fill="#ffd166" /></svg></span><span class="tx"><b>Public Policy</b><i>Process, Design &amp; Governance in India</i><span class="oc">Map how the Indian state is structured and how a policy moves from idea to implementation.</span><small>16 modules, about 24 hours</small></span></summary><div class="more"><div><h4>You will also be able to</h4><ul><li>Follow public money from where it comes from to how it is spent, and see why budget numbers rarely match the ground.</li><li>Explain how regulatory bodies actually work and why some reforms succeed while most stall.</li></ul><p class="go"><a class="btn" href="/courses/pubpol/">Start the course</a><a href="/courses/pubpol/lexicon.html">Lexicon</a></p></div><div><h4>Modules</h4><ol class="mods"><li>What is Policy?</li><li>The Indian State</li><li>History of Planning</li><li>How Policy Gets Made</li><li>Federalism</li><li>Bureaucracy</li><li>Fiscal Federalism</li><li>Budgeting</li><li>Taxation</li><li>Regulatory Governance</li><li>Social Policy</li><li>Environment &amp; Land</li><li>Evidence &amp; Evaluation</li><li>Political Economy of Reform</li><li>South Asia Comparative</li><li>Capstone</li></ol></div></div></details>
+<details class="row" id="course-pubchoice" data-k="Diagnose why good policies fail by reading the incentives, decision rules and collective action problems built into their design."><summary><span class="pic"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#264653"/><rect x="20" y="48" width="60" height="36" rx="3" fill="#e9c46a" /><rect x="36" y="54" width="28" height="5" rx="0" fill="#264653" /><path d="M38 16h24v34h-24z" fill="#fffaf0"/><path d="M43 30l5 6l9 -12" fill="none" stroke="#e76f51" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></svg></span><span class="tx"><b>Public Choice</b><i>Decisions, Incentives &amp; Institutions</i><span class="oc">Trace a programme failure to a specific incentive structure, decision rule or principal-agent chain.</span><small>13 modules, about 20 hours</small></span></summary><div class="more"><div><h4>You will also be able to</h4><ul><li>Use Virginia school tools on capture and rent-seeking, and Ostrom&#x27;s on commons and polycentric governance.</li><li>Test the theory against cases from India, Bangladesh, Pakistan, Sri Lanka and Nepal.</li></ul><p class="go"><a class="btn" href="/courses/pubchoice/">Start the course</a><a href="/courses/pubchoice/lexicon.html">Lexicon</a></p></div><div><h4>Modules</h4><ol class="mods"><li>The Public Choice Lens</li><li>Voting Rules &amp; Their Consequences</li><li>The Logic of Collective Action</li><li>Rent-Seeking &amp; Capture</li><li>Bureaucracy &amp; Principal-Agent</li><li>Distributive Politics</li><li>Commons &amp; the Ostrom Programme</li><li>The IAD Framework</li><li>Constitutional Political Economy</li><li>Fiscal Federalism</li><li>Public Goods &amp; Clubs</li><li>Information &amp; Accountability</li><li>Public Choice Diagnostic</li></ol></div></div></details>
+<details class="row" id="course-livelihoods" data-k="Read the institutions, instruments and evidence that shape work and incomes in rural and urban India."><summary><span class="pic"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#386641"/><path d="M50 19L82 42L70 81L30 81L18 42z" fill="#a7c957"/><circle cx="50.0" cy="19.0" r="8" fill="#fffaf0" /><circle cx="82.33592155403522" cy="42.49342219125179" r="8" fill="#ffb703" /><circle cx="69.98469857794409" cy="80.5065778087482" r="8" fill="#e76f51" /><circle cx="30.015301422055916" cy="80.50657780874822" r="8" fill="#8ecae6" /><circle cx="17.664078445964776" cy="42.493422191251796" r="8" fill="#f2e8cf" /></svg></span><span class="tx"><b>Livelihoods in India</b><i>Rural, Urban &amp; Skills</i><span class="oc">Explain how NRLM and its SHG federations, MGNREGA and financial inclusion shape rural livelihoods.</span><small>17 modules, about 18 hours</small></span></summary><div class="more"><div><h4>You will also be able to</h4><ul><li>Read the evidence on informal, gig and domestic work in Indian cities and the policy tools aimed at it.</li><li>Weigh what Skill India, apprenticeships and job matching deliver, including for women&#x27;s work.</li></ul><p class="go"><a class="btn" href="/courses/livelihoods/">Start the course</a><a href="/courses/livelihoods/lexicon.html">Lexicon</a></p></div><div><h4>Modules</h4><ol class="mods"><li>Framing the Field</li><li>Why Rural Still Dominates</li><li>NRLM &amp; SHG Federations</li><li>Agriculture &amp; Diversification</li><li>MGNREGA</li><li>Financial Inclusion</li><li>The Urbanisation Reality</li><li>Informal &amp; Vendor Work</li><li>Gig Economy</li><li>Domestic Workers</li><li>Urban Policy Tools</li><li>Skill India: Promise vs Evidence</li><li>Apprenticeships</li><li>Women&#x27;s Labour Force</li><li>Job Matching</li><li>Returns to Training</li><li>Synthesis &amp; Tensions</li></ol></div></div></details>
+<details class="row" id="course-social-protection" data-k="Follow a household through being identified, being paid and being refused, and read the law for what it is owed."><summary><span class="pic"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#3d348b"/><path d="M14 52A36 36 0 0 1 86 52z" fill="#f7b801"/><path d="M38 52A12 34 0 0 1 62 52z" fill="#f35b04"/><path d="M50 52v26a7 7 0 0 0 14 0" fill="none" stroke="#fffaf0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></svg></span><span class="tx"><b>Social Protection and Welfare Delivery in India</b><span class="oc">Tell an entitlement written into an Act from a benefit that exists only in scheme guidelines, and find the section that grants it.</span><small>13 modules, about 20 hours</small></span></summary><div class="more"><div><h4>You will also be able to</h4><ul><li>Check the government&#x27;s own figures on coverage, payments and leakage, each with its year and source.</li><li>Find where a household drops out, from identification to payment, and the route to claim what it is owed.</li></ul><p class="go"><a class="btn" href="/courses/social-protection/">Start the course</a><a href="/courses/social-protection/lexicon.html">Lexicon</a></p></div><div><h4>Modules</h4><ol class="mods"><li>What Social Protection Is, and What India Spends on It</li><li>Food Security, the NFSA and the Public Distribution System</li><li>Who Gets Counted: Identification, Targeting and Exclusion</li><li>Paying People: DBT, Aadhaar and the Last Mile</li><li>Rural Work Guarantees, from MGNREGA to the 2025 Act</li><li>Pensions for Old Age, Widowhood and Disability</li><li>Cash for Farmers and for Women</li><li>Health Protection and Maternity Benefits</li><li>Children, Anganwadis and School Meals</li><li>Informal Workers, the Social Security Code and e-Shram</li><li>Grievances, Social Audits and the Right to Food Case</li><li>Measuring Coverage, Adequacy and Leakage</li><li>Capstone: Redesigning a Scheme for a Real District</li></ol></div></div></details>
+<details class="row" id="course-esg" data-k="Work on what India&#x27;s CSR law leaves open, from where the money lands to the harm a company causes."><summary><span class="pic"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#2a4d3e"/><circle cx="50" cy="50" r="32" fill="#d8f3dc" /><path d="M50 50L50 18A32 32 0 0 1 62 20.3z" fill="#ff9f1c"/><path d="M58 16L74 8" fill="none" stroke="#ff9f1c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></svg></span><span class="tx"><b>Sustainability, ESG &amp; Corporate Responsibility for Development Practice</b><span class="oc">Design a CSR portfolio against a real district and negotiate an agreement that survives the March deadline.</span><small>13 modules, about 20 hours</small></span></summary><div class="more"><div><h4>You will also be able to</h4><ul><li>Build measurement that a chief financial officer will certify.</li><li>Read a value chain for the harm a company causes, and read a BRSR properly.</li></ul><p class="go"><a class="btn" href="/courses/esg/">Start the course</a><a href="/courses/esg/lexicon.html">Lexicon</a></p></div><div><h4>Modules</h4><ol class="mods"><li>The Corporation as Actor</li><li>Reading a Company</li><li>A Portfolio vs a District</li><li>Partners &amp; Agreements</li><li>Measurement &amp; the CFO</li><li>Impact Assessment</li><li>The Value Chain</li><li>Environment</li><li>The Workforce</li><li>Governance</li><li>Reading a BRSR</li><li>Global Frameworks</li><li>Three-Year Strategy</li></ol></div></div></details>
+</div></section>
+<section class="grp"><h3>Evidence and data</h3><div><details class="row" id="course-mel" data-k="Design evidence systems that serve accountability and learning, from a theory of change to adaptive management."><summary><span class="pic"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#0b525b"/><path d="M22 34h50" fill="none" stroke="#fffaf0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><path d="M72 40v26H22V40" fill="none" stroke="#ffca3a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 7"/><circle cx="22" cy="34" r="11" fill="#ff595e" /><circle cx="50" cy="34" r="11" fill="#ffca3a" /><circle cx="78" cy="34" r="11" fill="#8ac926" /></svg></span><span class="tx"><b>The Evidence Question</b><i>Monitoring, Evaluation &amp; Learning for Practice</i><span class="oc">Build a theory of change and an indicator system for your programme.</span><small>14 modules, about 21 hours</small></span></summary><div class="more"><div><h4>You will also be able to</h4><ul><li>Choose among methods from RCTs to contribution analysis and Most Significant Change, and know when each fits.</li><li>Collect quality data and analyse results that drive real decisions.</li></ul><p class="go"><a class="btn" href="/courses/mel/">Start the course</a><a href="/courses/mel/lexicon.html">Lexicon</a></p></div><div><h4>Modules</h4><ol class="mods"><li>MEL: History &amp; Variations</li><li>Theory of Change</li><li>Indicator Design</li><li>Baselines &amp; Targets</li><li>Data Collection</li><li>Data Quality</li><li>Quantitative Analysis</li><li>Qualitative Analysis</li><li>Evaluation Design</li><li>Learning Systems</li><li>MEL Technology</li><li>MEL Leadership</li><li>Capstone Project</li><li>Build Your MEL System</li></ol></div></div></details>
+<details class="row" id="course-causal" data-k="Judge which design a causal claim can bear, from the potential-outcomes model to synthetic control and causal machine learning."><summary><span class="pic"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#5f0f40"/><path d="M14 66L46 58L86 22" fill="none" stroke="#ffb703" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" /><path d="M46 58L86 48" fill="none" stroke="#fffaf0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 8"/><path d="M86 27v16" fill="none" stroke="#fb8b24" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><path d="M46 14v72" fill="none" stroke="#fffaf0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".5"/></svg></span><span class="tx"><b>Causal Inference for Development</b><i>Designs, Estimators &amp; Judgement</i><span class="oc">State what has to be true for a comparison to recover a causal effect before you run the regression.</span><small>13 modules, about 20 hours</small></span></summary><div class="more"><div><h4>You will also be able to</h4><ul><li>Run each design in R and Stata on household surveys, programme rosters and district panels.</li><li>Read a results table, question its design and decide what claim it can carry when you commission evidence.</li></ul><p class="go"><a class="btn" href="/courses/causal/">Start the course</a><a href="/courses/causal/lexicon.html">Lexicon</a></p></div><div><h4>Modules</h4><ol class="mods"><li>The Counterfactual Problem</li><li>Selection Bias</li><li>Causal Graphs (DAGs)</li><li>Randomisation &amp; the RCT</li><li>Matching &amp; Propensity Scores</li><li>Instrumental Variables</li><li>Regression Discontinuity</li><li>Difference-in-Differences</li><li>Synthetic Control</li><li>Causal Machine Learning</li><li>Reading an Evaluation</li><li>No Counterfactual</li><li>Capstone Project</li></ol></div></div></details>
+<details class="row" id="course-gender-mel" data-k="Measure a change in gender relations, which takes more than counting how many of the people a programme reached were women."><summary><span class="pic"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#6a2c70"/><rect x="18" y="28" width="16" height="56" rx="0" fill="#f9ed69" /><rect x="42" y="52" width="16" height="32" rx="0" fill="#f08a5d" /><path d="M76 16v68" fill="none" stroke="#fffaf0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><path d="M76 18h10" fill="none" stroke="#fffaf0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M76 31h6" fill="none" stroke="#fffaf0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M76 44h10" fill="none" stroke="#fffaf0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M76 57h6" fill="none" stroke="#fffaf0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M76 70h10" fill="none" stroke="#fffaf0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M76 83h6" fill="none" stroke="#fffaf0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></svg></span><span class="tx"><b>Gender-Sensitive Monitoring, Evaluation &amp; Learning</b><span class="oc">Write indicators that can detect a change in who decides as well as who attends.</span><small>13 modules, about 20 hours</small></span></summary><div class="more"><div><h4>You will also be able to</h4><ul><li>Measure women&#x27;s choices as Kabeer defined them, and read unpaid care from India&#x27;s Time Use Survey with its denominators intact.</li><li>Measure violence under protocols that put the respondent ahead of the dataset, and run a feminist evaluation.</li></ul><p class="go"><a class="btn" href="/courses/gender-mel/">Start the course</a><a href="/courses/gender-mel/lexicon.html">Lexicon</a></p></div><div><h4>Modules</h4><ol class="mods"><li>Disaggregation Is Not Analysis</li><li>Four Frameworks</li><li>Intersectionality &amp; Sample Size</li><li>A Gendered Theory of Change</li><li>Indicators Beyond the Headcount</li><li>Measuring Empowerment</li><li>Time Use &amp; Unpaid Care</li><li>Measuring Violence, Safely</li><li>Who Asks, Who Answers</li><li>Feminist Evaluation</li><li>Qualitative &amp; Participatory</li><li>Markers, Budgets &amp; the Gap</li><li>Design a MEL System</li></ol></div></div></details>
+<details class="row" id="course-dataviz" data-k="Turn development data into charts and dashboards that drive decisions, from how people perceive a chart to building an interactive one."><summary><span class="pic"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#14213d"/><rect x="16" y="56" width="13" height="28" rx="0" fill="#fca311" /><rect x="35" y="42" width="13" height="42" rx="0" fill="#e5e5e5" /><rect x="54" y="50" width="13" height="34" rx="0" fill="#fca311" /><rect x="73" y="24" width="13" height="60" rx="0" fill="#e5e5e5" /><path d="M22 44L42 28L60 36L80 12" fill="none" stroke="#4cc9f0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /></svg></span><span class="tx"><b>Seeing Data</b><i>Visualization for Impact</i><span class="oc">Choose a chart and a visual encoding that fit your data and the question it has to answer.</span><small>12 modules, about 18 hours</small></span></summary><div class="more"><div><h4>You will also be able to</h4><ul><li>Use colour that stays legible and accessible, and tell a clear story with a set of charts.</li><li>Build interactive charts and M&amp;E dashboards with the tools the course surveys.</li></ul><p class="go"><a class="btn" href="/courses/dataviz/">Start the course</a><a href="/courses/dataviz/lexicon.html">Lexicon</a></p></div><div><h4>Modules</h4><ol class="mods"><li>Why visualize?</li><li>Data types &amp; quality</li><li>Visual encoding</li><li>Colour &amp; accessibility</li><li>Chart selection</li><li>Design process</li><li>Storytelling</li><li>Tool survey</li><li>Interactive Viz</li><li>M&amp;E dashboards</li><li>Advanced topics</li><li>Capstone project</li></ol></div></div></details>
+<details class="row" id="course-powerbi" data-k="Build honest dashboards in Power BI from the survey data you already use."><summary><span class="pic"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#3a2e00"/><path d="M50 50L20 22" fill="none" stroke="#ffe08a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><path d="M50 50L80 22" fill="none" stroke="#ffe08a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><path d="M50 50L20 78" fill="none" stroke="#ffe08a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><path d="M50 50L80 78" fill="none" stroke="#ffe08a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><rect x="35" y="36" width="30" height="28" rx="3" fill="#f2c811" /><rect x="9" y="13" width="22" height="18" rx="3" fill="#fffaf0" /><rect x="69" y="13" width="22" height="18" rx="3" fill="#fffaf0" /><rect x="9" y="69" width="22" height="18" rx="3" fill="#fffaf0" /><rect x="69" y="69" width="22" height="18" rx="3" fill="#fffaf0" /></svg></span><span class="tx"><b>Power BI for Practitioners</b><span class="oc">Take Power BI from install to a star schema, cleaning NFHS, ASER and World Bank data in Power Query.</span><small>8 modules, about 12 hours</small></span></summary><div class="more"><div><h4>You will also be able to</h4><ul><li>Write DAX measures and build an honest, interactive one-page dashboard.</li><li>Share it safely, knowing where the free version stops, what live sharing costs and what the DPDP Act means for it.</li></ul><p class="go"><a class="btn" href="/courses/powerBI/powerbi.html">Start the course</a><a href="/courses/powerBI/lexicon.html">Lexicon</a></p></div><div><h4>Modules</h4><ol class="mods"><li>Getting Power BI Free</li><li>Get Data</li><li>Power Query</li><li>Data Modelling</li><li>DAX Foundations</li><li>Visualisation</li><li>Report Design</li><li>Sharing &amp; Limits</li></ol></div></div></details>
+<details class="row" id="course-devai" data-k="Find out when AI helps development M&amp;E, when it does not, and how to tell the difference."><summary><span class="pic"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#1b263b"/><path d="M22 28L50 20" fill="none" stroke="#778da9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M50 20L80 50" fill="none" stroke="#778da9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M22 28L50 40" fill="none" stroke="#778da9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M50 40L80 50" fill="none" stroke="#778da9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M22 28L50 60" fill="none" stroke="#778da9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M50 60L80 50" fill="none" stroke="#778da9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M22 28L50 80" fill="none" stroke="#778da9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M50 80L80 50" fill="none" stroke="#778da9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M22 50L50 20" fill="none" stroke="#778da9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M50 20L80 50" fill="none" stroke="#778da9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M22 50L50 40" fill="none" stroke="#778da9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M50 40L80 50" fill="none" stroke="#778da9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M22 50L50 60" fill="none" stroke="#778da9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M50 60L80 50" fill="none" stroke="#778da9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M22 50L50 80" fill="none" stroke="#778da9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M50 80L80 50" fill="none" stroke="#778da9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M22 72L50 20" fill="none" stroke="#778da9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M50 20L80 50" fill="none" stroke="#778da9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M22 72L50 40" fill="none" stroke="#778da9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M50 40L80 50" fill="none" stroke="#778da9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M22 72L50 60" fill="none" stroke="#778da9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M50 60L80 50" fill="none" stroke="#778da9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M22 72L50 80" fill="none" stroke="#778da9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M50 80L80 50" fill="none" stroke="#778da9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><circle cx="22" cy="28" r="7" fill="#e0e1dd" /><circle cx="22" cy="50" r="7" fill="#e0e1dd" /><circle cx="22" cy="72" r="7" fill="#e0e1dd" /><circle cx="50" cy="20" r="7" fill="#00b4d8" /><circle cx="50" cy="40" r="7" fill="#00b4d8" /><circle cx="50" cy="60" r="7" fill="#00b4d8" /><circle cx="50" cy="80" r="7" fill="#00b4d8" /><circle cx="80" cy="50" r="9" fill="#ffb703" /></svg></span><span class="tx"><b>AI for Impact</b><i>Data Monitoring &amp; Evaluation in Development</i><span class="oc">Assess an AI tool against development research standards instead of a vendor demo.</span><small>12 modules, about 18 hours</small></span></summary><div class="more"><div><h4>You will also be able to</h4><ul><li>Judge whether computer vision, NLP or algorithmic targeting will work with your infrastructure, data quality and organisational capacity.</li><li>Spot algorithmic bias, data sovereignty and consent problems in low-literacy settings before a tool is deployed.</li></ul><p class="go"><a class="btn" href="/courses/devai/">Start the course</a><a href="/courses/devai/lexicon.html">Lexicon</a></p></div><div><h4>Modules</h4><ol class="mods"><li>AI in M&amp;E: An Overview</li><li>Needs Assessment</li><li>AI for Data Collection</li><li>Computer Vision &amp; Geospatial</li><li>NLP for Qualitative Data</li><li>Algorithmic Targeting</li><li>Real-Time Monitoring</li><li>Adaptive Programming</li><li>Limits of AI in Causal Inference</li><li>Ethics, Bias &amp; Accountability</li><li>Context Assessment: Case Studies</li><li>Strategy Building</li></ol></div></div></details>
+<details class="row" id="course-llms" data-k="Use a language model to code, extract and retrieve from text, and show a reviewer why the result can be trusted."><summary><span class="pic"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#3c096c"/><rect x="14" y="22" width="20" height="11" rx="3" fill="#fffaf0" /><rect x="38" y="22" width="30" height="11" rx="3" fill="#fffaf0" /><rect x="14" y="41" width="36" height="11" rx="3" fill="#ffd60a" /><rect x="54" y="41" width="16" height="11" rx="3" fill="#fffaf0" /><rect x="14" y="60" width="14" height="11" rx="3" fill="#fffaf0" /><rect x="32" y="60" width="26" height="11" rx="3" fill="#fffaf0" /><rect x="62" y="60" width="24" height="11" rx="3" fill="#ff6d00" /><path d="M14 82h8" fill="none" stroke="#fffaf0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /></svg></span><span class="tx"><b>Language Models for Development Research</b><span class="oc">Write a codebook a model can follow, and measure how closely its coding matches trained human coders.</span><small>13 modules</small></span></summary><div class="more"><div><h4>You will also be able to</h4><ul><li>Extract from evaluation reports and answer questions over court judgments, with every claim traced to a page.</li><li>Say in a methods section exactly how a model was used, and what the Digital Personal Data Protection Act 2023 asked of you.</li></ul><p class="go"><a class="btn" href="/courses/llms/">Start the course</a><a href="/courses/llms/lexicon.html">Lexicon</a></p></div><div><h4>Modules</h4><ol class="mods"><li>Text as Data</li><li>How a Language Model Works</li><li>From Pretraining to the Assistant</li><li>Prompting as Measurement</li><li>Choosing &amp; Evaluating a Model</li><li>The Model as Coder</li><li>Fine-Tuning &amp; Small Models</li><li>From Notebook to Pipeline</li><li>Extraction &amp; Summarisation</li><li>Retrieval Over Your Documents</li><li>Agents &amp; Tool Use</li><li>Law, Ethics &amp; Disclosure</li><li>Capstone: A Validated Pipeline</li></ol></div></div></details>
+</div></section>
+<section class="grp"><h3>Gender, disability and learning</h3><div><details class="row" id="course-gender" data-k="Learn how gender structures power, through feminist theory, political economy, law and the movements of South Asia."><summary><span class="pic"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#9d0208"/><circle cx="38" cy="40" r="22" fill="#ffba08" style="mix-blend-mode:screen" opacity=".85"/><circle cx="62" cy="40" r="22" fill="#3a86ff" style="mix-blend-mode:screen" opacity=".85"/><circle cx="50" cy="60" r="22" fill="#8338ec" style="mix-blend-mode:screen" opacity=".85"/></svg></span><span class="tx"><b>Gender Studies</b><i>Feminisms, Power &amp; Social Change</i><span class="oc">Work through the core arguments of Butler, Crenshaw, Connell, Agarwal, Kabeer and Menon from their own texts.</span><small>16 modules, about 24 hours</small></span></summary><div class="more"><div><h4>You will also be able to</h4><ul><li>Read what PWDVA, POSH, the 73rd Amendment and the Vishaka guidelines say, what they miss and how courts have read them.</li><li>Use gender mainstreaming tools, care work measurement and GBV programme design in your own work.</li></ul><p class="go"><a class="btn" href="/courses/gender/">Start the course</a><a href="/courses/gender/lexicon.html">Lexicon</a></p></div><div><h4>Modules</h4><ol class="mods"><li>What is Gender?</li><li>History of Feminist Thought</li><li>Intersectionality</li><li>Political Economy of Gender</li><li>Care Work &amp; Social Reproduction</li><li>Gender &amp; Labour Markets</li><li>Personal Laws &amp; Legal Pluralism</li><li>Sexual Violence, Law &amp; Justice</li><li>Women&#x27;s Political Representation</li><li>Women&#x27;s Movements in India</li><li>Gender &amp; Caste</li><li>Masculinities &amp; Non-Conforming Identities</li><li>Gender in Development Practice</li><li>Gender, Media &amp; Digital Spaces</li><li>South Asia Comparative</li><li>Capstone Project</li></ol></div></div></details>
+<details class="row" id="course-nothing-about-us" data-k="Put disability at the centre of development practice, from rights and data to programmes that reach disabled people."><summary><span class="pic"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#023e8a"/><path d="M12 80L60 44V80z" fill="#ffb703"/><path d="M60 44h9v9h8v9h8v9h6v9H60z" fill="#caf0f8"/><path d="M52 20a14 14 0 1 0 14 14" fill="none" stroke="#fffaf0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><circle cx="46" cy="12" r="5" fill="#fffaf0" /><path d="M46 20v12h12" fill="none" stroke="#fffaf0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /></svg></span><span class="tx"><b>Nothing About Us Without Us</b><i>Disability, Justice &amp; Development</i><span class="oc">Move from the medical model to the social model and a rights frame under the CRPD and India&#x27;s RPwD Act 2016.</span><small>9 modules, about 14 hours</small></span></summary><div class="more"><div><h4>You will also be able to</h4><ul><li>Count disabled people in your data with the Washington Group questions.</li><li>Design education, work, health and disaster programmes that include disabled people, with attention to gender, caste and poverty.</li></ul><p class="go"><a class="btn" href="/courses/nothing-about-us/">Start the course</a><a href="/courses/nothing-about-us/lexicon.html">Lexicon</a></p></div><div><h4>Modules</h4><ol class="mods"><li>Models &amp; History</li><li>The Rights Framework</li><li>Counting Disability</li><li>Barriers &amp; Accessibility</li><li>Disability &amp; Development</li><li>Intersectionality</li><li>Inclusive Programming &amp; MEL</li><li>Voice, Movements &amp; Culture</li><li>Practice, Ethics &amp; Allyship</li></ol></div></div></details>
+<details class="row" id="course-sel" data-k="Build the social-emotional competencies that development work in high-stress, resource-constrained settings asks of practitioners."><summary><span class="pic"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#e76f51"/><circle cx="50" cy="50" r="32" fill="#ffe8d6" /><circle cx="39" cy="44" r="4" fill="#6b2d1a" /><circle cx="61" cy="44" r="4" fill="#6b2d1a" /><path d="M37 58q13 13 26 0" fill="none" stroke="#6b2d1a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /></svg></span><span class="tx"><b>Social-Emotional Learning for Development Practice</b><span class="oc">Compare CASEL, SEE Learning, WHO Life Skills and the Delhi Happiness Curriculum, and see where each fits in India.</span><small>13 modules, about 20 hours</small></span></summary><div class="more"><div><h4>You will also be able to</h4><ul><li>Bring social-emotional skills into facilitation, conflict resolution and trauma-informed practice.</li><li>Look after your own wellbeing and guard against burnout.</li></ul><p class="go"><a class="btn" href="/courses/sel/">Start the course</a><a href="/courses/sel/lexicon.html">Lexicon</a></p></div><div><h4>Modules</h4><ol class="mods"><li>What is SEL?</li><li>Self-Awareness</li><li>Self-Management</li><li>Social Awareness</li><li>Relationship Skills</li><li>Decision-Making</li><li>NEP 2020 &amp; SEL</li><li>Facilitation Skills</li><li>Trauma-Informed Practice</li><li>Conflict Resolution</li><li>Wellbeing &amp; Burnout</li><li>Measuring SEL</li><li>Capstone Project</li></ol></div></div></details>
+</div></section>
+<section class="grp"><h3>Law, politics and movements</h3><div><details class="row" id="course-law" data-k="Read the constitutional and legal framework that every development programme in South Asia operates within."><summary><span class="pic"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#22333b"/><path d="M50 18v62M34 82h32M20 30h60" fill="none" stroke="#eae0d5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><path d="M20 30L10 54h20zM80 30L70 54h20z" fill="none" stroke="#c6ac8f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M8 54h24a12 10 0 0 1 -24 0z" fill="#ffb703"/><path d="M68 54h24a12 10 0 0 1 -24 0z" fill="#ffb703"/></svg></span><span class="tx"><b>Constitution &amp; Law for Development Practice</b><span class="oc">Use constitutional rights to frame a programme around entitlements that governments must fulfil.</span><small>13 modules, about 20 hours</small></span></summary><div class="more"><div><h4>You will also be able to</h4><ul><li>Read judgments, follow PIL strategy and work through regulatory frameworks.</li><li>Trace how the courts expanded Article 21, including to the right to food, and what followed in welfare law.</li></ul><p class="go"><a class="btn" href="/courses/law/">Start the course</a><a href="/courses/law/lexicon.html">Lexicon</a></p></div><div><h4>Modules</h4><ol class="mods"><li>Making of the Constitution</li><li>Fundamental Rights</li><li>DPSPs &amp; Duties</li><li>Federal Structure</li><li>Judiciary &amp; PIL</li><li>Article 21 &amp; Life</li><li>Social Justice</li><li>Rights-Based Laws</li><li>Criminal Justice</li><li>Environmental Law</li><li>Digital Rights</li><li>Comparative South Asia</li><li>Capstone</li></ol></div></div></details>
+<details class="row" id="course-poa" data-k="See how India&#x27;s rights-based laws give poor households the room to imagine and pursue better futures."><summary><span class="pic"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#ff7b00"/><circle cx="70" cy="28" r="15" fill="#ffea00" /><path d="M24 88L50 24M42 88L66 32" fill="none" stroke="#fffaf0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><path d="M24 80L45 80" fill="none" stroke="#fffaf0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M29 67L50 67" fill="none" stroke="#fffaf0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M35 54L55 54" fill="none" stroke="#fffaf0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M40 41L59 41" fill="none" stroke="#fffaf0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M46 28L64 28" fill="none" stroke="#fffaf0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></svg></span><span class="tx"><b>Politics of Aspiration</b><i>Rights, Insurance &amp; Social Mobility in South Asia</i><span class="oc">Evaluate NREGA, RTI, food security and forest rights with the evidence, including why implementation varies across states.</span><small>13 modules, about 20 hours</small></span></summary><div class="more"><div><h4>You will also be able to</h4><ul><li>Explain how Appadurai&#x27;s capacity to aspire, Sen&#x27;s capability approach and Ray&#x27;s aspirations economics link rights to mobility.</li><li>Compare the social protection systems of India, Bangladesh and Pakistan.</li></ul><p class="go"><a class="btn" href="/courses/poa/">Start the course</a><a href="/courses/poa/lexicon.html">Lexicon</a></p></div><div><h4>Modules</h4><ol class="mods"><li>What is Aspiration?</li><li>Risk &amp; Insurance</li><li>India 1947-1991</li><li>Right to Information</li><li>NREGA</li><li>Land &amp; Food Security</li><li>Education &amp; Learning</li><li>Gender &amp; Caste</li><li>Migration</li><li>South Asia Comparative</li><li>Future Challenges</li><li>Practitioner Synthesis</li><li>Capstone Project</li></ol></div></div></details>
+<details class="row" id="course-social-movements" data-k="Learn how social movements form, act and change society, with movement theory tested on South Asian cases."><summary><span class="pic"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#540b0e"/><rect x="12" y="18" width="30" height="24" rx="2" fill="#fff3b0" /><rect x="46" y="10" width="40" height="28" rx="2" fill="#e09f3e" /><path d="M27 42v42M66 38v46" fill="none" stroke="#fffaf0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><path d="M19 27h16M19 34h10" fill="none" stroke="#540b0e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M54 20h24M54 28h15" fill="none" stroke="#540b0e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><circle cx="14" cy="82" r="8" fill="#9e2a2b" /><circle cx="40" cy="82" r="8" fill="#9e2a2b" /><circle cx="54" cy="82" r="8" fill="#9e2a2b" /><circle cx="82" cy="82" r="8" fill="#9e2a2b" /></svg></span><span class="tx"><b>Social Movements &amp; Protests</b><i>Theory and South Asian Practice</i><span class="oc">Use movement theory from Tilly, Tarrow, Sharp and Chenoweth to explain why movements emerge and how they frame their claims.</span><small>13 modules, about 20 hours</small></span></summary><div class="more"><div><h4>You will also be able to</h4><ul><li>Analyse South Asian movements from Chipko and Narmada to the farmers&#x27; protest and Sri Lanka&#x27;s Aragalaya.</li><li>Assess how strategy, repression and digital networks shape what a movement achieves.</li></ul><p class="go"><a class="btn" href="/courses/social-movements/">Start the course</a><a href="/courses/social-movements/lexicon.html">Lexicon</a></p></div><div><h4>Modules</h4><ol class="mods"><li>What Is a Movement?</li><li>Why Movements Emerge</li><li>Framing &amp; Identity</li><li>Repertoires of Contention</li><li>Nonviolent Resistance</li><li>Gandhi &amp; Freedom Struggle</li><li>Environmental &amp; Land</li><li>Caste, Dalit &amp; Adivasi</li><li>Farmers&#x27; &amp; Workers&#x27;</li><li>Feminist &amp; Gender</li><li>Digital &amp; Networked</li><li>Repression &amp; Outcomes</li><li>South Asia + Capstone</li></ol></div></div></details>
+<details class="row" id="course-gandhi" data-k="Read Gandhi&#x27;s political thought in his own words, from politics as dharma to the practical methods of non-violent change."><summary><span class="pic"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#5a3e2b"/><circle cx="42" cy="46" r="28" fill="none" stroke="#f4a261" stroke-width="5"/><path d="M42 46L69.0 46.0" fill="none" stroke="#f4a261" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M42 46L61.1 65.1" fill="none" stroke="#f4a261" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M42 46L42.0 73.0" fill="none" stroke="#f4a261" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M42 46L22.9 65.1" fill="none" stroke="#f4a261" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M42 46L15.0 46.0" fill="none" stroke="#f4a261" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M42 46L22.9 26.9" fill="none" stroke="#f4a261" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M42 46L42.0 19.0" fill="none" stroke="#f4a261" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M42 46L61.1 26.9" fill="none" stroke="#f4a261" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><circle cx="42" cy="46" r="5" fill="#fffaf0" /><path d="M12 82h76M76 82V58" fill="none" stroke="#fffaf0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><path d="M69 50L76 56L42 18" fill="none" stroke="#fffaf0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><circle cx="76" cy="56" r="6" fill="#e9c46a" /></svg></span><span class="tx"><b>Gandhi&#x27;s Political Thought</b><i>Philosophy for Praxis</i><span class="oc">Explain how Gandhi recast politics as ethical action, and what Swaraj, Satya and Ahimsa mean within it.</span><small>13 modules, about 20 hours</small></span></summary><div class="more"><div><h4>You will also be able to</h4><ul><li>Work through satyagraha, the constructive programme, trusteeship and gram swaraj as methods of change.</li><li>Ground each argument in Gandhi&#x27;s Collected Works, Young India and Harijan.</li></ul><p class="go"><a class="btn" href="/courses/gandhi/">Start the course</a><a href="/courses/gandhi/lexicon.html">Lexicon</a></p></div><div><h4>Modules</h4><ol class="mods"><li>What is Politics?</li><li>Swaraj</li><li>Satya &amp; Ahimsa</li><li>Satyagraha</li><li>Constructive Programme</li><li>Tapasya &amp; Suffering</li><li>Swadeshi &amp; Khadi</li><li>Trusteeship</li><li>Gram Swaraj</li><li>The Karyakarta</li><li>Communal Harmony</li><li>Contemporary Applications</li><li>Capstone Project</li></ol></div></div></details>
+</div></section>
+<section class="grp"><h3>Programme practice</h3><div><details class="row" id="course-intervention" data-k="Design a development intervention that works, and that keeps working when it is taken to scale."><summary><span class="pic"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#006d77"/><rect x="12" y="42" width="16" height="16" rx="0" fill="#ffddd2" /><path d="M34 50h10m-5 -5l5 5l-5 5" fill="none" stroke="#fffaf0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><rect x="52" y="18" width="10" height="10" rx="0" fill="#ffddd2" /><rect x="52" y="31" width="10" height="10" rx="0" fill="#e29578" /><rect x="52" y="44" width="10" height="10" rx="0" fill="#e29578" /><rect x="52" y="57" width="10" height="10" rx="0" fill="#e29578" /><rect x="52" y="70" width="10" height="10" rx="0" fill="#ffddd2" /><rect x="65" y="18" width="10" height="10" rx="0" fill="#e29578" /><rect x="65" y="31" width="10" height="10" rx="0" fill="#e29578" /><rect x="65" y="44" width="10" height="10" rx="0" fill="#e29578" /><rect x="65" y="57" width="10" height="10" rx="0" fill="#ffddd2" /><rect x="65" y="70" width="10" height="10" rx="0" fill="#e29578" /><rect x="78" y="18" width="10" height="10" rx="0" fill="#e29578" /><rect x="78" y="31" width="10" height="10" rx="0" fill="#e29578" /><rect x="78" y="44" width="10" height="10" rx="0" fill="#ffddd2" /><rect x="78" y="57" width="10" height="10" rx="0" fill="#e29578" /><rect x="78" y="70" width="10" height="10" rx="0" fill="#e29578" /></svg></span><span class="tx"><b>Designing What Works</b><i>Development Interventions from Model to Scale</i><span class="oc">Take apart the models proven at population scale, from graduation and cash transfers to ASHA, self-help groups and teaching at the right level.</span><small>14 modules, about 21 hours</small></span></summary><div class="more"><div><h4>You will also be able to</h4><ul><li>Extract the design principles behind them and apply them to a problem and a theory of change.</li><li>Explain why proven pilots collapse when they are multiplied, and plan a pathway to scale.</li></ul><p class="go"><a class="btn" href="/courses/intervention/">Start the course</a><a href="/courses/intervention/lexicon.html">Lexicon</a></p></div><div><h4>Modules</h4><ol class="mods"><li>The Intervention Mindset</li><li>Diagnosing the Problem</li><li>Theory of Change as Design</li><li>Cash: Transfers &amp; Delivery</li><li>Bundles: The Graduation Approach</li><li>Frontline Workers &amp; Last Mile</li><li>Institutions of the Poor: SHGs</li><li>Getting the Level Right</li><li>The Delivery Chain</li><li>Incentives, Targeting &amp; Cost</li><li>Why Things Don’t Scale</li><li>Pathways to Scale</li><li>Designing for Adaptation</li><li>Design Studio</li></ol></div></div></details>
+<details class="row" id="course-media" data-k="Look at how development stories get told, who tells them, and what changes when organisations are honest about what fails."><summary><span class="pic"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#212529"/><path d="M14 30V16h14M72 16h14v14M86 70v14H72M28 84H14V70" fill="none" stroke="#ffd60a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><circle cx="50" cy="40" r="7.800000000000001" fill="#fffaf0" /><path d="M38.3 71.2q0 -20.8 11.700000000000001 -20.8t11.700000000000001 20.8z" fill="#fffaf0"/></svg></span><span class="tx"><b>Media for Development</b><i>Communicating Impact</i><span class="oc">Recognise exploitative imagery, and handle consent, dignity and power when you tell someone else&#x27;s story.</span><small>12 modules, about 18 hours</small></span></summary><div class="more"><div><h4>You will also be able to</h4><ul><li>Report failure as well as results, with the data-driven approaches of organisations like ASER and GiveDirectly.</li><li>Learn from PARI, Khabar Lahariya and Video Volunteers, which changed who produces media and for whom.</li></ul><p class="go"><a class="btn" href="/courses/media/">Start the course</a><a href="/courses/media/lexicon.html">Lexicon</a></p></div><div><h4>Modules</h4><ol class="mods"><li>The Cause-Impact Gap</li><li>Post-Humanitarianism</li><li>Who Tells the Story?</li><li>Exploitative Imagery</li><li>Consent &amp; Power</li><li>Communicating Failure</li><li>PARI &amp; Rural Journalism</li><li>Khabar Lahariya</li><li>Video Volunteers</li><li>Data Journalism</li><li>AI, Deepfakes &amp; Ethics</li><li>Capstone Strategy</li></ol></div></div></details>
+<details class="row" id="course-nvc-rj" data-k="Learn three working methods of nonviolence, for a hard conversation, for holding a firm line and for repairing harm."><summary><span class="pic"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#4a4e69"/><circle cx="50.0" cy="18.0" r="8" fill="#f2e9e4" /><circle cx="72.62741699796952" cy="27.372583002030478" r="8" fill="#c9ada7" /><circle cx="82.0" cy="50.0" r="8" fill="#ffb4a2" /><circle cx="72.62741699796952" cy="72.62741699796952" r="8" fill="#f2e9e4" /><circle cx="50.00000000000001" cy="82.0" r="8" fill="#c9ada7" /><circle cx="27.37258300203048" cy="72.62741699796953" r="8" fill="#ffb4a2" /><circle cx="18.0" cy="50.00000000000001" r="8" fill="#f2e9e4" /><circle cx="27.372583002030474" cy="27.372583002030485" r="8" fill="#c9ada7" /><circle cx="50" cy="50" r="7" fill="#ffd166" /></svg></span><span class="tx"><b>Nonviolence in Practice</b><i>Communication, Resistance &amp; Repair</i><span class="oc">Use Nonviolent Communication&#x27;s observations, feelings, needs and requests to keep a hard conversation connected.</span><small>11 modules and a capstone, about 18 hours</small></span></summary><div class="more"><div><h4>You will also be able to</h4><ul><li>Hold a firm line without escalating in families, care work and institutions, with Non-Violent Resistance.</li><li>Use restorative practices to repair harm in communities, with the feminist and decolonial critiques of each tradition in view.</li></ul><p class="go"><a class="btn" href="/courses/nvc-rj/">Start the course</a><a href="/courses/nvc-rj/lexicon.html">Lexicon</a></p></div><div><h4>Modules</h4><ol class="mods"><li>The Practice of Nonviolence</li><li>NVC Foundations</li><li>The Four Components</li><li>Empathy &amp; the Uses of Force</li><li>NVR &amp; New Authority</li><li>NVR in Action</li><li>The Restorative Approach</li><li>Restorative Practices</li><li>Roots, Power &amp; Critique</li><li>Choosing &amp; Combining</li><li>Fieldcraft &amp; Facilitation</li><li>Capstone Project</li></ol></div></div></details>
+</div></section>
 </main>
-
-<footer class="foot">
-  <div class="foot-cta">Looking for shorter primers? Explore the 80 free ImpactMojo 101 Series courses.</div>
-  <div class="foot-links">
-    <a href="/101-courses/">101 Series (84 foundational courses)</a>
-    <a href="/catalog.html">Full Catalog</a>
-    <a href="/dataverse.html">Dataverse</a>
-    <a href="/dojos.html">Dojos &amp; Practice</a>
-    <a href="/about.html">About</a>
-  </div>
-  <div class="foot-meta">CC BY-NC-ND 4.0 &middot; Free forever &middot; ImpactMojo</div>
-</footer>
-
 <script>
-// Filter + search
-(function(){
-  var grid = document.getElementById('courseGrid');
-  var cards = Array.prototype.slice.call(grid.querySelectorAll('.course-card'));
-  var chips = document.querySelectorAll('.filter-chip');
-  var search = document.querySelector('.filter-search');
-  var activeFilter = 'all';
-  var q = '';
+(function () {
+  var d = document;
+  function all(s, r) { return [].slice.call((r || d).querySelectorAll(s)); }
 
-  function matchesFilter(card){
-    if (activeFilter === 'all') return true;
-    return card.getAttribute('data-track') === activeFilter;
+  // The four starting points.
+  var picks = all('[data-path]'), paths = all('.path');
+  picks.forEach(function (b, i) {
+    b.addEventListener('click', function () {
+      picks.forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+      paths.forEach(function (p, j) { p.hidden = j !== i; });
+    });
+  });
+
+  // The question marks itself.
+  var ask = d.querySelector('.ask'), labels = all('label', ask), right = +ask.dataset.right;
+  ask.addEventListener('submit', function (e) { e.preventDefault(); });
+  ask.addEventListener('change', function () {
+    labels.forEach(function (l, i) {
+      l.className = i === right ? 'y' : l.firstChild.checked ? 'n' : '';
+    });
+    ask.querySelector('.ans').textContent = labels[right].firstChild.checked
+      ? 'Yes. The count tells you who came, and the course starts from there.'
+      : 'No. The ' + ['first', 'second', 'third', 'fourth'][right] + ' answer, in bold green, is the right one.';
+  });
+
+  // Search and subject.
+  var q = d.getElementById('find'), subject = d.getElementById('subject'), count = d.querySelector('.cnt');
+  function norm(s) { return s.toLowerCase().replace(/&/g, ' and ').replace(/\s+/g, ' ').trim(); }
+  var groups = all('.grp').map(function (g) {
+    return { el: g, name: g.querySelector('h3').textContent, rows: all('.row', g).map(function (r) {
+      return { el: r, text: norm(r.textContent + ' ' + r.dataset.k) };
+    }) };
+  });
+  function go() {
+    var v = norm(q.value).split(' '), s = subject.value, n = 0;
+    groups.forEach(function (g) {
+      var c = 0;
+      g.rows.forEach(function (r) {
+        var ok = (!s || s === g.name) && v.every(function (w) { return r.text.indexOf(w) > -1; });
+        r.el.hidden = !ok;
+        if (ok) c++;
+      });
+      g.el.hidden = !c;
+      n += c;
+    });
+    count.textContent = q.value.trim() || s ? (n ? n + ' found' : 'Nothing found. Try a shorter word.') : '';
   }
+  q.addEventListener('input', go);
+  subject.addEventListener('change', go);
+  if (q.value || subject.value) go();
 
-  function apply(){
-    cards.forEach(function(c){
-      var okFilter = matchesFilter(c);
-      var text = c.textContent.toLowerCase();
-      var okSearch = !q || text.indexOf(q) !== -1;
-      c.style.display = (okFilter && okSearch) ? '' : 'none';
-    });
-  }
-
-  chips.forEach(function(chip){
-    chip.addEventListener('click', function(){
-      chips.forEach(function(c){ c.classList.remove('active'); });
-      chip.classList.add('active');
-      activeFilter = chip.getAttribute('data-filter');
-      apply();
-    });
-  });
-
-  search.addEventListener('input', function(e){
-    q = e.target.value.trim().toLowerCase();
-    apply();
-  });
-
-  // Collapsible outlines
-  document.querySelectorAll('.card-outline-toggle').forEach(function(btn){
-    btn.addEventListener('click', function(){
-      var list = btn.parentNode.querySelector('.card-outline-list');
-      var open = list.classList.toggle('open');
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-  });
+  // A returning reader sees the course they last worked on.
+  try {
+    var pre = 'impactmojo_course_progress_', best = null;
+    for (var i = 0; i < localStorage.length; i++) {
+      var key = localStorage.key(i);
+      if (key.indexOf(pre)) continue;
+      var row = d.getElementById('course-' + key.slice(pre.length).toLowerCase()), p = null;
+      try { p = JSON.parse(localStorage.getItem(key)); } catch (e) {}
+      if (!row || !p || !p.completed || !p.completed.length || !(p.totalModules > p.completed.length)) continue;
+      if (!best || String(p.updatedAt || '') > String(best.p.updatedAt || '')) best = { row: row, p: p };
+    }
+    if (best) {
+      var box = d.getElementById('continue');
+      box.querySelector('b').textContent = 'You have started ' + best.row.querySelector('b').textContent + '.';
+      box.querySelector('span').textContent = best.p.completed.length + ' of ' + best.p.totalModules + ' module checks passed.';
+      box.querySelector('a').href = best.row.querySelector('.btn').getAttribute('href');
+      box.hidden = false;
+    }
+  } catch (e) {}
 })();
 </script>
-
-<script src="/js/theme.js?v=ca787a55"></script>
 <script src="/js/translate-sarvam.js?v=a15ba5ec" defer></script>
-  <script src="/js/site-chrome.js?v=a167d2f4" defer></script>
+<script src="/js/site-chrome.js?v=a167d2f4" defer></script>
 </body>
 </html>

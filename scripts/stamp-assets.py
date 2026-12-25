@@ -43,6 +43,7 @@ PAGE_GLOBS = [
     "courses/*.html",
     "courses/*/*.html",
     "101-courses/*.html",
+    "practice-packs/index.html",
     # Code Studio pages load js/code-studio.js, whose cell markup has to match
     # what scripts/build-code-studio.py writes.
     "code/*.html",

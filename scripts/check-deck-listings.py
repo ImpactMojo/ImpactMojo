@@ -12,7 +12,8 @@ Checks, for every /101-courses/<slug>.html deck on disk:
   1. data/decks.json has an entry, its slide count is the deck's, and
      meta.count and meta.totalSlides add up;
   2. catalog_data.json links it;
-  3. the card on 101-courses/index.html states the deck's slide count;
+  3. 101-courses/index.html lists it once under a subject, and any slide count
+     stated beside it is the deck's;
   4. the catalog.html entry states the deck's slide count;
   5. no two catalog.html entries share an id.
 A slide is a <div class="slide ..."> carrying an id="sN".
@@ -54,17 +55,17 @@ def main():
 
     cd = (ROOT / "catalog_data.json").read_text(encoding="utf-8")
     index = (DECKS / "index.html").read_text(encoding="utf-8")
+    entries = re.findall(r'<li class="deck".*?</li>', index, re.S)
     catalog = (ROOT / "catalog.html").read_text(encoding="utf-8")
     for slug, n in disk.items():
         url = "/101-courses/%s.html" % slug
         if '"%s"' % url not in cd:
             errors.append("catalog_data.json: no entry for %s" % slug)
-        k = index.find('href="%s"' % url)
-        if k < 0:
-            errors.append("101 index: no card for %s" % slug)
+        cards = [c for c in entries if 'href="%s"' % url in c]
+        if len(cards) != 1:
+            errors.append("101 index: %s is listed %d times under a subject, expected once" % (slug, len(cards)))
         else:
-            card = index[max(0, k - 300):k + 900]
-            stated = set(int(x) for x in re.findall(r"(\d+) slides", card[300:]))
+            stated = set(int(x) for x in re.findall(r"(\d+) slides", cards[0]))
             if stated and stated != {n}:
                 errors.append("101 index: %s card says %s slides, deck has %d" % (slug, sorted(stated), n))
         m = re.search(r"\{ id: '[^']+'[^}]*?url: '%s'" % re.escape(url), catalog)
