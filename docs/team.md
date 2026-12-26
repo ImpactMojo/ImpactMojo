@@ -18,7 +18,7 @@ PinPoint Ventures sponsors the platform. The rest comes from plans, course notes
 
 Our partners are listed in the [partnerships section](https://www.impactmojo.in/about.html#partnerships).
 
-## Work with us
+## Get in touch
 
 - To propose something to write, see [contributing](contributing.md).
 - To book a session, see [coaching](coaching-guide.md) or [workshops](workshops-and-facilitation.md).

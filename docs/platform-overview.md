@@ -68,7 +68,7 @@ Seven sections have an address of their own. Each opens the same pages as the ma
 | fieldnotes.impactmojo.in | Field Notes |
 | cartoons.impactmojo.in | Marginalia |
 
-## Work with us
+## Services
 
 [Plans](https://www.impactmojo.in/premium.html), [team workshops](https://www.impactmojo.in/workshops.html), [webinars](https://www.impactmojo.in/events.html), [coaching](https://www.impactmojo.in/coaching.html), [dojos](https://www.impactmojo.in/dojos.html) and [notes and kits to buy](https://www.impactmojo.in/products.html). [Plans and prices](premium.md) puts the prices in one place.
 

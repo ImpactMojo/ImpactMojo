@@ -182,7 +182,7 @@
 
   // ── Site links ─────────────────────────────────────────────────────
   // MENU is the header, in the order the owner set on 2026-12-25: Learn, Tools,
-  // Data, Read, Work with Us, About, then Products (added in menuHtml).
+  // Data, Read, Services, About, then Products (added in menuHtml).
   // It is the same on every page and every sister site. An item's fourth part is
   // the heading it sits under: Tools is grouped by who the tool is for (the
   // owner's request, 26 December 2026). NAV is the footer, and
@@ -227,7 +227,7 @@
       ['/BookSummaries/', 'Reading Companions', 'Companions to key books'],
       ['/handouts.html', 'Handouts', 'Printable notes by track'],
       ['/blog.html', 'Blog', 'Essays and updates']]],
-    ['Work with Us', [
+    ['Services', [
       ['/premium.html', 'Plans', 'What is free, and what each plan adds'],
       ['/workshops.html', 'Team Workshops', 'Three-day workshops for organisations'],
       ['/events.html', 'Webinars', 'Small live sessions and clinics'],
@@ -263,11 +263,10 @@
       ['/about.html', 'About'], ['/about.html#transparency', 'Transparency'], ['/about.html#known-issues', 'Known Issues'],
       ['/about.html#community', 'Community'], ['/about.html#partnerships', 'Partnerships'],
       ['/about.html#contribute', 'Contribute'], ['/about.html#support', 'Support Us'],
-      ['/impact-dashboard.html', 'Impact'], ['/testimonials.html', 'Testimonials'],
+      ['https://github.com/ImpactMojo/ImpactMojo', 'GitHub'], ['/impact-dashboard.html', 'Impact'], ['/testimonials.html', 'Testimonials'],
       ['/updates#whats-new', 'What&rsquo;s New'], ['/roadmap.html', 'Roadmap'], ['/walkthrough.html', 'Walkthrough']]],
-    ['Work with Us', [
-      ['/premium.html', 'Plans'], ['/workshops.html', 'Team Workshops'], ['/events.html', 'Webinars'], ['/coaching.html', 'Coaching'],
-      ['https://github.com/ImpactMojo/ImpactMojo', 'GitHub']]],
+    ['Services', [
+      ['/premium.html', 'Plans'], ['/workshops.html', 'Team Workshops'], ['/events.html', 'Webinars'], ['/coaching.html', 'Coaching']]],
     ['Help', [
       ['/about.html#contact', 'Contact'], ['/faq.html', 'FAQ'], ['/sitemap.html', 'Sitemap'],
       ['/verify-certificate.html', 'Verify a Certificate'], ['/accessibility.html', 'Accessibility']]],
@@ -320,7 +319,7 @@
     ['Read', [
       ['/BookSummaries/', 'Reading Companions'], ['/handouts.html', 'Handouts'], ['/blog.html', 'Blog'],
       ['/dojos.html', 'Dojos &amp; Practice', '90-minute skill sessions, in person and online']]],
-    ['Work with Us', [['/premium.html', 'Plans'], ['/workshops.html', 'Team Workshops'], ['/events.html', 'Webinars'], ['/coaching.html', 'Coaching']]],
+    ['Services', [['/premium.html', 'Plans'], ['/workshops.html', 'Team Workshops'], ['/events.html', 'Webinars'], ['/coaching.html', 'Coaching']]],
     ['About', [
       ['ImpactMojo', [['/about.html', 'About ImpactMojo'], ['/walkthrough.html', 'Walkthrough'], ['/updates#whats-new', 'What&rsquo;s New'], ['/roadmap.html', 'Roadmap']]],
       ['Results and record', [['/impact-dashboard.html', 'Impact', 'What learners have done with what they learned'], ['/testimonials.html', 'Testimonials', 'What learners say about ImpactMojo'], ['/about.html#transparency', 'Transparency', 'How many people we reach, and where the money comes from'], ['/about.html#known-issues', 'Known Issues', 'What we are fixing, and what we have fixed']]],
