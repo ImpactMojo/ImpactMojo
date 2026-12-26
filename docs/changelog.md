@@ -2,6 +2,12 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.457.2 - December 26, 2026 (Dojo names in one piece)
+
+### Fixed
+
+- **Dojos**: long session names, such as Implementation Diagnosis, no longer break in the middle of a word. The pieces are wider and each name keeps clear of its notches. (#1554)
+
 ## v10.457.1 - December 26, 2026 (Handouts show the real sheets)
 
 ### Changed

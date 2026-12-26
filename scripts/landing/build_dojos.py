@@ -29,13 +29,6 @@ def icon(name):
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">%s</svg>' % sargam.ICONS[name]
 
 
-def soft(name):
-    """A long word may break on a narrow piece; js/dojos.js drops the marks from the name."""
-    for w in ("Counter|factual", "Implemen|tation", "Communi|cating", "Disaggre|gation", "Disaggre|gated", "Inter|section|ality", "Participa|tory", "Uncer|tainty", "Probabi|listic", "Effective|ness"):
-        name = name.replace(w.replace("|", ""), w.replace("|", "\u00ad"))
-    return esc(name)
-
-
 def rupees(n):
     s = str(n)
     return "&#8377;" + (s if len(s) < 4 else s[:-3] + "," + s[-3:])
@@ -63,7 +56,7 @@ def build():
     tabs = '<button type="button" data-s="all" aria-pressed="true">All %d</button>' % n + "".join(
         '<button type="button" class="%s" data-s="%s" aria-pressed="false">%s%s</button>' % (s["id"], s["id"], icon(s["icon"]), esc(s["short"])) for s in d["series"])
     pieces = "\n".join(
-        '<li><button type="button" class="pc %s" data-c="%s" data-do="%s" aria-pressed="false"><span>%s</span></button></li>' % (c[:3].lower(), c, esc(do), soft(name))
+        '<li><button type="button" class="pc %s" data-c="%s" data-do="%s" aria-pressed="false"><span>%s</span></button></li>' % (c[:3].lower(), c, esc(do), esc(name))
         for c, name, do in d["sessions"])
     sets = "".join('<button type="button" data-set="%s">%s</button>' % (p, esc(t)) for t, p in d["sets"])
     bar = "".join('<li style="--m:%d" class="%s"><b>%d min</b><strong>%s</strong><span>%s</span></li>' % (m, "do" if m > 15 else "", m, esc(t), esc(x)) for t, m, x in d["format"])
