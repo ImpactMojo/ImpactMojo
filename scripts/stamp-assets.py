@@ -18,12 +18,18 @@ Usage
 -----
     python3 scripts/stamp-assets.py            # rewrite stamps in place
     python3 scripts/stamp-assets.py --check    # exit 1 if any stamp is stale
+    python3 scripts/stamp-assets.py --all      # every page, every local css/js
+
+--all is for the deploy. scripts/stamp-version.sh runs it in Netlify's checkout,
+so every page goes out stamped and nothing is committed. It also reads relative
+addresses (js/x.js, ../css/y.css) and scripts outside /css and /js.
 """
 
 import hashlib
 import re
 import sys
 from pathlib import Path
+from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -70,13 +76,9 @@ PAGE_GLOBS = [
     "products/**/*.html",
 ]
 
-# Known gap, deliberately not closed here: BookSummaries (186 pages), blog (39),
-# 101-courses/poster and /practice (94), DeepDives (25), Games (18),
-# premium-tools (14), DataNotes (12) and the Handouts tree all
-# load shared /css/ and /js/ files and are outside these globs, so they carry
-# the same stale-pairing risk unstamped. Adding them rewrites several thousand
-# references across ~400 files and deserves its own change and its own check,
-# rather than riding along with a chart.
+# These are the pages whose stamps are committed. Every other page is stamped at
+# deploy by --all, so the repository does not carry several thousand hashes that
+# change with every edit to a shared file.
 SKIP = {"PAGE-TEMPLATE.html"}
 PAGES = sorted(
     p for g in PAGE_GLOBS for p in ROOT.glob(g) if p.name not in SKIP
@@ -110,7 +112,50 @@ def stamp(html: Path, check: bool):
     return True
 
 
+# Any local stylesheet or script a tag loads, by any kind of address.
+ANY_REF = re.compile(
+    r'(?P<head><(?:script|link)\b[^>]*?\s(?:src|href)=)(?P<q>["\'])'
+    r'(?P<path>(?!https?:|//|data:)[^"\'?#<>$\s]+\.(?:css|js|mjs))(?:\?v=[0-9a-f]+)?(?P=q)', re.I)
+NOT_SERVED = {"node_modules", ".git", ".claude", "build", "tests"}
+
+
+def stamp_all(root: Path = ROOT) -> tuple[int, int, list[str]]:
+    """Stamp every page under root. Returns pages changed, stamps written, misses."""
+    cache, missing, pages, count = {}, [], 0, 0
+    for html in sorted(root.rglob("*.html")):
+        if NOT_SERVED & set(html.relative_to(root).parts):
+            continue
+        src = html.read_bytes().decode("utf-8", "surrogateescape")
+
+        def sub(m):
+            nonlocal count
+            rel = unquote(m.group("path"))
+            f = (root / rel.lstrip("/")) if rel.startswith("/") else (html.parent / rel)
+            f = f.resolve()
+            if f not in cache:
+                cache[f] = hashlib.md5(f.read_bytes()).hexdigest()[:8] if f.is_file() else None
+            if cache[f] is None:
+                missing.append("%s -> %s" % (html.relative_to(root), m.group("path")))
+                return m.group(0)
+            count += 1
+            q = m.group("q")
+            return "%s%s%s?v=%s%s" % (m.group("head"), q, m.group("path"), cache[f], q)
+
+        out = ANY_REF.sub(sub, src)
+        if out != src:
+            html.write_bytes(out.encode("utf-8", "surrogateescape"))
+            pages += 1
+    return pages, count, missing
+
+
 def main():
+    if "--all" in sys.argv:
+        pages, count, missing = stamp_all()
+        for m in missing:
+            print("   no such file:", m)
+        print("stamped every page: %d stamps, %d pages changed, %d addresses with no file"
+              % (count, pages, len(missing)))
+        return 0
     check = "--check" in sys.argv
     stale = [p for p in PAGES if not stamp(p, check)]
     if check and stale:

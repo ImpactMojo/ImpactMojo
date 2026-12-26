@@ -8,7 +8,7 @@ Washington Group modules, and a practitioner's toolkit.
 Build: python3 scripts/deck-builder/build.py inclusive_education
 
 House style: no em dashes, sentence-case headings, every statistic sourced on the slide,
-every law cited by act, year and section, made-up teaching examples labelled Illustrative.
+every law cited by act, year and section, dummy teaching examples labelled Illustrative.
 Facts were checked against the sources listed in the build report (October 2026).
 """
 
@@ -1481,7 +1481,7 @@ SLIDES += [
           "boards and a tablet"],
          ["Cost lines", "Map each line to Samagra Shiksha's Inclusive Education component and the "
           "state budget"]]),
-      H("amber", "The numbers are invented for teaching. The method is the point: start from children, "
+      H("amber", "The numbers are dummy data for teaching. The method is the point: start from children, "
         "then staff, then training, then equipment, and make each line traceable to a budget head.")),
 ]
 

@@ -1,49 +1,61 @@
-/* Learning Loops: one story across the page, then the posts by subject. Covers are
-   1200 by 660 and are always shown whole. */
-main.page .hero{margin-bottom:0!important}
-.bf{display:grid;gap:10px;margin-top:24px}.bf label{font-weight:600;font-size:.95rem}
-.bf input{width:100%;max-width:560px;min-height:50px;padding:10px 14px;background:var(--paper);border:1px solid var(--strong);border-radius:10px;font-size:1.06rem}
-.bf input::placeholder{color:var(--ink3);opacity:1}
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
-.chips button{--c:#0f172a;min-height:44px;padding:8px 16px;border:2px solid var(--c);border-radius:10px;background:var(--paper);color:var(--ink);font-weight:600;font-size:.95rem}
-.chips button[aria-pressed=true]{background:var(--c);color:#fff}
-.chips button:hover{text-decoration:underline;text-underline-offset:.18em}
-.blue{--c:#1e3a8a}.violet{--c:#4c1d95}.green{--c:#075e45}.amber{--c:#8a3b0c}.slate{--c:#1e293b}
-main.page .chips .blue{--c:#1e3a8a}main.page .chips .violet{--c:#4c1d95}main.page .chips .green{--c:#075e45}main.page .chips .amber{--c:#8a3b0c}main.page .chips .slate{--c:#1e293b}
-main.page .cnt{margin:0;min-height:0;font-size:1rem;font-weight:600;color:var(--ink2)}.filtered .cnt{padding-top:22px!important}
-.cv{display:block}.cv img{display:block;width:100%;height:auto;border-radius:12px}
+/* Learning Loops. One list, newest first. The first post is the lead story with the next
+   five beside it; the rest are dated rows with a small picture. Covers are 1200 by 660 and
+   are always shown whole. A search or a subject turns every post into a row. */
+main.page .hero{margin-bottom:0!important;padding-bottom:18px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.bf{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;padding:10px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--hair)}
+.bq{flex:1 1 150px;max-width:300px}.bq input{width:100%;min-height:44px;padding:8px 14px;background:var(--paper);color:var(--ink);border:1px solid var(--strong);border-radius:8px;font-size:1rem}
+.bq input::placeholder{color:var(--ink3);opacity:1}
+.chips{display:flex;flex-wrap:wrap;gap:2px 24px}
+.chips button{min-height:44px;padding:0;border:0;border-bottom:3px solid transparent;background:none;color:var(--ink2);font:500 1rem/1.3 var(--sans);text-align:left}
+.chips button[aria-pressed=true]{border-bottom-color:var(--ink);color:var(--ink);font-weight:600}
+.chips button:hover{color:var(--ink);border-bottom-color:var(--strong)}
+main.page .cnt{margin:0;min-height:0;font-size:1rem;font-weight:600;color:var(--ink2)}.filtered .cnt{padding-top:20px!important}
+.blue{--c:#1e3a8a}.violet{--c:#5b21b6}.green{--c:#075e45}.amber{--c:#8a3b0c}.slate{--c:#334155}
+.kick{margin:0;color:var(--c);font:600 .84rem/1.3 var(--sans)}
+.cv{display:block}.cv img{display:block;width:100%;height:auto;border-radius:6px}
+.blog-card-title{margin:5px 0 0;font:600 1.3rem/1.26 var(--head);letter-spacing:-.005em;text-wrap:pretty}
 .blog-card-title a{color:inherit;text-decoration:none}.blog-card:hover .blog-card-title a{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.14em}
-.by{display:flex;flex-wrap:wrap;gap:2px 16px;margin-top:10px;font-size:.92rem;color:var(--ink3)}
-/* The lead story */
-.lead{margin:0 calc(50% - 50vw);padding:clamp(28px,3.4vw,52px) calc(50vw - 50%);background:#14306f;color:#fff}
-.lead .blog-card-title{font-size:clamp(2rem,3.9vw,3.6rem);font-weight:700;letter-spacing:-.018em;line-height:1.04}
-.lead .blog-card-excerpt{margin-top:18px;font-size:clamp(1.06rem,1.4vw,1.25rem);line-height:1.5}
-.lead .by{color:#dbe6ff;margin-top:18px}.lead .bt{margin-top:22px}
-main.page .lead :focus-visible{outline-color:#fff}
-/* A subject: a coloured rule, its newest post large, the rest in rows */
-.subj{padding-top:clamp(44px,5vw,76px);scroll-margin-top:56px}
-.subj>h2{padding-top:14px;border-top:6px solid var(--c);font-size:clamp(1.6rem,3vw,2.3rem);font-weight:700}
-.subj>.blog-card{margin-top:24px}
-[data-kind=big] .blog-card-title{font-size:clamp(1.5rem,2.5vw,2.2rem);font-weight:700}
-[data-kind=big] .blog-card-excerpt{margin-top:12px;font-size:1.06rem;color:var(--ink2);text-wrap:pretty}
-[data-kind=big] .bt{margin-top:16px}
-.rows{display:grid;gap:0 clamp(28px,3vw,52px);margin-top:28px}
-.rows .blog-card{display:grid;grid-template-columns:136px minmax(0,1fr);gap:16px;align-items:start;padding:16px 0;border-top:1px solid var(--hair)}
-.rows .cv img{border-radius:8px}
-.rows .blog-card-title{font:600 1.08rem/1.32 var(--sans);text-wrap:pretty}
-.rows .by{margin-top:6px}
-@media(max-width:699px){.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}.chips button{padding:8px 10px;font-size:.9rem;line-height:1.25}}
-@media(min-width:900px){
-.lead .blog-card{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(32px,3.6vw,64px);align-items:center}.lead .bt{margin-top:0}
-.subj>.blog-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,3vw,52px);align-items:center}[data-kind=big] .bt{margin-top:0}
-.rows{grid-template-columns:1fr 1fr}.rows .blog-card{grid-template-columns:clamp(180px,17vw,260px) minmax(0,1fr);gap:20px;padding:20px 0}
-.rows .blog-card-title{font-size:1.16rem}
+.blog-card-excerpt{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;margin:7px 0 0;font-size:1rem;line-height:1.5;color:var(--ink2)}
+.by{display:flex;flex-wrap:wrap;gap:2px 14px;margin:8px 0 0;font-size:.9rem;color:var(--ink3)}
+/* A row */
+.blog-card{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;align-items:start;padding:20px 0;border-top:1px solid var(--hair)}
+.blog-card[hidden]{display:none}
+.filtered .blog-card:first-child,body:not(.filtered) .blog-card:first-child{border-top:0}
+.more{margin:0;padding-top:26px;border-top:1px solid var(--hair)}.more:has([hidden]){display:none}
+.btn[hidden]{display:none}
+@media(max-width:699px){
+.chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -4px;padding:0 4px;scrollbar-width:none}.chips button{flex:none;white-space:nowrap}
+.bf{display:block}.bq{max-width:none;margin-top:10px}
+.blog-card-title{font-size:1.14rem}.blog-card .blog-card-excerpt{display:none}
+body:not(.filtered) .blog-card:first-child{display:block}
+body:not(.filtered) .blog-card:first-child .bt{margin-top:14px}
+body:not(.filtered) .blog-card:first-child .blog-card-title{font-size:1.5rem}
+body:not(.filtered) .blog-card:first-child .blog-card-excerpt{display:block}
 }
-@media(min-width:1700px){.rows{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.nl{margin-top:clamp(52px,6vw,88px);padding:clamp(24px,3vw,44px);border-radius:18px;background:var(--paper2)}
-.nl h2{font-size:clamp(1.5rem,2.6vw,2rem);font-weight:700}.nl p{margin-top:10px;font-size:1.06rem;color:var(--ink2)}.nl .btn{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;color:var(--onfill)}
-:root[data-theme="dark"] .lead{background:#152a57}:root[data-theme="dark"] .subj{--c:var(--d)}
-.subj.blue{--d:#5b8def}.subj.violet{--d:#9f7aea}.subj.green{--d:#34a57e}.subj.amber{--d:#d9803f}.subj.slate{--d:#7c8da6}
-:root[data-theme="dark"] main.page .chips button{--c:#e2e8f0;border-color:var(--strong)}:root[data-theme="dark"] main.page .chips button[aria-pressed=true]{background:#e2e8f0;color:#0b1120}
-@media(prefers-color-scheme:dark){:root:not([data-theme]) .lead{background:#152a57}:root:not([data-theme]) .subj{--c:var(--d)}
-:root:not([data-theme]) main.page .chips button{--c:#e2e8f0;border-color:var(--strong)}:root:not([data-theme]) main.page .chips button[aria-pressed=true]{background:#e2e8f0;color:#0b1120}}
+@media(min-width:700px){.blog-card{grid-template-columns:minmax(0,1fr) 220px;gap:32px}.blog-card .cv{order:2}}
+@media(min-width:1000px){
+body:not(.filtered) .posts{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:0 clamp(40px,4.4vw,72px);padding-top:30px}
+body:not(.filtered) .blog-card:nth-child(n+7){grid-column:1/-1}
+body:not(.filtered) .blog-card:nth-child(7){margin-top:34px;border-top:2px solid var(--ink)}
+body:not(.filtered) .blog-card:first-child{grid-row:1/span 5;display:block;padding:0}
+body:not(.filtered) .blog-card:first-child .bt{margin-top:20px}
+body:not(.filtered) .blog-card:first-child .blog-card-title{font-size:2.1rem;line-height:1.14}
+body:not(.filtered) .blog-card:first-child .blog-card-excerpt{-webkit-line-clamp:5;margin-top:12px;font-size:1.1rem}
+body:not(.filtered) .blog-card:nth-child(-n+6):not(:first-child){grid-column:2;grid-template-columns:minmax(0,1fr) 148px;gap:22px;padding:16px 0}
+body:not(.filtered) .blog-card:nth-child(2){border-top:0;padding-top:0}
+body:not(.filtered) .blog-card:nth-child(-n+6):not(:first-child) .blog-card-title{font-size:1.14rem}
+body:not(.filtered) .blog-card:nth-child(-n+6):not(:first-child) .blog-card-excerpt{display:none}
+/* Date first, then the post, then its picture. */
+.blog-card:nth-child(n+7),.filtered .blog-card{grid-template-columns:150px minmax(0,1fr) 210px;padding:24px 0}
+.blog-card:nth-child(n+7) .bt,.filtered .blog-card .bt{display:contents}
+.blog-card:nth-child(n+7)>.cv,.filtered .blog-card>.cv{grid-column:3;grid-row:1/span 4}
+.blog-card:nth-child(n+7) .bt>*,.filtered .blog-card .bt>*{grid-column:2}
+.blog-card:nth-child(n+7) .bt>.by,.filtered .blog-card .bt>.by{grid-column:1;grid-row:1/span 4;display:block;margin:0}
+.blog-card:nth-child(n+7) .by span,.filtered .blog-card .by span{display:block}
+.blog-card:nth-child(n+7),.filtered .blog-card{row-gap:0;grid-template-rows:auto auto 1fr}
+}
+.nl{display:grid;gap:6px;margin-top:clamp(44px,5vw,72px);padding:clamp(22px,2.6vw,36px);background:var(--paper2);border-radius:10px}
+.nl h2{margin:0;font-size:var(--fs-h2)}.nl p{margin:4px 0 0;font-size:1.06rem;color:var(--ink2)}.nl .btn{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;color:var(--onfill)}
+:root[data-theme="dark"] .blue{--c:#93b4ff}:root[data-theme="dark"] .violet{--c:#c4b5fd}:root[data-theme="dark"] .green{--c:#6ee7b7}:root[data-theme="dark"] .amber{--c:#fdba74}:root[data-theme="dark"] .slate{--c:#cbd5e1}
+@media(prefers-color-scheme:dark){:root:not([data-theme]) .blue{--c:#93b4ff}:root:not([data-theme]) .violet{--c:#c4b5fd}:root:not([data-theme]) .green{--c:#6ee7b7}:root:not([data-theme]) .amber{--c:#fdba74}:root:not([data-theme]) .slate{--c:#cbd5e1}}

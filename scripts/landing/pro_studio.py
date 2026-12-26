@@ -101,7 +101,7 @@ def canvas():
     s = S["canvas"]
     dots = "".join('<li><span>%s</span><span class="d" role="img" aria-label="%d out of 5">%s</span></li>'
                    % (e(n), v, "".join('<i%s></i>' % (' class="on"' if i < v else "") for i in range(5))) for n, v in s["scores"])
-    return (fields([("Idea", s["name"].replace(" (invented example)", "")), ("Problem", s["problem"].replace("This example is invented. ", "")), ("Without AI", s["non_ai"]), ("Risks", s["risks"])]),
+    return (fields([("Idea", s["name"].replace(" (dummy example)", "")), ("Problem", s["problem"].replace("This is a dummy example. ", "")), ("Without AI", s["non_ai"]), ("Risks", s["risks"])]),
             '<p class="ps-score"><b>%d</b> out of 30</p><p class="ps-verdict">%s</p><ul class="ps-dots">%s</ul>' % (s["total"], e(s["verdict"]), dots))
 
 
@@ -124,7 +124,7 @@ def body(plan, price):
     join = lambda l: ", ".join(l[:-1]) + " and " + l[-1]
     names = lambda p: join([T.PRO[k][0] for k in T.PRO if plan[k] == p])
     return ('<header class="hero ps-hero"><div><h1>Pro Studio</h1><p class="lede">%s</p></div><nav class="ps-jobs" aria-label="Jobs">%s</nav></header>%s'
-            '<p class="note ps-note">The people, programmes and figures in these samples are invented. Your own work stays in your browser. The two AI tools that need a key, VaniScribe and AI Advisory Board, send what you give them to the AI company.</p>'
+            '<p class="note ps-note">The people, programmes and figures in these samples are dummy examples. Your own work stays in your browser. The two AI tools that need a key, VaniScribe and AI Advisory Board, send what you give them to the AI company.</p>'
             '<h2 id="plans">Plans</h2><div class="ps-plans"><section><h3>Practitioner</h3><p class="p"><b>₹%s</b> a month</p><p>Adds downloads in %s.</p></section>'
             '<section><h3>Professional</h3><p class="p"><b>₹%s</b> a month</p><p>Includes everything in Practitioner, and adds what the plan gives you in %s.</p></section></div>'
             '<p class="go"><a class="btn" href="/premium.html">Compare the plans</a></p>'

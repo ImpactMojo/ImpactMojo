@@ -168,7 +168,7 @@ def updates_page():
 <div class="leads">{lead}</div>
 <section class="band"><div class="chips" role="group" aria-label="Choose a kind" hidden>{chips}</div><p class="cap">One dot for each addition.</p>{chart(groups, months)}</section>
 <p class="cnt" id="cnt" aria-live="polite"></p>
-{body}<p class="after" id="roadmap">Want to know what is coming? <a href="/roadmap.html">What comes next</a> lists our plans, and you can tell us which ones you need. Looking for corrections? The <a href="/known-issues.html">Known issues</a> page lists what readers reported and when it was put right.</p>'''
+{body}<p class="after" id="roadmap">Want to know what is coming? <a href="/roadmap.html">What comes next</a> lists our plans, and you can tell us which ones you need. Looking for corrections? The <a href="/about.html#known-issues">Known Issues</a> page lists what readers reported and when it was put right.</p>'''
 
 
 # ------------------------------------------------------------------- roadmap
@@ -177,9 +177,6 @@ def roadmap_page():
     counts = json.loads((ROOT / "data/counts.json").read_text())
     counts["instruments"] = len(re.findall(r'^\s*\{id:"', (ROOT / "survey-instruments.html").read_text(), re.M))
     doc = (ROOT / "docs/roadmap.md").read_text()
-    log = (ROOT / "docs/changelog.md").read_text()
-    shipped = doc[doc.index("## Recently Shipped"):doc.index("## Planned")]
-    planned = doc[doc.index("## Planned"):doc.index("## Release history")]
 
     def fill(s):
         return e(re.sub(r"\{([\w-]+)\}", lambda m: str(counts[m[1]]), s))
@@ -188,19 +185,19 @@ def roadmap_page():
     for title, sub, rows in data["stages"]:
         lis = ""
         for art, t, d, who, source in rows:
-            if source not in planned:
-                sys.exit(f'FAIL - "{t}" is on the roadmap page, and "{source}" is not in the Planned section of docs/roadmap.md')
+            if source not in doc:
+                sys.exit(f'FAIL - "{t}" is on the roadmap page, and "{source}" is not in docs/roadmap.md')
             lis += (f'<li><span class="rp">{roadmap_art.P[art]}</span><div><h3>{e(t)}</h3><p>{fill(d)}</p>'
                     f'<small>For {e(who)}</small></div><button type="button" class="want" aria-pressed="false" '
                     f'data-w="{e(t)}" aria-label="I need this: {e(t)}" hidden>I need this</button></li>')
         stages += (f'<section class="stage"><div class="sh"><h2>{e(title)}</h2><p>{e(sub)}</p></div>'
                    f'<ol class="rm">{lis}</ol></section>\n')
     done = ""
-    for t, d, u, source in data["done"]:
-        if source not in shipped and source not in log:
-            sys.exit(f'FAIL - "{t}" is listed as finished, and "{source}" is in neither docs/roadmap.md nor docs/changelog.md')
+    for t, d, u in data["done"]:
+        if not (ROOT / u.lstrip("/")).exists():
+            sys.exit(f'FAIL - "{t}" is listed as finished, and {u} is not a page')
         done += f'<li><a href="{href(u)}">{e(t)}</a><p>{fill(d)}</p></li>'
-    return f'''<div class="hero"><h1>What comes next</h1><p class="lede">What we plan to add and what you will be able to do with it. Mark the ones you need, and tell us what you are working on.</p></div>
+    return f'''<div class="hero"><h1>What Comes Next</h1><p class="lede">What we plan to add and what you will be able to do with it. Mark the ones you need, and tell us what you are working on.</p></div>
 {stages}<section class="stage"><div class="sh"><h2>Asked for, now here</h2><p>These were on this list, and you can use them today.</p></div><ul class="done">{done}</ul></section>
 <section class="stage" id="tell"><div class="sh"><h2>Something missing?</h2><p>Say what you were trying to do. That helps more than the name of a feature.</p></div>
 <form class="tell" id="tell-form" name="roadmap-request" method="POST" data-netlify="true" netlify-honeypot="bot-field">

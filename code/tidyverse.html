@@ -32,7 +32,7 @@
   gtag('config', 'G-JRCMEB9TBW');
 </script>
     <link rel="stylesheet" href="/css/fonts.css?v=1a66a15d">
-    <link rel="stylesheet" href="/css/site-chrome.css?v=6e10b532">
+    <link rel="stylesheet" href="/css/site-chrome.css?v=a85f3dab">
     <link rel="stylesheet" href="/css/code-studio.css?v=b21b3b80">
 <meta name="robots" content="index, follow">
 
@@ -71,14 +71,14 @@
         <h1>Tidyverse for development data</h1>
         <p>Clean, join, reshape, weight and chart household survey data with R's tidyverse: readr, dplyr, tidyr and ggplot2, running live in your browser. For people who have finished the basics in <a href="/code/r-python.html" style="color:var(--accent-color)">R &amp; Python for Development</a>.</p>
     </div>
-    <div class="info-box warning" style="margin-bottom:1.25rem;"><strong>How the live code works.</strong> Your first Run downloads WebR (R for the browser, about 7&nbsp;MB) and then each package a cell asks for: readr and dplyr first, tidyr and ggplot2 when you reach them. Give the first click of each module up to a minute on a slow connection; after that it is quick. Two files are already in the working folder: <code class="inline">households.csv</code> and <code class="inline">districts.csv</code>. Both are illustrative data, invented for teaching. The district names are real places, but no number here describes them.</div>
+    <div class="info-box warning" style="margin-bottom:1.25rem;"><strong>How the live code works.</strong> Your first Run downloads WebR (R for the browser, about 7&nbsp;MB) and then each package a cell asks for: readr and dplyr first, tidyr and ggplot2 when you reach them. Give the first click of each module up to a minute on a slow connection; after that it is quick. Two files are already in the working folder: <code class="inline">households.csv</code> and <code class="inline">districts.csv</code>. Both are dummy data  for teaching. The district names are real places, but no number here describes them.</div>
     <div class="progress-bar"><div class="progress-bar-fill" id="progressFill"></div></div>
     <div class="tabs" id="tabs" role="tablist"><button class="tab-btn active" type="button" role="tab"><span class="tab-num">1</span> Tibbles</button><button class="tab-btn" type="button" role="tab"><span class="tab-num">2</span> dplyr verbs</button><button class="tab-btn" type="button" role="tab"><span class="tab-num">3</span> Summaries</button><button class="tab-btn" type="button" role="tab"><span class="tab-num">4</span> Joins</button><button class="tab-btn" type="button" role="tab"><span class="tab-num">5</span> Reshape</button><button class="tab-btn" type="button" role="tab"><span class="tab-num">6</span> Factors</button><button class="tab-btn" type="button" role="tab"><span class="tab-num">7</span> Weights</button><button class="tab-btn" type="button" role="tab"><span class="tab-num">8</span> ggplot2</button><button class="tab-btn" type="button" role="tab"><span class="tab-num">9</span> Pipeline</button></div>
 <div class="tab-panel lesson active" data-panel="0" role="tabpanel">
 <div class="eyebrow">Module 1 of 9</div>
 <h2>Reading data into a tibble</h2>
 <p>The tidyverse is a family of R packages that share one way of working: every dataset is a table with one row per observation and one column per variable, and every function takes that table as its first argument. This course uses four of them. <strong>readr</strong> reads files, <strong>dplyr</strong> transforms tables, <strong>tidyr</strong> reshapes them and <strong>ggplot2</strong> draws them. We load each one by name instead of the <code class="inline">tidyverse</code> meta-package, which would pull in about thirty packages you do not need here.</p>
-<p>The data is a household survey of 240 households across 10 districts in four states. <span class="illustrative-tag">Illustrative data, invented for teaching</span> <code class="inline">read_csv()</code> from readr reads it into a <strong>tibble</strong>, the tidyverse version of a data frame.</p>
+<p>The data is a household survey of 240 households across 10 districts in four states. <span class="illustrative-tag">Dummy data  for teaching</span> <code class="inline">read_csv()</code> from readr reads it into a <strong>tibble</strong>, the tidyverse version of a data frame.</p>
 <div class="code-cell" data-lang="r" data-pkgs="readr,dplyr"><textarea class="code-input" spellcheck="false" aria-label="R code editor">library(readr)
 hh &lt;- read_csv(&quot;households.csv&quot;)
 hh</textarea></div>
@@ -273,9 +273,9 @@ hh |&gt;
             pct_toilet_w = 100 * weighted.mean(has_toilet == &quot;Yes&quot;, weight))</textarea></div>
 <p>The weighted mean spending, &#8377;3,857, is higher than the unweighted &#8377;3,401, and toilet coverage rises from 72.5 to 77.2 per cent, because urban households (which spend more and more often have toilets) now count for twice as much. Same data, different question answered.</p>
 <h3>NFHS weights</h3>
-<p>The DHS Program lists NFHS-5 (2019-21) as India's Standard DHS survey. The DHS Program's <a href="https://dhsprogram.com/data/Guide-to-DHS-Statistics/Analyzing_DHS_Data.htm" rel="noopener" target="_blank" style="color:var(--accent-color)">Guide to DHS Statistics</a> (checked October 2026) explains that the women's weight <code class="inline">v005</code> is stored without its decimal point and must be divided by 1,000,000 before use. Three made-up rows show the step:</p>
+<p>The DHS Program lists NFHS-5 (2019-21) as India's Standard DHS survey. The DHS Program's <a href="https://dhsprogram.com/data/Guide-to-DHS-Statistics/Analyzing_DHS_Data.htm" rel="noopener" target="_blank" style="color:var(--accent-color)">Guide to DHS Statistics</a> (checked October 2026) explains that the women's weight <code class="inline">v005</code> is stored without its decimal point and must be divided by 1,000,000 before use. Three dummy rows show the step:</p>
 <div class="code-cell" data-lang="r" data-pkgs="dplyr"><textarea class="code-input" spellcheck="false" aria-label="R code editor">suppressPackageStartupMessages(library(dplyr))
-# Three made-up rows shaped like an NFHS women&#x27;s file
+# Three dummy rows shaped like an NFHS women&#x27;s file
 women &lt;- tibble(caseid = c(&quot;A1&quot;, &quot;A2&quot;, &quot;A3&quot;),
                 v005 = c(1234567, 876543, 2045110),
                 anaemic = c(1, 0, 1))
@@ -398,7 +398,7 @@ read_csv(&quot;state_indicators.csv&quot;, show_col_types = FALSE) |&gt; nrow()<
 </ul></div>
 <div class="im-footer-section"><h4>About</h4><ul>
 <li><a href="/about.html">About ImpactMojo</a></li>
-<li><a href="/contact.html">Contact</a></li>
+<li><a href="/about.html#contact">Contact</a></li>
 </ul></div>
 </div>
 <div class="im-footer-bottom">
@@ -409,6 +409,6 @@ read_csv(&quot;state_indicators.csv&quot;, show_col_types = FALSE) |&gt; nrow()<
 </footer>
 <script src="/js/code-studio.js?v=96f33f59"></script>
 <script src="/js/translate-sarvam.js?v=a15ba5ec" defer></script>
-<script src="/js/site-chrome.js?v=fbf721a9" defer></script>
+<script src="/js/site-chrome.js?v=ac2d9800" defer></script>
 </body>
 </html>

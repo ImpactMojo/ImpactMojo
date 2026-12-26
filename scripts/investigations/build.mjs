@@ -12,7 +12,7 @@ const put=(p,s)=>{let old='';try{old=fs.readFileSync(R+p,'utf8')}catch{}
   if(CHECK){if(plain(old)!==plain(s))stale.push(p);return}
   const keep=old.match(/<!-- share:start -->[\s\S]*?<!-- share:end -->/);
   fs.writeFileSync(R+p,keep?s.replace(/<!-- share:start -->[\s\S]*?<!-- share:end -->/,()=>keep[0]):s)};
-const cases=[...c1,...c2], CONTACT='/contact.html?topic=DataDive';
+const cases=[...c1,...c2], CONTACT='/about.html?topic=DataDive#contact';
 const orig=s=>{try{return fs.readFileSync(R+`DataNotes/${s}.html`,'utf8')}catch{return ''}};
 const day=d=>{const [y,m,x]=d.split('-');return `${+x} ${['January','February','March','April','May','June','July','August','September','October','November','December'][m-1]} ${y}`};
 const text=s=>String(s).split('<').map((x,i)=>i?x.slice(x.indexOf('>')+1):x).join('');
@@ -148,7 +148,7 @@ function house(total,on){ // seats in rows of a half circle, marked from the lef
   const d=s=>s.map(x=>`M${x[1].toFixed(0)} ${x[2].toFixed(0)}h0`).join('');
   return `<svg viewBox="0 0 600 306" aria-hidden="true" focusable="false"><path class="iv-seat" d="${d(p.slice(on))}"/><path class="iv-seat on" d="${d(p.slice(0,on))}"/></svg>`;}
 const L=order.find(c=>c.slug==='who-gains-under-each-delimitation-rule'), rest=[L,...order.filter(c=>c!==L)], uniq=k=>[...new Set(rest.map(c=>c[k]))].sort();
-const row=c=>{const k=c.card;return `<li class="iv-case v-${c.v}" data-v="${c.v}" data-c="${c.country}" data-s="${c.subject}"><p class="iv-vd">${I.mark(c.v)}<span>${V[c.v]}</span></p><div><h3><a href="/DataNotes/${c.slug}.html">${esc(c.q)}</a></h3><p>${esc(c.lede.match(/^.*?[.!](?=\s[A-Z₹0-9]|$)/)[0])}</p><p class="iv-meta">${c.country}. ${c.subject}. ${c.upd?'Updated 25 December 2026':day(c.date)}.</p></div><div><dl class="iv-vs"><div><dt>${esc(k[0])}</dt><dd>${esc(k[1])}</dd></div><div><dt>${esc(k[2])}</dt><dd>${esc(k[3])}</dd></div></dl><p class="iv-of">${esc(k[4])}</p></div></li>`};
+const row=c=>{const k=c.card;return `<li class="iv-case v-${c.v}" data-v="${c.v}" data-c="${c.country}" data-s="${c.subject}"><p class="iv-vd">${I.mark(c.v)}<span>${V[c.v]}</span></p><div><h3><a href="/DataNotes/${c.slug}.html">${esc(c.q)}</a></h3><p>${esc(c.lede.match(/^.*?[.!](?=\s[A-Z₹0-9]|$)/)[0])}</p><p class="iv-meta">${c.country} · ${c.subject}</p></div><div><dl class="iv-vs"><div><dt>${esc(k[0])}</dt><dd>${esc(k[1])}</dd></div><div><dt>${esc(k[2])}</dt><dd>${esc(k[3])}</dd></div></dl><p class="iv-of">${esc(k[4])}</p></div></li>`};
 const desc='Claims about public life in South Asia, checked against the data. Guess the answer, follow the evidence, change an assumption and read the verdict.';
 put('DataNotes/index.html', head({path:'',title:'Investigations',desc,ld:[{'@context':'https://schema.org','@type':'CollectionPage',name:'Investigations',description:desc,url:'https://www.impactmojo.in/datanotes/',isPartOf:{'@type':'WebSite',name:'ImpactMojo',url:'https://www.impactmojo.in/'},mainEntity:{'@type':'ItemList',numberOfItems:rest.length,itemListElement:rest.map((c,i)=>({'@type':'ListItem',position:i+1,url:`https://www.impactmojo.in/datanotes/${c.slug}.html`,name:c.q}))}},{'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'ImpactMojo',item:'https://www.impactmojo.in/'},{'@type':'ListItem',position:2,name:'Investigations'}]}]})+
 `<div class="hero iv-hero"><div><h1>Investigations</h1>
@@ -162,9 +162,10 @@ put('DataNotes/index.html', head({path:'',title:'Investigations',desc,ld:[{'@con
 
 <section class="iv-list" aria-labelledby="c-h"><h2 id="c-h">All the cases</h2>
 <form class="iv-filter" hidden><fieldset><legend>Verdict</legend><button type="button" data-v="" aria-pressed="true">All</button>${Object.entries(V).map(([k,v])=>`<button type="button" data-v="${k}" aria-pressed="false">${I.mark(k)}${v}</button>`).join('')}</fieldset>
-<label for="f-c">Country<select id="f-c" name="c"><option value="">All countries</option>${uniq('country').map(x=>`<option>${x}</option>`).join('')}</select></label><label for="f-s">Subject<select id="f-s" name="s"><option value="">All subjects</option>${uniq('subject').map(x=>`<option>${x}</option>`).join('')}</select></label></form>
+<div class="iv-sel"><label for="f-c">Country<select id="f-c" name="c"><option value="">All countries</option>${uniq('country').map(x=>`<option>${x}</option>`).join('')}</select></label><label for="f-s">Subject<select id="f-s" name="s"><option value="">All subjects</option>${uniq('subject').map(x=>`<option>${x}</option>`).join('')}</select></label></div></form>
 <p class="iv-count" aria-live="polite"></p>
 <ul class="iv-rows">${rest.map(row).join('\n')}</ul>
+<button type="button" class="iv-all"></button>
 <div class="iv-none" hidden><p>No case matches all three choices. <button type="button">Show every case</button></p></div></section>
 
 <section class="iv-how" aria-labelledby="h-h"><h2 id="h-h">What the verdicts mean</h2>

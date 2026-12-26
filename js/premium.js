@@ -86,7 +86,6 @@
             'professional': [
                 'Everything in Practitioner',
                 'Export from the AI Strategy Canvas, Qual Insights Lab and Code Converter',
-                'Copying from Field Notes',
                 'Advisory Board on hosted models and the VaniScribe notebook',
                 'The DevEconomics Toolkit (11 Shiny apps)',
                 'Priority coaching and early access'

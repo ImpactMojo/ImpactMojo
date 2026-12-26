@@ -296,8 +296,8 @@ PAGE = {
                                 "matching rows by a field the two tables share."},
              {"t": "h3", "html": "Make the district table"},
              {"t": "p", "html": "The course files are " + DL + " (240 households) and " + DD + " (10 districts). "
-                                "<span class=\"illustrative-tag\">Illustrative data, invented for teaching</span> "
-                                "The district names are real places; every number is made up, so a map of them "
+                                "<span class=\"illustrative-tag\">Dummy data  for teaching</span> "
+                                "The district names are real places; every number is dummy data, so a map of them "
                                 "says nothing about the real districts. The cell summarises the households to one "
                                 "row per district and prints it as CSV for you to save."},
              py("summary"),

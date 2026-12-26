@@ -1086,7 +1086,6 @@
     const desc = document.querySelector('meta[name="description"]');
     if (desc) desc.setAttribute('content', String(t.definition || '').slice(0, 155));
 
-    $('breadcrumb-term').textContent = t.term;
     $('term-title').textContent = t.term;
     if (t.acronym) {
       $('term-acronym').textContent = t.acronym;

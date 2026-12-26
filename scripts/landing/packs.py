@@ -57,7 +57,7 @@ def build(head):
 <h2>Which document do you need?</h2>
 <section class="grp"><h3>For any programme<small>One skill, one document.</small></h3><ul class="lines docs">%s</ul></section>
 <section class="grp"><h3>An evaluation, by sector<small>A design brief you can give to an agency or a funder.</small></h3><ul class="lines docs">%s</ul></section>
-<p class="cont wide">Each module has a short reading, a worked example, a form to fill in and a question to check yourself. Your answers stay in your browser and are there when you come back, and the free modules need no login. To suggest a pack, or to write one with us, use the <a href="/contact.html?topic=PracticePacks">contact page</a>.</p>""" % (
+<p class="cont wide">Each module has a short reading, a worked example, a form to fill in and a question to check yourself. Your answers stay in your browser and are there when you come back, and the free modules need no login. To suggest a pack, or to write one with us, use the <a href="/about.html?topic=PracticePacks#contact">contact page</a>.</p>""" % (
         words(len(P)).capitalize(), pack, plan, esc(next(p["title"] for p in P if p["slug"] == "logframe-building")),
         esc(bad), esc(good), group("Method"), group("Subject"))
     return page(head, main)

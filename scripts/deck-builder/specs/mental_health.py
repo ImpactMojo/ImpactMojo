@@ -1710,7 +1710,7 @@ S11 = [
     ], compact=True),
 
     C("Illustrative case, part 1", "Illustrative case: a self-help group member under debt pressure", [
-        hbox("Illustrative. This case is invented for teaching and combines common patterns. It "
+        hbox("Illustrative. This case is a dummy case for teaching and combines common patterns. It "
              "describes no real person.", "amber"),
         body("Sunita, 34, belongs to a women's self-help group run by a livelihoods programme in "
              "a district of Vidarbha. Her husband, a cultivator, has lost two cotton crops. The "

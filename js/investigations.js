@@ -358,9 +358,13 @@
   function filters() {
     var bar = doc.querySelector('.iv-filter'); if (!bar) return;
     var rows = all('.iv-case'), st = { v: '', c: '', s: '' }, out = doc.querySelector('.iv-count'), none = doc.querySelector('.iv-none');
+    var more = doc.querySelector('.iv-all'), list = doc.querySelector('.iv-rows'), few = 8;
     bar.hidden = false;
+    all('button[data-v]', bar).forEach(function (b) { var n = rows.filter(function (r) { return !b.dataset.v || r.dataset.v === b.dataset.v; }).length; b.appendChild(doc.createTextNode(' ' + n)); });
+    more.addEventListener('click', function () { few = Infinity; go(); });
     function go() {
-      var n = 0; rows.forEach(function (r) { var ok = (!st.v || r.dataset.v === st.v) && (!st.c || r.dataset.c === st.c) && (!st.s || r.dataset.s === st.s); r.hidden = !ok; if (ok) n++; });
+      var n = 0; rows.forEach(function (r) { var ok = (!st.v || r.dataset.v === st.v) && (!st.c || r.dataset.c === st.c) && (!st.s || r.dataset.s === st.s); r.hidden = !ok; r.classList.toggle('late', ok && n >= few); if (ok) n++; });
+      list.parentNode.classList.toggle('iv-short', n > few); more.textContent = 'Show all ' + n + ' cases';
       out.textContent = n === rows.length ? 'All ' + n + ' cases' : n + (n === 1 ? ' case' : ' cases') + ' of ' + rows.length; none.hidden = n > 0;
       all('button[data-v]', bar).forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === st.v)); });
       bar.querySelector('[name=c]').value = st.c; bar.querySelector('[name=s]').value = st.s;

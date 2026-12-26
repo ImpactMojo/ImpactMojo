@@ -1,8 +1,8 @@
-# Welcome — what an attribution claim can carry
+# Welcome: what an attribution claim can carry
 
 A 45-minute session on the sentence at the front of most impact reports, and how much weight it can actually bear.
 
-No technical background needed. If you can read a bar chart you can do this session. Bring a claim from a real report — yours or somebody else's.
+No technical background needed. If you can read a bar chart you can do this session. Bring a claim from a real report, yours or somebody else's.
 
 Mark each step **done**, or **stuck** to call the facilitator over.
 
@@ -26,7 +26,7 @@ Sentence 1 has no comparison at all. It is consistent with a good monsoon, a pri
 
 Sentence 2 has a comparison, but says nothing about how it was chosen. If comparison areas were the ones the programme *declined* to work in, they may differ in exactly the ways that determine income.
 
-Sentence 3 says how. It is still not proof — matching handles what you measured, never what you did not — but it is a claim a reader can interrogate.
+Sentence 3 says how. It is still short of proof, because matching handles only what you measured, but it is a claim a reader can question.
 
 #[quiz] Reading a claim
 
@@ -46,16 +46,16 @@ Sentence 3 says how. It is still not proof — matching handles what you measure
 
 # Grade the claim you brought
 
-Take your real claim and place it on this ladder. Be honest; nobody else needs to see the answer.
+Take your real claim and place it on this ladder. Nobody else needs to see the answer.
 
 **Level 0.** A before-and-after in the programme group only.
 **Level 1.** A comparison group exists, selection unexplained.
 **Level 2.** A comparison group with a stated selection rule you could check.
-**Level 3.** A design where assignment itself is defensible — randomised, a genuine discontinuity, a policy change that hit some units and not others for reasons unrelated to the outcome.
+**Level 3.** A design where assignment itself is defensible: a random draw, a cut-off nobody could manipulate, or a policy change that hit some units and not others for reasons unrelated to the outcome.
 
 Then write the sentence your evidence can actually support. Usually it is one level below the sentence that was published.
 
-# Saying less, honestly
+# Saying less
 
 The practical skill is not running better studies. It is writing the claim your design supports and declining to write the one it does not.
 
@@ -65,7 +65,7 @@ Three phrasings that survive scrutiny:
 - "The difference between programme and comparison areas was 7 percentage points. Comparison areas were chosen on X and Y and may differ on Z."
 - "We do not have a design that supports an attribution claim. Here is what we observed and what we think it is consistent with."
 
-The third is not a failure. It is the sentence most honest reports should contain and almost none do.
+The third is the sentence most reports should contain, and almost none do.
 
 #[quiz] Writing the claim
 

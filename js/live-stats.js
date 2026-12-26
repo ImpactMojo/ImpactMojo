@@ -18,12 +18,28 @@
     var CACHE_KEY = 'im-live-stats';
     var CACHE_MS = 60 * 60 * 1000;
 
+    // People ImpactMojo taught away from the site (the founder's own count, all
+    // time). They never used the site, so they are added only where the label says
+    // "reached". scripts/landing/about_panels.py holds the same figure.
+    var OFF_SITE = 852;
+
+    function more(s) {
+        var b = s.baseline && s.baseline.practitioners_reached;
+        if (s.practitioners_total > 0) {
+            s.people_reached_total = s.practitioners_total + OFF_SITE;
+            if (b) s.since_april = s.practitioners_total - b.value;
+        }
+        if (s.learning_minutes_total > 0) s.learning_hours_total = Math.round(s.learning_minutes_total / 60);
+        return s;
+    }
+
     function fmt(n) {
         try { return Number(n).toLocaleString('en-IN'); }
         catch (e) { return String(n); }
     }
 
     function apply(stats) {
+        more(stats);
         els.forEach(function (el) {
             var key = el.getAttribute('data-live-stat');
             var val = stats[key];

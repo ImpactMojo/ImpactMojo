@@ -169,7 +169,7 @@
             '<div class="pp-offer-row"><span class="pp-offer-name">Just this pack</span><span class="pp-offer-price">' + esc(CFG.price) + '</span></div>' +
             '<p class="pp-offer-desc">One-time access to <strong>' + esc(CFG.title) + '</strong>: all modules and the capstone builder.</p>' +
           '</a>' +
-          '<a class="pp-offer" href="/contact.html?topic=PracticePackReview&pack=' + encodeURIComponent(CFG.slug) + '">' +
+          '<a class="pp-offer" href="/about.html?topic=PracticePackReview&pack=' + encodeURIComponent(CFG.slug) + '#contact">' +
             '<div class="pp-offer-row"><span class="pp-offer-name">Add a 1:1 expert review</span><span class="pp-offer-price">' + esc(CFG.review) + '</span></div>' +
             '<p class="pp-offer-desc">Optional: we review your finished ' + esc(CFG.artefact) + ' and send written feedback.</p>' +
           '</a>' +

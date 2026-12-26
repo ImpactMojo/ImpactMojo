@@ -238,8 +238,8 @@ PAGE = {
          "title": "Open a CSV",
          "blocks": [
              {"t": "p", "html": "Download the two course files: " + DL + " (240 households) and " + DD + " (10 "
-                                "districts). <span class=\"illustrative-tag\">Illustrative data, invented for "
-                                "teaching</span> The district names are real places; every number is made up."},
+                                "districts). <span class=\"illustrative-tag\">Dummy data  for "
+                                "teaching</span> The district names are real places; every number is dummy data."},
              {"t": "steps", "items": [
                  "Open Open Data Editor and click <strong>Upload your data</strong> (in the centre of the start "
                  "screen, or at the top left of the sidebar).",

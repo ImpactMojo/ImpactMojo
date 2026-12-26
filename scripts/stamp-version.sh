@@ -2,7 +2,7 @@
 #
 # Deploy-time version stamping — run by Netlify's build command (see netlify.toml).
 #
-# Two things go stale between deploys, and this stamps BOTH so returning
+# Three things go stale between deploys, and this stamps all of them so returning
 # visitors reliably get the latest site:
 #
 #   1. version.json          — polled every 60s by js/auto-refresh.js; when the
@@ -14,7 +14,11 @@
 #                              dropped. Without this, a reload alone keeps
 #                              serving cached assets from the prior deploy.
 #
-# Both are stamped with the same deploy identifier: the immutable commit SHA
+#   3. every page           — each local script and stylesheet a page loads gets
+#                              ?v=<hash of the file>, so a new page can never
+#                              run a script saved from an earlier deploy.
+#
+# The first two are stamped with the same deploy identifier: the immutable commit SHA
 # when Netlify provides it ($COMMIT_REF), otherwise a UTC timestamp. This runs
 # against Netlify's ephemeral build checkout, so it never commits back to git —
 # the committed VERSION in the repo is just a sensible default for local/preview.
@@ -43,3 +47,6 @@ if [ -f service-worker.js ]; then
     echo "stamp-version: WARN — 'const VERSION' not found in service-worker.js; skipped" >&2
   fi
 fi
+
+# 3) every page's own scripts and stylesheets.
+python3 scripts/stamp-assets.py --all

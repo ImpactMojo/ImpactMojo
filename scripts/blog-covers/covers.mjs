@@ -1,5 +1,5 @@
 // One drawing for each blog cover, with its alt text. The ground is a pale tint of `hue`.
-// Every number comes from the post; a post whose example is invented gets no number.
+// Every number comes from the post; a post whose example is a dummy example gets no number.
 import { W, H, K, O, pal, hue, range, P, L, C, R, T, I, D, arrow, cols, bars, ring, page } from './kit.mjs';
 import { letters } from './letters.mjs';
 const leaf = (x, y, s, c = 'green') => P(`M${x} ${y}q${s * 18} -34 ${s * 58} -22q${-s * 14} 34 ${-s * 58} 22z`, c);

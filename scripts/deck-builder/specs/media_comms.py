@@ -1145,7 +1145,7 @@ S08 = [
 
     C("A worked release", "Illustrative press release: before and after", [
         body("The example below is <strong>Illustrative</strong>: the organisation, study and "
-             "figures are invented for teaching. It shows how the same content reads when it "
+             "figures are dummy data for teaching. It shows how the same content reads when it "
              "is organised around the finding."),
         tw([panel("red", "Before", [body(
                 "<em>XYZ Foundation releases report on adolescent health.</em> XYZ Foundation, "
@@ -1593,7 +1593,7 @@ S11 = [
 
     C("Worked example: setup", "Illustrative worked example: launching a district study", [
         body("This example is <strong>Illustrative</strong>: the organisation, study and numbers are "
-             "invented to show how the tools fit together. A Lucknow-based research NGO has "
+             "dummy data to show how the tools fit together. A Lucknow-based research NGO has "
              "completed a household survey on the use of a state maternity cash scheme in two "
              "districts of Uttar Pradesh. The study finds that many eligible women did not "
              "receive the second instalment, mostly because of bank account errors."),

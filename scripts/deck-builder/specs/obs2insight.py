@@ -73,7 +73,7 @@ DECK = {
          "blocks": [
              {"t": "chart", "canvas": "sayDoChart",
               "title": "Self-reported vs observed handwashing before meals",
-              "source": "ILLUSTRATIVE &mdash; figures invented to show the pattern, not real data",
+              "source": "ILLUSTRATIVE &mdash; dummy figures to show the pattern, not real data",
               "type": "bar",
               "data": {"labels": ["Village A", "Village B", "Village C", "Village D"],
                        "datasets": [
@@ -505,7 +505,7 @@ DECK = {
          "blocks": [
              {"t": "chart", "canvas": "tallyChart",
               "title": "Children on-task at 5-minute snapshots (one 40-min lesson)",
-              "source": "ILLUSTRATIVE &mdash; invented tally to show the method",
+              "source": "ILLUSTRATIVE &mdash; dummy tally to show the method",
               "type": "bar",
               "data": {"labels": ["0", "5", "10", "15", "20", "25", "30", "35"],
                        "datasets": [{"label": "Children on-task (of 30)",

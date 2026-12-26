@@ -444,8 +444,8 @@ PAGE = {
              {"t": "h3", "html": "Run the same rules on the data you download"},
              {"t": "p", "html": "Constraints catch errors at entry, but not every error: a form version without "
                                 "the constraint, an answer edited on the server, a submission sent twice. The "
-                                "cell applies the form's rules to " + DL + " (illustrative data, invented for "
-                                "teaching: 240 households in ten real district names, with made-up answers). "
+                                "cell applies the form's rules to " + DL + " (dummy data  for "
+                                "teaching: 240 households in ten real district names, with dummy answers). "
                                 "It then plants five entry errors and one duplicate submission in a practice "
                                 "copy and runs the same check."},
              py("constraints"),
@@ -554,7 +554,7 @@ PAGE = {
              {"t": "h3", "html": "A daily check by field team"},
              {"t": "p", "html": "During fieldwork, download every day and compare teams. Large differences between "
                                 "teams working in similar areas are often a training problem. The cell joins "
-                                + DL + " to districts.csv (both invented for teaching) to get each household's "
+                                + DL + " to districts.csv (both dummy data for teaching) to get each household's "
                                 "field team."},
              py("daily"),
              {"t": "p", "html": "All 240 rows join, with no unmatched districts. Team A covers four districts "
@@ -642,7 +642,7 @@ PAGE = {
              {"t": "h3", "html": "Share a file without identities"},
              {"t": "p", "html": "Before you share data with an analyst, replace the identifier with a code only the "
                                 "data manager can reverse, and coarsen exact values that could identify a "
-                                "household. The cell does both on " + DL + " (invented data) with a keyed hash."},
+                                "household. The cell does both on " + DL + " (dummy data) with a keyed hash."},
              py("pseudo"),
              {"t": "p", "html": "The shared file keeps all 240 rows with a 10-character " + IC("pid") + " in "
                                 "place of " + IC("hh_id") + ", every pid is unique, and land is reported in four "

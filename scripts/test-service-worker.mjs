@@ -115,6 +115,30 @@ console.log('service-worker.js');
   ok(res && res.body === 'NET', 'asset resolves to a response');
 }
 
+// ── Test 3b: an unstamped script is fresh online, saved only offline; a stamped one may come from cache ──
+{
+  const u = 'https://www.impactmojo.in/js/challenges.js';
+  let online = true;
+  const { listeners, sandbox } = loadSW({ fetchImpl: async () => { if (!online) throw new Error('offline'); return makeResponse({ url: u, body: 'NEW' }); } });
+  let installP;
+  for (const fn of listeners.install) fn({ waitUntil: (p) => { installP = p; } });
+  await installP;
+  const runtime = (await sandbox.caches.keys()).find((k) => k.startsWith('im-runtime-'));
+  const cache = await sandbox.caches.open(runtime);
+  await cache.put(u, makeResponse({ url: u, body: 'OLD' }));
+  await cache.put(u + '?v=abc123', makeResponse({ url: u, body: 'SAVED' }));
+  const fresh = await fireFetch(listeners, makeRequest(u));
+  ok(fresh.body === 'NEW', 'an unstamped script comes from the network, never an older saved copy');
+  const stamped = await fireFetch(listeners, makeRequest(u + '?v=abc123'));
+  ok(stamped.body === 'SAVED', 'a stamped script may be served from cache');
+  online = false;
+  const off = await fireFetch(listeners, makeRequest(u));
+  ok(off && ['NEW', 'OLD'].includes(off.body), 'an unstamped script still works offline from the saved copy');
+  let threw = false;
+  try { await fireFetch(listeners, makeRequest('https://www.impactmojo.in/css/never-seen.css')); } catch (e) { threw = true; }
+  ok(threw, 'a stylesheet never saved fails offline and is not answered with the offline page');
+}
+
 // ── Test 4: backend/API requests are NOT intercepted ──
 {
   const { listeners } = loadSW({ fetchImpl: async () => makeResponse({}) });
@@ -191,5 +215,5 @@ console.log('service-worker.js');
 }
 
 console.log('');
-if (failures === 0) { console.log('PASS — service worker behaves correctly (7 groups).'); process.exit(0); }
+if (failures === 0) { console.log('PASS — service worker behaves correctly (8 groups).'); process.exit(0); }
 else { console.log(`FAIL — ${failures} assertion(s) failed.`); process.exit(1); }

@@ -87,7 +87,7 @@ def render(guide_stem, cases):
         body = ('<p>No judgment in this docket turns on this law. The docket holds a '
                 'selection of judgments, and courts may have decided cases on this law '
                 'that it does not include. '
-                'If you know of one, <a href="/contribute.html">tell us</a>.</p>')
+                'If you know of one, <a href="/about.html#contribute">tell us</a>.</p>')
 
     return (
         f'{START}\n'

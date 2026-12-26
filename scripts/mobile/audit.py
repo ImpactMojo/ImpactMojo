@@ -20,7 +20,7 @@ def _serve(port):
 
 DEFAULT = [
  'index.html','catalog.html','premium.html','about.html','blog.html','dojos.html',
- 'handouts.html','dataverse.html','faq.html','contact.html','game-library.html',
+ 'handouts.html','dataverse.html','faq.html','game-library.html',
  'workshops.html','testimonials.html','login.html','signup.html','account.html',
  'upgrade.html','portfolio.html','coaching.html','sitemap.html','fundamentals/wheel.html','fundamentals/index.html','fundamentals/ladder.html','fundamentals/power-cube.html','fundamentals/who-counts.html',
  '101-courses/index.html','101-courses/decks.html',

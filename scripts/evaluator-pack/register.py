@@ -87,7 +87,7 @@ def page(p):
     qr = f"upi-{p['slug']}-199.png"
 
     main = f"""<main class="wrap" id="main">
-<div class="crumb"><a href="/products.html">Products</a> › {p['crumb']} › {name}</div>
+<p class="im-back"><a href="/products.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m0 0 6-6m-6 6 6 6"/></svg>All products</a></p>
 <span class="eyebrow">{p['eyebrow']}</span>
 <h1 class="title">{name}</h1>
 <p class="lede">{esc(p['lede'])}</p>
@@ -118,7 +118,7 @@ def page(p):
 <li>Pay ₹199 by UPI (scan the QR or use <span class="mono">impactmojo@ibl</span>), or order on WhatsApp.</li>
 <li>Fill the short form with your email and the UPI reference.</li>
 <li>We confirm payment and email your clean, editable file: within 24 hours.</li></ol>
-<p class="note">Questions? <a href="/contact.html">Contact us</a>. Refunds per our <a href="/refund-policy.html">refund policy</a>.</p></section>
+<p class="note">Questions? <a href="/about.html#contact">Contact us</a>. Refunds per our <a href="/refund-policy.html">refund policy</a>.</p></section>
 <section class="blk"><div class="upsell"><div style="flex:1;min-width:240px"><div class="eyebrow" style="margin-bottom:.3rem">Part of the kit</div>
 <h3 style="font-size:1.15rem">Get the whole Evaluation Essentials Kit</h3><p class="note">This file is also in the Evaluation Essentials Kit, which holds all {NEW_N} ImpactMojo products for ₹2,499.</p></div>
 <a class="btn buy" href="/products/evaluation-essentials-kit/">See the kit →</a></div></section>

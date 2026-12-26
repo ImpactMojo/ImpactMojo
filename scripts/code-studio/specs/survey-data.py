@@ -471,7 +471,7 @@ PAGE = {
               "flags for implausible or incomplete measurements."),
             synth(IC("dhs_kids.csv") + " is shaped like the child rows of a DHS household-member (PR) file. It has "
                   "cluster, stratum, residence, weight, whether the child slept in the household the night "
-                  "before, age in months, sex and " + IC("hc70") + ". " + TAG + " It holds 397 invented children, "
+                  "before, age in months, sex and " + IC("hc70") + ". " + TAG + " It holds 397 dummy records of children, "
                   "and the flag values were scattered at random to show the error."),
             code("dhs_look"),
             p("For a mean or a percentage, dividing the weight by 1,000,000 changes nothing, because the scale "
@@ -589,7 +589,7 @@ PAGE = {
         {"tab": "Standard errors", "title": "Design-based standard errors, domains and design effects", "blocks": [
             p("Every estimate in the earlier modules has a design-based standard error behind it. This module "
               "sets out the three tools you need to report one properly."),
-            synth("The cells below use " + IC("survey_hh.csv") + " again. " + TAG + " Its numbers are invented "
+            synth("The cells below use " + IC("survey_hh.csv") + " again. " + TAG + " Its numbers are dummy data "
                   "and mean nothing about India."),
             h3("Confidence intervals and design effects"),
             p("The <strong>design effect</strong> (DEff) is the variance of an estimate under the real design "

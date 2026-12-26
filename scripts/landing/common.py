@@ -69,7 +69,8 @@ def clean_head(head):
     point it at the shared stylesheets."""
     head = head.split("</head>")[0]
     head = re.sub(r"\n?<style>.*?</style>\n?", "\n", head, flags=re.S)
-    head = re.sub(r'\s*<link rel="stylesheet" href="/css/(?:plain-hero|code-studio|landing|landing-courses)\.css[^>]*>', "", head)
+    head = re.sub(r'\s*<link rel="stylesheet" href="/css/(?:plain-hero|code-studio|fundamentals|landing|landing-courses)\.css[^>]*>', "", head)
+    head = re.sub(r'\s*<link rel="stylesheet" href="%s[^>]*>' % re.escape(OWN_CSS), "", head)
     head = re.sub(r'\s*<script src="/js/theme\.js[^>]*></script>', "", head)
     head = re.sub(r"\n{3,}", "\n\n", head).rstrip()
     return (head + '\n<link rel="stylesheet" href="/css/landing.css">\n<link rel="stylesheet" href="%s">\n'

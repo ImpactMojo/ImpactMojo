@@ -1,4 +1,4 @@
-# Welcome — the question that can do harm
+# Welcome: the question that can do harm
 
 A 45-minute session for teams who collect data from people about things that are dangerous to disclose: violence, debt, caste discrimination, sexuality, migration status, health.
 
@@ -20,8 +20,8 @@ The WHO's ethical and safety recommendations for research on violence against wo
 
 Worth knowing before you write a question:
 
-- Only one woman per household is interviewed about violence — asking two creates a risk that one will be asked what the other said.
-- The interview happens in genuine privacy, and the fieldwork plan has to make that achievable rather than aspirational.
+- Only one woman per household is interviewed about violence. Asking two creates a risk that one will be asked what the other said.
+- The interview happens in private, out of hearing, and the fieldwork plan has to say how.
 - The survey is introduced under a broader framing than "a survey about violence", because the title itself can be dangerous.
 - Interviewers are trained, and are women.
 - Every respondent, regardless of what they disclose, leaves with referral information.
@@ -35,8 +35,8 @@ Take a sensitive question from an instrument you use. Answer four things in writ
 
 1. **What happens to this respondent if a household member learns she answered?** Be concrete about the household, not the average household.
 2. **Where does the answer live?** Device, server, shared drive, a printed roster with names in a bag. Trace it to the end.
-3. **If she discloses, what do you do?** Name the service. If there is no functioning referral within reach, note that — it changes whether you should ask at all.
-4. **What is the analysis you would lose by not asking?** Name it precisely. Sometimes the honest answer is that the question serves the report rather than the respondent, and that is a reason to cut it.
+3. **If she discloses, what do you do?** Name the service. If there is no functioning referral within reach, note that. It changes whether you should ask at all.
+4. **What is the analysis you would lose by not asking?** Name it precisely. Sometimes the answer is that the question serves the report rather than the respondent, and that is a reason to cut it.
 
 #[quiz] Safety by design
 
@@ -60,7 +60,7 @@ A separate failure, and a common one: choosing an outcome indicator that rewards
 
 Consider a programme that trains front-line workers to ask about violence and refer. Someone proposes "reported prevalence falls by 5 points in 18 months" as the headline outcome.
 
-Work through what that indicator rewards. Successful work of this kind usually raises disclosure first — women learn what counts, and where to go. An indicator measured on falling reports penalises exactly the trust the programme was built to create.
+Work through what that indicator rewards. Successful work of this kind usually raises disclosure first: women learn what counts, and where to go. An indicator measured on falling reports penalises exactly the trust the programme was built to create.
 
 Better candidates are things the programme controls: whether a woman who disclosed reached a service, the completeness of referral follow-up, response quality on re-contact. Prevalence is a population statistic on a stable instrument over long periods. It is not a short-run programme indicator.
 
@@ -77,6 +77,6 @@ Better candidates are things the programme controls: whether a woman who disclos
 
 One thing to take back: for the most sensitive question in your current instrument, write down what happens to the respondent if her answer is discovered, and where the answer is stored.
 
-If you cannot answer both, the question is not ready to go to field — whatever the analysis plan says.
+If you cannot answer both, the question is not ready to go to field, whatever the analysis plan says.
 
 **Going further.** Module 8 of [Gender-Sensitive MEL](https://www.impactmojo.in/courses/gender-mel/) covers this in depth, and [Safeguarding & PSEA 101](https://www.impactmojo.in/101-courses/safeguarding-psea.html) covers the organisational duty that applies to a research team in a village for three weeks.

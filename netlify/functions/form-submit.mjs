@@ -42,6 +42,7 @@ const ALLOWED_FORMS = new Set([
   "dojo-interest",
   "build-circle-waitlist",
   "partner-inquiry",
+  "bug-report",
   "instructor-kit",
   "course-contribution",
   "testimonial",

@@ -139,7 +139,7 @@ def build():
 <p class="note dkey">The minutes are for reading our notes on the review page. The papers and books themselves take longer.</p>
 <h2>Curate a Deep Dive</h2>
 <p class="note">If you teach, research or practise in development and have a reading list worth sharing, write to us. We work closely with curators on framing, tone and links to our courses.</p>
-<p class="go"><a class="btn" href="/contact.html?topic=DeepDive">Pitch a Deep Dive</a></p>"""
+<p class="go"><a class="btn" href="/about.html?topic=DeepDive#contact">Pitch a Deep Dive</a></p>"""
 
     site = "https://www.impactmojo.in"
     ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Deep Dives: Curated Reading Lists | ImpactMojo",

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Write the illustrative teaching datasets in code/data/.
 
-Every number here is invented by a seeded random generator. The files exist so
+Every number here is dummy data from a seeded random generator. The files exist so
 that a learner has enough rows to group, join and plot; they describe no real
 households and must never be quoted as data. District and state names are real
 so the joins look like real work; the values attached to them are not.
@@ -14,7 +14,7 @@ from pathlib import Path
 
 OUT = Path(__file__).resolve().parents[2] / "code" / "data"
 
-DISTRICTS = [  # district, state, region (real names, invented values below)
+DISTRICTS = [  # district, state, region (real names, dummy values below)
     ("Rewa", "Madhya Pradesh", "Central"), ("Betul", "Madhya Pradesh", "Central"),
     ("Indore", "Madhya Pradesh", "Central"), ("Gaya", "Bihar", "East"),
     ("Purnia", "Bihar", "East"), ("Patna", "Bihar", "East"),
@@ -47,7 +47,7 @@ def households(rng):
             "monthly_pc_exp", "land_acres", "has_toilet", "has_bank_account", "shg_member", "received_transfer"], rows
 
 def districts():
-    # Programme attributes, not statistics: an invented rollout, so no column
+    # Programme attributes, not statistics: a dummy rollout, so no column
     # here can be read as a claim about the real district.
     rng = random.Random(7)
     rows = [[d, s, r, 1 + i % 3, rng.choice(["Team A", "Team B", "Team C"])]

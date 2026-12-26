@@ -7,7 +7,12 @@
    - Navigations / HTML  → network-first. Always fresh when online; falls back
      to a cached copy (or /offline.html) only when the network fails. This is
      what prevents the "stale page" bug that killed the old SW.
-   - Static assets (CSS/JS/img/font/json, same-origin + known CDNs)
+   - CSS and JS with no ?v= stamp in the address → network-first, like HTML.
+     An unstamped script has one address for every version of itself, so a saved
+     copy can be older than the page asking for it. On 25 December 2026 that drew
+     every icon on the case challenges page 1,200px wide (scripts/stamp-assets.py
+     --all stamps the rest at deploy).
+   - Other static assets (stamped CSS/JS, img, font, json, same-origin + known CDNs)
                          → stale-while-revalidate. Served instantly from cache
      but refreshed in the background, so a cached asset is at most one load old.
    - On activate, every cache that is not the current version is deleted, so a
@@ -58,6 +63,7 @@ const COURSE_URLS = {
 const STATIC_RE = /\.(?:css|js|mjs|png|jpe?g|gif|svg|webp|ico|woff2?|ttf|eot|json)$/i;
 // Fonts are self-hosted under /assets/fonts/ (same-origin, matched by STATIC_RE);
 // only the Sargam icon CDN remains cross-origin cacheable.
+const CODE_RE = /\.(?:css|js|mjs)$/i;
 const CDN_RE = /(?:cdn\.jsdelivr\.net)/;
 
 // ── Install: precache only the offline fallback, then take over. ──
@@ -110,6 +116,10 @@ self.addEventListener('fetch', (event) => {
   }
 
   const sameOrigin = url.origin === self.location.origin;
+  if (sameOrigin && CODE_RE.test(url.pathname) && !url.searchParams.has('v')) {
+    event.respondWith(assetNetworkFirst(req));
+    return;
+  }
   if ((sameOrigin && STATIC_RE.test(url.pathname)) || CDN_RE.test(url.hostname)) {
     event.respondWith(staleWhileRevalidate(req));
   }
@@ -127,6 +137,20 @@ function networkFirst(req) {
       return res;
     })
     .catch(() => caches.match(req).then((cached) => cached || caches.match(OFFLINE_URL)));
+}
+
+// The same for an unstamped script or stylesheet. With no network and no saved
+// copy it fails as itself: the offline page is not a stylesheet.
+function assetNetworkFirst(req) {
+  return fetch(req, { cache: 'no-cache' })
+    .then((res) => {
+      if (res && res.ok) {
+        const copy = res.clone();
+        caches.open(RUNTIME).then((c) => c.put(req, copy)).catch(() => {});
+      }
+      return res;
+    })
+    .catch((err) => caches.match(req).then((cached) => { if (cached) return cached; throw err; }));
 }
 
 // Stale-while-revalidate: serve cache, refresh in the background.

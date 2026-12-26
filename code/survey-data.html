@@ -32,7 +32,7 @@
   gtag('config', 'G-JRCMEB9TBW');
 </script>
     <link rel="stylesheet" href="/css/fonts.css?v=1a66a15d">
-    <link rel="stylesheet" href="/css/site-chrome.css?v=6e10b532">
+    <link rel="stylesheet" href="/css/site-chrome.css?v=a85f3dab">
     <link rel="stylesheet" href="/css/code-studio.css?v=b21b3b80">
 <meta name="robots" content="index, follow">
 
@@ -185,7 +185,7 @@ cat(&quot;Design-based SE:&quot;, round(100 * SE(m), 2), &quot;points\n&quot;)</
 <h2>The weight and the anthropometry flags in NFHS and DHS files</h2>
 <p>The National Family Health Survey is India's Demographic and Health Survey. The DHS Program distributes NFHS-5 (2019-21) as a standard DHS survey in its DHS-7 recode structure, so its files use the standard DHS variable names, and the DHS Program's <em>Guide to DHS Statistics</em> is the reference for how each indicator is computed.</p>
 <p>Three rules from the Guide matter on almost every analysis. The weight is <code class="inline">v005</code> in the women's file, <code class="inline">mv005</code> in the men's and <code class="inline">hv005</code> in the household and household-member files, and it must be divided by 1,000,000, because the weights are stored without the decimal point. The PSU is usually <code class="inline">v021</code> (<code class="inline">hv021</code>) and the stratum usually <code class="inline">v023</code> (<code class="inline">hv023</code>), though the Guide warns that stratification was not defined consistently across surveys and should be checked against Appendix A of the survey report. And the z-scores for child anthropometry, <code class="inline">hc70</code> for height-for-age, are stored as the z-score times 100, with values of 9990 and above used as flags for implausible or incomplete measurements.</p>
-<div class="info-box warning"><strong>These files are synthetic.</strong> <code class="inline">dhs_kids.csv</code> is shaped like the child rows of a DHS household-member (PR) file. It has cluster, stratum, residence, weight, whether the child slept in the household the night before, age in months, sex and <code class="inline">hc70</code>. <span class="illustrative-tag">Synthetic data</span> It holds 397 invented children, and the flag values were scattered at random to show the error.</div>
+<div class="info-box warning"><strong>These files are synthetic.</strong> <code class="inline">dhs_kids.csv</code> is shaped like the child rows of a DHS household-member (PR) file. It has cluster, stratum, residence, weight, whether the child slept in the household the night before, age in months, sex and <code class="inline">hc70</code>. <span class="illustrative-tag">Synthetic data</span> It holds 397 dummy records of children, and the flag values were scattered at random to show the error.</div>
 <div class="code-cell" data-r="kids &lt;- read.csv(&quot;dhs_kids.csv&quot;)
 head(kids)
 kids$wt &lt;- kids$hv005 / 1000000
@@ -503,7 +503,7 @@ svyby(~mpce + mpce_free_items, ~sector, des, svymean)</textarea></div>
 <div class="eyebrow">Module 5 of 6</div>
 <h2>Design-based standard errors, domains and design effects</h2>
 <p>Every estimate in the earlier modules has a design-based standard error behind it. This module sets out the three tools you need to report one properly.</p>
-<div class="info-box warning"><strong>These files are synthetic.</strong> The cells below use <code class="inline">survey_hh.csv</code> again. <span class="illustrative-tag">Synthetic data</span> Its numbers are invented and mean nothing about India.</div>
+<div class="info-box warning"><strong>These files are synthetic.</strong> The cells below use <code class="inline">survey_hh.csv</code> again. <span class="illustrative-tag">Synthetic data</span> Its numbers are dummy data and mean nothing about India.</div>
 <h3>Confidence intervals and design effects</h3>
 <p>The <strong>design effect</strong> (DEff) is the variance of an estimate under the real design divided by the variance a simple random sample of the same size would have given. A DEff of 4 means the 720 households carry as much information as 180 drawn at random. That smaller number is the <strong>effective sample size</strong>. For a confidence interval, R's <code class="inline">confint()</code> uses the normal distribution by default. With few PSUs a t distribution on the design's degrees of freedom, the number of PSUs minus the number of strata, is more honest. <code class="inline">deff = "replace"</code> compares against simple random sampling with replacement, the right choice when the weights are relative, as DHS weights are.</p>
 <div class="code-cell" data-r="library(survey)
@@ -652,7 +652,7 @@ svyby(~mpce, ~social_group, des, svymean)</textarea></div>
 </ul></div>
 <div class="im-footer-section"><h4>About</h4><ul>
 <li><a href="/about.html">About ImpactMojo</a></li>
-<li><a href="/contact.html">Contact</a></li>
+<li><a href="/about.html#contact">Contact</a></li>
 </ul></div>
 </div>
 <div class="im-footer-bottom">
@@ -663,6 +663,6 @@ svyby(~mpce, ~social_group, des, svymean)</textarea></div>
 </footer>
 <script src="/js/code-studio.js?v=96f33f59"></script>
 <script src="/js/translate-sarvam.js?v=a15ba5ec" defer></script>
-<script src="/js/site-chrome.js?v=fbf721a9" defer></script>
+<script src="/js/site-chrome.js?v=ac2d9800" defer></script>
 </body>
 </html>

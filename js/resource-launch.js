@@ -38,7 +38,7 @@
     'devdata-practice':   '/premium-tools/devdata-practice.html',
     'viz-cookbook':        '/premium-tools/viz-cookbook.html',
     'devecon-toolkit':    'https://impactmojo-devecon-toolkit.netlify.app/',
-    'field-notes-pro':    '/premium-tools/field-notes.html',
+    'field-notes-pro':    '/field-notes/',
     'qual-insights-lab':  '/premium-tools/qual-insights-lab.html',
     'code-converter-pro': '/premium-tools/code-converter-pro.html',
     // Former Workshop Pro templates: the current versions are on this site, and

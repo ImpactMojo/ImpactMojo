@@ -31,9 +31,9 @@ FOOTER = '''<footer class="im-footer" role="contentinfo">
     <div class="im-footer-grid">
       <div class="im-footer-section"><h4>About ImpactMojo</h4><ul>
         <li><a href="/about.html">About Us</a></li>
-        <li><a href="/contact.html">Contact</a></li>
+        <li><a href="/about.html#contact">Contact</a></li>
         <li><a href="https://github.com/ImpactMojo/ImpactMojo" rel="noopener noreferrer" target="_blank">GitHub</a></li>
-        <li><a href="/transparency.html">Transparency</a></li>
+        <li><a href="/about.html#transparency">Transparency</a></li>
       </ul></div>
       <div class="im-footer-section"><h4>Legal</h4><ul>
         <li><a href="/privacy-policy.html">Privacy Policy</a></li>
@@ -167,7 +167,7 @@ def build(slug, title, topic, tagline, chips, curator, curator_role, curator_bio
         '    <p class="dd-cite-text">' + citation + '</p>\n  </div>\n\n'
         '  <div class="dd-cta">\n    <h3>Want to curate a Deep Dive?</h3>\n'
         '    <p>If you teach, research, or practice in development and have a reading list worth sharing — pitch us.</p>\n'
-        '    <a href="/contact.html?topic=DeepDive">Pitch a Deep Dive →</a>\n  </div>\n\n'
+        '    <a href="/about.html?topic=DeepDive#contact">Pitch a Deep Dive →</a>\n  </div>\n\n'
         '<script src="/js/planes.js" defer></script>\n'
         '</main>\n\n')
 

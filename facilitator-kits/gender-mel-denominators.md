@@ -1,4 +1,4 @@
-# Welcome — the denominator decides
+# Welcome: the denominator decides
 
 A 45-minute session on why two people can quote the same government survey, the same year, the same table, and disagree by a factor of nearly two.
 
@@ -36,14 +36,14 @@ Now say each one out loud as a headline. "Indian women do three times as much un
 
 One more number from the same survey: on the reference day, **94.2 per cent of women** aged 15 to 59 did some unpaid work. For men the figure was **51.5 per cent**.
 
-Per participant averages only over the people who did the thing. It quietly removes the half of men who did none — and their zero is the most interesting fact in the dataset.
+Per participant averages only over the people who did the thing. It drops the half of men who did none, and their zero is the most interesting fact in the dataset.
 
 Per person averages over everybody, so those zeros stay in and pull the male average down.
 
 Neither denominator is wrong. They answer different questions:
 
-- *Among people who do unpaid work, how much do they do?* — per participant.
-- *Across the whole population, how is this work distributed?* — per person.
+- *Among people who do unpaid work, how much do they do?* (per participant)
+- *Across the whole population, how is this work distributed?* (per person)
 
 For most gender arguments, the second question is the one you meant to ask.
 
@@ -67,11 +67,11 @@ For most gender arguments, the second question is the one you meant to ask.
 
 Take the indicator you brought. Write it out in full, then answer three questions in writing.
 
-1. **What is the denominator?** Not "women" — which women, counted how, at what moment. If you cannot answer in one sentence, that is the finding.
+1. **What is the denominator?** "Women" is too loose. Say which women, counted how, at what moment. If you cannot answer in one sentence, that is the finding.
 2. **Who is excluded by it, and is their exclusion the thing you care about?** The zeros are where the inequality usually lives.
 3. **If you halved the denominator, would the indicator move?** If yes, anyone quoting your number needs to be told what it is a fraction of.
 
-If your indicator is a participation share — "52 per cent of participants were women" — write down what it would take for that number to change without anything changing for any woman.
+If your indicator is a participation share, such as "52 per cent of participants were women", write down what it would take for that number to change without anything changing for any woman.
 
 # Three questions for any gender statistic
 

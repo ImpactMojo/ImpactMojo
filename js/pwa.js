@@ -7,6 +7,7 @@
 (function () {
   'use strict';
   if (!('serviceWorker' in navigator)) return;
+  if (/^(bythenumbers|investigations|deepdives|timelines|researchtoaction|fieldnotes|cartoons)\./.test(location.hostname)) return;
 
   window.addEventListener('load', function () {
     navigator.serviceWorker.register('/service-worker.js').then(function (reg) {

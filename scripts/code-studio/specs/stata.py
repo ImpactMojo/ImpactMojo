@@ -69,7 +69,7 @@ R["graph"] = ('hh <- read.csv("households.csv")\n'
               '# Stata: graph bar (mean) monthly_pc_exp, over(caste_n)\n'
               'm <- tapply(hh$monthly_pc_exp, hh$caste, mean)\n'
               'barplot(m, ylab = "Mean monthly per capita expenditure (Rs)",\n'
-              '        main = "Illustrative data, invented for teaching")')
+              '        main = "Dummy data  for teaching")')
 
 PAGE = {
     "slug": "stata",
@@ -131,8 +131,8 @@ PAGE = {
                  "Make a project folder, for example <code class=\"inline\">C:\\impactmojo\\stata</code> on "
                  "Windows or <code class=\"inline\">~/impactmojo/stata</code> on a Mac.",
                  "Download the two course files into it: " + DL + " (240 households) and " + DD + " (10 "
-                 "districts). <span class=\"illustrative-tag\">Illustrative data, invented for teaching</span> "
-                 "The district names are real places; every number is made up.",
+                 "districts). <span class=\"illustrative-tag\">Dummy data  for teaching</span> "
+                 "The district names are real places; every number is dummy data.",
                  "In Stata, type <code class=\"inline\">doedit</code> in the Command window and press Enter.",
                  "Type the lines below into the new do-file and save it in your project folder as "
                  "<code class=\"inline\">01_setup.do</code>.",

@@ -267,8 +267,8 @@ PAGE = {
                                 "everything you do to it. The original file on disk is never changed."},
              {"t": "h3", "html": "The practice file"},
              {"t": "p", "html": "The course uses " + DL + ": 240 households in ten districts. "
-                                "<span class=\"illustrative-tag\">Illustrative data, invented for teaching</span> "
-                                "The district names are real places; every number is made up. That file is clean, "
+                                "<span class=\"illustrative-tag\">Dummy data  for teaching</span> "
+                                "The district names are real places; every number is dummy data. That file is clean, "
                                 "so the cell below makes a messy copy of it, the kind a field team actually sends: "
                                 "every third household gets a variant spelling of its district (wrong case, extra "
                                 "spaces, a full stop, an older spelling, a transliteration variant, a colonial-era "

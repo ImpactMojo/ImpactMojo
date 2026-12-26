@@ -39,7 +39,7 @@ def warm(lang,batch):
             time.sleep(2*(a+1))
 PAGES=sys.argv[1:] or [
  "index.html","catalog.html","premium.html","about.html","faq.html","blog.html",
- "dojos.html","handouts.html","dataverse.html","podcast.html","contact.html","workshops.html",
+ "dojos.html","handouts.html","dataverse.html","podcast.html","workshops.html",
  "101-courses/index.html","101-courses/decks.html","BookSummaries/index.html",
  "specials/marginalia/index.html","specials/the-indicator-ate-the-village/index.html",
  "courses/causal/index.html","courses/mel/index.html","101-courses/data-lit.html",

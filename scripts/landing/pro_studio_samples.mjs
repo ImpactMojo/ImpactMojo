@@ -3,7 +3,7 @@
 // Studio page. Run it after changing one of these tools:
 //   python3 -m http.server 8231   (in the repository, in another terminal)
 //   node scripts/landing/pro_studio_samples.mjs http://localhost:8231
-// Needs playwright or playwright-core. The people and programmes are invented.
+// Needs playwright or playwright-core. The people and programmes are dummy examples.
 import { createRequire } from 'module';
 import { writeFileSync } from 'fs';
 const req = createRequire(process.env.PLAYWRIGHT_DIR ? process.env.PLAYWRIGHT_DIR + '/' : import.meta.url);

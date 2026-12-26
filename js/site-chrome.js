@@ -9,7 +9,7 @@
  * site reads, and sets data-theme on <html> plus the body mode class).
  * All future chrome changes happen in this one file.
  *
- * Top bar (left to right): logo (home) · "Section › Page" breadcrumb · [spacer] ·
+ * Top bar (left to right): logo (home) · the menu · [spacer] ·
  *   Search · Language · Membership · About · reading font (Aa) · theme ·
  *   Home · Log in / My account · Menu.
  * The Menu button opens the footer's link columns as a side sheet, so the
@@ -42,6 +42,23 @@
 
   var root = document.documentElement;
   var meta = function (n) { var m = document.querySelector('meta[name="' + n + '"]'); return m && m.getAttribute('content'); };
+  // ── Sections with an address of their own ──────────────────────────
+  // _redirects serves one folder at each of these. Links inside the folder stay
+  // on that address; every other link goes to www, where the session is.
+  var OWN_ADDRESS = { 'bythenumbers.impactmojo.in': '/by-the-numbers/', 'investigations.impactmojo.in': '/datanotes/',
+    'deepdives.impactmojo.in': '/deepdives/', 'timelines.impactmojo.in': '/timelines/',
+    'researchtoaction.impactmojo.in': '/research-to-action/', 'fieldnotes.impactmojo.in': '/field-notes/',
+    'cartoons.impactmojo.in': '/specials/marginalia/' };
+  var OWN = OWN_ADDRESS[location.hostname] || '';
+  function sendHome(e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || a.hostname !== location.hostname || a.hasAttribute('download')) return;
+    var p = a.pathname.toLowerCase();
+    if (p.indexOf(OWN) === 0 || (a.hash && a.pathname === location.pathname)) return;
+    a.href = 'https://www.impactmojo.in' + a.pathname + a.search + a.hash;
+  }
+  if (OWN) ['mouseover', 'focusin', 'touchstart', 'click', 'auxclick'].forEach(function (n) { document.addEventListener(n, sendHome, { capture: true, passive: true }); });
+
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
 
   // ── Guest mode (the subdomain sites) ───────────────────────────────
@@ -125,67 +142,19 @@
   // /admin (the CMS, not a reader page) is left without it.
   var showContact = !/^\/admin\//i.test(location.pathname);
 
-  // ── Page name for the breadcrumb ───────────────────────────────────
-  function pageName() {
-    var m = meta('im-page'); if (m) return m;
-    var t = (document.title || '').split(/[|—–]/)[0].trim();
-    // The kind of page is named by the section link beside it.
-    t = t.replace(/ \((?:reading companion|interactive companion|case challenge|Deep Dive|Data Note|law guide|Pro Studio|workshop handout|The Long View|admin)\)$/, '');
-    if (t && t.length <= 60) return t;
-    var h1 = document.querySelector('h1'); if (h1 && h1.textContent.trim()) return h1.textContent.trim().slice(0, 48);
-    var seg = path.split('/').filter(Boolean).pop() || '';
-    return seg.replace(/[-_]/g, ' ').replace(/\.html$/, '').replace(/\b\w/g, function (c) { return c.toUpperCase(); }) || 'Page';
-  }
   // Root-relative, so links work from any page depth and on any host. A guest
   // page is on another host, so there every link is absolute.
   var SITE = GUEST ? 'https://www.impactmojo.in' : '';
   function url(h) { return /^https?:/.test(h) ? h : SITE + h; }
 
-  // ── Sections, for the breadcrumb ───────────────────────────────────
-  // [path prefix (lower case), section name, section hub]. First match wins, so
-  // keep longer prefixes above shorter ones that share a start.
-  var SECTIONS = [
-    ['/labs/', 'Free Studio', '/Labs/'],
-    ['/premium-tools/viz-cookbook.html', 'Free Studio', '/Labs/'],
-    ['/premium-tools/', 'Pro Studio', '/premium-tools/'],
-    ['/practice-packs/', 'Practice Packs', '/practice-packs/'],
-    ['/101-courses/', '101 Series', '/101-courses/'],
-    ['/courses/', 'Flagship courses', '/courses/'],
-    ['/code/', 'Code School', '/code/'],
-    ['/booksummaries/', 'Reading Companions', '/BookSummaries/'],
-    ['/bookcompaniontools/', 'Reading Companions', '/BookSummaries/'],
-    ['/deepdives/', 'Deep Dives', '/DeepDives/'],
-    ['/games/', 'Simulations', '/Games/'],
-    ['/handouts/', 'Handouts', '/handouts.html'],
-    ['/datanotes/', 'Investigations', '/DataNotes/'],
-    ['/fundamentals/', 'Concept explorers', '/fundamentals/'],
-    ['/theories/', 'Theories', '/theories/'],
-    ['/law-guides/', 'Law guides', '/law-guides/'],
-    ['/blog/', 'Blog', '/blog.html'],
-    ['/facilitator-kits/', 'Facilitator Kits', '/facilitator-kits/'],
-    ['/community/', 'Community', '/community/'],
-    ['/products/', 'Products', '/products.html'],
-    ['/impactlex/', 'ImpactLex', '/impactlex/'],
-    ['/timelines/', 'Timelines', '/timelines/'],
-    ['/maps/', 'Maps', '/maps/'],
-    ['/research-to-action/', 'Research to Action', '/research-to-action/']
-  ];
   // The Data Room explorers sit at the site root, so they are listed by name
   // (the set linked from explorers.html).
   var EXPLORERS = ['aishe', 'aqi', 'aser', 'castes', 'cities', 'crime', 'csr', 'eci', 'energy', 'fiscal', 'hpi',
     'ihds', 'justice', 'mgnrega', 'migration', 'nas', 'nfhs-state', 'nfhs', 'nhts', 'plfs', 'scheme-tracker', 'udise',
     'neet', 'datacentres', 'districts', 'ipt'];
-  function section() {
-    if (GUEST) return null; // its paths are not this site's
-    for (var i = 0; i < SECTIONS.length; i++) {
-      if (lpath.indexOf(SECTIONS[i][0]) === 0) {
-        var hub = SECTIONS[i][2].toLowerCase().replace(/index\.html$/, '');
-        return { name: SECTIONS[i][1], href: SECTIONS[i][2], isHub: lpath === hub };
-      }
-    }
-    var m = lpath.match(/^\/([a-z0-9-]+)\.html$/);
-    if (m && EXPLORERS.indexOf(m[1]) !== -1) return { name: 'Data Room', href: '/explorers.html', isHub: false };
-    return null;
+  function isExplorer() {
+    var m = lpath.match(/^\/([a-z0-9-]+)(?:\.html)?$/);
+    return !GUEST && !!m && EXPLORERS.indexOf(m[1]) !== -1;
   }
 
   // ── "Recently updated" dots ────────────────────────────────────────
@@ -213,98 +182,100 @@
 
   // ── Site links ─────────────────────────────────────────────────────
   // MENU is the header, in the order the owner set on 2026-12-25: Learn, Tools,
-  // Data, Read, Products (a plain link, added in menuHtml), Work with us, About.
-  // It is the same on every page and every sister site. NAV is the footer, and
+  // Data, Read, Work with Us, About, then Products (added in menuHtml).
+  // It is the same on every page and every sister site. An item's fourth part is
+  // the heading it sits under: Tools is grouped by who the tool is for (the
+  // owner's request, 26 December 2026). NAV is the footer, and
   // holds everything MENU does plus Impact, Testimonials, Contribute and so on.
-  // Not in the header or the phone menu, at the owner's request: ImpactLex (on
+  // Not in any menu, at the owner's request: Teaching Principles, which About and
+  // Plans introduce and link. Not in the header or the phone menu: ImpactLex (on
   // Related projects and in the footer) and the Scheme Tracker (an explorer in
-  // the Data Room, like the rest).
+  // the Data Room, like the rest). A site on Related Projects has no entry of its
+  // own in the header or the phone menu, only the Related Projects page does (the
+  // owner's rule, 26 December 2026). The footer lists them all.
   var MENU = [
     ['Learn', [
-      ['/courses/', 'Flagship courses', '23 courses with several modules each'],
+      ['/courses/', 'Flagship Courses', '23 courses with several modules each'],
       ['/101-courses/', '101 Series', '84 short courses, each a slide deck'],
       ['/code/', 'Code School', 'R, Python and SQL in your browser'],
       ['/practice-packs/', 'Practice Packs', 'Worked exercises by topic'],
-      ['/fundamentals/', 'Concept explorers', 'The Wheel of Power, the Power Cube and nine more'],
+      ['/fundamentals/', 'Concept Explorers', 'The Wheel of Power, the Power Cube and nine more'],
       ['/theories/', 'Theories of Development', 'Twelve arguments about how development happens'],
       ['/Games/', 'Simulations', 'Play out a policy or a programme'],
       ['/game-library.html', 'Game Library', 'Classroom games and activities'],
-      ['/challenges.html', 'Case challenges', 'Practice cases with a scoring guide'],
+      ['/challenges.html', 'Case Challenges', 'Practice cases with a scoring guide'],
       ['/skills-profiler.html', 'Skills Profiler', 'A free check of what you know, in 40 questions']]],
     ['Tools', [
-      ['/Labs/', 'Free Studio', 'Browser tools for the work itself'],
-      ['/premium-tools/', 'Pro Studio', 'Research tools, exports with Membership'],
-      ['/law-guides/', 'Law guides', 'Indian laws for the social sector'],
-      ['/survey-instruments.html', 'Survey instruments', 'Tested scales, with what to check before use'],
-      ['/bct-repository.html', 'NudgeKit', '203 behaviour change techniques']]],
+      ['/Labs/', 'Free Studio', 'Browser tools for the work itself', 'For researchers'],
+      ['/premium-tools/', 'Pro Studio', 'Research tools, exports with a paid plan', 'For researchers'],
+      ['/survey-instruments.html', 'Survey Instruments', 'Tested scales, with what to check before use', 'For researchers'],
+      ['/bct-repository.html', 'NudgeKit', '203 behaviour change techniques', 'For programme teams'],
+      ['/law-guides/', 'Law Guides', 'Indian laws for the social sector', 'For programme teams'],
+      ['/law-guides/development-law-docket.html', 'Law Docket', 'Court judgments that changed development work', 'For programme teams'],
+      ['/teach.html', 'Teach with ImpactMojo', 'Run a course or a workshop with our material', 'For teachers'],
+      ['/lms-export.html', 'Courses for Your LMS', 'Download any course for Moodle, Canvas or Blackboard', 'For teachers'],
+      ['/gradebook.html', 'Gradebook', 'Student work into one marks file', 'For teachers'],
+      ['/facilitator-kits/', 'Facilitator Kits', 'Workshops you can edit and run live', 'For teachers']]],
     ['Data', [
       ['/explorers.html', 'Data Room', 'Charts you can explore and quote'],
-      ['/by-the-numbers/', 'By the numbers', 'One figure at a time, with the working'],
       ['/dataverse.html', 'Dataverse', 'Datasets, papers and tools from around the world'],
       ['/field-radio.html', 'Field Radio', 'Short audio notes on development practice'],
       ['/field-talkies.html', 'Field Talkies', 'Video explainers on the hard parts of practice'],
       ['/the-long-view.html', 'The Long View', 'Charts drawn by hand from cited evidence'],
-      ['/DataNotes/', 'Investigations', 'Public claims checked against public data'],
-      ['/live-projects.html', 'Related projects', 'Our data sites and reading libraries']]],
+      ['/live-projects.html', 'Related Projects', 'Our other sites: data, investigations, reading lists, cartoons and field notes']]],
     ['Read', [
       ['/BookSummaries/', 'Reading Companions', 'Companions to key books'],
-      ['/DeepDives/', 'Deep Dives', 'Curated readings on one question'],
       ['/handouts.html', 'Handouts', 'Printable notes by track'],
-      ['/timelines/', 'Timelines', 'Histories of theory, policy and methods'],
-      ['/specials/marginalia/', 'Marginalia', 'Cartoon essays on development work'],
-      ['/research-to-action/', 'Research to Action', 'Posters on asking and answering better questions'],
-      ['/premium-tools/field-notes.html', 'Field Notes', 'Notes from fieldwork, sorted by theme'],
       ['/blog.html', 'Blog', 'Essays and updates']]],
-    ['Work with us', [
+    ['Work with Us', [
       ['/premium.html', 'Plans', 'What is free, and what each plan adds'],
-      ['/workshops.html', 'Team workshops', 'Three-day workshops for organisations'],
+      ['/workshops.html', 'Team Workshops', 'Three-day workshops for organisations'],
       ['/events.html', 'Webinars', 'Small live sessions and clinics'],
       ['/coaching.html', 'Coaching', 'One-to-one help with research and careers']]],
     ['About', [
       ['/about.html', 'About ImpactMojo', 'Who we are and why ImpactMojo exists'],
       ['/walkthrough.html', 'Walkthrough', 'Slides for your organisation, with a PDF'],
-      ['/brochure', 'Brochure (PDF)', 'The whole site on paper, to print and share'],
-      ['/updates#whats-new', 'What&rsquo;s new', 'Recent additions and changes'],
+      ['/updates#whats-new', 'What&rsquo;s New', 'Recent additions and changes'],
       ['/roadmap.html', 'Roadmap', 'What we are building next'],
-      ['/partnerships.html', 'Partnerships', 'Who we work with, and how to partner'],
-      ['/contact.html', 'Contact', 'Questions about courses, workshops or partnerships']]]
+      ['/about.html#community', 'Community', 'Places to ask a question and take part'],
+      ['/about.html#partnerships', 'Partnerships', 'Who we work with, and how to partner'],
+      ['/about.html#contact', 'Contact', 'Questions about courses, workshops or partnerships']]]
   ];
   var NAV = [
     ['Learn', [
-      ['/courses/', 'Flagship courses'], ['/101-courses/', '101 Series'], ['/code/', 'Code School'],
+      ['/courses/', 'Flagship Courses'], ['/101-courses/', '101 Series'], ['/code/', 'Code School'],
       ['/practice-packs/', 'Practice Packs'], ['/Games/', 'Simulations'], ['/game-library.html', 'Game Library'],
-      ['/fundamentals/', 'Concept explorers'], ['/theories/', 'Theories of Development'], ['/challenges.html', 'Case challenges'], ['/skills-profiler.html', 'Skills Profiler'],
-      ['/teach.html', 'Teach with ImpactMojo'], ['/facilitator-kits/', 'Facilitator Kits'],
-      ['/teaching-principles.html', 'Teaching Principles']]],
+      ['/fundamentals/', 'Concept Explorers'], ['/theories/', 'Theories of Development'], ['/challenges.html', 'Case Challenges'], ['/skills-profiler.html', 'Skills Profiler']]],
     ['Tools', [
-      ['/Labs/', 'Free Studio'], ['/premium-tools/', 'Pro Studio'], ['/law-guides/', 'Law guides'],
-      ['/law-guides/development-law-docket.html', 'Law Docket'], ['/survey-instruments.html', 'Survey instruments'], ['/bct-repository.html', 'NudgeKit'],
-      ['/products.html', 'Products']]],
+      ['/Labs/', 'Free Studio'], ['/premium-tools/', 'Pro Studio'], ['/law-guides/', 'Law Guides'],
+      ['/law-guides/development-law-docket.html', 'Law Docket'], ['/survey-instruments.html', 'Survey Instruments'], ['/bct-repository.html', 'NudgeKit'],
+      ['/teach.html', 'Teach with ImpactMojo'], ['/lms-export.html', 'Courses for Your LMS'], ['/gradebook.html', 'Gradebook'],
+      ['/facilitator-kits/', 'Facilitator Kits'], ['/products.html', 'Products']]],
     ['Data', [
-      ['/explorers.html', 'Data Room'], ['/by-the-numbers/', 'By the numbers'], ['/dataverse.html', 'Dataverse'],
+      ['/explorers.html', 'Data Room'], ['/by-the-numbers/', 'By the Numbers'], ['/dataverse.html', 'Dataverse'],
       ['/the-long-view.html', 'The Long View'], ['/DataNotes/', 'Investigations'],
-      ['/field-radio.html', 'Field Radio'], ['/field-talkies.html', 'Field Talkies'], ['/live-projects.html', 'Related projects']]],
+      ['/field-radio.html', 'Field Radio'], ['/field-talkies.html', 'Field Talkies'], ['/live-projects.html', 'Related Projects']]],
     ['Read', [
       ['/BookSummaries/', 'Reading Companions'], ['/DeepDives/', 'Deep Dives'], ['/handouts.html', 'Handouts'],
       ['/impactlex/', 'ImpactLex'], ['/timelines/', 'Timelines'], ['/specials/marginalia/', 'Marginalia'], ['/research-to-action/', 'Research to Action'],
-      ['/premium-tools/field-notes.html', 'Field Notes'], ['/blog.html', 'Blog'], ['/dojos.html', 'Dojos &amp; Practice']]],
+      ['/field-notes/', 'Field Notes'], ['/blog.html', 'Blog'], ['/dojos.html', 'Dojos &amp; Practice']]],
     ['ImpactMojo', [
-      ['/about.html', 'About'], ['/walkthrough.html', 'Walkthrough'], ['/premium.html', 'Plans'], ['/brochure', 'Brochure (PDF)'],
-      ['/updates#whats-new', 'What&rsquo;s new'], ['/impact-dashboard.html', 'Impact'], ['/testimonials.html', 'Testimonials'],
-      ['/roadmap.html', 'Roadmap'], ['/transparency.html', 'Transparency'], ['/known-issues.html', 'Known issues']]],
-    ['Get involved', [
-      ['/community/', 'Community'], ['/partnerships.html', 'Partnerships'],
-      ['/contribute.html', 'Contribute'], ['/support.html', 'Support us'],
-      ['/workshops.html', 'Team workshops'], ['/events.html', 'Webinars'], ['/coaching.html', 'Coaching'],
+      ['/about.html', 'About'], ['/about.html#transparency', 'Transparency'], ['/about.html#known-issues', 'Known Issues'],
+      ['/about.html#community', 'Community'], ['/about.html#partnerships', 'Partnerships'],
+      ['/about.html#contribute', 'Contribute'], ['/about.html#support', 'Support Us'],
+      ['/impact-dashboard.html', 'Impact'], ['/testimonials.html', 'Testimonials'],
+      ['/updates#whats-new', 'What&rsquo;s New'], ['/roadmap.html', 'Roadmap'], ['/walkthrough.html', 'Walkthrough']]],
+    ['Work with Us', [
+      ['/premium.html', 'Plans'], ['/workshops.html', 'Team Workshops'], ['/events.html', 'Webinars'], ['/coaching.html', 'Coaching'],
       ['https://github.com/ImpactMojo/ImpactMojo', 'GitHub']]],
     ['Help', [
-      ['/contact.html', 'Contact'], ['/faq.html', 'FAQ'], ['/sitemap.html', 'Sitemap'],
-      ['/verify-certificate.html', 'Verify a certificate'], ['/accessibility.html', 'Accessibility']]],
+      ['/about.html#contact', 'Contact'], ['/faq.html', 'FAQ'], ['/sitemap.html', 'Sitemap'],
+      ['/verify-certificate.html', 'Verify a Certificate'], ['/accessibility.html', 'Accessibility']]],
     ['Legal', [
       ['/privacy-policy.html', 'Privacy'],
       ['/terms-of-service.html', 'Terms'], ['/refund-policy.html', 'Refunds'],
-      ['/disclaimer.html', 'Disclaimer'], ['/grievance.html', 'Grievance'], ['/data-protection.html', 'Data protection'],
-      ['/ai-policy.html', 'AI policy']]]
+      ['/disclaimer.html', 'Disclaimer'], ['/grievance.html', 'Grievance'], ['/data-protection.html', 'Data Protection'],
+      ['/ai-policy.html', 'AI Policy']]]
   ];
   // The footer's columns. Each is a <details> with its heading as the
   // <summary>, closed at every width (the owner's choice, 21 November 2026:
@@ -325,7 +296,8 @@
   function setFootCols(foot, open) {
     foot.querySelectorAll('details.im-sc-foot-col').forEach(function (d) { d.open = open; });
   }
-  // The phone Menu sheet. SHEET holds every link in NAV but ImpactLex, regrouped so that
+  // The phone Menu sheet. SHEET holds every link in NAV but the sites on
+  // Related Projects, regrouped so that
   // no screen of the sheet lists more than six rows: a row is either a link
   // ([href, label]) or a section ([label, [rows]]) that opens a screen of its
   // own with a Back button. A link's third item is the line under it, used
@@ -333,31 +305,29 @@
   // too, with its line.
   var SHEET = [
     ['Learn', [
-      ['Courses', [['/courses/', 'Flagship courses'], ['/101-courses/', '101 Series'], ['/code/', 'Code School'], ['/practice-packs/', 'Practice Packs']]],
-      ['Concepts', [['/fundamentals/', 'Concept explorers'], ['/theories/', 'Theories of Development']]],
-      ['Games and practice', [['/Games/', 'Simulations'], ['/game-library.html', 'Game Library'], ['/challenges.html', 'Case challenges'], ['/skills-profiler.html', 'Skills Profiler']]],
-      ['Teaching', [['/teach.html', 'Teach with ImpactMojo', 'Run a course or workshop with our material'], ['/facilitator-kits/', 'Facilitator Kits', 'Workshop kits you can edit and run yourself'], ['/teaching-principles.html', 'Teaching Principles', 'How every course, Studio and game is designed']]]]],
+      ['Courses', [['/courses/', 'Flagship Courses'], ['/101-courses/', '101 Series'], ['/code/', 'Code School'], ['/practice-packs/', 'Practice Packs']]],
+      ['Concepts', [['/fundamentals/', 'Concept Explorers'], ['/theories/', 'Theories of Development']]],
+      ['Games and practice', [['/Games/', 'Simulations'], ['/game-library.html', 'Game Library'], ['/challenges.html', 'Case Challenges'], ['/skills-profiler.html', 'Skills Profiler']]]]],
     ['Tools', [
-      ['Studios and products', [['/Labs/', 'Free Studio'], ['/premium-tools/', 'Pro Studio'], ['/products.html', 'Products', 'Everything you can buy, in one place']]],
-      ['Law', [['/law-guides/', 'Law guides'], ['/law-guides/development-law-docket.html', 'Law Docket', 'Court judgments that changed development work']]],
-      ['Research libraries', [['/survey-instruments.html', 'Survey instruments'], ['/bct-repository.html', 'NudgeKit']]]]],
+      ['For researchers', [['/Labs/', 'Free Studio'], ['/premium-tools/', 'Pro Studio'], ['/survey-instruments.html', 'Survey Instruments']]],
+      ['For programme teams', [['/bct-repository.html', 'NudgeKit'], ['/law-guides/', 'Law Guides'], ['/law-guides/development-law-docket.html', 'Law Docket']]],
+      ['For teachers', [['/teach.html', 'Teach with ImpactMojo'], ['/lms-export.html', 'Courses for Your LMS'], ['/gradebook.html', 'Gradebook'], ['/facilitator-kits/', 'Facilitator Kits']]],
+]],
     ['Data', [
-      ['/explorers.html', 'Data Room'], ['/by-the-numbers/', 'By the numbers'], ['/dataverse.html', 'Dataverse'],
-      ['Charts and investigations', [['/the-long-view.html', 'The Long View'], ['/DataNotes/', 'Investigations']]],
-      ['Listen and watch', [['/field-radio.html', 'Field Radio'], ['/field-talkies.html', 'Field Talkies']]]]],
+      ['/explorers.html', 'Data Room'], ['/dataverse.html', 'Dataverse'], ['/the-long-view.html', 'The Long View'],
+      ['Listen and watch', [['/field-radio.html', 'Field Radio'], ['/field-talkies.html', 'Field Talkies']]],
+      ['/live-projects.html', 'Related Projects']]],
     ['Read', [
-      ['Books and readings', [['/BookSummaries/', 'Reading Companions'], ['/DeepDives/', 'Deep Dives']]],
-      ['Print and history', [['/handouts.html', 'Handouts'], ['/timelines/', 'Timelines'], ['/research-to-action/', 'Research to Action']]],
-      ['Blog and essays', [['/blog.html', 'Blog'], ['/premium-tools/field-notes.html', 'Field Notes'], ['/specials/marginalia/', 'Marginalia']]],
+      ['/BookSummaries/', 'Reading Companions'], ['/handouts.html', 'Handouts'], ['/blog.html', 'Blog'],
       ['/dojos.html', 'Dojos &amp; Practice', '90-minute skill sessions, in person and online']]],
-    ['Work with us', [['/premium.html', 'Plans'], ['/workshops.html', 'Team workshops'], ['/events.html', 'Webinars'], ['/coaching.html', 'Coaching']]],
+    ['Work with Us', [['/premium.html', 'Plans'], ['/workshops.html', 'Team Workshops'], ['/events.html', 'Webinars'], ['/coaching.html', 'Coaching']]],
     ['About', [
-      ['ImpactMojo', [['/about.html', 'About ImpactMojo'], ['/walkthrough.html', 'Walkthrough'], ['/brochure', 'Brochure (PDF)'], ['/updates#whats-new', 'What&rsquo;s new'], ['/roadmap.html', 'Roadmap']]],
-      ['Results and record', [['/impact-dashboard.html', 'Impact', 'What learners have done with what they learned'], ['/testimonials.html', 'Testimonials', 'What learners say about ImpactMojo'], ['/transparency.html', 'Transparency', 'Our numbers, methods and revenue'], ['/known-issues.html', 'Known issues', 'Every bug we know about, open and fixed']]],
-      ['Get involved', [['/community/', 'Community', 'Practitioners on WhatsApp and Discord'], ['/partnerships.html', 'Partnerships'], ['/contribute.html', 'Contribute', 'Propose a free course of your own'], ['/support.html', 'Support us', 'Pay what you can to keep the site free'], ['https://github.com/ImpactMojo/ImpactMojo', 'GitHub', 'The open-source code behind the site']]]]],
+      ['ImpactMojo', [['/about.html', 'About ImpactMojo'], ['/walkthrough.html', 'Walkthrough'], ['/updates#whats-new', 'What&rsquo;s New'], ['/roadmap.html', 'Roadmap']]],
+      ['Results and record', [['/impact-dashboard.html', 'Impact', 'What learners have done with what they learned'], ['/testimonials.html', 'Testimonials', 'What learners say about ImpactMojo'], ['/about.html#transparency', 'Transparency', 'How many people we reach, and where the money comes from'], ['/about.html#known-issues', 'Known Issues', 'What we are fixing, and what we have fixed']]],
+      ['Get Involved', [['/about.html#community', 'Community', 'Practitioners on WhatsApp and Discord'], ['/about.html#partnerships', 'Partnerships'], ['/about.html#contribute', 'Contribute', 'Propose a free course of your own'], ['/about.html#support', 'Support Us', 'Pay what you think is fair'], ['https://github.com/ImpactMojo/ImpactMojo', 'GitHub', 'The open-source code behind the site']]]]],
     ['Help &amp; legal', [
-      ['Help', [['/contact.html', 'Contact', 'Questions about courses, workshops or partnerships'], ['/faq.html', 'FAQ', 'Answers on courses, certificates and accounts'], ['/verify-certificate.html', 'Verify a certificate', 'Check that a certificate number is real'], ['/accessibility.html', 'Accessibility', 'Our standard, and how to report a barrier'], ['/sitemap.html', 'Sitemap', 'Every page, in one filterable map']]],
-      ['Privacy and data', [['/privacy-policy.html', 'Privacy', 'What we collect and how we use it'], ['/data-protection.html', 'Data protection', 'How we follow the DPDP Act, 2023'], ['/ai-policy.html', 'AI policy', 'How we use AI in courses and tools']]],
+      ['Help', [['/about.html#contact', 'Contact', 'Questions about courses, workshops or partnerships'], ['/faq.html', 'FAQ', 'Answers on courses, certificates and accounts'], ['/verify-certificate.html', 'Verify a Certificate', 'Check that a certificate number is real'], ['/accessibility.html', 'Accessibility', 'Our standard, and how to report a barrier'], ['/sitemap.html', 'Sitemap', 'Every page, in one filterable map']]],
+      ['Privacy and data', [['/privacy-policy.html', 'Privacy', 'What we collect and how we use it'], ['/data-protection.html', 'Data Protection', 'How we follow the DPDP Act, 2023'], ['/ai-policy.html', 'AI Policy', 'How we use AI in courses and tools']]],
       ['Terms and complaints', [['/terms-of-service.html', 'Terms', 'Your rights and ours when you use the site'], ['/refund-policy.html', 'Refunds', 'Refunds and cancellations for paid services'], ['/disclaimer.html', 'Disclaimer', 'What our educational content is, and is not'], ['/grievance.html', 'Grievance', 'Raise a complaint or concern']]]]]
   ];
   // One seasonal link, shown as a coloured button after the menu and first in the
@@ -371,6 +341,13 @@
   if (GUEST) {
     FAMILY = [
       ['https://policydhara.impactmojo.in/', 'PolicyDhara', 'Indian policy, laws and schemes'],
+      ['https://bythenumbers.impactmojo.in/', 'By the Numbers', 'One figure about South Asia at a time'],
+      ['https://investigations.impactmojo.in/', 'Investigations', 'Claims checked against the data'],
+      ['https://deepdives.impactmojo.in/', 'Deep Dives', 'Reading lists on one question each'],
+      ['https://timelines.impactmojo.in/', 'Timelines', 'How laws, rights and ideas changed'],
+      ['https://researchtoaction.impactmojo.in/', 'Research to Action', 'Posters on asking better questions'],
+      ['https://fieldnotes.impactmojo.in/', 'Field Notes', 'A notebook of observations from fieldwork'],
+      ['https://cartoons.impactmojo.in/', 'Marginalia', 'Cartoon essays on development work'],
       ['https://howindialives.impactmojo.in/', 'How India Lives', 'State-level atlas of India'],
       ['https://devindicators.impactmojo.in/', 'Development Indicators', 'World Bank series for India'],
       ['https://climatetrace.impactmojo.in/', 'Climate Emissions', 'Greenhouse gases by sector and plant'],
@@ -434,7 +411,7 @@
       return out;
     }
     var root = render(SHEET, '');
-    return { rows: (SEASON ? seasonLink('im-sc-season im-sc-season-row') : '') + '<ul class="im-sc-rows">' + root.html + '</ul>', panes: panes.join('') };
+    return { rows: '<div class="im-sc-calls">' + shopLink('im-sc-shop im-sc-season-row') + (SEASON ? seasonLink('im-sc-season im-sc-season-row') : '') + '</div>' + '<ul class="im-sc-rows">' + root.html + '</ul>', panes: panes.join('') };
   }
   // The group the current page belongs to, so its heading can say so.
   function currentGroup() {
@@ -447,32 +424,40 @@
       }
     }
     if (here === '/products' || here.indexOf('/products/') === 0) return 'Products';
-    var sec = section();
-    if (sec && sec.name === 'Data Room') return 'Data';
+    if (isExplorer()) return 'Data';
     return null;
   }
   function seasonLink(cls) {
     return '<a class="' + cls + '" href="' + url(SEASON.href) + '"' + (!GUEST && normHref(location.pathname) === normHref(SEASON.href) ? ' aria-current="page"' : '') + ' aria-label="' + SEASON.label + '">' +
       I.season + '<span>2026<span class="im-sc-season-w"> in review</span></span></a>';
   }
+  // Products is the last item in the menu, in a look of its own, with only the
+  // seasonal link after it (the owner's rule, 26 December 2026).
+  function shopLink(cls) {
+    return '<a class="' + cls + '" href="' + SITE + '/products.html"' +
+      (currentGroup() === 'Products' ? ' data-current="true" aria-current="page"' : '') + '>' + I.shop + '<span>Products</span></a>';
+  }
   function menuHtml() {
     var cur = currentGroup();
-    var products = '<a class="im-sc-top" href="' + SITE + '/products.html"' +
-      (cur === 'Products' ? ' data-current="true" aria-current="page"' : '') + '>Products</a>';
     return MENU.map(function (g, i) {
       var id = 'im-sc-dd-' + i;
-      var items = g[1].map(function (l) {
+      var li = function (l) {
         return '<li><a href="' + url(l[0]) + '"' + (isHere(l[0]) ? ' aria-current="page"' : '') + '><b>' + l[1] + '</b><span>' + l[2] + '</span></a></li>';
-      }).join('');
+      };
+      var heads = g[1].map(function (l) { return l[3]; }).filter(function (h, k, all) { return h && all.indexOf(h) === k; });
+      var items = heads.length ? heads.map(function (h, k) {
+        return '<li class="im-sc-dd-col"><span id="' + id + '-h' + k + '">' + h + '</span><ul aria-labelledby="' + id + '-h' + k + '">' +
+          g[1].filter(function (l) { return l[3] === h; }).map(li).join('') + '</ul></li>';
+      }).join('') : g[1].map(li).join('');
       var sites = FAMILY && g[0] === 'Data'
         ? '<li class="im-sc-dd-sub"><span id="im-sc-fam">ImpactMojo data sites</span><ul aria-labelledby="im-sc-fam">' + FAMILY.map(function (l) {
           return '<li><a href="' + url(l[0]) + '"' + (isHere(l[0]) ? ' aria-current="page"' : '') + '><b>' + l[1] + '</b></a></li>';
         }).join('') + '</ul></li>' : '';
-      return (g[0] === 'Work with us' ? products : '') + '<div class="im-sc-dd">' +
+      return '<div class="im-sc-dd">' +
         '<button class="im-sc-dd-btn" type="button" aria-expanded="false" aria-controls="' + id + '"' +
           (cur === g[0] ? ' data-current="true"' : '') + '>' + g[0] + I.chev + '</button>' +
-        '<ul class="im-sc-dd-panel' + (g[1].length > 6 ? ' im-sc-dd-two' : '') + '" id="' + id + '" hidden>' + items + sites + '</ul></div>';
-    }).join('') + (SEASON ? seasonLink('im-sc-season') : '');
+        '<ul class="im-sc-dd-panel' + (heads.length ? ' im-sc-dd-three' : g[1].length > 6 ? ' im-sc-dd-two' : '') + '" id="' + id + '" hidden>' + items + sites + '</ul></div>';
+    }).join('') + shopLink('im-sc-shop') + (SEASON ? seasonLink('im-sc-season') : '');
   }
 
   // ── Styles ─────────────────────────────────────────────────────────
@@ -506,10 +491,16 @@
 '.im-sc-top[data-current="true"]{color:var(--sc-ink);box-shadow:inset 0 -2px 0 var(--sc-sel)}',
 '.im-sc-top:focus-visible{outline:2px solid var(--sc-sel);outline-offset:2px}',
 // Pages colour their own links, some with !important; the bar's links keep the bar's ink.
-'html body .im-sc-bar .im-sc-nav a:not(.im-sc-season),html body .im-sc-bar a.im-sc-acct,html body .im-sc-bar a.im-sc-crumb{color:var(--sc-fg)!important;text-decoration:none!important}',
-'html body .im-sc-bar .im-sc-nav a:not(.im-sc-season):is(:hover,[data-current="true"]),html body .im-sc-bar a.im-sc-acct:hover{color:var(--sc-ink)!important}',
+'html body .im-sc-bar .im-sc-nav a:not(.im-sc-season,.im-sc-shop),html body .im-sc-bar a.im-sc-acct,html body .im-sc-bar a.im-sc-crumb{color:var(--sc-fg)!important;text-decoration:none!important}',
+'html body .im-sc-bar .im-sc-nav a:not(.im-sc-season,.im-sc-shop):is(:hover,[data-current="true"]),html body .im-sc-bar a.im-sc-acct:hover{color:var(--sc-ink)!important}',
 'html body .im-sc-bar .im-sc-dd-btn:not(:hover):not([aria-expanded="true"]):not([data-current]){color:var(--sc-fg)!important}',
 // Ink on its own tint: 6.37:1 in light, 9.62:1 in dark.
+'.im-sc-shop{--sc-sh-bg:#E0F2FE;--sc-sh-fg:#075985;--sc-sh-bd:#7CC4EC;display:inline-flex;align-items:center;gap:6px;height:32px;margin-left:8px;padding:0 13px;border:1.5px solid var(--sc-sh-bd);border-radius:999px;font-size:14px;font-weight:600;line-height:1;text-decoration:none;white-space:nowrap}',
+'html[data-theme="dark"] .im-sc-shop,html.dark .im-sc-shop{--sc-sh-bg:#12324A;--sc-sh-fg:#BAE6FD;--sc-sh-bd:#2F6E95}',
+'@media(prefers-color-scheme:dark){html:not([data-theme]) .im-sc-shop{--sc-sh-bg:#12324A;--sc-sh-fg:#BAE6FD;--sc-sh-bd:#2F6E95}}',
+'html body .im-sc a.im-sc-shop,html body .im-sc a.im-sc-shop:hover{background:var(--sc-sh-bg);color:var(--sc-sh-fg)!important;text-decoration:none!important}',
+'.im-sc-shop:is(:hover,[data-current="true"]){border-color:currentColor}.im-sc-shop:focus-visible{outline:2px solid var(--sc-sel);outline-offset:2px}.im-sc-shop .im-sc-i{width:16px;height:16px}',
+'.im-sc-calls{display:flex;gap:8px;margin:0 0 10px}.im-sc-sheet .im-sc-calls a{flex:1;justify-content:center;margin:0}',
 '.im-sc-season{--sc-se-bg:#FEF3C7;--sc-se-fg:#92400E;--sc-se-bd:#F2D48A;display:inline-flex;align-items:center;gap:6px;height:30px;margin-left:8px;padding:0 11px;border:1px solid var(--sc-se-bd);border-radius:999px;font-size:13px;font-weight:600;line-height:1;text-decoration:none;white-space:nowrap}',
 'html[data-theme="dark"] .im-sc-season,html.dark .im-sc-season{--sc-se-bg:#3A2A08;--sc-se-fg:#FCD34D;--sc-se-bd:#6B4E12}',
 '@media(prefers-color-scheme:dark){html:not([data-theme]) .im-sc-season{--sc-se-bg:#3A2A08;--sc-se-fg:#FCD34D;--sc-se-bd:#6B4E12}}',
@@ -524,23 +515,21 @@
 '.im-sc-dd-btn[aria-expanded="true"] .im-sc-i{transform:rotate(180deg)}',
 '.im-sc-dd-panel{position:absolute;top:calc(100% + 6px);left:-6px;min-width:280px;margin:0;padding:6px;list-style:none;background:var(--sc-solid);border:1px solid var(--sc-bd);border-radius:12px;box-shadow:0 12px 32px rgba(15,23,42,.14);z-index:10000}',
 '.im-sc-dd-two{display:grid;grid-template-columns:1fr 1fr;width:min(600px,calc(100vw - 40px))}',
+'.im-sc-dd-three{display:grid;grid-template-columns:repeat(3,1fr);gap:0 6px;width:min(820px,calc(100vw - 40px));padding:12px 6px 8px}',
+'.im-sc-dd-col>span{display:block;margin:0 12px 4px;padding-bottom:7px;border-bottom:1px solid var(--sc-bd);font-size:12.5px;font-weight:600;color:var(--sc-ink)}.im-sc-dd-col ul{margin:0;padding:0;list-style:none}',
 '.im-sc-dd-panel[hidden]{display:none}',
 '.im-sc-dd-panel a{display:flex;flex-direction:column;gap:2px;padding:9px 12px;border-radius:8px;color:var(--sc-fg);text-decoration:none}',
 '.im-sc-dd-panel a b{font-weight:600;font-size:14px}',
 '.im-sc-dd-panel a span{font-size:12.5px;color:var(--sc-mut);line-height:1.4}',
 '.im-sc-dd-panel a:hover,.im-sc-dd-panel a:focus-visible{background:color-mix(in srgb,var(--sc-acc) 10%,transparent);color:var(--sc-ink)}',
 '.im-sc-dd-panel a:hover span{color:var(--sc-mut)}',
-'.im-sc-trail{display:none;align-items:center;gap:6px;min-width:0;color:var(--sc-mut);font-weight:500;white-space:nowrap}',
-'.im-sc-sec{display:inline-flex;align-items:center;gap:4px;min-height:32px;min-width:0;color:var(--sc-mut);text-decoration:none;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
-'.im-sc-sec:hover{color:var(--sc-ink);text-decoration:underline}',
-'.im-sc-sec span{overflow:hidden;text-overflow:ellipsis}',
 '.im-sc-back{font-size:17px;line-height:1;font-weight:700}',
 '.im-sc-spacer{flex:1}',
 '.im-sc-right{display:flex;align-items:center;gap:6px;flex:none;min-height:38px}',
 '.im-sc-btn{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 11px;border-radius:8px;border:1px solid transparent;',
  'background:transparent;color:var(--sc-fg);font-family:inherit;font-size:14px;font-weight:500;line-height:1;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s}',
 '.im-sc-btn:hover{background:color-mix(in srgb,var(--sc-acc) 10%,transparent);color:var(--sc-ink)}',
-'.im-sc-btn:focus-visible,.im-sc-dd-btn:focus-visible,.im-sc-dd-panel a:focus-visible,.im-sc-tbtn:focus-visible,.im-sc-crumb:focus-visible,.im-sc-sec:focus-visible,.im-sc-sheet a:focus-visible,.im-sc-consent button:focus-visible,.im-sc-close:focus-visible{outline:2px solid var(--sc-sel);outline-offset:2px}',
+'.im-sc-btn:focus-visible,.im-sc-dd-btn:focus-visible,.im-sc-dd-panel a:focus-visible,.im-sc-tbtn:focus-visible,.im-sc-crumb:focus-visible,.im-sc-sheet a:focus-visible,.im-sc-consent button:focus-visible,.im-sc-close:focus-visible{outline:2px solid var(--sc-sel);outline-offset:2px}',
 '.im-sc-i{width:16px;height:16px;flex:none;opacity:.85}',
 '.im-sc-btn:hover .im-sc-i{opacity:1}',
 // Search looks like a field, so it reads as the way in that it is.
@@ -590,14 +579,17 @@ GUEST ? '@media(max-width:600px){.im-sc-cycle{display:none}}@media(max-width:700
 'html.im-a11y-focus :focus-visible{outline:3px solid #B45309!important;outline-offset:3px!important;box-shadow:0 0 0 6px rgba(245,158,11,.45)!important}',
 
 // Narrower screens: the keyboard hint goes, then the search label, then the
-// groups move into the Menu sheet and the trail back to the section appears.
+// season button and the wordmark, and under 1024px the groups move into the Menu
+// sheet. Every page folds at the same width and shows the same items: until 26
+// December 2026 a page in a section swapped its menu for a "Section" link.
 '@media(max-width:1619px){.im-sc-kbd,.im-sc-search .im-sc-label{display:none}.im-sc-search{min-width:0;padding:0 9px}}',
 // A laptop: the items sit closer, Log in is its icon and the season button is short.
-'@media(min-width:1261px) and (max-width:1439px){.im-sc-bar{gap:8px}.im-sc-right{gap:4px}.im-sc-dd-btn,.im-sc-top{padding:0 7px}.im-sc-acct .im-sc-label{display:none}.im-sc-acct{padding:0 9px}.im-sc-bar .im-sc-season{margin-left:4px;padding:0 9px}}@media(min-width:1261px) and (max-width:1330px){.im-sc-bar .im-sc-season-w{display:none}}',
+'@media(min-width:1261px) and (max-width:1439px){.im-sc-bar{gap:8px}.im-sc-right{gap:4px}.im-sc-dd-btn,.im-sc-top{padding:0 7px}.im-sc-acct .im-sc-label{display:none}.im-sc-acct{padding:0 9px}.im-sc-bar :is(.im-sc-season,.im-sc-shop){margin-left:4px;padding:0 9px}}@media(min-width:1261px) and (max-width:1330px){.im-sc-bar .im-sc-season-w{display:none}}',
+'@media(min-width:1024px) and (max-width:1260px){.im-sc-bar{gap:6px}.im-sc-right{gap:3px}.im-sc-dd-btn,.im-sc-top{padding:0 6px;font-size:13.5px}.im-sc-nav{gap:0}.im-sc-bar .im-sc-season{display:none}.im-sc-bar .im-sc-shop{margin-left:4px;padding:0 9px;font-size:13.5px}.im-sc-right>.im-sc-theme{display:none}.im-sc-cycle{display:inline-flex!important}}@media(min-width:1024px) and (max-width:1100px){.im-sc-bar .im-sc-site{display:none}}',
 '@media(max-width:1060px){.im-sc-search .im-sc-label,.im-sc-acct .im-sc-label{display:none}.im-sc-search,.im-sc-acct{padding:0 9px}}',
-'@media(min-width:1261px){.im-sc-menu{display:none!important}}',
-'@media(max-width:1260px){.im-sc-nav{display:none}.im-sc-trail{display:flex}}@media(max-width:960px){.im-sc-bar .im-sc-site{display:none}}',
-'@media(max-width:600px){.im-sc-bar{gap:6px;padding:0 10px}.im-sc-right{gap:2px}.im-sc-btn{padding:0 8px}.im-sc-signup{display:none}.im-sc-menu .im-sc-label{display:none}.im-sc-sec{max-width:38vw}}',
+'@media(min-width:1024px){.im-sc-menu{display:none!important}}',
+'@media(max-width:1023px){.im-sc-nav{display:none}}@media(max-width:960px){.im-sc-bar .im-sc-site{display:none}}',
+'@media(max-width:600px){.im-sc-bar{gap:6px;padding:0 10px}.im-sc-right{gap:2px}.im-sc-btn{padding:0 8px}.im-sc-signup{display:none}.im-sc-menu .im-sc-label{display:none}}',
 // Menu sheet
 '.im-sc-sheet-wrap{position:fixed;inset:0;z-index:10001}',
 '.im-sc-sheet-wrap[hidden]{display:none}',
@@ -780,6 +772,7 @@ GUEST ? '@media(max-width:600px){.im-sc-cycle{display:none}}@media(max-width:700
     sys: svg('<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>'),
     sun: svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),
     moon: svg('<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/>'),
+    shop: svg('<path d="M10 11h8m-8 3h4m-4-6h8m2 14H8.4C5.42 22 3 19.58 3 16.6V5m5.4-2h11.2A2.4 2.4 0 0 1 22 5.4v11.2a2.4 2.4 0 0 1-2.4 2.4H8.4A2.4 2.4 0 0 1 6 16.6V5.4A2.4 2.4 0 0 1 8.4 3"/>'), // Sargam, Library_books
     season: svg('<path d="M3 3v18M3 4.927l2.727-.668a9.03 9.03 0 0 1 6.11.657l.107.052a9.03 9.03 0 0 0 5.99.685l3.061-.705L21 15.064l-3.065.705a9.03 9.03 0 0 1-5.991-.684l-.106-.052a9.03 9.03 0 0 0-6.111-.657L3 15.044z"/>'), // Sargam, Flag_alt_4
     menu: svg('<path d="M4 7h16M4 12h16M4 17h16"/>'),
     user: svg('<circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.3-6 8-6s6.8 2 8 6"/>'),
@@ -998,13 +991,6 @@ GUEST ? '@media(max-width:600px){.im-sc-cycle{display:none}}@media(max-width:700
     }
 
     // 3. top bar
-    var sec = section();
-    // On a phone the groups live in the Menu sheet, so the bar carries one
-    // "‹ Section" link back to where this page belongs (desktop shows the
-    // section by underlining its group instead).
-    var trail = (sec && !sec.isHub)
-      ? '<a class="im-sc-sec" href="' + sec.href + '"><span class="im-sc-back" aria-hidden="true">&lsaquo;</span><span>' + escapeHtml(sec.name) + '</span></a>'
-      : '';
     var mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent || '');
     var bar = document.createElement('div');
     bar.className = 'im-sc im-sc-bar'; bar.setAttribute('role', 'navigation'); bar.setAttribute('aria-label', GUEST ? 'ImpactMojo' : 'Site');
@@ -1014,7 +1000,6 @@ GUEST ? '@media(max-width:600px){.im-sc-cycle{display:none}}@media(max-width:700
         '<span class="im-sc-site">ImpactMojo</span>' +
       '</a>' +
       '<div class="im-sc-nav">' + menuHtml() + '</div>' +
-      '<span class="im-sc-trail">' + trail + '</span>' +
       '<span class="im-sc-spacer"></span>' +
       '<div class="im-sc-right">' +
         (GUEST ? '<a class="im-sc-btn im-sc-icon" href="' + SITE + '/catalog.html" aria-label="Search the ImpactMojo catalogue" title="Search the ImpactMojo catalogue">' + I.search + '</a>' :
@@ -1575,7 +1560,7 @@ GUEST ? '@media(max-width:600px){.im-sc-cycle{display:none}}@media(max-width:700
   // support or CDN caching. Guarded so pages that DO load pwa.js don't
   // double-register (register() with the same scope is idempotent anyway).
   function registerSW() {
-    if (!('serviceWorker' in navigator)) return;
+    if (!('serviceWorker' in navigator) || OWN) return;
     if (location.protocol !== 'https:' && location.hostname !== 'localhost') return;
     try { navigator.serviceWorker.register('/service-worker.js'); } catch (e) { /* non-fatal */ }
   }

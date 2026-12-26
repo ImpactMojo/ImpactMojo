@@ -114,7 +114,7 @@ def build(head):
 
     stem, opts, right = question()
     n = len(C)
-    main = """<section class="hero two"><div><h1>Flagship courses</h1><p class="lede">%s free courses for people who design, run, fund and question development programmes in South Asia. Most take between 12 and 24 hours, at your own pace.</p>
+    main = """<section class="hero two"><div><h1>Flagship Courses</h1><p class="lede">%s free courses for people who design, run, fund and question development programmes in South Asia. Most take between 12 and 24 hours, at your own pace.</p>
 <p class="cont" id="continue" hidden><b></b> <span></span> <a href="/courses/">Continue</a></p></div>
 <form class="ask" data-right="%d"><p class="from">A question from %s</p><fieldset><legend>%s</legend>%s</fieldset><p class="ans" role="status"></p></form></section>
 <h2>Where do you want to start?</h2><div class="picks" role="group" aria-label="Choose a starting point">%s</div>

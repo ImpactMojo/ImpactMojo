@@ -96,7 +96,7 @@ C["weights"] = RD + ('# Illustrative design: rural households drawn 1 in 500, ur
                      '            pct_toilet_unw = 100 * mean(has_toilet == "Yes"),\n'
                      '            pct_toilet_w = 100 * weighted.mean(has_toilet == "Yes", weight))')
 C["nfhs"] = ('suppressPackageStartupMessages(library(dplyr))\n'
-             '# Three made-up rows shaped like an NFHS women\'s file\n'
+             '# Three dummy rows shaped like an NFHS women\'s file\n'
              'women <- tibble(caseid = c("A1", "A2", "A3"),\n'
              '                v005 = c(1234567, 876543, 2045110),\n'
              '                anaemic = c(1, 0, 1))\n'
@@ -211,8 +211,8 @@ PAGE = {
                     "about 7&nbsp;MB) and then each package a cell asks for: readr and dplyr first, tidyr and "
                     "ggplot2 when you reach them. Give the first click of each module up to a minute on a slow "
                     "connection; after that it is quick. Two files are already in the working folder: "
-                    + IC("households.csv") + " and " + IC("districts.csv") + ". Both are illustrative data, "
-                    "invented for teaching. The district names are real places, but no number here describes them."),
+                    + IC("households.csv") + " and " + IC("districts.csv") + ". Both are dummy data "
+                    " for teaching. The district names are real places, but no number here describes them."),
     "modules": [
         {"tab": "Tibbles", "title": "Reading data into a tibble", "blocks": [
             p("The tidyverse is a family of R packages that share one way of working: every dataset is a table "
@@ -222,7 +222,7 @@ PAGE = {
               "<strong>ggplot2</strong> draws them. We load each one by name instead of the "
               + IC("tidyverse") + " meta-package, which would pull in about thirty packages you do not need here."),
             p('The data is a household survey of 240 households across 10 districts in four states. '
-              '<span class="illustrative-tag">Illustrative data, invented for teaching</span> '
+              '<span class="illustrative-tag">Dummy data  for teaching</span> '
               + IC('read_csv()') + ' from readr reads it into a <strong>tibble</strong>, the tidyverse version of '
               'a data frame.'),
             r("read"),
@@ -357,7 +357,7 @@ PAGE = {
               '<a href="https://dhsprogram.com/data/Guide-to-DHS-Statistics/Analyzing_DHS_Data.htm" rel="noopener" '
               'target="_blank" style="color:var(--accent-color)">Guide to DHS Statistics</a> (checked October 2026) '
               "explains that the women's weight " + IC("v005") + " is stored without its decimal point and must be "
-              "divided by 1,000,000 before use. Three made-up rows show the step:"),
+              "divided by 1,000,000 before use. Three dummy rows show the step:"),
             r("nfhs"),
             p("Dividing by a constant does not change a weighted mean, so " + IC("weighted.mean(anaemic, v005)") +
               " gives the same 0.789. The division matters when you sum weights to estimate a count of women."),

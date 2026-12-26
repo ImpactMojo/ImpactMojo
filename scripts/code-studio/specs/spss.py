@@ -132,8 +132,8 @@ PAGE = {
              {"t": "steps", "items": [
                  "Make a project folder, for example <code class=\"inline\">C:\\impactmojo\\spss</code>.",
                  "Download the two course files into it: " + DL + " (240 households) and " + DD + " (10 "
-                 "districts). <span class=\"illustrative-tag\">Illustrative data, invented for teaching</span> "
-                 "The district names are real places; every number is made up.",
+                 "districts). <span class=\"illustrative-tag\">Dummy data  for teaching</span> "
+                 "The district names are real places; every number is dummy data.",
                  "In SPSS choose <strong>File &gt; New &gt; Syntax</strong>. The Syntax Editor opens.",
                  "Type or paste a block of syntax, select it, and click the <strong>Run</strong> button "
                  "(the right-pointing triangle) on the Syntax Editor toolbar. The <strong>Run</strong> menu also "

@@ -1,4 +1,4 @@
-# Welcome — the assumption you didn't write down
+# Welcome: the assumption you didn't write down
 
 A 45-minute session on the weakest part of most theories of change: the step between two boxes that everyone in the room believes and nobody has stated.
 
@@ -14,9 +14,9 @@ Take a common chain: *train health workers → health workers counsel mothers �
 
 Three arrows. Each one hides at least one assumption:
 
-- Trained workers will actually counsel — which assumes they have time, and that counselling is rewarded rather than merely permitted.
-- Counselling changes practice — which assumes the mother controls what the household cooks and when.
-- Changed practice improves nutrition — which assumes food is available to change *to*.
+- Trained workers will counsel. This assumes that they have time, and that somebody rewards them for it.
+- Counselling changes practice. This assumes that the mother controls what the household cooks and when.
+- Changed practice improves nutrition. This assumes that there is other food to change *to*.
 
 None of those is unreasonable. All three are empirical, and all three can fail while the programme is delivered exactly as designed.
 
@@ -56,7 +56,7 @@ Not risk-register hedging. A real mechanism. For the nutrition chain above, one 
 
 Write one harm pathway for your own theory. Be specific about who is harmed and by what mechanism.
 
-If you genuinely cannot construct one, that is worth saying out loud — but try for five minutes first. Most people find one.
+If you cannot construct one, that is worth saying out loud, but try for five minutes first. Most people find one.
 
 # What you would measure differently
 
@@ -64,7 +64,7 @@ Look at your weakest arrow and your harm pathway together, then answer:
 
 **Does your current indicator set contain anything that would move if either came true?**
 
-For most programmes the honest answer is no. Indicators track delivery, because delivery is what the team controls. The assumptions and the harms live in the space between the boxes, where nothing is counted.
+For most programmes the answer is no. Indicators track delivery, because delivery is what the team controls. The assumptions and the harms live in the space between the boxes, where nothing is counted.
 
 Pick one indicator you would add. Just one. It should be cheap, observable early, and capable of embarrassing you.
 
@@ -81,6 +81,6 @@ Pick one indicator you would add. Just one. It should be cheap, observable early
 
 Take back one sentence: the arrow you would least like to defend, written out with what you would see if it were failing.
 
-Add it to the next monitoring conversation you have. Not the next redesign — the next conversation. Theories of change decay because they are written once and consulted never.
+Add it to the next monitoring conversation you have, without waiting for the next redesign. Theories of change decay because they are written once and consulted never.
 
 **Going further.** The [Theory of Change Studio](https://www.impactmojo.in/Labs/toc-lab.html) walks through the same process with structured prompts, and the [LogFrame Builder](https://www.impactmojo.in/Labs/logframe-builder-lab.html) turns the result into an indicator set. Both are free and nothing is uploaded.

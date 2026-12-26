@@ -278,7 +278,7 @@ def page_shell(title, description, keywords, og_title, og_desc, path, body, scri
       <h4>About ImpactMojo</h4>
       <a href="/about.html">About Us</a>
       <a href="/ImpactMojo_PressKit.html">Press Kit</a>
-      <a href="/contact.html">Contact</a>
+      <a href="/about.html#contact">Contact</a>
     </div>
     <div class="footer-col">
       <h4>Related</h4>
@@ -643,7 +643,7 @@ def index_body(meta, theories):
         f"""<div class="ax"><h3>{esc(a['name'])}</h3><p>{esc(a['question'])}</p><p class="sc"><span>{esc(a['low'])}</span><span>{esc(a['high'])}</span></p></div>"""
         for a in meta["axes"])
 
-    return f"""<section class="hero"><h1>Theories of development</h1><p class="lede">Governments, lenders and charities act on a theory of why some places are poor, and they seldom say which one. Choose the answer nearest to yours. You will see who argued it, who disagreed and what happened when people acted on it.</p></section>
+    return f"""<section class="hero"><h1>Theories of Development</h1><p class="lede">Governments, lenders and charities act on a theory of why some places are poor, and they seldom say which one. Choose the answer nearest to yours. You will see who argued it, who disagreed and what happened when people acted on it.</p></section>
 <section class="why" aria-labelledby="why-h">
 <div class="ask"><h2 id="why-h">Why are some places poor?</h2>{choose}</div>
 <div class="cases" id="cases" aria-live="polite">

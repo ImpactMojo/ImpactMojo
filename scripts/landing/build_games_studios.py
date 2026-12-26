@@ -37,6 +37,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import games_studios_text as T  # noqa: E402
+from sargam import tile  # noqa: E402
 from pro_studio import body as pro_studio_body  # noqa: E402
 
 e = lambda s: html.escape(str(s), quote=True)
@@ -137,6 +138,26 @@ def page(path, name, title, desc, og, body, scripts=(), inline="", css=()):
 
 
 # ---------- simulations ----------
+def why_simulations():
+    h, say, found, chart, bars, unit, src, how = T.WHY_SIM
+    top = max(v for _, v in bars)
+    drawn = "".join('<li><span>%s</span><i style="width:%.0f%%"></i><b>%.2f</b></li>' % (n, 100 * v / top, v) for n, v in bars)
+    return ('<section class="why" aria-labelledby="why"><div class="why-say"><h2 id="why">%s</h2><p>%s</p><p>%s</p></div>'
+            '<figure class="gain"><figcaption>%s</figcaption><ul>%s</ul><p class="note">%s %s</p></figure>'
+            '<ul class="how">%s</ul></section>'
+            % (h, say, found, chart, drawn, unit, src,
+               "".join('<li>%s<div><b>%s</b><p>%s</p></div></li>' % (tile(i, c), n, t) for (i, n, t), c in zip(how, ("blue", "violet", "sky")))))
+
+
+def why_library():
+    h, say, pick, kinds, src = T.WHY_LIB
+    return ('<section class="why lib" aria-labelledby="why"><div class="why-say"><h2 id="why">%s</h2><p>%s</p><p class="note">%s</p></div>'
+            '<div class="versus"><p>%s</p><div>%s</div></div></section>'
+            % (h, say, src, pick,
+               "".join('<section class="t-%s">%s<h3>%s</h3><p class="job">%s</p><p>%s</p><p>%s</p></section>' % (c, tile(i, c), n, j, t, w)
+                       for (i, n, j, t, w), c in zip(kinds, ("blue", "violet")))))
+
+
 def simulations():
     disk = {p.stem for p in (ROOT / "Games").glob("*.html")} - {"index"}
     used = [k for _, l in T.SIM_GROUPS for k in l]
@@ -173,6 +194,7 @@ def simulations():
 <p class="told" id="told" role="status"></p>
 <p class="go"><a class="btn" href="/Games/commons-crisis-game.html">Play all twelve seasons</a><button type="button" class="next" id="later" hidden>See season twelve</button></p></div></div>
 <div class="sea-view" data-scene="commons"><noscript><img src="/assets/images/landing/games/commons-crisis-game.webp" width="960" height="480" alt="Five fishing boats with their nets in a shared sea."></noscript></div></section>
+{why_simulations()}
 <h2>Find one to play</h2>
 <form class="wish" id="wish" hidden><label>I have <select id="wt"><option value="">any amount of time</option><option value="10">about 10 minutes</option><option value="20">about 20 minutes</option></select></label> <label>to play <select id="ww"><option value="1">on my own</option><option value="2">with one other person</option><option value="c" selected>with a class and one screen</option></select></label> <label>and talk about <select id="ws"><option value="">anything</option>{opt(T.SIM_SUBJECTS)}</select></label></form>
 <div class="play-one"><div class="big-one" id="one"><a class="view" id="oneView" href="/Games/{first}.html" tabindex="-1" aria-hidden="true"><img id="oneImg" src="/assets/images/landing/games/{first}.webp" width="960" height="480" alt="" loading="lazy"></a>
@@ -238,6 +260,7 @@ def library():
 <noscript><p class="note">The puzzles need JavaScript, which is switched off in this browser. The simulations are separate pages.</p></noscript></div>
 <div class="today" id="today"><p class="from">Today's puzzle: <span id="todayTitle">{e(t["title"])}</span></p><p class="q">{e(t["q"])}</p><ol class="ord">{items}</ol><p class="go"><button type="button" class="btn" id="todayCheck">Check the order</button><span role="status" class="ans"></span></p></div></section>
 <script type="application/json" id="todaySet">{json.dumps(today, ensure_ascii=False).replace("<", chr(92) + "u003c")}</script>
+{why_library()}
 <h2>Pick a subject</h2>
 <div class="find"><label for="gameSearch">Find a puzzle</label><input id="gameSearch" type="search" placeholder="gender, budget, survey"><label for="gameKind">Kind</label><select id="gameKind">{opts("Any kind", KINDS)}</select><label for="gameLevel">Level</label><select id="gameLevel">{opts("Any level", [("easy", "Easy"), ("medium", "Medium"), ("advanced", "Advanced")])}</select></div>
 <p class="cnt" id="found" role="status"></p>
@@ -272,7 +295,7 @@ def gate(path):
 def studios_are_free():
     """The page says that every Free Studio tool exports free, so none may ask for a plan."""
     for _, _, tools in T.STUDIO:
-        for _, name, key in tools:
+        for _, name, key, _ in tools:
             plan = gate("Labs/%s-lab.html" % key if key[0] != "/" else key[1:])
             need(not plan, "%s asks for the %s plan, and Free Studio says exporting is free" % (name, plan))
 
@@ -280,19 +303,26 @@ def studios_are_free():
 def free_studio():
     disk = {p.name[:-len("-lab.html")] for p in (ROOT / "Labs").glob("*-lab.html")}
     tools = [t for _, _, l in T.STUDIO for t in l]
-    labs = [k for _, _, k in tools if k[0] != "/"]
+    labs = [k for _, _, k, _ in tools if k[0] != "/"]
     need(set(labs) == disk and len(labs) == len(disk), "Labs/ and the words disagree: %s" % sorted(disk ^ set(labs)))
     total("labs", len(tools))
-    need({k for _, _, k in tools if k[0] == "/"} == {"/premium-tools/%s.html" % f for f in T.FREE_PAGES}, "the free pages disagree")
+    need({k for _, _, k, _ in tools if k[0] == "/"} == {"/premium-tools/%s.html" % f for f in T.FREE_PAGES}, "the free pages disagree")
     studios_are_free()
     index = {x["url"]: x["description"] for x in json.loads(read("data/search-index.json"))}
 
-    def row(made, name, key):
+    need(len(T.SHEETS) == len(T.STUDIO), "each stage of Free Studio needs its sheet")
+
+    def row(made, name, key, icon, tone):
         url = key if key[0] == "/" else "/Labs/%s-lab.html" % key
         need(url in index, "%s is not in data/search-index.json" % url)
-        return ('<li data-s="%s"><a href="%s"><b>%s</b><span>%s</span></a></li>' % (e(index[url]), url, e(made), e(name)))
-    groups = "\n".join('<section class="grp" data-g="%d"><h3>%s<small>%s</small></h3><ul class="made">\n%s\n</ul></section>'
-                       % (i, e(n), e(d), "\n".join(row(*t) for t in l)) for i, (n, d, l) in enumerate(T.STUDIO))
+        return ('<li data-s="%s"><a href="%s">%s<span><b>%s</b>%s</span></a></li>' % (e(index[url]), url, tile(icon, tone), e(made), e(name)))
+    slug = lambda s: "stage-" + s.lower()
+    groups = "\n".join('''<section class="stage" id="%s"><div class="sheet-on t-%s"><div class="sheet">%s</div><p>%s</p></div>
+<div class="stage-in"><h3>%s</h3><p class="note">%s</p><ul class="kit">\n%s\n</ul></div></section>'''
+                       % (slug(short), tone, sheet, e(say), e(n), e(d), "\n".join(row(*x, tone) for x in l))
+                       for (n, d, l), (_, tone, short, sheet, say) in zip(T.STUDIO, T.SHEETS))
+    ways = "".join('<li><a href="#%s">%s<b>%s</b></a></li>' % (slug(short), tile(icon, tone), e(n))
+                   for (n, _, _), (icon, tone, short, _, _) in zip(T.STUDIO, T.SHEETS))
     base = 1.96 ** 2 * .25 / .05 ** 2
     first = math.ceil(base * 1.45 / .8)
     opt = lambda l, on: "".join('<option value="%s"%s>%s</option>' % (v, " selected" if v == on else "", t) for v, t in l)
@@ -304,9 +334,13 @@ def free_studio():
 <label for="cc">How will you find people?</label><select id="cc">{opt([(1, "Names drawn from one full list"), (10, "10 people in each chosen village"), (20, "20 people in each chosen village"), (30, "30 people in each chosen village")], 10)}</select>
 <label for="cr">How many will answer?</label><select id="cr">{opt([(1, "Everyone"), (.9, "9 in 10"), (.8, "8 in 10"), (.7, "7 in 10")], .8)}</select>
 <p class="cap" id="sw" role="status">A simple draw needs {math.ceil(base)}. Neighbours give similar answers, so 10 to a village multiplies that by 1.45. Dividing by the share who answer gives the total. For one percentage, at 95% confidence, with a cluster correlation of 0.05.</p><p class="go"><a class="btn" href="/Labs/sampling-design-lab.html">Work it out for your survey</a></p></form></section>
-<h2>What do you need to make?</h2>
-<div class="find"><label for="labSearch">Find a tool</label><input id="labSearch" type="search" placeholder="budget, gender, survey"><label for="labGroup">Stage</label><select id="labGroup"><option value="">Any stage</option>{"".join('<option value="%d">%s</option>' % (i, e(g[0])) for i, g in enumerate(T.STUDIO))}</select></div>
+<h2>What have you been asked for?</h2>
+<ul class="ways">{ways}</ul>
+<div class="find"><label for="labSearch">Find a tool</label><input id="labSearch" type="search" placeholder="budget, gender, survey"></div>
 <p class="cnt" id="labFound" role="status"></p>
+<div class="one-prog" id="oneProg"><h2>One programme, all seven stages</h2>
+<p>In 2006 the state of Bihar began giving every girl who enrolled in Class 9 the money for a bicycle. Beside each set of tools is that programme as it looks at that stage of the work.</p>
+<p class="note">The facts are from {e(T.SHEETS_SOURCE)}. <a href="https://doi.org/10.1257/app.20160004">Read the paper</a>.</p></div>
 {groups}
 <p class="cont wide"><a href="/premium-tools/">Pro Studio</a> has {words(len(T.PRO))} more, for writing terms of reference, coding interviews and transcribing recordings.</p>'''
     d = ("Browser tools for development practitioners: theories of change, logframes, MEL plans, sample sizes, questionnaires, "
@@ -322,11 +356,10 @@ f.addEventListener('submit',function(e){e.preventDefault()});
 f.addEventListener('change',function(){var m=+f.cm.value/100,k=+f.cc.value,r=+f.cr.value,df=1+(k-1)*.05,base=1.96*1.96*.25/(m*m);
 d.getElementById('ss').textContent=I(Math.ceil(base*df/r));
 d.getElementById('sw').textContent='A simple draw needs '+I(Math.ceil(base))+'. '+(k>1?'Neighbours give similar answers, so '+k+' to a village multiplies that by '+(Math.round(df*100)/100)+'. ':'')+(r<1?'Dividing by the share who answer gives the total. ':'')+'For one percentage, at 95% confidence, with a cluster correlation of 0.05.'});
-var q=d.getElementById('labSearch'),g=d.getElementById('labGroup'),out=d.getElementById('labFound'),G=[].slice.call(d.querySelectorAll('.grp'));
-function go(){var v=q.value.trim().toLowerCase(),n=0;G.forEach(function(s){var c=0,on=!g.value||s.dataset.g===g.value;
-[].forEach.call(s.querySelectorAll('li'),function(li){var ok=on&&(!v||(li.textContent+' '+li.dataset.s).toLowerCase().indexOf(v)>-1);li.hidden=!ok;if(ok)c++});s.hidden=!c;n+=c});
-out.textContent=v||g.value?(n?n+' found':'Nothing found. Try a shorter word or any stage.'):''}
-q.addEventListener('input',go);g.addEventListener('change',go)})();'''
+var q=d.getElementById('labSearch'),out=d.getElementById('labFound'),G=[].slice.call(d.querySelectorAll('.stage')),P=d.getElementById('oneProg');
+q.addEventListener('input',function(){var v=q.value.trim().toLowerCase(),n=0;G.forEach(function(s){var c=0;
+[].forEach.call(s.querySelectorAll('li[data-s]'),function(li){var ok=!v||(li.textContent+' '+li.dataset.s).toLowerCase().indexOf(v)>-1;li.hidden=!ok;if(ok)c++});
+s.hidden=!c;s.classList.toggle('found',!!v);n+=c});P.hidden=!!v;out.textContent=v?(n?n+' found':'Nothing found. Try a shorter word.'):''})})();'''
 
 
 # ---------- pro studio ----------
@@ -334,7 +367,7 @@ def pro_studio():
     """The samples are what the tools returned to pro_studio_samples.mjs; pro_studio.py draws them."""
     price = plans()
     disk = {p.stem for p in (ROOT / "premium-tools").glob("*.html")} - {"index"}
-    listed = set(T.PRO) | set(T.FREE_PAGES) | set(T.READ_PAGES)
+    listed = set(T.PRO) | set(T.FREE_PAGES)
     need(disk == listed, "premium-tools/ and the words disagree: %s" % sorted(disk ^ listed))
     need([k for _, _, l in T.PRO_JOBS for k in l] == list(T.PRO), "PRO_JOBS and PRO list different tools")
     total("premium-tools", len(T.PRO))

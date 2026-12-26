@@ -1610,7 +1610,7 @@ S11 = [
              "tells them which state and central pension schemes they may qualify for, and which documents to "
              "bring to the block office. Version two would add a <em>likely eligible</em> score that the NGO "
              "would share with the block office to speed up approvals. The NGO, the district and the figures "
-             "in this example are made up for teaching."),
+             "in this example are dummy data for teaching."),
         tw([panel("cyan", "What the team wants", [bullets([
                 "Reach widows who cannot visit the office",
                 "Cut wasted trips for missing documents",
