@@ -8,7 +8,7 @@
   if (!tray || !own) return;
   var items = [].slice.call(tray.children), tabs = [].slice.call(document.querySelectorAll('.dj-tabs button'));
   var PRICE = 1500, MIN = 90, say = $('say'), hint = say.textContent, bar = $('bar'), skills = $('skills'), typed = false;
-  var by = {}; items.forEach(function (li) { var b = li.firstElementChild; by[b.dataset.c] = { c: b.dataset.c, s: b.classList[1], soft: b.textContent, name: b.textContent.replace(/\u00ad/g, ''), does: b.dataset.do, b: b }; });
+  var by = {}; items.forEach(function (li) { var b = li.firstElementChild; by[b.dataset.c] = { c: b.dataset.c, s: b.classList[1], name: b.textContent, does: b.dataset.do, b: b }; });
   var phone = matchMedia('(max-width: 639px)'), show = phone.matches ? 's01' : 'all', list = [];
 
   // One side of a piece, from (x,y) along (dx,dy). k is 1 for a knob, -1 for a hole, 0 for flat.
@@ -21,27 +21,41 @@
   function cut(i, n, cols) {
     var r = Math.floor(i / cols), c = i % cols, v = function (r, c) { return (r * 5 + c * 3 + r * c) % 2 ? 1 : -1; }, h = function (r, c) { return (r * 3 + c * 7 + (c >> 1)) % 2 ? 1 : -1; };
     var t = r ? -h(r - 1, c) : 0, b = i + cols < n ? h(r, c) : 0, l = c ? -v(r, c - 1) : 0, g = c < cols - 1 && i + 1 < n ? v(r, c) : 0;
-    return '<svg viewBox="-16 -16 132 112" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0' + side(0, 0, 100, 0, t) + side(100, 0, 0, 80, g) + side(100, 80, -100, 0, b) + side(0, 80, 0, -80, l) + 'Z"/></svg>';
+    // The name keeps clear of a notch cut into the left or right edge.
+    var L = l < 0 ? 16 : 6, R = g < 0 ? 16 : 6;
+    return { left: L, wide: 100 - L - R, svg: '<svg viewBox="-16 -16 132 112" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0' + side(0, 0, 100, 0, t) + side(100, 0, 0, 80, g) + side(100, 80, -100, 0, b) + side(0, 80, 0, -80, l) + 'Z"/></svg>' };
   }
-  function put(b, svg) { var o = b.querySelector('svg'); if (o) o.remove(); b.insertAdjacentHTML('afterbegin', svg); }
+  function put(b, p) {
+    var o = b.querySelector('svg'), s = b.querySelector('span'); if (o) o.remove(); b.insertAdjacentHTML('afterbegin', p.svg);
+    if (s) { s.style.marginLeft = p.left + '%'; s.style.width = p.wide + '%'; }
+  }
+  // A word is never broken: where one is wider than its piece, that piece takes smaller type.
+  function fit(spans) {
+    spans.forEach(function (s) { s.style.fontSize = ''; });
+    spans.map(function (s) { return [s, s.clientWidth, s.scrollWidth, parseFloat(getComputedStyle(s).fontSize)]; }).forEach(function (m) {
+      if (m[2] > m[1]) m[0].style.fontSize = Math.max(10.5, Math.floor(m[3] * m[1] / m[2] * 10) / 10 - .2) + 'px';
+    });
+  }
   function drawTray() {
     var w = tray.clientWidth, vis = items.filter(function (li) { var on = show === 'all' || li.firstElementChild.classList.contains(show); li.hidden = !on; return on; });
-    var cols = Math.max(2, Math.min(w > 1100 ? 8 : 7, Math.floor(w / 112)));
+    var cols = Math.max(2, Math.min(8, Math.floor(w / 132)));
     if (show !== 'all' && cols > 4) cols = Math.min(cols, Math.ceil(vis.length / Math.ceil(vis.length / cols)));
     tray.style.setProperty('--cols', show === 'all' || w < 640 ? cols : Math.max(cols, 5)); if (show !== 'all' && w >= 640) cols = Math.max(cols, 5);
     vis.forEach(function (li, i) { put(li.firstElementChild, cut(i, vis.length, cols)); });
+    fit(vis.map(function (li) { return li.querySelector('span'); }));
   }
   function rs(n) { return '\u20b9' + n.toLocaleString('en-IN'); }
   function hours(n) { var m = n * MIN; return Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + m % 60 + ' min' : ''); }
   function draw(last) {
-    var cols = 3, n = Math.max(6, Math.ceil(list.length / cols) * cols);
+    var cols = 2, n = Math.max(6, Math.ceil(list.length / cols) * cols);
     own.style.setProperty('--cols', cols); own.replaceChildren();
     for (var i = 0; i < n; i++) {
       var li = document.createElement('li'), x = by[list[i]], b = document.createElement(x ? 'button' : 'div');
-      if (x) { b.type = 'button'; b.className = 'pc ' + x.s + (x.c === last ? ' in' : ''); b.dataset.c = x.c; b.setAttribute('aria-label', 'Remove ' + x.name); var s = document.createElement('span'); s.textContent = x.soft; b.appendChild(s); }
+      if (x) { b.type = 'button'; b.className = 'pc ' + x.s + (x.c === last ? ' in' : ''); b.dataset.c = x.c; b.setAttribute('aria-label', 'Remove ' + x.name); var s = document.createElement('span'); s.textContent = x.name; b.appendChild(s); }
       else { b.className = 'pc em'; li.setAttribute('aria-hidden', 'true'); }
       put(b, cut(i, n, cols)); li.appendChild(b); own.appendChild(li);
     }
+    fit([].slice.call(own.querySelectorAll('span')));
     Object.keys(by).forEach(function (c) { by[c].b.setAttribute('aria-pressed', list.indexOf(c) >= 0); });
     $('none').hidden = list.length > 0; $('t-n').textContent = list.length; $('t-h').textContent = hours(list.length); $('t-r').textContent = rs(list.length * PRICE);
     $('list').replaceChildren.apply($('list'), list.map(function (c) { var li = document.createElement('li'), b = document.createElement('b'), s = document.createElement('span'); li.className = by[c].s; b.textContent = by[c].name; s.textContent = by[c].does; li.append(b, s); return li; }));
