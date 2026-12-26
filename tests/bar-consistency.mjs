@@ -22,7 +22,10 @@ await Promise.all([...Array(6)].map(async () => {
       await page.evaluate(() => document.fonts.ready);
       await page.waitForTimeout(400);
       await page.evaluate(() => window.scrollTo(0, 700));
-      await page.waitForTimeout(150);
+      // The current page's item is marked. Measure every item at rest, so an item
+      // with a colour of its own (Products) is compared on its own page as well.
+      await page.evaluate(() => document.querySelectorAll('.im-sc-nav [data-current], .im-sc-nav [aria-current]').forEach(e => { e.removeAttribute('data-current'); e.removeAttribute('aria-current'); }));
+      await page.waitForTimeout(400);
       const got = await page.evaluate(() => {
         const bar = document.querySelector('.im-sc-bar');
         const look = e => { const s = getComputedStyle(e); return [s.fontFamily.split(',')[0], s.fontSize, s.fontWeight].join(' '); };
@@ -30,7 +33,7 @@ await Promise.all([...Array(6)].map(async () => {
         const ink = e => getComputedStyle(e).color;
         return { top: Math.round(bar.getBoundingClientRect().top), wide: bar.scrollWidth > bar.clientWidth, look: JSON.stringify({
           items: items.map(e => e.textContent.trim() + ' ' + look(e)),
-          inks: [...items.filter(e => !e.dataset.current), bar.querySelector('.im-sc-crumb'), bar.querySelector('.im-sc-acct')].map(ink).filter((v, i, a) => a.indexOf(v) === i) }) };
+          inks: [...items, bar.querySelector('.im-sc-crumb'), bar.querySelector('.im-sc-acct')].map(ink).filter((v, i, a) => a.indexOf(v) === i) }) };
       });
       if (got.top !== 0) bad.push(`${path} ${theme}: the bar is ${got.top}px from the top after scrolling`);
       if (got.wide) bad.push(`${path} ${theme}: the bar is wider than the window`);

@@ -36,7 +36,7 @@ def main():
     bad, lacking = [], set()
     for p in pages:
         t = (ROOT / p).read_text(encoding="utf-8", errors="replace")
-        body = re.sub(r"<script\b.*?</script>", "", t, flags=re.S)
+        body = re.sub(r"<script\b.*?</script\s*>", "", t, flags=re.S | re.I)
         js = re.search(r'<script\b[^>]*src="[^"]*js/site-chrome\.js', t)
         css = re.search(r'<link\b[^>]*href="[^"]*css/site-chrome\.css', t)
         if not js or not css:

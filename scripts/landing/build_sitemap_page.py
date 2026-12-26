@@ -15,7 +15,7 @@ import re
 import subprocess
 import sys
 from pathlib import Path
-from urllib.parse import unquote
+from urllib.parse import unquote, urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import ROOT, esc, page, read, stamp, unstamp  # noqa: E402
@@ -82,8 +82,9 @@ TAIL = (r"(: Marginalia|, Practice Pack \(Interactive\)|: Interactive Companion|
 
 def key(u):
     u = unquote(html.unescape(u)).lower()
-    if u.startswith("https://www.impactmojo.in"):
-        u = u[25:] or "/"
+    at = urlsplit(u)
+    if at.netloc == "www.impactmojo.in":
+        u = (at.path or "/") + ("?" + at.query if at.query else "") + ("#" + at.fragment if at.fragment else "")
     u = re.sub(r"/index\.html$", "/", u)
     return re.sub(r"^/(updates|about|premium)(?=$|#)", r"/\1.html", u)
 
