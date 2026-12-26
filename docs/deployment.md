@@ -1,91 +1,41 @@
-# Deployment Guide
+# Deployment
 
-## Main Site (impactmojo.in)
+For maintainers. The site is hosted on Netlify and built from `main`.
 
-### Netlify Setup
+## What happens to a change
 
-The main site deploys automatically from the `main` branch on GitHub.
+1. A pull request gets a preview address and runs the checks.
+2. A merge to `main` starts a build. The build command is `scripts/stamp-version.sh`, which stamps the version and renames the offline cache. The repository root is published.
+3. The build does not go live by itself. Auto-publishing is locked, and one build is published each day at 20:00 India time.
+4. To publish sooner, run the workflow named **Publish locked sites** in the Democracy-by-Design repository for the site `impactmojo`.
 
-- **Build command:** None (static site)
-- **Publish directory:** `.` (root)
-- **Custom domain:** `www.impactmojo.in`
-
-### Clean URL Routing
-
-The `_redirects` file rewrites clean URLs to `index.html`:
-```
-/courses    /index.html   200
-/labs       /index.html   200
-/about      /index.html   200
-```
-
-The `js/router.js` script reads the URL path and opens the corresponding section/modal.
-
-### Supabase Configuration
-
-1. Create a Supabase project
-2. Enable authentication (Email, Google OAuth, Magic Links)
-3. Create the `profiles` table (see README for schema)
-4. Copy the **anon key** and **project URL** to `js/auth.js`
-5. Deploy the `mint-resource-token` Edge Function with `supabase functions deploy`
-
-### Supabase Edge Function
+## After a merge
 
 ```bash
-cd supabase
-supabase secrets set RESOURCE_TOKEN_SECRET="your-hmac-secret-here"
-supabase functions deploy mint-resource-token
+python3 scripts/verify-deploy.py
 ```
 
-## Premium Resource Sites
+It checks that Netlify built the merge, and starts a build if the notice was missed. A pass means that the build is ready. Look at the live page after the daily publish before you say that a change is live.
 
-Each premium tool is a separate Netlify site with a JWT auth-gate edge function.
+## Database functions
 
-### Setup Steps (per site)
-
-1. **Create site** on Netlify (manual deploy or linked repo)
-
-2. **Set environment variables** in Netlify dashboard → Site settings → Environment variables:
-   - `RESOURCE_TOKEN_SECRET`, same HMAC key used in Supabase Edge Function (set as "Secret", Production context)
-   - `RESOURCE_ID`, unique slug for this site (not secret, all contexts)
-
-3. **Deploy with edge function:**
-   - Include `netlify.toml` in the site root
-   - Include `netlify/edge-functions/auth-gate.ts`
-   - Deploy via Netlify CLI or API
-
-### Resource ID Mapping
-
-| Site | RESOURCE_ID |
-|------|-------------|
-| *(private: see Netlify dashboard)* | `rq-builder` |
-| *(private: see Netlify dashboard)* | `code-convert-pro` |
-| *(private: see Netlify dashboard)* | `qual-insights` |
-| *(private: see Netlify dashboard)* | `vaniscribe` |
-
-### Generating a New HMAC Secret
+Functions in `supabase/functions/` are not deployed by a merge. After a change, deploy the one you changed:
 
 ```bash
-openssl rand -base64 32
+supabase functions deploy <name>
 ```
 
-Use the same secret across all resource sites and the Supabase Edge Function.
+Deploy the function before the page that depends on it.
 
-### Verifying the Auth Gate
+## The DevEconomics Toolkit
 
-After deployment, visit the resource site directly. You should be redirected to:
-```
-https://www.impactmojo.in/login?reason=expired
-```
+The toolkit is a separate Netlify site, made from `netlify-resource-template/`. It needs `RESOURCE_TOKEN_SECRET`, which has the same value as in Supabase, and `RESOURCE_ID`. Without a valid pass it sends the reader to the sign-in page.
 
-If you see a 500 error, check that both `RESOURCE_TOKEN_SECRET` and `RESOURCE_ID` are set correctly.
+## Rolling back
 
-## Adding a New Premium Resource Site
+In Netlify, open the list of deploys and publish the last good one. Then revert the change on `main`, or the next publish will bring it back.
 
-1. Create the tool as a static HTML/JS site
-2. Deploy to Netlify
-3. Add `RESOURCE_TOKEN_SECRET` and `RESOURCE_ID` env vars
-4. Deploy with the auth-gate edge function (use `netlify-resource-template/`)
-5. Add the resource ID to the tier ACL in `supabase/functions/mint-resource-token/index.ts`
-6. Add the URL to `RESOURCE_URLS` in `js/resource-launch.js`
-7. Add a card on `premium.html` with `data-resource-id="your-id"`
+## Related
+
+- [Architecture](architecture.md)
+- `.claude/rules/testing.md`, for the checks and why each exists

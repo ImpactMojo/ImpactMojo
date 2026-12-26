@@ -1,57 +1,31 @@
-# Sampling Design Studio guide
+# Sampling Design Studio
 
-## What it is
+The [Sampling Design Studio](https://www.impactmojo.in/Labs/sampling-design-lab.html) helps you work out how many people to interview and how to choose them. It is part of the [Free Studio](labs-guide.md). Everything in it is free, including the download.
 
-The Sampling Design Studio is ImpactMojo's browser-based tool for **learning sampling and then designing a real one**, from the intuition behind a sample size to a field-ready sampling strategy you can defend to a funder or an ethics board.
+## If sampling is new to you
 
-It is **free to use, in the browser, with no login**. Printing or downloading your finished plan and the facilitator mode for training are free too.
+Open the closed section at the top, or go [straight to the basics](https://www.impactmojo.in/Labs/sampling-design-lab.html#basics). It explains why a random sample beats a large convenient one, what a margin of error is and why people in one village resemble each other. Two demonstrations let you try it.
 
-It is one page, the [Sampling Design Studio](/Labs/sampling-design-lab.html). Until 2026-10-12 the primer was a separate page (Sampling Basics) and a third page (the Sampling Toolkit) linked the two; both now redirect into the Studio.
+## The questions it asks
 
----
+1. What will you measure: a share, an average or a change?
+2. Who is your population?
+3. How will you reach them: directly, or through villages, schools or clinics?
+4. How precise does the answer have to be?
+5. How many people will refuse or be away?
 
-## The two parts of the Studio
+You leave with a sample size, a design and a paragraph that justifies both, which you can paste into a proposal.
 
-### 1. Start here: the basics
+## The number that matters most
 
-The Studio opens with a closed section headed "New to sampling? Read the basics first". It is a plain-language primer of seven short sections: why we sample, representativeness and bias, why random beats big, margin of error and confidence, clusters and the design effect, describing against comparing, and a glossary of every term the steps use. Two demonstrations run in the browser: a convenience sample against a random one drawn from the same village, and a slider that shows the margin of error shrinking with sample size. A link to [/Labs/sampling-design-lab.html#basics](/Labs/sampling-design-lab.html#basics) opens it directly.
+If you sample through clusters, the similarity of people within a cluster decides much of the answer. This is the intra-cluster correlation. Take it from an earlier survey of the same outcome in a similar place. If you have to guess, run the calculation with a low value and a high one, and report both.
 
-### 2. The five steps
+## In teaching
 
-Below the primer, the Studio walks you through the decisions that fix a sample size, one question at a time:
-
-- **What do you need to measure?** The outcome and its type (a proportion, a mean, a change).
-- **How far does your programme reach?** The population you're generalising to.
-- **Whose responses will you measure?** The unit and any clustering.
-- **How precise must the answer be?** Confidence, margin of error, and the power to detect the change you care about.
-
-From your answers it builds **your sampling strategy** (the recommended design and the sample size) and a **sample-size justification** you can paste into a proposal or a ToR.
-
----
-
-## Free and paid
-
-Everything above (the primer, the full builder, and seeing every recommended sample size) is **free, no login**. A [Premium](/premium.html) plan unlocks two things:
-
-- **Export** &mdash; download or print the ready-to-field sampling plan and its justification.
-- **Facilitator mode** &mdash; run the Design Studio as a teaching tool with a group.
-
-This is the same "free to use, pay to export" model as ImpactMojo's other pro tools (see [The Freemium Model](freemium-and-premium-guide.md)).
-
----
-
-## Where It Fits
-
-The Sampling Studio pairs naturally with a few other resources:
-
-- The **Survey Design** course and labs, for turning a sample into an instrument.
-- The **[Assessment Series](assessment-series-guide.md)** and the MEL flagship, for the wider evaluation design.
-- The printable **Sampling &amp; Sample Size refresher** on the [Products page](/products.html), for the one-page cheat sheet.
-
----
+- Give each group the same question with a different budget.
+- Ask them to cut the sample by half and say what they can no longer claim.
 
 ## Related
 
-- [Labs Guide](labs-guide.md)
-- [The Freemium Model](freemium-and-premium-guide.md)
-- [Pro Studio guide](premium-tools-guide.md)
+- [Survey Design Studio](https://www.impactmojo.in/Labs/survey-design-lab.html)
+- [Fieldwork Planner](https://www.impactmojo.in/Labs/fieldwork-planner-lab.html)

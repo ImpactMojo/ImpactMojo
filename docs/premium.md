@@ -1,119 +1,53 @@
-# Memberships, Workshops & Services
+# Plans and prices
 
-ImpactMojo's core belief is that high-quality development education should be free. All 23 flagship and 84 foundational courses, 135 games, 41 Free Studio tools, 84 handouts, and the entire Dataverse are free to use: no login required, no paywall, no trial period.
+Most of ImpactMojo is free. A paid plan opens the remaining modules of the Practice Packs, lets you download your work from the Pro Studio, and adds help from people. The current prices are on the [plans page](https://www.impactmojo.in/premium.html).
 
-Memberships and professional services exist to sustain the platform and offer advanced tools for practitioners who need them.
+## What is free
 
-## What's Free (and Always Will Be)
+- Every flagship course, 101 course, game, handout, reading companion, guide and data explorer
+- The whole Free Studio, including export and the Visualization Cookbook
+- The first two modules of every Practice Pack
+- Certificates for flagship courses, once you are signed in and have passed the module quizzes
+- Trying every Pro Studio tool. You pay only to download from the ones listed below
 
-Everything you need to learn, teach, and facilitate:
+## The plans
 
-- **All courses**: 23 flagship + 84 foundational courses across 6 learning tracks
-- **All games**: 16 economics simulations, perfect for workshops
-- **All labs**: 19 interactive workbenches (Theory of Change builder, research design tools, etc.)
-- **All handouts**: 84 downloadable reference sheets
-- **ImpactLex**: 567 development terms dictionary (now hosted on ImpactMojo)
-- **Dev Case Studies**: 208 curated cases from 117 countries
-- **DevDiscourses**: 500+ curated research papers and books
-- **Dataverse**: 373 data tools, APIs, and datasets
-- **Field Notes & Podcast**. The Margin Muse (field observations) and Between the Logframes (podcast)
-- **Multilingual content**: English, Hindi, Tamil, Bengali, Telugu, Marathi
+| Plan | Price | What it adds |
+|---|---|---|
+| Learner | Free | Everything above, and the WhatsApp community |
+| Practitioner | ₹399 a month or ₹3,990 a year | All Practice Packs, export from the Research Question Builder and ToR Builder, a public portfolio and the Discord group |
+| Professional | ₹999 a month or ₹9,990 a year | Everything in Practitioner, the AI Advisory Board with nothing to set up, export from the other Pro Studio tools, the DevEconomics Toolkit and priority for coaching |
+| Team | ₹1,499 a person a month | Everything in Professional, a team dashboard with CSV export and your own learning paths. Branded certificates, GST invoices and a named contact are available on request |
 
-## Membership Tiers
+## Paying once
 
-### Explorer: Free Forever
+| What | Price |
+|---|---|
+| One Practice Pack | ₹299 |
+| One Practice Pack with an expert review of your document | ₹1,298 |
+| Course notes for a 101 course | ₹149 |
+| Course notes for a flagship course | ₹350 |
+| [Assessed Credential](assessment-series-guide.md) | ₹2,499 |
+| [Dojo session](dojos-guide.md) | ₹1,500 |
+| [Coaching session](coaching-guide.md) | From ₹1,500 |
 
-For students, curious learners, and anyone exploring development topics.
+Workbooks, templates and teaching kits are in the [shop](https://www.impactmojo.in/products.html).
 
-**What you get:** Everything listed above, plus the WhatsApp learning community. No account required to browse content, but creating a free account unlocks progress tracking, bookmarks, and notes.
+## How to pay
 
-### Practitioner: ₹399/month or ₹3,990/year
+1. Create an account with the email address you want the plan on.
+2. Choose a plan and pay by UPI to `impactmojo@ibl`.
+3. Enter the payment reference. We check it and open the plan by hand within 24 hours.
 
-For NGO staff and early-career professionals who want advanced tools and certificates.
+Nothing is debited automatically. When a plan ends, you decide whether to pay again.
 
-**What you get:** Everything in Explorer, plus:
-- Advanced Theory of Change Lab with export (PDF/PNG)
-- Completion certificates for courses
-- Full community access (WhatsApp PLC, Discord)
+## Refunds and lower prices
 
-**For educators:** If you're running workshops, the certificate feature lets your participants receive verifiable credentials. The advanced ToC Lab produces professional-quality outputs your team can use in proposals and reports.
+A monthly plan has no part refund. An annual plan can be cancelled in the first 30 days for a refund of the time you have not used. The [refund policy](refund-guide.md) has the full terms.
 
-### Professional: ₹999/month or ₹9,990/year
+NGOs, students and people outside India can ask for a lower price or an invoice in US dollars at hello@impactmojo.in.
 
-For researchers, M&E specialists, and consultants who need the full toolkit.
+## Related
 
-**What you get:** Everything in Practitioner, plus:
-- Qual Insights Lab Pro: advanced qualitative analysis
-- VaniScribe AI: AI-assisted transcription and analysis
-- DevData Practice: data analysis workspace
-- DevEconomics Toolkit: econometrics tools
-- Code Convert Pro: convert between R, Python, Stata, and SPSS
-- Visualization Cookbook: ready-made chart templates
-- Priority coaching access
-
-**For educators:** The Professional tier is ideal if you're teaching data analysis or research methods. Your students can use real tools to practice skills they're learning in courses.
-
-### Organization: ₹1,499/user/month
-
-For NGOs, think tanks, and development agencies training teams.
-
-**What you get:** Everything in Professional, plus:
-- Team dashboard: track progress across your organization
-- Bulk licensing: one admin manages all seats
-- Dedicated support
-- Custom training packages
-
-**For educators:** If you're an L&D lead at an NGO or run a training programme, the Organization tier lets you assign learning paths to your team, monitor completion, and generate reports.
-
-## Workshops
-
-Intensive cohort-based training for teams, facilitated by Dr. Varna Sri Raman.
-
-| Plan | Price | What's included |
-|------|-------|-----------------|
-| **Standard** | ₹12,000 per cohort (up to 6 people) | 3 days, 19+ topics, hands-on exercises |
-| **Advanced** | ₹15,000 per cohort | Deeper content, software training, post-workshop mentoring |
-
-**Sliding scale available** for grassroots organizations: no one is turned away for inability to pay.
-
-**Popular workshop topics:** MLE Essentials, Theory of Change, RCTs and Quasi-Experiments, Survey Design, Qualitative Methods, Gender Analysis & WEE, Data Analysis with R/Python, and custom combinations based on your team's needs.
-
-## Coaching
-
-One-on-one expert guidance from Dr. Varna Sri Raman.
-
-| Service | Standard Price | Sliding Scale |
-|---------|---------------|---------------|
-| Career Coaching | ₹1,500/session | ₹400–₹2,000 |
-| Research Design | ₹2,500/session | ₹1,000–₹3,000 |
-| Data Analysis Support | ₹2,000/session | ₹800–₹2,500 |
-
-Coaching is ideal if you're designing a study, stuck on data analysis, or navigating a career transition in the development sector.
-
-## Dojos
-
-90-minute practice-based skill sessions. Learn by doing, not by listening.
-
-- **Price:** ₹1,500 per person per session
-- **56 sessions** across six skill series: Thinking Clearly, Evidence Reasoning, Political Economy & Implementation, Methods That Actually Work, Epistemic Hygiene, and Gender, Power & Data
-- **Structured series** available (6–16 sessions per series for deep skill building)
-- **Locations:** Delhi, Bangalore, and Online
-
-## Pay What You Think Is Fair
-
-If you find ImpactMojo's free content useful in your work, you can support the platform via UPI: `impactmojo@ibl`. Every contribution directly funds new content and tools.
-
-## Pricing Philosophy
-
-- **The free tier is genuinely useful**: it's not a teaser or a trial. Every course, game, and lab is fully accessible.
-- **Sliding scale** is always available: for coaching, workshops, and dojos. We believe in equitable access.
-- **Annual discounts**: save 2 months on yearly membership plans.
-- **Cohort pricing** for workshops: a flat rate per team, not per person, so small NGOs aren't penalized.
-
-
-## Programs
-
-Two structured programmes sit alongside memberships and services:
-
-- **Build Circles**: four-week AI build cohorts for M&E problems. No lectures: a small cohort, a weekly rhythm, and a Demo Day. A ₹1,000 seat deposit is fully refunded when you demo, and demoing earns a verified certificate. Joining the waitlist is free at [/build-circles.html](https://www.impactmojo.in/build-circles.html).
-- **AI for M&E Certificate Track** (₹2,499), a self-paced assessed track: a guided path through the AI for Impact flagship, the Counterfactual game, the full Critiquing Evidence practice pack, the AI Agents for Evaluators module, and a capstone reviewed with written feedback. Passing earns a certificate verifiable at [/verify-certificate.html](https://www.impactmojo.in/verify-certificate.html). Enrol at [/ai-for-me-certificate.html](https://www.impactmojo.in/ai-for-me-certificate.html).
+- [Pro Studio](premium-tools-guide.md)
+- [Practice Packs](practice-packs-guide.md)

@@ -1,64 +1,34 @@
-# Assessment Series Guide
+# Assessed Credentials
 
-## What Is the Assessment Series?
+An Assessed Credential is awarded for work that a person has marked against a published rubric. It costs ₹2,499, and there are four.
 
-The Assessment Series is a set of **500-question multiple-choice banks**, one per subject area, each delivered as a **branded, print-ready PDF** with a **full answer key**. It is the testing layer for ImpactMojo: where the courses, labs and games teach, the Assessment Series lets you check what has actually landed.
+| Credential | For people who |
+|---|---|
+| [AI for M&E](https://www.impactmojo.in/ai-for-me-certificate.html) | Use AI tools in monitoring and evaluation |
+| [MEL](https://www.impactmojo.in/mel-assessed-certificate.html) | Design and run monitoring and evaluation |
+| [Data and Technology](https://www.impactmojo.in/data-tech-assessed-certificate.html) | Analyse, chart and manage data |
+| [Policy and Economics](https://www.impactmojo.in/policy-economics-assessed-certificate.html) | Analyse policy and public spending |
 
-Each bank holds roughly **500 original MCQs**, organised into sections, with exactly four options per question, one defensible correct answer, and a one-line explanation. It is built for trainers, examiners and self-testers who need real coverage, not the same handful of recycled questions.
+## How it differs from a course certificate
 
-Each bank costs **₹499** and is a standalone purchase. Buy the one that fits your work, or several.
+| | Course certificate | Assessed Credential |
+|---|---|---|
+| Shows that you | Finished a course and passed its quizzes | Did a piece of work to a standard |
+| Marked by | A program | A person |
+| Price | Free | ₹2,499 |
 
----
+Neither is a degree or academic credit, and ImpactMojo is not an accredited institution.
 
-## The Four Banks
+## How it works
 
-Four areas are available today, each a separate ₹499 product:
+1. Read the rubric on the credential's page before you pay. Mark your own past work against it.
+2. Take the courses the page lists, if you need them.
+3. Enrol and submit your work.
+4. Read the comments. The page explains what happens if you have to revise.
 
-- **Monitoring, Evaluation & Learning (MEL)**, 500 MCQs across the full MEL cycle: foundations and frameworks, indicators and measurement, quantitative collection, sampling and survey design, evaluation designs and causal inference, qualitative methods, data analysis and statistics, data quality and ethics, adaptive management, and reporting. See [/products/assessment-mel/](/products/assessment-mel/).
-- **Data & Technology for Development**: 500 MCQs on data foundations, SQL, data visualization, statistics, AI/ML, GIS and data ethics. See [/products/assessment-data-tech/](/products/assessment-data-tech/).
-- **Policy & Economics for Development**: 500 MCQs across micro, macro and welfare economics, poverty, public finance, the policy process and political economy. See [/products/assessment-policy-econ/](/products/assessment-policy-econ/).
-- **AI for M&E**: 500 MCQs on ML foundations, LLMs, AI for qualitative and quantitative work, prompt engineering, bias, ethics and verification. See [/products/assessment-ai-for-me/](/products/assessment-ai-for-me/).
-
-Browse all four from the Assessment Series row on [/products.html](/products.html).
-
----
-
-## What's Inside a Bank
-
-Every bank follows the same shape, so you know what you are getting:
-
-- **~500 multiple-choice questions**, grouped into sections.
-- **Exactly four options** per question, one correct, with plausible distractors.
-- A **compact answer key**, plus a separate **answer key with one-line explanations**.
-- **Varied difficulty**: recall, application and analysis.
-- A **print-ready, branded PDF** you can reuse across your team and cohorts.
-
-Use a bank to build a pre/post test, a certification exam, a weekly quiz, or simply to check your own gaps honestly.
-
----
-
-## How You Buy and Receive It
-
-Delivery is deliberately simple and works over UPI:
-
-1. **Pay ₹499 by UPI**: scan the QR on the product page or send to the UPI ID shown (`impactmojo@ibl`). You can also order on WhatsApp.
-2. **Confirm your order**: fill the short form on the product page with your name, email and the UPI transaction reference.
-3. **Receive the PDF**: once the payment is verified, the file is emailed to you, usually well within **24 hours**.
-
-Buy once and use it across your own and your organisation's cohorts, exams and quizzes. Refunds follow the site [refund policy](/refund-policy.html); questions go to [contact](/contact.html).
-
----
-
-## How It Fits the Freemium Model
-
-ImpactMojo's **courses, labs and games are free**: that is the teaching. The Assessment Series is a small **paid layer** for people who need a large, ready-made set of accurate questions and don't have a week to write them.
-
-Think of it as pairing: the free courses do the teaching, the ₹499 banks do the testing. Nothing behind the paywall is required to learn on ImpactMojo: the banks exist for trainers and examiners who want coverage and rigour off the shelf.
-
----
+Use a real problem and remove anything that could identify a person or an organisation without its agreement.
 
 ## Related
 
-- [/products.html](/products.html): the full products page, including the Assessment Series row, templates, workbooks and the Evaluation Essentials Kit bundle.
-- [Field Radio Guide](field-radio-guide.md): free, browser-based dispatches from practitioners.
-- [Reading Companions Guide](book-summaries-guide.md): interactive companions to key texts.
+- [Certificates and progress](certificates-and-progress.md)
+- [Refund policy](refund-guide.md)

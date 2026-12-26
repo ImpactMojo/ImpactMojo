@@ -1,72 +1,34 @@
-# Peer Review Guide
+# Peer review
 
-## What Is Peer Review?
+On the [peer review page](https://www.impactmojo.in/peer-review.html) you read another learner's work, rate it and leave a few lines of comment. Others do the same for yours. It is free, and you need to be signed in.
 
-Peer Review is a **shared workspace where learners read each other's challenge submissions, give structured feedback, and see what peers thought of their own work**. On ImpactMojo it is tied to the weekly challenges: when you submit a case analysis or assignment, other learners can review it, and you review theirs in return.
+## What a review contains
 
-The premise on the page is simple: **reviewing others sharpens your own analysis**. Most of the learning happens when you have to read someone else's work closely and say what worked, what could be stronger, and why.
+| Part | What to ask yourself |
+|---|---|
+| Clarity | Could somebody outside the project follow it? |
+| Rigour | Do the reasons and the numbers support the claim? |
+| Usefulness | Would it help a person who has to act? |
+| Comment | What is the one change that would improve it most? |
 
-Peer Review is **free but sign-in only**: it is a personal workspace tied to your own submissions. Logged-out visitors see a friendly explainer and a set of illustrative examples rather than an abrupt redirect.
+The page shows three example submissions with reviews, which you can read without signing in.
 
-Take part at [/peer-review.html](/peer-review.html).
+## How to write a useful comment
 
----
+1. Name one thing that works and say why.
+2. Quote the exact sentence or number that troubles you.
+3. Suggest a change the writer could make this week.
+4. Write to the work and leave the person out of it.
 
-## Who It's For
+## Before you submit your own work
 
-Peer Review is for **signed-in ImpactMojo learners** who are working through the weekly challenges. You need a free account, because the workspace is built around your own submissions and the reviews you give and receive. If you are not signed in, you can still read the illustrative examples, then [create a free account](/signup.html) or [browse open courses](/courses/) instead.
+Take out names, phone numbers and anything that could identify a person or a small village. Do not submit material that your employer or a funder has asked you to keep private.
 
----
+## In teaching
 
-## How It Works
-
-The workspace is organised into **three tabs**:
-
-- **Review queue**: submissions by *other* learners that you have not yet reviewed. You cannot review your own work, and you can review each submission only once.
-- **Reviews I've given**: a record of every review you have written, with your ratings and comments.
-- **Feedback on my work**: reviews other learners have left on your submissions, grouped by submission, with average ratings.
-
-To review a submission, open it from the queue, click **Write a review**, and fill in the form. Every review has **three 1–5 ratings (Clarity, Rigor, and Usefulness) plus written feedback**. All three ratings and the written comment are required before you can submit. Once submitted, the card leaves your queue.
-
-On the **Feedback on my work** tab, each of your submissions shows its reviews along with **average Clarity, Rigor, and Usefulness scores** and a review count. Submissions with no reviews yet are clearly marked.
-
----
-
-## The Ratings
-
-Every review scores a submission on three dimensions, each from 1 to 5 stars:
-
-- **Clarity**: is the submission unambiguous and easy to follow?
-- **Rigor**: is the reasoning sound and the method defensible?
-- **Usefulness**: would the feedback or the work actually help in practice?
-
-The written feedback is prompted with *"What worked, what could be stronger, and why."*: the emphasis is on honest, specific, constructive notes rather than a grade.
-
----
-
-## Worked Examples
-
-The page shows **illustrative examples** of strong submissions and the feedback they draw, so you can see the standard before signing in. These are drawn from monitoring-and-evaluation practice, and include:
-
-- **Design one outcome indicator**: a maternal-nutrition IFA programme, with a proposed anaemia-prevalence outcome indicator, its numerator and denominator, data source, and an attribution caveat. Peer reviews probe a selection effect in the denominator and push for a pre-registered Hb cutoff.
-- **Test an assumption in your Theory of Change**: an evidence plan for whether community health workers conduct home visits, pairing each assumption with what would confirm *and* refute it, plus a numeric decision rule. Reviewers flag that an SMS/IVR poll under-represents no-phone households.
-- **Draft a sampling approach for a baseline**: a two-stage PPS cluster sample for a livelihoods baseline, powered with a design effect for ICC. Reviewers note the self-weighting design and suggest sanity-checking the ICC assumption.
-
-Each example carries two peer reviews with the same three star ratings and a few honest lines: exactly the format you use once signed in.
-
----
-
-## Rules and Guardrails
-
-- You **can't review your own submissions**.
-- You can review each submission **once**: duplicates are rejected.
-- Reviews require **all three ratings and written feedback**.
-- The queue only shows other learners' work; your feedback and given reviews stay private to your account.
-
----
+Ask a class to review the three examples first and compare ratings. The disagreements show what the group means by rigour.
 
 ## Related
 
-- [Challenges](/challenges.html): the weekly challenges whose submissions flow into Peer Review.
-- [Field Radio Guide](field-radio-guide.md): community voices from practitioners across South Asia.
-- [How to Contribute](contributing.md): how community members add content.
+- [Case Challenges](challenges-guide.md)
+- [Assessed Credentials](assessment-series-guide.md), for marking by an expert

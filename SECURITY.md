@@ -1,103 +1,35 @@
-# Security Policy
+# Security policy
 
-## Supported Versions
+## Report a problem
 
-ImpactMojo is a static website deployed on Netlify. The `main` branch always reflects the live production site.
+Please do not open a public issue for a security problem. Write to [hello@impactmojo.in](mailto:hello@impactmojo.in) with "Security" in the subject line, and tell us:
 
-| Version | Supported |
-|---------|-----------|
-| `main` branch (current) | Yes |
-| Older commits | No |
+- the page, file or address affected
+- the steps that show the problem
+- what somebody could do with it
+- a fix, if you have one in mind
 
-## Reporting a Vulnerability
+We aim to acknowledge a report within 48 hours and to fix a critical problem within seven days. If you would like credit in the changelog, say so.
 
-If you discover a security vulnerability, please report it responsibly:
+## What is supported
 
-1. **Do not** open a public GitHub issue
-2. **Email** security concerns to **care@pinpointventures.in** with the subject line "Security: [brief description]"
-3. Include steps to reproduce, impact assessment, and any suggested fixes
+The live site at www.impactmojo.in and the `main` branch. A change merged to `main` reaches the live site at the next publish, which is usually the same evening.
 
-We will acknowledge your report within 48 hours and aim to resolve critical issues within 7 days.
+## In scope
 
-## Scope
+- Script injection in any page
+- A way round sign-in, or into another person's account, progress, orders or submissions
+- A key, password or personal record that should be private
+- A paid file or module that can be fetched without a plan
+- An open redirect
+- A dependency with a published vulnerability that affects this site
 
-Security concerns relevant to this project include:
+Please report denial of service, social engineering, and faults inside Supabase, Netlify or another provider to the provider concerned.
 
-- XSS vulnerabilities in client-side JavaScript
-- Authentication or authorization bypasses (Supabase integration)
-- Exposure of API keys or secrets
-- Open redirect vulnerabilities
-- Issues with the JWT token-gating system
+## Things that look like a leak and are not
 
-## Out of Scope
+The Supabase address and anonymous key in `js/config.js` are public by design. Row-level security in the database decides what that key can read, and a daily check in CI confirms that private tables refuse it. Please do tell us if you find a table that does not.
 
-- Denial of service attacks
-- Social engineering
-- Issues in third-party services (Supabase, Netlify, Formspree) — report these to the respective providers
+## If you fork this repository
 
----
-
-## Content Protection & Fork Policy
-
-ImpactMojo uses a **dual licence** (see [LICENSE](LICENSE)):
-
-| Component | Licence |
-|-----------|---------|
-| Source code (`js/`, `supabase/`, CSS, configs) | MIT |
-| Educational content (courses, handouts, HTML) | CC BY-NC-ND 4.0 |
-| Premium-gated content | Proprietary |
-
-### What forks MAY do
-
-- Reuse the technical architecture (JavaScript, CSS, Supabase functions) under the MIT licence with attribution.
-- Study and learn from the educational content for personal use.
-
-### What forks MAY NOT do
-
-- Redistribute, mirror, or republish the educational content.
-- Host a competing platform using our course materials.
-- Offer any ImpactMojo content behind a paywall.
-- Redistribute premium-gated content in any form.
-
----
-
-## DMCA Takedown Process
-
-If you find an unauthorised fork or mirror of ImpactMojo content:
-
-1. **Document the infringement** — screenshot the fork, note the URL and the specific files that contain ImpactMojo content.
-2. **File with GitHub** — submit a DMCA takedown notice at https://github.com/contact following GitHub's [DMCA policy](https://docs.github.com/en/site-policy/content-removal-policies/dmca-takedown-policy).
-3. **Include these details:**
-   - Your contact information (Dr. Varna Sri Raman / ImpactMojo).
-   - The original content URL on impactmojo.in.
-   - The infringing fork URL.
-   - A statement that the content is used without authorisation.
-   - A statement of good faith belief and accuracy under penalty of perjury.
-4. **Notify us** at care@pinpointventures.in so we can track the takedown.
-
----
-
-## Architecture Security Notes
-
-### Supabase Anon Key
-
-The Supabase anon key is a **public** API key by design — it is safe for client-side use. All data protection is enforced by:
-
-- **Row-Level Security (RLS)** policies in Supabase.
-- **Server-side tier verification** in the `mint-resource-token` Edge Function.
-- **Short-lived JWTs** (5-minute TTL) for premium resource access.
-- **Rate limiting** (10 requests/user/minute) on the token minting endpoint.
-- **CORS origin restrictions** — only `impactmojo.in` can call the Edge Function.
-
-### For Fork Maintainers
-
-If you fork this repository for your own project, you **must**:
-
-1. Create your own Supabase project at https://supabase.com.
-2. Replace the credentials in `js/config.js` with your own.
-3. Set your own `RESOURCE_TOKEN_SECRET` in your Supabase Edge Function env.
-4. Set your own `RESOURCE_TOKEN_SECRET` in each Netlify resource site env.
-5. Update CORS origins in `supabase/functions/mint-resource-token/index.ts`.
-6. Deploy your own Supabase Edge Functions.
-
-Using the original ImpactMojo Supabase credentials in a fork is a violation of the licence and will result in key rotation and potential legal action.
+The code is under the MIT licence. Use your own Supabase project, put its address and key in `js/config.js`, and set your own secrets for every function in `supabase/functions/` and `netlify/functions/`. The educational content is under CC BY-NC-ND 4.0, so a fork may not republish it for sale, in changed form or as a competing platform. [LICENSE](LICENSE) has the terms. If you find a copy that breaks them, write to [hello@impactmojo.in](mailto:hello@impactmojo.in) with its address.

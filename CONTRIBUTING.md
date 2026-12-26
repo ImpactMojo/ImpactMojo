@@ -1,99 +1,64 @@
 # Contributing to ImpactMojo
 
-Thank you for your interest in contributing to ImpactMojo! Whether you're fixing a broken link, improving accessibility, translating content, or building a new tool, we appreciate every contribution.
+Corrections, teaching material and code are all welcome. This page says how to send each one.
 
-## Ways to Contribute
+## Without GitHub
 
-- **Content**: Improve courses, add South Asian case studies, update examples, suggest readings
-- **Translations**: Translate content into Hindi, Tamil, Bengali, Telugu, Marathi, or other South Asian languages
-- **Accessibility**: WCAG compliance, screen reader improvements, keyboard navigation
-- **Bug fixes**: Report or fix broken links, layout issues, or JavaScript errors
-- **Design**: Improve UI/UX, mobile experience, dark mode, or responsive layouts
-- **Tools & Labs**: Build or improve interactive learning tools
+| You want to | Go to |
+|---|---|
+| Report something broken or wrong | [Known Issues](https://www.impactmojo.in/about.html#known-issues). There is a form under the board |
+| Offer a handout, reading companion, investigation, Deep Dive, Free Studio tool or course | [Contribute](https://www.impactmojo.in/about.html#contribute). A few lines are enough, and we reply within two weeks |
+| Correct a translation | Write to [hello@impactmojo.in](mailto:hello@impactmojo.in) with the page address and the better wording. Translations are made by machine, so corrections from readers matter |
+| Ask a question | [Contact](https://www.impactmojo.in/about.html#contact) |
 
-## Getting Started
+Material we publish carries your name, is free to read, and is licensed under CC BY-NC-ND 4.0.
 
-1. **Fork** the repository on GitHub
-2. **Clone** your fork locally:
-   ```bash
-   git clone https://github.com/<your-username>/ImpactMojo.git
-   cd ImpactMojo
-   ```
-3. **Install dependencies** (this also activates git hooks):
-   ```bash
-   npm install
-   ```
-4. **Start a local server** (required for auth and routing):
-   ```bash
-   npm run serve
-   # or: python -m http.server 8000
-   ```
-5. **Create a feature branch**:
-   ```bash
-   git checkout -b feature/your-feature-name
-   ```
-6. **Make your changes** and test locally
-7. **Commit** with a clear message:
-   ```bash
-   git commit -m "Add: descriptive summary of your change"
-   ```
-8. **Push** and open a Pull Request
+## With GitHub
 
-## Commit Message Style
+1. Fork the repository and clone your fork.
+2. Start a server with `python3 -m http.server 8000` and open `http://localhost:8000`.
+3. Make a branch: `git checkout -b fix/short-description`.
+4. Make the change and run the checks listed in the [README](README.md#before-you-open-a-pull-request).
+5. Look at the page on a phone-sized screen and a desktop one, in light and dark.
+6. Commit, push and open a pull request.
 
-Git hooks enforce commit message prefixes automatically. Use a short prefix to categorize your change:
+`npm install` switches on two Git hooks. One stops secrets, `debugger` statements and merge markers from being committed. The other checks that a commit message starts with one of these words:
 
-- `Add:`, New feature, course, or tool
-- `Fix:`, Bug fix or broken link
-- `Update:`, Improvement to existing content or code
-- `Refactor:`, Code restructuring (no behaviour change)
-- `Translate:`, Translation work
-- `Docs:`, Documentation changes
-- `Test:`, Adding or updating tests
-- `CI:`, CI/CD pipeline changes
-- `Chore:`, Maintenance (deps, configs, tooling)
+| Prefix | For |
+|---|---|
+| `Add:` | A new page, tool, course or feature |
+| `Fix:` | A defect |
+| `Update:` | A change to something that exists |
+| `Translate:` | Translation work |
+| `Docs:` | Guides and this file |
+| `Refactor:` | Code moved or tidied with no change for readers |
+| `Test:`, `CI:`, `Chore:` | Tests, pipelines and maintenance |
 
-## Pull Request Guidelines
+## Pull requests
 
-- Keep PRs focused: one feature or fix per PR
-- Include a brief description of what changed and why
-- Test on both desktop and mobile views
-- If your change affects premium features, note that in the PR description
+- Keep each one to a single change, and say what a reader will notice.
+- Add a screenshot when the look of a page changes.
+- If you fix a defect, open an issue labelled `bug` first and cite its number. The [public board](https://www.impactmojo.in/about.html#known-issues) is drawn from those issues. [How defects get recorded](docs/bug-reporting.md) explains the order.
+- Do not edit a generated page by hand. Change the data or the builder in `scripts/` and run it.
+- If you add or remove content, change `data/counts.json` first, then run `python3 scripts/check-counts.py` to find every sentence that gives the old number.
 
-## Code Style
+## Writing
 
-This is a vanilla HTML/CSS/JS project. No build step required.
+- Write full, plain sentences with facts in them, for someone with two or three years in the field.
+- Use examples from across South Asia, and name the country.
+- Give the source of every figure, and open the source before you cite it.
+- Call our own made-up teaching data dummy data, and label it on the page.
+- Use sentence case for headings. Do not use em dashes or emoji.
 
-- Use semantic HTML where possible
-- Keep CSS in `<style>` blocks within each page (existing pattern) or in external files under `css/`
-- Use `const`/`let` over `var`
-- Prefer readable code over clever code
-- Remove `console.log`/`debugger` before committing (the pre-commit hook will warn)
+[The content guide](docs/content-guide.md) lists what each kind of page needs.
 
-## Git Hooks
+## Code
 
-After `npm install`, git hooks are automatically active:
+- Pages are plain HTML, CSS and JavaScript. Please do not add a framework or a build step.
+- Every control needs a name a screen reader can read, and must work from the keyboard.
+- Text needs a contrast of 4.5 to 1 in both themes.
+- Never commit a key, a password or anyone's personal data.
 
-- **pre-commit**: Blocks `.env`/credentials, catches `debugger` statements, detects merge conflict markers, warns on large files
-- **commit-msg**: Rejects commits without a valid prefix (see above)
+## Conduct and licence
 
-To bypass hooks in emergencies: `git commit --no-verify` (use sparingly)
-
-## Reporting Issues
-
-Use [GitHub Issues](https://github.com/ImpactMojo/ImpactMojo/issues) to report:
-
-- Broken links or pages
-- Accessibility barriers
-- Content errors or outdated information
-- Feature requests
-
-## Community
-
-- **WhatsApp PLC**: [Request to join the Professional Learning Community](https://forms.gle/vJaHFd7QcMe4JVF19)
-- **Discord**: [Join for tech discussions](https://discord.gg/M3ZCmUe7ab)
-- **Email**: hello@impactmojo.in
-
-## License
-
-By contributing, you agree that your contributions will be licensed under the [CC-BY-4.0 License](LICENSE).
+Everyone taking part follows the [Code of Conduct](CODE_OF_CONDUCT.md). By contributing you agree that code is released under the MIT licence and educational content under CC BY-NC-ND 4.0, as set out in [LICENSE](LICENSE).

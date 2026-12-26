@@ -191,4 +191,4 @@ ImpactMojo उपयोग करने के लिए निःशुल्�
 - **यदि आपको एक विशिष्ट संसाधन चाहिए:** Ctrl+K दबाएँ और उसे खोजें
 - **यदि आप सब कुछ देखना चाहते हैं:** हर सामग्री प्रकार की विस्तृत गाइड के लिए [Platform Overview](platform-overview.md) पढ़ें
 
-प्रश्नों या प्रतिक्रिया के लिए, [contact page](https://www.impactmojo.in/contact.html) पर जाएँ या WhatsApp पर समुदाय में शामिल हों।
+प्रश्नों या प्रतिक्रिया के लिए, [contact page](https://www.impactmojo.in/about.html#contact) पर जाएँ या WhatsApp पर समुदाय में शामिल हों।

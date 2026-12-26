@@ -14,7 +14,7 @@ ImpactMojo is an **educational platform**. We provide courses, tools, games, lab
 
 Our content is educational: it teaches general principles and best practices. It is **not** a substitute for:
 
-- **Legal advice.** If you need guidance on contracts, compliance, or regulations, consult a qualified lawyer.
+- **Legal advice.** This includes the Law Guides, the docket of judgments and the annotated law files. Law changes, and a page is right only up to the date printed on it. For your own situation, consult a qualified lawyer.
 - **Financial advice.** If you're making investment, budgeting, or financial planning decisions, consult a qualified financial professional.
 - **Medical or health advice.** Our public health content is educational. For clinical decisions, consult healthcare professionals.
 - **Employment advice.** For hiring, HR policy, or labour law questions, consult HR and legal professionals.
@@ -32,9 +32,18 @@ ImpactMojo is not a university, college, or government-recognised credentialing 
 
 ---
 
+## About Data, Worked Examples, AI and Translation
+
+- Where we publish a figure, the page names its source and date. Check the source before you quote it.
+- Worked examples and practice files use dummy data unless the page names a source. Do not cite dummy data.
+- Some tools send what you type to an AI service. The answers can be wrong.
+- Pages in other languages are machine translated. The English page is the reference.
+
+---
+
 ## About Our Tools and Calculators
 
-The interactive tools on ImpactMojo (labs, games, the DevEconomics Toolkit) are designed for **educational and planning purposes**:
+The interactive tools on ImpactMojo (Free Studio, Pro Studio, games and simulations) are designed for **educational and planning purposes**:
 
 - They use simplified models to illustrate concepts
 - Results should be treated as estimates, not definitive conclusions

@@ -1,28 +1,19 @@
 ---
-name: Bug Report
-about: Report a broken link, layout issue, or JavaScript error
-title: "[Bug] "
+name: Something is broken
+about: A dead link, a layout fault, or a tool that does not work
+title: ""
 labels: bug
 assignees: ''
 ---
 
-**Describe the bug**
-A clear description of what's wrong.
+This issue will appear on the public Known Issues board. For a security problem, write to hello@impactmojo.in instead.
 
-**Page/URL**
-Which page is affected? (e.g., `/premium`, `/courses/mel`)
+**Page address**
 
-**Steps to reproduce**
-1. Go to '...'
-2. Click on '...'
-3. See error
+**What you did**
 
-**Expected behavior**
-What should happen instead?
+**What you expected, and what you saw**
 
-**Screenshots**
-If applicable, add screenshots.
+**Device and browser**
 
-**Device**
-- Browser: [e.g., Chrome 120]
-- Device: [e.g., desktop / iPhone 14]
+**Screenshot, if you have one**

@@ -1,19 +1,15 @@
 ---
-name: Feature Request
-about: Suggest a new tool, course, or improvement
-title: "[Feature] "
+name: Suggest something new
+about: A tool, a topic or a change to the site
+title: ""
 labels: enhancement
 assignees: ''
 ---
 
-**What problem does this solve?**
-A clear description of the need.
+Please look at the roadmap first: https://www.impactmojo.in/roadmap.html
 
-**Proposed solution**
-How you'd like it to work.
+**What are you trying to do at work?**
 
-**Alternatives considered**
-Any other approaches you've thought about.
+**What would help?**
 
-**Additional context**
-Any relevant links, screenshots, or examples.
+**How do you manage at present?**

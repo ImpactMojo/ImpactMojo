@@ -6,7 +6,7 @@ This is a plain-language summary of ImpactMojo's terms of service. The full lega
 
 ## The Short Version
 
-You can use ImpactMojo's free content without creating an account. If you create an account or pay for premium features, these are the rules. They're standard and fair: no surprises.
+You can use ImpactMojo's free content without creating an account. These terms cover the site, every other address ending in impactmojo.in, accounts and anything you buy.
 
 ---
 
@@ -14,17 +14,18 @@ You can use ImpactMojo's free content without creating an account. If you create
 
 All core learning content is permanently free:
 - 23 flagship courses and 84 foundational courses
-- 135 interactive games and 41 interactive labs
-- 84 handouts, ImpactLex glossary, Dev Case Studies, DevDiscourses, and Dataverse
-- No login wall, no trial period, no bait-and-switch
+- The games, simulations and Free Studio tools
+- 84 handouts, the ImpactLex glossary, Dev Case Studies, Dev Discourses and the Dataverse
+- No login wall and no trial period
 
-This is a genuine commitment, not a marketing strategy. Free content will never be moved behind a paywall.
+Content that is free today will not be moved behind a payment.
 
 ---
 
 ## Your Account
 
 If you create an account:
+- You must be 18 or older
 - Use accurate information (we need a real email to send you certificates)
 - Keep your password secure: don't share login credentials
 - You're responsible for activity on your account
@@ -37,18 +38,30 @@ If you create an account:
 **You can:**
 - Read, study, and learn from all free content
 - Share links to ImpactMojo pages with anyone
-- Use content in workshops and classrooms (with attribution: "Content from ImpactMojo")
+- Use content in workshops and classrooms, and inside your own learning management system (with attribution: "Content from ImpactMojo")
+- Be paid for your time when you teach with it
 - Download handouts for personal and educational use
 - Print materials for training sessions
 
 **You cannot:**
 - Sell ImpactMojo content or charge money for access to it
-- Modify our content and redistribute the modified version
+- Publish a changed or translated version without asking us first (write to us; we will usually say yes)
 - Scrape or bulk-download content using automated tools
 - Use ImpactMojo content to train AI or machine learning models without permission
 - Claim ImpactMojo content as your own work
 
 The licence is **Creative Commons BY-NC-ND 4.0**: use freely, credit us, don't sell it, don't alter it.
+
+---
+
+## What You Can Do with a File You Buy
+
+- Print it, annotate it and use it in your own training
+- Fill in a template and send the finished document to a donor, client or partner
+- Do not resell it, share it outside your organisation or post it publicly
+- A teaching kit is for one institution or one cohort, and a costing model for one organisation
+
+If a product page says something more specific, the product page applies.
 
 ---
 
@@ -61,7 +74,7 @@ The licence is **Creative Commons BY-NC-ND 4.0**: use freely, credit us, don't s
 
 ### Voluntary contributions
 - "Pay What You Think Is Fair" contributions are treated as donations
-- They're generally non-refundable, but we consider requests case by case
+- They are non-refundable unless the law requires otherwise
 
 ### Workshops, coaching, and dojos
 - See the [Refund Policy](refund-guide.md) for cancellation and refund terms
@@ -75,13 +88,14 @@ ImpactMojo is an educational platform. Important caveats:
 - **Our content is educational, not professional advice.** Don't treat a course module as legal, financial, or medical guidance. Consult qualified professionals for specific situations.
 - **Best practices may not apply everywhere.** Development contexts vary enormously. What works in one setting may not work in yours.
 - **We can't guarantee uninterrupted access.** The site may occasionally go down for maintenance or due to technical issues.
+- **Tools that use AI can be wrong.** Check what they produce before you rely on it.
 - **External links may break.** We link to many external resources: we can't control whether those sites stay online.
 
 ---
 
 ## Governing Law
 
-These terms are governed by Indian law. Any disputes would be handled in the courts in Delhi.
+These terms are governed by Indian law. Disputes can be taken to the courts in Delhi. If you are a consumer, you can also file a complaint with the consumer commission where you live or work, and call the National Consumer Helpline on 1915. Nothing in the terms takes away rights the Consumer Protection Act 2019 gives you.
 
 ---
 

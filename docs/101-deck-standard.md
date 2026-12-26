@@ -1,106 +1,38 @@
-# The 101 Deck Standard
+# The 101 course standard
 
-What a foundational course deck has to contain before it counts as finished.
-Companion to `flagship-course-standard.md`, which governs the twenty-one flagship
-courses and does not apply here: decks have no modules, so they carry no
-excerpts, worked examples or reflection prompts.
+What a 101 course must contain before it is published. `scripts/check-decks.py` enforces the numbers in CI. The [flagship standard](flagship-course-standard.md) covers the longer courses.
 
-Enforced by `scripts/check-decks.py` (CI job `decks`).
+## The numbers
 
-## Why this file exists
+| Measure | At least |
+|---|---|
+| Words a slide, on average | 130 |
+| Tables | 7 |
+| Two-column slides | 28 |
+| Figures | About one a slide |
 
-The flagship standard was written down, and the flagships drifted anyway until
-someone measured them. The decks had the opposite problem: **nothing was written
-down at all**, so nobody could tell a thin deck from a dense one without opening
-it, and no drift was ever reported because there was no bar to drift from.
+Below 130 words, a slide usually has room to name an idea and none to explain it. The floor was set in August 2026, when the courses fell into two groups with nothing between them: thin ones at 67 to 81 words a slide and full ones at 136 or more. All of them now clear it.
 
-Measured 2026-08-22 across all 52 decks. The result is not a gradient:
+Do not reach the number by padding. A table that compares three designs, or a two-column slide with an idea beside a case, adds words because it adds teaching.
 
-| | decks | words/slide | words |
-|---|---|---|---|
-| Thin | **41** | 67–81 | 6,691–8,057 |
-| *(nothing in between)* | 0 | 82–139 | – |
-| Dense | **11** | 140–227 | 14,426–23,585 |
+## The content
 
-Every deck has ~100 slides and ~102 SVG figures, so the shell is uniform and
-the *content* varies **3.4×**. `sel-basics` gives a reader 67 words a slide;
-`inequality-basics` gives 227. Both present as a hundred-slide course.
+- Every statistic names its survey, year and publisher on the slide.
+- A chart names the source whose figures it carries, or says that the values are dummy data for teaching. Do not write "patterned on" a named survey, because a reader will take the numbers for the survey's.
+- Chart labels hold characters and never HTML codes, because a canvas prints the code. `scripts/check-chart-labels.py` checks this.
+- Our own summaries never go inside quotation marks.
+- If a paragraph could move to another course unchanged, rewrite it.
 
-The table above was measured on 2026-08-22 by splitting raw markup, where every `&mdash;` counted as a word. Re-measured on real words after the em dashes came out of the copy, the dense group runs 136 to 227 and the floor is 130, still inside the gap.
+## The build
 
-The cliff between 81 and 140 is two generations of deck, not a spectrum. That
-is what makes a floor defensible: it is not an aesthetic preference, it is the
-line the newer decks already clear and the older ones do not approach.
+1. Write the course from the template, `101-courses/data-lit.html`, or from a spec in `scripts/deck-builder/specs/`. If a course has a spec, change the spec as well.
+2. Add it to `data/decks.json`, `data/search-index.json`, `sitemap.xml` and `data/counts.json`.
+3. Run `python3 scripts/check-decks.py`, `check-deck-specs.py`, `check-chart-labels.py` and `check-counts.py`.
+4. Render its course notes as `.claude/rules/testing.md` describes.
+5. Read every slide at the width of a phone, in light and dark.
 
-## The bar
+When you correct a figure in a course, correct it in the course notes too. Nothing compares them.
 
-### 1. Density: **≥130 words per slide**
+## Courses under repair
 
-Roughly 14,000 words across a 100-slide deck. This is the floor the twelve
-dense decks already meet, not an aspiration.
-
-A deck below it is not "concise". At 67 words a slide a concept gets a heading,
-a sentence and a diagram, which is enough to name an idea and not enough to
-teach it: the "over the surface" failure. Density is a proxy for whether the
-deck explains *why*, not only *what*.
-
-### 2. Structure: density has to come from teaching, not padding
-
-The dense decks differ from the thin ones structurally, not just in word count:
-
-| | `mel-basics` (220 w/slide) | `sel-basics` (67 w/slide) |
-|---|---|---|
-| Tables | **33** (floor of the dense group: 7) | 1 |
-| Two-column layouts | **76** (floor: 28) | 8 |
-| List items | 223 | 89 |
-| Stat elements | 75 | 38 |
-
-So the requirement is not "write more words". It is: with each threshold set
-at the **floor of the dense group, not its ceiling**, because `mel-basics`
-carries 33 tables and 76 two-column slides and setting the bar there fails four
-decks that are demonstrably fine:
-
-- **≥7 tables**: comparisons, frameworks side by side, before/after. A table
-  forces a claim to be specific in a way a paragraph lets you avoid.
-- **≥28 two-column slides**: the format that carries "here is the idea, here
-  is what it looks like in practice".
-- **≥1 SVG figure per slide** (all decks already meet this).
-
-### 3. Sources
-
-Every statistic carries its source inline: survey, year, publisher. A number
-without provenance is decoration, and in a teaching deck it is worse than
-omitting the number.
-
-### 4. Register
-
-The same rule as everywhere else on the platform: no epigrams, no
-"in today's rapidly evolving landscape", no sentence that could open any deck
-on any subject. If a paragraph would survive being moved into a different
-course unchanged, it is not teaching that course.
-
-## The backlog is part of the standard
-
-The backlog is now empty: as of 2026-08-23 all 52 decks clear the floor. It
-started at 41 decks, each listed in `DECK_BACKLOG` in `scripts/check-decks.py`
-with its measured density; the guard printed the list and its size on every run
-until the last entry cleared.
-
-`DECK_BACKLOG` is deliberately kept in place rather than deleted. Its two
-properties are what make the floor enforceable at all, and an empty dict is the
-correct state for them to be in: a future deck that is genuinely mid-rewrite
-can be listed and then must come off again.
-
-Two properties keep the list from becoming a blindfold, matching the `EXEMPT`
-convention in the other guards:
-
-- A deck **not** on the list that falls below the floor **fails**. New thin
-  decks cannot be added.
-- A deck **on** the list that now clears the floor **also fails**, so it must
-  be removed. The backlog can only shrink.
-
-## Related
-
-- `docs/flagship-course-standard.md`, the twenty-one flagship courses
-- `docs/101-decks-guide.md`, the deck format, slugs and LMS embedding
-- `scripts/check-decks.py`, the guard
+`DECK_BACKLOG` in the check lists courses that are allowed to be below the floor for a while. It is empty. A course that is on the list and clears the floor fails the check until you take it off.

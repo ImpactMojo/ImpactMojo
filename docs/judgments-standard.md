@@ -1,122 +1,64 @@
-# The Development Law Docket
+# The Law Docket
 
-Indian judgments that changed what development organisations, state programmes
-and rights-holders can actually do.
+The [Law Docket](https://www.impactmojo.in/law-guides/development-law-docket.html) lists 211 judgments that changed what development organisations, public programmes and rights-holders in India can do. It runs from 1950 to 2026.
 
-Data: `data/judgments.json`. Guard: `scripts/check-judgments.py` (CI job
-`judgments`). Guide sections: `scripts/build-law-guide-cases.py`.
+It helps you find your way. It is not legal advice. The summaries are ours, and the linked judgment is what counts. Ask a lawyer about your own case.
 
-## What this is, and what it is not
+## For readers
 
-It is orientation. It is **not** legal advice, and it must never read as advice.
-Holdings are summarised editorially; the linked judgment is authoritative.
+Each entry says what the court decided, what changed in practice and whether the judgment still stands.
 
-That distinction is not a disclaimer to satisfy a lawyer. NGO staff will act on
-what this page says, and the failure mode is specific: a case summary is exactly
-the kind of text a language model produces fluently and wrongly, and a wrong
-holding looks identical to a right one. Everything below exists to make that
-failure visible instead of invisible.
-
-## The two things that must be true of every entry
-
-**It is sourced.** Every entry links to the judgment. `verified` records the
-date, the source checked against, and the specific things checked: the case
-name, the decision year, and named terms confirmed present in the judgment text.
-
-**Its status is stated.** `status` is mandatory and constrained:
-
-| status | means |
+| Status | What it means |
 |---|---|
-| `good-law` | stands, applied as decided |
-| `codified` | Parliament enacted it; the statute now governs |
-| `modified` | a later bench narrowed or reworked it |
-| `partly-overruled` | part no longer holds |
-| `overruled` | no longer good law |
-| `under-reference` | pending before a larger bench |
+| Good law | It stands and is applied as decided |
+| Codified | Parliament or a legislature wrote it into law, and the statute now governs |
+| Modified | A later bench narrowed or reworked it |
+| Partly overruled | Part of it no longer holds |
+| Overruled | It is no longer good law |
+| Under reference | A larger bench has been asked to look at it again |
 
-There is deliberately **no `unknown`**. "Nobody checked" is not something this
-file may say silently. Anything other than `good-law` must carry a
-`status_note` explaining the qualification, and the guard enforces it.
+Read the status before the summary. A famous case may have been changed since, and the note on the entry says how.
 
-This matters more than it sounds. Unni Krishnan was substantially reworked by
-T.M.A. Pai. Section 66A was struck down in Shreya Singhal and is still used to
-book people. Common Cause's living-will procedure was simplified in 2023
-because the original was unworkable. An entry that omits this reads
-authoritative and is worse than no entry.
+### What is covered
 
-## How the current set was built
+| Decade | Judgments |
+|---|---|
+| Before 1980 | 21 |
+| 1980s | 35 |
+| 1990s | 35 |
+| 2000s | 35 |
+| 2010s | 44 |
+| 2020s | 41 |
 
-Sixty candidate cases were resolved against Indian Kanoon, filtered on case
-name and decision year, then re-checked: each entry declares terms that must
-appear in the judgment text, and an entry whose terms are absent is dropped
-rather than published.
+The decades are balanced on purpose, so that recent cases do not crowd out the ones they rest on. Of the 211, 193 are from the Supreme Court of India. The others come from High Courts, the National Green Tribunal and a consumer commission. District and trial court decisions are left out because they bind only the parties. The docket covers Indian courts only.
 
-Six were dropped on that check. Five were later found by searching for them
-properly rather than re-running the same query, and are now in the docket; the
-sixth, the right-to-food litigation, turned out to have been dropped on an
-assertion of mine that was simply wrong (I required the phrase "Public
-Distribution" in an order about ICDS). One drop is worth keeping in mind for
-the opposite reason: a search for *Consumer Education & Research Centre v.
-Union of India* matched **LIC v. CERC**, a different case, and the
-name-and-year filter alone let it through. The term check is what caught it.
+The docket has two groups: 35 judgments on how organisations operate, such as registration, tax and employment, and 176 on people's rights and public programmes.
 
-The lesson from the five is the one that generalises: **"my tool did not find
-it" is not "it is not findable"**, and writing the former up as principled
-restraint makes a research failure look like rigour.
+## How an entry is checked
 
-### `meta.excluded` vs `meta.coverage_notes`
+1. The case is opened, and its name, court and year are confirmed against the text.
+2. Terms that the summary depends on must appear in the judgment. If they do not, the entry is not published.
+3. Later history is searched for: a larger bench, a review, an amendment or a new Act. The result sets the status.
+4. The entry records the date of the check, the source and what was checked.
 
-Two different claims, and mixing them shipped a bug (#1005).
+These steps confirm that a case exists, what it is called and when it was decided. How we describe its meaning is an editor's judgement. Do not describe the docket as verified case law.
 
-`meta.excluded` means **absent**: a candidate considered and not published,
-named so that a docket showing only what it found does not look more complete
-than it is. The page renders it under *"What is deliberately not here"*.
+## For contributors: adding an entry
 
-`meta.coverage_notes` means **published, but read it narrowly**: a caveat about
-what an entry that *is* here can be taken to stand for. The page renders it
-under *"How these entries were checked"*, beside the Supreme-Court-only scope
-line.
+The data is `data/judgments.json`.
 
-Since 25 December 2026 the docket page no longer draws either list. Both were
-empty. If one is filled again, the page needs a place to show it.
+1. Confirm the name and the year against the judgment text. A search can return a different case with the same parties.
+2. Write `holding`, which is what was decided, and `what_changed`, which is what a practitioner does differently. If you cannot write the second, the case may not belong.
+3. Set `status`. There is no value for "unknown", because an unchecked entry must not be published. Every status except `good-law` needs a `status_note`.
+4. Tag `statutes` with the law guide it belongs to, and set `layer`.
+5. Fill in `verified` with the date, the source and what you checked.
+6. Run `python3 scripts/build-law-guide-cases.py`, which writes the cases into the guides and site search, then `python3 scripts/check-judgments.py`.
 
-The right-to-food litigation sat in `excluded` while two of its orders were
-live on the same page, because the note was written when the docket had neither
-and nobody moved it when they went in. `scripts/check-judgments.py` now fails
-when an `excluded` entry names a petition number the docket publishes: matched
-on the citation number (`196 of 2001` ≡ `196/2001`) rather than party names,
-since "Union of India" is one side of most of this file.
+Never rename an `id`. Other pages and site search link to it.
 
-**What is verified is identity, not interpretation.** That a case exists, has
-this name and this date, and contains these terms: checked. That the summary
-correctly characterises what the case means: editorial. Do not describe this
-dataset as verified case law.
-
-## Adding an entry
-
-1. Resolve the case and confirm name and year against the judgment text.
-2. Write `holding` (what was decided) and `what_changed` (what a practitioner
-   does differently). If you cannot write the second, the case may not belong.
-3. Set `status`, and `status_note` if it is anything but `good-law`.
-4. Tag `statutes` with the law-guide stem it belongs to, if any.
-5. Run `python3 scripts/build-law-guide-cases.py`, then the guard.
-
-## Coverage, stated plainly
-
-Mostly the Supreme Court of India, with a few entries from High Courts, the
-National Green Tribunal and a State consumer commission. The page names the
-courts from the data. District and trial court decisions are left out, because
-they bind only the parties before them.
-
-The docket page draws one closed row per judgment, twenty at a time. A row's
-`id` is the judgment's id, and `openHash()` opens the row an address names, so
-never rename an id: site search, the law guides and other pages link to it.
-`scripts/build-law-guide-cases.py` also writes the docket's rows in
-`data/search-index.json`. Until 25 December 2026 those were typed by hand and
-covered 61 of 121 judgments.
+Do not name a survivor of sexual violence, even where a report did.
 
 ## Related
 
-- `law-guides/development-law-docket.html`, the page
-- `data/dataverse.json`, Open India Law, the corpus this draws on
-- `.claude/rules/testing.md`, the other guards and what each exists because of
+- [The law guides](https://www.impactmojo.in/law-guides/), on the laws that organisations meet most often
+- [PolicyDhara](policydhara-guide.md)

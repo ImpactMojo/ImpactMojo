@@ -966,6 +966,30 @@ jobs:
       - name: Check every page declares a viewport
         run: python3 scripts/check-viewport.py
 
+      # A page with no shared menu, or with a trail of links above its heading,
+      # works and looks finished; only somebody moving between pages sees it.
+      - name: Check every page carries the one shared menu
+        run: python3 scripts/check-shared-menu.py
+
+      # Page headings had crept to a different size on nearly every section page.
+      - name: Section pages keep one type scale
+        run: python3 scripts/check-type-scale.py
+
+      - name: Sections with an address of their own agree everywhere
+        run: python3 scripts/check-section-hosts.py
+
+      # Pages written by a script. Edit the script or its data, then run it.
+      - name: Section pages are up to date
+        run: |
+          python3 scripts/landing/build_about.py --check
+          python3 scripts/landing/build_accessibility.py --check
+          python3 scripts/landing/build_dojos.py --check
+          python3 scripts/landing/build_faq.py --check
+          python3 scripts/landing/build_field_notes.py --check
+          python3 scripts/landing/build_law.py --check
+          python3 scripts/landing/build_teaching.py --check
+          python3 scripts/landing/build_sitemap_page.py --check
+
   css-vars:
     name: CSS custom properties resolve
     runs-on: ubuntu-latest

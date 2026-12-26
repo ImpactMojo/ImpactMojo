@@ -1,116 +1,52 @@
-# Teaching with ImpactMojo: LMS Export, Submissions & Gradebook
+# Teaching with ImpactMojo
 
-This guide is for the person running a course. It covers the three pieces that let you teach ImpactMojo material inside your own institution: packaging a course for your LMS, collecting student work from the Studios, and turning that work into a gradebook.
+You can use everything free on the site in a class, with credit. The [teaching page](https://www.impactmojo.in/teach.html) is the place to start.
 
-All three run **entirely in your browser**. Nothing you package and no student file you open is uploaded to us.
+## Three ways to use a course
 
----
+| | What you do | What you need |
+|---|---|---|
+| Link | Send students an address. Add `#s12` to a 101 course to open slide 12 | Nothing |
+| Export | Put a course inside your learning management system | Permission to upload a package |
+| Teach from it | Show the slides and run a tool or game in the room | A projector |
 
-## 1. Put a course in your LMS
+## LMS export
 
-**[/lms-export](https://www.impactmojo.in/lms-export)**
+[LMS export](https://www.impactmojo.in/lms-export.html) makes a package from any of the 107 courses, in your browser.
 
-Pick any of the 23 flagship and 84 foundational courses (or one of the 47 practice workbooks), choose a format, and download a package.
+| Format | Use it for | Records completion |
+|---|---|---|
+| SCORM 1.2 | Most systems, including Moodle. Start here | Yes |
+| SCORM 2004 | Systems that ask for it | Yes |
+| Common Cartridge | Canvas and others | No |
+| Single web page | Google Classroom | No |
 
-| Format | Use it when |
-|--------|-------------|
-| **SCORM 1.2** | The safest default. Every LMS built in the last twenty years imports it: Moodle, Canvas, Blackboard, TalentLMS, most corporate systems. |
-| **SCORM 2004 (4th Ed.)** | Your LMS specifically asks for it, or you need finer sequencing data. |
-| **IMS Common Cartridge 1.3** | Canvas and Moodle both take it, and it survives moving between systems better than SCORM. |
-| **Single HTML file** | No LMS at all. One file you can email, put on a USB stick, or host anywhere. Works offline. |
+1. Choose the course and the format, then download.
+2. Upload the file to your system as a SCORM package or a cartridge.
+3. Open it as a student and go to the last slide. Completion is sent once, at the last slide.
 
-### What is actually in the package
+The package works without a connection and carries a line of credit, which has to stay.
 
-The export fetches the **live course page** at the moment you click, so a package is never a stale copy of something we generated months ago. It then does two things worth knowing about:
+## Collecting work
 
-- **It strips our code.** Analytics, sign-in, the Supabase client, translation, the site chrome, the service worker: none of that belongs running inside your students' LMS session, so it is removed before packaging. If you unzip a package and search it for `gtag(` or `supabase`, you will find nothing.
-- **It inlines everything else.** Styles, scripts and images are embedded, so the imported course needs no connection to impactmojo.in and keeps working if we ever move a file.
+In the LogFrame Builder, a student chooses **Submit for marking**, types a name and saves a file. When you have the files, open the [Gradebook](https://www.impactmojo.in/gradebook.html) and drop them in. It lists them and makes one table for your marks. Nothing is uploaded.
 
-### Completion reporting
+The Gradebook marks a file that was changed after it was saved. It does not prove who made it, because students type their own names.
 
-SCORM packages report completion **once, when the learner reaches the final slide**, hooked to the deck's own navigation. They do not mark a student complete on opening the course, and they do not fire a status update on every slide change.
+## Planning a course
 
-### Known limits
+| For | Use |
+|---|---|
+| Before class | A 101 course or a [handout](handouts-guide.md) |
+| In class | A [game](games-guide.md), or a [Free Studio](labs-guide.md) tool |
+| Assignment | A [case challenge](challenges-guide.md) or a [Practice Pack](practice-packs-guide.md) |
+| Reading | A [Deep Dive](deep-dives-guide.md) or a [Reading Companion](book-summaries-guide.md) |
 
-- **xAPI is not offered.** xAPI needs a Learning Record Store to post statements to, and we do not run one. If your institution has an LRS and you want statements, tell us what endpoint you would point at.
-- **One SCO per course.** The whole course is a single unit. You can already deep-link a specific slide with `#s42`, but a per-section SCO, so an LMS shows twelve trackable sections instead of one course, is not built yet.
+## What you may do
 
----
-
-## 2. Collect student work from the Studios
-
-The [Interactive Studios](labs-guide.md) let students build something (a theory of change, a logframe, a sampling design) and export it. Historically that export carried **no identity at all**: a student clicked "export JSON" and got a file describing the artefact and nothing about who made it. Thirty students meant thirty anonymous files.
-
-`js/studio-submit.js` fixes that. Where a Studio has adopted it, a **Submit for grading** button appears next to the existing export. It asks the student once for their name, an ID and a course code, remembers them, and wraps the Studio's own export in an envelope:
-
-```json
-{
-  "impactmojo_submission": 1,
-  "studio": "logframe-builder",
-  "studio_title": "LogFrame Builder Studio",
-  "student_name": "…",
-  "student_id": "…",
-  "course": "…",
-  "submitted_at": "2026-08-21T09:14:22.104Z",
-  "payload_type": "json",
-  "payload": { "…the student's actual work…" },
-  "digest": "…"
-}
-```
-
-The `digest` is computed over the payload. It is not security, a determined student can regenerate it, but it does catch the ordinary case of a file edited after export, and the gradebook flags any mismatch.
-
-**Adoption so far**: the **LogFrame Builder** Studio is wired up as the reference implementation. The remaining Studios take the same two lines:
-
-```html
-<script src="/js/studio-submit.js"></script>
-```
-
-```js
-IMStudioSubmit.addButton({
-  after: '#btnExportJson',
-  studio: 'logframe-builder',
-  studioTitle: 'LogFrame Builder Studio',
-  getPayload: function () { return state; }
-});
-```
-
----
-
-## 3. Turn submissions into a gradebook
-
-**[/gradebook](https://www.impactmojo.in/gradebook)**
-
-Drag a folder of submission files onto the page. You get one table and one CSV.
-
-- Each row is one submission: student name, ID, course, Studio, timestamp, and a summary of what they built.
-- Files whose digest does not match their payload are **flagged**, not silently accepted.
-- Files that are not ImpactMojo submissions are skipped with a reason, so a stray PDF in the folder does not break the run.
-- The CSV is written with a UTF-8 byte-order mark, so Excel renders Indian names correctly instead of turning them into mojibake.
-
-Nothing leaves the browser. There is no upload, no account, and no request to our servers while you are grading.
-
----
-
-## 4. Linking to a specific slide
-
-Every slide in every deck has a stable `id`, and the fragment navigates. So a syllabus can say:
-
-```
-Week 4 reading: https://www.impactmojo.in/101-courses/mel-basics.html#s42
-```
-
-and that link will still land on the right slide next term. What is **not** yet published is a section-to-slide map, so today you have to open the deck and find the number yourself. That map, and the per-section SCO that would follow from it, are on the [roadmap](roadmap.md).
-
----
-
-## Licensing
-
-Course material is **CC BY-NC-ND 4.0**. You may use it in teaching, distribute it to your students, and import it into your institution's LMS. Credit ImpactMojo, keep it non-commercial, and do not redistribute modified versions. If you want to adapt or translate something for a specific context, write to [hello@impactmojo.in](mailto:hello@impactmojo.in), we would rather help you do it well than have a bad copy circulate.
+You may use, print and share the material in teaching with credit to ImpactMojo. You may not sell it or publish a changed version. The licence is CC BY-NC-ND 4.0.
 
 ## Related
 
-- [Teach with ImpactMojo](https://www.impactmojo.in/teach), syllabus mappings and ready-made course kits
-- [Labs Guide](labs-guide.md): what each of the 41 Studios does
-- [101 Course Decks Guide](101-decks-guide.md): the foundational decks
-- [Workshops & Facilitation](workshops-and-facilitation.md): running the material live
+- [Learning design](learning-design.md)
+- [Workshops and facilitation](workshops-and-facilitation.md)

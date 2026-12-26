@@ -1,128 +1,52 @@
-# API Reference
+# API reference
 
-## Supabase Schema
+## The public API
 
-### Tables
+ImpactMojo has a read-only API for people who want to list our material on their own site. It needs no key. The [API page](https://www.impactmojo.in/api-docs.html) has full examples.
 
-#### `profiles`
+Base address: `https://www.impactmojo.in/api/v1`
 
-Stores user profile and subscription data. Auto-created on signup via database trigger.
+| Request | Returns |
+|---|---|
+| `GET /catalog` | Items, filtered with `type`, `q` and `limit` |
+| `GET /courses` | All courses |
+| `GET /courses/:slug` | One course |
+| `GET /stats` | Current counts |
 
-| Column | Type | Description |
-|--------|------|-------------|
-| `id` | uuid (PK, FK → auth.users) | User ID |
-| `email` | text | User email |
-| `full_name` | text | Display name |
-| `subscription_tier` | text | `explorer`, `practitioner`, `professional`, `organization` |
-| `subscription_status` | text | `active`, `expired`, `cancelled` |
-| `organization_id` | uuid (nullable) | FK to organizations table |
-| `created_at` | timestamptz | Account creation |
-| `updated_at` | timestamptz | Last profile update |
-
-#### `organizations`
-
-| Column | Type | Description |
-|--------|------|-------------|
-| `id` | uuid (PK) | Organization ID |
-| `name` | text | Organization name |
-| `admin_id` | uuid (FK → profiles) | Org admin user |
-| `max_seats` | integer | License seat count |
-| `created_at` | timestamptz | Creation date |
-
-### Row Level Security (RLS)
-
-```sql
--- Users can read their own profile
-CREATE POLICY "Users can view own profile"
-  ON profiles FOR SELECT
-  USING (auth.uid() = id);
-
--- Users can update their own profile
-CREATE POLICY "Users can update own profile"
-  ON profiles FOR UPDATE
-  USING (auth.uid() = id);
+```bash
+curl "https://www.impactmojo.in/api/v1/catalog?type=game&limit=5"
 ```
 
-## Edge Functions
+Keep to about 60 requests a minute and store the answers for a while. Link to our pages when you show them. The content licence applies to what you receive.
 
-### `mint-resource-token`
+## For contributors: internal functions
 
-Mints a short-lived JWT for accessing premium resource sites.
+These serve our own pages. They can change without notice, so do not build on them.
 
-**Request:**
-```
-POST /functions/v1/mint-resource-token
-Authorization: Bearer <supabase_access_token>
-Content-Type: application/json
+### Supabase
 
-{
-  "resource_id": "rq-builder"
-}
-```
+| Function | What it does |
+|---|---|
+| `serve-course-content` | Sends the text of a flagship module |
+| `issue-certificate` | Checks progress and issues a certificate |
+| `mint-resource-token` | Gives a five-minute pass for the DevEconomics Toolkit |
+| `send-notification`, `send-push` | Send notices to a reader who asked for them |
+| `status-alert` | Emails the maintainers |
 
-**Response (200):**
-```json
-{
-  "token": "eyJhbGciOiJIUzI1NiIs...",
-  "url": "https://<resource-site>/?token=eyJhbGciOiJIUzI1NiIs..."
-}
-```
+### Netlify
 
-**Response (403):**
-```json
-{
-  "error": "Your subscription tier does not include this resource"
-}
-```
+| Function | What it does |
+|---|---|
+| `form-submit`, `submission-created`, `confirm` | Receive forms and orders and send files after a payment is checked |
+| `pack-content` | Sends paid Practice Pack modules after checking the reader's session |
+| `partner-api` | Answers the public API |
+| `advisor-panel` | Runs the AI Advisory Board for the Professional plan |
+| `translate` | Translates page text |
+| `status-probe`, `status-history` | Check the site and keep the record for the status page |
 
-**JWT Claims:**
-```json
-{
-  "sub": "user-uuid",
-  "resource": "rq-builder",
-  "tier": "professional",
-  "iat": 1710000000,
-  "exp": 1710000300
-}
-```
+Tables in the database have row-level security. A signed-in reader can read and change only their own rows. `scripts/check-supabase-anon.py` tests every day that a visitor without an account cannot read private tables.
 
-### `auth-gate.ts` (Netlify Edge Function)
+## Related
 
-Deployed on each premium resource site. Validates JWT tokens and manages session cookies.
-
-**Flow:**
-1. Check for `resource_session` cookie → if valid, allow request
-2. Check for `?token=` query parameter → verify JWT signature
-3. Verify `resource` claim matches site's `RESOURCE_ID`
-4. Set 24-hour `resource_session` cookie
-5. Redirect to clean URL (strip token parameter)
-6. No cookie + no token → redirect to login page
-
-## Tier Access Matrix
-
-| Resource | Explorer | Practitioner | Professional | Organization |
-|----------|----------|--------------|--------------|--------------|
-| Free courses & content | Yes | Yes | Yes | Yes |
-| RQ Builder | No | Yes | Yes | Yes |
-| Code Convert Pro | No | No | Yes | Yes |
-| Qual Insights | No | No | Yes | Yes |
-| VaniScribe | No | No | Yes | Yes |
-| DevData Practice | No | No | Yes | Yes |
-| Viz Cookbook | No | No | Yes | Yes |
-| DevEcon Toolkit | No | No | Yes | Yes |
-
-## Authentication Flow
-
-```
-User clicks "Login" → Supabase Auth (Google OAuth / Magic Link)
-                     → Profile auto-created via DB trigger
-                     → JWT issued by Supabase
-                     → Client stores session in localStorage
-
-User clicks premium tool → js/resource-launch.js
-                         → POST mint-resource-token with Supabase JWT
-                         → Receives resource JWT
-                         → window.open(resourceUrl + '?token=...')
-                         → Resource site auth-gate validates token
-                         → Sets session cookie, serves tool
-```
+- [MCP server](mcp-server-guide.md), for AI assistants
+- [Architecture](architecture.md)

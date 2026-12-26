@@ -1,74 +1,28 @@
-# Field Radio Guide
+# Field Radio and Field Talkies
 
-## What Is Field Radio?
+Two places to listen and watch.
 
-Field Radio is a **station of short audio notes** on monitoring, evaluation and development practice from the ImpactMojo team. It is not a podcast: there are no numbered episodes, no seasons, and nothing to subscribe to. You press play and listen in. Video explainers moved to [Field Talkies](/field-talkies.html) on 13 November 2026.
+| | What it is | How many |
+|---|---|---|
+| [Field Radio](https://www.impactmojo.in/field-radio.html) | Short audio notes on development practice | 12 clips |
+| [Field Talkies](https://www.impactmojo.in/field-talkies.html) | Short films that explain one hard idea each | 14 films |
 
-Field Radio is **free, browser-based, and requires no login**. Every clip streams on the page and carries a full transcript, so it is readable as well as listenable.
+Both are free and need no account. Every clip and film has a transcript.
 
-### How Field Radio Differs from the Podcast
+## How to use them
 
-- **The Podcast** ([Between the Logframes](podcast-guide.md)) is a produced, long-form show: structured conversations, edited, released as episodes.
-- **Field Radio** is the opposite: short audio notes, most of them under two minutes, each on one idea from practice. One voice, one point, no production.
+1. Press play. One item follows the next, as on a radio station.
+2. Filter by subject if you want one topic.
+3. Search the site for a phrase you remember. Search looks inside the Field Radio transcripts and opens the right clip.
 
-If you want a deep conversation, use the podcast. If you want one idea in a minute or two, tune in to Field Radio.
+The animated films are narrated by synthetic voices.
 
----
+## In teaching
 
-## What's on the Station
-
-Field Radio currently carries **12 clips**, all audio, across ImpactMojo's thematic tracks. Each clip lists:
-
-- **Speaker and role**, who is talking and what they do.
-- **Track**: the thematic area (MEL, gender, data, facilitation, and so on).
-- **Duration and date.**
-- **Transcript**: the full text of the clip, for accessibility and for readers who prefer to skim.
-
-Browse the station at [/field-radio.html](/field-radio.html).
-
----
-
-## Finding a Clip
-
-Every clip has its own entry in site search, so you can reach one without listening through the station. Three things will find it:
-
-- **The title or what it argues**: searching `weekly challenge` or `logframe` returns the clips that cover it.
-- **The speaker or the track**: searching `Vandana` or `MEL & Research` returns their clips.
-- **Something that was said in it.** Transcripts are searched too, so a half-remembered phrase works: `invisible if statements`, `visit registers`, `transport or digital devices`. These matches are listed after the title matches, so searching for a course still returns the course first.
-
-Each result links straight to its clip, `/field-radio.html#fr-08` opens the station with that clip loaded and paused, ready to play. The same link works for sharing a single clip with someone. An older link to a video clip, such as `/field-radio.html#vs-08`, now opens that film on Field Talkies.
-
----
-
-## How Clips Are Organised
-
-Field Radio is deliberately un-structured to listen to, you can just press play and let it run, but under the hood every clip is tagged by **track** so the station can be filtered. There is no algorithm and no ranking: clips are surfaced by track and recency, not by popularity.
-
-The station data lives in `data/field-radio.json`; each entry has an `id`, `type`, `title`, `speaker`, `role`, `track`, `src`, `duration`, `date`, and `transcript`.
-
----
-
-## Contributing a Clip
-
-Practitioners are welcome to send in their own voice notes. The clips on the station today come from the ImpactMojo team. If you have a reflection, a field tip, or an honest question from your work, you can contribute:
-
-- Keep it short (roughly 30 seconds to two minutes).
-- Say who you are and what track it belongs to.
-- Record it however you can: a phone voice note is perfect.
-
-See [How to Contribute](contributing.md) or write to `hello@impactmojo.in` to get a clip on the station.
-
----
-
-## Accessibility
-
-Every clip ships with a **full transcript**, so Field Radio works whether you listen or read. The station's play, previous and next buttons are keyboard-operable. There is no autoplay.
-
----
+- Play a clip on the way into a session, while people arrive.
+- Send a transcript in advance to anybody who finds audio hard to follow.
+- Ask the group to stop the film at the point where they stop agreeing.
 
 ## Related
 
-- [Field Talkies](/field-talkies.html): the video explainers, including the films that used to play on this station.
-- [Podcast Guide](podcast-guide.md): the produced long-form show.
-- [Reading Companions Guide](book-summaries-guide.md): interactive companions to key texts.
-- [How to Contribute](contributing.md): how community members add content.
+- [101 Series](101-decks-guide.md), for the ideas in more depth

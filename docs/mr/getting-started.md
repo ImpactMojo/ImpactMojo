@@ -191,4 +191,4 @@ ImpactMojo वापरायला मोफत आहे, आणि मोफ�
 - **तुम्हाला एखादे विशिष्ट संसाधन हवे असेल तर:** Ctrl+K दाबा आणि ते शोधा
 - **तुम्हाला सर्व काही पाहायचे असेल तर:** प्रत्येक सामग्री प्रकाराच्या तपशीलवार मार्गदर्शनासाठी [Platform Overview](platform-overview.md) वाचा
 
-प्रश्न किंवा अभिप्रायासाठी, [contact page](https://www.impactmojo.in/contact.html) ला भेट द्या किंवा WhatsApp वर समुदायात सामील व्हा.
+प्रश्न किंवा अभिप्रायासाठी, [contact page](https://www.impactmojo.in/about.html#contact) ला भेट द्या किंवा WhatsApp वर समुदायात सामील व्हा.

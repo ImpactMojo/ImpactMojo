@@ -1,163 +1,62 @@
 # Architecture
 
-> **Who is this page for?** This page is primarily for developers and technical contributors. If you're an educator or practitioner, the key takeaway is in the "What This Means for Users" section below: you can skip the technical details.
+For people who work on the code. The site is static HTML, CSS and JavaScript, with no framework and no bundler.
 
-## What This Means for Users
+| Part | Where | What it does |
+|---|---|---|
+| Pages | The repository | Served as they are |
+| Hosting, forms and small server functions | Netlify | `netlify.toml`, `netlify/functions/` |
+| Accounts, progress and flagship course text | Supabase | `supabase/functions/`, `supabase/migrations/` |
+| Checks | GitHub Actions | `.github/workflows/ci.yml` |
 
-ImpactMojo is designed for practitioners in South Asia, many of whom are on slow internet connections or older devices. Here's what our technical choices mean for your experience:
+## Where things live
 
-- **Fast loading**. The site is built with simple, lightweight code (no heavy frameworks). Pages load quickly even on 2G/3G connections.
-- **Works offline**: Once you've visited a page, it's saved on your device. You can access flagship courses without an internet connection.
-- **No installation needed**: Everything runs in your web browser. No apps to download, no software to install.
-- **Your data is secure**: Login and account data are handled by Supabase (a trusted database service). Pro Studio tools use time-limited security tokens so your access can't be stolen.
-- **Works on any device** (Phone, tablet, laptop, desktop) old or new. We deliberately avoid technologies that require modern hardware.
+| Folder | Holds |
+|---|---|
+| `courses/`, `101-courses/` | Flagship course shells and 101 courses |
+| `Labs/`, `premium-tools/` | Free Studio and Pro Studio |
+| `Games/`, `Handouts/`, `BookSummaries/`, `DeepDives/`, `DataNotes/` | Content, one file to a page |
+| `data/` | JSON that pages and scripts read. `counts.json` holds every published count |
+| `js/`, `css/` | Shared scripts and styles. `js/site-chrome.js` draws the bar and the footer on every page |
+| `scripts/` | Generators and checks |
+| `docs/` | These guides |
 
-## Technical Overview
+## How the main parts work
 
-ImpactMojo is a static HTML/CSS/JS site with no build step, backed by Supabase for authentication and Netlify for hosting. Premium tools are deployed as separate Netlify sites, each protected by a JWT auth-gate.
+### Flagship courses
 
-## System Diagram
+A course page in the repository is a shell. `js/course-loader.js` asks the `serve-course-content` function for the text of each module and puts it into the page. The first module is open to everybody.
 
-```
-┌──────────────────────────────────────────────────────────┐
-│                    impactmojo.in                         │
-│                  (Netlify — main site)                   │
-│                                                          │
-│  index.html ─── js/auth.js ──── Supabase Auth            │
-│                 js/router.js    (login, signup, profiles) │
-│                 js/premium.js                             │
-│                 js/resource-launch.js                     │
-└──────────┬───────────────────────────────────────────────┘
-           │
-           │ User clicks premium tool
-           ▼
-┌──────────────────────────────────────────────────────────┐
-│        Supabase Edge Function                            │
-│        mint-resource-token                               │
-│                                                          │
-│  1. Verify user session (access_token)                   │
-│  2. Check subscription_tier in profiles table            │
-│  3. Check subscription_status = 'active'                 │
-│  4. Verify tier permits requested resource               │
-│  5. Mint short-lived JWT (5 min, HMAC-SHA256)            │
-└──────────┬───────────────────────────────────────────────┘
-           │
-           │ window.open(resourceUrl + '?token=...')
-           ▼
-┌──────────────────────────────────────────────────────────┐
-│        Resource Site (private Netlify deployment)          │
-│        Netlify Edge Function: auth-gate.ts               │
-│                                                          │
-│  1. Check for resource_session cookie                     │
-│  2. If no cookie, check ?token= query parameter          │
-│  3. Verify JWT signature (same HMAC secret)              │
-│  4. Verify resource claim matches RESOURCE_ID            │
-│  5. Set 24h session cookie, redirect to clean URL        │
-│                                                          │
-│  No cookie + no token → redirect to login                │
-└──────────────────────────────────────────────────────────┘
-```
+### Plans
 
-## Key Design Decisions
+A reader's plan is stored in the `profiles` table. The names in the database are older than the names on the site.
 
-### Why no framework?
+| On the site | In the database |
+|---|---|
+| Learner | `explorer` |
+| Practitioner | `practitioner` |
+| Professional | `professional` |
+| Team | `organization` |
 
-ImpactMojo serves practitioners in South Asia, many on low-bandwidth connections and older devices. A vanilla HTML/CSS/JS site:
-- Loads fast with zero JS bundle overhead
-- Works on any browser without polyfills
-- Can be served as a static site with no build step
-- Is easy to understand and contribute to
+Pro Studio tools are pages on the main site, and `js/premium.js` asks for a plan at the point of export. The paid modules of Practice Packs are kept on the server and sent by `pack-content` after it has checked the reader's session. The DevEconomics Toolkit is the one tool on a separate site. The `mint-resource-token` function gives a reader a pass that lasts five minutes, and the toolkit exchanges it for a session of a day.
 
-### Why separate Netlify sites for premium tools?
+### Search
 
-Each premium tool (VaniScribe, Qual Lab, etc.) was built independently. Hosting them as separate sites:
-- Allows independent deployment and iteration
-- Isolates failures: one tool going down doesn't affect others
-- Makes the JWT auth-gate simple: one edge function per site
-- Allows different teams to own different tools
+`js/search.js` loads `data/search-index.json` when somebody opens search. A page that is missing from the index cannot be found.
 
-### Why JWT over session-based auth?
+### Working offline
 
-- **Stateless:** No database lookup on every resource site request
-- **Cross-domain:** Main site and resource sites are on different domains
-- **Short-lived:** 5-minute tokens limit exposure if intercepted
-- **Session cookies:** After initial JWT verification, a 24h cookie avoids re-authentication
+`service-worker.js` asks the network for a page first and uses a saved copy when there is no connection. Styles and scripts come from the saved copy first and are refreshed in the background. A flagship course can be saved whole.
 
-### Why Supabase?
+### Generated files
 
-- Free tier covers our auth needs
-- Built-in Row Level Security for profiles
-- Edge Functions for serverless JWT minting
-- PostgreSQL for structured data
-- Google OAuth + Magic Links out of the box
+Many list pages, the sitemap, share cards and parts of the catalogue are written by scripts. Edit the source and run the script. CI runs each one with `--check` and fails if the result is out of date.
 
-## Environment Variables
+## Secrets
 
-### Main site (impactmojo.in)
-No server-side env vars needed: Supabase credentials are in `js/auth.js` (public anon key only).
+Anything in a page or a script can be read by everybody, so only public keys belong there. Server keys are set in Netlify and Supabase and never committed. `.env.example` lists the names.
 
-### Supabase Edge Function (mint-resource-token)
-| Variable | Description |
-|----------|-------------|
-| `RESOURCE_TOKEN_SECRET` | HMAC-SHA256 signing key for JWTs |
-| `SUPABASE_URL` | Auto-provided by Supabase |
-| `SUPABASE_ANON_KEY` | Auto-provided by Supabase |
-| `SUPABASE_SERVICE_ROLE_KEY` | Auto-provided; reads profiles bypassing RLS |
+## Related
 
-### Resource Netlify sites (per site)
-| Variable | Description |
-|----------|-------------|
-| `RESOURCE_TOKEN_SECRET` | Same HMAC key as above |
-| `RESOURCE_ID` | Unique slug: `rq-builder`, `toc-workbench-pro`, `code-convert-pro`, `qual-insights`, `vaniscribe`, `devdata-practice`, `viz-cookbook`, `devecon-toolkit`, `field-notes-pro`, `toc-workshop-pro`, `logframe-pro`, `chart-selector-pro`, `stakeholder-pro`, `empathy-pro`, `policy-canvas-pro`, `ai-canvas-pro` |
-
-## Tier Access Control
-
-```
-explorer:      []  (free content only)
-practitioner:  [rq-builder, toc-workbench-pro]
-professional:  [rq-builder, toc-workbench-pro, code-convert-pro, qual-insights, vaniscribe,
-                devdata-practice, viz-cookbook, devecon-toolkit,
-                toc-workshop-pro, logframe-pro, chart-selector-pro, stakeholder-pro,
-                empathy-pro, policy-canvas-pro, ai-canvas-pro, field-notes-pro]
-organization:  [same as professional]
-```
-
-## Supabase Database Tables
-
-| Table | Purpose |
-|-------|---------|
-| `profiles` | User accounts, tier, streak, interests |
-| `user_progress` | Per-course progress tracking |
-| `bookmarks` | User bookmarks |
-| `user_notes` | Personal notes |
-| `certificates` | Issued certificates with badge metadata |
-| `payments` | Payment history |
-| `coaching_bookings` | Coaching session bookings |
-| `organizations` | Organization records |
-| `organization_members` | User ↔ org membership |
-| `learning_paths` | Custom org learning paths |
-| `learning_path_assignments` | Path ↔ user assignments with due dates |
-| `portfolio_items` | User portfolio entries |
-| `challenge_submissions` | Live case challenge submissions |
-| `challenge_requests` | Custom challenge requests from orgs |
-| `cohorts` | Training cohorts with start/end dates (v10.8.0) |
-| `cohort_members` | Cohort enrollment + progress tracking (v10.8.0) |
-| `cohort_discussions` | Discussion threads within cohorts (v10.8.0) |
-| `notifications` | In-app + email notification log (v10.8.0) |
-| `notification_preferences` | Per-user email opt-in/out (v10.8.0) |
-| `course_content` | Dynamic course HTML served via Edge Function |
-| `badge_shares` | Badge sharing tracking |
-
-## Supabase Edge Functions
-
-| Function | Purpose |
-|----------|---------|
-| `mint-resource-token` | JWT minting for premium resource access |
-| `issue-certificate` | Certificate issuance on course completion |
-| `game-agent` | MiroFish AI agent engine for games (multi-provider LLM) |
-| `serve-course-content` | Dynamic course content serving |
-| `send-notification` | Email notifications: streak reminders, cohort deadlines, manual (v10.8.0) |
-
-## File Structure
-
-See [README → Project Structure](https://github.com/ImpactMojo/ImpactMojo#project-structure) for the full directory layout.
+- [Deployment](deployment.md)
+- [API reference](api-reference.md)

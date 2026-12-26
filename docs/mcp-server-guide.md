@@ -1,44 +1,12 @@
-# MCP Server Guide
+# MCP server
 
-ImpactMojo has a **Model Context Protocol (MCP) server** that lets any AI assistant search and query the entire knowledge base programmatically.
+An MCP server lets an AI assistant look things up in a source directly, instead of answering from memory. Ours lets an assistant search ImpactMojo's courses, NudgeKit techniques, Dataverse and case challenges. It runs on your own computer.
 
-## What is MCP?
+[Model Context Protocol](https://modelcontextprotocol.io/) is an open standard, and any assistant that supports it can use the server.
 
-[Model Context Protocol](https://modelcontextprotocol.io/) is an open standard that lets AI assistants connect to external data sources and tools. Think of it as a USB port for AI: plug in the ImpactMojo MCP server, and your AI assistant can search our courses, BCTs, Dataverse, climate data, and more.
+## Install it
 
-## Available Tools (11)
-
-| Tool | What it does |
-|------|-------------|
-| `search_content` | Full-text search across 700+ content items |
-| `lookup_bct` | Get full BCT technique details (South Asian context, case studies) |
-| `search_bcts` | Search/filter 203 Behavior Change Techniques |
-| `list_bct_categories` | List all 26 BCT categories with counts |
-| `browse_dataverse` | Browse 373 tools, datasets, APIs by category |
-| `search_dataverse` | Keyword search across dataverse items |
-| `list_challenges` | List practice challenges by track/difficulty |
-| `get_challenge` | Full challenge with case context and rubric |
-| `list_courses` | 23 flagship and 84 foundational courses |
-| `get_game_info` | 16 economics games with AI agent personas |
-| `query_climate_data` | India GHG emissions from Climate TRACE |
-
-## Available Resources (3)
-
-| URI | Content |
-|-----|---------|
-| `impactmojo://overview` | Platform summary with content counts |
-| `impactmojo://catalog` | Full content catalog (courses, games, challenges) |
-| `impactmojo://tracks` | Learning track descriptions |
-
-## Install
-
-### Option A: From GitHub Packages
-
-```bash
-npm install @impactmojo/impactmojo-mcp-server --registry=https://npm.pkg.github.com
-```
-
-### Option B: From source
+You need Node.js.
 
 ```bash
 git clone https://github.com/ImpactMojo/ImpactMojo.git
@@ -47,52 +15,47 @@ npm install
 npm run build
 ```
 
-### 2. Connect to Claude Code
+It is also published on GitHub Packages as `@impactmojo/impactmojo-mcp-server`.
 
-```bash
-claude mcp add impactmojo -- node /path/to/ImpactMojo/mcp-server/dist/index.js
-```
-
-### 3. Connect to Claude Desktop
-
-Add to your `claude_desktop_config.json`:
+Then add it to your assistant's settings:
 
 ```json
 {
   "mcpServers": {
     "impactmojo": {
       "command": "node",
-      "args": ["/absolute/path/to/ImpactMojo/mcp-server/dist/index.js"]
+      "args": ["/full/path/to/ImpactMojo/mcp-server/dist/index.js"]
     }
   }
 }
 ```
 
-Config locations:
-- **macOS**: `~/Library/Application Support/Claude/claude_desktop_config.json`
-- **Linux**: `~/.config/Claude/claude_desktop_config.json`
-- **Windows**: `%APPDATA%\Claude\claude_desktop_config.json`
+## What it can do
 
-### 4. Test with MCP Inspector
+| Tool | What it returns |
+|---|---|
+| `search_content` | Items from across the site |
+| `list_courses` | Flagship and 101 courses |
+| `lookup_bct`, `search_bcts`, `list_bct_categories` | NudgeKit techniques |
+| `browse_dataverse`, `search_dataverse` | Dataverse entries |
+| `list_challenges`, `get_challenge` | Case challenges |
+| `get_game_info` | Simulations and their opponents |
+| `query_climate_data` | India's greenhouse gas emissions, from Climate TRACE |
 
-```bash
-npx @modelcontextprotocol/inspector node dist/index.js
-```
+It also offers an overview, the catalogue and the list of learning tracks as resources to read.
 
-## Example Queries
+## Try it
 
-Once connected, ask your AI assistant:
+- "Search ImpactMojo for material on self-help groups."
+- "Find Dataverse entries on Nepal that are free."
+- "Which NudgeKit techniques suit a problem of forgetting?"
 
-- "Search ImpactMojo for gender equity content"
-- "Look up BCT001: what's the South Asian context?"
-- "Find BCTs related to nutrition with strong evidence"
-- "What tools does the Dataverse have for climate data?"
-- "List all practice challenges for the MEL track"
-- "Show me India's power sector emissions"
+## Good to know
 
-## Architecture
+- The server reads the copy of the data you downloaded. Run `git pull` and build again to update it.
+- The assistant can still misread what it finds. Open the page it names.
 
-- **Stack**: TypeScript + `@modelcontextprotocol/sdk` over stdio transport
-- **Data**: Loads all JSON from `/data/` at startup (~750KB in memory)
-- **No network calls**: Pure local data serving, no database connections
-- **Source**: [`/mcp-server/`](https://github.com/ImpactMojo/ImpactMojo/tree/main/mcp-server)
+## Related
+
+- [API reference](api-reference.md)
+- [Dataverse](dataverse-guide.md), which lists MCP servers for other sources

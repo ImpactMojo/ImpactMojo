@@ -1,19 +1,13 @@
-## What does this PR do?
+## What changes for a reader
 
-Brief description of the change.
+<!-- One or two sentences. Cite the issue number if this fixes one. -->
 
-## Type of change
+## What you checked
 
-- [ ] Bug fix (broken link, layout, JS error)
-- [ ] New content (course, case study, translation)
-- [ ] New feature or tool
-- [ ] Accessibility improvement
-- [ ] Performance improvement
-- [ ] Documentation update
+- [ ] The checks in the README that fit this change
+- [ ] The page at phone width and at desktop width, in light and dark
+- [ ] The browser console, which shows no errors
+- [ ] Every figure or claim added has a source I opened
+- [ ] `data/counts.json` is updated, if content was added or removed
 
-## Checklist
-
-- [ ] Tested on desktop browser
-- [ ] Tested on mobile browser
-- [ ] No console errors
-- [ ] Links are working
+<!-- Add a screenshot if the look of a page changed. -->

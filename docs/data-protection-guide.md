@@ -73,9 +73,10 @@ These external services process some data on our behalf:
 |---------|---------|--------------|
 | **Google Analytics** | Usage analytics | Pages visited, device type and a random identifier, only if you accept |
 | **Netlify** | Website hosting and form processing | IP address, browser type and what you write in a form |
+| **jsDelivr, cdnjs and Google Fonts** | Some pages load code or fonts from them | IP address and browser type |
 | **Supabase** | Accounts and database | Name, email, a phone number if you give one, learning progress, and the IP address and browser used when you sign in |
 
-We don't share personal data with any other third parties.
+Some tools send what you type to an AI service, and a few open files from GitHub, webR or Open Library. The [full privacy policy](https://www.impactmojo.in/privacy-policy.html) lists every one and what it receives. We do not sell personal data.
 
 ---
 
