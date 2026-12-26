@@ -63,6 +63,14 @@ def art(kind, name, svg, w, h):
     return dict(file=f"{ART_DIR}/{kind}/{name}-{tag}.webp", svg=svg, w=w, h=h)
 
 
+def printed(kind, name, path, page, w, h):
+    """One page of a sheet as it prints. The name carries a hash of the sheet without
+    its asset stamps, so an edited sheet asks for a new picture."""
+    text = re.sub(r"\?v=\w+", "", (ROOT / path).read_text(encoding="utf-8"))
+    tag = hashlib.sha256(f"{page}|{w}|{text}".encode()).hexdigest()[:8]
+    return dict(file=f"{ART_DIR}/{kind}/{name}-{tag}.webp", sheet=path, page=page, w=w, h=h)
+
+
 def img(pic, cls, w, h, lazy=True, alt=""):
     load_ = ' loading="lazy"' if lazy else ""
     return f'<img class="{cls}" src="/{pic["file"]}" alt="{E(alt)}" width="{w}" height="{h}"{load_} decoding="async">'

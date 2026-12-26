@@ -1,8 +1,8 @@
-"""Handouts: five uses, the list of sheets by subject, and the drawn sheets."""
+"""Handouts: five uses, the list of sheets by subject, and pictures of the printed pages."""
 import os
 import re
 
-from .lib import E, ROOT, art, fail, img, js, load, plain
+from .lib import E, ROOT, fail, img, js, load, plain, printed
 
 # Folder of a sheet, and the address other pages use for it (handouts.html#...).
 TRACKS = {
@@ -53,38 +53,28 @@ def files():
             f'<h3>On other sites</h3><ul class="hfo">{out}</ul></section>')
 
 
-def body(kind):
-    r = lambda x, y, w, h, f="#dbe4f0": f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{f}"/>'
-    b = lambda x, y, w, h: f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="none" stroke="#94a3b8"/>'
-    if kind == "Worksheet":
-        return "".join(b(14, 58 + i * 34, 92, 26) + r(14, 52 + i * 34, 30 + i * 9, 3) for i in range(3))
-    if kind == "Checklist":
-        return "".join(b(14, 50 + i * 14, 8, 8) + r(28, 53 + i * 14, 50 + (i * 37) % 28, 3)
-                       + (f'<path d="M15.5 {54 + i * 14}l2.5 3l4 -7" stroke="#1d4ed8" stroke-width="2" fill="none"/>' if i < 3 else "")
-                       for i in range(7))
-    if kind == "Cheat sheet":
-        return "".join(b(14 + (i % 2) * 48, 50 + (i // 2) * 32, 44, 28) + r(18 + (i % 2) * 48, 55 + (i // 2) * 32, 22, 3, "#1d4ed8")
-                       + r(18 + (i % 2) * 48, 62 + (i // 2) * 32, 34, 2.5) + r(18 + (i % 2) * 48, 68 + (i // 2) * 32, 28, 2.5) for i in range(6))
-    if kind == "Problem set":
-        return "".join(f'<text x="14" y="{60 + i * 32}" font-size="11" font-weight="700" fill="#1d4ed8">{i + 1}</text>'
-                       + r(28, 53 + i * 32, 74, 3) + r(28, 60 + i * 32, 56, 3)
-                       + f'<path d="M28 {72 + i * 32}H104" stroke="#94a3b8" stroke-dasharray="2 2"/>' for i in range(3))
-    if kind == "Session notes":
-        return "".join(r(14, 50 + i * 7, 92 if i % 5 != 4 else 52, 2.6) for i in range(14))
-    if kind == "Facts at a glance":
-        return "".join(r(14 + i * 13, 140 - q, 9, q, "#1d4ed8" if i == 4 else "#dbe4f0") for i, q in enumerate((30, 46, 38, 62, 80, 54, 70)))
-    fail(f"data/handouts-cards.json: no sheet is drawn for the kind {kind!r}")
+# The two sheets that stand for each use, front one first.
+FANS = {
+    "Session notes": ("Instrumental variables, DiD, RDD and panel methods", "Monitoring and evaluation terms that get confused"),
+    "Problem set": ("Cross-tables, correlation and group comparisons", "Measuring poverty and inequality"),
+    "Worksheet": ("Research design worksheet", "Local application worksheet"),
+    "Checklist": ("Common econometrics mistakes and how to check for them", "Statistical assumptions checklist"),
+    "Cheat sheet": ("Econometrics formula sheet", "Choosing a two-variable test"),
+}
 
 
-def sheet(title, kind):
-    lines = [""]
-    for w in title.split():
-        if len(lines[-1]) + len(w) > 17 and lines[-1]:
-            lines.append("")
-        lines[-1] = (lines[-1] + " " + w).strip()
-    text = "".join(f'<text x="14" y="{20 + i * 11}" font-size="9.5" font-weight="700" fill="#1e293b">{E(x)}</text>' for i, x in enumerate(lines[:3]))
-    return (f'<svg viewBox="0 0 120 160"><rect width="120" height="160" fill="#ffffff"/>{text}'
-            f'<path d="M14 44H106" stroke="#1e293b" stroke-width="1.5"/>{body(kind)}</svg>')
+def name_of(h):
+    return re.sub(r"\.html$", "", os.path.basename(h["file"])).lower().replace("_", "-")
+
+
+def fan(rows, kind):
+    out = []
+    for title in FANS[kind]:
+        h = next((x for x in rows if plain(x["title"]) == title and x["kind"] == kind), None)
+        if not h:
+            fail(f"scripts/landing/rooms/handouts.py: FANS names a {kind.lower()} that is not listed: {title}")
+        out.append(printed("handouts", name_of(h) + "-large", h["file"], h.get("shows", 1), 480, 679))
+    return out
 
 
 def build():
@@ -105,25 +95,26 @@ def build():
         if folder not in TRACKS:
             fail(f"{h['file']}: no track address for the folder {folder!r}")
         slug = TRACKS[folder][0]
-        pic = art("handouts", re.sub(r"\.html$", "", os.path.basename(h["file"])).lower().replace("_", "-"), sheet(plain(h["title"]), h["kind"]), 240, 320)
+        pic = printed("handouts", name_of(h), h["file"], h.get("shows", 1), 288, 407)
         pics.append(pic)
         if h["topic"] != last:
             last = h["topic"]
             items.append(f'<li class="hs" data-ht="{E(last)}">{E(last)}</li>')
         time = f", about {h['minutes']} minutes" if h["minutes"] else ""
         url = "/" + h["file"].replace(" ", "%20")
-        items.append(f'<li data-t="{E(h["topic"])}" data-k="{E(h["kind"])}" data-tr="{slug}">{img(pic, "pp", 58, 77)}'
+        items.append(f'<li data-t="{E(h["topic"])}" data-k="{E(h["kind"])}" data-tr="{slug}"><a class="pl" href="{E(url)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">{img(pic, "pp", 288, 407)}</a>'
                      f'<div><a href="{E(url)}" target="_blank" rel="noopener">{E(plain(h["title"]))}</a><p>{E(plain(h["does"]))}</p><small>{E(h["kind"])}{time}</small></div>'
                      f'<label><input type="checkbox" data-i="{n}" aria-label="Add {E(plain(h["title"]))} to print"></label></li>')
     many = lambda k: sum(h["kind"] == k for h in rows)
-    first = lambda k: next(p for h, p in zip(rows, pics) if h["kind"] == k)
-    uses = "".join(f'<li><button type="button" data-hk="{k}" aria-pressed="false"><span class="fan">{img(first(k), "pp", 240, 320, lazy=False)}</span><b>{t}</b>'
+    fans = {k: fan(rows, k) for _, k, _ in USES}
+    pics += [p for f in fans.values() for p in f]
+    uses = "".join(f'<li><button type="button" data-hk="{k}" aria-pressed="false"><span class="fan">{"".join(img(p, "pp", 480, 679, lazy=False) for p in reversed(fans[k]))}</span><b>{t}</b>'
                    f'<small>{d}, {many(k)} sheets</small></button></li>' for t, k, d in USES)
     chips = "".join(f'<button type="button" data-hs="{E(t)}" aria-pressed="false">{E(t)}</button>' for t in topics)
     main = f"""<div class="hero slim"><h1>Handouts</h1>
 <p class="lede">{len(rows)} free sheets to print, fill in and pass round. Choose what you need the paper for, then tick the ones you want and print them together. There is also a <a href="#files">data analysis workbook</a> for Excel.</p></div>
 <ul class="uses">{uses}</ul>
-<div class="find"><label for="hq">Find a handout</label><input id="hq" type="search" placeholder="Try regression, RTI or stunting" autocomplete="off"></div>
+<div class="find"><label for="hq">Find a handout</label><input id="hq" type="search" placeholder="Try regression, RTI or poverty" autocomplete="off"></div>
 <div class="chips" role="group" aria-label="Choose a subject"><button type="button" data-hs="" aria-pressed="true">All subjects</button>{chips}</div>
 <p class="cnt"><span id="hcnt" aria-live="polite">{len(rows)} sheets</span> <button type="button" class="lnk" id="hall" hidden>Show all the sheets</button></p>
 <ul class="hl" id="hl">

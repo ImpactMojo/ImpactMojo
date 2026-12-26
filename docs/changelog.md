@@ -2,6 +2,21 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.457.1 - December 26, 2026 (Handouts show the real sheets)
+
+### Changed
+
+- **Dojos** is in the Learn menu, beside Case Challenges.
+- **Handouts** shows a picture of each sheet as it prints, in place of a drawn outline.
+- **Case Challenges** opens with a different case each time the page is loaded. Ten cases take turns, and none comes back until all ten have been shown.
+- **The menu heading for plans, workshops, webinars and coaching is now Services.** It was Work with Us.
+- **Workshops, webinars and coaching** no longer show initials in circles beside the names of the people who teach.
+- **Related Projects** has new pictures of all 17 sites, because several had been redesigned since the old ones were taken.
+
+### Fixed
+
+- The language button no longer prints on top of a handout. (#1552)
+
 ## v10.457.0 - December 26, 2026 (Front pages, About and seven projects at their own addresses)
 
 ### For Learners

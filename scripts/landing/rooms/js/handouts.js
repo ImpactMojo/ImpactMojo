@@ -2,8 +2,8 @@
   var d = document, I = function (i) { return d.getElementById(i); }, $ = function (s) { return [].slice.call(d.querySelectorAll(s)); };
   var TRACKS = @@TRACKS@@, kind = '', topic = '', track = '', q = I('hq');
   var rows = $('#hl li[data-k]').map(function (l) {
-    return { li: l, box: l.querySelector('input'), a: l.querySelector('a'),
-      text: (l.querySelector('div').textContent + ' ' + l.dataset.t + ' ' + TRACKS[l.dataset.tr] + ' ' + decodeURIComponent(l.querySelector('a').pathname).replace(/[_/]/g, ' ')).toLowerCase() };
+    return { li: l, box: l.querySelector('input'), a: l.querySelector('div a'),
+      text: (l.querySelector('div').textContent + ' ' + l.dataset.t + ' ' + TRACKS[l.dataset.tr] + ' ' + decodeURIComponent(l.querySelector('div a').pathname).replace(/[_/]/g, ' ')).toLowerCase() };
   });
   function press(sel, on) { $(sel).forEach(function (b) { b.setAttribute('aria-pressed', on(b)); }); }
   function list() {
