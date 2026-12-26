@@ -227,7 +227,7 @@ DECK = {
                   "own 101 deck, as do MEL, cost-effectiveness, fundraising and safeguarding. "
                   "Links are on the final content slide."),
                pp("amber", "Illustrative examples",
-                  "Where a slide uses an invented district, budget or programme to teach a "
+                  "Where a slide uses a dummy district, budget or programme to teach a "
                   "method, it is labelled Illustrative. Every named programme, figure and law "
                   "cited is real and carries its source.")),
         ]),

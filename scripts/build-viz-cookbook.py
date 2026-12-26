@@ -4,9 +4,11 @@
 The recipes come from the DevData Practice repository (docs/charts.html), whose
 tests run every one. Until 25 December 2026 this page held its own older copy,
 and 34 of the 63 raised an error (#1510). The pictures in
-assets/images/cookbook/ are drawn by running each recipe on the datasets at
-their default size and seed. When a recipe changes there, change it here and
-draw its picture again.
+assets/images/cookbook/ are drawn by scripts/viz-cookbook/draw.py, which runs each
+recipe on the datasets at their default size and seed after the style in
+scripts/viz-cookbook/style.txt. The recipes here differ from that repository's only
+in colour, figure size and legend position. When a recipe changes there, change it
+here and run draw.py again. The page's script is js/viz-cookbook.js.
 
 --check fails when the page is stale, or a recipe has no picture, a repeated id,
 or a picture whose size differs from the one recorded.
@@ -14,7 +16,6 @@ or a picture whose size differs from the one recorded.
 import html
 import json
 import pathlib
-import re
 import struct
 import sys
 
@@ -23,6 +24,9 @@ PAGE = ROOT / 'premium-tools' / 'viz-cookbook.html'
 DATA = ROOT / 'data' / 'viz-cookbook.json'
 PICS = ROOT / 'assets' / 'images' / 'cookbook'
 e = html.escape
+sys.path.insert(0, str(ROOT / 'scripts' / 'landing'))
+import common  # noqa: E402
+common.OWN_CSS = '/css/viz-cookbook.css'
 
 QUESTIONS = [('compare', 'How do groups compare?'), ('relate', 'Are two things related?'),
              ('compose', 'What is it made of?'), ('trend', 'How does it change over time?'),
@@ -64,159 +68,84 @@ def webp_size(path):
     return [(n & 0x3fff) + 1, ((n >> 14) & 0x3fff) + 1]
 
 
-CSS = '''
-*{box-sizing:border-box}
-:root{--c-bg:#FFFFFF;--c-ink:#0F172A;--c-soft:#475569;--c-line:#CBD5E1;--c-hair:#E2E8F0;--c-link:#075985;--c-fill:#0369A1;--c-code:#F1F5F9;--c-mark:#E0F2FE}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c-bg:#0F172A;--c-ink:#F1F5F9;--c-soft:#B6C2D1;--c-line:#475569;--c-hair:#334155;--c-link:#7DD3FC;--c-code:#1E293B;--c-mark:#0C4A6E}}
-html[data-theme="dark"],html.dark{--c-bg:#0F172A;--c-ink:#F1F5F9;--c-soft:#B6C2D1;--c-line:#475569;--c-hair:#334155;--c-link:#7DD3FC;--c-code:#1E293B;--c-mark:#0C4A6E}
-body{margin:0;background:var(--c-bg);color:var(--c-ink);font:400 16px/1.6 'Inter',system-ui,sans-serif}
-.ck{padding-bottom:64px}
-.ck h2{font:700 24px/1.25 'Amaranth','Inter',sans-serif;margin:0 0 6px}
-.ck-note{max-width:none;margin-top:12px!important;color:var(--c-soft);font-size:15px;margin:0}
-.ck a{color:var(--c-link)}
-.ck-find{margin-top:32px}
-.ck-qs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding:0;border:0}
-.ck-qs legend{font-weight:600;margin-bottom:8px;padding:0}
-.ck-qs button{font:500 15px/1.2 'Inter',sans-serif;color:var(--c-ink);background:none;border:1px solid var(--c-line);border-radius:4px;padding:10px 12px;min-height:42px;cursor:pointer}
-.ck-qs button[aria-pressed="true"]{background:var(--c-fill);border-color:var(--c-fill);color:#fff}
-.ck-row{display:grid;grid-template-columns:1.4fr 1fr 1fr auto;gap:10px 14px;align-items:end}
-.ck-row label{display:block;font-size:14px;color:var(--c-soft)}
-.ck-row input,.ck-row select{display:block;width:100%;margin-top:4px;min-height:44px;padding:8px 10px;font:400 16px 'Inter',sans-serif;color:var(--c-ink);background:var(--c-bg);border:1px solid var(--c-line);border-radius:4px}
-.ck-count{font-size:15px;color:var(--c-soft);margin:0;padding-bottom:10px;white-space:nowrap}
-.ck-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:34px 26px;list-style:none;margin:24px 0 0;padding:0}
-.ck-item[hidden],.ck-none[hidden]{display:none}
-.ck-item button{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
-.ck-pic{display:block;background:#fff;border:1px solid var(--c-hair);aspect-ratio:4/3;padding:10px}
-.ck-pic img{display:block;width:100%;height:100%;object-fit:contain}
-.ck-item button:hover .ck-pic{border-color:var(--c-fill)}
-.ck-t{display:block;font:600 17px/1.35 'Inter',sans-serif;margin:12px 0 4px}
-.ck-item button:hover .ck-t{text-decoration:underline}
-.ck-s{display:block;font-size:15px;line-height:1.5;color:var(--c-soft)}
-.ck-m{display:block;font-size:14px;color:var(--c-soft);margin-top:8px}
-.ck-more{display:block;margin:32px auto 0;font:600 16px/1.2 'Inter',sans-serif;color:#fff;background:var(--c-fill);border:0;border-radius:4px;padding:14px 22px;min-height:48px;cursor:pointer}.ck-more[hidden]{display:none}
-.ck :focus-visible,.ck-dlg :focus-visible{outline:3px solid #38BDF8;outline-offset:3px}
-.ck-guide{border-top:2px solid var(--c-ink);margin-top:56px;padding-top:18px}
-.ck-guide dl{margin:18px 0 0}
-.ck-guide dl div{display:grid;grid-template-columns:130px 1fr 1fr;gap:4px 24px;border-top:1px solid var(--c-hair);padding:12px 0}
-.ck-guide dt{font-weight:600}.ck-guide dd{margin:0;font-size:15px}
-.ck-dlg{width:min(1080px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);padding:0;border:1px solid var(--c-line);border-radius:6px;background:var(--c-bg);color:var(--c-ink);overflow:auto}
-.ck-dlg::backdrop{background:rgba(15,23,42,.7)}
-.ck-top{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--c-bg);border-bottom:1px solid var(--c-hair);padding:12px 20px}
-.ck-top h2{font:700 20px/1.3 'Amaranth','Inter',sans-serif;margin:0}
-.ck-dlg .ck-b{font:600 15px/1.2 'Inter',sans-serif;min-height:42px;padding:9px 14px;border-radius:4px;border:1px solid var(--c-line);background:none;color:var(--c-ink);cursor:pointer;flex:none}
-.ck-dlg .ck-copy{background:var(--c-fill);border-color:var(--c-fill);color:#fff}
-.ck-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;padding:20px}
-.ck-two>div{min-width:0}
-.ck-two img{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--c-hair);padding:10px}
-.ck-two h3{font:600 15px/1.4 'Inter',sans-serif;margin:16px 0 2px}.ck-two p{margin:0;font-size:15px}
-.ck-two code{font:400 13.5px/1.6 ui-monospace,'JetBrains Mono',monospace}
-.ck-two pre{margin:0 0 12px;padding:14px;background:var(--c-code);overflow:auto;max-height:52vh;border-radius:4px}
-@media (max-width:900px){.ck-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ck-row{grid-template-columns:1fr 1fr}.ck-row .ck-w{grid-column:1/-1}.ck-count{padding:0;grid-column:1/-1}.ck-two{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:560px){.ck-grid{grid-template-columns:minmax(0,1fr);gap:30px}.ck-qs button{padding:9px 10px;font-size:14.5px}.ck-guide dl div{grid-template-columns:1fr}.ck-two{padding:14px}.ck-top{padding:10px 14px}}
-'''
-
-JS = r'''
-(function(){
-  var items=[].slice.call(document.querySelectorAll('.ck-item')),q='',$=function(i){return document.getElementById(i)};
-  var s=$('ckSearch'),d=$('ckSet'),c=$('ckChart'),count=$('ckCount'),none=$('ckNone'),dlg=$('ckDialog'),data=null,open=null,all=false,more=$('ckMore');
-  function draw(){
-    var t=s.value.toLowerCase().trim(),n=0;
-    items.forEach(function(x){
-      var ok=(!q||x.dataset.q===q)&&(!d.value||x.dataset.d===d.value)&&(!c.value||x.dataset.c===c.value)&&(!t||x.textContent.toLowerCase().indexOf(t)>=0||x.dataset.k.indexOf(t)>=0);
-      if(ok)n++;x.hidden=!ok||(!all&&!q&&!t&&!d.value&&!c.value&&n>12);
-    });
-    more.hidden=all||!!(q||t||d.value||c.value);
-    count.textContent=n+' of '+items.length+' charts';none.hidden=n>0;
-  }
-  [].forEach.call(document.querySelectorAll('.ck-qs button'),function(b){b.addEventListener('click',function(){
-    q=b.dataset.v;[].forEach.call(document.querySelectorAll('.ck-qs button'),function(o){o.setAttribute('aria-pressed',o===b)});draw();});});
-  more.addEventListener('click',function(){all=true;draw();items[12].querySelector('button').focus()});
-  s.addEventListener('input',draw);d.addEventListener('change',draw);c.addEventListener('change',draw);
-  function get(){return data?Promise.resolve(data):fetch('/data/viz-cookbook.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){data=j;return j})}
-  function show(id){
-    var li=document.getElementById(id);if(!li||!li.classList.contains('ck-item'))return;
-    get().then(function(j){
-      var r=j.filter(function(x){return x.id===id})[0];if(!r)return;open=r;
-      $('ckName').textContent=r.title;var im=$('ckImg');im.src=li.querySelector('img').getAttribute('src');im.alt=r.title;im.width=r.size[0];im.height=r.size[1];
-      $('ckShows').textContent=r.shows;$('ckTip').textContent=r.tip;$('ckCols').textContent=r.columns.join(', ');$('ckFile').textContent=r.dataset+'.csv';
-      $('ckCode').textContent=code(r);$('ckCopy').firstChild.textContent='Copy the code';
-      if(!dlg.open)dlg.showModal();dlg.scrollTop=0;history.replaceState(null,'','#'+id);
-    }).catch(function(){location.hash='';count.textContent='The code did not load. Check your connection and try again.'});
-  }
-  function code(r){return 'import pandas as pd\nimport numpy as np\nimport seaborn as sns\nimport matplotlib.pyplot as plt\n\n'+r.code}
-  items.forEach(function(x){x.querySelector('button').addEventListener('click',function(){show(x.id)})});
-  $('ckClose').addEventListener('click',function(){dlg.close()});
-  dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
-  dlg.addEventListener('close',function(){history.replaceState(null,'',location.pathname+location.search)});
-  $('ckCopy').addEventListener('click',function(){
-    if(!open)return;
-    var b=this;navigator.clipboard.writeText(code(open)).then(function(){b.firstChild.textContent='Copied'});
-  });
-  if(location.hash)show(location.hash.slice(1));
-  window.addEventListener('hashchange',function(){if(location.hash)show(location.hash.slice(1))});
-  draw();
-})();
-'''
+GLYPHS = {
+    'bar': '<path d="M5 27V13h7v14zM16 27V5h7v22zM27 27V17h7v10z"/>',
+    'histogram': '<path d="M3 27v-5h5v5zM9 27V15h5v12zM15 27V5h5v22zM21 27V10h5v17zM27 27v-8h5v8zM33 27v-3h4v3z"/>',
+    'box': '<path class="o" d="M11 4v5M11 21v6M7 4h8M7 27h8M29 8v5M29 22v4M25 8h8M25 26h8"/><path d="M6 9h10v12H6zM24 13h10v9H24z"/><path class="k" d="M6 15h10M24 18h10"/>',
+    'scatter': '<path d="M7 22a2.4 2.4 0 1 0 .1 0zM13 17a2.4 2.4 0 1 0 .1 0zM17 21a2.4 2.4 0 1 0 .1 0zM21 12a2.4 2.4 0 1 0 .1 0zM26 15a2.4 2.4 0 1 0 .1 0zM29 7a2.4 2.4 0 1 0 .1 0zM35 5a2.4 2.4 0 1 0 .1 0z"/>',
+    'line': '<path class="o" d="M4 24l8-7 7 4 8-12 9-4"/>',
+    'heatmap': '<path d="M5 4h9v7H5zM26 12h9v7h-9zM15.5 20h9v7h-9z"/><path class="f" d="M15.5 4h9v7h-9zM26 4h9v7h-9zM5 12h9v7H5zM15.5 12h9v7h-9zM5 20h9v7H5zM26 20h9v7h-9z"/>',
+    'stacked_bar': '<path d="M5 27V18h8v9zM16 27V14h8v13zM27 27V20h8v7z"/><path class="f" d="M5 17V5h8v12zM16 13V5h8v8zM27 19V5h8v14z"/>',
+    'violin': '<path d="M11 3c1 5 6 7 6 13s-5 7-6 12c-1-5-6-6-6-12s5-8 6-13zM29 3c1 7 4 8 4 11s-3 7-4 14c-1-7-4-11-4-14s3-4 4-11z"/>',
+    'lollipop': '<path class="o" d="M4 7h26M4 16h17M4 25h10"/><path d="M31 3.5a3.5 3.5 0 1 0 .1 0zM22 12.5a3.5 3.5 0 1 0 .1 0zM15 21.5a3.5 3.5 0 1 0 .1 0z"/>',
+    'density': '<path class="f" d="M3 27c9 0 8-20 15-20s7 20 19 20z"/><path class="o" d="M3 27c9 0 8-20 15-20s7 20 19 20"/>',
+    'paired_bar': '<path d="M4 27V12h6v15zM22 27V6h6v21z"/><path class="f" d="M11 27V17h6v10zM29 27V14h6v13z"/>',
+    'area': '<path class="f" d="M3 27V20l9-5 9 3 8-8 8 2v15z"/><path class="o" d="M3 20l9-5 9 3 8-8 8 2"/>',
+    'table': '<path class="o" d="M5 5h30v21H5zM5 12h30M5 19h30M16 5v21"/><path d="M5 5h30v7H5z"/>'}
+QGLYPH = {'compare': 'paired_bar', 'relate': 'scatter', 'compose': 'stacked_bar', 'trend': 'line', 'distribute': 'density'}
+FIRST = 'consumption-inequality-across-wealth-quintiles'
+STYLE = (ROOT / 'scripts' / 'viz-cookbook' / 'style.txt').read_text(encoding='utf-8')
 
 
-def card(r):
-    return (f'<li class="ck-item" id="{r["id"]}" data-q="{r["question"]}" data-d="{r["dataset"]}" data-c="{r["chart"]}" '
-            f'data-k="{e(" ".join(r["columns"]).lower())}"><button type="button" aria-haspopup="dialog">'
-            f'<span class="ck-pic"><img src="/assets/images/cookbook/{r["id"]}.webp" alt="" width="{r["size"][0]}" height="{r["size"][1]}" loading="lazy" decoding="async"></span>'
-            f'<span class="ck-t">{e(r["title"])}</span><span class="ck-s">{e(r["shows"])}</span>'
-            f'<span class="ck-m">{CHARTS[r["chart"]]}, {e(name(r["dataset"]))}</span></button></li>')
+def glyph(kind):
+    return f'<svg class="g" viewBox="0 0 40 31" aria-hidden="true">{GLYPHS[kind]}</svg>'
+
+
+def entry(r):
+    return (f'<li data-q="{r["question"]}" data-c="{r["chart"]}" data-kind="{CHARTS[r["chart"]]}" data-k="{e((name(r["dataset"]) + " " + CHARTS[r["chart"]] + " " + " ".join(r["columns"])).lower())}">'
+            f'<a href="#{r["id"]}"{" aria-current=true" if r["id"] == FIRST else ""}>{glyph(r["chart"])}<span><b>{e(r["title"])}</b><small>{e(name(r["dataset"]))}</small></span></a></li>')
 
 
 def body(R):
-    sets = sorted({r['dataset'] for r in R}, key=name)
-    charts = sorted({r['chart'] for r in R}, key=CHARTS.get)
-    qs = '<button type="button" data-v="" aria-pressed="true">Show all</button>' + ''.join(
-        f'<button type="button" data-v="{k}" aria-pressed="false">{e(v)}</button>' for k, v in QUESTIONS)
-    guide = ''.join(f'<div><dt>{a}</dt><dd>{b}</dd><dd>{c}</dd></div>' for a, b, c in GUIDE)
-    return f'''<main class="page ck" id="main">
-<div class="hero"><h1>Visualization Cookbook</h1>
-<p class="lede">{len(R)} charts for survey and programme data, each with the Python that draws it. Find the one that answers your question, then change the column names to yours.</p>
-<p class="ck-note">The data in the pictures is simulated and comes from <a href="/premium-tools/devdata-practice.html">DevData Practice</a>, so you can run every recipe before you try it on your own survey. Every recipe is free to read, copy and use.</p></div>
-<section class="ck-find" aria-label="Find a chart">
-<fieldset class="ck-qs"><legend>What do you want to know?</legend>{qs}</fieldset>
-<div class="ck-row">
-<label class="ck-w">Search<input type="search" id="ckSearch" placeholder="wage, stunting, trust" autocomplete="off"></label>
-<label>Dataset<select id="ckSet"><option value="">All datasets</option>{''.join(f'<option value="{k}">{e(name(k))}</option>' for k in sets)}</select></label>
-<label>Chart<select id="ckChart"><option value="">All charts</option>{''.join(f'<option value="{k}">{CHARTS[k]}</option>' for k in charts)}</select></label>
-<p class="ck-count" id="ckCount" role="status">{len(R)} charts</p>
+    n = {k: sum(r['question'] == k for r in R) for k, _ in QUESTIONS}
+    qs = f'<button type="button" data-v="" aria-pressed="true">All {len(R)}</button>' + ''.join(
+        f'<button type="button" class="q-{k}" data-v="{k}" aria-pressed="false">{glyph(QGLYPH[k])}<span>{e(v)} <small>{n[k]}</small></span></button>' for k, v in QUESTIONS)
+    keys = {v: k for k, v in CHARTS.items()}
+    guide = ''.join(
+        f'<li>{glyph(keys.get(a, "table"))}<div><h3>{a}</h3><p>{b}</p><p class="how">{c}</p>'
+        + (f'<button type="button" data-c="{keys[a]}">See the {sum(r["chart"] == keys[a] for r in R)} recipes</button>' if a in keys else '')
+        + '</div></li>' for a, b, c in GUIDE)
+    f = next(r for r in R if r['id'] == FIRST)
+    return f'''<div class="hero"><h1>Visualization Cookbook</h1>
+<p class="lede">{len(R)} charts for survey and programme data. Pick one, type in your own file and column names, and copy Python that fits your data. Free.</p></div>
+<section class="cb" aria-label="Find a recipe">
+<div class="cb-q" role="group" aria-label="What do you want to know?">{qs}</div>
+<div class="cb-in">
+<nav class="cb-list" aria-label="Recipes"><label for="ckSearch">Search the recipes</label><input type="search" id="ckSearch" placeholder="wage, stunting, trust" autocomplete="off">
+<p id="ckCount" role="status">{len(R)} recipes</p>
+<ul id="ckList" tabindex="-1">
+{chr(10).join(entry(r) for r in R)}
+</ul></nav>
+<article class="cb-book" id="ckBook" aria-labelledby="ckName">
+<div class="cb-l"><p class="cb-kind" id="ckKind">{CHARTS[f["chart"]]}, {e(name(f["dataset"]))}</p>
+<h2 id="ckName" tabindex="-1">{e(f["title"])}</h2>
+<img id="ckImg" src="/assets/images/cookbook/{f["id"]}.webp" alt="{e(f["shows"])}" width="{f["size"][0]}" height="{f["size"][1]}">
+<h3>What it shows</h3><p id="ckShows">{e(f["shows"])}</p>
+<h3>When you draw it</h3><p id="ckTip">{e(f["tip"])}</p></div>
+<div class="cb-r"><h3>Ingredients</h3><p class="cb-say">Type your own names here and the code below changes with them.</p>
+<div class="cb-ing" id="ckIng"></div>
+<h3>Method</h3>
+<div class="cb-code"><pre tabindex="0" aria-label="Python code"><code id="ckCode">{e(f["code"])}</code></pre></div>
+<div class="cb-go"><button type="button" class="btn" id="ckCopy">Copy the recipe</button><label><input type="checkbox" id="ckSty" checked> with the colours and lettering you see here</label></div></div>
+<div class="cb-turn"><button type="button" id="ckPrev">Previous recipe</button><button type="button" id="ckNext">Next recipe</button></div>
+</article>
 </div>
-<ul class="ck-grid">
-{chr(10).join(card(r) for r in R)}
-</ul>
-<button type="button" class="ck-more" id="ckMore" hidden>Show all {len(R)} charts</button>
-<p class="ck-none" id="ckNone" hidden>No chart matches. Clear the search or choose another question.</p>
 </section>
-<section class="ck-guide" id="guide">
-<h2>Which chart to use</h2>
-<p class="ck-note">Decide what you want to say first, and pick the chart that says it. Give the reader something to compare each number with, such as a target, a threshold or last year. The advice draws on <a href="https://www.chartosaur.com/playbook" target="_blank" rel="noopener">Chartosaur's Present with Data Playbook</a>.</p>
-<dl>{guide}</dl>
+<section class="cb-set" aria-labelledby="cb-seth"><h2 id="cb-seth">Before you start</h2>
+<p>You need Python with two libraries: <code>pip install pandas seaborn</code>. The pictures use simulated data from <a href="/premium-tools/devdata-practice.html">DevData Practice</a>. Download a dataset there to run a recipe exactly as it is printed, then swap in your own survey.</p></section>
+<section class="cb-guide" id="guide" aria-labelledby="cb-gh">
+<h2 id="cb-gh">Which chart to use</h2>
+<p class="note">Decide what you want to say first, and pick the chart that says it. Give the reader something to compare each number with, such as a target, a threshold or last year. The advice draws on <a href="https://www.chartosaur.com/playbook" target="_blank" rel="noopener">Chartosaur&rsquo;s Present with Data Playbook</a>.</p>
+<ul>{guide}</ul>
 </section>
-</main>
-<dialog class="ck-dlg" id="ckDialog" aria-labelledby="ckName">
-<div class="ck-top"><h2 id="ckName">Recipe</h2><button type="button" class="ck-b" id="ckClose">Close</button></div>
-<div class="ck-two"><div><img id="ckImg" src="/assets/images/cookbook/{R[0]["id"]}.webp" alt="" width="{R[0]["size"][0]}" height="{R[0]["size"][1]}" loading="lazy">
-<h3>What it shows</h3><p id="ckShows"></p><h3>When you draw it</h3><p id="ckTip"></p><h3>Columns it uses</h3><p><code id="ckCols"></code> from <code id="ckFile"></code></p></div>
-<div><pre tabindex="0" aria-label="Python code"><code id="ckCode"></code></pre><button type="button" class="ck-b ck-copy" id="ckCopy">Copy the code</button></div></div>
-</dialog>
-<script>{JS}</script>
-'''
+<script type="text/plain" id="ckStyle">{STYLE}</script>'''
 
 
 def build():
     R = json.loads(DATA.read_text(encoding='utf-8'))
-    s = PAGE.read_text(encoding='utf-8')
-    s = re.sub(r'<style>.*?</style>', lambda m: f'<style>{CSS}</style>', s, count=1, flags=re.S)
-    s = re.sub(r'<link rel="stylesheet" href="/css/premium-shell\.css[^>]*>\n?', '', s)
-    if '/css/landing.css' not in s:
-        s = s.replace('<style>', '<link rel="stylesheet" href="/css/landing.css">\n<style>', 1)
-    a = s.index('<body')
-    b = s.index('<!-- ImpactMojo auth + premium')
-    return s[:a] + '<body class="lp">\n' + body(R) + s[b:], R
+    page = common.page(PAGE.read_text(encoding='utf-8'), body(R))
+    page = page.replace('</body>', '<script src="/js/viz-cookbook.js" defer></script>\n</body>')
+    return common.stamp(page), R
 
 
 def main():
@@ -232,7 +161,7 @@ def main():
             bad.append(f'{r["id"]}: picture is {webp_size(p)}, data says {r["size"]}')
     bad += [f'picture with no recipe: {p.name}' for p in PICS.glob('*') if p.stem not in ids]
     if '--check' in sys.argv:
-        if page != PAGE.read_text(encoding='utf-8'):
+        if common.unstamp(page) != common.unstamp(PAGE.read_text(encoding='utf-8')):
             bad.append('premium-tools/viz-cookbook.html is stale. Run python3 scripts/build-viz-cookbook.py')
     elif not bad:
         PAGE.write_text(page, encoding='utf-8')

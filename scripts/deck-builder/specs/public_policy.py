@@ -529,7 +529,7 @@ DECK = {
             B("Incremental thinking is easy to see in public budgets. Departments usually start "
               "from the previous year's allocation and argue over the change, because rebuilding "
               "every line from zero each year is beyond any finance ministry. The example below is "
-              "invented for teaching; it shows the logic, and its numbers come from no real "
+              "a dummy example for teaching; it shows the logic, and its numbers come from no real "
               "budget."),
             T(["Budget line (Illustrative)", "Last year (Rs crore)", "This year (Rs crore)", "Change"],
               [["Scheme A, established", "1,000", "1,060", "+6%"],
@@ -1026,7 +1026,7 @@ DECK = {
               "notes that coping routines can control clients, ration services by imposing time or "
               "money costs, and sort clients into more and less deserving. Lipsky himself said "
               "coping may \"widen the gap between policy as written and policy as performed\". "
-              "The examples below are invented to show the mechanisms; they describe no real "
+              "The examples below are dummy examples to show the mechanisms; they describe no real "
               "office."),
             T(["Coping routine (Illustrative)", "How it looks on the ground", "Effect on the policy"],
               [["Rationing by queue", "Applications accepted only one morning a week",
@@ -1479,7 +1479,7 @@ DECK = {
             B("A stakeholder map lists everyone who can affect or is affected by a policy, then "
               "places them by how much power they hold and how strongly the issue affects them. "
               "The grid tells you whom to keep closely engaged and whom to keep informed. The "
-              "placements below are an invented example for a plastic ban, used to show the "
+              "placements below are a dummy example for a plastic ban, used to show the "
               "method."),
             TC([P("red", "High power, high interest (Illustrative)",
                   "Plastic manufacturers' associations; State Pollution Control Boards; "
@@ -1602,7 +1602,7 @@ DECK = {
 
         S("Worked example", "Options appraisal: exclusion at ration shops (Illustrative)", [
             B("A district team finds that some eligible families are turned away when fingerprint "
-              "authentication fails at ration shops. The options and scores below are invented to "
+              "authentication fails at ration shops. The options and scores below are dummy data to "
               "show the method; real scores need local data. Scores run from 1 (poor) to 3 "
               "(good) on each criterion."),
             T(["Option (Illustrative)", "Reduces exclusion", "Controls leakage", "Cost", "Feasible now"],
@@ -1713,7 +1713,7 @@ DECK = {
         S("Writing", "Writing rules for briefs", [
             B("Officials read briefs quickly, often on a phone. Plain words, short sentences and "
               "numbers with sources make a brief easier to act on and harder to dismiss. The "
-              "before-and-after example is invented to show the difference."),
+              "before-and-after example is a dummy example to show the difference."),
             TC([P("red", "Before (Illustrative)",
                   "\"It may be observed that a significant number of beneficiaries may be "
                   "experiencing challenges with regard to accessing entitlements.\"")],
@@ -1739,7 +1739,7 @@ DECK = {
                   "people lost access at some point, so results depend on how a reform is run.\"")]),
             BL(["Prefer one strong study you can describe to five you cannot.",
                 "Show a range when estimates differ, and say why they differ.",
-                "Label any example you invented as illustrative.",
+                "Label any dummy example as illustrative.",
                 "Date every claim that can change, such as a law's status or a budget figure."]),
         ]),
 

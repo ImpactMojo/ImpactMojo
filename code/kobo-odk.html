@@ -32,7 +32,7 @@
   gtag('config', 'G-JRCMEB9TBW');
 </script>
     <link rel="stylesheet" href="/css/fonts.css?v=1a66a15d">
-    <link rel="stylesheet" href="/css/site-chrome.css?v=6e10b532">
+    <link rel="stylesheet" href="/css/site-chrome.css?v=a85f3dab">
     <link rel="stylesheet" href="/css/code-studio.css?v=b21b3b80">
 <meta name="robots" content="index, follow">
 
@@ -214,7 +214,7 @@ select_one yes_no  in_school      Is this member attending school?              
 end repeat</pre>
 <div class="info-box warning"><strong>A roster is a second table.</strong> When you download data from a form with a repeat, the members arrive in their own table, linked to the household. KoboToolbox's export guide recommends the XLS format when collecting repeat group data, because the repeat goes to its own sheet. Plan the analysis join before fieldwork.</div>
 <h3>Run the same rules on the data you download</h3>
-<p>Constraints catch errors at entry, but not every error: a form version without the constraint, an answer edited on the server, a submission sent twice. The cell applies the form's rules to <a href="/code/data/households.csv" download style="color:var(--accent-color)">households.csv</a> (illustrative data, invented for teaching: 240 households in ten real district names, with made-up answers). It then plants five entry errors and one duplicate submission in a practice copy and runs the same check.</p>
+<p>Constraints catch errors at entry, but not every error: a form version without the constraint, an answer edited on the server, a submission sent twice. The cell applies the form's rules to <a href="/code/data/households.csv" download style="color:var(--accent-color)">households.csv</a> (dummy data  for teaching: 240 households in ten real district names, with dummy answers). It then plants five entry errors and one duplicate submission in a practice copy and runs the same check.</p>
 <div class="code-cell" data-lang="py" data-pkgs="pandas"><textarea class="code-input" spellcheck="false" aria-label="Python code editor">import pandas as pd
 
 def check(df):
@@ -313,7 +313,7 @@ print(&quot;check finished&quot;)</textarea></div>
 <h3>Download the data</h3>
 <ol class="guide-steps"><li>Open the project and go to <strong>DATA &gt; Downloads</strong> (<a href="https://support.kobotoolbox.org/export_download.html" rel="noopener" target="_blank" style="color:var(--accent-color)">export guide</a>, updated 6 May 2026).</li><li>Choose the type: XLS (recommended when the form has repeats), CSV, SPSS Labels, GeoJSON, GPS coordinates (KML) or media attachments (ZIP).</li><li>Choose the value and header format. <strong>Labels</strong> is the default: question text as headers and choice labels as values. <strong>XML values and headers</strong> gives the <code class="inline">name</code> columns and choice names. Pick XML values for analysis, because question text makes poor column names and labels change between languages.</li><li>Click <strong>EXPORT</strong>, then <strong>DOWNLOAD</strong> when the file appears in the list.</li></ol>
 <h3>A daily check by field team</h3>
-<p>During fieldwork, download every day and compare teams. Large differences between teams working in similar areas are often a training problem. The cell joins <a href="/code/data/households.csv" download style="color:var(--accent-color)">households.csv</a> to districts.csv (both invented for teaching) to get each household's field team.</p>
+<p>During fieldwork, download every day and compare teams. Large differences between teams working in similar areas are often a training problem. The cell joins <a href="/code/data/households.csv" download style="color:var(--accent-color)">households.csv</a> to districts.csv (both dummy data for teaching) to get each household's field team.</p>
 <div class="code-cell" data-lang="py" data-pkgs="pandas"><textarea class="code-input" spellcheck="false" aria-label="Python code editor">import pandas as pd
 hh = pd.read_csv(&quot;households.csv&quot;)
 d = pd.read_csv(&quot;districts.csv&quot;)
@@ -359,7 +359,7 @@ Household baseline 2026   hh_baseline_2026   2026100602   https://kc.kobotoolbox
 <ul><li><strong>Section 5</strong>: a request for consent must come with or after a notice telling the respondent what personal data is collected and why, and how to exercise their rights.</li><li><strong>Section 6(1)</strong>: consent must be "free, specific, informed, unconditional and unambiguous with a clear affirmative action", limited to the data necessary for the stated purpose. Put the notice and a consent question at the start of the form and end the form if the answer is no (a <code class="inline">relevant</code> on every later group does this).</li><li><strong>Section 8(5)</strong>: the Data Fiduciary must take "reasonable security safeguards to prevent personal data breach", including for processing done on its behalf by a Data Processor such as a survey firm or a hosting service. The Schedule to the Act sets a penalty for breaching this duty that may extend to Rs 250 crore.</li><li><strong>Section 17(2)(b)</strong>: the Act's provisions do not apply to processing "necessary for research, archiving or statistical purposes if the personal data is not to be used to take any decision specific to a Data Principal and such processing is carried on in accordance with such standards as may be prescribed".</li></ul>
 <div class="info-box warning"><strong>The research exemption has conditions.</strong> The <a href="https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf" rel="noopener" target="_blank" style="color:var(--accent-color)">DPDP Rules, 2025</a> (G.S.R. 846(E), 13 November 2025) set those standards in rule 16 and the Second Schedule: processing must be lawful, limited to the data necessary, made reasonably accurate, kept only as long as needed, protected by reasonable security safeguards, and someone must be accountable for it. Rule 1(4) says rules 3 and 5 to 16 come into force eighteen months after publication. A baseline used to select beneficiaries is a decision specific to a person and falls outside the exemption. Ask your organisation's data protection lead, and see the <a href="/101-courses/data-protection-dpdp.html" rel="noopener" target="_blank" style="color:var(--accent-color)">Data Protection and the DPDP Act deck</a>.</div>
 <h3>Share a file without identities</h3>
-<p>Before you share data with an analyst, replace the identifier with a code only the data manager can reverse, and coarsen exact values that could identify a household. The cell does both on <a href="/code/data/households.csv" download style="color:var(--accent-color)">households.csv</a> (invented data) with a keyed hash.</p>
+<p>Before you share data with an analyst, replace the identifier with a code only the data manager can reverse, and coarsen exact values that could identify a household. The cell does both on <a href="/code/data/households.csv" download style="color:var(--accent-color)">households.csv</a> (dummy data) with a keyed hash.</p>
 <div class="code-cell" data-lang="py" data-pkgs="pandas"><textarea class="code-input" spellcheck="false" aria-label="Python code editor">import pandas as pd, hmac, hashlib
 hh = pd.read_csv(&quot;households.csv&quot;)
 
@@ -415,7 +415,7 @@ print(&quot;pids unique:&quot;, share[&quot;pid&quot;].is_unique, &quot; rows:&q
 </ul></div>
 <div class="im-footer-section"><h4>About</h4><ul>
 <li><a href="/about.html">About ImpactMojo</a></li>
-<li><a href="/contact.html">Contact</a></li>
+<li><a href="/about.html#contact">Contact</a></li>
 </ul></div>
 </div>
 <div class="im-footer-bottom">
@@ -426,6 +426,6 @@ print(&quot;pids unique:&quot;, share[&quot;pid&quot;].is_unique, &quot; rows:&q
 </footer>
 <script src="/js/code-studio.js?v=96f33f59"></script>
 <script src="/js/translate-sarvam.js?v=a15ba5ec" defer></script>
-<script src="/js/site-chrome.js?v=fbf721a9" defer></script>
+<script src="/js/site-chrome.js?v=ac2d9800" defer></script>
 </body>
 </html>

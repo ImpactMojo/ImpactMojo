@@ -28,7 +28,7 @@ Facts as of 9 October 2026. Sources opened while writing:
 - IFRS S1 and S2 (ifrs.org); GRI Universal Standards 2021 (globalreporting.org)
 - Delegated Regulation (EU) 2023/2772, ESRS 1 paras 37, 43, 49
 - Companies Act 2013, s135(1) and (5)
-All figures for "Company X" are invented for teaching and labelled as such on the slides.
+All figures for "Company X" are dummy data for teaching and labelled as such on the slides.
 """
 
 
@@ -248,7 +248,7 @@ DECK = {
         S("How to use this course", "Method, sources and one illustrative company", [
             BL(["Every rule is stated as it stood on <strong>9 October 2026</strong>, with the SEBI circular or "
                 "regulation it comes from. SEBI changes the format by circular, so check for later ones.",
-                "Calculation exercises use <strong>Company X</strong>, an invented listed manufacturer. Its "
+                "Calculation exercises use <strong>Company X</strong>, a dummy listed manufacturer. Its "
                 "figures are illustrative and are labelled so on every slide where they appear.",
                 "Emission factors and conversion values are real and sourced: the CEA grid factor, IPCC "
                 "default factors and the IPCC global warming potentials.",
@@ -1029,7 +1029,7 @@ DECK = {
         S("Exercise", "Scope 3 from purchased goods, using spend data", [
             EX(ILL + "Company X wants a first estimate of Scope 3, category 1 (purchased goods and services). It "
                "bought Rs 900 crore of steel and Rs 300 crore of packaging. Use spend-based factors of 400 t CO2e "
-               "per Rs crore for steel and 150 t per Rs crore for packaging. Both factors are invented for this "
+               "per Rs crore for steel and 150 t per Rs crore for packaging. Both factors are dummy data for this "
                "exercise.",
                "Steel: 900 x 400 = 360,000 t. Packaging: 300 x 150 = 45,000 t. Total = 405,000 t CO2e. Compare "
                "with Scope 1 and 2: 405,000 / 13,568.5 = 29.8.",
@@ -1120,7 +1120,7 @@ DECK = {
                "reduction for a carbon price effectively paid in the country of origin, and the obligation is "
                "adjusted for the free allocation still given to EU producers of the same goods.",
                "<strong>2,100 t declared</strong>. The certificates surrendered are lower by the two adjustments. "
-               "The 2.1 figure is invented; real values come from the plant's own monitoring."),
+               "The 2.1 figure is a dummy value; real values come from the plant's own monitoring."),
         ]),
 
         S("How they fit", "How the frameworks fit together for an Indian company", [
@@ -1228,7 +1228,7 @@ DECK = {
         DIV("11", "Eleven", "A full worked case and where next"),
 
         S("Worked case", "Company X: the data sheet", [
-            B(ILL + "All figures for Company X are invented for teaching. They are used consistently across the "
+            B(ILL + "All figures for Company X are dummy data for teaching. They are used consistently across the "
               "exercises in this deck."),
             T(["Item", "Value", "Item", "Value"],
               [["Revenue from operations", "Rs 5,000 crore", "Groundwater withdrawn", "300,000 kL"],

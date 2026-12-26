@@ -168,7 +168,6 @@ PRO = {
     "viz-cookbook": "It has {recipes} charts for survey and programme data, with the Python code for each.",
     "code-converter-pro": "It converts analysis code between R, Python, Stata and SPSS.",
     "ai-canvas-pro": "It asks ten questions about how a programme plans to use AI.",
-    "field-notes": "It is a collection of {notes} short observations from fieldwork in South Asia.",
     "advisory-board-pro": "Four AI advisers discuss a decision: an economist, a field practitioner, a behavioural scientist and a critic.",
     "vaniscribe": "It transcribes recorded interviews in Indian languages, or translates them into English.",
 }
@@ -272,8 +271,7 @@ def build():
     p6 = head("Free Studio", f"The Free Studio has {C['labs']} tools that run in the browser. Each one helps you produce a piece of work, such as a logframe, a sample size or a budget. Your work stays in your browser, and exporting it is free.") + f'<div class="stu">{st}</div>'
 
     sims = "".join(f'<li>{img(f"assets/images/landing/games/{k}.webp", 760)}<h4>{e(gst.SIMS[k][1])}</h4><p>{e(d)}</p></li>' for k, d in SIMS.items())
-    notes = json.loads(read("premium-tools/field-notes-data/notes.json"))
-    fill = {"recipes": len(json.loads(read("data/viz-cookbook.json"))), "notes": len(notes if isinstance(notes, list) else notes["notes"])}
+    fill = {"recipes": len(json.loads(read("data/viz-cookbook.json")))}
     pro = [(v[0], PRO.get(k, v[1]).format(**fill)) for k, v in gst.PRO.items()]
     p7 = (f'<div class="two sp"><div><h3>The Fieldwork Planner</h3><p>You enter your sample and your team. The planner finds the working days, leaves out Sundays and festivals, warns you about the rains and adds up the cost in rupees. In this example for March 2027 the blue days are for fieldwork and the orange days are holidays.</p></div>{cal()}</div>'
           + f"<h3 class='bar'>Pro Studio</h3><p class='nt'>Pro Studio has {words(C['premium-tools'])} tools for research work. Page 11 says which plan each export needs.</p>" + rows(pro, "rw c2")
@@ -289,7 +287,7 @@ def build():
           + "<h3 class='bar'>Some of the subjects covered</h3><ul class='tags'>" + "".join(f"<li>{e(n)}</li>" for n in EXPLORERS.values()) + "</ul>"
           + "<h3 class='bar'>More data</h3>"
           + rows([("Dataverse", f"This is a list of {C['dataverse']} places to find data, papers and software, with South Asian sources first."),
-                  ("By the numbers", f"There are {C['by-the-numbers']} charts. Each one explains a single figure, its source and what it leaves out."),
+                  ("By the Numbers", f"There are {C['by-the-numbers']} charts. Each one explains a single figure, its source and what it leaves out."),
                   ("Investigations", f"There are {C['data-notes']} articles that check public claims against public data.")])
           + "<h3 class='bar'>Related sites</h3><ul class='sites'>"
           + "".join(f'<li>{img(f"assets/images/sites/{k}.webp", 620)}<h4>{n}</h4><p>{d}</p></li>' for k, n, d in (
@@ -297,7 +295,7 @@ def build():
               ("policydhara", "PolicyDhara", "This site lists new policy documents and bills."),
               ("impactlex", "ImpactLex", "This is a glossary of development terms."))) + "</ul>")
 
-    disc = first("the number of Dev Discourses readings", ("premium.html", "index.html", "products.html", "transparency.html"), r"([\d,]+)\+? Dev Discourses", r"Development Discourses[^.]{0,80}?([\d,]{3,})")
+    disc = first("the number of Dev Discourses readings", ("premium.html", "index.html", "products.html", "about.html"), r"([\d,]+)\+? Dev Discourses", r"Development Discourses[^.]{0,80}?([\d,]{3,})")
     cases = first("the number of case studies", ("premium.html", "index.html", "catalog.html"), r"(\d+) case studies from \d+ countries")
     lex = len([t for t in json.loads(read("impactlex/data/seed-snapshot.json"))["terms"] if t.get("status") != "rejected"])
     pick = {k: v for k, v in DIVES.items() if k in dives}

@@ -1,16 +1,15 @@
 ---
-name: Content Issue
-about: Report outdated, incorrect, or missing content
-title: "[Content] "
+name: Something is wrong or out of date
+about: A wrong figure, a weak source, a mistranslation or a missing point
+title: ""
 labels: content
 assignees: ''
 ---
 
-**Page/Course affected**
-Which page or course has the issue?
+**Page address**
 
-**What's wrong?**
-Describe the content issue (outdated stat, broken citation, missing topic, etc.)
+**The sentence, figure or translation that is wrong**
 
-**Suggested correction**
-If you know the correct information, please share it with a source/reference.
+**What it should say**
+
+**Source, with a link if possible**

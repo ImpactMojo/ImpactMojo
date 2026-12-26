@@ -97,7 +97,7 @@ RPC_PROBES = [
 
     # Intentionally public -- a 401/404 here means a live feature broke.
     ("get_public_stats",          "get_public_stats",          200,
-     "transparency.html and js/live-stats.js read it unauthenticated"),
+     "about.html#transparency and js/live-stats.js read it unauthenticated"),
 ]
 
 # RPCs that need an argument to resolve at all. A number that matches no

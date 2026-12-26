@@ -1,76 +1,29 @@
 # Typography
 
-## Font Stack
+For people who write or change pages. All fonts are served from our own site through `css/fonts.css`. Do not load a font from another company's server.
 
-ImpactMojo uses a standardized three-font system across all 242+ pages:
+| Use | Font |
+|---|---|
+| Headings | Amaranth, with Inter behind it |
+| Text, labels and controls | Inter |
+| Code | JetBrains Mono |
+| Hindi, Marathi, Bengali, Tamil and Telugu | Noto Sans in the matching script |
+| Reading pages in ImpactLex and these guides | Source Serif 4 for titles |
 
-| Role | Font | Weights | Fallback |
-|------|------|---------|----------|
-| **Headings** | Inter | 400, 500, 600, 700, 800 | sans-serif |
-| **Body text** | Amaranth | 400, 700 | sans-serif |
-| **Code / monospace** | JetBrains Mono | 400 | monospace |
-| **Multilingual** | Noto Sans (Devanagari, Bengali, Tamil, Telugu) | 400, 700 | sans-serif |
+Some older pages carry their own fonts. When you rebuild one, move it to this set.
 
-## Google Fonts Loading
+## Sizes
 
-All pages load fonts via a single Google Fonts URL:
+The shared sizes are in `css/site-chrome.css` as `--fs-h1`, `--fs-h2`, `--fs-feature` and `--fs-lead`. They change with the width of the screen. Use them instead of a fixed number. `scripts/check-type-scale.py` checks this in CI.
 
-```html
-<link href="https://fonts.googleapis.com/css2?family=Amaranth:wght@400;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono&family=Noto+Sans:wght@400;700&display=swap" rel="stylesheet">
-```
+- Text is at least 16 pixels on a phone. A form field smaller than that makes some phones zoom.
+- Keep a line of text under about 75 characters.
+- Write headings in sentence case.
 
-## Design Tokens
+## Scripts other than Latin
 
-### Font Families
+- Give Indic text more line height than English, about 1.7.
+- Do not add letter spacing to it. Spacing can break joined letters.
+- Every file is UTF-8 and has `<meta charset="UTF-8">`.
 
-```css
---font-heading: 'Inter', sans-serif;
---font-body: 'Amaranth', sans-serif;
---font-mono: 'JetBrains Mono', monospace;
-```
-
-### Font Sizes
-
-| Token | Size | Usage |
-|-------|------|-------|
-| `--text-xs` | 0.75rem | Labels, captions |
-| `--text-sm` | 0.875rem | Secondary text, metadata |
-| `--text-base` | 1rem | Body text |
-| `--text-lg` | 1.125rem | Lead paragraphs |
-| `--text-xl` | 1.25rem | Section headings (h3) |
-| `--text-2xl` | 1.5rem | Page headings (h2) |
-| `--text-3xl` | 1.875rem | Hero headings (h1) |
-
-### Font Weights
-
-| Token | Weight | Usage |
-|-------|--------|-------|
-| `--font-normal` | 400 | Body text |
-| `--font-medium` | 500 | Navigation, buttons |
-| `--font-semibold` | 600 | Subheadings |
-| `--font-bold` | 700 | Headings, emphasis |
-| `--font-extrabold` | 800 | Hero text |
-
-## Encoding
-
-All HTML files use UTF-8 encoding:
-
-```html
-<meta charset="UTF-8">
-```
-
-This ensures correct rendering of:
-- Hindi (हिन्दी), Bengali (বাংলা), Tamil (தமிழ்), Telugu (తెలుగు)
-- Special characters in academic content (em-dashes, smart quotes, etc.)
-
-## Previous Fonts (Removed in v10.0.0)
-
-The following fonts were removed during the v10.0.0 typography standardization:
-
-- Poppins (replaced by Inter for headings)
-- Fraunces (removed)
-- Merriweather (removed)
-- Source Serif 4 (removed)
-- Source Sans 3 (removed)
-- Cormorant Garamond (removed)
-- Georgia (removed from fallback chains)
+A reader can switch to a dyslexia-friendly font from the bar at the top. Do not set a font with `!important`, because it would block that choice.

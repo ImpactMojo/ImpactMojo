@@ -211,19 +211,18 @@
   [headers.values]
     Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
 
-# CSS/JS — still revalidated after 5 min, but stale-while-revalidate lets
-# the browser render instantly from cache and refresh in the background,
-# so repeat visits never block on the network. The service worker's
-# deploy-versioned cache handles SW clients; this covers everyone else.
+# CSS/JS: kept for five minutes, then checked with the server before use. There is
+# no stale-while-revalidate here. It let a browser draw a new page with the script
+# saved from the day before, and nothing failed when it did.
 [[headers]]
   for = "/css/*"
   [headers.values]
-    Cache-Control = "public, max-age=300, stale-while-revalidate=86400"
+    Cache-Control = "public, max-age=300, must-revalidate"
 
 [[headers]]
   for = "/js/*"
   [headers.values]
-    Cache-Control = "public, max-age=300, stale-while-revalidate=86400"
+    Cache-Control = "public, max-age=300, must-revalidate"
 
 [[headers]]
   for = "/Games/*"

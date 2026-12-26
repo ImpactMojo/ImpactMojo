@@ -122,11 +122,11 @@ def read_products():
 
 
 def read_partners():
-    src = (ROOT / "partnerships.html").read_text(encoding="utf-8")
+    src = (ROOT / "about.html").read_text(encoding="utf-8")
     body = text(src)
     names = [p for p in ("Populi", "India Institute", "PinPoint Ventures") if p in body]
     if not names:
-        fail("partnerships.html names none of the partners this deck describes")
+        fail("about.html names none of the partners this deck describes")
     return names
 
 
@@ -367,7 +367,7 @@ def slides():
     add("reading", "Reading", "s-shelf", f'''<div class="pic">{shot("shelf", "A shelf of reading companions, with drawn covers for six books.", 1600, 540)}</div>
 <div class="tx"><h2>Read the book the meeting is about</h2>
 <p>There are {n("reading-companions")} {m("/BookSummaries/")} to books and papers, with evidence from South Asia beside each argument.</p>
-<p>{n("deep-dives")} {m("/DeepDives/")} give an annotated reading list on one question, and {n("handouts")} {m("/handouts.html", "handouts")} can be printed for a session.</p></div>''')
+<p>{n("deep-dives")} {a("/DeepDives/", "Deep Dives")} give an annotated reading list on one question, and {n("handouts")} {m("/handouts.html", "handouts")} can be printed for a session.</p></div>''')
 
     # 10
     add("teaching", "Teaching", "s-teach", f'''<div class="tx"><h2>Teach with slides that are already made</h2>
@@ -435,7 +435,7 @@ def slides():
             "PinPoint Ventures": "PinPoint Ventures is the sponsor"}
     add("people", "Who makes it", "s-who", f'''<div class="tx"><h2>Practitioners write and run it</h2>
 <p>A development economist with a PhD leads the courses. A colleague with more than 15 years in education leads the learning programmes, and an honorary technical lead looks after the tools. {m("/about.html", "Meet the team")}</p>
-<p>{", ".join(link[p] for p in PARTNERS[:-1])}, and {link[PARTNERS[-1]]}. {m("/partnerships.html", "Read about the partnerships")}</p></div>
+<p>{", ".join(link[p] for p in PARTNERS[:-1])}, and {link[PARTNERS[-1]]}. {m("/about.html#partnerships", "Read about the partnerships")}</p></div>
 <div class="pic"><p class="langs" translate="no">{langs}</p><p class="src">Pages can be read in these {words(len(LANGS) + 1)} languages. The translations are made by machine, so check a term against the English page before you quote it.</p></div>''')
 
     # 15

@@ -1,4 +1,4 @@
-# Welcome — indicators beyond the headcount
+# Welcome: indicators beyond the headcount
 
 A 45-minute session on the difference between counting what you did and measuring what changed, and on why so many indicator sets never cross that line.
 
@@ -31,7 +31,7 @@ The problem is not that delivery indicators exist. It is that a set made almost 
 ## "1,200 women attended a financial literacy session" is:
 
 - [ ] A change indicator, because attendance requires a decision
-- [x] A reach indicator — it counts who was touched, not what differs
+- [x] A reach indicator: it counts who was touched and says nothing about what differs
 - [ ] A delivery indicator, because the team ran the sessions
 - [ ] An outcome indicator if it is disaggregated by caste
 
@@ -46,7 +46,7 @@ The problem is not that delivery indicators exist. It is that a set made almost 
 
 Pick the outcome your programme exists for. Write one indicator for it that satisfies all five of these:
 
-1. **It names a unit.** Who or what carries the value — a household, a woman, a facility, a case file.
+1. **It names a unit.** Who or what carries the value: a household, a woman, a facility, a case file.
 2. **It states a denominator.** Out of what, counted when.
 3. **It could go down.** An indicator that can only rise is a counter, not a measure.
 4. **It has a source you can actually reach.** Name the instrument or the register. "Survey" is not a source.
@@ -61,7 +61,7 @@ Good change indicators are expensive, slow, and hard to attribute. That is preci
 So be explicit rather than pious about it. Decide, in the room:
 
 - Which **one** change indicator is worth real money to measure well.
-- Which delivery indicators you keep because an operational decision genuinely depends on them.
+- Which delivery indicators you keep because an operational decision depends on them.
 - Which you keep only because someone once asked for them, and could be dropped at the next revision.
 
 That third list is usually longer than anyone expects, and shortening it is the cheapest quality improvement available to most MEL systems.

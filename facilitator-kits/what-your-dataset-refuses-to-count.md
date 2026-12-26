@@ -1,4 +1,4 @@
-# Welcome — what your dataset refuses to count
+# Welcome: what your dataset refuses to count
 
 A 45-minute session on the decisions taken before a dataset reaches you: what was made a category, what was made a residual, and who was made invisible by an entirely reasonable choice.
 
@@ -21,7 +21,7 @@ Find the residual in your dataset. Almost every classification has one: **Other*
 Answer three questions about it:
 
 1. How large is it, as a share?
-2. Who is in it? Not in principle — in your data, for your population.
+2. Who is in it? Answer from your own data, for your own population.
 3. Would your analysis change if it were split into its real components?
 
 A large residual is not sloppiness. It is where the classification stopped matching the world, and it is often the most informative column in the file.
@@ -92,6 +92,6 @@ A proxy is fine. A proxy whose gap with the real thing is never stated is how a 
 
 Take one paragraph back to your team: for the dataset you use most, write what cannot appear in it and who that excludes. Three sentences.
 
-Put it in the next output that uses that data. Not as a limitation buried at the end — near the number, where someone deciding something will read it.
+Put it in the next output that uses that data. Put it near the number, where someone deciding something will read it.
 
 **Going further.** [Data Feminism 101](https://www.impactmojo.in/101-courses/data-feminism.html) is a hundred slides on power in classification and display, and the [Data Feminism Studio](https://www.impactmojo.in/Labs/data-feminism-lab.html) runs this interrogation against a dataset you choose.

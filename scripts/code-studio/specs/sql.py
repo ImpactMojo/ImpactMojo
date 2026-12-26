@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """SQL for Development Data: SQLite in the browser, on the three teaching tables."""
 
-DATA_NOTE = ('<span class="illustrative-tag">Illustrative data</span> All three tables are invented for '
+DATA_NOTE = ('<span class="illustrative-tag">Illustrative data</span> All three tables are dummy data for '
              'teaching. The district names are real places, but no number in these tables describes them.')
 
 
@@ -28,7 +28,7 @@ def ul(items):
     return {"t": "ul", "items": items}
 
 
-MIS_BUILD = """-- Build an invented MIS-style export from the households table.
+MIS_BUILD = """-- Build a dummy MIS-style export from the households table.
 -- Run this cell first; the table lasts until you reload the page.
 DROP TABLE IF EXISTS mis_payments;
 CREATE TEMP TABLE mis_payments (
@@ -149,7 +149,7 @@ PAGE = {
             sql("SELECT caste,\n       COUNT(*)                      AS households,\n"
                 "       ROUND(AVG(monthly_pc_exp), 0) AS mean_pc_exp\nFROM households\n"
                 "GROUP BY caste\nORDER BY mean_pc_exp DESC;"),
-            p("In this invented table, SC households average 2,356 rupees and General households 3,771. The "
+            p("In this dummy table, SC households average 2,356 rupees and General households 3,771. The "
               "overall mean of 3,401 in the first query hides that gap."),
             p("A share is an average of a 0/1 column. In SQLite a comparison such as <code "
               "class=\"inline\">has_toilet = 'Yes'</code> returns 1 or 0, so its average is the proportion "
@@ -185,7 +185,7 @@ PAGE = {
                 "         WHEN monthly_pc_exp < 6000 THEN '3 3,000 to 5,999'\n"
                 "         ELSE '4 6,000 and above'\n       END AS exp_band\n"
                 "FROM households\nLIMIT 10;"),
-            p("The bands are invented for teaching. In real work, cut-offs come from a stated source, such "
+            p("The bands are dummy data for teaching. In real work, cut-offs come from a stated source, such "
               "as a poverty line for a named year and sector. The number at the start of each label makes "
               "the bands sort in order."),
             h3("Group by the new category"),
@@ -336,7 +336,7 @@ PAGE = {
             p("NULL means <em>unknown</em> or <em>not recorded</em>. SQL keeps it apart from zero and from an "
               "empty string, and it follows its own rules. The three teaching tables have no missing values, so this cell "
               "makes a small table that does, a follow-up visit log where some visits recorded no "
-              "expenditure. The table is invented."),
+              "expenditure. The table is dummy data."),
             sql("DROP TABLE IF EXISTS followup;\n"
                 "CREATE TEMP TABLE followup (hh_id INTEGER, visit_month TEXT, pc_exp_followup INTEGER);\n"
                 "INSERT INTO followup VALUES\n  (1, '2026-06', 3400),\n  (2, '2026-06', NULL),\n"
@@ -377,7 +377,7 @@ PAGE = {
               "of it are the ones in this course: how many, where, how much, who is missing, which rows "
               "repeat."),
             p("The cell below builds a small export from the households table. Every value in it is "
-              "invented, including the amount and the month, and its columns are chosen for teaching and "
+              "dummy data, including the amount and the month, and its columns are chosen for teaching and "
               "do not copy any real portal's layout. Run it first; it reports how many rows it made (93)."),
             sql(MIS_BUILD),
             h3("Check for duplicates before you count anything"),

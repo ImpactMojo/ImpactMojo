@@ -225,7 +225,7 @@ def build():
                      + "\n".join(spine(n, b) for n, b in enumerate(all_) if b["shelf"] == c) + "</ul></section>"
                      for c, name in shelves.items())
     options = "".join(f'<option value="{c}">{E(name)} ({count[c]})</option>' for c, name in shelves.items())
-    main = f"""<div class="hero slim"><h1>The reading room</h1>
+    main = f"""<div class="hero slim"><h1>The Reading Room</h1>
 <p class="lede">Take a book off the shelf. Each one opens a companion with its argument, chapter by chapter, its main ideas, and what they mean for work in South Asia.</p></div>
 <ul class="front">{"".join(front)}</ul>
 <h2>The shelves</h2>

@@ -77,55 +77,84 @@ SIM_FIT = {
         'Vote on each scenario. The close votes are the ones worth ten minutes.'),
 }
 
-# (what you make, the tool's name, the Labs file before -lab.html or an address)
+# (what you make, the tool's name, the Labs file before -lab.html or an address, its Sargam icon)
 STUDIO = [('Plan a programme','Tools to use before you write the proposal.',[
-('A theory of change you can draw and print','Theory of Change Studio','toc'),
-('A logframe, one row at a time','LogFrame Builder','logframe-builder'),
-('A risk register with someone named against each risk','Risk and Mitigation Studio','risk-mitigation'),
-('A community profile that starts from local strengths','Community Engagement Studio','community'),
-('A programme shaped with the people who will use it','Design Thinking Studio','design-thinking'),
-('A value-chain map with the weak link marked','Livelihoods and Value-Chain Studio','livelihoods-value-chain'),
-('A climate adaptation plan with its costs and benefits','Climate Risk and Adaptation Studio','climate-adaptation'),
-('A diagram of the causes that keep a problem going','Systems Thinking and Complexity Studio','systems-thinking'),
-('A plan for what happens when the grant ends','Resource Sustainability Studio','resource-sustainability')]),
+('A theory of change you can draw and print','Theory of Change Studio','toc','Flow'),
+('A logframe, one row at a time','LogFrame Builder','logframe-builder','Table'),
+('A risk register with someone named against each risk','Risk and Mitigation Studio','risk-mitigation','Shield_alert'),
+('A community profile that starts from local strengths','Community Engagement Studio','community','Home_detailed'),
+('A programme shaped with the people who will use it','Design Thinking Studio','design-thinking','Edit_detailed'),
+('A value-chain map with the weak link marked','Livelihoods and Value-Chain Studio','livelihoods-value-chain','Flow_cascade'),
+('A climate adaptation plan with its costs and benefits','Climate Risk and Adaptation Studio','climate-adaptation','Sunny_snowing'),
+('A diagram of the causes that keep a problem going','Systems Thinking and Complexity Studio','systems-thinking','Swap_horiz'),
+('A plan for what happens when the grant ends','Resource Sustainability Studio','resource-sustainability','Hourglass')]),
 ('Measure whether it worked','Tools for indicators, evaluation designs and results.',[
-('An MEL plan with indicators, a calendar and a budget','MEL Studio','mel'),
-('One indicator in the words each funder uses','MEL Rosetta','mel-rosetta'),
-('An evaluation design that fits your rollout','Impact Evaluation Designer','impact-evaluation'),
-('An assessment of whether a programme is ready for a trial','RCT Readiness Diagnostic','rct-readiness'),
-('What a trial shows when people do not take up the offer','Noncompliance and LATE Studio','noncompliance-late'),
-('A way to test messages while the programme runs','Adaptive Experiments','adaptive-experiments'),
-('A cost per result, and what to compare it with','Value for Money Studio','value-for-money'),
-('Indicators that count people with disabilities','Disability-Inclusive MEL Studio','disability-inclusive-mel'),
-('What studies say about teachers and learning','Teacher Evidence Studio','teacher-evidence')]),
+('An MEL plan with indicators, a calendar and a budget','MEL Studio','mel','Clipboard_check'),
+('One indicator in the words each funder uses','MEL Rosetta','mel-rosetta','Copy'),
+('An evaluation design that fits your rollout','Impact Evaluation Designer','impact-evaluation','Flow_branch'),
+('An assessment of whether a programme is ready for a trial','RCT Readiness Diagnostic','rct-readiness','Checklist'),
+('What a trial shows when people do not take up the offer','Noncompliance and LATE Studio','noncompliance-late','Pie_chart'),
+('A way to test messages while the programme runs','Adaptive Experiments','adaptive-experiments','Equalizer'),
+('A cost per result, and what to compare it with','Value for Money Studio','value-for-money','Rupee'),
+('Indicators that count people with disabilities','Disability-Inclusive MEL Studio','disability-inclusive-mel','User_alt_4'),
+('What studies say about teachers and learning','Teacher Evidence Studio','teacher-evidence','Library_books')]),
 ('Collect the data','Tools for samples, questionnaires and field days.',[
-('A sample size, with the reasoning behind it','Sampling Design Studio','sampling-design'),
-('A questionnaire ready to pilot','Survey Design Studio','survey-design'),
-('A field calendar and a budget in rupees','Fieldwork Planner Studio','fieldwork-planner'),
-('A consent script and an ethics checklist','Ethics and Research Integrity Studio','ethics-research'),
-('A plan for mapping and group discussions','Participatory Methods Studio','participatory-methods'),
-('A city boundary drawn from where people live','Why City Boundaries Lie','urban-boundaries'),
-('Survey data to practise on','DevData Practice','/premium-tools/devdata-practice.html')]),
+('A sample size, with the reasoning behind it','Sampling Design Studio','sampling-design','Grid'),
+('A questionnaire ready to pilot','Survey Design Studio','survey-design','Ballot'),
+('A field calendar and a budget in rupees','Fieldwork Planner Studio','fieldwork-planner','Map'),
+('A consent script and an ethics checklist','Ethics and Research Integrity Studio','ethics-research','Shield_verified'),
+('A plan for mapping and group discussions','Participatory Methods Studio','participatory-methods','Chat'),
+('A city boundary drawn from where people live','Why City Boundaries Lie','urban-boundaries','City'),
+('Survey data to practise on','DevData Practice','/premium-tools/devdata-practice.html','Server')]),
 ('Work with other people','Tools for working with partners, opponents and your own team.',[
-('A map of who has power and who is affected','Stakeholder Mapping and Power Analysis Studio','stakeholder-mapping'),
-('A partnership plan, with a check on each partner','Impact Partnerships Studio','impact-partnerships'),
-('Practice for a difficult conversation','NVC and Mediation Practice','nvc-mediation'),
-('A group agreement on how to handle disputes','Before We Fall Apart','before-we-fall-apart'),
-('A check on how a programme may affect a conflict','Conflict-Sensitive Programming Studio','conflict-sensitive')]),
+('A map of who has power and who is affected','Stakeholder Mapping and Power Analysis Studio','stakeholder-mapping','Crosshair_simple'),
+('A partnership plan, with a check on each partner','Impact Partnerships Studio','impact-partnerships','Link'),
+('Practice for a difficult conversation','NVC and Mediation Practice','nvc-mediation','Chat_text'),
+('A group agreement on how to handle disputes','Before We Fall Apart','before-we-fall-apart','Wrench'),
+('A check on how a programme may affect a conflict','Conflict-Sensitive Programming Studio','conflict-sensitive','Traffic_cone')]),
 ('Look at gender and power','Tools for finding who decides and who is missing from the data.',[
-('A gender analysis with a budget beside it','Gender Analysis Studio','gender-studies'),
-('A check for groups missing from your data','Data Feminism and Intersectional Analysis Studio','data-feminism')]),
+('A gender analysis with a budget beside it','Gender Analysis Studio','gender-studies','User_alt_2'),
+('A check for groups missing from your data','Data Feminism and Intersectional Analysis Studio','data-feminism','Eye')]),
 ('Follow policy and public money','Tools for budgets, public systems and advocacy.',[
-('A policy problem worked through in eight steps','Policy Analysis Studio','policy-analysis'),
-('A scheme budget traced to the district','Budget and Fiscal Analysis Studio','budget-fiscal'),
-('An advocacy plan with a target and dates','Policy Advocacy Studio','policy-advocacy'),
-('A plan for a digital public service and its risks','Digital Public Infrastructure Studio','dpi')]),
+('A policy problem worked through in eight steps','Policy Analysis Studio','policy-analysis','Layers'),
+('A scheme budget traced to the district','Budget and Fiscal Analysis Studio','budget-fiscal','Wallet'),
+('An advocacy plan with a target and dates','Policy Advocacy Studio','policy-advocacy','Flag_alt_4'),
+('A plan for a digital public service and its risks','Digital Public Infrastructure Studio','dpi','Smart_phone')]),
 ('Write it up','Tools for writing to funders, officials and the public.',[
-('A grant proposal, section by section','Grant Writing and Proposal Studio','grant-writing'),
-('A two-page policy brief','Policy Brief Writing Studio','policy-brief'),
-('One finding written for four kinds of reader','Impact Storytelling Studio','storytelling'),
-('A type of chart that suits your data','Chart Selector','/premium-tools/chart-selector-pro.html'),
-('A finished chart, with the Python that draws it','Visualization Cookbook','/premium-tools/viz-cookbook.html')])]
+('A grant proposal, section by section','Grant Writing and Proposal Studio','grant-writing','Assignment'),
+('A two-page policy brief','Policy Brief Writing Studio','policy-brief','Article'),
+('One finding written for four kinds of reader','Impact Storytelling Studio','storytelling','Quote'),
+('A type of chart that suits your data','Chart Selector','/premium-tools/chart-selector-pro.html','Insights'),
+('A finished chart, with the Python that draws it','Visualization Cookbook','/premium-tools/viz-cookbook.html','Code')])]
+
+# One real programme shown at each stage beside the tools for it. Every fact is from
+# Muralidharan and Prakash; the money, the ceremony, the receipts, the survey and the
+# 3 km from the working paper (NBER 19305, pages 1 to 14), the four percentages from
+# the published abstract. The placing of people on the map is ours and says so.
+# (icon, tone, short name for the row of stages, the drawn sheet, the line under it)
+SHEETS = [
+('Flow_tree','blue','Plan',
+ '<b class="k">Theory of change</b><ol class="chain"><li>The state gives money for a bicycle</li><li>The trip to school is shorter and safer</li><li>More girls enrol in Class 9</li><li>More girls sit the Class 10 exam</li></ol><p class="slip"><b>This depends on</b> parents letting a girl cycle out of the village</p>',
+ 'Each arrow is a claim the programme has to earn, and the slip names what could break it.'),
+('Target','violet','Measure',
+ '<b class="k">Who is compared with whom</b><table><thead><tr><td></td><th>Bihar</th><th>Jharkhand</th></tr></thead><tbody><tr><th>Girls</th><td class="on">Got the money</td><td>Did not</td></tr><tr><th>Boys</th><td>Did not</td><td>Did not</td></tr></tbody></table><p class="res"><b>32%</b> more girls enrolled at the right age because of it</p>',
+ 'Boys, and girls in the next state, show what would have happened without the bicycles.'),
+('Clipboard','sky','Collect',
+ '<b class="k">Village questionnaire</b><p class="qn">How far is the nearest secondary school?</p><ul class="opts"><li>In this village</li><li>Less than 3 km away</li><li class="on">3 km away or more</li></ul>',
+ 'The survey used here asked every village this. Almost all of the gain came from villages 3 km or more away.'),
+('Chat','slate','People',
+ '<b class="k">Who has power, who is affected</b><div class="map4"><span style="left:6%;top:9%">Chief Minister</span><span style="left:41%;top:27%">School principal</span><span style="left:52%;top:52%">Parents</span><span class="on" style="left:47%;top:75%">Girls in Class 9</span><i class="ay">More power</i><i class="ax">More affected</i></div>',
+ 'The people it was for have the least say. We placed the names; you would place them with the community.'),
+('User_alt_2','violet','Gender',
+ '<b class="k">Gap between boys and girls enrolled</b><div class="gap"><p><span style="width:100%"></span>Before</p><p><span style="width:60%"></span>After: 40% smaller</p></div><p class="slip"><b>Who is missing?</b> Girls who left school before Class 9 were never eligible</p>',
+ 'The gap closed by two fifths. A gender analysis also asks who the programme could not reach.'),
+('Wallet','sky','Money',
+ '<b class="k">Where each \u20b92,000 goes</b><ol class="chain"><li>State government</li><li>School, at a public ceremony</li><li>The family buys the bicycle</li><li>The principal collects the receipt</li></ol>',
+ 'Following the money shows where it could leak. Here a public ceremony and a receipt guarded against that.'),
+('Edit_simple','blue','Write',
+ '<b class="k">Policy brief</b><p class="hl">Bicycles brought more girls into secondary school</p><div class="bars"><p><span style="width:100%"></span><b>32%</b> more enrolled</p><p><span style="width:56%"></span><b>18%</b> more sat the exam</p><p><span style="width:37.5%"></span><b>12%</b> more passed it</p></div>',
+ 'One finding, three numbers, and a reader who has two minutes.')]
+SHEETS_SOURCE = 'Karthik Muralidharan and Nishith Prakash, \u201cCycling to School\u201d, American Economic Journal: Applied Economics, 2017'
 
 # Pro Studio by the job in hand: (id, job, tools). The first line of the page is the owner's.
 PRO_LEDE = ('Pro Studio helps you write terms of reference, analyse interviews and prepare research. '
@@ -148,5 +177,26 @@ PRO = {
 }
 # Free in full, so they are listed under Free Studio.
 FREE_PAGES = ['chart-selector-pro', 'devdata-practice', 'viz-cookbook']
-# In the same folder and listed in the Read menu.
-READ_PAGES = ['field-notes']
+
+
+# ---------- why play ----------
+# Figures: Wouters and others, 2013, Journal of Educational Psychology 105(2), 249-265
+# (77 comparisons, 5,547 learners; learning d = 0.29, retention d = 0.36, motivation
+# d = 0.26 and not statistically significant; one session d = 0.10, several d = 0.54).
+# Adesope, Trevisan and Sundararajan, 2017, Review of Educational Research 87(3).
+WHY_SIM = ("Why learn this from a game?",
+ "Some ideas are hard to believe until you have made the choice yourself. A shared sea empties although nobody at the table is greedy, and a fair trade breaks down because each side expects the other to cheat. In a simulation you take the decision first and meet the reasoning after, when you have a stake in it.",
+ "A review of 77 comparisons, covering 5,547 learners, found that people taught with serious games learned more than people taught the usual way, and remembered more later. It did not find that games were reliably more motivating, so play them for what they teach.",
+ "Playing once does little. The gain came from going back.",
+ (("One session", 0.10), ("Several sessions", 0.54)),
+ "Gain in learning over ordinary teaching, in standard deviations.",
+ '<a href="https://doi.org/10.1037/a0031311">Wouters and others, 2013</a>, <i>Journal of Educational Psychology</i>.',
+ (("Play_rewind", "Play it twice", "Lose the first time, then change one decision and see what moves."),
+  ("User_alt_3", "Play in pairs", "The review found more learning in groups. Two people have to say their reason aloud."),
+  ("Chat", "Then talk", "Games worked best beside other teaching. Keep ten minutes to ask what happened and why.")))
+WHY_LIB = ("Why do puzzles?",
+ "Trying to remember a word teaches you more than reading it again. A review of studies of practice tests found they beat rereading and every other method they were compared with. A crossword or a quiz is a practice test too.",
+ "A puzzle and a simulation do different jobs, so pick by what you need.",
+ (("Grid", "A puzzle", "to fix words, names and steps in memory", "Ten minutes or less", "At the start of a class, on last week's material"),
+  ("Dashboard_customize", "A simulation", "to see why people act as they do", "10 to 20 minutes", "In the middle, with time to talk afterwards")),
+ '<a href="https://doi.org/10.3102/0034654316689306">Adesope, Trevisan and Sundararajan, 2017</a>, <i>Review of Educational Research</i>.')

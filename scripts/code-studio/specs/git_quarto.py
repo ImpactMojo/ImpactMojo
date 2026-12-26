@@ -42,7 +42,7 @@ C["ignore"] = '''from pathlib import Path
 from fnmatch import fnmatch
 import re
 
-# Build a small practice project (all names and phone numbers are invented)
+# Build a small practice project (all names and phone numbers are dummy data)
 files = {
     "README.md": "District profiles, baseline 2026\\n",
     "analysis/profile.qmd": "---\\ntitle: District profile\\n---\\n",
@@ -365,7 +365,7 @@ PAGE = {
                                 "lines around them for context. Python's " + IC("difflib") + " writes the same "
                                 "format, so the cell shows what " + IC("git diff") + " would report after a "
                                 "cleaning fix changed one figure in a district table (figures from " + DL + ", "
-                                "illustrative data invented for teaching)."},
+                                "dummy data for teaching)."},
              py("diff"),
              {"t": "p", "html": "The output names the old and new file, then shows the Purnia row twice: once "
                                 "with " + IC("-") + " and 75.0, once with " + IC("+") + " and 79.2. Barmer and "
@@ -444,7 +444,7 @@ PAGE = {
                                 " is a comment; a pattern ending in " + IC("/") + " matches only directories; "
                                 + IC("*") + " \"matches anything except a slash\"."},
              {"t": "syntax", "label": ".gitignore", "code": GITIGNORE},
-             {"t": "p", "html": "The cell builds a small practice project with an invented beneficiary list, "
+             {"t": "p", "html": "The cell builds a small practice project with a dummy beneficiary list, "
                                 "applies a simplified version of these rules, and scans every file for strings "
                                 "that look like Indian mobile numbers (ten digits starting with 6 to 9)."},
              py("ignore"),

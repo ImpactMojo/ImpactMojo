@@ -1,35 +1,25 @@
-# Code of Conduct
+# Code of conduct
 
-## Our Pledge
+ImpactMojo is used by practitioners, researchers, students and teachers across South Asia. Everyone is welcome in its spaces whatever their gender, caste, religion, ethnicity, sexuality, disability, age or experience, and should be safe from harassment there.
 
-ImpactMojo is an educational platform serving development practitioners, researchers, students, and educators across South Asia and beyond. We are committed to providing a welcoming, inclusive, and harassment-free experience for everyone, regardless of gender, gender identity, sexual orientation, disability, ethnicity, religion, age, or experience level.
+This covers the GitHub repository, the WhatsApp learning community, the Discord server and any event we run.
 
-## Our Standards
+## What we ask
 
-**Expected behavior:**
+- Be kind, and be patient with people who are new.
+- Share what you know, and say where it comes from.
+- Disagree with the argument and leave the person out of it.
+- Keep to subjects that matter for development work.
 
-- Be respectful and constructive in discussions
-- Welcome newcomers and help them get started
-- Give and receive feedback graciously
-- Focus on what is best for the community and for learning
-- Respect differing viewpoints and experiences
+## What we do not accept
 
-**Unacceptable behavior:**
+- Harassment, threats, insults or discrimination
+- Sharing somebody's private information without their consent
+- Identifying a survivor, a respondent or anyone else who spoke in confidence
+- Advertising and unrelated links
 
-- Harassment, intimidation, or discrimination of any kind
-- Trolling, insults, or derogatory comments
-- Publishing others' private information without consent
-- Spam, self-promotion unrelated to development education, or commercial solicitation
-- Any conduct that would be considered inappropriate in a professional setting
+## Report something
 
-## Scope
+Write to [hello@impactmojo.in](mailto:hello@impactmojo.in). We read every complaint, look into it and keep it private. We may remove a message or a contribution, and may ban a person for a time or for good.
 
-This Code of Conduct applies to all ImpactMojo spaces: GitHub repository, Discord server, WhatsApp PLC, and any other community spaces.
-
-## Enforcement
-
-Instances of unacceptable behavior may be reported to **care@pinpointventures.in**. All complaints will be reviewed and investigated. The project team reserves the right to remove, edit, or reject contributions that violate this Code of Conduct, and to temporarily or permanently ban any contributor.
-
-## Attribution
-
-This Code of Conduct is adapted from the [Contributor Covenant](https://www.contributor-covenant.org/), version 2.1.
+Adapted from the [Contributor Covenant](https://www.contributor-covenant.org/), version 2.1.

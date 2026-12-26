@@ -27,11 +27,10 @@
         '/reviews': { type: 'section', target: 'wall-of-love' },
         '/whats-new': { type: 'section', target: 'whats-new' },
         '/new': { type: 'section', target: 'whats-new' },
-        '/support': { type: 'section', target: 'support-us' },
-        '/support-us': { type: 'section', target: 'support-us' },
-        '/donate': { type: 'section', target: 'support-us' },
+        '/about.html#support': { type: 'section', target: 'support-us' },
+        '/about.html#support': { type: 'section', target: 'support-us' },
+        '/about.html#support': { type: 'section', target: 'support-us' },
         '/about': { type: 'section', target: 'about' },
-        '/contact': { type: 'section', target: 'contact' },
         
         // Modal routes (open these modals)
         '/courses': { type: 'modal', target: 'coursesModal' },
@@ -50,7 +49,7 @@
         '/streak': { type: 'function', target: 'openStreak' },
         '/pomodoro': { type: 'function', target: 'openPomodoro' }
         
-        // Note: /impactlex, /dictionary, /community are handled by _redirects (301)
+        // Note: /impactlex, /dictionary, /about.html#community are handled by _redirects (301)
     };
 
     // Get current path without trailing slash

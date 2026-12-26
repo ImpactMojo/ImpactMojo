@@ -78,7 +78,7 @@
         response = 'We offer free courses on MEAL, Theory of Change, Research Methods, Gender Studies, and more! Visit our <a href="catalog.html">Catalog</a> to browse all courses.';
         break;
       case 'contact':
-        response = 'You can reach us at <a href="mailto:hello@impactmojo.in">hello@impactmojo.in</a> or visit our <a href="contact.html">Contact page</a>.';
+        response = 'You can reach us at <a href="mailto:hello@impactmojo.in">hello@impactmojo.in</a> or visit our <a href="about.html#contact">Contact page</a>.';
         break;
       case 'feedback':
         response = 'We love hearing from you! Please share your feedback, suggestions, or bug reports. Your input helps us improve ImpactMojo for everyone.';

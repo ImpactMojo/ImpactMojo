@@ -24,8 +24,8 @@ quotation or citation that is not in that text. You may explain, give an analogy
 If two slides disagree, or a slide looks wrong, write the note for what the slide says and put the problem in
 your final report. Never fix a deck silently and never guess.
 
-Worked examples may use invented numbers, but only formulas, rates and rules that the deck itself gives. Say
-"illustrative" in the setup when the figures are invented. Write every calculation in the form
+Worked examples may use dummy numbers, but only formulas, rates and rules that the deck itself gives. Say
+"illustrative" in the setup when the figures are dummy data. Write every calculation in the form
 `a × b = c` or `a ÷ b = c` (also `+` and `−`), one calculation per step. The validator recomputes every such
 line and fails the file if one is wrong. Round the way the deck rounds.
 

@@ -100,7 +100,7 @@ C["wgroup"] = ('import pandas as pd, numpy as np\nhh = pd.read_csv("households.c
                '}).round(0)\n'
                'print(out)')
 C["nfhs"] = ('import pandas as pd, numpy as np\n'
-             '# Three made-up rows shaped like an NFHS women\'s file\n'
+             '# Three dummy rows shaped like an NFHS women\'s file\n'
              'women = pd.DataFrame({"caseid": ["A1", "A2", "A3"],\n'
              '                      "v005": [1234567, 876543, 2045110],\n'
              '                      "anaemic": [1, 0, 1]})\n'
@@ -217,7 +217,7 @@ PAGE = {
                     "browser, about 10&nbsp;MB) and pandas; numpy and matplotlib follow when a cell needs them. "
                     "Give the first click up to a minute on a slow connection; after that it is quick. Two files "
                     "are already in the working folder: " + IC("households.csv") + " and " + IC("districts.csv") +
-                    ". Both are illustrative data, invented for teaching. The district names are real places, but "
+                    ". Both are dummy data  for teaching. The district names are real places, but "
                     "no number here describes them."),
     "modules": [
         {"tab": "DataFrames", "title": "Reading data into a DataFrame", "blocks": [
@@ -226,7 +226,7 @@ PAGE = {
               "<strong>Series</strong> of one type. This course also uses <strong>numpy</strong> for weighted "
               "means and <strong>matplotlib</strong> for charts."),
             p('The data is a household survey of 240 households across 10 districts in four states. '
-              '<span class="illustrative-tag">Illustrative data, invented for teaching</span> '
+              '<span class="illustrative-tag">Dummy data  for teaching</span> '
               + IC("pd.read_csv()") + " reads it."),
             py("read"),
             p(IC(".head()") + " shows the first five rows. The " + IC("...") + " in the middle means pandas hid "
@@ -364,7 +364,7 @@ PAGE = {
               '<a href="https://dhsprogram.com/data/Guide-to-DHS-Statistics/Analyzing_DHS_Data.htm" rel="noopener" '
               'target="_blank" style="color:var(--accent-color)">Guide to DHS Statistics</a> (checked October 2026) '
               "explains that the women's weight " + IC("v005") + " is stored without its decimal point and must be "
-              "divided by 1,000,000 before use. Three made-up rows show the step:"),
+              "divided by 1,000,000 before use. Three dummy rows show the step:"),
             py("nfhs"),
             {"t": "info", "tone": "warning", "html": (
                 "<strong>Weights fix the estimate; they do not fix the standard error.</strong> "

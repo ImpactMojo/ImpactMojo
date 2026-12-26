@@ -235,7 +235,7 @@ PAGE = {
     "datasets": ["households", "districts"],
     "engine_note": ("<strong>Excel and Google Sheets do not run on this page.</strong> The grey boxes are formulas "
                     "for you to type into your own spreadsheet with " + DL + " and " + DD + " open (both are "
-                    "illustrative data, invented for teaching: ten real district names with made-up households). "
+                    "dummy data  for teaching: ten real district names with dummy households). "
                     "This page shows no spreadsheet screenshots. Each code cell computes the same figure in R or "
                     "Python on the same file; switch language with the tabs on the cell. The first run downloads "
                     "the engine once (R about 7&nbsp;MB, Python about 10&nbsp;MB)."),

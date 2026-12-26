@@ -338,7 +338,7 @@ DECK = {
                 "WHAT WORKS: TaRL, structured pedagogy, adaptive software",
                 "WHAT YOU DO: diagnostic, decision table, worked example"]),
             TC([B("Statistics carry their source and year on the slide.", sm=True)],
-               [B("Teaching examples that are invented to illustrate a method are labelled "
+               [B("Dummy examples that illustrate a method are labelled "
                   "Illustrative. Everything else is drawn from a named document.", sm=True)]),
         ]),
 
@@ -1683,7 +1683,7 @@ DECK = {
         ], compact=True),
 
         S("Worked example", "Illustrative worked example: planning a block FLN programme", [
-            B("Illustrative example, invented to show the steps; the figures describe no real "
+            B("Dummy example  to show the steps; the figures describe no real "
               "block. A block in eastern Uttar Pradesh has 120 government primary schools and 6,000 "
               "children in Grades 3 to 5. A baseline using the ASER card finds that 30% of them can "
               "read a Grade 2 story."),
@@ -1702,7 +1702,7 @@ DECK = {
         ], compact=True),
 
         S("Costing and checking", "Illustrative worked example: costs and monitoring", [
-            B("Continuing the Illustrative block example. All figures are invented for the exercise "
+            B("Continuing the Illustrative block example. All figures are dummy data for the exercise "
               "and should be replaced with local prices. The point is the structure: cost every "
               "component, divide by children reached, and decide in advance what will be checked."),
             T(["Component (Illustrative)", "Cost (Rs)", "Basis"],

@@ -1,117 +1,38 @@
 # Welcome to ImpactMojo
 
-**ImpactMojo** is a free learning platform built for people working in development across South Asia: the educators, evaluators, programme managers, researchers, and students who are doing the hard, important work of making communities healthier, more equitable, and more resilient.
+ImpactMojo is a free site for people who work in development in South Asia, or are studying to. It teaches how to plan a programme, collect data, weigh evidence, read a budget and use the law, with examples from Afghanistan, Bangladesh, Bhutan, India, the Maldives, Nepal, Pakistan and Sri Lanka.
 
-**Live site:** [impactmojo.in](https://www.impactmojo.in)
+You do not need an account to read a course, play a game or use a tool.
 
----
+## What you will find
 
-## Why ImpactMojo Exists
+| | |
+|---|---|
+| Learn | 23 flagship courses, 84 foundational courses in the 101 Series, a Code School, 135 games and 25 case challenges |
+| Make something | 41 Free Studio tools, 18 Practice Packs and NudgeKit |
+| Look something up | 26 data explorers, a Dataverse of 373 sources, 8 law guides, a docket of judgments and the ImpactLex glossary |
+| Read | 191 reading companions, 84 handouts, Deep Dives, Investigations, Timelines and Field Notes |
+| Teach | Slide decks to present, packages for Moodle and Canvas, printed kits and a gradebook |
 
-If you work at an NGO, a think tank, or a university department focused on development, you already know the problem: high-quality training in monitoring & evaluation, research methods, gender analysis, or development economics is either expensive, inaccessible, or designed for audiences in the Global North.
+[Platform overview](platform-overview.md) describes each part.
 
-ImpactMojo was built to close that gap. Everything here is:
+## Who uses it
 
-- **Rooted in South Asian realities**: examples from India, Bangladesh, Nepal, and Sri Lanka, not textbook cases from other contexts
-- **Free at the core**: all 23 flagship and 84 foundational courses, 135 games and simulations, 41 Free Studio tools and 84 handouts are available without paying a rupee
-- **Designed for practitioners**, not abstract theory, but content you can use in your next workshop, field visit, or strategy meeting
-- **Available offline**, because we know internet connections in the field aren't always reliable
-- **Multilingual**: available in English, Hindi, Tamil, Bengali, Telugu, and Marathi
+- Programme and monitoring staff who have to write a logframe, a sampling plan or a donor report
+- Researchers and consultants who need a method, a dataset or a questionnaire
+- Teachers and trainers who want material they can put in front of a class
+- Students and people moving into development work
 
-No login is required to start learning. Just open the website and begin.
+## Three ways to begin
 
----
+1. **You have a task.** Open the [Free Studio](https://www.impactmojo.in/Labs/) and pick what you were asked for.
+2. **You want to learn a subject.** Choose a [101 course](https://www.impactmojo.in/101-courses/) for an hour or two, or a [flagship course](https://www.impactmojo.in/courses/) for a few weeks.
+3. **You do not know where you stand.** Take the [Skills Profiler](https://www.impactmojo.in/skills-profiler.html). It is free, needs no login and shows what to study next.
 
-## Who Is This For?
+[Getting started](getting-started.md) goes through this in more detail.
 
-- **NGO programme staff** looking to strengthen their M&E skills or train their teams
-- **University students** studying development, public policy, economics, or social work
-- **Researchers** who want practical tools alongside rigorous frameworks
-- **Consultants** designing evaluations, theories of change, or gender audits
-- **Government officials** working on social programmes and public health
-- **Anyone curious** about how development actually works on the ground
+## What is free
 
----
+All the courses, games, Free Studio tools, handouts, data pages and reading. Completion certificates for flagship courses are free too. [Plans and prices](premium.md) lists what is paid for.
 
-## What You'll Find Here
-
-ImpactMojo is much more than a course library. Here's what's available:
-
-### Courses
-**23 flagship courses** (each with ~13 in-depth modules) covering topics like MEL for Development, Theory of Change, and Development Economics. Plus **84 foundational courses**: shorter, focused lessons on specific skills and concepts. All organized across 6 learning tracks.
-
-### Economics Simulation Games
-**135 interactive games** that let you experience economic and development concepts by making decisions: budget allocations, market dynamics, policy trade-offs, and more. Ideal for workshops and classrooms.
-
-### Interactive Labs
-**11 browser-based workbenches** where you can build frameworks, analyse data, and produce real outputs (like a theory of change diagram or a research question) step by step.
-
-### Handouts
-**84 downloadable handouts** organized by track: ready to print, share in a training, or assign as pre-reading.
-
-### ImpactLex
-A **dictionary of 500+ development terms**, from "attribution" to "zero-based budgeting", available as an app that works offline.
-
-### Dev Case Studies
-**208 curated case studies** drawn from real development programmes in **117 countries**. Search by theme, country, or methodology.
-
-### DevDiscourses
-**500+ curated academic papers, books, and reports**: the essential reading list for development professionals, organized so you can actually find what you need.
-
-### Dataverse
-**373 datasets, APIs, tools, and MCP servers** for development research. If you need data on poverty, health outcomes, governance indicators, or climate: start here.
-
-### Blog & Podcast
-Regular writing and audio on development practice, new platform features, and sector trends.
-
-### Certificates
-Complete courses and earn certificates to demonstrate your learning: useful for professional development records and team reporting.
-
----
-
-## How to Get Started
-
-**You don't need to install anything.** ImpactMojo runs entirely in your web browser.
-
-1. **Visit [impactmojo.in](https://www.impactmojo.in)** on your phone, tablet, or computer
-2. **Browse the course catalog** or pick a learning track that matches your work
-3. **Start learning**: no account required for free content
-4. **Create a free account** (optional) to track your progress, bookmark resources, and earn certificates
-
-For a detailed walkthrough of your first visit, see the [Getting Started Guide](getting-started.md).
-
----
-
-## Quick Links
-
-| Page | What it covers |
-|------|---------------|
-| [Platform Overview](platform-overview.md) | Detailed guide to every content type on the platform |
-| [Getting Started](getting-started.md) | Step-by-step onboarding for educators |
-| [Memberships & services](premium.md) | Membership tiers, workshops, coaching, and dojos |
-| [Content Guide](content-guide.md) | How content is structured (for contributors) |
-| [Architecture](architecture.md) | Technical system design |
-| [Contributing](contributing.md) | How to contribute code, content, or translations |
-| [Roadmap](roadmap.md) | What's coming next |
-| [Changelog](changelog.md) | Recent updates and releases |
-
----
-
-## For Developers and Contributors
-
-If you're here to contribute to the codebase, translations, or content, welcome! ImpactMojo is an open-source project.
-
-### Quick Start
-
-```bash
-git clone https://github.com/ImpactMojo/ImpactMojo.git
-cd ImpactMojo
-python -m http.server 8000
-# Open http://localhost:8000
-```
-
-The site is static HTML/CSS/JS with no build step: just clone and serve. See the [Architecture](architecture.md) and [Contributing](contributing.md) guides for details.
-
-**GitHub:** [github.com/ImpactMojo/ImpactMojo](https://github.com/ImpactMojo/ImpactMojo)
-
-**License:** MIT for source code, CC BY-NC-ND 4.0 for educational content.
+Something wrong, or something missing? Write to [hello@impactmojo.in](mailto:hello@impactmojo.in) or use [Known Issues](https://www.impactmojo.in/about.html#known-issues).

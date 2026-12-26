@@ -5,7 +5,7 @@ Participatory approaches in development practice and research, for South Asian p
 Build: python3 scripts/deck-builder/build.py participatory_methods
 
 House style: no em dashes, sentence-case headings, every statistic sourced on the slide,
-made-up teaching examples labelled Illustrative.
+dummy teaching examples labelled Illustrative.
 """
 
 # ---------------------------------------------------------------------------
@@ -193,7 +193,7 @@ SLIDES += [
         "participation builds long-lasting cohesion. Source: Mansuri and Rao (2013), World Bank.")),
 
     C("A running case", "The village we will return to throughout",
-      B("To keep the tools concrete, later slides refer to one made-up place. It is a teaching "
+      B("To keep the tools concrete, later slides refer to one dummy place. It is a teaching "
         "device, built from features common to many South Asian villages, and none of its "
         "numbers describe a real village."),
       TW([P("indigo", "Illustrative: Pipalgaon",

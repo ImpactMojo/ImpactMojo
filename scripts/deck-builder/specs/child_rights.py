@@ -7,7 +7,7 @@ schemes, neighbours' laws, participation, and children in data and research.
 Build: python3 scripts/deck-builder/build.py child_rights
 
 House style: no em dashes, sentence-case headings, every statistic sourced on the slide,
-every law cited by act, year and section, made-up teaching examples labelled Illustrative.
+every law cited by act, year and section, dummy teaching examples labelled Illustrative.
 Facts were checked against the sources listed in the build report (October 2026).
 """
 

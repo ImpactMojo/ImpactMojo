@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Shiny Dashboards for Development Data: R and Python Shiny apps that open in Shinylive."""
 
-# District summaries computed from the Code School households table (invented data).
+# District summaries computed from the Code School households table (dummy data).
 # Module 5 recomputes them on the page; keep the two in step if the table changes.
 ROWS = [
     ("Bihar", "Gaya", 2698, 70.8, 87.5, 33.3),
@@ -28,7 +28,7 @@ def r_data(cols):
     for c, i in zip(cols, idx):
         vals = [_fmt(r[i]) for r in ROWS]
         lines.append("  %s = c(%s,\n        %s)" % (c, ", ".join(vals[:5]), ", ".join(vals[5:])))
-    return ("# Illustrative data, invented for teaching: one row per district,\n"
+    return ("# Dummy data  for teaching: one row per district,\n"
             "# summarised from the Code School households table.\n"
             "districts <- data.frame(\n" + ",\n".join(lines) + "\n)")
 
@@ -39,7 +39,7 @@ def py_data(cols):
     for c, i in zip(cols, idx):
         vals = [_fmt(r[i]) for r in ROWS]
         lines.append('    "%s": [%s,\n        %s],' % (c, ", ".join(vals[:5]), ", ".join(vals[5:])))
-    return ("# Illustrative data, invented for teaching: one row per district,\n"
+    return ("# Dummy data  for teaching: one row per district,\n"
             "# summarised from the Code School households table.\n"
             "districts = pd.DataFrame({\n" + "\n".join(lines) + "\n})")
 
@@ -505,7 +505,7 @@ PAGE = {
               "<code class=\"inline\">input.state()</code> (note the brackets: it is a function call) and the "
               "output is a function decorated with <code class=\"inline\">@render.text</code> whose name is the "
               "output id."),
-            p("This app embeds a ten-row data frame of district results. The data is invented for teaching "
+            p("This app embeds a ten-row data frame of district results. This is dummy data for teaching "
               "<span class=\"illustrative-tag\">Illustrative data</span>; module 5 shows where the numbers "
               "come from. Pick a state and read the sentence."),
             shiny_r(STATE_R),
@@ -561,7 +561,7 @@ PAGE = {
             p("A dashboard is an analysis with controls attached. Get the analysis right first, in ordinary "
               "code you can run and check, and only then wrap it in Shiny. These cells run on this page, on "
               "<code class=\"inline\">households.csv</code> and <code class=\"inline\">districts.csv</code>. "
-              "<span class=\"illustrative-tag\">Illustrative data</span> Both tables are invented for teaching; "
+              "<span class=\"illustrative-tag\">Illustrative data</span> Both tables are dummy data for teaching; "
               "the district names are real places, but no number describes them."),
             h3("Step 1: one row per district"),
             p("Join households to districts, turn the Yes/No columns into 0 or 100, and average by district. "

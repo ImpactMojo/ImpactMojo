@@ -32,7 +32,7 @@
   gtag('config', 'G-JRCMEB9TBW');
 </script>
     <link rel="stylesheet" href="/css/fonts.css?v=1a66a15d">
-    <link rel="stylesheet" href="/css/site-chrome.css?v=6e10b532">
+    <link rel="stylesheet" href="/css/site-chrome.css?v=a85f3dab">
     <link rel="stylesheet" href="/css/code-studio.css?v=b21b3b80">
 <meta name="robots" content="index, follow">
 
@@ -80,7 +80,7 @@
 <p>SQL (Structured Query Language) is how you ask questions of data held in tables. Most government and NGO systems keep their records in a database: a scheme's beneficiary register, a survey platform's server, a district MIS. SQL is the common language for reading them.</p>
 <p>This course runs <strong>SQLite</strong>, a small database engine that lives in a single file and here runs inside your browser. The core of SQL is shared across databases, so what you learn transfers to PostgreSQL, MySQL and SQL Server. Where SQLite behaves differently, the course says so in a box marked <em>Other databases</em>.</p>
 <h3>Three tables</h3>
-<p><code class="inline">households</code> has 240 households across 10 districts, with caste, the head's gender and education, household size, monthly per-capita expenditure (in rupees), land, and Yes/No columns for a toilet, a bank account, self-help group membership and a cash transfer. <code class="inline">districts</code> has one row per district with its state, region, programme phase and field team. <code class="inline">survey</code> is a 16-person sample from three districts. <span class="illustrative-tag">Illustrative data</span> All three tables are invented for teaching. The district names are real places, but no number in these tables describes them.</p>
+<p><code class="inline">households</code> has 240 households across 10 districts, with caste, the head's gender and education, household size, monthly per-capita expenditure (in rupees), land, and Yes/No columns for a toilet, a bank account, self-help group membership and a cash transfer. <code class="inline">districts</code> has one row per district with its state, region, programme phase and field team. <code class="inline">survey</code> is a 16-person sample from three districts. <span class="illustrative-tag">Illustrative data</span> All three tables are dummy data for teaching. The district names are real places, but no number in these tables describes them.</p>
 <p>Click <strong>Run</strong>. The star means every column; <code class="inline">LIMIT 5</code> keeps the first five rows.</p>
 <div class="code-cell" data-lang="sql"><textarea class="code-input" spellcheck="false" aria-label="SQL code editor">SELECT * FROM households LIMIT 5;</textarea></div>
 <p>Name the columns you want instead of using the star. Each column is separated by a comma, and the statement ends with a semicolon.</p>
@@ -135,7 +135,7 @@ FROM households;</textarea></div>
 FROM households
 GROUP BY caste
 ORDER BY mean_pc_exp DESC;</textarea></div>
-<p>In this invented table, SC households average 2,356 rupees and General households 3,771. The overall mean of 3,401 in the first query hides that gap.</p>
+<p>In this dummy table, SC households average 2,356 rupees and General households 3,771. The overall mean of 3,401 in the first query hides that gap.</p>
 <p>A share is an average of a 0/1 column. In SQLite a comparison such as <code class="inline">has_toilet = 'Yes'</code> returns 1 or 0, so its average is the proportion of households with a toilet.</p>
 <div class="code-cell" data-lang="sql"><textarea class="code-input" spellcheck="false" aria-label="SQL code editor">SELECT district,
        COUNT(*) AS households,
@@ -171,7 +171,7 @@ ORDER BY district, mean_pc_exp;</textarea></div>
        END AS exp_band
 FROM households
 LIMIT 10;</textarea></div>
-<p>The bands are invented for teaching. In real work, cut-offs come from a stated source, such as a poverty line for a named year and sector. The number at the start of each label makes the bands sort in order.</p>
+<p>The bands are dummy data for teaching. In real work, cut-offs come from a stated source, such as a poverty line for a named year and sector. The number at the start of each label makes the bands sort in order.</p>
 <h3>Group by the new category</h3>
 <p>You can group by the <code class="inline">CASE</code> expression itself. SQLite also lets you group by the alias, <code class="inline">exp_band</code>, which saves repeating it.</p>
 <div class="code-cell" data-lang="sql"><textarea class="code-input" spellcheck="false" aria-label="SQL code editor">SELECT CASE
@@ -322,7 +322,7 @@ ORDER BY rnk, district;</textarea></div>
 <div class="tab-panel lesson" data-panel="7" role="tabpanel">
 <div class="eyebrow">Module 8 of 9</div>
 <h2>Missing values: NULL</h2>
-<p>NULL means <em>unknown</em> or <em>not recorded</em>. SQL keeps it apart from zero and from an empty string, and it follows its own rules. The three teaching tables have no missing values, so this cell makes a small table that does, a follow-up visit log where some visits recorded no expenditure. The table is invented.</p>
+<p>NULL means <em>unknown</em> or <em>not recorded</em>. SQL keeps it apart from zero and from an empty string, and it follows its own rules. The three teaching tables have no missing values, so this cell makes a small table that does, a follow-up visit log where some visits recorded no expenditure. The table is dummy data.</p>
 <div class="code-cell" data-lang="sql"><textarea class="code-input" spellcheck="false" aria-label="SQL code editor">DROP TABLE IF EXISTS followup;
 CREATE TEMP TABLE followup (hh_id INTEGER, visit_month TEXT, pc_exp_followup INTEGER);
 INSERT INTO followup VALUES
@@ -359,8 +359,8 @@ FROM followup;</textarea></div>
 <div class="eyebrow">Module 9 of 9</div>
 <h2>Working with an MIS export</h2>
 <p>Scheme and programme MIS systems hold records as rows: one per beneficiary, per payment, per visit or per month. When you download an export, you get a table, and the questions you ask of it are the ones in this course: how many, where, how much, who is missing, which rows repeat.</p>
-<p>The cell below builds a small export from the households table. Every value in it is invented, including the amount and the month, and its columns are chosen for teaching and do not copy any real portal's layout. Run it first; it reports how many rows it made (93).</p>
-<div class="code-cell" data-lang="sql"><textarea class="code-input" spellcheck="false" aria-label="SQL code editor">-- Build an invented MIS-style export from the households table.
+<p>The cell below builds a small export from the households table. Every value in it is dummy data, including the amount and the month, and its columns are chosen for teaching and do not copy any real portal's layout. Run it first; it reports how many rows it made (93).</p>
+<div class="code-cell" data-lang="sql"><textarea class="code-input" spellcheck="false" aria-label="SQL code editor">-- Build a dummy MIS-style export from the households table.
 -- Run this cell first; the table lasts until you reload the page.
 DROP TABLE IF EXISTS mis_payments;
 CREATE TEMP TABLE mis_payments (
@@ -438,7 +438,7 @@ ORDER BY reported_but_not_in_mis DESC;</textarea></div>
 </ul></div>
 <div class="im-footer-section"><h4>About</h4><ul>
 <li><a href="/about.html">About ImpactMojo</a></li>
-<li><a href="/contact.html">Contact</a></li>
+<li><a href="/about.html#contact">Contact</a></li>
 </ul></div>
 </div>
 <div class="im-footer-bottom">
@@ -449,6 +449,6 @@ ORDER BY reported_but_not_in_mis DESC;</textarea></div>
 </footer>
 <script src="/js/code-studio.js?v=96f33f59"></script>
 <script src="/js/translate-sarvam.js?v=a15ba5ec" defer></script>
-<script src="/js/site-chrome.js?v=fbf721a9" defer></script>
+<script src="/js/site-chrome.js?v=ac2d9800" defer></script>
 </body>
 </html>

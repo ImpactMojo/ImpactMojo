@@ -99,7 +99,7 @@ await page.goto(`${BASE}/walkthrough.html`, { waitUntil: 'load' });
 await page.emulateMedia({ media: 'print', colorScheme: 'light' });
 /* Pictures wait until they are scrolled to, so ask for the light ones now. */
 await page.evaluate(async () => {
-  const im = [...document.querySelectorAll('.slide img.s-light')];
+  const im = [...document.querySelectorAll('.slide img:not(.s-dark)')];
   im.forEach((i) => { i.loading = 'eager'; });
   await Promise.all([...im.map((i) => i.decode()), document.fonts.ready]);
 });

@@ -1,313 +1,113 @@
-# Frequently Asked Questions
+# Questions and answers
 
-Common questions from educators, facilitators, and practitioners.
+## Using the site
 
----
+### Do I need an account?
 
-## Is ImpactMojo really free?
+No. You can read, play, print and use the Free Studio without one. An account keeps your progress across devices and is needed for certificates, bookmarks, peer review and paid plans. [Sign up](https://www.impactmojo.in/signup.html) with an email address or a Google account.
 
-Yes. All 23 flagship courses (13 modules each), 84 foundational courses, 135 learning games, 41 interactive studios, 84 handouts, the ImpactLex glossary (567 terms), 208 Dev Case Studies, 760+ DevDiscourses papers, and interactive BookSummaries are completely free.
+### What is free?
 
-There are paid tiers (Practitioner, Professional, and Organization) that unlock additional tools: things like advanced studio features, PDF/PNG export, AI-powered tools, and team dashboards. But the core learning experience is free and always will be.
+Every course, game, handout, reading companion, guide and data explorer, and the whole Free Studio. [Plans and prices](premium.md) lists what is paid.
 
-We believe development education should not be locked behind a paywall.
+### Where should I begin?
 
----
+If you have a task due, begin with the [Free Studio](labs-guide.md). If you want to learn a subject, open a [101 course](101-decks-guide.md) first and a flagship course after it. [Getting started](getting-started.md) has routes by role.
 
-## Do I need to create an account?
+### Can I use it on a phone?
 
-No. You can access every course, game, studio, and handout without signing up or logging in.
+Yes. Long tables in the Free Studio are easier on a computer.
 
-However, creating a free account unlocks useful features:
+### Does it work without the internet?
 
-- **Progress tracking**: the platform remembers where you left off.
-- **Bookmarks and notes**: save content and add personal notes.
-- **Certificates**: earn verifiable digital credentials when you complete a flagship course.
-- **Reading lists**: curate papers from the DevDiscourses library.
+Pages you have already opened usually open again offline. Flagship courses have a button that saves the whole course to your device. You need a connection for sign-in, search across the site and anything that uses AI.
 
-Creating an account takes less than a minute and requires only an email address.
+### Which languages is it in?
 
----
+It is written in English. The language button translates pages by machine into Hindi, Tamil, Bengali, Marathi and Telugu. Machine translation makes mistakes with technical terms, so check the English when a word matters.
 
-## Can I use ImpactMojo offline?
+### Is it only about India?
 
-Yes. ImpactMojo flagship courses are available as a Progressive Web App (PWA).
+No. It covers South Asia. India has the most material because more of its data is published, and there are cases, investigations and courses on Bangladesh, Nepal, Pakistan, Sri Lanka, Bhutan and the Maldives.
 
-Here is how it works:
+## Certificates
 
-1. Visit the ImpactMojo site on your phone or laptop browser.
-2. Your browser will prompt you to "install" or "add to home screen."
-3. Once installed, flagship course content is cached on your device.
-4. You can read courses, review handouts, and study even without an internet connection.
+### How do I get a certificate?
 
-This is especially useful for practitioners working in field locations with unreliable connectivity. You do need to be online at least once to load the content initially.
+Sign in, take a flagship course and pass the quiz in every module. It is free. [Certificates and progress](certificates-and-progress.md) explains the steps.
 
----
+### Does it count as academic credit?
 
-## Can I use ImpactMojo content in my own workshop?
+No. It records that you finished a course. ImpactMojo is not an accredited institution.
 
-Yes, and we encourage it. ImpactMojo content is licensed under **Creative Commons BY-NC-ND 4.0**. In plain language, that means:
+### How can an employer check a certificate?
 
-- **Use freely.** You can use any course, handout, game, or studio in your workshop, classroom, or training program.
-- **Credit ImpactMojo.** Include a credit line (for example: "Content from ImpactMojo, impactmojo.com") in your slides, handouts, or materials.
-- **Do not sell it.** You cannot charge money for ImpactMojo content itself. (You can, of course, charge for your facilitation: just not for our materials.)
-- **Do not modify and redistribute.** You cannot alter the content and distribute the altered version. Use it as-is, or contact us to discuss adaptations.
+By entering its ID on the [verification page](https://www.impactmojo.in/verify-certificate.html).
 
-If you are an NGO running a free internal training, you are good to go. If you have a more complex use case, reach out and we will work something out.
+### Is there something harder, marked by a person?
 
----
+Yes. The four [Assessed Credentials](assessment-series-guide.md) are marked and cost ₹2,499 each.
 
-## How do I print handouts?
+## Paying
 
-ImpactMojo handouts are designed to print cleanly from your browser:
+### How do I pay?
 
-1. Open the handout you want to print.
-2. Press **Ctrl+P** (Windows/Linux) or **Cmd+P** (Mac).
-3. In the print dialog, choose your printer or select "Save as PDF" to create a digital copy.
-4. Print.
+By UPI. We check the payment by hand and open your plan within 24 hours.
 
-Handouts are formatted for A4 paper and are designed to look good in black and white, so you do not need a color printer.
+### Will I be charged again automatically?
 
-For workshops, we recommend printing handouts the day before and organizing them by session.
+No. Nothing is debited automatically.
 
----
+### Can I get a refund?
 
-## What languages is content available in?
+Monthly plans have no part refund. Annual plans can be cancelled in the first 30 days for the unused time. See the [refund policy](refund-guide.md).
 
-ImpactMojo content is available in **6 South Asian languages**. The platform's multilingual support covers key courses, the ImpactLex glossary, and select resources.
+### I cannot afford it. What can I do?
 
-Language switching is built into the interface: you can switch languages without leaving the page you are on.
+Write to hello@impactmojo.in and say what you can pay. You can also ask for a lower price on a dojo or a coaching session.
 
-The ImpactLex glossary is particularly useful in multilingual settings. It provides definitions of 567 development terms across languages, so teams working in different languages can share a common vocabulary.
+## Teaching
 
----
+### Can I use the material in my class?
 
-## How do I suggest new content or report errors?
+Yes, without charge and with credit to ImpactMojo. You may not sell it or publish a changed version. Practice Packs and Pro Studio downloads are for the person or team who paid.
 
-We welcome feedback from educators and practitioners. There are two ways to reach us:
+### Can I put a course in my learning management system?
 
-1. **GitHub Issues.** If you are comfortable with GitHub, open an issue on the ImpactMojo repository. This is the fastest way to report a bug, suggest a correction, or request new content.
-2. **Email.** Send your suggestion or error report to the ImpactMojo team by email. You will find the contact address on the site.
+Yes. [LMS export](teaching-and-lms-guide.md) makes a package for Moodle, Canvas, Google Classroom and others.
 
-When reporting an error, it helps to include:
-- The course or page where you found the issue.
-- What the error is (a broken link, a factual mistake, a typo).
-- A screenshot, if possible.
+### Can you run a session for my team?
 
----
+Yes. See [workshops](workshops-and-facilitation.md) and [dojos](dojos-guide.md).
 
-## What is the difference between free and paid tiers?
+## Data and accuracy
 
-Here is a straightforward comparison:
+### Where do the figures come from?
 
-| Feature | Explorer (Free) | Practitioner (₹399/mo) | Professional (₹999/mo) | Organization (₹1,499/user/mo) |
-|---------|----------------|------------------------|------------------------|-------------------------------|
-| All 23 flagship and 84 foundational courses | Yes | Yes | Yes | Yes |
-| 135 games | Yes | Yes | Yes | Yes |
-| 41 Free Studio tools | Yes | Yes | Yes | Yes |
-| 84 handouts | Yes | Yes | Yes | Yes |
-| ImpactLex, DevDiscourses, Case Studies | Yes | Yes | Yes | Yes |
-| Progress tracking and certificates | – | Yes | Yes | Yes |
-| Advanced studio features (PDF/PNG export) | – | Yes | Yes | Yes |
-| AI-powered tools (VaniScribe, Qual Studio Pro) | – | – | Yes | Yes |
-| DevEconomics Toolkit, Code Converter | – | – | Yes | Yes |
-| Priority coaching | – | – | Yes | Yes |
-| Team dashboards | – | – | – | Yes |
-| Bulk licensing and dedicated support | – | – | – | Yes |
+Each explorer and investigation names its source and the date the data was taken. Teaching examples that use made-up numbers are labelled as dummy data.
 
-**The key point:** The free tier is not a trial. It contains the full curriculum: every course, every game, every studio, every handout. Paid tiers add professional tools and organizational features on top of that foundation.
+### I found a mistake. Where do I report it?
 
----
+Use the [report form](https://www.impactmojo.in/about.html#known-issues) or write to hello@impactmojo.in. [Reporting a problem](bug-reporting.md) explains what happens next. The problems we know about are listed above the form.
 
-## How do I get certificates?
+### Is the law section legal advice?
 
-1. **Create a free account** on ImpactMojo.
-2. **Complete a flagship course**: work through all modules and quizzes.
-3. **Your certificate is generated automatically** and appears on your dashboard.
-4. **Download or share**: save the certificate as a file, or share the unique verification URL with employers, universities, or grant committees.
+No. The guides and the docket help you find your way. Ask a lawyer about your own case.
 
-Certificates use the W3C Open Badges 3.0 standard, which means they are verifiable digital credentials. Anyone with your verification URL can confirm your certificate is genuine.
+### What do you do with my data?
 
----
+We do not sell it and we do not show third-party advertising. Google Analytics loads only if you accept it. The [privacy guide](privacy-guide.md) has the detail.
 
-## Can my organization get a group account?
+## The organisation
 
-Yes. The **Organization tier** (₹1,499/user/month) is designed for NGOs, think tanks, universities, and development agencies that want to train teams.
+### Who runs ImpactMojo?
 
-What you get:
+The [team page](team.md) and the [About page](https://www.impactmojo.in/about.html) say who we are and how the work is paid for.
 
-- **Team dashboards**: see which courses your team members have started and completed.
-- **Bulk licensing**: manage all accounts from one place.
-- **Custom learning paths**: assign specific courses and tracks to different roles.
-- **Dedicated support**: priority access to the ImpactMojo team.
-- **Progress reports**: useful for donor reporting on capacity building activities.
+### How can I help?
 
-To set up an organization account, contact the ImpactMojo team. Sliding-scale pricing is available for grassroots organizations.
+You can report mistakes, write or review material, or support the work with money. See [contributing](contributing.md) and [support](https://www.impactmojo.in/about.html#support).
 
----
+### How do I reach you?
 
-## What is the Dataverse?
-
-The Dataverse is a curated library of **322 data sources, tools, datasets, and APIs** relevant to development practice in South Asia.
-
-Think of it as a carefully organized reference shelf. Instead of searching the internet for "India poverty data" and wading through hundreds of results, you can browse the Dataverse to find:
-
-- **Datasets**: census data, survey data, economic indicators, health statistics.
-- **Tools**: software and platforms for data collection, analysis, and visualization.
-- **APIs**: programmatic access to development data for researchers and data analysts.
-
-Each entry includes a description, a link to the source, and notes on what it is useful for. The Dataverse is free to browse and does not require an account.
-
----
-
-## What devices does ImpactMojo work on?
-
-ImpactMojo works on any device with a modern web browser:
-
-- **Phones** (Android or iPhone): the platform is mobile-first, so it works well on small screens.
-- **Tablets**: a good option for workshop settings.
-- **Laptops and desktops**: for extended study sessions and studio work.
-
-**Browser compatibility:** Chrome, Firefox, Safari, and Edge all work. We recommend keeping your browser updated to the latest version.
-
-**Offline:** Flagship courses work offline via the Progressive Web App (see the offline question above).
-
-**No app store needed:** ImpactMojo is a web application. You do not need to download anything from Google Play or the App Store. Just open your browser and go to the site.
-
----
-
-## What is the difference between flagship courses and foundational courses?
-
-**Flagship courses** (21 in total) are ImpactMojo's most developed learning experiences. Each one has:
-- ~13 in-depth modules that build on each other
-- An interactive lexicon of 50–65 key terms
-- South Asian case studies, reflection prompts, and curated further reading
-- Quizzes and assessment components
-- Certificate eligibility on completion
-
-**Foundational courses** (80 in total) are comprehensive study decks: self-paced reading materials that cover a specific topic thoroughly. They are:
-- Great for self-study and reference
-- Comprehensive in their coverage of a topic
-- Older in their technology: they don't include interactive features, assessments, or project components
-- Designed as standalone resources, not as interactive learning experiences
-
-**Where we're headed:** The long-term plan is to build all courses to flagship standard, with interactive elements, assessments, and hands-on projects. The foundational courses represent valuable content that will be progressively upgraded. In the meantime, they remain excellent self-study materials and are useful as pre-reading, reference guides, and teaching supplements.
-
-If you're choosing between the two, start with a flagship course for the richest learning experience. Use foundational courses when you need to learn a specific topic quickly or want reference material on a subject that doesn't yet have a flagship course.
-
----
-
-## How do I search the site?
-
-Press **Ctrl+K** (**Command+K** on a Mac) or **/** on any page, or tap the search button in the top bar. Search covers courses, Studios, data explorers, reading companions, datasets and more. Short answers to common questions about the platform, such as how certificates work or what membership costs, appear above the results under **Answers**. The answers are written by the ImpactMojo team and kept in `data/faq.json`; nothing is generated by a model.
-
----
-
-## Does ImpactMojo use AI?
-
-Yes, but selectively and with human oversight. Here's where:
-
-- **AI Study Companions:** Each flagship course includes a study companion powered by Google's NotebookLM for conversational exploration of course content.
-- **VaniScribe:** AI-powered transcription of field interviews in South Asian languages (Professional tier).
-- **Qual Insights:** AI-suggested codes for qualitative analysis (Professional tier).
-- **Content development:** AI assists with research synthesis and drafting, but all content is reviewed and verified by subject matter experts before publication.
-
-We never publish unverified AI-generated statistics, generate fake citations, train AI on learner data, or use AI to make automated decisions about your learning.
-
-For the full policy, see [AI Policy](ai-policy-guide.md).
-
----
-
-## Who built ImpactMojo?
-
-ImpactMojo was created by **Dr. Varna Sri Raman**, Founder, and **Vandana Soni**, Co-founder.
-
-- **Varna Sri Raman**: Development economist (PhD) specialising in social-impact measurement, gender studies, and development research across South Asia. At ImpactMojo, leads curriculum and course design.
-- **Vandana Soni**: Education and development professional (15+ years) specialising in early literacy, learning assessment, and programme design for schools across India. At ImpactMojo, designs learning programmes and coaching for practitioners.
-
-**Vignesh** serves as Honorary Technical Lead.
-
-The platform is supported by **PinPoint Ventures**.
-
-For full bios, see [Who We Are](team.md).
-
----
-
-## Are ImpactMojo certificates recognised by universities or the government?
-
-**No.** ImpactMojo certificates are micro-credentials that certify course completion only. They are:
-
-- **Not** equivalent to university degrees, diplomas, or academic credit
-- **Not** recognised by UGC, AICTE, or any regulatory body
-- **Not** eligible for DigiLocker, APAAR, Academic Bank of Credits (ABC), or any government digital credential system
-- **Not** NSQF or NSIM credentials
-
-Our certificates are issued by a private ed-tech platform. They're useful as evidence of self-directed learning on your CV or in a professional portfolio, but they carry no institutional or regulatory weight.
-
-For full details, see [Certificates and Progress](certificates-and-progress.md).
-
----
-
-## What is Pro Studio?
-
-Pro Studio is ImpactMojo's set of 11 browser tools for research and evaluation work.
-
-- **Seven builders** are free to use and charge only for export: the Research Question Builder, ToR Builder, Logframe Builder, Empathy Mapping, AI Strategy Canvas, Statistical Code Converter and Qualitative Insights Lab.
-- **Four reference tools** are free to open: the Chart Selector, DevData Practice (36 synthetic dataset generators, more than 840,000 rows), the Visualization Cookbook (63 chart recipes with Python code) and Field Notes. Copying a note from Field Notes needs a Professional plan.
-- **Two AI tools** run on your own API key, so they are free to try: the Advisory Board (a panel of five AI personas that debates your dilemma) and VaniScribe (field transcription with your own Sarvam key). Professional adds ImpactMojo's hosted models for the Advisory Board and the VaniScribe Colab notebook.
-
-Plans are Practitioner (₹399 a month) and Professional (₹999 a month). For every tool in detail, see the [Pro Studio guide](premium-tools-guide.md).
-
----
-
-## Where can I read ImpactMojo's policies?
-
-We have plain-language summaries of all our policies:
-
-| Policy | What it covers | Link |
-|--------|---------------|------|
-| **AI Policy** | How we use (and don't use) AI | [Read](ai-policy-guide.md) |
-| **Terms of Service** | Rules for using the platform | [Read](terms-guide.md) |
-| **Privacy Policy** | What data we collect and how we use it | [Read](privacy-guide.md) |
-| **Refund Policy** | Cancellation and refund terms for paid services | [Read](refund-guide.md) |
-| **Data Protection** | DPDPA compliance and your data rights | [Read](data-protection-guide.md) |
-| **Disclaimer** | What ImpactMojo is and isn't responsible for | [Read](disclaimer-guide.md) |
-| **Transparency** | Our commitments and how we hold ourselves accountable | [Read](transparency-and-commitments.md) |
-
-The full legal documents are available on [impactmojo.in](https://www.impactmojo.in), the pages above are plain-language summaries.
-
----
-
-## How often is ImpactMojo content updated?
-
-| Content | Review frequency |
-|---------|-----------------|
-| Course content | Annually, or when evidence/best practices change |
-| Platform features | Continuous; major releases announced via blog and newsletter |
-| AI policy | Quarterly |
-| Legal pages | Annually, or when regulations change |
-| Dataverse resources | New additions monthly; existing entries reviewed quarterly |
-| Documentation | Updated alongside platform changes |
-
-All updates are logged in the [Changelog](changelog.md).
-
----
-
-## Do you have jobs or internships?
-
-No. ImpactMojo is a tiny, entirely bootstrapped team. We don't have the budget to pay salaries or stipends.
-
-That said: we would genuinely love your help. If you're interested in contributing (content, translations, code, design, research), here's what we can offer:
-
-- **Training.** We'll teach you what we know: research methods, M&E, development practice, platform development.
-- **Mentorship.** Work alongside the founders and get real feedback on real work.
-- **Experience.** Contribute to an open-source platform used by development professionals across South Asia.
-- **A certificate of experience.** We'll issue a formal certificate acknowledging your contribution and thanking you for your work.
-
-What we can't offer is money. We're honest about that. If you're looking for a paid position, we completely understand, and we hope our free courses help you land one.
-
-If you're interested in volunteering, email [hello@impactmojo.in](mailto:hello@impactmojo.in) and tell us what you'd like to help with.
-
----
-
-*Have a question that is not answered here? Open an issue on GitHub or contact the ImpactMojo team at [hello@impactmojo.in](mailto:hello@impactmojo.in).*
+Write to hello@impactmojo.in or use the [contact section](https://www.impactmojo.in/about.html#contact).

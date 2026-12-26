@@ -1,6 +1,6 @@
 // Checks the conversion core in premium-tools/code-converter-pro.html against code written by hand.
 // Until 25 December 2026 the paid output for the page's own first example raised a KeyError (#1513).
-// With --python EXE (pandas, statsmodels, scipy) it also runs every Python result on made-up data.
+// With --python EXE (pandas, statsmodels, scipy) it also runs every Python result on dummy data.
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
 const html = fs.readFileSync(new URL('../premium-tools/code-converter-pro.html', import.meta.url), 'utf8');

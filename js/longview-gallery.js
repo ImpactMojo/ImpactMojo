@@ -1,7 +1,7 @@
-/* The Long View gallery: the opening chart, the plan of rooms with its country
-   filter, the pictures on the walls, and the full-screen view with its story
-   steps, table and downloads. Drawing is in longview-charts.js (the older charts)
-   and longview-rooms.js (the newer ones); the words are in the page. */
+/* The Long View: seven subjects, a list of the charts in each, and one stage with
+   the chart that was chosen, its reading steps, table and download. Drawing is in
+   longview-charts.js (the older charts) and longview-rooms.js (the newer ones);
+   the words are in the page. Every chart has its own address (#id). */
 (function () {
   'use strict';
   var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
@@ -76,51 +76,21 @@
       slider.oninput = function () { play(false); t = +slider.value; put(); };
       face(); lay(); root.classList.add('ready');
       new ResizeObserver(lay).observe(box);
-      if (!calm.matches && !location.hash) { t = y0; put(); setTimeout(function () { if (!playing && t === y0) play(true); }, 900); }
+      var fresh = true;
+      startLives = function () { lay(); if (fresh && !calm.matches) { fresh = false; t = y0; put(); setTimeout(function () { if (!playing && t === y0 && now === OPEN) play(true); }, 700); } };
+      if (now === OPEN) startLives();
       /* Off the screen it waits. */
       new IntersectionObserver(function (e) { if (!e[0].isIntersecting && playing) play(false); }).observe(root);
     }).catch(function () { root.classList.add('failed'); });
   }
 
-  /* ---- drawing on the walls ---- */
-  var drawn = {};
+  /* The older charts are plain drawings and take the theme's ink again when it changes. */
   function old(host, id) {
     var svg = document.createElementNS(NS, 'svg'), c = CAT[id]; svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', c.title + '. ' + $('#' + id + ' .tell').textContent);
     host.textContent = ''; host.appendChild(svg); LV.drawInto(id, svg); svg.removeAttribute('width'); svg.removeAttribute('height'); svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
     return svg;
   }
-  function hang(host) {
-    var id = host.dataset.draw, pic = host.closest('.pic'); if (drawn[id]) return;
-    if (LVR.has(id)) drawn[id] = LVR.mount(host, id, { label: CAT[id].title + '. ' + $('.tell', pic).textContent, height: function (h) {
-      /* On a wide screen the frames in a row share one height, so the chart takes what its controls leave. */
-      if (innerWidth < 1080 || pic.classList.contains('s-feature')) return h;
-      var f = host.parentNode, cs = getComputedStyle(f), used = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
-      $$('.lvr-bar,.lvr-key', host).forEach(function (e) { if (e.offsetHeight) used += e.offsetHeight + 8; });
-      return pic.classList.contains('s-large') ? Math.min(f.clientHeight - used, host.clientWidth * 1.16) : f.clientHeight - used;
-    } });
-    else { drawn[id] = { svg: old(host, id) }; }
-    pic.classList.add('hung');
-  }
-  var eye = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { eye.unobserve(e.target); hang(e.target); } }); }, { rootMargin: '500px 0px' });
-  $$('[data-draw]').forEach(function (h) { eye.observe(h); });
-  function retint() { for (var id in drawn) if (drawn[id].svg) LV.inkOn(drawn[id].svg); }
-  new MutationObserver(function () { setTimeout(retint, 60); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class'] });
-
-  /* ---- which charts cover which country ---- */
-  var bar = $('#lv-cover');
-  if (bar) {
-    var counts = {}; Object.keys(SA).forEach(function (k) { counts[k] = IDS.filter(function (i) { return CAT[i].countries.indexOf(k) > -1; }).length; });
-    var said = $('#lv-said');
-    var filter = function (k) {
-      $$('button', bar).forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.c === k)); });
-      IDS.forEach(function (i) { $('#' + i).hidden = !!k && CAT[i].countries.indexOf(k) < 0; });
-      $$('[data-dot]').forEach(function (d) { d.classList.toggle('off', !!k && CAT[d.dataset.dot].countries.indexOf(k) < 0); });
-      $$('.room').forEach(function (r) { var n = $$('.pic', r).filter(function (p) { return !p.hidden; }).length, m = $('.none', r); m.hidden = n > 0; if (!n) m.textContent = 'No chart in this room covers ' + SA[k] + '.'; r.classList.toggle('bare', !n); });
-      said.textContent = k ? counts[k] + ' charts cover ' + SA[k] + '. The rest are put away until you choose all countries again.' : 'All ' + IDS.length + ' charts are on the walls.';
-    };
-    [['', 'All countries', IDS.length]].concat(Object.keys(SA).map(function (k) { return [k, SA[k], counts[k]]; })).forEach(function (q) { var b = document.createElement('button'); b.type = 'button'; b.dataset.c = q[0]; b.innerHTML = q[1] + ' <span>' + q[2] + '</span>'; b.onclick = function () { filter(q[0]); }; bar.appendChild(b); });
-    filter(''); bar.hidden = false; said.hidden = false;
-  }
+  new MutationObserver(function () { setTimeout(function () { if (live && live.svg) LV.inkOn(live.svg); }, 60); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class'] });
 
   /* ---- tables for the older charts, from the figures each one was given ---- */
   var HEAD = { label: 'Name', n: 'Name', name: 'Name', x: 'Year', y: 'Value', v: 'Value', f: 'Women', m: 'Men', est: 'Best estimate', lo: 'Low', hi: 'High', pct: 'Per cent', pop: 'Share of people', wealth: 'Share of wealth', size: 'People, crore', code: 'State', rate: 'Per cent poor' };
@@ -149,9 +119,9 @@
   function csv(t) { return [t.head].concat(t.rows).map(function (r) { return r.map(function (c) { c = String(c == null ? '' : c); return /[",\n]/.test(c) ? '"' + c.replace(/"/g, '""') + '"' : c; }).join(','); }).join('\r\n'); }
   function fmt(c) { return typeof c === 'number' && Math.abs(c) >= 10000 ? (c < 0 ? '\u2212' : '') + c.toLocaleString('en-IN').replace('-', '') : c == null ? '' : String(c); }
 
-  /* ---- the full-screen view ---- */
-  var box = $('#lv-view'), now = null, at = 0, live = null, from = null, pushed = false;
-  var stage = $('.v-stage', box), story = $('.v-story', box), stepBox = $('.v-step', box), count = $('.v-count', box), prev = $('.v-prev', box), next = $('.v-next', box);
+  /* ---- the subjects, the list and the stage ---- */
+  var OPEN = 'lives', box = $('#lv-view'), lives = $('#lives'), rail = $('#lv-rail'), pick = $('#lv-pick'), cover = $('#lv-cover'), more = $('.v-more'), now = null, at = 0, live = null, room = 'people', land = '', startLives = null;
+  var stage = $('.v-stage', box), stepBox = $('.v-step', box), count = $('.v-count', box), prev = $('.v-prev', box), next = $('.v-next', box);
   function table() { return LVR.has(now) ? live && live.table() : flat(now); }
   function step(i, quiet) {
     var c = CAT[now]; at = Math.max(0, Math.min(c.steps.length - 1, i));
@@ -166,38 +136,43 @@
     t.rows.forEach(function (r) { var tr = b.insertRow(); r.forEach(function (c, i) { var td; if (i) td = tr.insertCell(); else { td = document.createElement('th'); td.scope = 'row'; tr.appendChild(td); } td.textContent = fmt(c); }); });
     host.textContent = ''; host.appendChild(el);
   }
-  function open(id, push) {
-    var c = CAT[id]; if (!c) return;
-    if (live && live.destroy) live.destroy(); live = null; now = id;
-    var pic = $('#' + id), kin = $$('.pic').filter(function (p) { return !p.hidden || p.id === id; }), i = kin.indexOf(pic);
-    $('.v-title', box).textContent = c.title; $('.v-room', box).textContent = $('h2', pic.closest('.room')).textContent;
+  function covers(id) { return !land || id === OPEN || CAT[id].countries.indexOf(land) > -1; }
+  function list(r) { return $$('[data-room="' + r + '"] [data-open]', rail).map(function (a) { return a.dataset.open; }).filter(covers); }
+  function name(id) { return $('[data-open="' + id + '"]', rail).textContent; }
+  function mark() {
+    $$('.subjects a').forEach(function (a) { var n = list(a.dataset.room).length; if (a.dataset.room === room) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); $('small', a).textContent = n + (n === 1 ? ' chart' : ' charts'); a.classList.toggle('none', !n); });
+    $$('[data-room]', rail).forEach(function (d) { d.hidden = d.dataset.room !== room; });
+    $$('[data-open]', rail).forEach(function (a) { a.parentNode.hidden = !covers(a.dataset.open); if (a.dataset.open === now) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    pick.textContent = ''; list(room).forEach(function (id) { var o = document.createElement('option'); o.value = id; o.textContent = name(id); o.selected = id === now; pick.appendChild(o); });
+    /* The next chart after the last in a subject is the first in the following one. */
+    var all = [].concat.apply([], $$('.subjects a').map(function (a) { return list(a.dataset.room); })), i = all.indexOf(now);
+    [['.v-before', all[i - 1]], ['.v-after', all[i + 1]]].forEach(function (q) { var b = $(q[0], more); b.hidden = !q[1]; if (q[1]) { $('span', b).textContent = name(q[1]); b.onclick = function () { go(q[1], true); }; } });
+    more.hidden = false;
+  }
+  function roomOf(id) { return id === OPEN ? 'people' : CAT[id].room; }
+  function open(id) {
+    if (live && live.destroy) live.destroy(); live = null; now = id; room = roomOf(id); tip.hidden = true;
+    box.hidden = id === OPEN; lives.hidden = id !== OPEN;
+    if (id === OPEN) { stage.textContent = ''; if (startLives) startLives(); mark(); return; }
+    var c = CAT[id], words = $('#' + id + ' .tell').textContent;
+    $('.v-title', box).textContent = c.title; $('.v-say', box).textContent = words;
     $('.v-cannot', box).textContent = c.cannot; $('.v-source', box).textContent = c.source;
     var ul = $('.v-links', box), seen = {}; ul.textContent = ''; c.links.forEach(function (l) { if (!/^(https:\/\/|\/)/.test(l.u || '') || seen[l.u]) return; seen[l.u] = 1; var li = document.createElement('li'), a = document.createElement('a'); a.href = encodeURI(decodeURI(l.u)); a.target = '_blank'; a.rel = 'noopener'; a.textContent = l.t; li.appendChild(a); ul.appendChild(li); });
     $('.v-table', box).open = false; $('.v-rows', box).textContent = '';
     var fs = $('.v-files', box); fs.textContent = ''; c.files.forEach(function (f) { var a = document.createElement('a'); a.href = '/data/longview/' + encodeURIComponent(f) + '.json'; a.download = ''; a.textContent = f + '.json'; fs.appendChild(a); });
-    var bA = $('.v-before', box), bB = $('.v-after', box), pA = kin[i - 1], pB = kin[i + 1];
-    [[bA, pA], [bB, pB]].forEach(function (q) { q[0].hidden = !q[1]; if (q[1]) { $('span', q[0]).textContent = CAT[q[1].id].title; q[0].onclick = function () { open(q[1].id); history.replaceState(history.state, '', '#' + q[1].id); $('.v-title', box).focus(); }; } });
-    if (!box.open) { from = document.activeElement; box.showModal(); document.documentElement.classList.add('lv-open'); }
-    box.scrollTop = 0; story.scrollTop = 0; stage.className = 'v-stage' + (LVR.has(id) ? ' k-live' : ' k-old');
-    if (LVR.has(id)) live = LVR.mount(stage, id, { big: true, label: c.title + '. ' + $('.tell', pic).textContent, height: function (h) { if (innerWidth < 900) return Math.min(h, 560); var room = innerHeight - stage.getBoundingClientRect().top - 26; $$('.lvr-bar,.lvr-key', stage).forEach(function (e) { if (e.offsetHeight) room -= e.offsetHeight + 10; }); return Math.max(Math.min(h, 340), Math.min(room, h * 2)); } });
+    stage.className = 'v-stage' + (LVR.has(id) ? ' k-live' : ' k-old');
+    if (LVR.has(id)) { stage.removeAttribute('tabindex'); live = LVR.mount(stage, id, { big: true, label: c.title + '. ' + words, height: function (h) { if (innerWidth < 900) return Math.min(h, 520); var left = innerHeight - 330; $$('.lvr-bar,.lvr-key', stage).forEach(function (e) { if (e.offsetHeight) left -= e.offsetHeight + 10; }); return Math.max(Math.min(h, 340), Math.min(left, h * 1.6)); } }); }
     else { live = { svg: old(stage, id) }; stage.setAttribute('tabindex', '0'); }
-    if (LVR.has(id)) stage.removeAttribute('tabindex');
-    $('.v-data', box).hidden = !LVR.has(id) && !flat(id);
+    var data = LVR.has(id) || !!flat(id); $('.v-data', box).hidden = $('.v-table', box).hidden = !data;
     step(0, true); $('.v-swipe', box).hidden = stage.scrollWidth <= stage.clientWidth + 2;
-    if (push) { history.pushState({ lv: 1 }, '', '#' + id); pushed = true; }
-    $('.v-title', box).focus();
+    mark();
   }
-  function shut() {
-    if (!box.open) return; box.close();
+  /* A chosen chart gets its own address, and the stage comes into view if it is off it. */
+  function go(id, look) {
+    if (id !== now) { open(id); history.pushState(null, '', '#' + id); }
+    if (look) { var h = $('h2', id === OPEN ? lives : box), y = h.getBoundingClientRect().top; if (y < 60 || y > innerHeight * .6) window.scrollBy({ top: y - 84, behavior: calm.matches ? 'auto' : 'smooth' }); if (id !== OPEN) h.focus({ preventScroll: true }); }
   }
-  box.addEventListener('close', function () {
-    document.documentElement.classList.remove('lv-open'); tip.hidden = true;
-    if (live && live.destroy) live.destroy(); else stage.textContent = ''; live = null;
-    var id = now; now = null;
-    if (pushed) { pushed = false; history.back(); } else if (location.hash) history.replaceState(null, '', location.pathname + location.search);
-    var a = id && $('#' + id + ' [data-open]'); if (from && from.isConnected && from !== document.body && from.getAttribute('data-open') === id) a = from; if (a) { a.focus({ preventScroll: true }); if (!from || from === document.body) a.scrollIntoView({ block: 'center' }); }
-  });
-  $('.v-close', box).onclick = shut; prev.onclick = function () { step(at - 1); if (prev.disabled) next.focus(); }; next.onclick = function () { step(at + 1); if (next.disabled) prev.focus(); };
+  prev.onclick = function () { step(at - 1); if (prev.disabled) next.focus(); }; next.onclick = function () { step(at + 1); if (next.disabled) prev.focus(); };
   $('.v-table', box).addEventListener('toggle', fillTable);
   $('.v-csv', box).onclick = function () {
     var t = table(); if (!t) return; var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + csv(t) + '\r\n"Source: ' + CAT[now].source.replace(/"/g, '""') + '"\r\n'], { type: 'text/csv;charset=utf-8' })); a.download = now + '.csv'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
@@ -208,10 +183,19 @@
     if (e.key === 'ArrowRight') { step(at + 1); e.preventDefault(); } else if (e.key === 'ArrowLeft') { step(at - 1); e.preventDefault(); }
   });
   document.addEventListener('click', function (e) {
-    var a = e.target.closest('[data-open]'), still = !a && e.target.closest('.pic:not(.k-live) .frame'); if (still) a = $('[data-open]', still.parentNode); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
-    e.preventDefault(); from = a; open(a.dataset.open, true); from = a;
+    var a = e.target.closest('#lv-rail [data-open], .subjects a'); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault(); if (a.dataset.open) go(a.dataset.open, true); else { var l = list(a.dataset.room); if (l.length) go(l[0], true); }
   });
-  function fromHash() { var id = decodeURIComponent(location.hash.slice(1)); if (CAT[id]) { if (now !== id) open(id); } else if (box.open) { pushed = false; box.close(); } }
+  pick.onchange = function () { go(pick.value); };
+  Object.keys(SA).reduce(function (o, k) { return o.concat([[k, SA[k] + ' (' + (1 + Object.keys(CAT).filter(function (i) { return CAT[i].countries.indexOf(k) > -1; }).length) + ')']]); }, [['', 'All countries']]).forEach(function (q) { var o = document.createElement('option'); o.value = q[0]; o.textContent = q[1]; cover.appendChild(o); });
+  cover.onchange = function () { land = cover.value; if (!covers(now)) { var l = list(room); go(l.length ? l[0] : OPEN); } else mark(); };
+  cover.parentNode.hidden = pick.parentNode.hidden = false;
+  function fromHash() {
+    var h = decodeURIComponent(location.hash.slice(1)), r = /^room-(\w+)$/.exec(h), id = CAT[h] || h === OPEN ? h : r && list(r[1])[0] || (h === 'frameworks' ? 'f-toc' : '');
+    if (id && !covers(id)) { land = cover.value = ''; }
+    if ((id || OPEN) !== now) open(id || OPEN);
+    if (id) setTimeout(function () { var y = $('h2', id === OPEN ? lives : box).getBoundingClientRect().top; if (y < 60 || y > innerHeight * .5) window.scrollBy(0, y - 84); }, 80);
+  }
   window.addEventListener('popstate', fromHash); window.addEventListener('hashchange', fromHash);
   hero(); fromHash();
 })();

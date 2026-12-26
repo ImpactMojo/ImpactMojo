@@ -1,65 +1,28 @@
-# FieldCases Guide
+# Dev Case Studies
 
-## What Is FieldCases?
+[Dev Case Studies](https://casestudies.impactmojo.in/) describes 208 development programmes and policies from 117 countries: what was tried, what happened and what others can take from it. It was called FieldCases until 2026. It is free and needs no account.
 
-FieldCases is ImpactMojo's **free, searchable library of 208 cited development case studies from 117 countries**. Every case is grounded in published research: no anecdotal stories or unverified claims.
+## How to find a case
 
-The library covers financial inclusion, health, education, governance, livelihoods, climate, gender, and more: organised by topic, region, and methodology so you can find exactly the cases you need for teaching, proposals, or programme design.
+1. Search by country, programme or subject.
+2. Filter by topic, region or the kind of evidence the case cites.
+3. Read the evidence label. **Strong** means that a case cites both an experimental or quasi-experimental study and a systematic review, **moderate** means one of the two and **emerging** means neither. The label says what evidence is cited. It does not rate the programme.
+4. Copy the reference list if you need it.
 
-**Access:** Free, [Browse FieldCases](https://varnasr.github.io/dev-case-studies/)
+## What a case contains
 
----
+- The setting and the problem
+- What was done and by whom
+- What was found, with references
+- Questions for a class
 
-## What FieldCases Covers
+## In teaching
 
-### By Topic (10 areas)
+- Compare two cases of the same idea in different countries, and ask what the setting changed.
+- Give out a case without its results and ask for a prediction.
+- Check one figure in a case against its reference.
 
-Financial inclusion, health systems, education, governance and accountability, livelihoods, climate and environment, gender and equity, WASH, nutrition, and digital development.
+## Related
 
-### By Region (7 regions)
-
-South Asia, Sub-Saharan Africa, East Asia & Pacific, Latin America & Caribbean, Middle East & North Africa, Europe & Central Asia, and global/multi-country studies.
-
-### By Methodology
-
-RCTs, quasi-experimental studies, mixed methods, qualitative research, programme evaluations, and systematic reviews.
-
----
-
-## Key Features
-
-- **Every claim is cited**: case studies reference published research, not opinion
-- **Searchable by topic, region, and keyword**: find cases relevant to your specific programme area
-- **Practitioner-oriented summaries**: cases are written for programme designers and trainers, not academic audiences
-- **208 cases across 117 countries**: broad enough to find relevant parallels for almost any development context
-
----
-
-## How Educators Can Use FieldCases
-
-### For Teaching
-
-Use cases as discussion material in workshops and courses. Instead of hypothetical scenarios, participants analyse real programmes with documented outcomes.
-
-**Example:** Teaching cost-effectiveness? Pull cases comparing two health interventions in similar contexts and have participants evaluate which delivered more impact per dollar.
-
-### For Proposal Writing
-
-When writing proposals, cite relevant cases to demonstrate that your approach has evidence. FieldCases makes it easy to find documented examples of similar interventions in similar contexts.
-
-### For Programme Design
-
-Before designing a new programme, search FieldCases for what's already been tried in your sector and region. Learning from others' successes and failures saves time and improves design.
-
-### As Assignment Material
-
-Assign students or participants a case study to analyse using a specific framework (ToC, GESI audit, cost-effectiveness). The documented evidence base makes these exercises rigorous.
-
----
-
-## Tips
-
-- **Filter by region first** if you need context-specific examples: a case from Bihar is more persuasive than one from Bolivia when designing a programme in Odisha.
-- **Check the methodology**: if you're teaching RCTs, filter for experimental studies; if you're teaching adaptive management, look for mixed-methods evaluations.
-- **Combine with Live Case Challenges**: FieldCases provides background evidence; Challenges provide structured application exercises.
-- **208 cases and growing**: suggest additions at hello@impactmojo.in.
+- [Case Challenges](challenges-guide.md), where you have to decide
+- [Development Discourses](devdiscourses-guide.md)

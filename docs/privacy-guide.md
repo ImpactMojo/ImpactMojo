@@ -65,6 +65,9 @@ We use these external services:
 |---------|-------------|-------------------|
 | **Google Analytics** | Website usage analytics | Pages visited, device type and a random identifier, only if you accept |
 | **Netlify** | Hosts the website and processes forms | Your IP address and browser type, and whatever you write in a form |
+| **jsDelivr, cdnjs, Google Fonts, webR** | Deliver icons, fonts, chart code and the R software in Code School | Your IP address and browser type |
+| **GitHub** | Supplies the list of known issues on the About page | Your IP address and browser type, when you open that list |
+| **Open Library** | Answers the book search on the Dataverse page | The words you search for, your IP address and browser type |
 | **Supabase** | Runs accounts and the database | Your name, email, a phone number if you give one, learning progress, and the IP address and browser used when you sign in |
 
 ---
@@ -76,7 +79,7 @@ You have the right to:
 - **Correct it**: if something's wrong, tell us and we'll fix it
 - **Delete it**: ask us to remove your account and data
 - **Opt out**: unsubscribe from emails at any time
-- **Complain**: lodge a complaint with data protection authorities if you believe we've mishandled your data
+- **Complain**: write to us through the [Grievance page](https://www.impactmojo.in/grievance.html). From 13 May 2027 you can go to the Data Protection Board of India if our answer does not settle it
 
 To exercise any of these rights, email [hello@impactmojo.in](mailto:hello@impactmojo.in).
 

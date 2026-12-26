@@ -1,6 +1,6 @@
 # Refund Policy. In Plain Language
 
-This is a plain-language summary of ImpactMojo's refund policy. The full document is at [impactmojo.in/refund-policy.html](https://www.impactmojo.in/refund-policy.html).
+This is a plain-language summary of ImpactMojo's refund policy. It takes away none of your rights under the Consumer Protection Act, 2019. The full document is at [impactmojo.in/refund-policy.html](https://www.impactmojo.in/refund-policy.html).
 
 ---
 
@@ -72,6 +72,18 @@ All courses, games, labs, handouts, and resources on the free tier are permanent
 
 ---
 
+## Build Circles deposit
+
+Build Circles have no fee. You pay a deposit of ₹1,000 once your circle has dates.
+
+| What happens | What you get |
+|--------------|--------------|
+| **You demo on Demo Day** | The full ₹1,000 back |
+| **You do not demo** | No refund, except in exceptional circumstances |
+| **We cancel the circle** | The full ₹1,000 back |
+
+---
+
 ## If We Cancel Something
 
 If ImpactMojo cancels a workshop, coaching session, or service:
@@ -97,6 +109,6 @@ Email us and we'll consider full refunds, transfers, or credits on a case-by-cas
 
 1. **Email** [hello@impactmojo.in](mailto:hello@impactmojo.in) with "Refund Request" in the subject line
 2. **Include:** Your order or registration details and the reason for the request
-3. **We'll acknowledge** within 2 business days
+3. **We'll acknowledge** within 48 hours
 4. **Processing** takes 7–10 business days after approval
 5. **Bank processing** may add 3–5 additional days

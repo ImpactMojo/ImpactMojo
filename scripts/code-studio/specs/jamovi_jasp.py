@@ -136,8 +136,8 @@ PAGE = {
              ]},
              {"t": "h3", "html": "Open the course file"},
              {"t": "p", "html": "Download " + DL + " (240 households, 13 columns). "
-                                "<span class=\"illustrative-tag\">Illustrative data, invented for teaching</span> "
-                                "The district names are real places; every number is made up."},
+                                "<span class=\"illustrative-tag\">Dummy data  for teaching</span> "
+                                "The district names are real places; every number is dummy data."},
              {"t": "steps", "items": [
                  "<strong>jamovi:</strong> click the file menu (&#9776;) at the top left, choose "
                  "<strong>Open</strong>, then <strong>This PC</strong>, and pick "
@@ -360,7 +360,7 @@ PAGE = {
                                    "<code class=\"inline\">caste</code> by <code class=\"inline\">has_toilet</code>, "
                                    "and the classical one from module 5. Write two sentences for a programme "
                                    "manager: what each result says about caste and toilet access in this "
-                                   "(invented) sample."},
+                                   "dummy sample."},
          ]},
         {"tab": "Export and next steps",
          "title": "Save, export, and when to move to R",

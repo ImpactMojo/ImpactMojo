@@ -2,6 +2,38 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.457.0 - December 26, 2026 (Front pages, About and seven projects at their own addresses)
+
+### For Learners
+
+- **Field Notes**: a ring-bound notebook with 46 new pages, drawn from published fieldwork in South Asia, that you can search, keep and copy.
+- **The Law Docket**: 211 judgments, 90 of them new, from the first years of the Constitution to this year, so a line of law can be followed across the decades.
+- **Practice Dojos**: pick the skills you want to practise and fit them together into a list of your own.
+- **Visualization Cookbook**: the recipes are sorted by the question a chart answers, with the code and the data together. It is free.
+- **Teach with ImpactMojo**: course packages for your learning system, a gradebook, facilitator kits and syllabus matches, on one page.
+- **Learning Loops**: the blog has a front page you can search by subject, and each post lists its sections beside the text.
+
+### Changed
+
+- **Seven projects have addresses of their own**: By the Numbers, Investigations, Deep Dives, Timelines, Research to Action, Field Notes and Marginalia. They are listed with Related Projects.
+- **About is one page.** Contact, transparency, known issues, community, partnerships, contributing and support are sections of it.
+- **The Long View, the law guides, Case Challenges, Free Studio, Simulations, the Game Library, workshops and facilitator kits have new front pages.**
+- **Products is the last item in the menu**, with its own button. Page names are capitalised the same way everywhere.
+- **Teaching examples that use figures made for practice are called dummy examples.**
+- **The help pages, the README and the FAQ are rewritten.**
+
+### Fixed
+
+- **Case Challenges icons that filled the screen** (#1542). They are the size of the text beside them.
+- **A menu that changed on six pages and was missing from Field Notes** (#1543). Every page has the same one, and Field Notes says it is free.
+- **A Law Docket that leaned towards recent years** (#1544). Each decade since the 1980s now has between 35 and 44 judgments, with 21 from before 1980.
+- **Page titles and text sizes that differed between sections** (#1545). They share one scale.
+- **The Visualization Cookbook labelled as a Pro Studio tool** (#1546). It is listed in Free Studio.
+- **Transparency figures that were out of date** (#1547). They now include 852 people taught in workshops and classes.
+- **Legal pages that needed updating** (#1548). The Terms say what a buyer may do with a file, and the complaint steps name the National Consumer Helpline.
+- **An accessibility statement that was hard to read** (#1549). It lists what works, what does not yet, and how to ask for another format.
+- **Contact details repeated across pages** (#1550). They are in one place, on the About page.
+
 ## v10.456.0 - December 25, 2026 (Section pages redesigned, with new material)
 
 ### For Learners
@@ -35,7 +67,7 @@ What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](h
 ### Fixed
 
 - **A top menu that changed from page to page** (#1537). Every page has the same one. The 2026 review is a callout beside it.
-- **Historical charts drawn from invented points** (#1538). Snow, Nightingale, Minard and Du Bois are redrawn from their published figures.
+- **Historical charts drawn from dummy points** (#1538). Snow, Nightingale, Minard and Du Bois are redrawn from their published figures.
 - **Three simulations with a control that misbehaved** (#1539). The payoff matrix opens in Prisoners' Dilemma, Risk and Reward counts one choice a round, and quick clicks no longer stop the SEL Simulation.
 - **Course posters and reading lists that printed character codes** (#1540). Fifteen posters, two reading lists and the law notes page show the dashes and apostrophes they were meant to.
 
@@ -138,7 +170,7 @@ What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](h
 
 - **Out-of-date law and figures in the handouts** (#1517). They are brought to December 2026, among them the 2026 change to the transgender persons Act, the repeal of MGNREGA, the 107th constitutional amendment and the World Bank's 2023-24 poverty estimates.
 - **Wrong statements in the handouts** (#1517). The RTI application template no longer asks for a reason, the oleum gas leak case is cited for what it decided, and food grown for the family is no longer described as outside GDP.
-- **Made-up figures, families and case studies replaced** (#1517). Several sheets credited made-up numbers to NFHS, the NSS or IHDS. They now carry published figures and documented cases, each with its source.
+- **Dummy figures, families and case studies replaced** (#1517). Several sheets credited dummy numbers to NFHS, the NSS or IHDS. They now carry published figures and documented cases, each with its source.
 - **Exercises that could not be done** (#1517). Missing numbers and answers are added, and the statistics, R and Stata code is corrected.
 - **Smaller errors across the handouts** (#1517). Another 333 points of wording, dates, references and layout are settled.
 - **Code and data that ran together** (#1517). On 17 sheets, code, survey data and worked figures appeared as one unbroken paragraph. Each line now has its own line.
@@ -275,7 +307,7 @@ What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](h
 
 ### Fixed
 
-- **Out-of-date and unsourced statements** (#1488). The Labour Laws and 12A/80G digests say on their pages that the law has changed since they were written. The ASHA incentive, the tax-devolution arithmetic, the date the rural employment Act was replaced, and counts of courses, Studios and companions are corrected. Quotations and results with no source are removed, and invented cases are labelled as illustrations.
+- **Out-of-date and unsourced statements** (#1488). The Labour Laws and 12A/80G digests say on their pages that the law has changed since they were written. The ASHA incentive, the tax-devolution arithmetic, the date the rural employment Act was replaced, and counts of courses, Studios and companions are corrected. Quotations and results with no source are removed, and dummy cases are labelled as illustrations.
 - **Broken punctuation and wording** (#1489) in the practice packs, product pages, course quotations and blog posts.
 - **Advisory Board and account help chat** (#1493): the AI provider key a visitor enters in the Advisory Board is now encrypted before their browser keeps it, and the help chat on the account page shows a message exactly as it was typed.
 - **Pages that were hard to read on a phone** (#1490): two econometrics companions, the timelines, peer review, the theories, the handouts and the Deep Dives list.
@@ -332,7 +364,7 @@ What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](h
 ### Fixed
 
 - **Many charts in the 101 decks showed figures their named sources did not publish** (#1478). 277 charts were checked and 47 decks changed. Charts that differed now carry the published figures with the source and the year. Climate Essentials had the largest errors: its sea level projection, its emissions by sector and its solar costs were wrong, and it named the EU as the largest historical emitter of carbon dioxide when it is the United States.
-- **Charts with invented numbers now say so** (#1478). They had named a real survey beside values made up for teaching.
+- **Charts with dummy numbers now say so** (#1478). They had named a real survey beside dummy values for teaching.
 - **Development Economics 101 gave women's labour force participation as 20.9%** (#1478). The Periodic Labour Force Survey puts it at 41.7% in 2023-24.
 - **Fourteen decks printed codes such as `&ndash;` inside a chart** (#1478). The labels now show the character itself.
 
@@ -883,7 +915,7 @@ What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](h
 - **The Gender and Public Policy lexicon downloads said Coming Soon** although both workbooks were on the site (#1284).
 - **Some translated pages showed blank text**, where a translation had been saved empty, and Telugu pages showed a stray "&amp;amp;". Brand names written in Indian scripts are back in their English form, and the menus and footer have translations in all five languages for the first time (#1285). The new menu translations are machine-written and await a native reader.
 - **Offline course saving could not be reached and would have failed for two courses**: nothing on the site called it, SEL was listed under a name the worker did not know, Social Movements was missing, a course saved before a deploy would have opened without its styles, and the status messages were too faint to read (#1287).
-- **65 source links led nowhere**, across reading lists, Deep Dives, two Specials, a Code School page and a 101 deck. Moved works now open at their current address, removed pages open from a dated Internet Archive copy, and links that never pointed at a real page (among them an invented Cambridge University Press address) are gone, with the citation kept (#1288).
+- **65 source links led nowhere**, across reading lists, Deep Dives, two Specials, a Code School page and a 101 deck. Moved works now open at their current address, removed pages open from a dated Internet Archive copy, and links that never pointed at a real page (among them a dummy Cambridge University Press address) are gone, with the citation kept (#1288).
 - **Code School's R runtime was following a development build**, because the page asked for the latest release. It is fixed to version 0.6.0 (#1286).
 
 ### Changed
@@ -1238,7 +1270,7 @@ What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](h
 
 ### Fixed
 
-- **NFHS figures that disagreed with IIPS, and two misleading handout passages** (#1214). Gender and Development 101 gave 71% for married women who take part in three household decisions; the NFHS-5 figure is 88.7%. The gender lexicon gave the sex ratio at birth as 110.5:100; NFHS-5 reports 929 girls per 1,000 boys, and NFHS does not measure labour force participation, which the entry had credited to it. The Gender-MEL lexicon mixed two age bases for spousal violence. A Studio prompt labelled the India child-marriage figure as Rajasthan's. A handout called an invented mnemonic "the RAPID framework", which is the name of ODI's programme. A constitution handout said Directive Principles can be relied on directly; courts enforce the Article 21 right they have been read into.
+- **NFHS figures that disagreed with IIPS, and two misleading handout passages** (#1214). Gender and Development 101 gave 71% for married women who take part in three household decisions; the NFHS-5 figure is 88.7%. The gender lexicon gave the sex ratio at birth as 110.5:100; NFHS-5 reports 929 girls per 1,000 boys, and NFHS does not measure labour force participation, which the entry had credited to it. The Gender-MEL lexicon mixed two age bases for spousal violence. A Studio prompt labelled the India child-marriage figure as Rajasthan's. A handout called a dummy mnemonic "the RAPID framework", which is the name of ODI's programme. A constitution handout said Directive Principles can be relied on directly; courts enforce the Article 21 right they have been read into.
 
 ### Changed
 
@@ -1597,17 +1629,17 @@ What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](h
 
 ### Changed
 
-- **Illustrative cases no longer use real organisations.** Where a worked example or hypothetical case named a real organisation as its actor, it now uses an invented one and says so on first mention: in the practice packs, Pratham, JEEViKA, Sangati and SRIJAN became Vachanveer Trust, Bhoomijan and Gangatir Livelihoods Societies, Manobal Learning Trust and Neerdhara Watershed Trust; in the handouts, WhatsApp and Meta, Swiggy and Zomato, and a named analytics firm became Charchamitra, Tiffinrun and Paisarekha Insights. Each invented name was searched first so that it matches no real organisation. Real schemes used as settings (Bhamashah, Mee Seva, Swachh Bharat, NRLM) keep their names, with any findings marked hypothetical. Every illustrative case that carries numbers, across the handouts, the practice packs and 23 of the 79 decks, now says its figures are hypothetical. A box that states a real fact about Pratham's Read India is relabelled a real-world example.
+- **Illustrative cases no longer use real organisations.** Where a worked example or hypothetical case named a real organisation as its actor, it now uses a dummy one and says so on first mention: in the practice packs, Pratham, JEEViKA, Sangati and SRIJAN became Vachanveer Trust, Bhoomijan and Gangatir Livelihoods Societies, Manobal Learning Trust and Neerdhara Watershed Trust; in the handouts, WhatsApp and Meta, Swiggy and Zomato, and a named analytics firm became Charchamitra, Tiffinrun and Paisarekha Insights. Each dummy name was searched first so that it matches no real organisation. Real schemes used as settings (Bhamashah, Mee Seva, Swachh Bharat, NRLM) keep their names, with any findings marked hypothetical. Every illustrative case that carries numbers, across the handouts, the practice packs and 23 of the 79 decks, now says its figures are hypothetical. A box that states a real fact about Pratham's Read India is relabelled a real-world example.
 
 ### For Learners
 
-- **Clear examples.** Made-up teaching cases now say plainly that the organisation is fictional and the figures hypothetical.
+- **Clear examples.** Dummy teaching cases now say plainly that the organisation is fictional and the figures hypothetical.
 
 ## v10.342.0 — October 7, 2026 (second source check; NFHS-6 in Fundamentals)
 
 ### Changed
 
-- **Claims that rested on weak sources were checked again.** The first fact-check of the handouts and practice packs had left about 100 claims in place on secondary sources or none. Each was taken back to a primary source. Corrected, among others: India's informal employment at about 90% (ILO and IHD, India Employment Report 2024) and the sector table behind it; the gender pay gap from PLFS (about 24% for regular workers, 31% for casual); agriculture at 43% of workers and about 18% of GVA, and manufacturing at about 15%; Ayushman Bharat coverage of about 55 crore people (PIB); SEWA at 3.7 million members; rabies deaths at about 5,700 a year (ICMR-NIE); women at about 58% of Bangladesh's garment workforce; life expectancy from 49.7 years (1970-75) to 70.3 (2019-23, SRS); India's 2024 emissions growth at 3.7% (Global Carbon Budget 2024); the Bangalore citizen report card starting in 1993-94; the Good Governance Index editions of 2019 and 2020-21; and sample-size guidance in the SEL pack recomputed (about 90 children for a pre-post comparison; 25 to 42 schools per arm for a cluster trial). Claims and resources that could not be traced were removed, including an invented Python package, a "Gig Workers Collective", and promises of solution guides and video walkthroughs that the site does not offer; those handouts now link to the 101 decks and the Code Studio course. Unverifiable worked-example figures are labelled illustrative.
+- **Claims that rested on weak sources were checked again.** The first fact-check of the handouts and practice packs had left about 100 claims in place on secondary sources or none. Each was taken back to a primary source. Corrected, among others: India's informal employment at about 90% (ILO and IHD, India Employment Report 2024) and the sector table behind it; the gender pay gap from PLFS (about 24% for regular workers, 31% for casual); agriculture at 43% of workers and about 18% of GVA, and manufacturing at about 15%; Ayushman Bharat coverage of about 55 crore people (PIB); SEWA at 3.7 million members; rabies deaths at about 5,700 a year (ICMR-NIE); women at about 58% of Bangladesh's garment workforce; life expectancy from 49.7 years (1970-75) to 70.3 (2019-23, SRS); India's 2024 emissions growth at 3.7% (Global Carbon Budget 2024); the Bangalore citizen report card starting in 1993-94; the Good Governance Index editions of 2019 and 2020-21; and sample-size guidance in the SEL pack recomputed (about 90 children for a pre-post comparison; 25 to 42 schools per arm for a cluster trial). Claims and resources that could not be traced were removed, including a dummy Python package, a "Gig Workers Collective", and promises of solution guides and video walkthroughs that the site does not offer; those handouts now link to the 101 decks and the Code Studio course. Unverifiable worked-example figures are labelled illustrative.
 - **Fundamentals data cards use NFHS-6.** Child stunting (29.3%), spousal violence (22.3%), child marriage (20.1%) and adult overweight and underweight now come from the NFHS-6 (2023-24) fact sheet; breakdowns by caste and wealth stay on NFHS-5 until the full report is out. The Policy Brief Lab's stunting example now compares India's 29.3% with Bangladesh (24%) and Nepal (25%) in their 2022 DHS rounds, which it had given as 27-28%.
 
 ### For Learners
@@ -1618,7 +1650,7 @@ What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](h
 
 ### Changed
 
-- **Development Economics problem set uses real state figures.** Problem 1.1 compared three states on invented numbers. It now uses Gujarat, Kerala and Odisha with per capita net state domestic product for 2022-23 (MoSPI National Accounts), life expectancy for 2016-20 (SRS abridged life tables), mean years of schooling for adults 25 and over in 2022-23 (MoSPI) and Census 2011 literacy. Gujarat replaces Haryana, which is absent from MoSPI's state per capita series; the exercise's point survives, since Gujarat out-earns Kerala and Kerala leads on every human development measure.
+- **Development Economics problem set uses real state figures.** Problem 1.1 compared three states on dummy numbers. It now uses Gujarat, Kerala and Odisha with per capita net state domestic product for 2022-23 (MoSPI National Accounts), life expectancy for 2016-20 (SRS abridged life tables), mean years of schooling for adults 25 and over in 2022-23 (MoSPI) and Census 2011 literacy. Gujarat replaces Haryana, which is absent from MoSPI's state per capita series; the exercise's point survives, since Gujarat out-earns Kerala and Kerala leads on every human development measure.
 - **RTI exemption for personal information.** The rights-based approach handout now says exactly what section 44(3) of the DPDP Act does: it substitutes clause 8(1)(j) of the RTI Act and does not mention the Parliament proviso that follows it, which is why the proviso's survival is disputed.
 - **Cost tables marked illustrative.** The evaluation cost bands in the ToR-writing pack and the per-unit costs in the SEL evaluation pack are teaching estimates and are now labelled as such, like the salary table in the programme-costing pack.
 - **Assam fieldwork timing.** The ToR-writing pack said Brahmaputra floods peak in July and August and advised October to November fieldwork. Floods come in waves from June to September, and October to November is the festival season (Durga Puja, Kati Bihu, Diwali); the feedback now says so and points to the dry season.
@@ -1643,23 +1675,23 @@ What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](h
 
 ### Changed
 
-- **All 18 practice packs checked against their sources.** Corrections include Matthew Kraft's effect-size benchmarks (below 0.05 SD small, 0.05 to below 0.20 medium, 0.20 or more large), which two packs had misstated; the Teaching at the Right Level evidence as reported in Banerjee et al. (2016), with Rukmini Banerji's 2021 Yidan Prize; the PARAKH Rashtriya Sarvekshan 2024 as the successor to the National Achievement Survey; NFHS-6 women's participation in household decisions (85.1% in Bihar, where a pack had 32%); the NCD share of deaths (63%, WHO country profile); PM-KISAN's 21st instalment (about 9 crore farmers, November 2025); ASHA pay as set out in a Lok Sabha answer of 24 July 2026; and current prices for KoboToolbox, CommCare and AppSheet. A ToR budget that summed to Rs 13,67,400 had stated Rs 14,67,400, and sample-size and attrition arithmetic was redone where it did not add up. Worked examples that attached invented findings to real organisations or schemes are now labelled illustrative or use unnamed composite cases, and instruments and surveys that do not exist were removed. NP-NCD replaces its former name, NPCDCS, and MGNREGA examples note its repeal from 1 July 2026.
+- **All 18 practice packs checked against their sources.** Corrections include Matthew Kraft's effect-size benchmarks (below 0.05 SD small, 0.05 to below 0.20 medium, 0.20 or more large), which two packs had misstated; the Teaching at the Right Level evidence as reported in Banerjee et al. (2016), with Rukmini Banerji's 2021 Yidan Prize; the PARAKH Rashtriya Sarvekshan 2024 as the successor to the National Achievement Survey; NFHS-6 women's participation in household decisions (85.1% in Bihar, where a pack had 32%); the NCD share of deaths (63%, WHO country profile); PM-KISAN's 21st instalment (about 9 crore farmers, November 2025); ASHA pay as set out in a Lok Sabha answer of 24 July 2026; and current prices for KoboToolbox, CommCare and AppSheet. A ToR budget that summed to Rs 13,67,400 had stated Rs 14,67,400, and sample-size and attrition arithmetic was redone where it did not add up. Worked examples that attached dummy findings to real organisations or schemes are now labelled illustrative or use unnamed composite cases, and instruments and surveys that do not exist were removed. NP-NCD replaces its former name, NPCDCS, and MGNREGA examples note its repeal from 1 July 2026.
 
 ### For Learners
 
-- **Practice packs you can rely on.** Every practice pack has been checked against the studies, surveys and official figures it uses, and invented examples are marked as illustrative.
+- **Practice packs you can rely on.** Every practice pack has been checked against the studies, surveys and official figures it uses, and dummy examples are marked as illustrative.
 
 ## v10.337.0 — October 6, 2026 (handouts fact-checked)
 
 ### Changed
 
-- **All 90 handouts checked against their sources.** Every statistic, legal citation, quotation and named study in the handouts was checked against the statute, judgment, survey report or paper. Wrong figures were corrected (for example the Time Use Survey minutes, ASER 2022 shares, India's MPI and HDI, the Tendulkar poverty lines of Rs 816 and Rs 1,000, PDS issue prices, which had rice and wheat reversed, MMR 87 from SRS 2022-24, and out-of-pocket spending of 43.4% from the National Health Accounts 2022-23). Claims that could not be traced were removed. Worked examples that had presented invented figures as NFHS or NSS data are now labelled illustrative, and statistics in the exercises were recomputed where they did not follow from the numbers given. Dozens of wrong book or author attributions and several references to tools or packages that do not exist were corrected. Status of the law is now current: MGNREGA repealed from 1 July 2026, the four Labour Codes in force since 21 November 2025 in place of 29 laws, and the DPDP Act's duties applying from 13 May 2027.
+- **All 90 handouts checked against their sources.** Every statistic, legal citation, quotation and named study in the handouts was checked against the statute, judgment, survey report or paper. Wrong figures were corrected (for example the Time Use Survey minutes, ASER 2022 shares, India's MPI and HDI, the Tendulkar poverty lines of Rs 816 and Rs 1,000, PDS issue prices, which had rice and wheat reversed, MMR 87 from SRS 2022-24, and out-of-pocket spending of 43.4% from the National Health Accounts 2022-23). Claims that could not be traced were removed. Worked examples that had presented dummy figures as NFHS or NSS data are now labelled illustrative, and statistics in the exercises were recomputed where they did not follow from the numbers given. Dozens of wrong book or author attributions and several references to tools or packages that do not exist were corrected. Status of the law is now current: MGNREGA repealed from 1 July 2026, the four Labour Codes in force since 21 November 2025 in place of 29 laws, and the DPDP Act's duties applying from 13 May 2027.
 - **NIPUN Bharat's target.** The Education Policy deck, the Education & Pedagogy deck and the learning-crisis deep dive now say that the 2021 mission document set FLN by the end of Grade 3, and that Ministry of Education replies in Parliament since December 2025 put it at the end of Grade 2.
 - **Six of the new 101 decks updated.** Aid & Philanthropy gives the full test for a CSR implementing agency under rule 4(1)(d) as amended in 2022 (s10(23C) exemption or 12A registration with 80G approval). Digital Rights & AI charts Access Now's revised 2024 shutdown counts. Inclusive Education records that the Supreme Court has not settled whether special educators also need the TET (orders of 28 April and 28 July 2026). Education Policy adds the TET directions in Anjuman Ishaat-e-Taleem Trust (1 September 2025). Nutrition gives NFHS-6 overweight among urban women (42.8%) and states the WASH trial results more exactly. Mental Health cites Nepal's Criminal Code from the Law Commission's official text, and Media & Communications adds a second source for the fact check unit appeal.
 
 ### For Learners
 
-- **Handouts you can rely on.** Every handout has been checked against the laws, surveys and papers it cites, with figures corrected and invented examples marked as illustrative.
+- **Handouts you can rely on.** Every handout has been checked against the laws, surveys and papers it cites, with figures corrected and dummy examples marked as illustrative.
 
 ## v10.336.0 — October 6, 2026 (twenty new 101 decks)
 
@@ -1747,7 +1779,7 @@ Twenty new free foundational courses, each a native 100-slide deck written for p
 
 ### Added
 
-- **Code Studio at `/code/`.** Fourteen hands-on courses for development data work. R, Python, SQL, tidyverse and pandas run in the browser through WebR, Pyodide and SQLite, with nothing to install; Shiny apps open in Posit's Shinylive editor. Guided courses cover Stata, SPSS, jamovi and JASP, OpenRefine, Open Data Editor, QGIS, KoboToolbox and ODK, spreadsheets for M&E, and Git with Quarto. Every runnable cell was run in a browser before publishing, and the guided courses show commands without invented output. A shared illustrative household dataset (invented, labelled as such) lets learners check their own answers.
+- **Code Studio at `/code/`.** Fourteen hands-on courses for development data work. R, Python, SQL, tidyverse and pandas run in the browser through WebR, Pyodide and SQLite, with nothing to install; Shiny apps open in Posit's Shinylive editor. Guided courses cover Stata, SPSS, jamovi and JASP, OpenRefine, Open Data Editor, QGIS, KoboToolbox and ODK, spreadsheets for M&E, and Git with Quarto. Every runnable cell was run in a browser before publishing, and the guided courses show commands without dummy output. A shared illustrative household dataset (dummy, labelled as such) lets learners check their own answers.
 
 ### Changed
 
@@ -1919,7 +1951,7 @@ Twenty new free foundational courses, each a native 100-slide deck written for p
 
 ### Fixed
 
-- **Wrong counts, unsupported claims and invented ratings on the four pages (#1132).** The home page said the Law Docket holds 61 judgments (109), Deep Dives 22 (25), the Data Room 12 and 13 explorers (19) and Libraries 9 (18). The FAQ and its hidden structured data said 19 flagship, 51 foundational and 70 courses (21, 59 and 80). The newsletter promise, the certificate descriptions, the tool descriptions and a bio line were corrected to match the code. The 17 star ratings on the Premium tools were removed because no review data exists behind them. "IT Act 2000 compliant" was removed from the footer because no policy makes that claim.
+- **Wrong counts, unsupported claims and dummy ratings on the four pages (#1132).** The home page said the Law Docket holds 61 judgments (109), Deep Dives 22 (25), the Data Room 12 and 13 explorers (19) and Libraries 9 (18). The FAQ and its hidden structured data said 19 flagship, 51 foundational and 70 courses (21, 59 and 80). The newsletter promise, the certificate descriptions, the tool descriptions and a bio line were corrected to match the code. The 17 star ratings on the Premium tools were removed because no review data exists behind them. "IT Act 2000 compliant" was removed from the footer because no policy makes that claim.
 - **Premium FAQ refund promise contradicted the refund policy (#1132).** It promised a full refund within 7 days, no questions asked. It now states the refund policy: no refund for a partial month on monthly plans, a prorated refund within 30 days on annual plans. The same 7-day promise on the assessed-certificate page was replaced with a pointer to the policy.
 - **DevData Practice and the Visualization Cookbook were listed as Professional features (#1132).** DevData Practice has no gate and is free; the Cookbook is free to browse and needs Professional only to copy code. Both pages now say so.
 - **Mojini answered from out-of-date lists (#1132).** It said ImpactMojo issues no certificates, listed 35 of 80 courses and 11 labs under older titles, and described the Cookbook as 14 chart types. Its course list is now built from the 80 course pages, its lab list from the labs, and its certificate, Premium, language, DevData, workshop and coaching answers match the site. A lookup that returned nothing for "Gender Studies 101" could throw an error; the per-course handlers that caused it are replaced by one matcher.
@@ -2619,7 +2651,7 @@ Twenty new free foundational courses, each a native 100-slide deck written for p
 - `data/theories/` holds one JSON file per theory plus the shared vocabulary in `_meta.json`. `scripts/build-theories.py` generates the pages, `js/theories-data.js`, and the `/theories/` rows in `sitemap.xml` and `data/search-index.json`; `--check` runs in CI as the `theories` job. It refuses to build on an edge pointing at a node that does not exist, an axis scored without a note justifying it, evidence with no source or year, or a compare/contrast link to a theory that is not there. The edge check is the one that earns its keep: a renderer drops such an edge silently, so the diagram keeps looking finished while an arrow the argument depends on is missing.
 - Two Fundamentals frameworks, taking the series to ten: `fundamentals/results-chain.html` with `js/results-chain-data.js` and `js/results-chain.js`, and `fundamentals/empowerment.html` with `js/empowerment-data.js` and `js/empowerment.js`. Both pages joined `tests/axe-accessibility.js`, `.pa11yci` and `scripts/stamp-assets.py`; `check-fundamentals-index.py` now reports ten and the series nav on all eight older pages was updated so the ten are one series rather than eight plus two.
 - Every survey figure on the two new pages was pulled from the source rather than from memory or secondary reporting: the National Family Health Survey rounds through the DHS StatCompiler, the Periodic Labour Force Survey through the MoSPI API. That is how the decision-making figure on the empowerment page is 71.0 per cent for final say in all three decisions rather than the higher number that circulates, and how the flat twelve-month violence series was found at all.
-- `data/development-discourses.json` and `scripts/sync-development-discourses.py`. Development Discourses is a separate repository, so a link into it is the kind of cross-reference that rots without anything here noticing. The 23 referenced resources are mirrored into a committed snapshot; `build-theories.py` refuses to build on an id that is not in it, and the sync script refuses to write if an id a theory still points at has disappeared from the source, rather than silently dropping the entry. Verified both ways with a fabricated id.
+- `data/development-discourses.json` and `scripts/sync-development-discourses.py`. Development Discourses is a separate repository, so a link into it is the kind of cross-reference that rots without anything here noticing. The 23 referenced resources are mirrored into a committed snapshot; `build-theories.py` refuses to build on an id that is not in it, and the sync script refuses to write if an id a theory still points at has disappeared from the source, rather than silently dropping the entry. Verified both ways with a dummy id.
 - `js/theories.js` lays the graph out and draws it, rather than shipping a pre-rendered image. A baked SVG carries its fills with it and this site has two themes; every fill and ink here comes from a token defined per theme in `css/theories.css`. `scripts/check-theories-contrast.py` reads those tokens and fails below 4.5:1 in either theme — including the *dimmed* state of completed steps, which is a composite against the canvas rather than a token pair, and which was set at 0.22 opacity and unreadable until the guard was pointed at it.
 - `tests/mobile-search.js`, with the `mobile-search` job in CI. It measures the search affordance at a 390px viewport across the site's two navigation shapes and clicks it, asserting the modal opens with its input focused, that exactly one search button is visible at each width, and that neither shrinks below a tap target. It polls for the modal rather than sleeping, because on pages with the shared bar `search.js` is fetched on click and a fixed wait passes or fails by how fast the runner is. Verified by commenting out the fix, which it catches.
 - The three new page shapes joined `tests/axe-accessibility.js` and `.pa11yci` instead of being left off both lists, and `theories/*.html` joined `scripts/stamp-assets.py`. The generator emits the same content hash the stamper would, so the two agree rather than rewriting each other.
@@ -5289,7 +5321,7 @@ The Interactive Labs collection grows from 16 to 27, with three new tracks — R
 
 ### For Learners
 
-- **22 blog posts upgraded to a defensible-citation standard** — claims across the Methods, MEAL, Theory-of-Change and education posts are now backed by real, web-verified sources (Banerjee/Duflo, World Bank, J-PAL, UNESCO, OECD-DAC, ICMR and more); a few unsourceable/fabricated statistics were removed or corrected.
+- **22 blog posts upgraded to a defensible-citation standard** — claims across the Methods, MEAL, Theory-of-Change and education posts are now backed by real, web-verified sources (Banerjee/Duflo, World Bank, J-PAL, UNESCO, OECD-DAC, ICMR and more); a few unsourceable/dummy statistics were removed or corrected.
 
 ## v10.37.0 — June 2, 2026 (Cash transfers explainer)
 

@@ -17,7 +17,7 @@ for the live site):
 Deliberately EXCLUDED (their numbers are legitimately NOT the platform
 totals — enforcing "current" here would corrupt real content):
   * Historical prose — changelogs, roadmaps, the blog, updates.html, the
-    website-todo / flagship-specification working docs.
+    working docs.
   * Per-item / contextual pages — course pages (courses/, 101-courses/),
     the practice tools (premium-tools/), book summaries, the Labs index,
     supabase e-mail templates.
@@ -97,7 +97,6 @@ DOC_FILES = [
     "docs/terms-guide.md",
     "docs/team.md",
     "docs/transparency-and-commitments.md",
-    "docs/freemium-and-premium-guide.md",
     "docs/teaching-and-lms-guide.md",
     "docs/101-decks-guide.md",
     # Present-tense guides that the list above left out and that had drifted.
@@ -496,11 +495,11 @@ def cross_line_tile_hits(prev, line, nxt, counts):
 
 
 HOME_TILES = {
-    "Flagship courses": "flagship-courses", "101 Series": "foundational-courses",
+    "Flagship Courses": "flagship-courses", "101 Series": "foundational-courses",
     "Practice Packs": "practice-packs", "Free Studio": "labs", "Pro Studio": "premium-tools",
-    "Law guides": "law-guides", "Simulations": "game-simulations", "Data Room": "data-explorers",
-    "By the numbers": "by-the-numbers", "Dataverse": "dataverse",
-    "Reading companions": "reading-companions", "Deep Dives": "deep-dives",
+    "Law Guides": "law-guides", "Simulations": "game-simulations", "Data Room": "data-explorers",
+    "By the Numbers": "by-the-numbers", "Dataverse": "dataverse",
+    "Reading Companions": "reading-companions", "Deep Dives": "deep-dives",
 }
 
 

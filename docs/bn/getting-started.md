@@ -191,4 +191,4 @@ ImpactMojo ব্যবহার করা বিনামূল্যে, এ�
 - **আপনার যদি একটি নির্দিষ্ট সংস্থান প্রয়োজন হয়:** Ctrl+K চাপুন এবং এটি সার্চ করুন
 - **আপনি যদি সবকিছু দেখতে চান:** প্রতিটি বিষয়বস্তু ধরনের বিস্তারিত গাইডের জন্য [Platform Overview](platform-overview.md) পড়ুন
 
-প্রশ্ন বা মতামতের জন্য, [contact page](https://www.impactmojo.in/contact.html) ভিজিট করুন বা WhatsApp-এ কমিউনিটিতে যোগ দিন।
+প্রশ্ন বা মতামতের জন্য, [contact page](https://www.impactmojo.in/about.html#contact) ভিজিট করুন বা WhatsApp-এ কমিউনিটিতে যোগ দিন।

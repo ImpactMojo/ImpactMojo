@@ -97,7 +97,7 @@ def page(d, n):
     meta = f"{t} course notes: all {d['slides']} slides, two to an A4 page, with a note written for every slide and two pages of notes and diagrams for each of the {len(secs)} sections. {n} pages. ₹{PRICE} via UPI."
     items = "\n".join(f"      <li>{E(s)}</li>" for s in secs)
     return f'''<main class="wrap" id="main">
-  <div class="crumb"><a href="/products.html">Products</a> › <a href="/products/notes-101/">101 Course Notes</a> › {E(t)}</div>
+  <p class="im-back"><a href="/products/notes-101/"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m0 0 6-6m-6 6 6 6"/></svg>All 101 course notes</a></p>
   <span class="eyebrow">Course Notes · PDF · {d['slides']} slides</span>
   <h1 class="title">{E(t)}: course notes</h1>
   <p class="lede">{E(desc)} These are the notes for the whole <a href="{E(d['url'])}">{E(t)}</a> deck. Every slide is here, two to an A4 page, with a note written under it that explains it and tells you what to remember. Each section opens with two pages of its own: the main idea in plain words, a sketch-style diagram, the words to know, a worked example, the mistakes people make, and questions to check yourself.</p>
@@ -173,7 +173,7 @@ def index_page(rows, pages):
         f'      <tr data-q="{E((title_of(d) + " " + " ".join(html.unescape(x) for x in d.get("sections", []))).lower())}"><td><a href="/products/notes-101/{d["slug"]}/">{E(title_of(d))}</a></td><td>{d["slides"]}</td><td>{pages[d["slug"]]}</td><td><a class="btn ghost sm" href="/products/notes-101/{d["slug"]}/#buy">Buy ₹{PRICE}</a></td></tr>'
         for d in rows)
     return f'''<main class="wrap" id="main">
-  <div class="crumb"><a href="/products.html">Products</a> › 101 Course Notes</div>
+  <p class="im-back"><a href="/products.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m0 0 6-6m-6 6 6 6"/></svg>All products</a></p>
   <span class="eyebrow">Course Notes · PDF · {len(rows)} courses</span>
   <h1 class="title">101 Course Notes</h1>
   <p class="lede">Every course in the ImpactMojo 101 series as printable A4 notes: all the slides, two to a page, with a note written under each, and two pages of diagram, worked example and check questions for every section. ₹{PRICE} each. The decks themselves stay <a href="/101-courses/">free online</a>.</p>

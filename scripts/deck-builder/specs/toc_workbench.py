@@ -1145,7 +1145,7 @@ DECK = {
                                      "backgroundColor": "rgba(16,185,129,0.10)",
                                      "fill": True, "tension": 0.3, "pointRadius": 5}]},
               "options": {"__js__": "{ plugins:{legend:{display:false}}, scales:{ y:{ min:10, max:25, title:{display:true,text:'% of births'} } } }"}},
-             {"t": "hbox", "color": "amber", "html": "The numbers are invented for teaching. The "
+             {"t": "hbox", "color": "amber", "html": "The numbers are dummy data for teaching. The "
               "shape is the point: a baseline, a credible trajectory, and a dated target."},
          ]},
 

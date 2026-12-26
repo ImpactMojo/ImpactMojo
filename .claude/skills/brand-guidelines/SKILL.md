@@ -239,7 +239,7 @@ Every page must include the complete footer with all four sections:
       <h4>About ImpactMojo</h4>
       <a href="/about.html">About Us</a>
       <a href="/ImpactMojo_PressKit.html">Press Kit</a>
-      <a href="/contact.html">Contact</a>
+      <a href="/about.html#contact">Contact</a>
       <a href="/coaching.html">Coaching</a>
     </div>
     <!-- Section 2: Legal -->
