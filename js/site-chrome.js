@@ -261,10 +261,10 @@
       ['/impactlex/', 'ImpactLex'], ['/timelines/', 'Timelines'], ['/specials/marginalia/', 'Marginalia'], ['/research-to-action/', 'Research to Action'],
       ['/field-notes/', 'Field Notes'], ['/blog.html', 'Blog']]],
     ['ImpactMojo', [
-      ['/about.html', 'About'], ['/about.html#transparency', 'Transparency'], ['/about.html#known-issues', 'Known Issues'],
+      ['/about.html', 'About'], ['/about.html#transparency', 'Transparency'], ['/about.html#impact', 'Impact'], ['/about.html#known-issues', 'Known Issues'],
       ['/about.html#community', 'Community'], ['/about.html#partnerships', 'Partnerships'],
       ['/about.html#contribute', 'Contribute'], ['/about.html#support', 'Support Us'],
-      ['https://github.com/ImpactMojo/ImpactMojo', 'GitHub'], ['/impact-dashboard.html', 'Impact'], ['/testimonials.html', 'Testimonials'],
+      ['https://github.com/ImpactMojo/ImpactMojo', 'GitHub'], ['/testimonials.html', 'Testimonials'],
       ['/updates#whats-new', 'What&rsquo;s New'], ['/roadmap.html', 'Roadmap'], ['/walkthrough.html', 'Walkthrough']]],
     ['Services', [
       ['/premium.html', 'Plans'], ['/workshops.html', 'Team Workshops'], ['/events.html', 'Webinars'], ['/coaching.html', 'Coaching']]],
@@ -322,7 +322,7 @@
     ['Services', [['/premium.html', 'Plans'], ['/workshops.html', 'Team Workshops'], ['/events.html', 'Webinars'], ['/coaching.html', 'Coaching']]],
     ['About', [
       ['ImpactMojo', [['/about.html', 'About ImpactMojo'], ['/walkthrough.html', 'Walkthrough'], ['/updates#whats-new', 'What&rsquo;s New'], ['/roadmap.html', 'Roadmap']]],
-      ['Results and record', [['/impact-dashboard.html', 'Impact', 'What learners have done with what they learned'], ['/testimonials.html', 'Testimonials', 'What learners say about ImpactMojo'], ['/about.html#transparency', 'Transparency', 'How many people we reach, and where the money comes from'], ['/about.html#known-issues', 'Known Issues', 'What we are fixing, and what we have fixed']]],
+      ['Results and record', [['/about.html#impact', 'Impact', 'What learners have done with what they learned'], ['/testimonials.html', 'Testimonials', 'What learners say about ImpactMojo'], ['/about.html#transparency', 'Transparency', 'How many people we reach, and where the money comes from'], ['/about.html#known-issues', 'Known Issues', 'What we are fixing, and what we have fixed']]],
       ['Get Involved', [['/about.html#community', 'Community', 'Practitioners on WhatsApp and Discord'], ['/about.html#partnerships', 'Partnerships'], ['/about.html#contribute', 'Contribute', 'Propose a free course of your own'], ['/about.html#support', 'Support Us', 'Pay what you think is fair'], ['https://github.com/ImpactMojo/ImpactMojo', 'GitHub', 'The open-source code behind the site']]]]],
     ['Help &amp; legal', [
       ['Help', [['/about.html#contact', 'Contact', 'Questions about courses, workshops or partnerships'], ['/faq.html', 'FAQ', 'Answers on courses, certificates and accounts'], ['/verify-certificate.html', 'Verify a Certificate', 'Check that a certificate number is real'], ['/accessibility.html', 'Accessibility', 'Our standard, and how to report a barrier'], ['/sitemap.html', 'Sitemap', 'Every page, in one filterable map']]],
@@ -1073,7 +1073,7 @@ GUEST ? '@media(max-width:600px){.im-sc-cycle{display:none}}@media(max-width:700
         navCols('im-sc-foot-col') +
       '</div>' +
       (showContact ? '<p class="im-sc-foot-contact">Need help setting out your story, what sets your work apart, the context, the return on investment and the projections? Pinpoint Ventures can help. Write to ' +
-        '<a href="mailto:hello@pinpointventures.in?subject=Enquiry%20from%20impactmojo.in">hello@pinpointventures.in</a> or message on ' +
+        '<a href="mailto:hello@impactmojo.in?subject=Enquiry%20from%20impactmojo.in">hello@impactmojo.in</a> or message on ' +
         '<a href="https://wa.me/919871777110?text=Hi%20Pinpoint%20Ventures%2C%20I%20found%20you%20through%20impactmojo.in.%20I%27d%20like%20to%20discuss%20a%20research%20or%20advisory%20engagement." target="_blank" rel="noopener">WhatsApp</a>.</p>' : '') +
       '<div class="im-sc-foot-meta"><span>CC BY-NC-ND 4.0 &middot; Free forever &middot; &copy; ImpactMojo</span>' +
         '<button type="button" class="im-sc-cookie-set" data-im-cookies>Cookie settings</button>' +

@@ -9,7 +9,7 @@ TAUGHT = 852
 BASE = 13000        # public_stats_baseline.practitioners_reached, a rounded estimate to 30 April 2026
 SINCE = 115         # accounts opened after that date, when this page was last built; live in the browser
 
-PANELS = [("about", "About"), ("transparency", "Transparency"), ("known-issues", "Known Issues"), ("community", "Community"),
+PANELS = [("about", "About"), ("transparency", "Transparency"), ("impact", "Impact"), ("known-issues", "Known Issues"), ("community", "Community"),
           ("partnerships", "Partnerships"), ("contribute", "Contribute"), ("support", "Support Us"), ("contact", "Contact")]
 
 USER = '<path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.523 21.99H4.488c-1.503 0-2.663-1.134-2.466-2.624l.114-.869c.207-1.2 1.305-1.955 2.497-2.214L11.928 15h.144l7.295 1.283c1.212.28 2.29.993 2.497 2.214l.114.88c.197 1.49-.963 2.623-2.466 2.623zM17 7A5 5 0 1 1 7 7a5 5 0 0 1 10 0"/>'
@@ -78,6 +78,32 @@ def transparency(n):
 <li><b>Your rights.</b> Read our <a href="/privacy-policy.html">privacy policy</a>, <a href="/data-protection.html">data protection</a>, <a href="/terms-of-service.html">terms</a>, <a href="/refund-policy.html">refunds</a>, <a href="/ai-policy.html">AI policy</a> and <a href="/disclaimer.html">disclaimer</a>, or <a href="/grievance.html">raise a grievance</a>.</li></ul></section>
 """ % (USER, indian(total), SINCE, TAUGHT, people, bubbles, n["flagship-courses"], n["foundational-courses"])
 
+
+IMPACT = """<h2 id="im-h">Impact</h2>
+<p class="ab-lead">What learners have done at work with what they learned here. If something changed because of a course or a tool, we would like to hear about it.</p>
+<section aria-labelledby="im-s"><h3 id="im-s">Stories from learners</h3>
+<div id="im-list" role="status"><p class="ab-p">Loading</p></div>
+<p class="ab-p">You can also read <a href="/testimonials.html">what learners say about the courses</a>, or see <a href="#transparency">how many people we reach</a>.</p>
+<noscript><p class="ab-p">The stories need JavaScript to load.</p></noscript></section>
+
+<section class="ab-form" id="share-impact" aria-labelledby="im-f"><div><h3 id="im-f">Tell us what changed</h3>
+<p class="ab-p">A small change counts, such as a better question in a survey or a budget that added up. Say what you did and what happened after.</p>
+<p class="ab-p">You decide whether other people can see your story. Your name is not shown with it, and you can delete it at any time. Please leave out anything that would identify the people you work with.</p></div>
+<div><p class="ab-p" id="im-gate">You need a free account to add a story, so that only you can change or delete it.<br><a class="btn" href="/login.html">Log in to share</a></p>
+<form id="im-form" hidden>
+<label for="imTitle">What changed, in one line</label><input id="imTitle" name="title" type="text" maxlength="200" required>
+<label for="imKind">What kind of change was it?</label><select id="imKind" name="kind"><option value="program_improved">A programme improved</option><option value="policy_change">A policy or practice changed</option><option value="funding_secured">Funding was secured</option><option value="people_reached">More people were reached</option><option value="other">Something else</option></select>
+<label for="imWhat">What happened?</label><textarea id="imWhat" name="what" rows="5" required></textarea>
+<details><summary>Add details (optional)</summary>
+<label for="imCourse">Course or tool it came from</label><input id="imCourse" name="course" type="text" maxlength="120">
+<label for="imPeople">Number of people reached</label><input id="imPeople" name="people" type="number" min="0" step="1">
+<label for="imPlace">Place</label><input id="imPlace" name="place" type="text" maxlength="120">
+<label for="imDate">When it happened</label><input id="imDate" name="date" type="date"></details>
+<label class="ab-tick"><input type="checkbox" name="public"> Show this story to everyone on this page</label>
+<button class="btn" type="submit">Save the story</button><p class="ab-sent" role="status"></p></form></div></section>
+
+<section id="im-mine" aria-labelledby="im-y" hidden><h3 id="im-y">Your stories</h3><ul class="im-rows"></ul></section>
+"""
 
 ISSUES = """<h2 id="ki-h">Known Issues</h2>
 <p class="ab-lead">What is not working as it should, what we are fixing, and what we have fixed. If something looks wrong to you, please tell us. We are grateful for every report.</p>

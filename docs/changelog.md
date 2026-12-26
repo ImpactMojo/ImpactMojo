@@ -2,6 +2,16 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.458.0 - December 26, 2026 (Impact joins the About page)
+
+### Changed
+
+- **Impact** is now a section of the About page, beside Transparency, and its old address leads there. The section lists only stories that learners have sent in themselves. The form asks for one line and a short account, and a story stays private unless its writer chooses to show it.
+
+### Fixed
+
+- Every page now gives one email address, hello@impactmojo.in. The line at the foot of each page and a sample terms of reference gave other addresses. (#1556)
+
 ## v10.457.2 - December 26, 2026 (Dojo names in one piece)
 
 ### Fixed

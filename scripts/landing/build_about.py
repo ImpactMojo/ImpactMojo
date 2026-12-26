@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write about.html: About, Transparency, Known Issues, Community, Partnerships,
+"""Write about.html: About, Transparency, Impact, Known Issues, Community, Partnerships,
 Contribute, Support Us and Contact, each a section with its own address (#name).
 css/about.css and js/about.js show one section at a time; without JavaScript they
 follow one another. The text of all but the first and last is in about_panels.py.
@@ -124,7 +124,7 @@ def build():
                                 ap.icon('<path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m5 7.06 6.87 5.89c.07.06.19.06.26 0L19 7.06M3.2 4h17.6c.66 0 1.2.54 1.2 1.2v12.4c0 1.32-1.08 2.4-2.4 2.4H4.4C3.08 20 2 18.92 2 17.6V5.2C2 4.54 2.54 4 3.2 4"/>'))
     if "OFF_SITE = %d;" % ap.TAUGHT not in read("js/live-stats.js"):
         raise SystemExit("FAIL - js/live-stats.js and about_panels.TAUGHT give different figures for people taught off the site")
-    middle = "".join(panel(k, b) for k, b in [("transparency", ap.transparency(n)), ("known-issues", ap.ISSUES), ("community", community),
+    middle = "".join(panel(k, b) for k, b in [("transparency", ap.transparency(n)), ("impact", ap.IMPACT), ("known-issues", ap.ISSUES), ("community", community),
                                               ("partnerships", ap.PARTNERS), ("contribute", ap.contribute()), ("support", ap.SUPPORT)])
     first = """<div class="hero ab-hero"><div class="ab-in"><h1>About ImpactMojo</h1>
 <p class="lede">ImpactMojo teaches people who work in development in South Asia: programme staff, evaluators, researchers, teachers and students. The courses, tools and data are free. The people who write them have done the work they teach.</p>
@@ -177,7 +177,7 @@ def build():
 
 
 def main():
-    new = page(read(OUT), build()).replace("</body>", '<script src="/js/config.js" defer></script>\n<script src="/js/live-stats.js" defer></script>\n<script src="/js/form-submit.js" defer></script>\n<script src="/js/about.js" defer></script>\n</body>')
+    new = page(read(OUT), build()).replace("</body>", '<script src="/js/config.js" defer></script>\n<script src="/js/live-stats.js" defer></script>\n<script src="/js/form-submit.js" defer></script>\n<script src="/js/about.js" defer></script>\n<script src="/js/about-impact.js" defer></script>\n</body>')
     new = common.stamp(new)
     if "--check" in sys.argv:
         if unstamp(new) != unstamp(read(OUT)):
