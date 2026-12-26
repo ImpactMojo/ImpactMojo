@@ -204,6 +204,7 @@
       ['/Games/', 'Simulations', 'Play out a policy or a programme'],
       ['/game-library.html', 'Game Library', 'Classroom games and activities'],
       ['/challenges.html', 'Case Challenges', 'Practice cases with a scoring guide'],
+      ['/dojos.html', 'Dojos', 'Pick the skills you want to practise and build a list'],
       ['/skills-profiler.html', 'Skills Profiler', 'A free check of what you know, in 40 questions']]],
     ['Tools', [
       ['/Labs/', 'Free Studio', 'Browser tools for the work itself', 'For researchers'],
@@ -245,7 +246,7 @@
     ['Learn', [
       ['/courses/', 'Flagship Courses'], ['/101-courses/', '101 Series'], ['/code/', 'Code School'],
       ['/practice-packs/', 'Practice Packs'], ['/Games/', 'Simulations'], ['/game-library.html', 'Game Library'],
-      ['/fundamentals/', 'Concept Explorers'], ['/theories/', 'Theories of Development'], ['/challenges.html', 'Case Challenges'], ['/skills-profiler.html', 'Skills Profiler']]],
+      ['/fundamentals/', 'Concept Explorers'], ['/theories/', 'Theories of Development'], ['/challenges.html', 'Case Challenges'], ['/dojos.html', 'Dojos'], ['/skills-profiler.html', 'Skills Profiler']]],
     ['Tools', [
       ['/Labs/', 'Free Studio'], ['/premium-tools/', 'Pro Studio'], ['/law-guides/', 'Law Guides'],
       ['/law-guides/development-law-docket.html', 'Law Docket'], ['/survey-instruments.html', 'Survey Instruments'], ['/bct-repository.html', 'NudgeKit'],
@@ -258,7 +259,7 @@
     ['Read', [
       ['/BookSummaries/', 'Reading Companions'], ['/DeepDives/', 'Deep Dives'], ['/handouts.html', 'Handouts'],
       ['/impactlex/', 'ImpactLex'], ['/timelines/', 'Timelines'], ['/specials/marginalia/', 'Marginalia'], ['/research-to-action/', 'Research to Action'],
-      ['/field-notes/', 'Field Notes'], ['/blog.html', 'Blog'], ['/dojos.html', 'Dojos &amp; Practice']]],
+      ['/field-notes/', 'Field Notes'], ['/blog.html', 'Blog']]],
     ['ImpactMojo', [
       ['/about.html', 'About'], ['/about.html#transparency', 'Transparency'], ['/about.html#known-issues', 'Known Issues'],
       ['/about.html#community', 'Community'], ['/about.html#partnerships', 'Partnerships'],
@@ -306,7 +307,7 @@
     ['Learn', [
       ['Courses', [['/courses/', 'Flagship Courses'], ['/101-courses/', '101 Series'], ['/code/', 'Code School'], ['/practice-packs/', 'Practice Packs']]],
       ['Concepts', [['/fundamentals/', 'Concept Explorers'], ['/theories/', 'Theories of Development']]],
-      ['Games and practice', [['/Games/', 'Simulations'], ['/game-library.html', 'Game Library'], ['/challenges.html', 'Case Challenges'], ['/skills-profiler.html', 'Skills Profiler']]]]],
+      ['Games and practice', [['/Games/', 'Simulations'], ['/game-library.html', 'Game Library'], ['/challenges.html', 'Case Challenges'], ['/dojos.html', 'Dojos'], ['/skills-profiler.html', 'Skills Profiler']]]]],
     ['Tools', [
       ['For researchers', [['/Labs/', 'Free Studio'], ['/premium-tools/', 'Pro Studio'], ['/survey-instruments.html', 'Survey Instruments']]],
       ['For programme teams', [['/bct-repository.html', 'NudgeKit'], ['/law-guides/', 'Law Guides'], ['/law-guides/development-law-docket.html', 'Law Docket']]],
@@ -317,8 +318,7 @@
       ['Listen and watch', [['/field-radio.html', 'Field Radio'], ['/field-talkies.html', 'Field Talkies']]],
       ['/live-projects.html', 'Related Projects']]],
     ['Read', [
-      ['/BookSummaries/', 'Reading Companions'], ['/handouts.html', 'Handouts'], ['/blog.html', 'Blog'],
-      ['/dojos.html', 'Dojos &amp; Practice', '90-minute skill sessions, in person and online']]],
+      ['/BookSummaries/', 'Reading Companions'], ['/handouts.html', 'Handouts'], ['/blog.html', 'Blog']]],
     ['Services', [['/premium.html', 'Plans'], ['/workshops.html', 'Team Workshops'], ['/events.html', 'Webinars'], ['/coaching.html', 'Coaching']]],
     ['About', [
       ['ImpactMojo', [['/about.html', 'About ImpactMojo'], ['/walkthrough.html', 'Walkthrough'], ['/updates#whats-new', 'What&rsquo;s New'], ['/roadmap.html', 'Roadmap']]],

@@ -102,11 +102,13 @@
             .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
             .then(function (data) {
                 challenges = data;
+                renderDesk(nextForDesk());
                 renderGrid();
                 setupFilters();
                 openFromHash();
             })
             .catch(function (e) {
+                showDesk();
                 var grid = document.getElementById('challengeGrid');
                 if (grid) {
                     var st = document.getElementById('challengeCount');
@@ -654,8 +656,58 @@
         else if (!e.shiftKey && (document.activeElement === last || !overlay.contains(document.activeElement))) { e.preventDefault(); first.focus(); }
     });
 
-    // ---- The desk: one paper at a time, and the buttons that open a case ----
-    function setupDesk() {
+    // ---- The desk: which case is on it. Only a case with papers can fill it ----
+    // Each load takes the next one, and none comes back until all have been shown.
+    function nextForDesk() {
+        var KEY = 'im-desk-seen';
+        var ready = challenges.filter(function (c) { return c.documents && c.documents.length && c.message; });
+        var seen = [];
+        try { seen = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { /* storage is off: any case will do */ }
+        if (!Array.isArray(seen)) seen = [];
+        var last = seen[seen.length - 1];
+        var left = ready.filter(function (c) { return seen.indexOf(c.id) === -1; });
+        if (!left.length) {
+            seen = [];
+            left = ready.filter(function (c) { return c.id !== last; });
+        }
+        var pick = left[Math.floor(Math.random() * left.length)];
+        if (pick) {
+            try { localStorage.setItem(KEY, JSON.stringify(seen.concat(pick.id))); } catch (e) { /* as above */ }
+        }
+        return pick;
+    }
+
+    function showDesk() {
+        document.documentElement.classList.remove('desk-wait');
+    }
+
+    function renderDesk(ch) {
+        var desk = document.querySelector('.desk');
+        if (desk && ch) {
+            var m = ch.message;
+            desk.querySelector('.tab').textContent = 'On your desk: ' + ch.country + ', ' + ch.durationMinutes + ' minutes, free';
+            desk.querySelector('#desk-h').textContent = ch.title;
+            desk.querySelector('.papers').innerHTML =
+                '<div class="sheet memo"><dl class="memo-h"><dt>From</dt><dd>' + escapeHTML(m.from) + '</dd><dt>To</dt><dd>' + escapeHTML(m.to) + '</dd><dt>Sent</dt><dd>' + escapeHTML(m.when) + '</dd></dl>' +
+                    '<div class="memo-t">' + m.text.map(function (t) { return '<p>' + escapeHTML(t) + '</p>'; }).join('') + '</div>' +
+                    '<p class="due"><b>Answer needed by</b>' + escapeHTML(ch.deadline) + '</p></div>' +
+                '<div class="sheet"><div class="pick" id="deskPick" role="tablist" aria-label="Papers in this file">' +
+                    ch.documents.map(function (d, i) {
+                        return '<button type="button" role="tab" id="desk-tab-' + i + '" aria-controls="desk-doc-' + i + '" aria-selected="false">' + escapeHTML(d.title.split(',')[0]) + '</button>';
+                    }).join('') + '</div>' +
+                    ch.documents.map(function (d, i) {
+                        return '<div class="doc" id="desk-doc-' + i + '" aria-labelledby="desk-tab-' + i + '"><h3>' + escapeHTML(d.title) + '</h3><p class="kind">' + escapeHTML(d.kind) + '</p>' + renderBlocks(d.blocks, d.title) + '</div>';
+                    }).join('') + '</div>';
+            desk.querySelector('.decide .q').textContent = ch.decision;
+            desk.querySelector('[data-open-case]:not([data-except])').setAttribute('data-open-case', ch.id);
+            desk.querySelector('[data-except]').setAttribute('data-except', ch.id);
+            setupPapers();
+        }
+        showDesk();
+    }
+
+    // ---- One paper at a time, and the buttons that open a case ----
+    function setupPapers() {
         var main = document.getElementById('main-content');
         var pick = document.getElementById('deskPick');
         if (main && pick) {
@@ -684,6 +736,10 @@
             });
             show(tabs[0]);
         }
+    }
+
+    function setupDesk() {
+        setupPapers();
         document.querySelectorAll('[data-open-case]').forEach(function (b) {
             b.hidden = false;
             b.addEventListener('click', function () {
