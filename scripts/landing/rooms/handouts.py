@@ -114,7 +114,7 @@ def build():
     main = f"""<div class="hero slim"><h1>Handouts</h1>
 <p class="lede">{len(rows)} free sheets to print, fill in and pass round. Choose what you need the paper for, then tick the ones you want and print them together. There is also a <a href="#files">data analysis workbook</a> for Excel.</p></div>
 <ul class="uses">{uses}</ul>
-<div class="find"><label for="hq">Find a handout</label><input id="hq" type="search" placeholder="Try regression, RTI or stunting" autocomplete="off"></div>
+<div class="find"><label for="hq">Find a handout</label><input id="hq" type="search" placeholder="Try regression, RTI or poverty" autocomplete="off"></div>
 <div class="chips" role="group" aria-label="Choose a subject"><button type="button" data-hs="" aria-pressed="true">All subjects</button>{chips}</div>
 <p class="cnt"><span id="hcnt" aria-live="polite">{len(rows)} sheets</span> <button type="button" class="lnk" id="hall" hidden>Show all the sheets</button></p>
 <ul class="hl" id="hl">
