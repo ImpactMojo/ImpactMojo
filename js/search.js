@@ -18,6 +18,9 @@
      typed, so a visitor could not tell a broken search from an empty one. */
   var loadFailed = false;
   var loading = false;
+  var pageSize = 15;
+  var visibleCount = pageSize;
+  var typeFilter, subjectFilter;
 
   /* The main index config. Exposed below as _options so the ranking can be
      replayed in node against the real index. */
@@ -71,28 +74,154 @@
   var TYPE_PENALTY = { product: 0.08, special: 0.08 };
   var SYNONYM_BONUS = 0.05;
 
-  function rank(f, query) {
-    var alt = synonymFor(query);
-    var lists = alt ? [f.search(alt, { limit: 30 }), f.search(query, { limit: 30 })]
-                    : [f.search(query, { limit: 30 })];
-    var best = {}, order = [];
-    lists.forEach(function (list, li) {
-      // A synonym is a curated reading of what the person meant, so its hits
-      // get a small bonus: "M&E" should reach the MEL courses ahead of pages
-      // that merely contain the letters.
-      var bonus = alt && li === 0 ? SYNONYM_BONUS : 0;
-      list.forEach(function (r) {
-        var id = r.item.id || r.item.url;
-        var s = (r.score || 0) + (TYPE_PENALTY[r.item.type] || 0) - bonus;
-        if (!(id in best)) { best[id] = { item: r.item, score: s }; order.push(id); }
-        else if (s < best[id].score) best[id].score = s;
-      });
+  // Read the whole index, not just Fuse's first 15 results: filters should
+  // never hide a relevant resource merely because it was ranked on page two.
+  // Normalisation is accent-insensitive for Latin text, while retaining Indic
+  // vowel marks and combining characters in every other script.
+  function normalise(text) {
+    return String(text == null ? '' : text).toLowerCase().normalize('NFD')
+      .replace(/(\p{Script=Latin})\p{M}+/gu, '$1').normalize('NFC')
+      .replace(/[^\p{L}\p{N}\p{M}]+/gu, ' ').trim().replace(/\s+/g, ' ');
+  }
+  function words(text) { return normalise(text).split(' ').filter(Boolean); }
+  function phrase(field, q) { return (' ' + field + ' ').indexOf(' ' + q + ' ') !== -1; }
+  var profiles = new WeakMap();
+  function profile(item) {
+    if (profiles.has(item)) return profiles.get(item);
+    var title = normalise(item.title), tags = normalise((item.tags || []).join(' ') + ' ' + (item.category || '') + ' ' + (item.track || ''));
+    var description = normalise(item.description), identity = normalise((item.id || '') + ' ' + (item.url || ''));
+    var fields = [title, tags, description, identity];
+    var p = { title: title, tags: tags, description: description, identity: identity,
+      fields: fields, tokens: fields.map(function (f) { return f.split(' ').filter(Boolean); }) };
+    profiles.set(item, p);
+    return p;
+  }
+  var WORD_COST = [0, 0.14, 0.32, 0.20];
+  function wordCost(p, word) {
+    var best = Infinity;
+    p.tokens.forEach(function (tokens, i) {
+      if (tokens.indexOf(word) !== -1) best = Math.min(best, WORD_COST[i]);
+      // Long prefixes accommodate plurals and typing without interpreting a
+      // short acronym (e.g. R, AI, MEL) as a fragment of unrelated words.
+      else if (word.length >= 4 && tokens.some(function (w) { return w.indexOf(word) === 0; }))
+        best = Math.min(best, WORD_COST[i] + 0.06);
     });
-    // Array.prototype.sort is stable, so on a tie the synonym's hits (searched
-    // first) stay ahead of the literal query's.
-    return order.map(function (id) { return best[id]; })
-      .sort(function (a, b) { return a.score - b.score; })
-      .slice(0, 15);
+    return best;
+  }
+  function lexicalScore(p, query) {
+    var q = normalise(query), terms = words(query);
+    if (!q || !terms.length) return Infinity;
+    if (p.title === q) return -0.70;
+    // A phrase in the title is stronger than scattered keywords or a match
+    // buried in a description. Every substantive term must otherwise match.
+    if (phrase(p.title, q)) return -0.35 - (p.title.indexOf(q + ' ') === 0 ? 0.08 : 0) + (p.title.length - q.length) * 0.00015;
+    if (phrase(p.tags, q)) return -0.24;
+    var content = terms.filter(function (w) { return STOPWORDS.indexOf(w) === -1; });
+    if (content.length) terms = content;
+    var costs = terms.map(function (w) { return wordCost(p, w); });
+    if (costs.some(function (v) { return !Number.isFinite(v); })) return Infinity;
+    var score = costs.reduce(function (a, b) { return a + b; }, 0) / costs.length;
+    if (phrase(p.description, q)) score -= 0.06;
+    return score;
+  }
+  // One conservative insertion, deletion, substitution or adjacent
+  // transposition. Do not autocorrect real short words, names or acronyms.
+  function oneEdit(a, b) {
+    if (Math.abs(a.length - b.length) > 1 || a === b) return false;
+    if (a.length === b.length) {
+      var diff = [];
+      for (var i = 0; i < a.length; i++) if (a[i] !== b[i]) diff.push(i);
+      return diff.length === 1 || (diff.length === 2 && diff[1] === diff[0]+1 &&
+        a[diff[0]] === b[diff[1]] && a[diff[1]] === b[diff[0]]);
+    }
+    var shorter = a.length < b.length ? a : b, longer = shorter === a ? b : a;
+    var j = 0; while (j < shorter.length && shorter[j] === longer[j]) j++;
+    return shorter.slice(j) === longer.slice(j+1);
+  }
+  var vocabularies = new WeakMap();
+  function vocabulary(entries) {
+    if (vocabularies.has(entries)) return vocabularies.get(entries);
+    var vocab = new Map();
+    entries.forEach(function (item) {
+      var p = profile(item);
+      var primary = new Set(p.tokens[0].concat(p.tokens[1]));
+      primary.forEach(function (w) { vocab.set(w, (vocab.get(w) || 0) + 1); });
+    });
+    vocabularies.set(entries, vocab);
+    return vocab;
+  }
+  function correctedQuery(entries, query) {
+    var terms = words(query), vocab = vocabulary(entries);
+    var keys = Array.from(vocab.keys());
+    var changed = false;
+    var corrected = terms.map(function (w) {
+      if (!/^[a-z]{5,}$/.test(w) || vocab.has(w) || keys.some(function (k) { return k.indexOf(w) === 0; })) return w;
+      var candidates = keys.filter(function (k) { return oneEdit(w, k); })
+        .sort(function (a, b) { return vocab.get(b) - vocab.get(a); });
+      // Where spellings are genuinely ambiguous, don't pretend to know what
+      // the reader meant. The existing Fuse fallback can still show matches.
+      if (!candidates.length || (candidates.length > 1 && vocab.get(candidates[0]) < 3 * vocab.get(candidates[1]))) return w;
+      changed = true; return candidates[0];
+    });
+    return changed ? corrected.join(' ') : null;
+  }
+  function rankEntries(entries, query, f) {
+    query = String(query || '').trim();
+    if (!query) return { matches: [], corrected: null };
+    var alt = synonymFor(query);
+    var lists = alt ? [alt, query] : [query];
+    function direct(queries) {
+      return entries.reduce(function (out, item) {
+        var p = profile(item);
+        var score = Infinity;
+        queries.forEach(function (q, i) {
+          score = Math.min(score, lexicalScore(p, q) - (i === 0 && alt ? SYNONYM_BONUS : 0));
+        });
+        // A near-tie should favour an actual course, studio or data explorer
+        // over a derivative reading, paid note, or profile. Exact titles still
+        // win. Search queries for a law case remain precise.
+        var primaryBonus = /^(course|flagship|lab|explorer)$/.test(item.type) && score < 0 ? 0.07 : 0;
+        if (/^(r)$/i.test(query) && !isInSubject(item, 'data-tech')) return out;
+        if (Number.isFinite(score)) out.push({ item: item, score: score + (TYPE_PENALTY[item.type] || 0) - primaryBonus });
+        return out;
+      }, []);
+    }
+    var out = direct(lists), corrected = null;
+    if (!out.length && !alt) {
+      var suggestion = correctedQuery(entries, query);
+      if (suggestion) {
+        var retry = direct([suggestion]);
+        if (retry.length) { corrected = suggestion; out = retry; }
+      }
+    }
+    // Preserve Fuse's real fuzzy matching for harder misspellings and
+    // paraphrases. Use it only when there is no lexical match, so a query for
+    // survey doesn't bury exact hits under loosely similar words.
+    if (!out.length && f) {
+      var best = new Map();
+      lists.forEach(function (q, i) {
+        f.search(q).forEach(function (r) {
+          var s = (r.score || 0) + (TYPE_PENALTY[r.item.type] || 0) - (i === 0 && alt ? SYNONYM_BONUS : 0);
+          if (!best.has(r.item.id || r.item.url) || best.get(r.item.id || r.item.url).score > s)
+            best.set(r.item.id || r.item.url, { item: r.item, score: s });
+        });
+      });
+      out = Array.from(best.values());
+    }
+    out.sort(function (a, b) {
+      return a.score - b.score || a.item.title.localeCompare(b.item.title, 'en');
+    });
+    return { matches: out, corrected: corrected };
+  }
+
+  // Retain the existing test/debug entry point and its 15-result contract.
+  function rank(f, query, entries) {
+    var docs = entries || (f && f.getIndex && f.getIndex().docs) || searchData;
+    if (!docs) {
+      // Older Fuse versions may not expose documents; keep the callable API.
+      return f.search(query, { limit: 15 });
+    }
+    return rankEntries(docs, query, f).matches.slice(0, pageSize);
   }
 
   function priceOf(item) {
@@ -138,6 +267,56 @@
     return TYPE_LABEL[item.type] || 'Page';
   }
 
+  // The catalogue has six learning tracks; the main index has richer types,
+  // categories and tags rather than a single track field. Subjects can
+  // overlap (e.g. gender-sensitive MEL is both Gender and MEL).
+  var TYPE_GROUPS = [
+    ['all', 'All types'], ['courses', 'Courses'],
+    ['tools', 'Tools & games'], ['data', 'Data'],
+    ['reading', 'Readings'], ['products', 'Products'], ['pages', 'Site & help']
+  ];
+  var SUBJECTS = [
+    ['all', 'All subjects'], ['data-tech', 'Data & tech'],
+    ['gender', 'Gender & equity'], ['policy', 'Policy & economics'],
+    ['mel', 'MEL & research'], ['philosophy', 'Law & philosophy'],
+    ['health', 'Health & wellbeing']
+  ];
+  var TYPE_MAP = {
+    course:'courses', flagship:'courses', code:'courses', 'practice-pack':'courses',
+    fundamental:'courses', theory:'courses', challenge:'courses', timeline:'reading',
+    lab:'tools', premium:'tools', tool:'tools', game:'tools', bct:'tools',
+    dataverse:'data', dataset:'data', explorer:'data', 'data-dive':'data', 'data-note':'data',
+    'book-summary':'reading', 'deep-dive':'reading', 'reading-list':'reading',
+    reference:'reading', handout:'reading', poster:'reading', blog:'reading',
+    special:'reading', 'field-radio':'reading', 'field-talkies':'reading',
+    'law-guide':'reading', 'annotated-act':'reading', showcase:'reading',
+    product:'products', page:'pages', 'landing-page':'pages', program:'pages'
+  };
+  function typeGroup(item) {
+    if (item.type === 'tool' && /code school/i.test(item.category || '')) return 'courses';
+    return TYPE_MAP[item.type] || 'pages';
+  }
+  var SUBJECT_TERMS = {
+    'data-tech': /\b(data|dataset|dataverse|statistics|statistical|econometrics|coding|python|r language|sql|software|technology|digital|gis|geospatial|visualisation|visualization|dashboard|machine learning|artificial intelligence|ai|algorithm)\b/,
+    gender: /\b(gender|feminis\w*|women|girls|caste|disability|inclusion|inclusive|intersectionality|social justice|gesi|equity|queer|sexuality)\b/,
+    policy: /\b(policy|economic\w*|finance|budget\w*|poverty|livelihood\w*|employment|welfare|development theory|fiscal|trade|agricultur\w*|climate)\b/,
+    mel: /\b(mel|m e|monitoring|evaluat\w*|measurement|indicator\w*|impact|theory of change|logframe|research methods|sampling|survey\w*|questionnaire\w*|fieldwork|qualitative|quantitative|causal|evidence)\b/,
+    philosophy: /\b(philosoph\w*|law|legal|rights|governance|constitution\w*|court\w*|ethics|justice|ambedkar|gandhi|citizenship|democracy|politic\w*|accountability)\b/,
+    health: /\b(health|nutrition|epidemiolog\w*|wellbeing|well being|communication|behavio\w*|mental|education|learning|child\w*|disease|wash|sanitation|nfhs)\b/
+  };
+  function isInSubject(item, subject) {
+    if (subject === 'all') return true;
+    if (item.track === subject) return true;
+    var p = profile(item);
+    return Boolean(SUBJECT_TERMS[subject] && SUBJECT_TERMS[subject].test(p.title + ' ' + p.tags));
+  }
+  function matchesFilters(item, type, subject) {
+    return (type === 'all' || typeGroup(item) === type) && isInSubject(item, subject);
+  }
+  function optionsHTML(options) {
+    return options.map(function (o) { return '<option value="' + o[0] + '">' + escapeHTML(o[1]) + '</option>'; }).join('');
+  }
+
   /* Suggestions shown before anything is typed and after a search that finds
      nothing. Each one returns something on the live index. */
   var SUGGESTIONS = ['theory of change', 'NFHS', 'certificate', 'sample size', 'gender', 'R and Python'];
@@ -164,14 +343,13 @@
   /* ---- Load Fuse.js ---- */
   function loadFuse(cb) {
     if (window.Fuse) return cb();
-    var s = document.createElement('script');
-    s.src = FUSE_CDN;
-    s.onload = cb;
-    s.onerror = function () {
-      console.warn('ImpactMojo Search: Failed to load Fuse.js');
-      markFailed();
+    var script = document.createElement('script');
+    script.src = FUSE_CDN;
+    script.onload = cb;
+    script.onerror = function () {
+      console.warn('ImpactMojo Search: advanced fuzzy matching and answers unavailable');
     };
-    document.head.appendChild(s);
+    document.head.appendChild(script);
   }
 
   /* ---- Load search index ---- */
@@ -196,9 +374,10 @@
   function initFuse() {
     loadFailed = false;
     loading = true;
-    loadFuse(function () {
-      loadIndex(function (data) {
-        loading = false;
+    loadIndex(function (data) {
+      loading = false;
+      if (visible && input) renderResults(input.value.trim());
+      loadFuse(function () {
         fuse = new window.Fuse(data, FUSE_OPTIONS);
         if (visible && input) renderResults(input.value.trim());
       });
@@ -332,6 +511,7 @@
           return { id: c.id, transcript: c.transcript, row: 'FIELD-TALKIES-' + c.id };
         });
         trClips = radio.concat(films).filter(function (c) { return c && c.id && c.transcript; });
+        if (visible && input) renderResults(input.value.trim());
       })
       .catch(function (e) { console.warn('ImpactMojo Search: transcripts unavailable', e); });
   }
@@ -382,6 +562,11 @@
             '<svg class="ims-close-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>' +
           '</button>' +
         '</div>' +
+        '<div class="ims-filters" role="group" aria-label="Filter search results">' +
+          '<label for="ims-type" class="ims-sr">Resource type</label><select id="ims-type" aria-label="Resource type">' + optionsHTML(TYPE_GROUPS) + '</select>' +
+          '<label for="ims-subject" class="ims-sr">Subject</label><select id="ims-subject" aria-label="Subject">' + optionsHTML(SUBJECTS) + '</select>' +
+          '<button type="button" class="ims-reset-filters" aria-label="Clear filters">Clear</button>' +
+        '</div>' +
         '<div id="ims-results" class="ims-results"></div>' +
         '<div class="ims-footer">' +
           '<span id="ims-help" class="ims-help"><kbd>&uarr;</kbd><kbd>&darr;</kbd> to move, <kbd>Enter</kbd> to open, <kbd>Esc</kbd> to close</span>' +
@@ -395,6 +580,19 @@
     resultsList = document.getElementById('ims-results');
     countEl = document.getElementById('ims-count');
     liveEl = document.getElementById('ims-live');
+    typeFilter = document.getElementById('ims-type');
+    subjectFilter = document.getElementById('ims-subject');
+    [typeFilter, subjectFilter].forEach(function (filter) {
+      filter.addEventListener('change', function () {
+        visibleCount = pageSize;
+        renderResults(input.value.trim());
+      });
+    });
+    modal.querySelector('.ims-reset-filters').addEventListener('click', function () {
+      typeFilter.value = subjectFilter.value = 'all';
+      visibleCount = pageSize;
+      renderResults(input.value.trim());
+    });
 
     modal.querySelector('.ims-backdrop').addEventListener('click', closeSearch);
     modal.querySelector('.ims-close').addEventListener('click', closeSearch);
@@ -403,10 +601,20 @@
     modal.addEventListener('keydown', onPanelKeydown);
 
     resultsList.addEventListener('click', function (e) {
+      if (e.target.closest('.ims-more')) {
+        visibleCount += pageSize;
+        var was = resultsList.scrollTop, firstNew = visibleCount - pageSize;
+        renderResults(input.value.trim());
+        resultsList.scrollTop = was;
+        var next = resultsList.querySelectorAll('.ims-result')[firstNew];
+        if (next) next.focus({ preventScroll: true });
+        return;
+      }
       var chip = e.target.closest('[data-q]');
       if (chip) {
         e.preventDefault();
         input.value = chip.getAttribute('data-q');
+        visibleCount = pageSize;
         renderResults(input.value.trim());
         input.focus();
         return;
@@ -454,7 +662,7 @@
       '.ims-dialog{position:relative;width:100%;max-width:680px;max-height:min(640px,calc(100vh - 32px));max-height:min(640px,calc(100dvh - 32px));' +
         'background:var(--ims-bg);color:var(--ims-ink);border:1px solid var(--ims-border);border-radius:14px;' +
         'box-shadow:0 24px 60px rgba(15,23,42,.28);display:flex;flex-direction:column;overflow:hidden}' +
-      '.ims-input-row{display:flex;align-items:center;gap:10px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--ims-border)}' +
+      '.ims-input-row{display:flex;flex-shrink:0;align-items:center;gap:10px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--ims-border)}' +
       '.ims-search-icon{display:flex;color:var(--ims-muted);flex-shrink:0}.ims-search-icon svg{width:20px;height:20px}' +
       '#ims-input{flex:1;min-width:0;border:0;outline:none;font:inherit;font-size:1.0625rem;padding:8px 0;background:transparent;color:var(--ims-ink);-webkit-appearance:none;appearance:none}' +
       '#ims-input::-webkit-search-cancel-button{-webkit-appearance:none}' +
@@ -462,6 +670,11 @@
       '.ims-close{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:36px;padding:4px 8px;border:1px solid var(--ims-border);' +
         'border-radius:8px;background:var(--ims-chip);color:var(--ims-muted);font:inherit;font-size:.75rem;font-weight:600;cursor:pointer;flex-shrink:0}' +
       '.ims-close:hover{color:var(--ims-ink)}.ims-close-x{display:none;width:18px;height:18px}' +
+      '.ims-filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto;gap:8px;padding:10px 14px;border-bottom:1px solid var(--ims-border);flex-shrink:0}' +
+      '.ims-filters select,.ims-reset-filters,.ims-more{min-height:38px;border:1px solid var(--ims-border);border-radius:7px;background:var(--ims-chip);color:var(--ims-ink);font:inherit;font-size:.84rem;padding:6px 9px;min-width:0;cursor:pointer}' +
+      '.ims-filters select:focus-visible,.ims-reset-filters:focus-visible,.ims-more:focus-visible{outline:2px solid var(--ims-accent);outline-offset:1px}' +
+      '.ims-reset-filters{color:var(--ims-accent);font-weight:600}' +
+      '.ims-more{display:block;width:calc(100% - 20px);margin:8px 10px;color:var(--ims-accent);font-weight:600}' +
       '.ims-results{overflow-y:auto;overscroll-behavior:contain;flex:1;padding:6px 8px 10px}' +
       '.ims-group{margin:0;padding:12px 10px 6px;font-size:.75rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ims-muted);display:flex;align-items:center;justify-content:space-between;gap:8px}' +
       '.ims-list{list-style:none;margin:0;padding:0}' +
@@ -500,7 +713,7 @@
         M + '.ims-open{padding:8px}' +
         '.ims-dialog{max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);border-radius:12px}' +
         '.ims-help{display:none}.ims-close-key{display:none}.ims-close-x{display:block}' +
-        '.ims-footer{padding:8px 14px}' +
+        '.ims-footer{padding:8px 14px;gap:0}.ims-count{white-space:normal}.ims-filters{gap:6px;padding:8px}.ims-filters select,.ims-reset-filters{font-size:.76rem;padding:5px;min-height:40px}.ims-title{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}' +
       '}' +
       '@media(prefers-reduced-motion:no-preference){.ims-result,.ims-chip{transition:background .12s,border-color .12s}}' +
       /* Navbar search button */
@@ -587,70 +800,78 @@
 
   function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
 
+  var lastQuery = null, lastData = null, lastFuse = null, lastRanked = null;
+  function fullResults(query) {
+    if (lastQuery === query && lastData === searchData && lastFuse === fuse) return lastRanked;
+    lastQuery = query; lastData = searchData; lastFuse = fuse;
+    lastRanked = rankEntries(searchData, query, fuse);
+    return lastRanked;
+  }
+
   function renderResults(query) {
     if (!resultsList) return;
-    if (!query || query.length < 2) {
+    var type = typeFilter ? typeFilter.value : 'all', subject = subjectFilter ? subjectFilter.value : 'all';
+    var filtered = type !== 'all' || subject !== 'all';
+    var hasQuery = query && (query.length >= 2 || /^r$/i.test(query));
+    if (!hasQuery && !filtered) {
       resultsList.innerHTML = idleHTML();
       setStatus('', '');
       return;
     }
-
-    var answers = answerHits(query);
-    var results = [], radio = [];
-    if (fuse) {
-      results = rank(fuse, query);
-      // Clips whose spoken words match go in their own group after the
-      // results: a phrase someone half-remembers from a voice note should find
-      // it, but should not outrank a course whose title is what they asked for.
-      radio = transcriptHits(query, results);
-    }
-
+    var answers = hasQuery && !filtered ? answerHits(query) : [];
+    var ranked = searchData && hasQuery ? fullResults(query) : null;
+    var matching = searchData ? (ranked ? ranked.matches : searchData.map(function (item) { return { item: item }; }))
+      .filter(function (r) { return matchesFilters(r.item, type, subject); }) : [];
+    var results = matching.slice(0, visibleCount);
+    var radio = hasQuery && searchData ? transcriptHits(query, matching).filter(function (r) {
+      return matchesFilters(r.item, type, subject);
+    }) : [];
     var html = '';
-    if (answers.length) {
-      html += '<h3 class="ims-group">Answers</h3>' + answers.map(answerHTML).join('');
-    }
+    if (answers.length) html += '<h3 class="ims-group">Answers</h3>' + answers.map(answerHTML).join('');
+    if (ranked && ranked.corrected) html += '<p class="ims-empty">Showing results for <strong>' + escapeHTML(ranked.corrected) + '</strong>.</p>';
     if (results.length) {
-      html += '<h3 class="ims-group">Results</h3><ul class="ims-list">' +
-        results.map(function (r) { return resultHTML(r.item, query); }).join('') + '</ul>';
+      html += '<h3 class="ims-group">' + plural(matching.length, 'result', 'results') + '</h3><ul class="ims-list">' +
+        results.map(function (r) { return resultHTML(r.item, ranked && ranked.corrected || query); }).join('') + '</ul>';
+      if (matching.length > results.length)
+        html += '<button type="button" class="ims-more">Show more (' + (matching.length - results.length) + ' remaining)</button>';
     }
-    if (radio.length) {
-      html += '<h3 class="ims-group">Said on Field Radio and Field Talkies</h3><ul class="ims-list">' +
-        radio.map(function (r) { return resultHTML(r.item, query); }).join('') + '</ul>';
-    }
+    // Keep transcript results in a separate section, as before.
+    if (radio.length) html += '<h3 class="ims-group">Said on Field Radio and Field Talkies</h3><ul class="ims-list">' +
+      radio.map(function (r) { return resultHTML(r.item, query); }).join('') + '</ul>';
 
-    if (!fuse && !answers.length) {
-      if (loadFailed) {
-        html = '<p class="ims-empty" role="alert"><strong>Search could not load.</strong> Try the <a href="/sitemap.html">site map</a>.</p>';
-      } else {
-        html = '<p class="ims-empty">Search is loading.</p>';
-      }
+    if (!searchData && !answers.length) {
+      html = loadFailed ?
+        '<p class="ims-empty" role="alert"><strong>Search could not load.</strong> Try the <a href="/sitemap.html">site map</a>.</p>' :
+        '<p class="ims-empty">Search is loading.</p>';
       resultsList.innerHTML = html;
       setStatus('', '');
       return;
     }
-
-    var total = results.length + radio.length;
+    var total = matching.length + radio.length;
     if (!answers.length && !total) {
-      resultsList.innerHTML =
-        '<p class="ims-empty"><strong>No results for &ldquo;' + escapeHTML(query) + '&rdquo;.</strong> ' +
-        'Check the spelling or try a broader word.</p>' +
+      resultsList.innerHTML = '<p class="ims-empty"><strong>No results' +
+        (hasQuery ? ' for &ldquo;' + escapeHTML(query) + '&rdquo;' : '') +
+        (filtered ? ' in these filters' : '') + '.</strong> ' +
+        (filtered ? 'Try clearing a filter or searching a broader term.' : 'Check the spelling or try a broader word.') + '</p>' +
         '<h3 class="ims-group">Try searching for</h3>' + chipsHTML(SUGGESTIONS) +
         '<p class="ims-empty">You can also browse the <a href="/sitemap.html">site map</a>.</p>';
-      setStatus('No results', 'No results for ' + query);
+      setStatus('No results', 'No results' + (query ? ' for ' + query : ''));
       return;
     }
-
     resultsList.innerHTML = html;
     resultsList.scrollTop = 0;
     var parts = [];
     if (answers.length) parts.push(plural(answers.length, 'answer', 'answers'));
-    if (total) parts.push(plural(total, 'result', 'results'));
-    var summary = parts.join(' and ');
+    if (matching.length) parts.push(results.length < matching.length ?
+      results.length + ' of ' + matching.length + ' results' : plural(matching.length, 'result', 'results'));
+    if (radio.length) parts.push(plural(radio.length, 'transcript match', 'transcript matches'));
+    var summary = parts.join(' · ');
     setStatus(summary, summary);
   }
 
   function highlightMatch(text, query) {
     var safe = escapeHTML(text);
+    if (!query) return safe;
     var q = escapeHTML(query);
     var regex = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
     return safe.replace(regex, '<mark class="ims-hl">$1</mark>');
@@ -692,7 +913,7 @@
     }
     if (e.key === 'Tab') {
       // Keep focus inside the panel while it is open.
-      var f = Array.prototype.slice.call(modal.querySelectorAll('input,button,a[href]')).filter(function (el) {
+      var f = Array.prototype.slice.call(modal.querySelectorAll('input,select,button,a[href]')).filter(function (el) {
         return el.offsetWidth || el.offsetHeight || el.getClientRects().length;
       });
       if (!f.length) return;
@@ -701,7 +922,7 @@
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
       return;
     }
-    if (e.target === input) return;
+    if (e.target === input || e.target.tagName === 'SELECT') return;
     var items = navItems();
     var i = items.indexOf(document.activeElement);
     if (i === -1) return;
@@ -723,6 +944,7 @@
   }
 
   function onInput() {
+    visibleCount = pageSize;
     renderResults(input.value.trim());
   }
 
@@ -733,11 +955,11 @@
   function openSearch(query) {
     var q = typeof query === 'string' ? query.trim() : '';
     if (visible) {
-      if (q) { input.value = q; renderResults(q); placeCursor(); }
+      if (q) { input.value = q; visibleCount = pageSize; renderResults(q); placeCursor(); }
       return;
     }
     if (!modal) createModal();
-    if (!fuse && !loading) initFuse();   // also retries after a failed load
+    if (!searchData && !loading) initFuse();   // also retries after a failed index load
     loadAnswers();       // fetched when someone opens search, not on every page load
     loadTranscripts();
     opener = document.activeElement && document.activeElement !== document.body ? document.activeElement : null;
@@ -745,6 +967,8 @@
     openedAt = Date.now();
     modal.classList.add('ims-open');
     input.value = q;
+    typeFilter.value = subjectFilter.value = 'all';
+    visibleCount = pageSize;
     renderResults(q);
     placeCursor();
     setTimeout(function () { if (visible && !modal.contains(document.activeElement)) placeCursor(); }, 50);
@@ -865,7 +1089,7 @@
      index arrives, so nothing changes for a person who searches. */
   var SEARCH_UI = '.im-sc-search, .ims-nav-btn, [data-im-search], input[type="search"]';
   function warm(e) {
-    if (fuse || loading) return;
+    if (searchData || loading) return;
     var t = e && e.target;
     if (t && t.closest && t.closest(SEARCH_UI)) initFuse();
   }
@@ -881,7 +1105,7 @@
 
   window.ImpactMojoSearch = {
     open: openSearch, close: closeSearch,
-    _rank: rank, _options: FUSE_OPTIONS,
+    _rank: rank, _rankEntries: rankEntries, _matchesFilters: matchesFilters, _options: FUSE_OPTIONS,
     _answerOptions: ANSWER_OPTIONS, _answerMax: ANSWER_MAX_SCORE, _answerQuery: answerQuery
   };
 })();
