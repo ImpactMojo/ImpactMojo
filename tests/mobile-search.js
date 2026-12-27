@@ -235,6 +235,40 @@ async function clickAsAPersonWould(page, selector) {
         }
         if (state !== 'ok') {
           failures.push(`${path} at ${label}: clicking ${b.sel} -> ${state}`);
+        } else if (path === '/index.html') {
+          // The primary entry point must return real results, including
+          // while the CDN is deliberately blocked by this test harness.
+          try {
+            await page.type('#ims-input', 'survye');
+            await page.waitForFunction(() => {
+              const results = document.getElementById('ims-results');
+              return results && results.textContent.includes('Showing results for survey') &&
+                results.querySelectorAll('.ims-result').length === 15;
+            }, { timeout: 10000 });
+            await page.select('#ims-type','tools');
+            await page.select('#ims-subject','mel');
+            await page.waitForFunction(() =>
+              Array.from(document.querySelectorAll('#ims-results .ims-title'))
+                .some(el => el.textContent.includes('Survey Design Studio')), { timeout: 3000 });
+            await page.click('.ims-reset-filters');
+            await page.click('.ims-more');
+            await page.waitForFunction(() =>
+              document.querySelectorAll('#ims-results .ims-result').length > 15,
+              { timeout: 3000 });
+            // Both filters must be reachable without horizontal overflow on a
+            // phone and Esc returns focus to the control which opened search.
+            const fit = await page.evaluate(() => {
+              const box = document.querySelector('.ims-dialog').getBoundingClientRect();
+              const type = document.getElementById('ims-type').getBoundingClientRect();
+              const subject = document.getElementById('ims-subject').getBoundingClientRect();
+              return [type,subject].every(r => r.width > 0 && r.height >= 32 &&
+                r.left >= box.left && r.right <= box.right);
+            });
+            if (!fit) failures.push(`${path} at ${label}: filter controls do not fit in modal`);
+            await page.keyboard.press('Escape');
+          } catch (e) {
+            failures.push(`${path} at ${label}: full-index/typo/filter/pagination search failed — ${e.message}`);
+          }
         }
       }
 

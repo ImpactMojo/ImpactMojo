@@ -645,6 +645,98 @@ h1, h2, h3, h4, h5, h6 {
     grid-column: 1 / -1;
 }
 
+/* Returning learners: a small, account-only panel using the existing palette.
+   Ink and solid button surfaces are separate in both themes. */
+:root {
+    --lr-ink: #075985;
+    --lr-fill: #0369A1;
+    --lr-progress-fill: #0369A1;
+}
+[data-theme="dark"], body.dark-mode {
+    --lr-ink: #7DD3FC;
+    --lr-progress-fill: #38BDF8;
+}
+#learningReturn[hidden] { display: none; }
+.lr-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 1.75rem;
+}
+.lr-layout > div { min-width: 0; }
+.lr-course-title, .lr-saved-title {
+    color: var(--text-primary);
+    font-family: 'Amaranth', 'Inter', sans-serif;
+    font-size: 1.25rem;
+    line-height: 1.35;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+.lr-next {
+    color: var(--text-primary);
+    font-weight: 500;
+    margin: .65rem 0 .35rem;
+    overflow-wrap: anywhere;
+}
+.lr-meta, .lr-empty {
+    font-size: .875rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    margin: .45rem 0;
+    overflow-wrap: anywhere;
+}
+.lr-progress {
+    appearance: none;
+    border: 0;
+    width: 100%;
+    height: .6rem;
+    border-radius: 1rem;
+    overflow: hidden;
+    background: var(--hover-bg);
+    color: var(--lr-progress-fill);
+    accent-color: var(--lr-progress-fill);
+    margin: .55rem 0 .85rem;
+}
+.lr-progress::-webkit-progress-bar { background: var(--hover-bg); }
+.lr-progress::-webkit-progress-value { background: var(--lr-progress-fill); border-radius: 1rem; }
+.lr-progress::-moz-progress-bar { background: var(--lr-progress-fill); border-radius: 1rem; }
+.lr-actions { display: flex; flex-wrap: wrap; gap: .5rem .75rem; margin: .65rem 0 .1rem; }
+.lr-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    border-radius: 7px;
+    font-size: .875rem;
+    font-weight: 600;
+    line-height: 1.35;
+    padding: .55rem .85rem;
+    text-decoration: none;
+}
+.lr-primary, .lr-primary:hover {
+    color: #fff;
+    background: var(--lr-fill);
+    border: 1px solid var(--lr-fill);
+}
+.lr-primary:hover, .lr-secondary:hover, .lr-resource:hover { text-decoration: underline; }
+.lr-secondary { color: var(--lr-ink); border: 1px solid var(--border-color); background: var(--card-bg); }
+.lr-resource { display: inline-block; color: var(--lr-ink); font-weight: 600; line-height: 1.45; overflow-wrap: anywhere; }
+.lr-link:focus-visible, .lr-resource:focus-visible, .lr-other summary:focus-visible {
+    outline: 2px solid var(--lr-ink);
+    outline-offset: 3px;
+}
+.lr-other { border-top: 1px solid var(--border-color); margin-top: 1.2rem; padding-top: .6rem; }
+.lr-other summary { color: var(--lr-ink); cursor: pointer; padding: .6rem 0; min-height: 44px; font-weight: 600; }
+.lr-course-compact { border-top: 1px solid var(--border-color); padding: .9rem 0 .3rem; }
+.lr-course-compact h4 { font: 600 1rem/1.45 'Inter', sans-serif; }
+.lr-saved-list { list-style: none; margin: .65rem 0 .75rem; padding: 0; }
+.lr-saved-list li { border-bottom: 1px solid var(--border-color); padding: .65rem 0; }
+.lr-saved-list .lr-meta { font-size: .8rem; margin: .2rem 0 0; }
+.lr-saved-list .lr-resource { padding: .2rem 0; }
+@media (max-width: 760px) {
+    .lr-layout { grid-template-columns: minmax(0, 1fr); gap: 1.35rem; }
+    .lr-saved-column { border-top: 1px solid var(--border-color); padding-top: 1.2rem; }
+    #learningReturn .card-body { padding: 1.15rem; }
+}
+
 /* Profile card */
 .profile-header {
     display: flex;
@@ -1983,6 +2075,24 @@ h1, h2, h3, h4, h5, h6 {
 
         <!-- Dashboard Grid -->
         <div class="dashboard-grid">
+            <!-- Returning learner shortcuts: existing state, shown only once
+                 the account's authentication gate has succeeded. -->
+            <section class="card card-full" id="learningReturn" aria-labelledby="learningReturnTitle" hidden>
+                <div class="card-header">
+                    <h2 class="card-title" id="learningReturnTitle">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2zM8 6h8M8 10h6"/></svg>
+                        Continue learning
+                    </h2>
+                </div>
+                <div class="card-body lr-layout">
+                    <div id="learningResume"></div>
+                    <div class="lr-saved-column">
+                        <h3 class="lr-saved-title">Saved resources</h3>
+                        <div id="learningSaved"></div>
+                    </div>
+                </div>
+            </section>
+
             <!-- Profile Card -->
             <div class="card">
                 <div class="card-header">
@@ -2816,7 +2926,8 @@ h1, h2, h3, h4, h5, h6 {
 <script src="js/dashboard-tabs.js?v=b165367a"></script>
 
 <!-- Account Page Logic (extracted from inline script) -->
-<script src="/js/account.js?v=8d083c30"></script>
+<script src="/js/account-learning.js?v=219818fc"></script>
+<script src="/js/account.js?v=e25ddd7b"></script>
 <script src="js/learner-tools.js?v=857f61ed"></script>
 
 <!-- REMOVED: ~650 lines of inline JS moved to js/account.js -->
@@ -2874,7 +2985,7 @@ body.dark-mode .nav-links > li > a:hover, [data-theme="dark"] .nav-links > li > 
 [data-theme="dark"],body.dark-mode,html.dark{--im-accent:#38BDF8;--im-secondary-accent:#A5B4FC;--im-success:#6EE7B7;}
 </style>
 <!-- Language Translation (Hindi, Tamil, Bengali, Marathi) -->
-<script src="/js/search.js?v=2f98843e" defer></script>
+<script src="/js/search.js?v=0ff3ab77" defer></script>
 <script defer src="js/auto-refresh.js?v=cd7c1bcb"></script>
 <!-- ImpactMojo Theme Toggle JS -->
 <script src="/js/theme.js?v=ca787a55"></script>

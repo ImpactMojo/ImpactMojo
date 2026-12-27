@@ -657,6 +657,12 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* Track Filters */
+.search-box { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.search-box .search-input { flex: 1 1 250px; min-width: 0; }
+.catalog-full-search { flex-shrink: 0; min-height: 44px; margin: 0; padding: 9px 14px; font: inherit; font-weight: 600; color: var(--accent-ink, #075985); background: var(--card-bg, #fff); border: 1px solid var(--border-color, #94a3b8); border-radius: 8px; cursor: pointer; }
+body.dark-mode .catalog-full-search,[data-theme="dark"] .catalog-full-search { color:#7DD3FC; background:#1e293b; border-color:#475569; }
+@media(max-width: 600px) { .catalog-full-search { width: 100%; } }
+
 .track-filters {
     display: flex;
     gap: 10px;
@@ -1738,8 +1744,9 @@ body.dark-mode .nav-links > li > a:hover, [data-theme="dark"] .nav-links > li > 
     <!-- Filter Section -->
     <section class="filter-section">
         <div class="search-box">
-            <label for="searchInput" class="sr-only">Search courses, Free Studio tools, games</label>
-            <input type="text" class="search-input" id="searchInput" placeholder="Search courses, Free Studio tools, games...">
+            <label for="searchInput" class="sr-only">Search the catalogue</label>
+            <input type="text" class="search-input" id="searchInput" placeholder="Search the catalogue…">
+            <button type="button" id="catalogFullSearch" class="catalog-full-search">Search entire site</button>
         </div>
         
         <div class="filter-tabs">
@@ -1873,7 +1880,7 @@ const allContent = [
     { id: 'f2', type: 'flagship', title: 'Understanding Development: An Economics Perspective', description: 'Master foundational theories in development economics: from growth models and poverty measurement to institutional economics. 13 modules with 63-term lexicon.', track: 'policy', rating: 4.9, users: '4.1K', url: '/courses/devecon/' },
     { id: 'f3', type: 'flagship', title: 'Seeing Data: Visualization for Impact', description: 'From Tufte principles to interactive dashboards. 12 modules covering visual encoding, chart selection, and M&E dashboards with AI study companion.', track: 'data-tech', rating: 4.9, users: '3.5K', url: '/courses/dataviz/' },
     { id: 'f4', type: 'flagship', title: 'AI for Impact: Data Monitoring & Evaluation', description: 'How AI is changing development work: ML fundamentals, NLP for qualitative data, computer vision, and algorithmic bias. 12 modules with 50-term lexicon.', track: 'data-tech', rating: 4.9, users: '2.8K', url: '/courses/devai/' },
-    { id: 'f5', type: 'flagship', title: 'MEL for Development: Monitoring, Evaluation & Learning', description: 'Master the complete MEL cycle: theory of change, SMART indicators, data collection, and adaptive learning. 14 modules with 65-term lexicon.', track: 'mel', rating: 4.9, users: '4.5K', url: '/courses/mel/' },
+    { id: 'f5', type: 'flagship', title: 'The Evidence Question: Monitoring, Evaluation & Learning for Practice', description: 'Build a theory of change and indicator system, choose a suitable evaluation method, and use the evidence to improve decisions. 14 modules.', track: 'mel', rating: 4.9, users: '4.5K', url: '/courses/mel/' },
     { id: 'f18', type: 'flagship', title: 'Nothing About Us Without Us: Disability, Justice & Development', description: 'A South-Asia-centred course on disability: the social model and disability justice, the CRPD and RPwD Act, counting disability, accessibility, intersectionality, movements, and disability-inclusive programming. 9 modules; companion to the Disability-Inclusive MEL Lab.', track: 'gender', rating: 4.9, users: 'New', url: '/courses/nothing-about-us/' },
     { id: 'f19', type: 'flagship', title: 'Social Movements & Protests: Theory and South Asian Practice', description: 'How social movements form, act, and change society: movement theory (Tilly, Tarrow, Sharp, Chenoweth) grounded in South Asian cases: Chipko, Narmada, anti-CAA and beyond.', track: 'policy', users: 'New', url: '/courses/social-movements/' },
     { id: 'f20', type: 'flagship', title: 'Sustainability, ESG & Corporate Responsibility for Development Practice', description: 'Corporate money and corporate conduct in India. Section 135 and Schedule VII, designing a CSR portfolio against a real district, negotiating an agreement that survives a March deadline, measurement a chief financial officer will certify, human rights due diligence in the value chain, emissions and water, the workforce a company does not employ, and reading a BRSR properly. 13 modules, a 63-term lexicon and a capstone.', track: 'policy', rating: 4.9, users: 'New', url: '/courses/esg/' },
@@ -2547,6 +2554,7 @@ const allContent = [
 let currentTypeFilter = 'all';
 let currentTrackFilter = 'all';
 let searchTerm = '';
+let searchCorrection = null;
 const PAGE_SIZE = 24;
 let visibleCount = PAGE_SIZE;
 
@@ -2624,15 +2632,21 @@ window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e)
 // Filtering and Rendering
 // =====================================================
 function filterContent() {
-    return allContent.filter(item => {
-        const matchesType = currentTypeFilter === 'all' || item.type === currentTypeFilter;
-        const matchesTrack = currentTrackFilter === 'all' || item.track === currentTrackFilter;
-        const matchesSearch = searchTerm === '' || 
-            item.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-            item.description.toLowerCase().includes(searchTerm.toLowerCase());
-        
-        return matchesType && matchesTrack && matchesSearch;
-    });
+    const filtered = allContent.filter(item =>
+        (currentTypeFilter === 'all' || item.type === currentTypeFilter) &&
+        (currentTrackFilter === 'all' || item.track === currentTrackFilter));
+    searchCorrection = null;
+    if (!searchTerm.trim()) return filtered;
+    // Use the same ranking/correction as the global search wherever the
+    // catalogue is entered; its type and track filters retain their existing
+    // exact semantics. The full-site button covers entries outside this list.
+    if (window.ImpactMojoSearch && ImpactMojoSearch._rankEntries) {
+        const ranked = ImpactMojoSearch._rankEntries(filtered, searchTerm);
+        searchCorrection = ranked.corrected;
+        return ranked.matches.map(match => match.item);
+    }
+    const q = searchTerm.trim().toLowerCase();
+    return filtered.filter(item => item.title.toLowerCase().includes(q) || item.description.toLowerCase().includes(q));
 }
 
 // Section order + labels for the grouped default view
@@ -2718,6 +2732,7 @@ function renderCards() {
     resultCount.textContent = shown.length < filtered.length
         ? `Showing ${shown.length} of ${filtered.length} items`
         : `Showing ${filtered.length} item${filtered.length === 1 ? '' : 's'}`;
+    if (searchCorrection) resultCount.textContent += ' · Showing results for “' + searchCorrection + '”';
     loadMoreWrap.style.display = filtered.length > visibleCount ? 'flex' : 'none';
 
     grid.innerHTML = shown.map(renderCardHTML).join('');
@@ -2795,6 +2810,9 @@ document.getElementById('searchInput').addEventListener('input', function(e) {
     renderCards();
 });
 
+document.getElementById('catalogFullSearch').addEventListener('click', function() {
+    if (window.ImpactMojoSearch) ImpactMojoSearch.open(searchTerm);
+});
 document.getElementById('loadMoreBtn').addEventListener('click', function() {
     visibleCount += PAGE_SIZE;
     renderCards();
@@ -2839,6 +2857,12 @@ document.addEventListener('DOMContentLoaded', function() {
     initThemeSelector();
     syncStatsBar();
     syncFilterTabCounts();
+    // Direct URLs such as /catalog.html?q=survey must actually use the query.
+    const initialQuery = new URLSearchParams(location.search).get('q');
+    if (initialQuery) {
+        document.getElementById('searchInput').value = initialQuery;
+        searchTerm = initialQuery;
+    }
     renderCards();
 });
 
@@ -2855,7 +2879,7 @@ document.addEventListener('click', function(e) {
 
 
 <!-- Language Translation (Hindi, Tamil, Bengali, Marathi) -->
-<script src="/js/search.js?v=2f98843e" defer></script>
+<script src="/js/search.js?v=0ff3ab77" defer></script>
 <script defer src="js/auto-refresh.js?v=cd7c1bcb"></script>
 <!-- ImpactMojo Theme Toggle JS -->
 <script src="/js/theme.js?v=ca787a55"></script>

@@ -2,6 +2,13 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.458.0 - December 27, 2026 (Finding resources and continuing study)
+
+### Changed
+
+- **Search** ranks results across the full resource index, accepts common misspellings, and lets readers narrow the results by subject and resource type. The catalogue uses the same ranking and links to the full site search.
+- **My Learning** brings unfinished courses and recently saved resources to the top of the account page. A course opens at its next unfinished module when this browser has a complete module-level progress record; otherwise it opens at the course overview.
+
 ## v10.457.2 - December 26, 2026 (Dojo names in one piece)
 
 ### Fixed
