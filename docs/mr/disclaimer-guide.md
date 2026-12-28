@@ -1,5 +1,7 @@
 # अस्वीकरण — सोप्या भाषेत
 
+> हे भाषांतर जुने आहे. किंमती, नियम आणि सध्याच्या मजकुरासाठी [इंग्रजी पृष्ठ](/disclaimer-guide.md) पाहा.
+
 हे ImpactMojo च्या अस्वीकरणाचा एक सोप्या-भाषेतील सारांश आहे. संपूर्ण दस्तऐवज [impactmojo.in/disclaimer.html](https://www.impactmojo.in/disclaimer.html) येथे आहे.
 
 ---

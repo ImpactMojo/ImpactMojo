@@ -1,5 +1,7 @@
 # NotebookLM সেটআপ
 
+> এই অনুবাদটি পুরোনো। দাম, নিয়ম ও বর্তমান বিষয়বস্তুর জন্য [ইংরেজি পৃষ্ঠা](/notebooklm-setup.md) দেখুন।
+
 [notebooklm-py](https://github.com/teng-lin/notebooklm-py) ব্যবহার করে ImpactMojo-র 12টি AI Study Companion notebooks-এর প্রোগ্রাম্যাটিক ব্যবস্থাপনা।
 
 ## ইনস্টলেশন

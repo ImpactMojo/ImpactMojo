@@ -1,5 +1,7 @@
 # सेवा की शर्तें — सरल भाषा में
 
+> यह अनुवाद पुराना है। कीमतों, नियमों और मौजूदा सामग्री के लिए [अंग्रेज़ी पृष्ठ](/terms-guide.md) देखें।
+
 यह ImpactMojo की सेवा की शर्तों का सरल-भाषा सारांश है। पूरा कानूनी दस्तावेज़ [impactmojo.in/terms-of-service.html](https://www.impactmojo.in/terms-of-service.html) पर है।
 
 ---

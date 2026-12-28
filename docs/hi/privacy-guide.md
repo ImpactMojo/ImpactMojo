@@ -1,5 +1,7 @@
 # गोपनीयता नीति — सरल भाषा में
 
+> यह अनुवाद पुराना है। कीमतों, नियमों और मौजूदा सामग्री के लिए [अंग्रेज़ी पृष्ठ](/privacy-guide.md) देखें।
+
 यह ImpactMojo की गोपनीयता नीति का सरल-भाषा सारांश है। पूरा कानूनी दस्तावेज़ [impactmojo.in/privacy-policy.html](https://www.impactmojo.in/privacy-policy.html) पर है।
 
 ---

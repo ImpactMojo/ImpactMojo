@@ -1,5 +1,7 @@
 # রোডম্যাপ
 
+> এই অনুবাদটি পুরোনো। দাম, নিয়ম ও বর্তমান বিষয়বস্তুর জন্য [ইংরেজি পৃষ্ঠা](/roadmap.md) দেখুন।
+
 ImpactMojo-এর জন্য পরবর্তীতে কী আসছে। এটি একটি জীবন্ত নথি — আমরা আপনার মতামতকে স্বাগত জানাই। [GitHub Discussions](https://github.com/ImpactMojo/ImpactMojo/discussions/categories/ideas)-এ ধারণা প্রস্তাব করুন।
 
 ## বর্তমানে চলমান

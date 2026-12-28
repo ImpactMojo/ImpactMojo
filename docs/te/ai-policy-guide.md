@@ -1,5 +1,7 @@
 # AI విధానం — సాధారణ భాషలో
 
+> ఈ అనువాదం పాతది. ధరలు, నియమాలు, ప్రస్తుత విషయాల కోసం [ఆంగ్ల పేజీ](/ai-policy-guide.md) చూడండి.
+
 ఇది ImpactMojo యొక్క AI విధానం యొక్క సాధారణ-భాషా సారాంశం. పూర్తి విధానం [impactmojo.in/ai-policy.html](https://www.impactmojo.in/ai-policy.html) వద్ద అందుబాటులో ఉంది.
 
 ---

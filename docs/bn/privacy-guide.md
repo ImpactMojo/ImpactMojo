@@ -1,5 +1,7 @@
 # গোপনীয়তা নীতি — সহজ ভাষায়
 
+> এই অনুবাদটি পুরোনো। দাম, নিয়ম ও বর্তমান বিষয়বস্তুর জন্য [ইংরেজি পৃষ্ঠা](/privacy-guide.md) দেখুন।
+
 এটি ImpactMojo-এর গোপনীয়তা নীতির একটি সহজ-ভাষার সারসংক্ষেপ। সম্পূর্ণ আইনি নথিটি [impactmojo.in/privacy-policy.html](https://www.impactmojo.in/privacy-policy.html) এ রয়েছে।
 
 ---

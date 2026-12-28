@@ -1,5 +1,7 @@
 # AI নীতি — সহজ ভাষায়
 
+> এই অনুবাদটি পুরোনো। দাম, নিয়ম ও বর্তমান বিষয়বস্তুর জন্য [ইংরেজি পৃষ্ঠা](/ai-policy-guide.md) দেখুন।
+
 এটি ImpactMojo-এর AI নীতির একটি সহজ-ভাষার সারসংক্ষেপ। সম্পূর্ণ নীতিটি [impactmojo.in/ai-policy.html](https://www.impactmojo.in/ai-policy.html) এ পাওয়া যাবে।
 
 ---

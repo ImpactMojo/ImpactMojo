@@ -1,5 +1,7 @@
 # డిస్‌క్లెయిమర్ — సాధారణ భాషలో
 
+> ఈ అనువాదం పాతది. ధరలు, నియమాలు, ప్రస్తుత విషయాల కోసం [ఆంగ్ల పేజీ](/disclaimer-guide.md) చూడండి.
+
 ఇది ImpactMojo యొక్క డిస్‌క్లెయిమర్ యొక్క సాధారణ-భాషా సారాంశం. పూర్తి పత్రం [impactmojo.in/disclaimer.html](https://www.impactmojo.in/disclaimer.html) వద్ద ఉంది.
 
 ---

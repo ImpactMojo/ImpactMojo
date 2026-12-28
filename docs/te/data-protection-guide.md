@@ -1,5 +1,7 @@
 # డేటా రక్షణ — సాధారణ భాషలో
 
+> ఈ అనువాదం పాతది. ధరలు, నియమాలు, ప్రస్తుత విషయాల కోసం [ఆంగ్ల పేజీ](/data-protection-guide.md) చూడండి.
+
 ఇది ImpactMojo యొక్క డేటా రక్షణ పద్ధతుల సాధారణ-భాషా సారాంశం. పూర్తి పత్రం [impactmojo.in/data-protection.html](https://www.impactmojo.in/data-protection.html) వద్ద ఉంది.
 
 ---

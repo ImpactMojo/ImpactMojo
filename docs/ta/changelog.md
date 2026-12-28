@@ -1,5 +1,7 @@
 # மாற்றப் பதிவு (Changelog)
 
+> இந்த மொழிபெயர்ப்பு பழையது. விலைகள், விதிகள், தற்போதைய உள்ளடக்கம் ஆகியவற்றுக்கு [ஆங்கிலப் பக்கத்தைப்](/changelog.md) பாருங்கள்.
+
 ImpactMojo-வில் புதியது என்ன. முழுமையான தொழில்நுட்ப மாற்றப் பதிவுக்கு, களஞ்சியத்தில் உள்ள [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md)-ஐப் பார்க்கவும்.
 
 ## v10.44.0 — June 3, 2026 (Documentation in 4 languages)

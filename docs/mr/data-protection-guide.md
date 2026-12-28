@@ -1,5 +1,7 @@
 # डेटा संरक्षण — सोप्या भाषेत
 
+> हे भाषांतर जुने आहे. किंमती, नियम आणि सध्याच्या मजकुरासाठी [इंग्रजी पृष्ठ](/data-protection-guide.md) पाहा.
+
 हा ImpactMojo च्या डेटा संरक्षण पद्धतींचा सोप्या-भाषेतील सारांश आहे. संपूर्ण दस्तऐवज [impactmojo.in/data-protection.html](https://www.impactmojo.in/data-protection.html) येथे आहे.
 
 ---

@@ -1,5 +1,7 @@
 # Development Discourses मार्गदर्शक
 
+> हे भाषांतर जुने आहे. किंमती, नियम आणि सध्याच्या मजकुरासाठी [इंग्रजी पृष्ठ](/devdiscourses-guide.md) पाहा.
+
 ## Development Discourses म्हणजे काय?
 
 Development Discourses (DevDiscourses) हा ImpactMojo चा विकास, सामाजिक प्रभाव आणि सार्वजनिक धोरणावरील **५००+ शोधनिबंध, पुस्तके आणि ग्रे लिटरेचरचा क्युरेटेड ओपन-अॅक्सेस संग्रह** आहे.

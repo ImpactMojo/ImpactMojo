@@ -1,5 +1,7 @@
 # గోప్యతా విధానం — సాధారణ భాషలో
 
+> ఈ అనువాదం పాతది. ధరలు, నియమాలు, ప్రస్తుత విషయాల కోసం [ఆంగ్ల పేజీ](/privacy-guide.md) చూడండి.
+
 ఇది ImpactMojo యొక్క గోప్యతా విధానం యొక్క సాధారణ-భాషా సారాంశం. పూర్తి చట్టపరమైన పత్రం [impactmojo.in/privacy-policy.html](https://www.impactmojo.in/privacy-policy.html) వద్ద ఉంది.
 
 ---

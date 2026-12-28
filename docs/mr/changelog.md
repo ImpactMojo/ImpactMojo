@@ -1,5 +1,7 @@
 # बदलांची नोंद (Changelog)
 
+> हे भाषांतर जुने आहे. किंमती, नियम आणि सध्याच्या मजकुरासाठी [इंग्रजी पृष्ठ](/changelog.md) पाहा.
+
 ImpactMojo वर नवीन काय आहे. संपूर्ण तांत्रिक बदलांच्या नोंदीसाठी, रिपॉझिटरीमधील [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) पाहा.
 
 ## v10.44.0 — June 3, 2026 (Documentation in 4 languages)

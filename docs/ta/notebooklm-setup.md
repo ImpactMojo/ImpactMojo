@@ -1,5 +1,7 @@
 # NotebookLM அமைப்பு
 
+> இந்த மொழிபெயர்ப்பு பழையது. விலைகள், விதிகள், தற்போதைய உள்ளடக்கம் ஆகியவற்றுக்கு [ஆங்கிலப் பக்கத்தைப்](/notebooklm-setup.md) பாருங்கள்.
+
 [notebooklm-py](https://github.com/teng-lin/notebooklm-py) பயன்படுத்தி ImpactMojo-வின் 12 AI Study Companion notebooks-ஐ நிரல்வழியில் நிர்வகித்தல்.
 
 ## நிறுவல்

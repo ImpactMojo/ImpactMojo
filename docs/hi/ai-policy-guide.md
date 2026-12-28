@@ -1,5 +1,7 @@
 # AI नीति — सरल भाषा में
 
+> यह अनुवाद पुराना है। कीमतों, नियमों और मौजूदा सामग्री के लिए [अंग्रेज़ी पृष्ठ](/ai-policy-guide.md) देखें।
+
 यह ImpactMojo की AI नीति का सरल-भाषा सारांश है। पूरी नीति [impactmojo.in/ai-policy.html](https://www.impactmojo.in/ai-policy.html) पर उपलब्ध है।
 
 ---

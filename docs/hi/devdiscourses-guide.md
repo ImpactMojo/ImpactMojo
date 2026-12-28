@@ -1,5 +1,7 @@
 # Development Discourses गाइड
 
+> यह अनुवाद पुराना है। कीमतों, नियमों और मौजूदा सामग्री के लिए [अंग्रेज़ी पृष्ठ](/devdiscourses-guide.md) देखें।
+
 ## Development Discourses क्या है?
 
 Development Discourses (DevDiscourses), ImpactMojo का विकास, सामाजिक प्रभाव और सार्वजनिक नीति पर **500+ शोध-पत्रों, पुस्तकों और ग्रे लिटरेचर का क्यूरेटेड ओपन-एक्सेस संग्रह** है।

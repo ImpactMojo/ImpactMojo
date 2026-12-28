@@ -27,6 +27,7 @@ What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](h
 - **Catalogue cards** no longer show star ratings and user counts, which had no record behind them. (#1560)
 - **Handouts on a computer** show the whole menu bar. On 55 of them both ends were cut off, with the logo and Sign up. (#1561)
 - **By the Numbers on a phone**: four pages ran past the right edge and lost the ends of their lines. They fit the screen now, and so do a table in the Political Economy handout and the capstone steps in the Power BI course. (#1562)
+- **Guides in Hindi, Bengali, Marathi, Tamil and Telugu**: the menu keeps you in your language, Telugu can be chosen from the list, and the plans and refund pages match the English ones. Older translations say so at the top and link to the English page. (#1564)
 - **Econometrics problem sets**: the standard error of the model with district and round effects was printed as 0.06 and is 0.04. The estimate and the conclusion stay as they were. All the R code printed on the handouts has now been run. (#1563)
 
 ## v10.458.0 - December 27, 2026 (Finding resources and continuing study)

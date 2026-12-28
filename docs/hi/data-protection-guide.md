@@ -1,5 +1,7 @@
 # डेटा संरक्षण — सरल भाषा में
 
+> यह अनुवाद पुराना है। कीमतों, नियमों और मौजूदा सामग्री के लिए [अंग्रेज़ी पृष्ठ](/data-protection-guide.md) देखें।
+
 यह ImpactMojo की डेटा संरक्षण प्रथाओं का सरल-भाषा सारांश है। पूरा दस्तावेज़ [impactmojo.in/data-protection.html](https://www.impactmojo.in/data-protection.html) पर है।
 
 ---

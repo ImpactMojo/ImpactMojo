@@ -1,5 +1,7 @@
 # పాడ్‌కాస్ట్ మార్గదర్శి
 
+> ఈ అనువాదం పాతది. ధరలు, నియమాలు, ప్రస్తుత విషయాల కోసం [ఆంగ్ల పేజీ](/content-guide.md) చూడండి.
+
 ## Between the Logframes
 
 **Between the Logframes: Development Conversations That Matter** అనేది ImpactMojo యొక్క పాడ్‌కాస్ట్ — అభివృద్ధి పని యొక్క నిజాయితీగల వాస్తవికతను అన్వేషించే 30-నిమిషాల ఎపిసోడ్‌లు.

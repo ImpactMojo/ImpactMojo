@@ -1,5 +1,7 @@
 # AI धोरण — सोप्या भाषेत
 
+> हे भाषांतर जुने आहे. किंमती, नियम आणि सध्याच्या मजकुरासाठी [इंग्रजी पृष्ठ](/ai-policy-guide.md) पाहा.
+
 हा ImpactMojo च्या AI धोरणाचा सोप्या-भाषेतील सारांश आहे. संपूर्ण धोरण [impactmojo.in/ai-policy.html](https://www.impactmojo.in/ai-policy.html) येथे उपलब्ध आहे.
 
 ---
