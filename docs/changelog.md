@@ -11,6 +11,8 @@ What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](h
 - **Product pages** show one price. Bundles and the kit also show what their parts cost when bought separately.
 - **Glossaries on a phone** show each term with the first lines of its definition, and open the rest at a tap.
 - **Law guides** on disability, information, forest and child protection record what the courts did in November and December 2026.
+- **Data centres explorer** uses the authors' revised confidence grades of 15 November 2026: 129 of the 233 operating sites are graded high, 40 medium and 64 low.
+- **School enrolment, travel survey and achievement survey explorers** give the date their figures were last checked against the source.
 - **Public Choice, Gandhi's Political Thought and AI for Impact** fold their long readings and lists, so each part of a course is easier to reach on a phone.
 - **The catalogue on a phone** shows two of each kind before the See all button.
 
@@ -23,6 +25,7 @@ What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](h
 - **Dark theme**: icons on seven pages, among them the catalogue, the press kit and four blog posts, were black on a dark ground. They are light now. (#1559)
 - **Catalogue cards** no longer show star ratings and user counts, which had no record behind them. (#1560)
 - **Handouts on a computer** show the whole menu bar. On 55 of them both ends were cut off, with the logo and Sign up. (#1561)
+- **By the Numbers on a phone**: four pages ran past the right edge and lost the ends of their lines. They fit the screen now, and so do a table in the Political Economy handout and the capstone steps in the Power BI course. (#1562)
 
 ## v10.458.0 - December 27, 2026 (Finding resources and continuing study)
 
