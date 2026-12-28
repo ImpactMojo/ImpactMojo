@@ -15,6 +15,8 @@ Persistent context that carries across Claude Code sessions. Updated automatical
 - **DevDiscourses and PolicyDhara** are GitHub Pages sites at devdiscourses.impactmojo.in and policydhara.impactmojo.in (live since v10.379.0). The old `/devdiscourses` and `/policydhara` paths 301 there. PolicyDhara deploys through a workflow, so its custom domain is set in the repository's Pages settings, not by the CNAME file.
 - **Publishing is locked**: a merge builds but goes live only at the scheduled publish (07:47 and 19:47 IST, `tools/publish-locked.py` in Democracy-by-Design) or when that workflow is run by hand for `impactmojo`.
 
+- **Owner's standing answers (28 December 2026), so nobody asks again**: the legal name is PinPoint Ventures, a sole proprietorship. The address, customer care number and grievance officer on Terms, Refunds and Grievance are the ones PaperChime publishes. Do not raise the rotation of API keys. In copy say "dummy" for our own teaching data. Publish everything together when told to, and otherwise hold.
+
 ## Known drift (open)
 
 - **Brand palette fails WCAG AA contrast (site-wide, found 2026-08-19)**: `--color-text-muted: #718096` measures **4.01:1 on white**, 3.83:1 on `#f7fafc`, 3.57:1 on `#eef2f8` — AA needs 4.5:1 at body size, so it fails on every surface. The `#667eea` link colour measures **3.66:1 on white**, 3.49:1 on `#f7fafc`. Fixed **only in `css/fundamentals.css`** (muted -> `#4a5568`, new `--color-link: #4c51bf`); the tokens are unchanged everywhere else, so other pages very likely carry the same failure and pass their audits only because they don't hit these combinations at body size. Repainting the brand palette is an owner call — not done.
