@@ -1,5 +1,7 @@
 # পডকাস্ট গাইড
 
+> এই অনুবাদটি পুরোনো। দাম, নিয়ম ও বর্তমান বিষয়বস্তুর জন্য [ইংরেজি পৃষ্ঠা](/content-guide.md) দেখুন।
+
 ## Between the Logframes
 
 **Between the Logframes: Development Conversations That Matter** হলো ImpactMojo-এর পডকাস্ট — ৩০ মিনিটের পর্ব যা উন্নয়ন কাজের সৎ বাস্তবতাকে অন্বেষণ করে।

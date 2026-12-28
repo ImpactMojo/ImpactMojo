@@ -53,6 +53,11 @@
     document.head.appendChild(st);
   })();
 
+  // ── Folded readings print in full ───────────────────────────────
+  window.addEventListener('beforeprint', function () {
+    document.querySelectorAll('details.cl-fold, details.wq-ans').forEach(function (d) { d.open = true; });
+  });
+
   // ── Get auth token if user is logged in ─────────────────────────
   // Prefers the token from Supabase's in-memory session (which may have
   // been refreshed) over the raw localStorage value (which may be stale).

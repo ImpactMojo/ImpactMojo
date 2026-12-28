@@ -1,5 +1,7 @@
 # NotebookLM సెటప్
 
+> ఈ అనువాదం పాతది. ధరలు, నియమాలు, ప్రస్తుత విషయాల కోసం [ఆంగ్ల పేజీ](/notebooklm-setup.md) చూడండి.
+
 [notebooklm-py](https://github.com/teng-lin/notebooklm-py) ఉపయోగించి ImpactMojo యొక్క 12 AI అధ్యయన సహచర నోట్‌బుక్‌ల ప్రోగ్రామాటిక్ నిర్వహణ.
 
 ## ఇన్‌స్టాలేషన్

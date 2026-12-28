@@ -1,5 +1,7 @@
 # సేవా నిబంధనలు — సాధారణ భాషలో
 
+> ఈ అనువాదం పాతది. ధరలు, నియమాలు, ప్రస్తుత విషయాల కోసం [ఆంగ్ల పేజీ](/terms-guide.md) చూడండి.
+
 ఇది ImpactMojo యొక్క సేవా నిబంధనల సాధారణ-భాషా సారాంశం. పూర్తి చట్టపరమైన పత్రం [impactmojo.in/terms-of-service.html](https://www.impactmojo.in/terms-of-service.html) వద్ద ఉంది.
 
 ---

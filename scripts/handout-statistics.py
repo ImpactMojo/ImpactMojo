@@ -158,7 +158,10 @@ def fe():
         if n == "random effects": b0, v0 = u.params["sch"], u.cov.loc["sch", "sch"]
     H = (b1 - b0) ** 2 / (v1 - v0); print(f"   Hausman chi2(1)={H:.2f} p={st.chi2.sf(H, 1):.3g}")
     w = p.pivot(index="id", columns="year"); dy = w.cm[2024] - w.cm[2020]; dx = w.sch[2024] - w.sch[2020]
-    print("   first difference", sm.OLS(dy, sm.add_constant(dx)).fit().params.round(4).tolist())
+    # linearmodels counts one parameter per district in the two-way model although districts sit inside
+    # states, which gives 0.055. The first difference is the same estimate and gives what R and Stata print.
+    fd = sm.OLS(dy, sm.add_constant(dx)).fit(cov_type="cluster", cov_kwds={"groups": p.drop_duplicates("id").set_index("id").st.loc[dy.index]})
+    print("   first difference", fd.params.round(4).tolist(), "se(state)", round(float(fd.bse.iloc[1]), 4), "<- the two-way standard error on the sheet")
 
 
 def tap():

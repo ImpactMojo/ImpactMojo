@@ -1,5 +1,7 @@
 # তথ্য সুরক্ষা — সহজ ভাষায়
 
+> এই অনুবাদটি পুরোনো। দাম, নিয়ম ও বর্তমান বিষয়বস্তুর জন্য [ইংরেজি পৃষ্ঠা](/data-protection-guide.md) দেখুন।
+
 এটি ImpactMojo-এর তথ্য সুরক্ষা অনুশীলনের একটি সহজ-ভাষার সারসংক্ষেপ। সম্পূর্ণ নথিটি [impactmojo.in/data-protection.html](https://www.impactmojo.in/data-protection.html) এ রয়েছে।
 
 ---

@@ -1,5 +1,7 @@
 # सेवा अटी — सोप्या भाषेत
 
+> हे भाषांतर जुने आहे. किंमती, नियम आणि सध्याच्या मजकुरासाठी [इंग्रजी पृष्ठ](/terms-guide.md) पाहा.
+
 हा ImpactMojo च्या सेवा अटींचा सोप्या-भाषेतील सारांश आहे. संपूर्ण कायदेशीर दस्तऐवज [impactmojo.in/terms-of-service.html](https://www.impactmojo.in/terms-of-service.html) येथे आहे.
 
 ---

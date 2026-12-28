@@ -1,5 +1,7 @@
 # रोडमॅप
 
+> हे भाषांतर जुने आहे. किंमती, नियम आणि सध्याच्या मजकुरासाठी [इंग्रजी पृष्ठ](/roadmap.md) पाहा.
+
 ImpactMojo साठी पुढे काय येत आहे. हे एक जिवंत दस्तऐवज आहे — आम्ही तुमच्या सूचनांचे स्वागत करतो. [GitHub Discussions](https://github.com/ImpactMojo/ImpactMojo/discussions/categories/ideas) मध्ये कल्पना सुचवा.
 
 ## सध्या प्रगतीपथावर

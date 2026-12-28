@@ -1,5 +1,7 @@
 # बदलाव सूची (Changelog)
 
+> यह अनुवाद पुराना है। कीमतों, नियमों और मौजूदा सामग्री के लिए [अंग्रेज़ी पृष्ठ](/changelog.md) देखें।
+
 ImpactMojo पर नया क्या है। पूर्ण तकनीकी बदलाव सूची के लिए, रिपॉज़िटरी में [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) देखें।
 
 ## v10.44.0 — June 3, 2026 (Documentation in 4 languages)

@@ -1,5 +1,7 @@
 # गोपनीयता धोरण — सोप्या भाषेत
 
+> हे भाषांतर जुने आहे. किंमती, नियम आणि सध्याच्या मजकुरासाठी [इंग्रजी पृष्ठ](/privacy-guide.md) पाहा.
+
 हा ImpactMojo च्या गोपनीयता धोरणाचा सोप्या-भाषेतील सारांश आहे. संपूर्ण कायदेशीर दस्तऐवज [impactmojo.in/privacy-policy.html](https://www.impactmojo.in/privacy-policy.html) येथे आहे.
 
 ---

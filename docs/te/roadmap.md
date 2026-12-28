@@ -1,5 +1,7 @@
 # రోడ్‌మ్యాప్
 
+> ఈ అనువాదం పాతది. ధరలు, నియమాలు, ప్రస్తుత విషయాల కోసం [ఆంగ్ల పేజీ](/roadmap.md) చూడండి.
+
 ImpactMojo కోసం తర్వాత ఏమి వస్తోంది. ఇది ఒక సజీవ పత్రం — మీ ఇన్‌పుట్‌ను మేము ఇష్టపడతాము. [GitHub Discussions](https://github.com/ImpactMojo/ImpactMojo/discussions/categories/ideas) లో ఆలోచనలను సూచించండి.
 
 ## ప్రస్తుతం పురోగతిలో

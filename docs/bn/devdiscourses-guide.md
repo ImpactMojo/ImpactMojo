@@ -1,5 +1,7 @@
 # Development Discourses গাইড
 
+> এই অনুবাদটি পুরোনো। দাম, নিয়ম ও বর্তমান বিষয়বস্তুর জন্য [ইংরেজি পৃষ্ঠা](/devdiscourses-guide.md) দেখুন।
+
 ## Development Discourses কী?
 
 Development Discourses (DevDiscourses) হল উন্নয়ন, সামাজিক প্রভাব এবং সরকারি নীতি বিষয়ে ImpactMojo-র **৫০০+ গবেষণাপত্র, বই এবং গ্রে লিটারেচারের কিউরেটেড ওপেন-অ্যাক্সেস সংগ্রহ**।

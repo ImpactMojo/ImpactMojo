@@ -1,5 +1,7 @@
 # पॉडकास्ट मार्गदर्शक
 
+> हे भाषांतर जुने आहे. किंमती, नियम आणि सध्याच्या मजकुरासाठी [इंग्रजी पृष्ठ](/content-guide.md) पाहा.
+
 ## Between the Logframes
 
 **Between the Logframes: Development Conversations That Matter** हा ImpactMojo चा पॉडकास्ट आहे — विकासकार्याच्या प्रामाणिक वास्तवाचा शोध घेणारे ३० मिनिटांचे भाग.

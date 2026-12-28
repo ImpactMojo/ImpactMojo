@@ -30,6 +30,9 @@ BROKEN_SCRIPT = re.compile(r'</script', re.IGNORECASE)
 BAD_CTRL = re.compile(r'[\x00-\x08\x0b\x0c\x0e-\x1f]')
 
 
+LISTS = ('pathways', 'tools', 'connections', 'suggested')
+
+
 def extract_data(s):
     """Return (data_obj, raw_str) or (None, error_message)."""
     i = s.find('const DATA')
@@ -88,6 +91,12 @@ def check(path):
             titled = [x for x in secs if isinstance(x, dict) and str(x.get('title', '')).strip()]
             if len(titled) == 0:
                 fails.append("no section has a title — sections panel would be blank")
+        # 6: the page calls .map() on these lists, so one that is missing throws
+        # and leaves that tab and every tab after it blank (#1559)
+        if 'DATA.pathways[' in s and '.forEach(k => { if (!DATA[k]) DATA[k] = []; })' not in s:
+            missing = [k for k in LISTS if not isinstance(data.get(k), list)]
+            if missing:
+                fails.append("DATA has no " + ", ".join(missing) + " list, so its tabs are blank")
     else:
         # compiled-bundle / legacy companion: sanity-check it isn't an empty stub
         if len(s) < 3000:

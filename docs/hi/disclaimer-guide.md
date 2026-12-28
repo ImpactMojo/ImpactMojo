@@ -1,5 +1,7 @@
 # अस्वीकरण — सरल भाषा में
 
+> यह अनुवाद पुराना है। कीमतों, नियमों और मौजूदा सामग्री के लिए [अंग्रेज़ी पृष्ठ](/disclaimer-guide.md) देखें।
+
 यह ImpactMojo के अस्वीकरण का सरल-भाषा सारांश है। पूरा दस्तावेज़ [impactmojo.in/disclaimer.html](https://www.impactmojo.in/disclaimer.html) पर है।
 
 ---
