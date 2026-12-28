@@ -61,7 +61,7 @@
     <!-- Fonts -->
     <link rel="stylesheet" href="/css/fonts.css?v=1a66a15d">
 <link rel="stylesheet" href="/css/site-chrome.css?v=a4ed6ba6">
-    <link rel="stylesheet" href="/css/course-components.css?v=6376fb0f">
+    <link rel="stylesheet" href="/css/course-components.css?v=e65bcddc">
     
     <style>
         /* ==========================================
@@ -3861,6 +3861,42 @@ a.ch-mat:hover { border-color:var(--ch-link); text-decoration:underline !importa
     <div class="quiz-feedback"></div>
   </div>
 </section>
+<!-- worked-questions:start -->
+<section class="wq" id="worked-questions" aria-labelledby="wq-h">
+<h2 id="wq-h">Worked questions</h2>
+<p class="wq-lead">Try each on paper first. The answers show the working.</p>
+<details class="cl-fold">
+<summary><h3>Two cards that should agree</h3><span class="cl-n">Averages of averages</span></summary>
+<div><p>One card shows AVERAGE of child marriage over the district table: 17.7%. Another averages a table of state averages and shows 14.7%. Which is wrong?</p>
+<details class="wq-ans"><summary>Show the answer</summary>
+<p>Neither sum is wrong. The first gives every one of the 715 districts the same weight. The second gives every one of the 35 states and union territories the same weight, so Lakshadweep, with one district, counts as much as Bihar, with 38.</p>
+<p>Neither is the rate for India. That needs the number of women aged 20 to 24 in each district as a weight: DIVIDE( SUMX( Districts, Districts[rate] * Districts[women] ), SUM( Districts[women] ) ). The fact sheets do not give that number, so take it from another source or label the card as a district average.</p>
+<p>Write the weight into the title of the card. Most arguments over two dashboards come down to it.</p>
+<p class="wq-src">Figures: district fact sheets of NFHS-6 (2023-24) and, for the earlier round, NFHS-5 (2019-21), in <a href="/data/practice/nfhs6-districts.csv">nfhs6-districts.csv</a>. Averages count each district once.</p>
+</details></div>
+</details>
+<details class="cl-fold">
+<summary><h3>What share are in Bihar?</h3><span class="cl-n">Filter context</span></summary>
+<div><p>In 34 districts child marriage is 40% or more. With a slicer set to Bihar, a card for the state's share of those districts reads 100%. It should read 26%. What went wrong?</p>
+<details class="wq-ans"><summary>Show the answer</summary>
+<p>The slicer filters both halves of the division. The top counts Bihar's 9 districts and the bottom counts the same 9, so the answer is always 100%.</p>
+<p>Remove the state filter from the bottom half: DIVIDE( [High districts], CALCULATE( [High districts], ALL( Districts[state] ) ) ). ALL ignores the slicer and gives the total over the whole table.</p>
+<p>If the report also has a slicer for region, use ALLSELECTED in its place when the reader should see a share of what is selected. Test the card with a figure you have worked out by hand, here 9 ÷ 34.</p>
+<p class="wq-src">Figures: district fact sheets of NFHS-6 (2023-24) and, for the earlier round, NFHS-5 (2019-21), in <a href="/data/practice/nfhs6-districts.csv">nfhs6-districts.csv</a>. Averages count each district once.</p>
+</details></div>
+</details>
+<details class="cl-fold">
+<summary><h3>The change that came out as a rise</h3><span class="cl-n">Blanks and zeros</span></summary>
+<div><p>A measure subtracts the 2019-21 figure from the 2023-24 one and averages the result. It says that child marriage changed by −1.9 points. The right answer is −2.8. The earlier round has no figure for 33 districts. What happened?</p>
+<details class="wq-ans"><summary>Show the answer</summary>
+<p>DAX treats a blank as zero in a subtraction. For the 33 districts with no earlier figure, the whole of the 2023-24 rate was counted as a rise.</p>
+<p>Keep only the rows with both figures: AVERAGEX( FILTER( Districts, NOT ISBLANK( Districts[rate_2019] ) ), Districts[rate] - Districts[rate_2019] ). That leaves 682 districts.</p>
+<p>Put the number of districts used in the subtitle. Many of the missing districts were created after the earlier survey, so they are not missing at random.</p>
+<p class="wq-src">Figures: district fact sheets of NFHS-6 (2023-24) and, for the earlier round, NFHS-5 (2019-21), in <a href="/data/practice/nfhs6-districts.csv">nfhs6-districts.csv</a>. Averages count each district once.</p>
+</details></div>
+</details>
+</section>
+<!-- worked-questions:end -->
 <section class="section feature" id="tools">
   <div class="kicker"><img width="24" height="24" src="https://cdn.jsdelivr.net/npm/sargam-icons@1.6.7/Icons/Line/si_Activity.svg" alt="" class="ico" aria-hidden="true"> Interactive tools</div>
   <h2 class="title">Two calculators to use as you plan</h2>
@@ -4430,7 +4466,7 @@ a.ch-mat:hover { border-color:var(--ch-link); text-decoration:underline !importa
 <script src="/js/state-manager.js?v=c60b8cc8"></script>
 <script src="/js/config.js?v=7c56119b"></script>
 <script src="/js/auth.js?v=1e729646"></script>
-<script defer src="/js/course-loader.js?v=d7a8414d"></script>
+<script defer src="/js/course-loader.js?v=369b8716"></script>
 <script defer src="/js/paper-excerpt.js?v=55de7c20"></script>
 <script defer src="../../js/course-progress.js?v=f29bc51c"></script>
 

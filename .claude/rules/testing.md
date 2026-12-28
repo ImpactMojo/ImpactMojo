@@ -322,6 +322,8 @@ Before considering any change complete:
 
 68. **Legal pages**: they state what the code does, so a change to a processor, a form, a cookie or a retention period changes the page. Two dates to act on: the amended E-Commerce Rules are in force on 1 January 2027, and the main duties under the DPDP Act start on 13 May 2027.
 
+66. **Worked questions**: `python3 scripts/build-worked-questions.py` writes three questions on ten flagship courses after the assessment, and `--check` runs in CI beside the practice file. Every figure is calculated in that script from `data/practice/`, so edit the words there and never in a course page. Read the answers again after a practice file changes, because a sentence can stop being true while its number is right.
+
 ### A note on the retired maintenance Routines
 
 Between 2026-07-19 and 2026-08-04 this repo was maintained by ~12 scheduled Claude Routines (daily Supabase health, count drift, content wiring; weekly backend/i18n/link/forms/SEO; monthly fact-check). **They no longer exist**, and they left a mess worth remembering: each run pushed a `claude/routine-<name>-<date>` branch and never opened a PR, so 41 such branches accumulated carrying work that never reached `main`. The Supabase routine spent eleven days re-deriving its own history from unmerged branches and recording, in its own snapshot file, that "none of the 11 daily PRs 20260721-20260802 have ever been merged to main".

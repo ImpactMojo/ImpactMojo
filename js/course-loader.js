@@ -55,7 +55,7 @@
 
   // ── Folded readings print in full ───────────────────────────────
   window.addEventListener('beforeprint', function () {
-    document.querySelectorAll('details.cl-fold').forEach(function (d) { d.open = true; });
+    document.querySelectorAll('details.cl-fold, details.wq-ans').forEach(function (d) { d.open = true; });
   });
 
   // ── Get auth token if user is logged in ─────────────────────────

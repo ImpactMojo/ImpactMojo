@@ -6,6 +6,7 @@ What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](h
 
 ### Changed
 
+- **Worked questions**: ten flagship courses have three worked questions each, with the full working. Nine of them use published figures for India and South Asia, and the tenth marks its dummy numbers.
 - **Impact** is now a section of the About page, beside Transparency, and its old address leads there. The section lists only stories that learners have sent in themselves. The form asks for one line and a short account, and a story stays private unless its writer chooses to show it.
 - **Terms, Refund Policy and Grievance** give the name and address of the business you buy from, its customer care number and its grievance officer.
 - **Product pages** show one price. Bundles and the kit also show what their parts cost when bought separately.
