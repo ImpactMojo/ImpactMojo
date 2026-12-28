@@ -164,6 +164,11 @@ async function clickAsAPersonWould(page, selector) {
       // the localStorage opt-out works. That was never its job -- the comment
       // above says blocking on the tour "would only measure the tour" -- and the
       // tourSuppressed probe below still asserts the key is set.
+      // The service worker claims localhost pages and can fetch CDN scripts
+      // independently of the page's request interceptor. Test the no-CDN
+      // search path deterministically; service worker behaviour has its own
+      // CI suite. This does not change the site's service worker.
+      await page.setBypassServiceWorker(true);
       await page.setRequestInterception(true);
       page.on('request', (req) => {
         if (req.url().startsWith(BASE)) req.continue();
@@ -235,6 +240,56 @@ async function clickAsAPersonWould(page, selector) {
         }
         if (state !== 'ok') {
           failures.push(`${path} at ${label}: clicking ${b.sel} -> ${state}`);
+        } else if (path === '/index.html') {
+          // The primary entry point must return real results, including
+          // while the CDN is deliberately blocked by this test harness.
+          let stage = 'type a misspelling';
+          try {
+            await page.type('#ims-input', 'survye');
+            stage = 'typo correction and first page';
+            await page.waitForFunction(() => {
+              const results = document.getElementById('ims-results');
+              const list = results && results.querySelector('.ims-list');
+              // Radio transcripts are a separate, optional results group.
+              // Count the ranked resource list, not an unrelated group.
+              return list && results.textContent.includes('Showing results for survey') &&
+                list.querySelectorAll('.ims-result').length === 15;
+            }, { timeout: 10000 });
+            stage = 'resource type and subject filters';
+            await page.select('#ims-type','tools');
+            await page.select('#ims-subject','mel');
+            await page.waitForFunction(() =>
+              Array.from(document.querySelectorAll('#ims-results .ims-title'))
+                .some(el => el.textContent.includes('Survey Design Studio')), { timeout: 3000 });
+            stage = 'clear filters and show more';
+            await page.click('.ims-reset-filters');
+            await page.click('.ims-more');
+            await page.waitForFunction(() =>
+              document.querySelectorAll('#ims-results .ims-list:first-of-type .ims-result').length > 15,
+              { timeout: 3000 });
+            // Both filters must be reachable without horizontal overflow on a
+            // phone and Esc returns focus to the control which opened search.
+            const fit = await page.evaluate(() => {
+              const box = document.querySelector('.ims-dialog').getBoundingClientRect();
+              const type = document.getElementById('ims-type').getBoundingClientRect();
+              const subject = document.getElementById('ims-subject').getBoundingClientRect();
+              return [type,subject].every(r => r.width > 0 && r.height >= 32 &&
+                r.left >= box.left && r.right <= box.right);
+            });
+            if (!fit) failures.push(`${path} at ${label}: filter controls do not fit in modal`);
+            await page.keyboard.press('Escape');
+          } catch (e) {
+            const debug = await page.evaluate(() => {
+              const results = document.getElementById('ims-results');
+              const list = results && results.querySelector('.ims-list');
+              return { query: document.getElementById('ims-input')?.value,
+                resourceCount: list?.querySelectorAll('.ims-result').length || 0,
+                status: results?.textContent.slice(0, 300),
+                type: document.getElementById('ims-type')?.value,
+                subject: document.getElementById('ims-subject')?.value };
+            }).catch(() => ({}));
+            failures.push(`${path} at ${label}: full-index search failed at ${stage} — ${e.message}; ${JSON.stringify(debug)}`);
+          }
         }
       }
 

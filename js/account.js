@@ -251,10 +251,30 @@
   // SAVED ITEMS DISPLAY
   // =========================================================================
 
+  // The resume shortcuts are a read-only view of existing learner state.
+  // Never reveal browser-saved items before the account gate passes.
+  var learningGatePassed = false;
+  var learningSignedIn = false;
+
+  function updateLearningReturn() {
+    if (!window.IMAccountLearning) return;
+    try {
+      if (learningGatePassed && learningSignedIn && ImpactMojoAuth.user) {
+        window.IMAccountLearning.render();
+      } else {
+        window.IMAccountLearning.hide();
+      }
+    } catch (e) {
+      window.IMAccountLearning.hide();
+      console.error('[Account] learning shortcuts error:', e);
+    }
+  }
+
   function updateSavedItemsDisplay() {
     try { _updateSavedItemsInner(); } catch (e) {
       console.error('[Account] updateSavedItemsDisplay error:', e);
     }
+    updateLearningReturn();
   }
 
   function _updateSavedItemsInner() {
@@ -554,7 +574,9 @@
 
   window.addEventListener('authStateChanged', function (e) {
     if (!ImpactMojoAuth.isAuthReady) return;
-    if (e.detail && e.detail.isLoggedIn) {
+    learningSignedIn = Boolean(e.detail && e.detail.isLoggedIn);
+    if (!learningSignedIn) updateLearningReturn();
+    if (learningSignedIn) {
       // Check for signup extras stored during registration
       var signupExtras = localStorage.getItem('impactmojo_signup_extras') || sessionStorage.getItem('impactmojo_signup_extras');
       if (signupExtras) {
@@ -626,6 +648,14 @@
     // The tools in "My tools" (js/learner-tools.js) change the same data the
     // counts above read, so refresh the counts whenever a tool saves.
     window.addEventListener('imx-learner-data', function () { updateSavedItemsDisplay(); });
+    // Course completion is written by the tracker in a separate tab; it is
+    // not among the bookmark/notes keys emitted by learner-tools.js.
+    window.addEventListener('storage', function (e) {
+      if (!e.key || e.key.indexOf(IMState.KEYS.COURSE_PROGRESS_PREFIX) === 0) {
+        updateSavedItemsDisplay();
+      }
+    });
+    window.addEventListener('pageshow', updateLearningReturn);
 
     // --- Auth Gate ---
     AuthGate.protect({
@@ -633,6 +663,8 @@
       redirectUrl: '/login.html',
       timeoutMs: 5000,
       onReady: function (user, profile) {
+        learningGatePassed = true;
+        learningSignedIn = Boolean(user);
         // A signed-in visit to the dashboard counts as a learning day.
         try { if (window.IMXLearnerTools) IMXLearnerTools.streak.recordVisit(); } catch (e) {}
         updatePageData();
