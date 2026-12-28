@@ -10,6 +10,7 @@ What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](h
 - **Terms, Refund Policy and Grievance** give the name and address of the business you buy from, its customer care number and its grievance officer.
 - **Product pages** show one price. Bundles and the kit also show what their parts cost when bought separately.
 - **Glossaries on a phone** show each term with the first lines of its definition, and open the rest at a tap.
+- **Law guides** on disability, information, forest and child protection record what the courts did in November and December 2026.
 - **Public Choice, Gandhi's Political Thought and AI for Impact** fold their long readings and lists, so each part of a course is easier to reach on a phone.
 - **The catalogue on a phone** shows two of each kind before the See all button.
 
@@ -21,6 +22,7 @@ What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](h
 - **Reading lists, planners and the offline page** no longer show stray code or emoji where a title or an icon belongs, and Skip to content works on 20 older book pages. (#1559)
 - **Dark theme**: icons on seven pages, among them the catalogue, the press kit and four blog posts, were black on a dark ground. They are light now. (#1559)
 - **Catalogue cards** no longer show star ratings and user counts, which had no record behind them. (#1560)
+- **Handouts on a computer** show the whole menu bar. On 55 of them both ends were cut off, with the logo and Sign up. (#1561)
 
 ## v10.458.0 - December 27, 2026 (Finding resources and continuing study)
 
