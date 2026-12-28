@@ -11,6 +11,10 @@ What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](h
 ### Fixed
 
 - Every page now gives one email address, hello@impactmojo.in. The line at the foot of each page and a sample terms of reference gave other addresses. (#1556)
+- **Reading companions**: eight of them opened with blank tabs after the first few. The eight are Reading Backwards: AI and Authorship, Busy Idiots, The Design of Everyday Things, the Encyclopedia of Tourism, two on gender and child budgets, and two on health technology. (#1559)
+- **Courses**: menu links to the lexicon and the readings now open them on eleven flagship courses where they did nothing, and links to sections that no longer exist are gone. (#1559)
+- **Reading lists, planners and the offline page** no longer show stray code or emoji where a title or an icon belongs, and Skip to content works on 20 older book pages. (#1559)
+- **Dark theme**: icons on seven pages, among them the catalogue, the press kit and four blog posts, were black on a dark ground. They are light now. (#1559)
 
 ## v10.458.0 - December 27, 2026 (Finding resources and continuing study)
 

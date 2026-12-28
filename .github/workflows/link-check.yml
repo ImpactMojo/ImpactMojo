@@ -88,20 +88,7 @@ jobs:
 
       - name: Fail on broken links to our own pages
         if: always()
-        run: |
-          if [ ! -f lychee/out.md ]; then echo "No report was written, so nothing was checked."; exit 1; fi
-          own=$(grep -E '^\* \[[A-Z0-9]+\] <file://' lychee/out.md | sort -u || true)
-          if [ -n "$own" ]; then
-            echo "Broken links to this site's own pages:"; echo "$own"
-            {
-              echo "## Broken links to our own pages"
-              echo
-              echo "$own"
-              echo
-            } >> "$GITHUB_STEP_SUMMARY"
-            exit 1
-          fi
-          echo "PASS: no broken link to this site's own pages. Links to other sites are listed in the report and do not fail the run."
+        run: python3 scripts/check-own-links.py lychee/out.md
 
       - name: Short summary
         if: always()
