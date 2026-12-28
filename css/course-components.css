@@ -676,3 +676,23 @@ body .module-tag { color:#6D28D9; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body .module-tag { color:#C4B5FD; } }
 :root[data-theme="dark"] body .content-card p, html.dark body .content-card p, body.dark-mode .content-card p { color:#CBD5E1; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body .content-card p { color:#CBD5E1; } }
+
+/* Long lists and long module readings open at a tap, so a phone reader is not
+   scrolling past eighty terms to reach the next part of the course. */
+.cl-fold { border-top: 1px solid var(--ccx-border); }
+.cl-fold:last-of-type { border-bottom: 1px solid var(--ccx-border); }
+.cl-fold > summary {
+  display: flex; align-items: baseline; gap: .75rem; flex-wrap: wrap;
+  padding: .85rem 1.75rem .85rem 0; cursor: pointer; list-style: none;
+  position: relative; color: var(--text-primary, inherit); font-weight: 600;
+}
+.cl-fold > summary::-webkit-details-marker { display: none; }
+.cl-fold > summary::after {
+  content: ''; position: absolute; right: .35rem; top: 1.25rem; width: .5rem; height: .5rem;
+  border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg);
+}
+.cl-fold[open] > summary::after { transform: rotate(-135deg); top: 1.5rem; }
+.cl-fold > summary h3 { margin: 0 !important; font-size: 1.1rem !important; }
+.cl-fold > summary .cl-n { font-size: .85rem; font-weight: 400; color: var(--text-muted, var(--ccx-text-2)); }
+.cl-fold > summary:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+.cl-fold > :last-child { margin-bottom: 1.25rem; }
