@@ -1,6 +1,6 @@
 name: Sync Wiki
 
-# Mirrors the repo's changelog and roadmap into the GitHub Wiki.
+# Copies .github/wiki into the GitHub Wiki, with the changelog and roadmap.
 # Runs automatically when either source file changes on main, or on demand.
 # Needs a repo-scoped PAT stored as the WIKI_PAT secret (the default
 # GITHUB_TOKEN cannot push to wikis). Skips gracefully if the secret is absent.
@@ -10,6 +10,7 @@ on:
     paths:
       - 'docs/changelog.md'
       - 'ROADMAP.md'
+      - '.github/wiki/**'
       # The wiki quotes these counts, so a change here has to reach it too.
       - 'data/counts.json'
   workflow_dispatch:
@@ -41,6 +42,10 @@ jobs:
           git config --global user.name "Wiki Sync Bot"
 
           git clone --depth 1 "https://x-access-token:${WIKI_PAT}@github.com/${GITHUB_REPOSITORY}.wiki.git" wiki
+
+          # The other pages are written in .github/wiki. A page edited on the
+          # wiki itself is overwritten here.
+          cp .github/wiki/*.md wiki/
 
           REPO_URL="https://github.com/${GITHUB_REPOSITORY}/blob/main"
 
@@ -74,7 +79,7 @@ jobs:
           python3 scripts/check-counts.py --wiki wiki
 
           cd wiki
-          if git diff --quiet; then
+          if [ -z "$(git status --porcelain)" ]; then
             echo "Wiki already up to date — nothing to push."
             exit 0
           fi
