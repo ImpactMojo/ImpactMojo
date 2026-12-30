@@ -23,6 +23,10 @@ const ADMIN_EMAIL = process.env.STATUS_ALERT_EMAIL || "hello@impactmojo.in";
 
 // product title (without the " (₹…)" suffix) -> file in the private bucket
 const FILES = {
+  "Is this a job for AI? Group pack": "ImpactMojo-Group-Pack-is-this-a-job-for-ai.zip",
+  "Is it worth the money? Group pack": "ImpactMojo-Group-Pack-is-it-worth-the-money.zip",
+  "What else could explain it? Group pack": "ImpactMojo-Group-Pack-what-else-could-explain-it.zip",
+  "Will it work here? Group pack": "ImpactMojo-Group-Pack-will-it-work-here.zip",
   "ToR Template": "ImpactMojo-ToR-Template.docx",
   "Logframe Template": "ImpactMojo-Logframe-Template.zip",
   "Activity Budget & Costing Template": "ImpactMojo-Budget-Template.zip",

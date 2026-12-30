@@ -1,9 +1,21 @@
 // Templates and workbooks. Each drawing shows the job the file does.
 import { rings, stack, strand, lens, hatch, box, person, T, line, curve, arrow } from './kit.mjs';
-const W = 'Template, Word', X = 'Template, Excel', B = 'Workbook, Word', S = { a: 'start' }, N = { a: 'end' };
+const W = 'Template, Word', X = 'Template, Excel', B = 'Workbook, Word', G = 'Group pack', S = { a: 'start' }, N = { a: 'end' };
 const R = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
 const tick = (x, y, k, c, w = 1.6) => R(3, (i) => curve(`M${x - k} ${y - i * 3.4}L${x - k * .3} ${y + k * .7 - i * 3.4}L${x + k} ${y - k * .8 - i * 3.4}`, c, w));
 export default [
+  ['dojo-will-it-work-here', G, 'Will it work here?', 'A case for a group: adapt a programme to a new district.', 'mint', (c, d) =>
+    rings(172, 500, 104, c, { r0: 6, n: 20, wob: .05, seed: 5 }) + rings(436, 500, 104, d, { r0: 6, n: 20, wob: .16, seed: 23, w: 1.7 }) + arrow(284, 500, 324, 500, c) + T(172, 648, 'Where it worked', c) + T(436, 648, 'Your district', d),
+    'The same programme, in a place with a different shape.'],
+  ['dojo-what-else-could-explain-it', G, 'What else could explain it?', 'A case for a group: test a claim about cause.', 'peach', (c, d) =>
+    curve('M300 400C240 440 190 510 168 574', d, 2) + curve('M300 400C360 440 410 510 432 574', d, 2) + line(200, 602, 400, 602, c, { w: 1.8 }) + rings(300, 378, 34, d, { r0: 3, seed: 4, w: 2 }) + rings(160, 602, 34, c, { r0: 3, seed: 2 }) + rings(440, 602, 34, c, { r0: 3, seed: 8 }) + T(350, 372, 'Something else', d, S) + T(160, 664, 'Private school', c) + T(440, 664, 'Can read', c),
+    'One thing can sit behind both, and make them look like cause and effect.'],
+  ['dojo-is-it-worth-the-money', G, 'Is it worth the money?', 'A case for a group: compare cost with result.', 'yellow', (c, d) =>
+    stack(96, 640, 90, 5, c, { gap: 8, seed: 3 }) + stack(196, 640, 90, 14, d, { gap: 8, seed: 4, sw: 2 }) + stack(330, 640, 90, 34, c, { gap: 8, seed: 5 }) + stack(430, 640, 90, 23, d, { gap: 8, seed: 6, sw: 2 }) + T(141, 668, 'Cost', c) + T(241, 668, 'Result', d) + T(375, 668, 'Cost', c) + T(475, 668, 'Result', d),
+    'The bigger result is not always the better buy.'],
+  ['build-circle-is-this-a-job-for-ai', G, 'Is this a job for AI?', 'Four meetings: choose one job, build it, test it.', 'lilac', (c, d) =>
+    R(30, (i) => { const x = 110 + (i % 6) * 76, y = 392 + Math.floor(i / 6) * 60, bad = [8, 21, 27].includes(i); return rings(x, y, 20, bad ? d : c, { r0: bad ? 3 : 12, n: bad ? 6 : 2, wob: .02, seed: i + 1, w: bad ? 2 : 1.3 }); }),
+    'Thirty real examples. The three it got wrong are the ones to read.'],
   ['budget', X, 'Activity Budget and Costing', 'Cost each activity, and let the total work itself out.', 'yellow', (c, d) =>
     [6, 11, 4, 9, 5].map((n, i) => stack(62 + i * 62, 640, 48, n, c, { gap: 7, seed: i + 2 }) + T(86 + i * 62, 668, String(i + 1), c)).join('') + stack(414, 640, 116, 35, d, { gap: 7, seed: 9, sw: 1.9 }) + T(472, 668, 'Total', d) + T(204, 692, 'Activities', c, { z: 14 }) + arrow(368, 520, 402, 520, c),
     'Thirty-five lines on the left in five activities. The same thirty-five on the right.'],

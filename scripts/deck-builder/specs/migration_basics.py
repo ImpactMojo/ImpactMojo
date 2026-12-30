@@ -293,17 +293,17 @@ SLIDES = [
                     "World Bank, World Development Indicators, December 2026")]),
           src("Sources:", DESA, WDI)),
 
-    slide("Yearly flows", "Four countries sent about 2.7 million workers abroad in one year",
+    slide("Yearly flows", "Four countries sent about 2.6 million workers abroad in one year",
           two([bars("mgFlow", "Workers leaving for jobs abroad (thousands)",
-                    ["Bangladesh, 2025", "Pakistan, 2025", "Nepal, 2024/25 (new permits)", "Sri Lanka, 2025"],
-                    [("Thousands", [1130.8, 762.5, 506.0, 310.9], AMBER)],
+                    ["Bangladesh, 2025", "Pakistan, 2025", "Nepal, 2025/26 (new permits)", "Sri Lanka, 2025"],
+                    [("Thousands", [1132.5, 762.5, 406.4, 310.9], AMBER)],
                     "BMET, Economic Survey of Pakistan, Nepal labour permits, Central Bank of Sri Lanka")],
-              [p("Nepal also renewed permits, which took its total to 839,266 for the fiscal year. Under the treaty of 1950 Nepalis need no permit to work in India, so that movement is missing."),
+              [p("Nepal also renewed permits, which took its total to 792,187 for the fiscal year. Under the treaty of 1950 Nepalis need no permit to work in India, so that movement is missing."),
                p("India gives emigration clearance only to holders of certain passports going to listed countries, so its count is not comparable."),
                box("amber", "These are administrative counts. One person can appear in more than one year."),
-               src("Sources:", ("RMMRU count of BMET records, reported 8 January 2026", "https://en.dailybanglapost.com/national/7504"),
-                   ("Nepal Labour Migration Report 2024",
-                    "https://giwmscdnone.gov.np/media/pdf_upload/Nepal%20Labour%20Migration%20Report%202024%20Final%20_11%20Nov%202025%20(1)_lttkbii.pdf"),
+               src("Sources:", ("The Financial Express, 6 April 2026, minister's reply to Parliament", "https://thefinancialexpress.com.bd/national/over-113m-bangladeshis-employed-abroad-in-2025"),
+                   ("Department of Foreign Employment, Nepal, permits in 2082/83",
+                    "https://dofe.gov.np/content/278/annual-labor-sanction-statement--economic-year-2082-083/"),
                    ("Pakistan Economic Survey 2025-26, chapter 12",
                     "https://finance.gov.pk/survey/chapter_26/12_Population.pdf"),
                    ("Central Bank of Sri Lanka, February 2026",
@@ -333,11 +333,11 @@ SLIDES = [
                      "Monthly departures from Paro airport went from under 500 before the pandemic to over "
                      "5,000 in early 2023. Remittances reached 6.9 per cent of GDP in 2025."),
                src("Source:", ("World Bank, Migration Dynamics in Bhutan, 2025",
-                               "https://documents1.worldbank.org/curated/en/099071025222089550/pdf/P509392-07140ea4-b0fa-489b-a384-7e7494758a5e.pdf"))],
+                               "https://documents1.worldbank.org/curated/en/099071025222089550/pdf/P509392-07140ea4-b0fa-489b-a384-7e7494758a5e.pdf"), WDI)],
               [panel("green", "The Maldives depends on workers from outside",
                      "The 2022 census counted 132,493 foreigners among 515,132 residents. Bangladeshis were "
                      "56 per cent of them, Indians 25 per cent and Sri Lankans 9 per cent. The number of "
-                     "foreigners was 63,637 in 2014."),
+                     "foreigners counted in 2014 was 63,637, which the bureau says was too low."),
                src("Source:", ("Maldives Bureau of Statistics, Migration Report, 2024",
                                "https://statisticsmaldives.gov.mv/mbs/wp-content/uploads/2024/02/Migration-Report-Census-2022.pdf"))]),
           box("amber", "A programme in Bhutan has to plan for staff who leave. A programme in the Maldives "
@@ -448,7 +448,7 @@ SLIDES = [
     slide("Barriers", "Many costs of moving are not paid in money",
           stats(("35%", "less pay that seasonal migrants would accept to work near home", "amber"),
                 ("50%", "more migration between neighbouring districts when no state border lies between", "cyan")),
-          two([p("Imbert and Papp studied seasonal migrants in rural India. They would take 35 per cent less on "
+          two([p("Imbert and Papp studied seasonal migrants from villages where Rajasthan, Madhya Pradesh and Gujarat meet. They would take 35 per cent less on "
                  "local public works to avoid leaving. Travel cost explains little of that gap. Most of it "
                  "reflects the hardship of living and working at the destination."),
                src("Source:", ("Imbert and Papp, Journal of Development Economics, 2020",
@@ -615,8 +615,8 @@ SLIDES = [
                  "was 38.7 per cent in 2025, or 120,342 women."),
                p("In Bangladesh women were 5.5 per cent of departures in 2025, which was 62,352 people. The "
                  "number had been 105,466 in 2022."),
-               p("Women were 12 per cent of those who received labour approval in Nepal in 2025/26."),
-               src("Sources:", SLWOMEN, ("Nepyork, 3 December 2026", "https://nepyork.com/2026/12/03/more-than-600000-nepalis-leave-for-foreign-jobs-in-eight-months-under-new-government-up-from-previous-year"), ("Industry Insider Bangladesh, September 2026",
+               p("Women received 12 per cent of labour approvals in Nepal in 2025/26, renewals included."),
+               src("Sources:", SLWOMEN, ("Department of Foreign Employment, Nepal", "https://dofe.gov.np/content/278/annual-labor-sanction-statement--economic-year-2082-083/"), ("Industry Insider Bangladesh, September 2026",
                                          "https://www.industryinsiderbd.com/article/too-many-eggs-in-gulfs-basket"))],
               "a32")),
 
@@ -628,11 +628,11 @@ SLIDES = [
                  "most jobs, nursing excepted, in listed countries",
                  "In force. Recruitment runs through state agencies or directly by a registered employer"],
                 ["Sri Lanka", "A family background report was required of mothers with young children",
-                 "Relaxed in June 2022 for women whose children are two or older. The minimum age for "
-                 "domestic work is 21"]),
-          src("Sources:", KTM_BAN, RQ572, SLCAB),
-          box("amber", "Each rule applies to women only, and each was presented as protection. The next "
-              "slide looks at what happens to women who go in spite of the rule.")),
+                 "Replaced in June 2022. Mothers of children aged 2 to 18 submit a childcare plan, and mothers of "
+                 "children under two may not go. The minimum age for domestic work is 21"]),
+          src("Sources:", KTM_BAN, RQ572, SLCAB, ("Sri Lanka Bureau of Foreign Employment, questions and answers", "https://www.slbfe.lk/faq")),
+          box("amber", "The Indian and Sri Lankan rules apply to women only. Nepal's covers all domestic workers, "
+              "most of whom are women. Each was presented as protection. The next slide looks at women who go in spite of a rule.")),
 
     slide("Effects of bans", "A ban moves women onto unofficial routes",
           two([p("About 68,900 Nepalis were working in Kuwaiti homes in 2026, although Nepal had not allowed "
@@ -679,8 +679,8 @@ SLIDES = [
                 ["Nepal, ILO and Central Bureau of Statistics, 2020",
                  "46% of main workers came from India, 32% from other districts and 22% from the same district. "
                  "54% had never been to school"],
-                ["Nepal, same survey", "17,032 children were in child labour, or 8.7% of workers aged 5 and above. "
-                 "3.2% of workers were in forced labour"],
+                ["Nepal, same survey", "17,032 children were in child labour, which is 9.7% of all workers. "
+                 "3.5% of workers were in forced labour"],
                 ["Uttar Pradesh, Centre for Education and Communication, 2026",
                  "148 of 172 workers interviewed had taken an advance"]),
           box("amber", "The estimates of forced labour differ by a factor of twenty and the studies use different tests in different places. Read the definition before quoting either."),
@@ -718,7 +718,7 @@ SLIDES = [
     slide("Children", "Children who travel with seasonal workers lose the main part of the school year",
           two([p("The migration season overlaps with the Indian school year. Children who go along miss "
                  "class from about October to March or later."),
-               p("A study of 288 children in Nuapada district, Odisha, compared children by where they lived in the season. Children who stayed in a seasonal hostel did better in tests than children who migrated."),
+               p("A study of 288 children in Nuapada district, Odisha, compared children by where they lived in the season. Children who stayed in a seasonal hostel did better in tests than children who migrated. The children came from seven villages of one block, and the study shows an association."),
                src("Source:", ("World Bank conference presentation, November 2022",
                                "https://thedocs.worldbank.org/en/doc/bce98d8b7bf235b9da6aae5b491ef076-0310022022/related/Leena-Bhattacharya-7Nov-2022-Nepal.pdf"))],
               [panel("green", "Seasonal hostels in Odisha",
@@ -739,10 +739,10 @@ SLIDES = [
               "their parents.")),
 
     slide("Public works", "Rural public works reduced seasonal migration in India",
-          two([p("Imbert and Papp compared districts that received the rural employment guarantee early with districts that received it later."),
-               stats(("22%", "fall in short-term migration from districts with the programme", "cyan"),
+          two([p("Imbert and Papp looked at districts that received the job guarantee by 2007. They compared districts in seven states that ran it actively with districts in other states."),
+               stats(("22%", "estimated fall in short-term migration from districts where the programme ran well", "cyan"),
                      ("0.5%", "rise in urban wages as fewer workers arrived", "green"))],
-              [p("Migration from districts without the programme rose by 5 per cent, because workers there "
+              [p("Migration from districts where it did not run rose by 5 per cent, because workers there "
                  "took some of the city jobs left open."),
                p("The authors estimate that wages for unskilled urban work would have risen by 4.1 per cent "
                  "if every district had been covered."),
@@ -792,7 +792,7 @@ SLIDES = [
                      "India to Qatar", "Philippines to Saudi Arabia"],
                     [("Months", [10.5, 4.5, 3.8, 2.9, 1.9, 0.7], [AMBER, SKY, SKY, SKY, SKY, GREEN])],
                     "KNOMAD and ILO surveys, 2015-16, in Migration to the Gulf, 2018")],
-              [p("The surveys asked returning workers what they had paid. A Pakistani worker paid US$4,460 "
+              [p("Most surveys asked returning workers what they had paid. In Nepal families answered, and the two samples were small (97 and 89). A Pakistani worker paid US$4,460 "
                  "on average to reach Saudi Arabia, an Indian worker US$1,386 and a Nepali worker US$769."),
                p("Filipino workers paid US$309, less than one month's earnings."),
                box("amber", "The destination is the same for the first three, so the gap points to how recruitment is organised in each home country and what each group earns."),
@@ -813,14 +813,15 @@ SLIDES = [
               [box("amber", "Most of the women, 83.8 per cent, went as domestic workers, and that recruitment often costs the worker little or nothing. A low cost says nothing about conditions in the job."),
                src("Source:", BDCMS)]), size=""),
 
-    slide("Nepal", "Nepal capped fees in 2015, and workers still pay more than three months' wages",
+    slide("Nepal", "Nepal capped fees in 2015, and returned workers report paying over three months' wages",
           two([p("In July 2015 Nepal announced a free visa and free ticket policy for seven destinations. "
                  "An agency could charge a worker at most 10,000 rupees."),
-               stats(("178,922", "rupees paid on average, 2023 survey", "amber"),
+               stats(("178,922", "rupees paid on average for a first job abroad", "amber"),
                      ("3.3", "months of earnings, on average", "cyan"))],
               [bl("Workers who used unregistered brokers paid 4.8 months of earnings.",
-                  "Women paid 4.5 months and men 3.2.",
-                  "The median cost of going to India was 16,000 rupees."),
+                  "Half of the workers had paid 166,000 rupees or less.",
+                  "The median cost was 3.9 months of earnings for women and 3.8 for men.",
+                  "The survey met workers in 2023 who had returned. Some may have left before the cap."),
                box("amber", "In December 2026 Nepal's labour minister said the government was preparing to "
                    "abolish the policy and to amend 67 provisions. Check the position before you use it."),
                src("Sources:", NPCOST, ("ILO profile of the policy, 2021", "https://www.ilo.org/media/383386/download"),
@@ -881,7 +882,9 @@ SLIDES = [
                src("Sources:", ("RMMRU, Labour Migration from Bangladesh 2023",
                                 "https://www.rmmru.org/newsite/wp-content/uploads/2024/07/Trends-Report-2023.pdf"),
                    ("Bangladesh Bureau of Statistics, Statistical Pocketbook 2025, table reproduced by Labour Booking",
-                                "https://labourbooking.com/insights/bangladesh-migrant-worker-statistics.html"), LOTTERY)],
+                                "https://labourbooking.com/insights/bangladesh-migrant-worker-statistics.html"),
+                   ("World Bank, Towards Safer and More Productive Migration for South Asia, 2020",
+                    "https://documents1.worldbank.org/curated/en/903161585816440273/pdf/Towards-Safer-and-More-Productive-Migration-for-South-Asia.pdf"), LOTTERY)],
               "a23")),
 
     # ===================== 8 =====================
@@ -954,7 +957,7 @@ SLIDES = [
                src("Source:", ("World Bank, Remittance Prices Worldwide, issue 54, third quarter of 2025",
                                "https://remittanceprices.worldbank.org/sites/default/files/2026-04/RPW_main_report_and_annex_Q325.pdf"))])),
 
-    slide("Poverty in Nepal", "Studies credit remittances with a fifth to two fifths of poverty reduction in Nepal",
+    slide("Poverty in Nepal", "Studies credit migration and the money it brings with a fifth to two fifths of the fall in poverty in Nepal",
           table(["Study", "Period", "Share of the fall in poverty"],
                 ["Lokshin and others, 2010", "1995 to 2004", "One fifth, from migration for work"],
                 ["Tiwari, 2016", "1995 to 2010", "27%, from remittances"],
@@ -1006,9 +1009,9 @@ SLIDES = [
           table(["Place and study", "Result for children"],
                 ["Rural Pakistan, Mansuri, 2006",
                  "Girls' enrolment rose from 35% to 54% and boys' from 73% to 78%. Children worked less"],
-                ["Sri Lanka, 2016", "No average effect. Schooling was worse when the mother left and the father "
+                ["Sri Lanka, 2016, data from 1999-2000", "No average effect. Schooling was worse when the mother left and the father "
                  "stayed, and better when the father left"],
-                ["Nepal, 2016", "No effect on education or child labour, although families spent more on school"]),
+                ["Nepal, 2016", "Money from abroad had no measurable effect on schooling or child labour, although families spent more on school"]),
           two([p("In Pakistan the gain was 19 percentage points for girls and 5 for boys.")],
               [box("amber", "Families that send a migrant differ from families that do not. Each study uses a "
                    "method to deal with this, and a simple comparison of averages would mislead."),
@@ -1040,22 +1043,22 @@ SLIDES = [
                    ("Public Health Nutrition, 2019 (Bangladesh)",
                     "https://www.cambridge.org/core/journals/public-health-nutrition/article/does-parental-migration-have-any-impact-on-nutritional-disorders-among-leftbehind-children-in-bangladesh/5E04BE3EC714ABE24B7F10B5D128AE91"))])),
 
-    slide("Wives", "Wives of migrants gain some control and carry more work",
+    slide("Wives", "Wives of migrants have more say and carry more work",
           stats(("62.6", "hours of unpaid work a week, wives of migrants, Nepal", "amber"),
                 ("54.3", "hours a week, other wives", "cyan")),
           two([p("The Nepal study interviewed women in 373 households in three districts. Wives of migrants "
-                 "had more say in decisions and travelled more freely. They also worked about eight more "
-                 "unpaid hours each week."),
+                 "had more say in decisions and travelled more freely. They also reported about eight more "
+                 "unpaid hours each week. The study asked each woman once, so it compares two groups of wives."),
                src("Source:", ("Social Sciences, 2023", "https://www.mdpi.com/2076-0760/12/2/80"))],
               [bl("In India, a national study of 19,737 women found that wives of migrants rated their own "
                   "health lower. Households that received little money explained part of the gap.",
-                  "In Kerala, a 2025 study found that wives of migrants were less likely to be in paid work."),
+                  "In Kerala, a 2025 study found that wives of migrants were less likely to be in the labour force."),
                src("Sources:", ("Social Science and Medicine, 2021",
                                 "https://www.sciencedirect.com/science/article/pii/S0277953621003142"),
                    ("Journal of International Migration and Integration, 2025",
                     "https://link.springer.com/article/10.1007/s12134-025-01320-7"))]),
           box("green", "Ask about decisions and hours of work in the same interview. A project that "
-              "reports only on decisions would describe the first change and miss the second.")),
+              "reports only on decisions would describe the first difference and miss the second.")),
 
     slide("For programmes", "Families need regular money, support with care and someone to call",
           table(["Problem", "What a programme can do", "What to measure"],
@@ -1142,24 +1145,24 @@ SLIDES = [
                 ["Local integration", "Legal residence or citizenship from the host state"],
                 ["Resettlement", "A third country that will admit people, as eight did for the Bhutanese"])),
 
-    slide("Disasters", "Disasters displaced 4.6 million people in South Asia in 2025",
+    slide("Disasters", "Disasters caused 4.6 million displacements in South Asia in 2025",
           two([bars("mgDis", "New internal displacements by disasters, 2025 (thousands)",
                     ["Pakistan", "India", "Sri Lanka", "Afghanistan", "Bangladesh"],
                     [("Thousands", [3045, 672, 564, 253, 105], SKY)],
                     "IDMC, Global Report on Internal Displacement 2026")],
-              [p("Conflict displaced a further 548,000. Pakistan had the most displacement from both causes."),
+              [p("Conflict caused a further 548,000. Pakistan had the most displacement from both causes."),
                p("The regional number was 9.2 million in 2024. It rises and falls with the monsoon and with "
                  "cyclones, so one year shows no trend."),
                box("amber", "The unit is a movement. A person evacuated twice is counted twice. Many of "
                    "these are evacuations made before a storm, which save lives."),
                src("Source:", IDMC)], "a32")),
 
-    slide("Climate evidence", "Slow damage moves people more than sudden floods do",
+    slide("Climate evidence", "Crop failure, heat and salt moved people more than floods in three studies",
           table(["Study", "Place", "What raised migration", "What had little effect"],
                 ["Gray and Mueller, 2012", "Rural Bangladesh, 1,700 households over 15 years", "Crop failure", "Flooding"],
                 ["Mueller, Gray and Kosec, 2014", "Rural Pakistan, 1991 to 2012", "Heat stress, for men", "Flooding"],
-                ["Chen and Mueller, 2018", "Coastal Bangladesh", "Salt in the soil", "Inundation"]),
-          two([p("The three studies measured different hazards with different data, and all three found weak effects of flooding. Damage to crops and soil had stronger effects.")],
+                ["Chen and Mueller, 2018", "Coastal Bangladesh", "Salt in the soil, for moves within the country. It lowered migration abroad", "Inundation"]),
+          two([p("The three studies measured different hazards with different data, and all three found weak effects of flooding. In the first, moderate floods raised short local moves. Damage to crops and soil had stronger effects.")],
               [box("amber", "In Bangladesh, the households hit directly by crop failure were less likely to move "
                    "than their neighbours. Moving costs money that they had lost."),
                src("Sources:", ("PNAS, 2012", "https://pnas.org/content/109/16/6000"),
@@ -1177,7 +1180,7 @@ SLIDES = [
                p("A study along the Jamuna in Bangladesh followed 1,515 household heads. Among those who stayed, "
                  "82 per cent had chosen to, 13 per cent wanted to leave and could not, and 5 per cent were "
                  "resigned to staying."),
-               p("Riverbank erosion raised the share who were stuck by 7.9 percentage points."),
+               p("Households that reported erosion were 7.9 points more likely to be stuck. The link was no longer statistically significant once the authors controlled for differences between households and villages."),
                src("Sources:", ("World Bank, 2018",
                                 "https://documents1.worldbank.org/curated/en/401511522303177090/pdf/124722-BRI-PUBLIC-NEWSERIES-Groundswell-note-PN2.pdf"),
                    ("Regional Environmental Change, 2025",
@@ -1354,26 +1357,26 @@ SLIDES = [
                     "https://www.evidenceaction.org/newsroom/were-shutting-down-no-lean-season-our-seasonal-migration-program-heres-why"))])),
 
     slide("The Malaysia lottery", "Winning a visa lottery doubled household income in Bangladesh",
-          two([bars("mgLot", "Applicants with a migrant abroad after the lottery (%)",
+          two([bars("mgLot", "Applicants with a migrant abroad, first phase (%)",
                     ["Won the lottery", "Did not win"], [("% migrated", [76, 19], [SKY, SLATE])],
                     "Mobarak, Sharif and Shrestha, 2023", horizontal=False, top=100)],
               [p("Over 1.4 million people applied for 30,000 visas, mostly for work on palm oil plantations. Because winners were "
                  "drawn by chance, comparing them with the others gives the effect of the offer."),
                bl("Earnings of those who migrated tripled.",
-                  "Household income doubled, and consumption per person rose by 22 per cent.",
+                  "Household income doubled, and consumption per person rose by 12 per cent. For those who migrated it rose by 22 per cent.",
                   "Poverty at US$5.50 a day fell by 10 percentage points.",
-                  "Women in the household took more decisions.",
+                  "Women took more decisions, which may last only while the migrant is away.",
                   "The migrant's household started fewer businesses.", sm=True),
                box("cyan", "The scheme charged a small fraction of the private price, so families kept more of the gain."),
                src("Source:", LOTTERY)], "a23")),
 
     slide("Mobile money", "Teaching families to use mobile money raised what migrants sent",
-          stats(("26%", "rise in remittances sent", "cyan"),
-                ("7.5%", "rise in rural consumption", "green"),
+          stats(("26%", "rise in money sent by those who took it up", "cyan"),
+                ("7.5%", "rise in consumption in their village homes", "green"),
                 ("70% and 22%", "use of bKash with and without training", "amber")),
           two([p("Lee and others worked with families in Gaibandha, Bangladesh, and their relatives in Dhaka. Half of the "
                  "pairs were chosen by chance for a short training on opening and using a bKash account."),
-               p("Extreme poverty fell among the rural families.")],
+               p("Extreme poverty fell among the rural families. The overall rural poverty rate did not change.")],
               [box("amber", "The migrants reported worse health than migrants in the comparison group. The "
                    "ability to send money easily may have added to pressure to work long hours."),
                p("The study measured both ends of the transfer. A study of the village alone would have "
@@ -1384,8 +1387,8 @@ SLIDES = [
     slide("Information and skills", "Information changes decisions, sometimes in unexpected ways",
           table(["Programme", "What was tried", "Result"],
                 ["Nepal, Shrestha, 2020", "Told men applying for passports the true death rate or wage abroad",
-                 "Those with no experience had overstated both. Correct death rates raised migration by 7 "
-                 "points, and correct wages cut it by 5 to 6"],
+                 "Men who had never migrated overstated both. The lower of two true death figures raised migration by 7 "
+                 "points, and the higher had no clear effect. Correct wages cut it by 5 to 6"],
                 ["Qatar, Seshan and Yang, 2014", "A savings workshop for Indian workers",
                  "More joint decisions with wives, and more saving by those who had saved little"],
                 ["Mizoram, India, 2022", "Five weeks of hospitality training and help with placement",
@@ -1403,10 +1406,10 @@ SLIDES = [
                 ["McKenzie and Yang, 2015", "Bilateral agreements, remittance products and some financial "
                  "education have worked. Evidence for schemes that bring migrants back is weak"],
                 ["Gibson and McKenzie, 2014", "New Zealand's seasonal worker scheme raised income per person by "
-                 "over 30% in participating homes in Tonga and Vanuatu"],
+                 "over 30% in participating homes in Tonga and Vanuatu. In Vanuatu these families were better off at the start"],
                 ["Clemens, 2011", "Published estimates of the gain from removing barriers to labour mobility "
                  "are often 50% to 150% of world output"]),
-          two([p("New Zealand's scheme gave priority to Pacific countries. District officers and church and community leaders chose the workers, and village committees favoured applicants with low incomes.")],
+          two([p("New Zealand's scheme gave priority to Pacific countries. District officers and church and community leaders chose the workers, and in Tonga village committees favoured applicants with low incomes.")],
               [box("amber", "The estimates that Clemens reviews come from economic models with strong "
                    "assumptions. They show the order of size and do not forecast what a policy would do."),
                src("Sources:", ("Gibson and McKenzie, 2014",
