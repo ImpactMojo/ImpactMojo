@@ -47,7 +47,7 @@ GUIDES = [
     (NEPAL, "Working in Nepal", "Registration, foreign money, staff, harassment, children, surveys and information requests under the law of Nepal.", "45 days", "at most, for the Social Welfare Council to decide on a project", "blue"),
 ]
 CHANGED = [
-    ("8 Dec 2026", "In Nepal, an ordinance says that probation or the kind of contract is no reason to refuse minimum pay, safety or social security. It is before Parliament and may lapse.", NEPAL),
+    ("8 Dec 2026", "In Nepal, an ordinance says that probation or the kind of contract is no reason to refuse minimum pay, safety or social security. It ends in early March 2027 unless Parliament passes an Act to replace it.", NEPAL),
     ("18 Nov 2026", "New guidelines set how the extent of a disability is assessed.", RPWD),
     ("22 Jun 2026", "Each FCRA registration now names its purposes and its States, and an organisation must have used ₹10 lakh of foreign money in two years to count as active.", FCRA),
     ("27 May 2026", "Companies may put up to 10% of a year's CSR spending into zero coupon instruments issued by non-profits on a Social Stock Exchange.", CSR),

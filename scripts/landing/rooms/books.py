@@ -179,10 +179,11 @@ def cover(b):
         fs = int(172 / (longest * .55))
     title = "".join(f'<tspan x="16" dy="{0 if k == 0 else fs * 1.08:.0f}">{E(x)}</tspan>' for k, x in enumerate(lines))
     name = b["author"].split(",")[0].split(" & ")[0].split(" and ")[0].split(" (")[0]
-    name = textwrap.shorten(name, 30, placeholder="")
+    # A long name goes on to a second line; it is never cut short.
+    name = "".join(f'<tspan x="16" dy="{0 if k == 0 else 14}">{E(x)}</tspan>' for k, x in enumerate(textwrap.wrap(name, 30))) if len(name) > 30 else E(name)
     return (f'<svg viewBox="0 0 200 290"><rect width="200" height="290" fill="{c}"/>{s}'
             f'<text x="16" y="{fs + 16}" font-size="{fs}" font-weight="700" fill="{i}">{title}</text>'
-            f'<text class="an" x="16" y="{34 + fs * 1.08 * len(lines):.0f}" font-size="11" fill="{i}">{E(name)}</text>'
+            f'<text class="an" x="16" y="{34 + fs * 1.08 * len(lines):.0f}" font-size="11" fill="{i}">{name}</text>'
             f'<rect width="7" height="290" fill="#000" opacity=".16"/></svg>')
 
 

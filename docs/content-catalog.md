@@ -123,10 +123,10 @@ The main collections, with a link to each item where the list is short enough to
 
 | Collection | How many | Guide |
 |---|---|---|
-| [Reading Companions](https://www.impactmojo.in/BookSummaries/) | 190 reading companions | [Guide](book-summaries-guide.md) |
+| [Reading Companions](https://www.impactmojo.in/BookSummaries/) | 214 reading companions | [Guide](book-summaries-guide.md) |
 | [Handouts](https://www.impactmojo.in/handouts.html) | 84 handouts | [Guide](handouts-guide.md) |
 | [Case Challenges](https://www.impactmojo.in/challenges.html) | 25 case challenges | [Guide](challenges-guide.md) |
-| [Deep Dives](https://www.impactmojo.in/DeepDives/) | 29 deep dives | [Guide](deep-dives-guide.md) |
+| [Deep Dives](https://www.impactmojo.in/DeepDives/) | 36 deep dives | [Guide](deep-dives-guide.md) |
 | [Investigations](https://www.impactmojo.in/DataNotes/) | 19 investigations | [Guide](data-notes-guide.md) |
 | [By the Numbers](https://www.impactmojo.in/by-the-numbers/) | 43 charts, one to a page | |
 | [Dataverse](https://www.impactmojo.in/dataverse.html) | 373 datasets, APIs and tools | [Guide](dataverse-guide.md) |

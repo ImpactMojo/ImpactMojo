@@ -1,6 +1,6 @@
 # Deep Dives
 
-A [Deep Dive](https://www.impactmojo.in/DeepDives/) is a reading list built around one question. It has an opening note, readings in sections and a few sentences on why each reading is there. There are 29 deep dives, free and without an account.
+A [Deep Dive](https://www.impactmojo.in/DeepDives/) is a reading list built around one question. It has an opening note, readings in sections and a few sentences on why each reading is there. There are 36 deep dives, free and without an account.
 
 | Deep Dive | Subject | Readings |
 |---|---|---|

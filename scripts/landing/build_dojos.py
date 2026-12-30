@@ -62,7 +62,7 @@ def build():
     bar = "".join('<li style="--m:%d" class="%s"><b>%d min</b><strong>%s</strong><span>%s</span></li>' % (m, "do" if m > 15 else "", m, esc(t), esc(x)) for t, m, x in d["format"])
     who = "".join('<li class="%s">%s<div><h3>%s</h3><p>%s</p><button type="button" data-show="%s">See its %s pieces</button></div></li>' % (
         s["id"], icon(s["icon"]), esc(s["name"]), esc(s["for"]), s["id"], words(sum(1 for c, _, _ in d["sessions"] if c[:3].lower() == s["id"]))) for s in d["series"])
-    return """<header class="hero">
+    return ("""<header class="hero">
 <h1>Dojos</h1>
 <p class="lede">A dojo is a room where you practise. Each session takes one skill and ninety minutes, and you spend half of that using the skill on your own work. Choose the pieces you need and build your own list.</p>
 </header>
@@ -80,6 +80,16 @@ def build():
 <dl class="dj-sum"><div><dt>Sessions</dt><dd id="t-n">0</dd></div><div><dt>Time</dt><dd id="t-h">0 h</dd></div><div><dt>Cost</dt><dd id="t-r">&#8377;0</dd></div></dl>
 <div class="dj-go"><a class="btn" href="#ask">Ask for these sessions</a><button type="button" id="copy">Copy a link to this list</button><button type="button" id="print">Print it</button><button type="button" id="clear">Start again</button></div>
 </div></div>
+</section>
+<section class="dj-who dj-free" aria-labelledby="dj-freeh">
+<h2 id="dj-freeh">Start with a free module</h2>
+<p class="note">Do one alone in about half an hour. Then, if you like, take the group pack and run the session with your own team on a date you choose.</p>
+<ul>
+<li class="s02">@ICON<div><h3><a href="/dojos/will-it-work-here.html">Will it work here?</a></h3><p>Decide whether a programme that worked somewhere else will work in your district.</p></div></li>
+<li class="s02">@ICON<div><h3><a href="/dojos/what-else-could-explain-it.html">What else could explain it?</a></h3><p>Test a claim about cause before you repeat it.</p></div></li>
+<li class="s02">@ICON<div><h3><a href="/dojos/is-it-worth-the-money.html">Is it worth the money?</a></h3><p>Set what a programme costs beside what it changes.</p></div></li>
+</ul>
+<p class="note">A <a href="/products.html#group-packs">group pack</a> is &#8377;2,499 for up to eight people. For AI at work, there is <a href="/dojos/is-this-a-job-for-ai.html">Is this a job for AI?</a></p>
 </section>
 <section class="dj-90" aria-labelledby="dj-90h">
 <h2 id="dj-90h">Where the ninety minutes go</h2>
@@ -101,7 +111,7 @@ def build():
 </section>
 <section class="dj-ask" id="ask" aria-labelledby="dj-askh">
 <div class="dj-list"><h2 id="dj-askh">Ask for your sessions</h2>
-<p>Send us your list and we will write to you when a group opens for something on it. Groups meet every two weeks in Delhi, in Bangalore or online.</p>
+<p>Send us your list and we will write to you when a group opens for something on it. A group can meet in Delhi, in Bangalore or online.</p>
 <ol id="list"></ol>
 <p class="dj-pay"><b>%s</b> a person for each session, paid before it starts. You do not have to commit to more than one. If that is more than you can pay, tell us what would work and we will talk about it.</p>
 <figure><blockquote>Applied rationality is very much something you learn by doing, and it works best when taught in a structured environment that makes the default action to practice things.</blockquote><figcaption>Neel Nanda, Cambridge EA Rationality Workshops</figcaption></figure></div>
@@ -117,7 +127,7 @@ def build():
 <p class="note">Coming as a team, or want a session run for your office? Write to <a href="mailto:hello@impactmojo.in">hello@impactmojo.in</a>.</p>
 </form>
 </section>
-<a class="dj-bar" id="bar" href="#mine" hidden></a>""" % (sets, tabs, pieces, bar, jailed, words(len(d["series"])).capitalize(), who, price, price)
+<a class="dj-bar" id="bar" href="#mine" hidden></a>""" % (sets, tabs, pieces, bar, jailed, words(len(d["series"])).capitalize(), who, price, price)).replace("@ICON", icon(next(x["icon"] for x in d["series"] if x["id"] == "s02")))
 
 
 def main():

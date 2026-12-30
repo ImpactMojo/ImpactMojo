@@ -31,6 +31,10 @@ EXEMPT = {
     "supabase/email-templates/magic-link.html": "email body, not a browser page",
     "supabase/email-templates/invite-user.html": "email body, not a browser page",
     "supabase/email-templates/change-email.html": "email body, not a browser page",
+    "scripts/landing/dojo_modules/is-it-worth-the-money.html": "the body of a dojo module; build_dojo_modules.py wraps it in the page that carries the tag",
+    "scripts/landing/dojo_modules/is-this-a-job-for-ai.html": "the body of a dojo module; build_dojo_modules.py wraps it in the page that carries the tag",
+    "scripts/landing/dojo_modules/what-else-could-explain-it.html": "the body of a dojo module; build_dojo_modules.py wraps it in the page that carries the tag",
+    "scripts/landing/dojo_modules/will-it-work-here.html": "the body of a dojo module; build_dojo_modules.py wraps it in the page that carries the tag",
 }
 
 # <meta ... name=viewport ...> with the attributes in either order.

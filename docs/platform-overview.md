@@ -43,7 +43,7 @@ What is on ImpactMojo, section by section. The groups follow the menu at the top
 
 | Section | What it is | Guide |
 |---|---|---|
-| [Reading Companions](https://www.impactmojo.in/BookSummaries/) | 190 reading companions, arranged on ten shelves | [Reading companions](book-summaries-guide.md) |
+| [Reading Companions](https://www.impactmojo.in/BookSummaries/) | 214 reading companions, arranged on ten shelves | [Reading companions](book-summaries-guide.md) |
 | [Handouts](https://www.impactmojo.in/handouts.html) | 84 handouts to print or fill in | [Handouts](handouts-guide.md) |
 | [Investigations](https://www.impactmojo.in/DataNotes/) | One public claim at a time, followed to the public data | [Investigations](data-notes-guide.md) |
 | [Deep Dives](https://www.impactmojo.in/DeepDives/) | Annotated reading lists | [Deep Dives](deep-dives-guide.md) |

@@ -2,6 +2,29 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.463.0 - December 30, 2026 (Reading companions, Deep Dives and group practice)
+
+### For Learners
+
+- **Reading companions** has 24 new books and reports, 214 in all. They include Ramachandra Guha's Arguments with Gandhi, Krishna Kumar's What Is Worth Teaching?, Elizabeth Wayland Barber's Women's Work, Women in Early Indian Societies, The Forest Case at Thirty and State of Working India 2026.
+- **Growing old in South Asia**: A Deep Dive into pensions, care, health and the law for older people.
+- **Refugees and stateless people in South Asia**: A Deep Dive into law, aid, work, schooling and return, from the Rohingya camps to Afghans leaving Pakistan.
+- **Housing, tenure and eviction in South Asia**: A Deep Dive into renting, informal settlements, public housing and rebuilding after disasters.
+- **Adivasi and Indigenous peoples in South Asia**: A Deep Dive into recognition, forests, land, health and self-rule.
+- **Tuberculosis in South Asia**: A Deep Dive into food, household costs, private clinics, new drugs and stigma.
+- **Livestock and pastoralists in South Asia**: A Deep Dive into whether animals pay, who does the work, disease, and herders' rights.
+- **LGBTQ rights and lives in South Asia**: A Deep Dive into how people are counted, what the law says in six countries at the end of 2026, health care, hiring and family.
+- **Dojos** has three free modules you can do alone: What else could explain it?, Will it work here? and Is it worth the money? **Build Circles** has one, Is this a job for AI? A team can buy a pack to run each of them as a group for ₹2,499.
+
+### Changed
+
+- **Dojos** no longer gives a fixed timetable for sessions.
+
+### Fixed
+
+- **Migration and Development 101** corrects figures and wording that did not match their sources. (#1576)
+- **Nepal Law for NGOs and Programme Teams** corrects statements that did not match the law. (#1575)
+
 ## v10.462.0 - December 30, 2026 (A migration course, Nepal law guide and fieldwork dojos)
 
 ### For Learners

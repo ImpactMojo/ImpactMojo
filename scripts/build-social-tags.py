@@ -78,6 +78,7 @@ SECTIONS = [
     ("101-courses/", "101 Course", "#667eea"),
     ("products/notes-101/", "101 Course Notes", "#d97706"),
     ("products/", "ImpactMojo Shop", "#d97706"),
+    ("dojos/", "Free Dojo Module", "#7c3aed"),
     ("courses/", "Flagship Course", "#4f46e5"),
     ("Handouts/", "Handout", "#0891b2"),
     ("BookSummaries/", "Reading Companion", "#c026d3"),
