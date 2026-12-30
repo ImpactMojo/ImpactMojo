@@ -2,6 +2,12 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.461.0 - December 30, 2026 (Poverty figures in Development Economics 101)
+
+### Fixed
+
+- **Development Economics 101** uses the World Bank poverty lines in force since June 2025 ($3.00, $4.20 and $8.30 a day) and its current rates for India. The South Asia table gives each country's latest official poverty rate and its 2025 income per person. (#1570)
+
 ## v10.460.0 - December 30, 2026 (Guide links and current figures)
 
 ### Changed
