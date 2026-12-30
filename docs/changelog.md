@@ -2,6 +2,16 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.464.0 - December 30, 2026 (A companion on theory of change)
+
+### For Learners
+
+- **If, Then, Because (published sample)**: A reading companion to the released sample of Shashidhar S A's coming book on theory of change: seven questions, seven schools of thought, and how to write the reason behind an arrow.
+
+### Changed
+
+- **Reading companions** no longer lists A Year of Havoc. Its old address leads to the Reading Room.
+
 ## v10.463.0 - December 30, 2026 (Reading companions, Deep Dives and group practice)
 
 ### For Learners
