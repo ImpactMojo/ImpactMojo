@@ -360,7 +360,7 @@ def slides():
     # 8
     add("law", "Law", "s-law", f'''<div class="pic">{shot("law", "The law guides page, with the time limits the law sets and the filing dates coming up.")}</div>
 <div class="tx"><h2>Know which form is due and what the law asks</h2>
-<p>{words(n("law-guides")).capitalize()} {m("/law-guides/")} explain Indian law on foreign funding, CSR, workplace harassment, child protection, disability, information, land and running an NGO.</p>
+<p>{words(n("law-guides")).capitalize()} {m("/law-guides/")} explain the law for people who run programmes. Eight cover India: foreign funding, CSR, workplace harassment, child protection, disability, information, land and running an NGO. One covers Nepal.</p>
 <p>They list the steps and the dates. They do not replace advice from a lawyer.</p></div>''')
 
     # 9

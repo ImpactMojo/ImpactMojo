@@ -24,7 +24,7 @@ What is on ImpactMojo, section by section. The groups follow the menu at the top
 | [Pro Studio](https://www.impactmojo.in/premium-tools/) | 7 tools that are free to try. A paid plan lets you download the result | [Pro Studio](premium-tools-guide.md) |
 | [Survey Instruments](https://www.impactmojo.in/survey-instruments.html) | Validated scales and modules, with licence, languages and scoring | |
 | [NudgeKit](https://www.impactmojo.in/bct-repository.html) | Behaviour change techniques matched to what stands in the way | [NudgeKit](bct-repository-guide.md) |
-| [Law Guides](https://www.impactmojo.in/law-guides/) | 8 law guides for people who run organisations and programmes in India | [Law docket](judgments-standard.md) |
+| [Law Guides](https://www.impactmojo.in/law-guides/) | 9 law guides for people who run organisations and programmes, eight on India and one on Nepal | [Law docket](judgments-standard.md) |
 | [Law Docket](https://www.impactmojo.in/law-guides/development-law-docket.html) | Indian judgments since 1950, with what each changed and whether it still stands | [Law docket](judgments-standard.md) |
 | [Teach](https://www.impactmojo.in/teach.html), [LMS packages](https://www.impactmojo.in/lms-export.html), [Gradebook](https://www.impactmojo.in/gradebook.html), [Facilitator Kits](https://www.impactmojo.in/facilitator-kits/) | Everything for running a class | [Teaching](teaching-and-lms-guide.md) |
 

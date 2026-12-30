@@ -10,7 +10,7 @@ You do not need an account to read a course, play a game or use a tool.
 |---|---|
 | Learn | 23 flagship courses, 84 foundational courses in the 101 Series, a Code School, 135 games and 25 case challenges |
 | Make something | 41 Free Studio tools, 18 Practice Packs and NudgeKit |
-| Look something up | 26 data explorers, a Dataverse of 373 sources, 8 law guides, a docket of judgments and the ImpactLex glossary |
+| Look something up | 26 data explorers, a Dataverse of 373 sources, 9 law guides, a docket of judgments and the ImpactLex glossary |
 | Read | 190 reading companions, 84 handouts, Deep Dives, Investigations, Timelines and Field Notes |
 | Teach | Slide decks to present, packages for Moodle and Canvas, printed kits and a gradebook |
 

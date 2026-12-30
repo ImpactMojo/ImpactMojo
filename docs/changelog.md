@@ -7,6 +7,7 @@ What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](h
 ### For Learners
 
 - **Dojos** has 12 new practice sessions, 68 in all. A seventh series, Fieldwork & Ethics, covers survey questions, sampling, interviewing, data quality in the field, consent, and handling a safeguarding disclosure. The others practise spotting confounding, reading a regression table, writing a one-page policy brief, reading a budget, giving difficult feedback and checking AI output.
+- **Nepal Law for NGOs and Programme Teams** covers registering, foreign money, staff, harassment at work, children, surveys and information requests in Nepal.
 
 ### Changed
 

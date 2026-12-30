@@ -39,7 +39,7 @@ The numbers come from [`data/counts.json`](data/counts.json), and a check in CI 
 |---|---|
 | [Data Room](https://www.impactmojo.in/explorers.html) | 26 data explorers built on official surveys and records |
 | [Dataverse](https://www.impactmojo.in/dataverse.html) | 373 datasets, APIs and tools for research on South Asia |
-| [Law Guides](https://www.impactmojo.in/law-guides/) and [Law Docket](https://www.impactmojo.in/law-guides/development-law-docket.html) | 8 law guides, and Indian judgments since 1950 with their present status |
+| [Law Guides](https://www.impactmojo.in/law-guides/) and [Law Docket](https://www.impactmojo.in/law-guides/development-law-docket.html) | 9 law guides, and Indian judgments since 1950 with their present status |
 | [Reading Companions](https://www.impactmojo.in/BookSummaries/) | 190 reading companions to books on development, politics, caste, gender and data |
 | [Handouts](https://www.impactmojo.in/handouts.html) | 84 handouts to print |
 | [Investigations](https://www.impactmojo.in/DataNotes/), [Deep Dives](https://www.impactmojo.in/DeepDives/), [Timelines](https://www.impactmojo.in/timelines/), [Field Notes](https://www.impactmojo.in/field-notes/) | Claims checked against public data, annotated reading lists, histories, and short observations from fieldwork |

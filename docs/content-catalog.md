@@ -108,7 +108,7 @@ The main collections, with a link to each item where the list is short enough to
 
 ## Law guides
 
-8 law guides, and the [Law Docket](https://www.impactmojo.in/law-guides/development-law-docket.html) of Indian judgments.
+9 law guides, and the [Law Docket](https://www.impactmojo.in/law-guides/development-law-docket.html) of Indian judgments.
 
 - [CSR law](https://www.impactmojo.in/law-guides/csr-law-social-sector.html)
 - [Foreign contributions (FCRA)](https://www.impactmojo.in/law-guides/fcra-social-sector.html)
