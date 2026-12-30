@@ -2,7 +2,7 @@
 
 _This is a copy. [The original](https://github.com/ImpactMojo/ImpactMojo/blob/main/docs/101-decks-guide.md) is changed first._
 
-The 101 Series has 84 foundational courses. Each is a set of about a hundred slides on one topic, with South Asian examples, charts and references. They are free and need no account. Find them on the [courses page](https://www.impactmojo.in/courses/) or in the [content catalogue](https://github.com/ImpactMojo/ImpactMojo/blob/main/docs/content-catalog.md).
+The 101 Series has 85 foundational courses. Each is a set of about a hundred slides on one topic, with South Asian examples, charts and references. They are free and need no account. Find them on the [courses page](https://www.impactmojo.in/courses/) or in the [content catalogue](https://github.com/ImpactMojo/ImpactMojo/blob/main/docs/content-catalog.md).
 
 ## 101 or flagship?
 
