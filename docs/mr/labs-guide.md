@@ -16,20 +16,20 @@ ImpactMojo **३५ इंटरॅक्टिव्ह labs** देते —
 
 | Lab | तुम्ही काय तयार करता | दुवा |
 |-----|---------------|------|
-| **Theory of Change Lab** | गृहीतके, निर्देशक आणि कारणात्मक मार्गांसह एक संरचित ToC | [उघडा](/Labs/toc-lab.html) |
-| **MEL Lab** | तुमच्या कार्यक्रमासाठी एक मॉनिटरिंग, लर्निंग आणि मूल्यमापन चौकट | [उघडा](/Labs/mel-lab.html) |
-| **Design Thinking Lab** | सहानुभूती नकाशापासून प्रोटोटाइपिंगपर्यंतची मानव-केंद्रित रचना प्रक्रिया | [उघडा](/Labs/design-thinking-lab.html) |
-| **Community Development Lab** | एक सहभागी समुदाय मूल्यांकन आणि कृती योजना | [उघडा](/Labs/community-lab.html) |
-| **Risk and Mitigation Lab** | संभाव्यता, परिणाम आणि शमन धोरणांसह एक जोखीम नोंदवही | [उघडा](/Labs/risk-mitigation-lab.html) |
-| **Resource and Sustainability Lab** | एक संसाधन एकत्रीकरण आणि शाश्वतता योजना | [उघडा](/Labs/resource-sustainability-lab.html) |
-| **Impact and Partnerships Lab** | एक भागीदारी नकाशा आणि परिणाम मापन चौकट | [उघडा](/Labs/impact-partnerships-lab.html) |
+| **Theory of Change Lab** | गृहीतके, निर्देशक आणि कारणात्मक मार्गांसह एक संरचित ToC | [उघडा](https://www.impactmojo.in/labs/toc-lab.html) |
+| **MEL Lab** | तुमच्या कार्यक्रमासाठी एक मॉनिटरिंग, लर्निंग आणि मूल्यमापन चौकट | [उघडा](https://www.impactmojo.in/labs/mel-lab.html) |
+| **Design Thinking Lab** | सहानुभूती नकाशापासून प्रोटोटाइपिंगपर्यंतची मानव-केंद्रित रचना प्रक्रिया | [उघडा](https://www.impactmojo.in/labs/design-thinking-lab.html) |
+| **Community Development Lab** | एक सहभागी समुदाय मूल्यांकन आणि कृती योजना | [उघडा](https://www.impactmojo.in/labs/community-lab.html) |
+| **Risk and Mitigation Lab** | संभाव्यता, परिणाम आणि शमन धोरणांसह एक जोखीम नोंदवही | [उघडा](https://www.impactmojo.in/labs/risk-mitigation-lab.html) |
+| **Resource and Sustainability Lab** | एक संसाधन एकत्रीकरण आणि शाश्वतता योजना | [उघडा](https://www.impactmojo.in/labs/resource-sustainability-lab.html) |
+| **Impact and Partnerships Lab** | एक भागीदारी नकाशा आणि परिणाम मापन चौकट | [उघडा](https://www.impactmojo.in/labs/impact-partnerships-lab.html) |
 
 ### संवाद आणि प्रशासन Labs
 
 | Lab | तुम्ही काय तयार करता | दुवा |
 |-----|---------------|------|
-| **Storytelling Lab** | कथात्मक आराखडा आणि पुरावा एकत्रीकरणासह एक संरचित परिणाम कथा | [उघडा](/Labs/storytelling-lab.html) |
-| **Policy & Advocacy Lab** | भागधारक नकाशासह एक धोरण सारांश आणि पैरवी धोरण | [उघडा](/Labs/policy-advocacy-lab.html) |
+| **Storytelling Lab** | कथात्मक आराखडा आणि पुरावा एकत्रीकरणासह एक संरचित परिणाम कथा | [उघडा](https://www.impactmojo.in/labs/storytelling-lab.html) |
+| **Policy & Advocacy Lab** | भागधारक नकाशासह एक धोरण सारांश आणि पैरवी धोरण | [उघडा](https://www.impactmojo.in/labs/policy-advocacy-lab.html) |
 
 ---
 

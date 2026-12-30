@@ -434,8 +434,8 @@ ImpactLex (390 पद) और FieldCases (200 मामले / 117 देश) �
 
 ### Public Choice — 12वाँ प्रमुख कोर्स
 
-- [/courses/pubchoice/](/courses/pubchoice/) पर नया प्रमुख कोर्स — *Public Choice: Decisions, Incentives & Institutions*। Virginia स्कूल (rent-seeking), Bloomington स्कूल (commons), और New Institutional Economics का संश्लेषण करते 13 मॉड्यूल, भारत, बांग्लादेश, पाकिस्तान, श्रीलंका, और नेपाल के मामलों के साथ।
-- [/courses/pubchoice/lexicon.html](/courses/pubchoice/lexicon.html) पर 83-पद इंटरैक्टिव lexicon।
+- [/courses/pubchoice/](https://www.impactmojo.in/courses/pubchoice/) पर नया प्रमुख कोर्स — *Public Choice: Decisions, Incentives & Institutions*। Virginia स्कूल (rent-seeking), Bloomington स्कूल (commons), और New Institutional Economics का संश्लेषण करते 13 मॉड्यूल, भारत, बांग्लादेश, पाकिस्तान, श्रीलंका, और नेपाल के मामलों के साथ।
+- [/courses/pubchoice/lexicon.html](https://www.impactmojo.in/courses/pubchoice/lexicon.html) पर 83-पद इंटरैक्टिव lexicon।
 - 13 मॉड्यूल Supabase `course_content` तालिका में आयात किए गए (अन्य 13 प्रमुखों द्वारा उपयोग की गई परंपरा से मेल खाता है: मॉड्यूल 1 पूर्वावलोकन है, 2–13 के लिए auth आवश्यक)।
 - होमपेज प्रमुख ग्रिड, कैटलॉग फ़िल्टर (`Flagship (12)`), JSON-LD ItemList, sitemap, और search-index में जोड़ा गया।
 
@@ -497,8 +497,8 @@ Specials ड्रॉपडाउन 13 वस्तुओं की एक स�
   - Data, Power, and the Global South — *ImpactMojo Editorial*
 - **मिश्रित मीडिया**: प्रत्येक सूची पुस्तकों, पत्रों, पॉडकास्ट, डेटासेट, और लेखों पर आधारित है — केवल अकादमिक उद्धरणों पर नहीं।
 - **व्याख्यायित, केवल उद्धृत नहीं**: प्रत्येक पठन 2–4 वाक्य रखता है जो समझाते हैं कि यह क्यों मायने रखता है और यह पाठ्यक्रम में कैसे फ़िट होता है।
-- **क्यूरेटरों के लिए खुला आह्वान**: जो व्यवसायी और विद्वान एक Deep Dive क्यूरेट करना चाहते हैं वे [/contact.html?topic=DeepDive](/contact.html?topic=DeepDive) के माध्यम से पिच कर सकते हैं।
-- **सजीव**: [/DeepDives/](/DeepDives/) पर · होमपेज और Specials नेविगेशन ड्रॉपडाउन से भी लिंक किया गया।
+- **क्यूरेटरों के लिए खुला आह्वान**: जो व्यवसायी और विद्वान एक Deep Dive क्यूरेट करना चाहते हैं वे [/contact.html?topic=DeepDive](https://www.impactmojo.in/about.html#contact) के माध्यम से पिच कर सकते हैं।
+- **सजीव**: [/DeepDives/](https://www.impactmojo.in/deepdives/) पर · होमपेज और Specials नेविगेशन ड्रॉपडाउन से भी लिंक किया गया।
 
 ## v10.21.0 — April 28, 2026
 

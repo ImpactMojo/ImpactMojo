@@ -16,49 +16,49 @@ ImpactMojo **35 ఇంటరాక్టివ్ ల్యాబ్‌లను
 
 | ల్యాబ్ | మీరు ఏమి నిర్మిస్తారు | లింక్ |
 |-----|---------------|------|
-| **Theory of Change Lab** | ఊహలు, సూచికలు, మరియు కారణ మార్గాలతో కూడిన నిర్మాణాత్మక ToC | [తెరవండి](/Labs/toc-lab.html) |
-| **MLE Design Lab** | మీ కార్యక్రమం కోసం పర్యవేక్షణ, అభ్యాసం, మరియు మూల్యాంకన చట్రం | [తెరవండి](/Labs/mel-lab.html) |
-| **MEL Plan Lab** | డేటా సేకరణ షెడ్యూల్, సాధనాలు, మరియు బాధ్యతలతో పూర్తి MEL ప్రణాళిక | [తెరవండి](/Labs/mel-lab.html) |
-| **Sampling Basics (Primer)** | ఆలోచనలలో సాధారణ-భాషా పునాది — జనాభా vs నమూనా, పక్షపాతం, తప్పిదపు అంచు, క్లస్టర్లు — Studio కు ముందు Level 1 | [తెరవండి](/Labs/sampling-design-lab.html#basics) |
-| **Sampling Design Studio** | నమూనా పరిమాణాలు, డిజైన్ ఎఫెక్ట్, మరియు ప్రింట్ చేయదగిన ప్రణాళికతో ఒక సమర్థనీయ నమూనా వ్యూహం (SRS, స్తరీకృత, క్లస్టర్ లేదా మల్టీస్టేజ్) | [తెరవండి](/Labs/sampling-design-lab.html) |
-| **Survey Design Lab** | తాను చెప్పేదాన్ని కొలిచే ఒక సర్వే సాధనం — ప్రశ్న పదాలు, స్కేల్‌లు, మరియు పక్షపాత పరీక్ష | [తెరవండి](/Labs/survey-design-lab.html) |
-| **Ethics & Research Integrity Lab** | సమాచార సమ్మతి, డేటా గోప్యత, స్థానికత, మరియు నిజమైన క్షేత్రపని సందిగ్ధతలపై పరిష్కరించిన తీర్పులు | [తెరవండి](/Labs/ethics-research-lab.html) |
-| **Participatory Methods Lab** | PRA, సమాజ మ్యాపింగ్, ఫోకస్-గ్రూప్ ఫెసిలిటేషన్, మరియు భాగస్వామ్య విశ్లేషణతో అభ్యాసం | [తెరవండి](/Labs/participatory-methods-lab.html) |
-| **Data Feminism & Intersectional Analysis Lab** | జెండర్, కులం, మరియు అధికారం ద్వారా విశ్లేషించిన డేటా — డేటా జీవితచక్రం అంతటా విభజన మరియు పక్షపాత-గుర్తింపు | [తెరవండి](/Labs/data-feminism-lab.html) |
-| **Teacher Evidence Explorer** | సాక్ష్య నాణ్యత, ఖర్చు, మరియు భారత సంబంధత ద్వారా 30+ ఉపాధ్యాయ-ప్రభావ జోక్యాల వడపోసిన షార్ట్‌లిస్ట్ | [తెరవండి](/Labs/teacher-evidence-lab.html) |
+| **Theory of Change Lab** | ఊహలు, సూచికలు, మరియు కారణ మార్గాలతో కూడిన నిర్మాణాత్మక ToC | [తెరవండి](https://www.impactmojo.in/labs/toc-lab.html) |
+| **MLE Design Lab** | మీ కార్యక్రమం కోసం పర్యవేక్షణ, అభ్యాసం, మరియు మూల్యాంకన చట్రం | [తెరవండి](https://www.impactmojo.in/labs/mel-lab.html) |
+| **MEL Plan Lab** | డేటా సేకరణ షెడ్యూల్, సాధనాలు, మరియు బాధ్యతలతో పూర్తి MEL ప్రణాళిక | [తెరవండి](https://www.impactmojo.in/labs/mel-lab.html) |
+| **Sampling Basics (Primer)** | ఆలోచనలలో సాధారణ-భాషా పునాది — జనాభా vs నమూనా, పక్షపాతం, తప్పిదపు అంచు, క్లస్టర్లు — Studio కు ముందు Level 1 | [తెరవండి](https://www.impactmojo.in/labs/sampling-design-lab.html#basics) |
+| **Sampling Design Studio** | నమూనా పరిమాణాలు, డిజైన్ ఎఫెక్ట్, మరియు ప్రింట్ చేయదగిన ప్రణాళికతో ఒక సమర్థనీయ నమూనా వ్యూహం (SRS, స్తరీకృత, క్లస్టర్ లేదా మల్టీస్టేజ్) | [తెరవండి](https://www.impactmojo.in/labs/sampling-design-lab.html) |
+| **Survey Design Lab** | తాను చెప్పేదాన్ని కొలిచే ఒక సర్వే సాధనం — ప్రశ్న పదాలు, స్కేల్‌లు, మరియు పక్షపాత పరీక్ష | [తెరవండి](https://www.impactmojo.in/labs/survey-design-lab.html) |
+| **Ethics & Research Integrity Lab** | సమాచార సమ్మతి, డేటా గోప్యత, స్థానికత, మరియు నిజమైన క్షేత్రపని సందిగ్ధతలపై పరిష్కరించిన తీర్పులు | [తెరవండి](https://www.impactmojo.in/labs/ethics-research-lab.html) |
+| **Participatory Methods Lab** | PRA, సమాజ మ్యాపింగ్, ఫోకస్-గ్రూప్ ఫెసిలిటేషన్, మరియు భాగస్వామ్య విశ్లేషణతో అభ్యాసం | [తెరవండి](https://www.impactmojo.in/labs/participatory-methods-lab.html) |
+| **Data Feminism & Intersectional Analysis Lab** | జెండర్, కులం, మరియు అధికారం ద్వారా విశ్లేషించిన డేటా — డేటా జీవితచక్రం అంతటా విభజన మరియు పక్షపాత-గుర్తింపు | [తెరవండి](https://www.impactmojo.in/labs/data-feminism-lab.html) |
+| **Teacher Evidence Explorer** | సాక్ష్య నాణ్యత, ఖర్చు, మరియు భారత సంబంధత ద్వారా 30+ ఉపాధ్యాయ-ప్రభావ జోక్యాల వడపోసిన షార్ట్‌లిస్ట్ | [తెరవండి](https://www.impactmojo.in/labs/teacher-evidence-lab.html) |
 
 ### రూపకల్పన & కార్యక్రమ ల్యాబ్‌లు
 
 | ల్యాబ్ | మీరు ఏమి నిర్మిస్తారు | లింక్ |
 |-----|---------------|------|
-| **Design Thinking Lab** | ఎంపతి మ్యాపింగ్ నుండి ప్రోటోటైపింగ్ వరకు ఒక మానవ-కేంద్రిత రూపకల్పన ప్రక్రియ | [తెరవండి](/Labs/design-thinking-lab.html) |
-| **Community Development Lab** | ఒక భాగస్వామ్య సమాజ అంచనా మరియు కార్యాచరణ ప్రణాళిక | [తెరవండి](/Labs/community-lab.html) |
-| **Risk and Mitigation Lab** | సంభావ్యత, ప్రభావం, మరియు ఉపశమన వ్యూహాలతో ఒక రిస్క్ రిజిస్టర్ | [తెరవండి](/Labs/risk-mitigation-lab.html) |
-| **Resource and Sustainability Lab** | ఒక వనరు సమీకరణ మరియు నిలకడ ప్రణాళిక | [తెరవండి](/Labs/resource-sustainability-lab.html) |
-| **Impact and Partnerships Lab** | ఒక భాగస్వామ్య మ్యాపింగ్ మరియు ప్రభావ కొలత చట్రం | [తెరవండి](/Labs/impact-partnerships-lab.html) |
-| **Systems Thinking & Complexity Lab** | మీ వ్యవస్థ కోసం కారణ లూప్ రేఖాచిత్రాలు, ఐస్‌బర్గ్ మోడల్, మరియు లివరేజ్-పాయింట్ విశ్లేషణ | [తెరవండి](/Labs/systems-thinking-lab.html) |
-| **Conflict-Sensitive Programming Lab** | అనుకూలించు/నిలిపివేయు నిర్ణయ అభ్యాసంతో సంఘర్షణ కర్తలు మరియు చోదకాల Do No Harm విశ్లేషణ | [తెరవండి](/Labs/conflict-sensitive-lab.html) |
-| **Climate Risk & Adaptation Lab** | ఒక వాతావరణ దుర్బలత్వ అంచనా, ప్రమాద రిస్క్ మ్యాట్రిక్స్, మరియు సందర్భ-నిర్దిష్ట అనుకూలత ప్రణాళిక | [తెరవండి](/Labs/climate-adaptation-lab.html) |
-| **Grant Writing & Proposal Lab** | ఒక దాత-సరిపోల్చిన ప్రతిపాదన — మార్పు సిద్ధాంతం, కథనం, మరియు విశ్వసనీయ బడ్జెట్ | [తెరవండి](/Labs/grant-writing-lab.html) |
-| **Stakeholder Mapping & Power Analysis Lab** | తెలివైన జోక్య రూపకల్పన కోసం కర్తలు, ఆసక్తులు, మరియు ప్రభావం యొక్క అధికార-ఆసక్తి గ్రిడ్ | [తెరవండి](/Labs/stakeholder-mapping-lab.html) |
+| **Design Thinking Lab** | ఎంపతి మ్యాపింగ్ నుండి ప్రోటోటైపింగ్ వరకు ఒక మానవ-కేంద్రిత రూపకల్పన ప్రక్రియ | [తెరవండి](https://www.impactmojo.in/labs/design-thinking-lab.html) |
+| **Community Development Lab** | ఒక భాగస్వామ్య సమాజ అంచనా మరియు కార్యాచరణ ప్రణాళిక | [తెరవండి](https://www.impactmojo.in/labs/community-lab.html) |
+| **Risk and Mitigation Lab** | సంభావ్యత, ప్రభావం, మరియు ఉపశమన వ్యూహాలతో ఒక రిస్క్ రిజిస్టర్ | [తెరవండి](https://www.impactmojo.in/labs/risk-mitigation-lab.html) |
+| **Resource and Sustainability Lab** | ఒక వనరు సమీకరణ మరియు నిలకడ ప్రణాళిక | [తెరవండి](https://www.impactmojo.in/labs/resource-sustainability-lab.html) |
+| **Impact and Partnerships Lab** | ఒక భాగస్వామ్య మ్యాపింగ్ మరియు ప్రభావ కొలత చట్రం | [తెరవండి](https://www.impactmojo.in/labs/impact-partnerships-lab.html) |
+| **Systems Thinking & Complexity Lab** | మీ వ్యవస్థ కోసం కారణ లూప్ రేఖాచిత్రాలు, ఐస్‌బర్గ్ మోడల్, మరియు లివరేజ్-పాయింట్ విశ్లేషణ | [తెరవండి](https://www.impactmojo.in/labs/systems-thinking-lab.html) |
+| **Conflict-Sensitive Programming Lab** | అనుకూలించు/నిలిపివేయు నిర్ణయ అభ్యాసంతో సంఘర్షణ కర్తలు మరియు చోదకాల Do No Harm విశ్లేషణ | [తెరవండి](https://www.impactmojo.in/labs/conflict-sensitive-lab.html) |
+| **Climate Risk & Adaptation Lab** | ఒక వాతావరణ దుర్బలత్వ అంచనా, ప్రమాద రిస్క్ మ్యాట్రిక్స్, మరియు సందర్భ-నిర్దిష్ట అనుకూలత ప్రణాళిక | [తెరవండి](https://www.impactmojo.in/labs/climate-adaptation-lab.html) |
+| **Grant Writing & Proposal Lab** | ఒక దాత-సరిపోల్చిన ప్రతిపాదన — మార్పు సిద్ధాంతం, కథనం, మరియు విశ్వసనీయ బడ్జెట్ | [తెరవండి](https://www.impactmojo.in/labs/grant-writing-lab.html) |
+| **Stakeholder Mapping & Power Analysis Lab** | తెలివైన జోక్య రూపకల్పన కోసం కర్తలు, ఆసక్తులు, మరియు ప్రభావం యొక్క అధికార-ఆసక్తి గ్రిడ్ | [తెరవండి](https://www.impactmojo.in/labs/stakeholder-mapping-lab.html) |
 
 ### విధానం, సమాచార ప్రసారం & పాలన ల్యాబ్‌లు
 
 | ల్యాబ్ | మీరు ఏమి నిర్మిస్తారు | లింక్ |
 |-----|---------------|------|
-| **Storytelling Lab** | కథన వంపు మరియు సాక్ష్య సమన్వయంతో ఒక నిర్మాణాత్మక ప్రభావ కథ | [తెరవండి](/Labs/storytelling-lab.html) |
-| **Policy & Advocacy Lab** | భాగస్వామ్య మ్యాపింగ్‌తో ఒక విధాన సంక్షిప్తం మరియు న్యాయవాద వ్యూహం | [తెరవండి](/Labs/policy-advocacy-lab.html) |
-| **Policy Analysis Lab** | ఒక విధాన సమస్య ద్వారా తార్కికం చేయడానికి నిర్మాణాత్మక సాధనాలు | [తెరవండి](/Labs/policy-analysis-lab.html) |
-| **Policy Brief Writing Lab** | ప్రేక్షక లక్ష్యంతో మంత్రులు, అధికారులు, మరియు మీడియాను కదిలించే రెండు-పేజీల సంక్షిప్తం | [తెరవండి](/Labs/policy-brief-lab.html) |
-| **Budget & Fiscal Analysis Lab** | కేంద్ర మరియు రాష్ట్ర బడ్జెట్‌ల అభ్యాసక పఠనాలు — BE/RE/వాస్తవాలు మరియు నిధి-ప్రవాహ గుర్తింపు | [తెరవండి](/Labs/budget-fiscal-lab.html) |
-| **Digital Public Infrastructure Lab** | భారతదేశ DPI స్టాక్ యొక్క పనిచేసే మ్యాప్ — Aadhaar, UPI, DigiLocker, ABHA, ONDC — మరియు DPDP చట్టం 2023 | [తెరవండి](/Labs/dpi-lab.html) |
-| **Gender Analysis Lab** | ఇంటర్‌సెక్షనాలిటీ అంచనాతో మీ కార్యక్రమానికి వర్తింపజేసిన జెండర్ చట్రాలు | [తెరవండి](/Labs/gender-studies-lab.html) |
+| **Storytelling Lab** | కథన వంపు మరియు సాక్ష్య సమన్వయంతో ఒక నిర్మాణాత్మక ప్రభావ కథ | [తెరవండి](https://www.impactmojo.in/labs/storytelling-lab.html) |
+| **Policy & Advocacy Lab** | భాగస్వామ్య మ్యాపింగ్‌తో ఒక విధాన సంక్షిప్తం మరియు న్యాయవాద వ్యూహం | [తెరవండి](https://www.impactmojo.in/labs/policy-advocacy-lab.html) |
+| **Policy Analysis Lab** | ఒక విధాన సమస్య ద్వారా తార్కికం చేయడానికి నిర్మాణాత్మక సాధనాలు | [తెరవండి](https://www.impactmojo.in/labs/policy-analysis-lab.html) |
+| **Policy Brief Writing Lab** | ప్రేక్షక లక్ష్యంతో మంత్రులు, అధికారులు, మరియు మీడియాను కదిలించే రెండు-పేజీల సంక్షిప్తం | [తెరవండి](https://www.impactmojo.in/labs/policy-brief-lab.html) |
+| **Budget & Fiscal Analysis Lab** | కేంద్ర మరియు రాష్ట్ర బడ్జెట్‌ల అభ్యాసక పఠనాలు — BE/RE/వాస్తవాలు మరియు నిధి-ప్రవాహ గుర్తింపు | [తెరవండి](https://www.impactmojo.in/labs/budget-fiscal-lab.html) |
+| **Digital Public Infrastructure Lab** | భారతదేశ DPI స్టాక్ యొక్క పనిచేసే మ్యాప్ — Aadhaar, UPI, DigiLocker, ABHA, ONDC — మరియు DPDP చట్టం 2023 | [తెరవండి](https://www.impactmojo.in/labs/dpi-lab.html) |
+| **Gender Analysis Lab** | ఇంటర్‌సెక్షనాలిటీ అంచనాతో మీ కార్యక్రమానికి వర్తింపజేసిన జెండర్ చట్రాలు | [తెరవండి](https://www.impactmojo.in/labs/gender-studies-lab.html) |
 
 ### డేటా & కోడ్
 
 | ల్యాబ్ | మీరు ఏమి నిర్మిస్తారు | లింక్ |
 |-----|---------------|------|
-| **R & Python for Development** | అభివృద్ధి డేటా పని కోసం R మరియు Python లో లైవ్-కోడ్ నైపుణ్యం, పూర్తి సున్నా నుండి | [తెరవండి](/code/r-python.html) |
+| **R & Python for Development** | అభివృద్ధి డేటా పని కోసం R మరియు Python లో లైవ్-కోడ్ నైపుణ్యం, పూర్తి సున్నా నుండి | [తెరవండి](https://www.impactmojo.in/code/r-python.html) |
 
 ---
 

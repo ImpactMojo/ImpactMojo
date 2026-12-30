@@ -16,20 +16,20 @@ ImpactMojo **35 ஊடாடும் labs** வழங்குகிறது �
 
 | Lab | நீங்கள் எதை உருவாக்குகிறீர்கள் | இணைப்பு |
 |-----|---------------|------|
-| **Theory of Change Lab** | அனுமானங்கள், குறிகாட்டிகள் மற்றும் காரண வழிகளுடன் கூடிய ஒழுங்கமைக்கப்பட்ட ToC | [திற](/Labs/toc-lab.html) |
-| **MEL Lab** | உங்கள் திட்டத்திற்கான கண்காணிப்பு, கற்றல் மற்றும் மதிப்பீட்டுச் சட்டகம் | [திற](/Labs/mel-lab.html) |
-| **Design Thinking Lab** | பச்சாதாப வரைபடமாக்கல் முதல் முன்மாதிரி உருவாக்கம் வரையிலான மனிதன்-மைய வடிவமைப்பு செயல்முறை | [திற](/Labs/design-thinking-lab.html) |
-| **Community Development Lab** | ஒரு பங்கேற்பு சமூக மதிப்பீடு மற்றும் செயல் திட்டம் | [திற](/Labs/community-lab.html) |
-| **Risk and Mitigation Lab** | நிகழ்தகவு, தாக்கம் மற்றும் தணிப்பு உத்திகளுடன் கூடிய அபாயப் பதிவேடு | [திற](/Labs/risk-mitigation-lab.html) |
-| **Resource and Sustainability Lab** | ஒரு வள ஒருங்கிணைப்பு மற்றும் நிலைத்தன்மை திட்டம் | [திற](/Labs/resource-sustainability-lab.html) |
-| **Impact and Partnerships Lab** | ஒரு கூட்டாண்மை வரைபடமாக்கல் மற்றும் தாக்க அளவீட்டுச் சட்டகம் | [திற](/Labs/impact-partnerships-lab.html) |
+| **Theory of Change Lab** | அனுமானங்கள், குறிகாட்டிகள் மற்றும் காரண வழிகளுடன் கூடிய ஒழுங்கமைக்கப்பட்ட ToC | [திற](https://www.impactmojo.in/labs/toc-lab.html) |
+| **MEL Lab** | உங்கள் திட்டத்திற்கான கண்காணிப்பு, கற்றல் மற்றும் மதிப்பீட்டுச் சட்டகம் | [திற](https://www.impactmojo.in/labs/mel-lab.html) |
+| **Design Thinking Lab** | பச்சாதாப வரைபடமாக்கல் முதல் முன்மாதிரி உருவாக்கம் வரையிலான மனிதன்-மைய வடிவமைப்பு செயல்முறை | [திற](https://www.impactmojo.in/labs/design-thinking-lab.html) |
+| **Community Development Lab** | ஒரு பங்கேற்பு சமூக மதிப்பீடு மற்றும் செயல் திட்டம் | [திற](https://www.impactmojo.in/labs/community-lab.html) |
+| **Risk and Mitigation Lab** | நிகழ்தகவு, தாக்கம் மற்றும் தணிப்பு உத்திகளுடன் கூடிய அபாயப் பதிவேடு | [திற](https://www.impactmojo.in/labs/risk-mitigation-lab.html) |
+| **Resource and Sustainability Lab** | ஒரு வள ஒருங்கிணைப்பு மற்றும் நிலைத்தன்மை திட்டம் | [திற](https://www.impactmojo.in/labs/resource-sustainability-lab.html) |
+| **Impact and Partnerships Lab** | ஒரு கூட்டாண்மை வரைபடமாக்கல் மற்றும் தாக்க அளவீட்டுச் சட்டகம் | [திற](https://www.impactmojo.in/labs/impact-partnerships-lab.html) |
 
 ### தொடர்பு & நிர்வாக Labs
 
 | Lab | நீங்கள் எதை உருவாக்குகிறீர்கள் | இணைப்பு |
 |-----|---------------|------|
-| **Storytelling Lab** | கதையாடல் வளைவு மற்றும் சான்று ஒருங்கிணைப்புடன் கூடிய ஒழுங்கமைக்கப்பட்ட தாக்கக் கதை | [திற](/Labs/storytelling-lab.html) |
-| **Policy & Advocacy Lab** | பங்குதாரர் வரைபடமாக்கலுடன் கூடிய கொள்கைக் குறிப்பு மற்றும் வாதிடல் உத்தி | [திற](/Labs/policy-advocacy-lab.html) |
+| **Storytelling Lab** | கதையாடல் வளைவு மற்றும் சான்று ஒருங்கிணைப்புடன் கூடிய ஒழுங்கமைக்கப்பட்ட தாக்கக் கதை | [திற](https://www.impactmojo.in/labs/storytelling-lab.html) |
+| **Policy & Advocacy Lab** | பங்குதாரர் வரைபடமாக்கலுடன் கூடிய கொள்கைக் குறிப்பு மற்றும் வாதிடல் உத்தி | [திற](https://www.impactmojo.in/labs/policy-advocacy-lab.html) |
 
 ---
 

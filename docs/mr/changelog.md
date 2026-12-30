@@ -434,8 +434,8 @@ ImpactLex (390 terms) व FieldCases (200 cases / 117 countries) अचूक �
 
 ### Public Choice — 12 वा flagship कोर्स
 
-- [/courses/pubchoice/](/courses/pubchoice/) येथे नवीन flagship कोर्स — *Public Choice: Decisions, Incentives & Institutions*. 13 मॉड्यूल जे Virginia school (rent-seeking), Bloomington school (commons) व New Institutional Economics चे संश्लेषण करतात, भारत, बांगलादेश, पाकिस्तान, श्रीलंका व नेपाळ मधील केसेससह.
-- [/courses/pubchoice/lexicon.html](/courses/pubchoice/lexicon.html) येथे 83-term परस्परसंवादी lexicon.
+- [/courses/pubchoice/](https://www.impactmojo.in/courses/pubchoice/) येथे नवीन flagship कोर्स — *Public Choice: Decisions, Incentives & Institutions*. 13 मॉड्यूल जे Virginia school (rent-seeking), Bloomington school (commons) व New Institutional Economics चे संश्लेषण करतात, भारत, बांगलादेश, पाकिस्तान, श्रीलंका व नेपाळ मधील केसेससह.
+- [/courses/pubchoice/lexicon.html](https://www.impactmojo.in/courses/pubchoice/lexicon.html) येथे 83-term परस्परसंवादी lexicon.
 - 13 मॉड्यूल Supabase `course_content` टेबलमध्ये आयात केले (इतर 13 flagships वापरत असलेल्या प्रथेशी जुळते: module 1 हे preview आहे, 2–13 साठी auth आवश्यक).
 - मुखपृष्ठ flagship grid, catalog filter (`Flagship (12)`), JSON-LD ItemList, sitemap व search-index मध्ये जोडले.
 
@@ -497,8 +497,8 @@ Specials dropdown ही 13 आयटमांची एक सपाट या�
   - Data, Power, and the Global South — *ImpactMojo Editorial*
 - **मिश्र माध्यम**: प्रत्येक सूची पुस्तके, papers, podcasts, datasets व लेखांवर आधारित आहे — फक्त शैक्षणिक उद्धरणे नाहीत.
 - **टीपयुक्त, फक्त उद्धृत नाही**: प्रत्येक वाचनात 2–4 वाक्ये असतात जी ते का महत्त्वाचे आहे आणि ते अभ्यासक्रमात कसे बसते हे स्पष्ट करतात.
-- **curators साठी खुले आवाहन**: ज्या व्यवसायिक व विद्वानांना एक Deep Dive curate करायचा आहे ते [/contact.html?topic=DeepDive](/contact.html?topic=DeepDive) द्वारे प्रस्ताव देऊ शकतात.
-- **थेट**: [/DeepDives/](/DeepDives/) · मुखपृष्ठ व Specials nav dropdown वरूनही दुवा दिला.
+- **curators साठी खुले आवाहन**: ज्या व्यवसायिक व विद्वानांना एक Deep Dive curate करायचा आहे ते [/contact.html?topic=DeepDive](https://www.impactmojo.in/about.html#contact) द्वारे प्रस्ताव देऊ शकतात.
+- **थेट**: [/DeepDives/](https://www.impactmojo.in/deepdives/) · मुखपृष्ठ व Specials nav dropdown वरूनही दुवा दिला.
 
 ## v10.21.0 — April 28, 2026
 

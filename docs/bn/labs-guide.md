@@ -16,20 +16,20 @@ ImpactMojo **৩৫টি ইন্টারঅ্যাক্টিভ labs** �
 
 | Lab | আপনি কী তৈরি করেন | লিঙ্ক |
 |-----|---------------|------|
-| **Theory of Change Lab** | অনুমান, নির্দেশক ও কার্যকারণ পথসহ একটি কাঠামোবদ্ধ ToC | [খুলুন](/Labs/toc-lab.html) |
-| **MEL Lab** | আপনার কর্মসূচির জন্য একটি মনিটরিং, লার্নিং ও মূল্যায়ন কাঠামো | [খুলুন](/Labs/mel-lab.html) |
-| **Design Thinking Lab** | সহমর্মিতা ম্যাপিং থেকে প্রোটোটাইপিং পর্যন্ত একটি মানবকেন্দ্রিক ডিজাইন প্রক্রিয়া | [খুলুন](/Labs/design-thinking-lab.html) |
-| **Community Development Lab** | একটি অংশগ্রহণমূলক সম্প্রদায় মূল্যায়ন ও কর্মপরিকল্পনা | [খুলুন](/Labs/community-lab.html) |
-| **Risk and Mitigation Lab** | সম্ভাবনা, প্রভাব ও প্রশমন কৌশলসহ একটি ঝুঁকি রেজিস্টার | [খুলুন](/Labs/risk-mitigation-lab.html) |
-| **Resource and Sustainability Lab** | একটি সম্পদ সংগ্রহ ও টেকসইতা পরিকল্পনা | [খুলুন](/Labs/resource-sustainability-lab.html) |
-| **Impact and Partnerships Lab** | একটি অংশীদারিত্ব ম্যাপিং ও প্রভাব পরিমাপ কাঠামো | [খুলুন](/Labs/impact-partnerships-lab.html) |
+| **Theory of Change Lab** | অনুমান, নির্দেশক ও কার্যকারণ পথসহ একটি কাঠামোবদ্ধ ToC | [খুলুন](https://www.impactmojo.in/labs/toc-lab.html) |
+| **MEL Lab** | আপনার কর্মসূচির জন্য একটি মনিটরিং, লার্নিং ও মূল্যায়ন কাঠামো | [খুলুন](https://www.impactmojo.in/labs/mel-lab.html) |
+| **Design Thinking Lab** | সহমর্মিতা ম্যাপিং থেকে প্রোটোটাইপিং পর্যন্ত একটি মানবকেন্দ্রিক ডিজাইন প্রক্রিয়া | [খুলুন](https://www.impactmojo.in/labs/design-thinking-lab.html) |
+| **Community Development Lab** | একটি অংশগ্রহণমূলক সম্প্রদায় মূল্যায়ন ও কর্মপরিকল্পনা | [খুলুন](https://www.impactmojo.in/labs/community-lab.html) |
+| **Risk and Mitigation Lab** | সম্ভাবনা, প্রভাব ও প্রশমন কৌশলসহ একটি ঝুঁকি রেজিস্টার | [খুলুন](https://www.impactmojo.in/labs/risk-mitigation-lab.html) |
+| **Resource and Sustainability Lab** | একটি সম্পদ সংগ্রহ ও টেকসইতা পরিকল্পনা | [খুলুন](https://www.impactmojo.in/labs/resource-sustainability-lab.html) |
+| **Impact and Partnerships Lab** | একটি অংশীদারিত্ব ম্যাপিং ও প্রভাব পরিমাপ কাঠামো | [খুলুন](https://www.impactmojo.in/labs/impact-partnerships-lab.html) |
 
 ### যোগাযোগ ও শাসন Labs
 
 | Lab | আপনি কী তৈরি করেন | লিঙ্ক |
 |-----|---------------|------|
-| **Storytelling Lab** | আখ্যানের ধারা ও সাক্ষ্য একীকরণসহ একটি কাঠামোবদ্ধ প্রভাব গল্প | [খুলুন](/Labs/storytelling-lab.html) |
-| **Policy & Advocacy Lab** | স্টেকহোল্ডার ম্যাপিংসহ একটি নীতি সংক্ষিপ্তসার ও অ্যাডভোকেসি কৌশল | [খুলুন](/Labs/policy-advocacy-lab.html) |
+| **Storytelling Lab** | আখ্যানের ধারা ও সাক্ষ্য একীকরণসহ একটি কাঠামোবদ্ধ প্রভাব গল্প | [খুলুন](https://www.impactmojo.in/labs/storytelling-lab.html) |
+| **Policy & Advocacy Lab** | স্টেকহোল্ডার ম্যাপিংসহ একটি নীতি সংক্ষিপ্তসার ও অ্যাডভোকেসি কৌশল | [খুলুন](https://www.impactmojo.in/labs/policy-advocacy-lab.html) |
 
 ---
 

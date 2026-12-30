@@ -434,8 +434,8 @@ ImpactLex (390 சொற்கள்) மற்றும் FieldCases (200 வ�
 
 ### Public Choice — 12வது முதன்மைப் பாடநெறி
 
-- [/courses/pubchoice/](/courses/pubchoice/)-இல் புதிய முதன்மைப் பாடநெறி — *Public Choice: Decisions, Incentives & Institutions*. இந்தியா, பங்களாதேஷ், பாகிஸ்தான், இலங்கை மற்றும் நேபாளத்திலிருந்து வழக்குகளுடன் Virginia school (rent-seeking), Bloomington school (commons), மற்றும் New Institutional Economics-ஐ ஒருங்கிணைக்கும் 13 தொகுதிகள்.
-- [/courses/pubchoice/lexicon.html](/courses/pubchoice/lexicon.html)-இல் 83-சொல் ஊடாடும் lexicon.
+- [/courses/pubchoice/](https://www.impactmojo.in/courses/pubchoice/)-இல் புதிய முதன்மைப் பாடநெறி — *Public Choice: Decisions, Incentives & Institutions*. இந்தியா, பங்களாதேஷ், பாகிஸ்தான், இலங்கை மற்றும் நேபாளத்திலிருந்து வழக்குகளுடன் Virginia school (rent-seeking), Bloomington school (commons), மற்றும் New Institutional Economics-ஐ ஒருங்கிணைக்கும் 13 தொகுதிகள்.
+- [/courses/pubchoice/lexicon.html](https://www.impactmojo.in/courses/pubchoice/lexicon.html)-இல் 83-சொல் ஊடாடும் lexicon.
 - 13 தொகுதிகள் Supabase `course_content` அட்டவணைக்கு இறக்குமதி செய்யப்பட்டன (மற்ற 13 முதன்மைகளால் பயன்படுத்தப்படும் நியமத்துடன் பொருந்துகிறது: தொகுதி 1 முன்னோட்டம், 2–13 அங்கீகாரம் தேவை).
 - முகப்புப் பக்க முதன்மைக் கட்டம், பட்டியல் வடிகட்டி (`Flagship (12)`), JSON-LD ItemList, sitemap மற்றும் search-index-இல் இணைக்கப்பட்டது.
 
@@ -497,8 +497,8 @@ Specials கீழ்தோன்றல் 13 உருப்படிகளி�
   - Data, Power, and the Global South — *ImpactMojo Editorial*
 - **கலப்பு ஊடகம்**: ஒவ்வொரு பட்டியலும் புத்தகங்கள், ஆவணங்கள், podcasts, datasets மற்றும் கட்டுரைகளைச் சார்ந்துள்ளது — வெறும் கல்வி மேற்கோள்கள் மட்டுமல்ல.
 - **விளக்கப்பட்டது, வெறும் மேற்கோள் காட்டப்படவில்லை**: ஒவ்வொரு படிப்பும் அது ஏன் முக்கியம் மற்றும் பாடத்திட்டத்தில் எவ்வாறு பொருந்துகிறது என்பதை விளக்கும் 2–4 வாக்கியங்களைக் கொண்டுள்ளது.
-- **தொகுப்பாளர்களுக்கான திறந்த அழைப்பு**: ஒரு Deep Dive-ஐத் தொகுக்க விரும்பும் பயிற்சியாளர்கள் மற்றும் அறிஞர்கள் [/contact.html?topic=DeepDive](/contact.html?topic=DeepDive) வழியாக முன்வைக்கலாம்.
-- **இங்கே நேரலையில்**: [/DeepDives/](/DeepDives/) · முகப்புப் பக்கம் மற்றும் Specials நேவ் கீழ்தோன்றலிலிருந்தும் இணைக்கப்பட்டது.
+- **தொகுப்பாளர்களுக்கான திறந்த அழைப்பு**: ஒரு Deep Dive-ஐத் தொகுக்க விரும்பும் பயிற்சியாளர்கள் மற்றும் அறிஞர்கள் [/contact.html?topic=DeepDive](https://www.impactmojo.in/about.html#contact) வழியாக முன்வைக்கலாம்.
+- **இங்கே நேரலையில்**: [/DeepDives/](https://www.impactmojo.in/deepdives/) · முகப்புப் பக்கம் மற்றும் Specials நேவ் கீழ்தோன்றலிலிருந்தும் இணைக்கப்பட்டது.
 
 ## v10.21.0 — April 28, 2026
 

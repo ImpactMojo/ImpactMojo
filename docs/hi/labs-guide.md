@@ -16,20 +16,20 @@ ImpactMojo **35 इंटरैक्टिव labs** प्रदान कर�
 
 | Lab | आप क्या बनाते हैं | लिंक |
 |-----|---------------|------|
-| **Theory of Change Lab** | मान्यताओं, संकेतकों और कारणात्मक मार्गों के साथ एक संरचित ToC | [खोलें](/Labs/toc-lab.html) |
-| **MEL Lab** | आपके कार्यक्रम के लिए एक मॉनिटरिंग, लर्निंग और मूल्यांकन ढाँचा | [खोलें](/Labs/mel-lab.html) |
-| **Design Thinking Lab** | सहानुभूति मानचित्रण से प्रोटोटाइपिंग तक एक मानव-केंद्रित डिज़ाइन प्रक्रिया | [खोलें](/Labs/design-thinking-lab.html) |
-| **Community Development Lab** | एक सहभागी सामुदायिक आकलन और कार्य योजना | [खोलें](/Labs/community-lab.html) |
-| **Risk and Mitigation Lab** | संभावना, प्रभाव और शमन रणनीतियों के साथ एक जोखिम रजिस्टर | [खोलें](/Labs/risk-mitigation-lab.html) |
-| **Resource and Sustainability Lab** | एक संसाधन जुटाव और स्थिरता योजना | [खोलें](/Labs/resource-sustainability-lab.html) |
-| **Impact and Partnerships Lab** | एक साझेदारी मानचित्रण और प्रभाव मापन ढाँचा | [खोलें](/Labs/impact-partnerships-lab.html) |
+| **Theory of Change Lab** | मान्यताओं, संकेतकों और कारणात्मक मार्गों के साथ एक संरचित ToC | [खोलें](https://www.impactmojo.in/labs/toc-lab.html) |
+| **MEL Lab** | आपके कार्यक्रम के लिए एक मॉनिटरिंग, लर्निंग और मूल्यांकन ढाँचा | [खोलें](https://www.impactmojo.in/labs/mel-lab.html) |
+| **Design Thinking Lab** | सहानुभूति मानचित्रण से प्रोटोटाइपिंग तक एक मानव-केंद्रित डिज़ाइन प्रक्रिया | [खोलें](https://www.impactmojo.in/labs/design-thinking-lab.html) |
+| **Community Development Lab** | एक सहभागी सामुदायिक आकलन और कार्य योजना | [खोलें](https://www.impactmojo.in/labs/community-lab.html) |
+| **Risk and Mitigation Lab** | संभावना, प्रभाव और शमन रणनीतियों के साथ एक जोखिम रजिस्टर | [खोलें](https://www.impactmojo.in/labs/risk-mitigation-lab.html) |
+| **Resource and Sustainability Lab** | एक संसाधन जुटाव और स्थिरता योजना | [खोलें](https://www.impactmojo.in/labs/resource-sustainability-lab.html) |
+| **Impact and Partnerships Lab** | एक साझेदारी मानचित्रण और प्रभाव मापन ढाँचा | [खोलें](https://www.impactmojo.in/labs/impact-partnerships-lab.html) |
 
 ### संचार और शासन Labs
 
 | Lab | आप क्या बनाते हैं | लिंक |
 |-----|---------------|------|
-| **Storytelling Lab** | कथात्मक चाप और साक्ष्य एकीकरण के साथ एक संरचित प्रभाव कहानी | [खोलें](/Labs/storytelling-lab.html) |
-| **Policy & Advocacy Lab** | हितधारक मानचित्रण के साथ एक नीति संक्षेप और पैरवी रणनीति | [खोलें](/Labs/policy-advocacy-lab.html) |
+| **Storytelling Lab** | कथात्मक चाप और साक्ष्य एकीकरण के साथ एक संरचित प्रभाव कहानी | [खोलें](https://www.impactmojo.in/labs/storytelling-lab.html) |
+| **Policy & Advocacy Lab** | हितधारक मानचित्रण के साथ एक नीति संक्षेप और पैरवी रणनीति | [खोलें](https://www.impactmojo.in/labs/policy-advocacy-lab.html) |
 
 ---
 

@@ -76,12 +76,12 @@ ImpactMojo-வின் **80 அடிப்படை பாடநெறிக�
 
 | பாடநெறி | நிலை | அணுகல் |
 |--------|--------|--------|
-| MEL Fundamentals | கிடைக்கிறது | [டெக்கைப் பார்க்க](/101-courses/mel-basics.html) |
-| Qualitative Research Methods | கிடைக்கிறது | [டெக்கைப் பார்க்க](/101-courses/qual-methods.html) |
-| Observation to Insight | கிடைக்கிறது | [டெக்கைப் பார்க்க](/101-courses/obs2insight.html) |
-| Visual Ethnography | கிடைக்கிறது | [டெக்கைப் பார்க்க](/101-courses/visual-eth.html) |
-| Research Ethics | கிடைக்கிறது | [டெக்கைப் பார்க்க](/101-courses/research-ethics.html) |
-| Item Response Theory and Qualitative Assessment | கிடைக்கிறது | [டெக்கைப் பார்க்க](/101-courses/irt-basics.html) |
+| MEL Fundamentals | கிடைக்கிறது | [டெக்கைப் பார்க்க](https://www.impactmojo.in/101-courses/mel-basics.html) |
+| Qualitative Research Methods | கிடைக்கிறது | [டெக்கைப் பார்க்க](https://www.impactmojo.in/101-courses/qual-methods.html) |
+| Observation to Insight | கிடைக்கிறது | [டெக்கைப் பார்க்க](https://www.impactmojo.in/101-courses/obs2insight.html) |
+| Visual Ethnography | கிடைக்கிறது | [டெக்கைப் பார்க்க](https://www.impactmojo.in/101-courses/visual-eth.html) |
+| Research Ethics | கிடைக்கிறது | [டெக்கைப் பார்க்க](https://www.impactmojo.in/101-courses/research-ethics.html) |
+| Item Response Theory and Qualitative Assessment | கிடைக்கிறது | [டெக்கைப் பார்க்க](https://www.impactmojo.in/101-courses/irt-basics.html) |
 | BCC and Communications | விரைவில் வரும் | — |
 | Theory of Change Workbench | விரைவில் வரும் | — |
 
@@ -89,13 +89,13 @@ ImpactMojo-வின் **80 அடிப்படை பாடநெறிக�
 
 | பாடநெறி | நிலை | அணுகல் |
 |--------|--------|--------|
-| Data Literacy for Development | கிடைக்கிறது | [டெக்கைப் பார்க்க](/101-courses/data-lit.html) |
-| Data Feminism | கிடைக்கிறது | [டெக்கைப் பார்க்க](/101-courses/data-feminism.html) |
-| EDA for Humanitarian/Health/Social Data | கிடைக்கிறது | [டெக்கைப் பார்க்க](/101-courses/eda-hhs.html) |
-| Bivariate Analysis | கிடைக்கிறது | [டெக்கைப் பார்க்க](/101-courses/bi-analysis.html) |
-| Multivariate Analysis | கிடைக்கிறது | [டெக்கைப் பார்க்க](/101-courses/multivariate-basics.html) |
-| Econometrics 101 | கிடைக்கிறது | [டெக்கைப் பார்க்க](/101-courses/econometrics-101.html) |
-| Digital Development Ethics | கிடைக்கிறது | [டெக்கைப் பார்க்க](/101-courses/digital-ethics.html) |
+| Data Literacy for Development | கிடைக்கிறது | [டெக்கைப் பார்க்க](https://www.impactmojo.in/101-courses/data-lit.html) |
+| Data Feminism | கிடைக்கிறது | [டெக்கைப் பார்க்க](https://www.impactmojo.in/101-courses/data-feminism.html) |
+| EDA for Humanitarian/Health/Social Data | கிடைக்கிறது | [டெக்கைப் பார்க்க](https://www.impactmojo.in/101-courses/eda-hhs.html) |
+| Bivariate Analysis | கிடைக்கிறது | [டெக்கைப் பார்க்க](https://www.impactmojo.in/101-courses/bi-analysis.html) |
+| Multivariate Analysis | கிடைக்கிறது | [டெக்கைப் பார்க்க](https://www.impactmojo.in/101-courses/multivariate-basics.html) |
+| Econometrics 101 | கிடைக்கிறது | [டெக்கைப் பார்க்க](https://www.impactmojo.in/101-courses/econometrics-101.html) |
+| Digital Development Ethics | கிடைக்கிறது | [டெக்கைப் பார்க்க](https://www.impactmojo.in/101-courses/digital-ethics.html) |
 | Education and Pedagogy | விரைவில் வரும் | — |
 | Social Emotional Learning | விரைவில் வரும் | — |
 | Poverty and Inequality | விரைவில் வரும் | — |
@@ -109,13 +109,13 @@ ImpactMojo-வின் **80 அடிப்படை பாடநெறிக�
 
 | பாடநெறி | நிலை | அணுகல் |
 |--------|--------|--------|
-| Development Economics | கிடைக்கிறது | [டெக்கைப் பார்க்க](/101-courses/dev-economics.html) |
-| Political Economy | கிடைக்கிறது | [டெக்கைப் பார்க்க](/101-courses/pol-economy.html) |
-| Cost-Effectiveness Analysis | கிடைக்கிறது | [டெக்கைப் பார்க்க](/101-courses/cost-effectiveness.html) |
-| English for Development | கிடைக்கிறது | [டெக்கைப் பார்க்க](/101-courses/eng-dev.html) |
-| Advocacy Fundamentals | கிடைக்கிறது | [டெக்கைப் பார்க்க](/101-courses/advocacy-basics.html) |
-| Livelihoods Fundamentals | கிடைக்கிறது | [டெக்கைப் பார்க்க](/101-courses/work-labour-livelihoods.html) |
-| Climate Essentials | கிடைக்கிறது | [டெக்கைப் பார்க்க](/101-courses/climate-essentials.html) |
+| Development Economics | கிடைக்கிறது | [டெக்கைப் பார்க்க](https://www.impactmojo.in/101-courses/dev-economics.html) |
+| Political Economy | கிடைக்கிறது | [டெக்கைப் பார்க்க](https://www.impactmojo.in/101-courses/pol-economy.html) |
+| Cost-Effectiveness Analysis | கிடைக்கிறது | [டெக்கைப் பார்க்க](https://www.impactmojo.in/101-courses/cost-effectiveness.html) |
+| English for Development | கிடைக்கிறது | [டெக்கைப் பார்க்க](https://www.impactmojo.in/101-courses/eng-dev.html) |
+| Advocacy Fundamentals | கிடைக்கிறது | [டெக்கைப் பார்க்க](https://www.impactmojo.in/101-courses/advocacy-basics.html) |
+| Livelihoods Fundamentals | கிடைக்கிறது | [டெக்கைப் பார்க்க](https://www.impactmojo.in/101-courses/work-labour-livelihoods.html) |
+| Climate Essentials | கிடைக்கிறது | [டெக்கைப் பார்க்க](https://www.impactmojo.in/101-courses/climate-essentials.html) |
 | Post-Truth Politics | டெக் தயார் (PDF நிலுவையில்) | [Gamma-வில் பார்க்க](https://gamma.app/docs/07twqrzjtsnf49j) |
 | Fundraising Fundamentals | டெக் தயார் (PDF நிலுவையில்) | [Gamma-வில் பார்க்க](https://gamma.app/docs/0j6oy9d9f60xevo) |
 | Global Development Architecture | டெக் தயார் (PDF நிலுவையில்) | [Gamma-வில் பார்க்க](https://gamma.app/docs/n6gze051jrfnllw) |
@@ -142,9 +142,9 @@ ImpactMojo-வின் **80 அடிப்படை பாடநெறிக�
 ### முதன்மை அணுகல்
 
 எந்த உலாவியிலும் `/101-courses/{course-slug}.html` ஐப் பார்வையிடவும். உதாரணமாக:
-- [/101-courses/data-lit.html](/101-courses/data-lit.html) — Data Literacy for Development
-- [/101-courses/mel-basics.html](/101-courses/mel-basics.html) — MEL Fundamentals
-- [/101-courses/dev-economics.html](/101-courses/dev-economics.html) — Development Economics
+- [/101-courses/data-lit.html](https://www.impactmojo.in/101-courses/data-lit.html) — Data Literacy for Development
+- [/101-courses/mel-basics.html](https://www.impactmojo.in/101-courses/mel-basics.html) — MEL Fundamentals
+- [/101-courses/dev-economics.html](https://www.impactmojo.in/101-courses/dev-economics.html) — Development Economics
 
 ### Gamma மாற்று வழி
 

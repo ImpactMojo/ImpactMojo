@@ -8,7 +8,7 @@ VaniScribe হল ImpactMojo-র **AI-চালিত ট্রান্সক�
 
 আপনি যদি কখনো একটি ৬০-মিনিটের হিন্দি ইন্টারভিউ হাতে টাইপ করতে ৪–৬ ঘণ্টা ব্যয় করে থাকেন, তবে VaniScribe সেই বাধা দূর করার জন্যই তৈরি।
 
-**অ্যাক্সেস:** Professional টিয়ার (₹999/মাস) — [Premium দেখুন](/premium.html)
+**অ্যাক্সেস:** Professional টিয়ার (₹999/মাস) — [Premium দেখুন](https://www.impactmojo.in/premium.html)
 
 ---
 

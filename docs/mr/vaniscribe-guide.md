@@ -8,7 +8,7 @@ VaniScribe हे ImpactMojo चे **AI-आधारित प्रतिल�
 
 ६० मिनिटांची हिंदी मुलाखत हाताने टंकित करण्यात तुम्ही कधी ४–६ तास घालवले असतील, तर VaniScribe हा अडथळा दूर करण्यासाठी तयार केले आहे.
 
-**प्रवेश:** Professional स्तर (₹९९९/महिना) — [Premium पाहा](/premium.html)
+**प्रवेश:** Professional स्तर (₹९९९/महिना) — [Premium पाहा](https://www.impactmojo.in/premium.html)
 
 ---
 
