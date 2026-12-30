@@ -1,11 +1,11 @@
 ---
 name: dojo-ops
-description: Manage dojo practice sessions — add new sessions, update series, modify schedules, and maintain dojos.html. Use when the user asks to add a dojo session, update dojo content, or manage the 56-session practice program.
+description: Manage dojo practice sessions — add new sessions, update series, modify schedules, and maintain dojos.html. Use when the user asks to add a dojo session, update dojo content, or manage the 68-session practice program.
 ---
 
 # Dojo Operations Skill
 
-Manage the ImpactMojo Dojos — 56 practice-based skill sessions across 6 series for development practitioners.
+Manage the ImpactMojo Dojos: 68 practice-based skill sessions across 7 series for development practitioners.
 
 ## When to Use
 
@@ -15,16 +15,17 @@ Manage the ImpactMojo Dojos — 56 practice-based skill sessions across 6 series
 
 ## Dojo Structure
 
-### The 6 Series
+### The 7 Series
 
 | Code | Series | Sessions | Focus |
 |------|--------|----------|-------|
 | S01 | Thinking Clearly in Development | 8 | Calibrating confidence, cognitive biases, probabilistic thinking |
-| S02 | Evidence Reasoning | 9 | Statistical thinking, hypothesis testing, research design, cost-effectiveness |
-| S03 | Political Economy & Implementation | 16 | Stakeholder mapping, implementation diagnosis, scaling, adaptive management |
+| S02 | Evidence Reasoning | 12 | Statistical thinking, hypothesis testing, research design, cost-effectiveness |
+| S03 | Political Economy & Implementation | 18 | Stakeholder mapping, implementation diagnosis, scaling, adaptive management |
 | S04 | Methods That Actually Work | 9 | Field research methodologies, data collection techniques |
-| S05 | Epistemic Hygiene | 8 | Intellectual honesty, Fermi estimation, honest writing |
+| S05 | Epistemic Hygiene | 9 | Intellectual honesty, Fermi estimation, honest writing |
 | S06 | Gender, Power & Data | 6 | GESI principles, power analysis, gender-responsive data |
+| S07 | Fieldwork & Ethics | 6 | Survey questions, sampling, interviewing, field data quality, consent, safeguarding |
 
 ### Session Format
 - **Duration**: 90 minutes per session
@@ -34,14 +35,13 @@ Manage the ImpactMojo Dojos — 56 practice-based skill sessions across 6 series
 
 ## Key File
 
-`dojos.html` — main page listing all 6 series with session details.
+`dojos.html` — main page listing all 7 series with session details.
 
 ## Adding a New Session
 
-1. Open `dojos.html`
-2. Find the appropriate series section (e.g., `S01`)
-3. Add the session card following the existing HTML pattern in that series
-4. Update the session count in the stats bar at the top
+1. Add the session to `data/dojos.json` (code, name, what a person does)
+2. Run `python3 scripts/landing/build_dojos.py`; never edit `dojos.html` by hand
+3. Update the count in `catalog.html`, `data/faq.json`, `data/search-index.json` and `docs/*dojos-guide.md`
 5. Update `data/search-index.json` if the session is significant enough to be searchable
 6. Update `docs/dojos-guide.md` with the new session details
 

@@ -123,7 +123,7 @@ The main collections, with a link to each item where the list is short enough to
 
 | Collection | How many | Guide |
 |---|---|---|
-| [Reading Companions](https://www.impactmojo.in/BookSummaries/) | 191 reading companions | [Guide](book-summaries-guide.md) |
+| [Reading Companions](https://www.impactmojo.in/BookSummaries/) | 190 reading companions | [Guide](book-summaries-guide.md) |
 | [Handouts](https://www.impactmojo.in/handouts.html) | 84 handouts | [Guide](handouts-guide.md) |
 | [Case Challenges](https://www.impactmojo.in/challenges.html) | 25 case challenges | [Guide](challenges-guide.md) |
 | [Deep Dives](https://www.impactmojo.in/DeepDives/) | 29 deep dives | [Guide](deep-dives-guide.md) |

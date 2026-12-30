@@ -1,6 +1,6 @@
 # Reading Companions
 
-The [Reading Companions](https://www.impactmojo.in/BookSummaries/) are 191 reading companions to books on development, politics, data and working life. Each one sets out a book's argument in order, what it means in South Asia and where to question it.
+The [Reading Companions](https://www.impactmojo.in/BookSummaries/) are 190 reading companions to books on development, politics, data and working life. Each one sets out a book's argument in order, what it means in South Asia and where to question it.
 
 | Shelf | Companions |
 |---|---|

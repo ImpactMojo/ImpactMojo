@@ -2,6 +2,22 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.462.0 - December 30, 2026 (Fieldwork dojos and smaller corrections)
+
+### For Learners
+
+- **Dojos** has 12 new practice sessions, 68 in all. A seventh series, Fieldwork & Ethics, covers survey questions, sampling, interviewing, data quality in the field, consent, and handling a safeguarding disclosure. The others practise spotting confounding, reading a regression table, writing a one-page policy brief, reading a budget, giving difficult feedback and checking AI output.
+
+### Changed
+
+- **Ten data explorers** now state the source and year of their figures under the introduction, as the others do.
+- **The dojo guide** in English, Hindi, Bengali, Marathi, Tamil and Telugu lists the new series.
+
+### Fixed
+
+- **Real State of the Economy 2026** was listed twice in the reading companions. The fuller companion stays, the old address leads to it, and the library counts 190. (#1572)
+- **Social-Emotional Learning course** no longer offers an Excel lexicon that does not exist. (#1573)
+
 ## v10.461.0 - December 30, 2026 (Poverty figures in Development Economics 101)
 
 ### Fixed
