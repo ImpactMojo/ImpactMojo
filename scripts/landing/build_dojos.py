@@ -101,7 +101,7 @@ def build():
 </section>
 <section class="dj-ask" id="ask" aria-labelledby="dj-askh">
 <div class="dj-list"><h2 id="dj-askh">Ask for your sessions</h2>
-<p>Send us your list and we will write to you when a group opens for something on it. Groups meet every two weeks in Delhi, in Bangalore or online.</p>
+<p>Send us your list and we will write to you when a group opens for something on it. A group can meet in Delhi, in Bangalore or online.</p>
 <ol id="list"></ol>
 <p class="dj-pay"><b>%s</b> a person for each session, paid before it starts. You do not have to commit to more than one. If that is more than you can pay, tell us what would work and we will talk about it.</p>
 <figure><blockquote>Applied rationality is very much something you learn by doing, and it works best when taught in a structured environment that makes the default action to practice things.</blockquote><figcaption>Neel Nanda, Cambridge EA Rationality Workshops</figcaption></figure></div>

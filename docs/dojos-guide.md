@@ -7,7 +7,7 @@ A dojo is a short live practice session for a small group. You pick one skill, w
 | Length | 90 minutes |
 | Price | ₹1,500 per person for each session |
 | Where | Delhi, Bangalore or online |
-| When | Groups run every two weeks |
+| When | We write to you when a group opens for a session on your list |
 
 ## How the 90 minutes are used
 
