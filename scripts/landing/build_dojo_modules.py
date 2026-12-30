@@ -120,7 +120,7 @@ def build(m):
     old = ROOT / "dojos" / (m["slug"] + ".html")
     head = ('<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1.0">\n'
             '<title>%s A free dojo module | ImpactMojo</title>\n<meta name="description" content="%s">\n<link rel="canonical" href="%s">\n'
-            '<link rel="icon" href="/favicon.ico">\n<link rel="stylesheet" href="/css/fonts.css">\n<link rel="stylesheet" href="/css/site-chrome.css">\n'
+            '<link rel="icon" type="image/png" href="/assets/images/favicon.png">\n<link rel="stylesheet" href="/css/fonts.css">\n<link rel="stylesheet" href="/css/site-chrome.css">\n'
             '<link rel="stylesheet" href="/css/impact-bold.css">\n</head>' % (esc(m["title"]), esc(m["desc"]), url))
     if m["kind"] == "circle":
         head = head.replace("A free dojo module", "A free AI module")
