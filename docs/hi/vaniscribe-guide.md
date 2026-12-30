@@ -8,7 +8,7 @@ VaniScribe, ImpactMojo का **AI-संचालित ट्रांसक�
 
 अगर आपने कभी 60-मिनट के हिंदी इंटरव्यू को हाथ से टाइप करने में 4–6 घंटे बिताए हैं, तो VaniScribe उस अड़चन को मिटाने के लिए ही बनाया गया है।
 
-**पहुँच:** Professional टियर (₹999/माह) — [Premium देखें](/premium.html)
+**पहुँच:** Professional टियर (₹999/माह) — [Premium देखें](https://www.impactmojo.in/premium.html)
 
 ---
 

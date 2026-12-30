@@ -289,6 +289,11 @@ jobs:
       - name: Check absolute links to impactmojo.in
         run: python3 scripts/check-self-links.py
 
+      # Docsify reads /premium.html inside a guide as a guide of that name, so
+      # about 775 links in the translated guides opened an empty page.
+      - name: Check links from the guides
+        run: python3 scripts/check-own-links.py --docs
+
   old-names:
     name: No retired section names in page text
     runs-on: ubuntu-latest

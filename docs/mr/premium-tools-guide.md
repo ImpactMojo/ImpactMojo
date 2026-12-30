@@ -22,7 +22,7 @@ ImpactMojo ची प्रीमियम साधने ही **प्रग
 
 **हे कोणासाठी आहे:** प्रादेशिक भाषांमध्ये क्षेत्रकार्य करणारे गुणात्मक संशोधक. 60-मिनिटांची हिंदी मुलाखत हाताने प्रतिलेखित करण्यास 4–6 तास लागतात. VaniScribe हे नाटकीयरीत्या कमी करते.
 
-**प्रवेश:** Professional स्तर — [See Premium](/premium.html)
+**प्रवेश:** Professional स्तर — [See Premium](https://www.impactmojo.in/premium.html)
 
 ---
 

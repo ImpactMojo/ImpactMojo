@@ -76,12 +76,12 @@ ImpactMojo के **80 बुनियादी कोर्स** विज़�
 
 | कोर्स | स्थिति | पहुँच |
 |--------|--------|--------|
-| MEL Fundamentals | उपलब्ध | [डेक देखें](/101-courses/mel-basics.html) |
-| Qualitative Research Methods | उपलब्ध | [डेक देखें](/101-courses/qual-methods.html) |
-| Observation to Insight | उपलब्ध | [डेक देखें](/101-courses/obs2insight.html) |
-| Visual Ethnography | उपलब्ध | [डेक देखें](/101-courses/visual-eth.html) |
-| Research Ethics | उपलब्ध | [डेक देखें](/101-courses/research-ethics.html) |
-| Item Response Theory and Qualitative Assessment | उपलब्ध | [डेक देखें](/101-courses/irt-basics.html) |
+| MEL Fundamentals | उपलब्ध | [डेक देखें](https://www.impactmojo.in/101-courses/mel-basics.html) |
+| Qualitative Research Methods | उपलब्ध | [डेक देखें](https://www.impactmojo.in/101-courses/qual-methods.html) |
+| Observation to Insight | उपलब्ध | [डेक देखें](https://www.impactmojo.in/101-courses/obs2insight.html) |
+| Visual Ethnography | उपलब्ध | [डेक देखें](https://www.impactmojo.in/101-courses/visual-eth.html) |
+| Research Ethics | उपलब्ध | [डेक देखें](https://www.impactmojo.in/101-courses/research-ethics.html) |
+| Item Response Theory and Qualitative Assessment | उपलब्ध | [डेक देखें](https://www.impactmojo.in/101-courses/irt-basics.html) |
 | BCC and Communications | जल्द आ रहा है | — |
 | Theory of Change Workbench | जल्द आ रहा है | — |
 
@@ -89,13 +89,13 @@ ImpactMojo के **80 बुनियादी कोर्स** विज़�
 
 | कोर्स | स्थिति | पहुँच |
 |--------|--------|--------|
-| Data Literacy for Development | उपलब्ध | [डेक देखें](/101-courses/data-lit.html) |
-| Data Feminism | उपलब्ध | [डेक देखें](/101-courses/data-feminism.html) |
-| EDA for Humanitarian/Health/Social Data | उपलब्ध | [डेक देखें](/101-courses/eda-hhs.html) |
-| Bivariate Analysis | उपलब्ध | [डेक देखें](/101-courses/bi-analysis.html) |
-| Multivariate Analysis | उपलब्ध | [डेक देखें](/101-courses/multivariate-basics.html) |
-| Econometrics 101 | उपलब्ध | [डेक देखें](/101-courses/econometrics-101.html) |
-| Digital Development Ethics | उपलब्ध | [डेक देखें](/101-courses/digital-ethics.html) |
+| Data Literacy for Development | उपलब्ध | [डेक देखें](https://www.impactmojo.in/101-courses/data-lit.html) |
+| Data Feminism | उपलब्ध | [डेक देखें](https://www.impactmojo.in/101-courses/data-feminism.html) |
+| EDA for Humanitarian/Health/Social Data | उपलब्ध | [डेक देखें](https://www.impactmojo.in/101-courses/eda-hhs.html) |
+| Bivariate Analysis | उपलब्ध | [डेक देखें](https://www.impactmojo.in/101-courses/bi-analysis.html) |
+| Multivariate Analysis | उपलब्ध | [डेक देखें](https://www.impactmojo.in/101-courses/multivariate-basics.html) |
+| Econometrics 101 | उपलब्ध | [डेक देखें](https://www.impactmojo.in/101-courses/econometrics-101.html) |
+| Digital Development Ethics | उपलब्ध | [डेक देखें](https://www.impactmojo.in/101-courses/digital-ethics.html) |
 | Education and Pedagogy | जल्द आ रहा है | — |
 | Social Emotional Learning | जल्द आ रहा है | — |
 | Poverty and Inequality | जल्द आ रहा है | — |
@@ -109,13 +109,13 @@ ImpactMojo के **80 बुनियादी कोर्स** विज़�
 
 | कोर्स | स्थिति | पहुँच |
 |--------|--------|--------|
-| Development Economics | उपलब्ध | [डेक देखें](/101-courses/dev-economics.html) |
-| Political Economy | उपलब्ध | [डेक देखें](/101-courses/pol-economy.html) |
-| Cost-Effectiveness Analysis | उपलब्ध | [डेक देखें](/101-courses/cost-effectiveness.html) |
-| English for Development | उपलब्ध | [डेक देखें](/101-courses/eng-dev.html) |
-| Advocacy Fundamentals | उपलब्ध | [डेक देखें](/101-courses/advocacy-basics.html) |
-| Livelihoods Fundamentals | उपलब्ध | [डेक देखें](/101-courses/work-labour-livelihoods.html) |
-| Climate Essentials | उपलब्ध | [डेक देखें](/101-courses/climate-essentials.html) |
+| Development Economics | उपलब्ध | [डेक देखें](https://www.impactmojo.in/101-courses/dev-economics.html) |
+| Political Economy | उपलब्ध | [डेक देखें](https://www.impactmojo.in/101-courses/pol-economy.html) |
+| Cost-Effectiveness Analysis | उपलब्ध | [डेक देखें](https://www.impactmojo.in/101-courses/cost-effectiveness.html) |
+| English for Development | उपलब्ध | [डेक देखें](https://www.impactmojo.in/101-courses/eng-dev.html) |
+| Advocacy Fundamentals | उपलब्ध | [डेक देखें](https://www.impactmojo.in/101-courses/advocacy-basics.html) |
+| Livelihoods Fundamentals | उपलब्ध | [डेक देखें](https://www.impactmojo.in/101-courses/work-labour-livelihoods.html) |
+| Climate Essentials | उपलब्ध | [डेक देखें](https://www.impactmojo.in/101-courses/climate-essentials.html) |
 | Post-Truth Politics | डेक तैयार (PDF लंबित) | [Gamma पर देखें](https://gamma.app/docs/07twqrzjtsnf49j) |
 | Fundraising Fundamentals | डेक तैयार (PDF लंबित) | [Gamma पर देखें](https://gamma.app/docs/0j6oy9d9f60xevo) |
 | Global Development Architecture | डेक तैयार (PDF लंबित) | [Gamma पर देखें](https://gamma.app/docs/n6gze051jrfnllw) |
@@ -142,9 +142,9 @@ ImpactMojo के **80 बुनियादी कोर्स** विज़�
 ### मुख्य पहुँच
 
 किसी भी ब्राउज़र में `/101-courses/{course-slug}.html` पर जाएँ। उदाहरण के लिए:
-- [/101-courses/data-lit.html](/101-courses/data-lit.html) — Data Literacy for Development
-- [/101-courses/mel-basics.html](/101-courses/mel-basics.html) — MEL Fundamentals
-- [/101-courses/dev-economics.html](/101-courses/dev-economics.html) — Development Economics
+- [/101-courses/data-lit.html](https://www.impactmojo.in/101-courses/data-lit.html) — Data Literacy for Development
+- [/101-courses/mel-basics.html](https://www.impactmojo.in/101-courses/mel-basics.html) — MEL Fundamentals
+- [/101-courses/dev-economics.html](https://www.impactmojo.in/101-courses/dev-economics.html) — Development Economics
 
 ### Gamma फ़ॉलबैक
 

@@ -6,7 +6,7 @@ ImpactMojo की प्रेस किट पत्रकारों, सा�
 
 ## प्रेस किट में क्या है
 
-प्रेस किट पेज ([ImpactMojo_PressKit.html](/ImpactMojo_PressKit.html)) में शामिल है:
+प्रेस किट पेज ([ImpactMojo_PressKit.html](https://www.impactmojo.in/impactmojo_presskit.html)) में शामिल है:
 
 - **ब्रांड एसेट** — लोगो, रंग पैलेट और टाइपोग्राफ़ी दिशानिर्देश
 - **मुख्य तथ्य** — प्लेटफ़ॉर्म के आँकड़े, मिशन वक्तव्य और स्थापना की कहानी

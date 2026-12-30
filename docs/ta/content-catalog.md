@@ -12,15 +12,15 @@
 
 | # | பாடநெறி | பாதை | தொகுதிகள் | சொல்லகராதி | இணைப்பு |
 |---|--------|-------|---------|---------|------|
-| 1 | Gandhi's Political Thought: Philosophy for Praxis | Philosophy & Governance | 13 | 55 terms | [Open](/courses/gandhi/) |
-| 2 | Understanding Development: An Economics Perspective | Policy & Economics | 13 | 63 terms | [Open](/courses/devecon/) |
-| 3 | Seeing Data: Visualization for Impact | Data & Technology | 13 | — | [Open](/courses/dataviz/) |
-| 4 | AI for Impact: Data Monitoring & Evaluation | Data & Technology | 13 | 50 terms | [Open](/courses/devai/) |
-| 5 | MEL for Development: Monitoring, Evaluation & Learning | MEL & Research | 13 | 65 terms | [Open](/courses/mel/) |
-| 6 | Politics of Aspiration: Rights, Insurance & Social Mobility | Policy & Economics | 13 | 98 terms | [Open](/courses/poa/) |
-| 7 | Media for Development: Communication, Power & Practice | Health & Communication | 12 | 65 terms | [Open](/courses/media/) |
-| 8 | Social-Emotional Learning for Development | Health & Communication | 12 | — | [Open](/courses/sel/) |
-| 9 | Law & Development: Constitution, Rights & Justice | Philosophy & Governance | 12 | — | [Open](/courses/law/) |
+| 1 | Gandhi's Political Thought: Philosophy for Praxis | Philosophy & Governance | 13 | 55 terms | [Open](https://www.impactmojo.in/courses/gandhi/) |
+| 2 | Understanding Development: An Economics Perspective | Policy & Economics | 13 | 63 terms | [Open](https://www.impactmojo.in/courses/devecon/) |
+| 3 | Seeing Data: Visualization for Impact | Data & Technology | 13 | — | [Open](https://www.impactmojo.in/courses/dataviz/) |
+| 4 | AI for Impact: Data Monitoring & Evaluation | Data & Technology | 13 | 50 terms | [Open](https://www.impactmojo.in/courses/devai/) |
+| 5 | MEL for Development: Monitoring, Evaluation & Learning | MEL & Research | 13 | 65 terms | [Open](https://www.impactmojo.in/courses/mel/) |
+| 6 | Politics of Aspiration: Rights, Insurance & Social Mobility | Policy & Economics | 13 | 98 terms | [Open](https://www.impactmojo.in/courses/poa/) |
+| 7 | Media for Development: Communication, Power & Practice | Health & Communication | 12 | 65 terms | [Open](https://www.impactmojo.in/courses/media/) |
+| 8 | Social-Emotional Learning for Development | Health & Communication | 12 | — | [Open](https://www.impactmojo.in/courses/sel/) |
+| 9 | Law & Development: Constitution, Rights & Justice | Philosophy & Governance | 12 | — | [Open](https://www.impactmojo.in/courses/law/) |
 
 ---
 
@@ -30,13 +30,13 @@ Specials-ன் கீழ் உள்ள ஊடாடும் புத்த�
 
 | # | புத்தகம் | ஆசிரியர் | அத்தியாயங்கள் | வகை | இணைப்பு |
 |---|------|--------|----------|----------|------|
-| 1 | The Handbook of Social Protection | Hanna & Olken (MIT Press 2026) | 30+ | Social Protection | [Open](/BookSummaries/handbook-social-protection-companion.html) |
-| 2 | Development Economics | Debraj Ray (Princeton 1998) | 18 | Development Economics | [Open](/BookSummaries/debraj-ray-companion.html) |
-| 3 | Design Thinking: A Guide to Creative Problem Solving | Andrew Pressman (Routledge 2019) | 10 | Design & Innovation | [Open](/BookSummaries/dt-companion.html) |
-| 4 | Basic Econometrics | Gujarati & Porter (McGraw-Hill) | 22 | Econometrics | [Open](/BookSummaries/basic-econometrics-companion.html) |
-| 5 | Econometrics by Example | Gujarati (Palgrave Macmillan) | 20 | Econometrics | [Open](/BookSummaries/econometrics-by-example-companion.html) |
-| 6 | Principles for Navigating Big Debt Crises | Ray Dalio (2018) | 3 Parts | Development Economics | [Open](/BookSummaries/dalio-big-debt-crises-companion.html) |
-| 7 | Storytelling to Accelerate Climate Solutions | Coren & Wang (Springer 2024) | 20 | Communication | [Open](/BookSummaries/storytelling-climate-solutions-companion.html) |
+| 1 | The Handbook of Social Protection | Hanna & Olken (MIT Press 2026) | 30+ | Social Protection | [Open](https://www.impactmojo.in/booksummaries/handbook-social-protection-companion.html) |
+| 2 | Development Economics | Debraj Ray (Princeton 1998) | 18 | Development Economics | [Open](https://www.impactmojo.in/booksummaries/debraj-ray-companion.html) |
+| 3 | Design Thinking: A Guide to Creative Problem Solving | Andrew Pressman (Routledge 2019) | 10 | Design & Innovation | [Open](https://www.impactmojo.in/booksummaries/dt-companion.html) |
+| 4 | Basic Econometrics | Gujarati & Porter (McGraw-Hill) | 22 | Econometrics | [Open](https://www.impactmojo.in/booksummaries/basic-econometrics-companion.html) |
+| 5 | Econometrics by Example | Gujarati (Palgrave Macmillan) | 20 | Econometrics | [Open](https://www.impactmojo.in/booksummaries/econometrics-by-example-companion.html) |
+| 6 | Principles for Navigating Big Debt Crises | Ray Dalio (2018) | 3 Parts | Development Economics | [Open](https://www.impactmojo.in/booksummaries/dalio-big-debt-crises-companion.html) |
+| 7 | Storytelling to Accelerate Climate Solutions | Coren & Wang (Springer 2024) | 20 | Communication | [Open](https://www.impactmojo.in/booksummaries/storytelling-climate-solutions-companion.html) |
 
 ---
 
@@ -48,72 +48,72 @@ Specials-ன் கீழ் உள்ள ஊடாடும் புத்த�
 
 | பாடநெறி | இணைப்பு |
 |--------|------|
-| MEL Basics 101 | [Open](/101-courses/mel-basics.html) |
-| Theory of Change 101 | [Open](/101-courses/toc-workbench.html) |
-| Qualitative Methods 101 | [Open](/101-courses/qual-methods.html) |
+| MEL Basics 101 | [Open](https://www.impactmojo.in/101-courses/mel-basics.html) |
+| Theory of Change 101 | [Open](https://www.impactmojo.in/101-courses/toc-workbench.html) |
+| Qualitative Methods 101 | [Open](https://www.impactmojo.in/101-courses/qual-methods.html) |
 | Survey Design 101 | Coming Soon |
-| Research Ethics 101 | [Open](/101-courses/research-ethics.html) |
+| Research Ethics 101 | [Open](https://www.impactmojo.in/101-courses/research-ethics.html) |
 | Mixed Methods 101 | Coming Soon |
 | Impact Evaluation 101 | Coming Soon |
-| Community Development 101 | [Open](/101-courses/community-dev.html) |
-| English for Development 101 | [Open](/101-courses/eng-dev.html) |
+| Community Development 101 | [Open](https://www.impactmojo.in/101-courses/community-dev.html) |
+| English for Development 101 | [Open](https://www.impactmojo.in/101-courses/eng-dev.html) |
 
 ### Data & Technology
 
 | பாடநெறி | இணைப்பு |
 |--------|------|
-| Data Literacy 101 | [Open](/101-courses/data-lit.html) |
-| Econometrics 101 | [Open](/101-courses/econometrics-101.html) |
-| Exploratory Data Analysis 101 | [Open](/101-courses/eda-hhs.html) |
-| Bivariate Analysis 101 | [Open](/101-courses/bi-analysis.html) |
-| Item Response Theory 101 | [Open](/101-courses/irt-basics.html) |
-| Multivariate Analysis 101 | [Open](/101-courses/multivariate-basics.html) |
-| Observation to Insight 101 | [Open](/101-courses/obs2insight.html) |
+| Data Literacy 101 | [Open](https://www.impactmojo.in/101-courses/data-lit.html) |
+| Econometrics 101 | [Open](https://www.impactmojo.in/101-courses/econometrics-101.html) |
+| Exploratory Data Analysis 101 | [Open](https://www.impactmojo.in/101-courses/eda-hhs.html) |
+| Bivariate Analysis 101 | [Open](https://www.impactmojo.in/101-courses/bi-analysis.html) |
+| Item Response Theory 101 | [Open](https://www.impactmojo.in/101-courses/irt-basics.html) |
+| Multivariate Analysis 101 | [Open](https://www.impactmojo.in/101-courses/multivariate-basics.html) |
+| Observation to Insight 101 | [Open](https://www.impactmojo.in/101-courses/obs2insight.html) |
 
 ### Policy & Economics
 
 | பாடநெறி | இணைப்பு |
 |--------|------|
-| Development Economics 101 | [Open](/101-courses/dev-economics.html) |
-| Global Development Governance 101 | [Open](/101-courses/dev-architecture.html) |
-| Fundraising Basics 101 | [Open](/101-courses/fundraising-basics.html) |
-| Decent Work For All 101 | [Open](/101-courses/work-labour-livelihoods.html) |
-| Cost Effectiveness 101 | [Open](/101-courses/cost-effectiveness.html) |
-| Economics for Policy Practitioners 101 | [Open](/101-courses/pol-economy.html) |
-| Decolonial Development 101 | [Open](/101-courses/decolonize-dev.html) |
+| Development Economics 101 | [Open](https://www.impactmojo.in/101-courses/dev-economics.html) |
+| Global Development Governance 101 | [Open](https://www.impactmojo.in/101-courses/dev-architecture.html) |
+| Fundraising Basics 101 | [Open](https://www.impactmojo.in/101-courses/fundraising-basics.html) |
+| Decent Work For All 101 | [Open](https://www.impactmojo.in/101-courses/work-labour-livelihoods.html) |
+| Cost Effectiveness 101 | [Open](https://www.impactmojo.in/101-courses/cost-effectiveness.html) |
+| Economics for Policy Practitioners 101 | [Open](https://www.impactmojo.in/101-courses/pol-economy.html) |
+| Decolonial Development 101 | [Open](https://www.impactmojo.in/101-courses/decolonize-dev.html) |
 
 ### Gender & Equity
 
 | பாடநெறி | இணைப்பு |
 |--------|------|
-| Gender Studies | [Open](/courses/gender/) |
-| Women's Economic Empowerment 101 | [Open](/101-courses/wee-studies.html) |
-| Marginalised Identities 101 | [Open](/101-courses/social-margins.html) |
-| Data Feminism 101 | [Open](/101-courses/data-feminism.html) |
+| Gender Studies | [Open](https://www.impactmojo.in/courses/gender/) |
+| Women's Economic Empowerment 101 | [Open](https://www.impactmojo.in/101-courses/wee-studies.html) |
+| Marginalised Identities 101 | [Open](https://www.impactmojo.in/101-courses/social-margins.html) |
+| Data Feminism 101 | [Open](https://www.impactmojo.in/101-courses/data-feminism.html) |
 
 ### Health & Communication
 
 | பாடநெறி | இணைப்பு |
 |--------|------|
-| Public Health 101 | [Open](/101-courses/pub-health-basics.html) |
-| Visual Ethnography 101 | [Open](/101-courses/visual-eth.html) |
-| SRHR Basics 101 | [Open](/101-courses/SRHR-basics.html) |
-| Care Economy 101 | [Open](/101-courses/care-economy-101.html) |
-| SEL Basics 101 | [Open](/101-courses/sel-basics.html) |
-| Education and Pedagogy 101 | [Open](/101-courses/edu-pedagogy.html) |
-| Livelihoods 101 | [Open](/101-courses/work-labour-livelihoods.html) |
-| BCC Programming 101 | [Open](/101-courses/bcc-comms.html) |
+| Public Health 101 | [Open](https://www.impactmojo.in/101-courses/pub-health-basics.html) |
+| Visual Ethnography 101 | [Open](https://www.impactmojo.in/101-courses/visual-eth.html) |
+| SRHR Basics 101 | [Open](https://www.impactmojo.in/101-courses/srhr-basics.html) |
+| Care Economy 101 | [Open](https://www.impactmojo.in/101-courses/care-economy-101.html) |
+| SEL Basics 101 | [Open](https://www.impactmojo.in/101-courses/sel-basics.html) |
+| Education and Pedagogy 101 | [Open](https://www.impactmojo.in/101-courses/edu-pedagogy.html) |
+| Livelihoods 101 | [Open](https://www.impactmojo.in/101-courses/work-labour-livelihoods.html) |
+| BCC Programming 101 | [Open](https://www.impactmojo.in/101-courses/bcc-comms.html) |
 
 ### Philosophy & Governance
 
 | பாடநெறி | இணைப்பு |
 |--------|------|
-| Environmental Justice 101 | [Open](/101-courses/env-justice.html) |
-| Post Truth Politics 101 | [Open](/101-courses/post-truth-101.html) |
-| Digital Ethics 101 | [Open](/101-courses/digital-ethics.html) |
-| Indian Constitution 101 | [Open](/101-courses/ind-constitution.html) |
-| Advocacy & Communications 101 | [Open](/101-courses/advocacy-basics.html) |
-| Inequality Basics 101 | [Open](/101-courses/inequality-basics.html) |
+| Environmental Justice 101 | [Open](https://www.impactmojo.in/101-courses/env-justice.html) |
+| Post Truth Politics 101 | [Open](https://www.impactmojo.in/101-courses/post-truth-101.html) |
+| Digital Ethics 101 | [Open](https://www.impactmojo.in/101-courses/digital-ethics.html) |
+| Indian Constitution 101 | [Open](https://www.impactmojo.in/101-courses/ind-constitution.html) |
+| Advocacy & Communications 101 | [Open](https://www.impactmojo.in/101-courses/advocacy-basics.html) |
+| Inequality Basics 101 | [Open](https://www.impactmojo.in/101-courses/inequality-basics.html) |
 
 ---
 
@@ -123,16 +123,16 @@ Specials-ன் கீழ் உள்ள ஊடாடும் புத்த�
 
 | # | Lab | பாதை | இணைப்பு |
 |---|-----|-------|------|
-| 1 | Theory of Change Lab | MEL | [Open](/Labs/toc-lab.html) |
-| 2 | MEL Lab | MEL | [Open](/Labs/mel-lab.html) |
-| 4 | Storytelling Lab | Health & Communication | [Open](/Labs/storytelling-lab.html) |
-| 5 | Design Thinking Lab | MEL | [Open](/Labs/design-thinking-lab.html) |
-| 6 | Community Development Lab | MEL | [Open](/Labs/community-lab.html) |
-| 7 | Policy & Advocacy Lab | Philosophy & Governance | [Open](/Labs/policy-advocacy-lab.html) |
-| 8 | Risk and Mitigation Lab | MEL | [Open](/Labs/risk-mitigation-lab.html) |
-| 9 | Resource and Sustainability Lab | MEL | [Open](/Labs/resource-sustainability-lab.html) |
-| 10 | Impact and Partnerships Lab | MEL | [Open](/Labs/impact-partnerships-lab.html) |
-| 11 | Gender Studies Lab | Gender & Equity | [Open](/Labs/gender-studies-lab.html) |
+| 1 | Theory of Change Lab | MEL | [Open](https://www.impactmojo.in/labs/toc-lab.html) |
+| 2 | MEL Lab | MEL | [Open](https://www.impactmojo.in/labs/mel-lab.html) |
+| 4 | Storytelling Lab | Health & Communication | [Open](https://www.impactmojo.in/labs/storytelling-lab.html) |
+| 5 | Design Thinking Lab | MEL | [Open](https://www.impactmojo.in/labs/design-thinking-lab.html) |
+| 6 | Community Development Lab | MEL | [Open](https://www.impactmojo.in/labs/community-lab.html) |
+| 7 | Policy & Advocacy Lab | Philosophy & Governance | [Open](https://www.impactmojo.in/labs/policy-advocacy-lab.html) |
+| 8 | Risk and Mitigation Lab | MEL | [Open](https://www.impactmojo.in/labs/risk-mitigation-lab.html) |
+| 9 | Resource and Sustainability Lab | MEL | [Open](https://www.impactmojo.in/labs/resource-sustainability-lab.html) |
+| 10 | Impact and Partnerships Lab | MEL | [Open](https://www.impactmojo.in/labs/impact-partnerships-lab.html) |
+| 11 | Gender Studies Lab | Gender & Equity | [Open](https://www.impactmojo.in/labs/gender-studies-lab.html) |
 
 ---
 
@@ -144,28 +144,28 @@ Specials-ன் கீழ் உள்ள ஊடாடும் புத்த�
 
 | # | விளையாட்டு | விளக்கம் | AI Agents | இணைப்பு |
 |---|------|-------------|-----------|------|
-| 1 | Public Good Game | Free-rider சிக்கல் மற்றும் கூட்டுச் செயல்பாடு | Meera, Arjun, Fatima, Ravi | [Play](/Games/public-good-game.html) |
-| 2 | Prisoners' Dilemma | மூலோபாய ஒன்றுசார்தல் மற்றும் நம்பிக்கை | Sunita, Vikram, Lakshmi, Deepak | [Play](/Games/prisoners-dilemma-game.html) |
-| 3 | Commons Crisis Game | பொதுவளத்தின் சோகம் மற்றும் ஆளுகை | Priya, Raj, Ananya, Karthik | [Play](/Games/commons-crisis-game.html) |
-| 4 | Cooperation Paradox | Nash equilibrium vs Pareto efficiency | Imran, Reshma | [Play](/Games/cooperation-paradox-game.html) |
-| 5 | Opportunity Cost Game | வரவுசெலவு ஒதுக்கீடு மற்றும் குறையும் வருவாய் | Pallavi, Suresh | [Play](/Games/opportunity-cost-game.html) |
-| 6 | Risk & Reward Explorer | Prospect theory மற்றும் framing effects | Sanjay, Pooja, Arun | [Play](/Games/risk-reward-game.html) |
-| 7 | Bidding Wars Game | ஏல கோட்பாடு மற்றும் winner's curse | Nandini, Sameer, Zara | [Play](/Games/bidding-wars-game.html) |
-| 8 | Information Asymmetry | Lemons சிக்கல், signaling, சரிபார்ப்பு | Kavitha, Mohan, Aisha | [Play](/Games/info-asymmetry-game.html) |
-| 9 | Network Effects Game | தளம் ஏற்பு மற்றும் critical mass | Tanvi, Harish, Divya | [Play](/Games/network-effects-game.html) |
-| 10 | Externality Game | Pigouvian வரி மற்றும் சந்தை தோல்வி | Ashok, Nalini, Bina | [Play](/Games/externality-game.html) |
-| 11 | The Real Middle | இந்தியாவில் வருமான ஏற்றத்தாழ்வு இயக்கவியல் | 5 simulated households | [Play](/Games/real-middle-india.html) |
-| 12 | Econ Concepts Puzzle | 12 பொருளாதார மூளைச்சலவைகள் | — | [Play](/Games/econ-concepts-game.html) |
-| 13 | Climate Action Game | காலநிலைக் கொள்கை வர்த்தக-பரிமாற்றங்கள் மற்றும் தழுவல் | — | [Play](/Games/climate-action-game.html) |
-| 14 | Gender Equity Game | பாலின வரவுசெலவு மற்றும் சமத்துவ முடிவுகள் | — | [Play](/Games/gender-equity-game.html) |
-| 15 | Public Health Game | பொது சுகாதார வள ஒதுக்கீடு | — | [Play](/Games/public-health-game.html) |
-| 16 | Digital Ethics Game | தொழில்நுட்பம் மற்றும் தரவில் நெறிமுறை சிக்கல்கள் | — | [Play](/Games/digital-ethics-game.html) |
+| 1 | Public Good Game | Free-rider சிக்கல் மற்றும் கூட்டுச் செயல்பாடு | Meera, Arjun, Fatima, Ravi | [Play](https://www.impactmojo.in/games/public-good-game.html) |
+| 2 | Prisoners' Dilemma | மூலோபாய ஒன்றுசார்தல் மற்றும் நம்பிக்கை | Sunita, Vikram, Lakshmi, Deepak | [Play](https://www.impactmojo.in/games/prisoners-dilemma-game.html) |
+| 3 | Commons Crisis Game | பொதுவளத்தின் சோகம் மற்றும் ஆளுகை | Priya, Raj, Ananya, Karthik | [Play](https://www.impactmojo.in/games/commons-crisis-game.html) |
+| 4 | Cooperation Paradox | Nash equilibrium vs Pareto efficiency | Imran, Reshma | [Play](https://www.impactmojo.in/games/cooperation-paradox-game.html) |
+| 5 | Opportunity Cost Game | வரவுசெலவு ஒதுக்கீடு மற்றும் குறையும் வருவாய் | Pallavi, Suresh | [Play](https://www.impactmojo.in/games/opportunity-cost-game.html) |
+| 6 | Risk & Reward Explorer | Prospect theory மற்றும் framing effects | Sanjay, Pooja, Arun | [Play](https://www.impactmojo.in/games/risk-reward-game.html) |
+| 7 | Bidding Wars Game | ஏல கோட்பாடு மற்றும் winner's curse | Nandini, Sameer, Zara | [Play](https://www.impactmojo.in/games/bidding-wars-game.html) |
+| 8 | Information Asymmetry | Lemons சிக்கல், signaling, சரிபார்ப்பு | Kavitha, Mohan, Aisha | [Play](https://www.impactmojo.in/games/info-asymmetry-game.html) |
+| 9 | Network Effects Game | தளம் ஏற்பு மற்றும் critical mass | Tanvi, Harish, Divya | [Play](https://www.impactmojo.in/games/network-effects-game.html) |
+| 10 | Externality Game | Pigouvian வரி மற்றும் சந்தை தோல்வி | Ashok, Nalini, Bina | [Play](https://www.impactmojo.in/games/externality-game.html) |
+| 11 | The Real Middle | இந்தியாவில் வருமான ஏற்றத்தாழ்வு இயக்கவியல் | 5 simulated households | [Play](https://www.impactmojo.in/games/real-middle-india.html) |
+| 12 | Econ Concepts Puzzle | 12 பொருளாதார மூளைச்சலவைகள் | — | [Play](https://www.impactmojo.in/games/econ-concepts-game.html) |
+| 13 | Climate Action Game | காலநிலைக் கொள்கை வர்த்தக-பரிமாற்றங்கள் மற்றும் தழுவல் | — | [Play](https://www.impactmojo.in/games/climate-action-game.html) |
+| 14 | Gender Equity Game | பாலின வரவுசெலவு மற்றும் சமத்துவ முடிவுகள் | — | [Play](https://www.impactmojo.in/games/gender-equity-game.html) |
+| 15 | Public Health Game | பொது சுகாதார வள ஒதுக்கீடு | — | [Play](https://www.impactmojo.in/games/public-health-game.html) |
+| 16 | Digital Ethics Game | தொழில்நுட்பம் மற்றும் தரவில் நெறிமுறை சிக்கல்கள் | — | [Play](https://www.impactmojo.in/games/digital-ethics-game.html) |
 
 ---
 
 ## Handouts (84 HTML pages)
 
-கற்றல் பாதையின்படி ஒழுங்கமைக்கப்பட்ட பதிவிறக்கம் செய்யக்கூடிய குறிப்புத் தாள்கள். அனைத்தையும் [Handouts Index](/handouts.html) இல் உலாவவும்.
+கற்றல் பாதையின்படி ஒழுங்கமைக்கப்பட்ட பதிவிறக்கம் செய்யக்கூடிய குறிப்புத் தாள்கள். அனைத்தையும் [Handouts Index](https://www.impactmojo.in/handouts.html) இல் உலாவவும்.
 
 ### Data & Technology Track
 
@@ -250,13 +250,13 @@ Specials-ன் கீழ் உள்ள ஊடாடும் புத்த�
 
 | # | கருவி | அடுக்கு | விளக்கம் | இணைப்பு |
 |---|------|------|-------------|------|
-| 1 | RQ Builder Pro | Practitioner | PICO/SPIDER framing உடன் வழிநடத்தப்படும் ஆராய்ச்சிக் கேள்வி உருவாக்கி | [Premium](/premium.html) |
-| 2 | TOC Workbench Pro | Practitioner | assumption mapping மற்றும் PDF/PNG ஏற்றுமதியுடன் மேம்பட்ட ToC உருவாக்கம் | [Premium](/premium.html) |
+| 1 | RQ Builder Pro | Practitioner | PICO/SPIDER framing உடன் வழிநடத்தப்படும் ஆராய்ச்சிக் கேள்வி உருவாக்கி | [Premium](https://www.impactmojo.in/premium.html) |
+| 2 | TOC Workbench Pro | Practitioner | assumption mapping மற்றும் PDF/PNG ஏற்றுமதியுடன் மேம்பட்ட ToC உருவாக்கம் | [Premium](https://www.impactmojo.in/premium.html) |
 | 3 | Field Notes from a Development Economist | Professional | உண்மையான திட்டங்கள் மற்றும் வர்த்தக-பரிமாற்றங்களின் திரைக்குப் பின்னால் பகுப்பாய்வு | [Open](https://impactmojo-field-notes-pro.netlify.app/) |
-| 4 | Qualitative Research Lab | Professional | AI-உதவி கருப்பொருள் coding மற்றும் memo உருவாக்கம் | [Premium](/premium.html) |
-| 5 | Statistical Code Converter Pro | Professional | regression diagnostics மற்றும் power analysis உடன் R, Stata, SPSS & Python இடையே குறியீட்டை மொழிபெயர்க்கவும் | [Premium](/premium.html) |
+| 4 | Qualitative Research Lab | Professional | AI-உதவி கருப்பொருள் coding மற்றும் memo உருவாக்கம் | [Premium](https://www.impactmojo.in/premium.html) |
+| 5 | Statistical Code Converter Pro | Professional | regression diagnostics மற்றும் power analysis உடன் R, Stata, SPSS & Python இடையே குறியீட்டை மொழிபெயர்க்கவும் | [Premium](https://www.impactmojo.in/premium.html) |
 | 6 | DevData Practice | Professional | 840k+ வரிசை யதார்த்த வளர்ச்சித் தரவுடன் 36 dataset generators | [Open](https://impactmojo-devdata-pro.netlify.app/) |
-| 7 | VaniScribe: AI Transcription | Professional | 10+ தென்னாசிய மொழிகளில் நேர்காணல்களை transcribe செய்யவும் | [Premium](/premium.html) |
+| 7 | VaniScribe: AI Transcription | Professional | 10+ தென்னாசிய மொழிகளில் நேர்காணல்களை transcribe செய்யவும் | [Premium](https://www.impactmojo.in/premium.html) |
 | 8 | Visualization Cookbook | Professional | உற்பத்தி-தயார் Python குறியீட்டுடன் கேள்வி-உந்துதல் chart recipes | [Open](https://impactmojo-devdata-pro.netlify.app/charts.html) |
 | 9 | DevEconomics Toolkit | Professional | தாக்க மதிப்பீடு மற்றும் திட்ட வடிவமைப்பிற்கான 11 ஊடாடும் Shiny apps | [Open](https://impactmojo-devecon-toolkit.netlify.app/) |
 
@@ -269,8 +269,8 @@ Specials-ன் கீழ் உள்ள ஊடாடும் புத்த�
 | **ImpactLex** | 490+ வளர்ச்சிச் சொற்கள் அகராதி (PWA, ImpactMojo இல் ஹோஸ்ட் செய்யப்பட்டது) | இலவசம் |
 | **Dev Case Studies** | 117 நாடுகளில் இருந்து 208 தேர்ந்தெடுக்கப்பட்ட வழக்குகள் | இலவசம் |
 | **DevDiscourses** | 500+ தேர்ந்தெடுக்கப்பட்ட ஆராய்ச்சிக் கட்டுரைகள் மற்றும் புத்தகங்கள் | இலவசம் |
-| **Dataverse** | 343 தரவுக் கருவிகள், API-கள் மற்றும் தரவுத்தொகுப்புகள் | இலவசம் — [Browse](/dataverse.html) |
-| **Blog: Learning Loops** | வளர்ச்சி நடைமுறை பற்றிய கட்டுரைகள் | இலவசம் — [Read](/blog.html) |
+| **Dataverse** | 343 தரவுக் கருவிகள், API-கள் மற்றும் தரவுத்தொகுப்புகள் | இலவசம் — [Browse](https://www.impactmojo.in/dataverse.html) |
+| **Blog: Learning Loops** | வளர்ச்சி நடைமுறை பற்றிய கட்டுரைகள் | இலவசம் — [Read](https://www.impactmojo.in/blog.html) |
 | **Podcast: Between the Logframes** | Spotify இல் ஆடியோ எபிசோடுகள் | இலவசம் |
 | **Dojos** | 35+ நடைமுறை-அடிப்படையிலான திறன் அமர்வுகள் | கட்டணம் |
 | **MCP Server** | AI உதவியாளர்களுக்கான 11 கருவிகள் + 3 வளங்கள் (Claude, Cursor, முதலியன) | இலவசம் — [Setup](https://github.com/ImpactMojo/ImpactMojo/tree/main/mcp-server) |

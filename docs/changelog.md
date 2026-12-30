@@ -2,6 +2,20 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.460.0 - December 30, 2026 (Guide links and current figures)
+
+### Changed
+
+- **Human Development Index** figures in Development Economics 101, Inequality Basics 101, the Public Policy lexicon and ImpactLex now come from the Human Development Report 2026: India ranks 127th and Bangladesh 134th.
+- **Hunger and multidimensional poverty** figures in the same two courses come from the 2026 Global Hunger Index and the 2026 edition of the Global MPI.
+- **Build Circles** lets you choose from all 25 case challenges.
+- **Course pages** describe the dojos, the paid plans and coaching as they are now.
+
+### Fixed
+
+- **Guides in Hindi, Bengali, Marathi, Tamil and Telugu**: links from a guide to a page on the site opened an empty guide. They open the page now. (#1567)
+- **Power BI course on a phone**: the drawings of the report screen were cut off at the right. They fit the screen now. (#1568)
+
 ## v10.459.0 - December 28, 2026 (Impact joins the About page)
 
 ### Changed
@@ -1530,7 +1544,7 @@ What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](h
 
 ### Added
 
-- **[Caste Lists Explorer](/castes.html)**, the 20th explorer in the Data Room, built on Jolad and Kalyani's Database of Castes (FLAME University, Harvard Dataverse, CC0). Four sections. The 1931 Census count of exterior castes for each province, princely state and agency, 50,195,770 people and 21% of Hindus, as a share of Hindus, of all people or as a number. Each state's Scheduled Caste entries traced back to a 1931 caste name, with matches on the main name kept apart from matches on an alternative name alone, which can point to a different community. The 2,428 entries in the Central List of OBCs by the year they were first notified, from 1,337 in 1993 to the last additions in 2016. And the 3,751 entries in the 1980 Mandal Commission lists against today's list. Every match on the page is a match of spellings, and the page says what that can and cannot show.
+- **[Caste Lists Explorer](https://www.impactmojo.in/castes.html)**, the 20th explorer in the Data Room, built on Jolad and Kalyani's Database of Castes (FLAME University, Harvard Dataverse, CC0). Four sections. The 1931 Census count of exterior castes for each province, princely state and agency, 50,195,770 people and 21% of Hindus, as a share of Hindus, of all people or as a number. Each state's Scheduled Caste entries traced back to a 1931 caste name, with matches on the main name kept apart from matches on an alternative name alone, which can point to a different community. The 2,428 entries in the Central List of OBCs by the year they were first notified, from 1,337 in 1993 to the last additions in 2016. And the 3,751 entries in the 1980 Mandal Commission lists against today's list. Every match on the page is a match of spellings, and the page says what that can and cannot show.
 
 ### Fixed
 
@@ -1544,13 +1558,13 @@ What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](h
 
 ### For Learners
 
-- **Caste Lists Explorer** — the 1931 count of exterior castes, how far today's Scheduled Caste lists trace back to it, and how the Central List of OBCs grew after 1993. [Open the explorer](/castes.html)
+- **Caste Lists Explorer** — the 1931 count of exterior castes, how far today's Scheduled Caste lists trace back to it, and how the Central List of OBCs grew after 1993. [Open the explorer](https://www.impactmojo.in/castes.html)
 
 ## v10.353.0 — October 10, 2026 (Database of Castes in the Dataverse)
 
 ### Added
 
-- **Database of Castes in the [Dataverse](/dataverse.html#database-of-castes)**, the 336th entry, under Gender & Inclusion Data. Shivakumar Jolad and Gaurav Kalyani at FLAME University have digitised and linked five sources: the 1931 Census caste tables by religion and province; the 1931 count of "exterior castes" from Appendix I of the Census report, which put 50.2 million people, 21% of Hindus, in that category; the Scheduled Caste lists by state, taken from Wikipedia's transcription of the Constitution orders and each entry matched back to 1931; the notified Scheduled Tribe lists by state; and the NCBC Central List of OBCs, set against the 1980 Mandal Commission lists. Released on 9 October 2026 on Harvard Dataverse under CC0. Names are matched across the lists by spelling, so a missing match does not show that a community was absent from a list.
+- **Database of Castes in the [Dataverse](https://www.impactmojo.in/dataverse.html#database-of-castes)**, the 336th entry, under Gender & Inclusion Data. Shivakumar Jolad and Gaurav Kalyani at FLAME University have digitised and linked five sources: the 1931 Census caste tables by religion and province; the 1931 count of "exterior castes" from Appendix I of the Census report, which put 50.2 million people, 21% of Hindus, in that category; the Scheduled Caste lists by state, taken from Wikipedia's transcription of the Constitution orders and each entry matched back to 1931; the notified Scheduled Tribe lists by state; and the NCBC Central List of OBCs, set against the 1980 Mandal Commission lists. Released on 9 October 2026 on Harvard Dataverse under CC0. Names are matched across the lists by spelling, so a missing match does not show that a community was absent from a list.
 
 ### Fixed
 
@@ -1562,7 +1576,7 @@ What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](h
 
 ### For Learners
 
-- **Database of Castes** — the 1931 caste census, the exterior castes of 1931, and today's SC, ST and OBC lists in one linked, free dataset. [Find it in the Dataverse](/dataverse.html#database-of-castes)
+- **Database of Castes** — the 1931 caste census, the exterior castes of 1931, and today's SC, ST and OBC lists in one linked, free dataset. [Find it in the Dataverse](https://www.impactmojo.in/dataverse.html#database-of-castes)
 
 ## v10.352.0 — October 9, 2026 (course counts with "free" in them)
 
@@ -1578,7 +1592,7 @@ What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](h
 
 ### Added
 
-- **[BRSR & Sustainability Reporting 101](/101-courses/brsr-reporting.html)**, the 80th foundational course: 100 slides on India's Business Responsibility and Sustainability Report for people who prepare one and people who read one. It covers who must file under LODR Regulation 34(2)(f) and how the top 1,000 is now ranked, Sections A, B and C, the nine NGRBC principles, BRSR Core and the timetable for independent checking, the 28 March 2025 move to "assessment or assurance", the voluntary value chain and green credit disclosures, materiality, GRI, the ISSB standards and the EU's CBAM. Twenty-five calculation and reading exercises use one illustrative company: Scope 1 from IPCC default factors, Scope 2 from the CEA grid factor for FY 2024-25 (0.710 t CO2 per MWh, Version 21.0), PPP-adjusted intensity, energy, water, waste, the lost-time injury frequency rate, wages paid to women, MSME sourcing, payment days and value chain partners. Rules stated as of 9 October 2026 from SEBI's circulars, the LODR and its Master Circular. Linked from the 101 index, the ESG flagship, the catalogue, search, both sitemaps and Mojini.
+- **[BRSR & Sustainability Reporting 101](https://www.impactmojo.in/101-courses/brsr-reporting.html)**, the 80th foundational course: 100 slides on India's Business Responsibility and Sustainability Report for people who prepare one and people who read one. It covers who must file under LODR Regulation 34(2)(f) and how the top 1,000 is now ranked, Sections A, B and C, the nine NGRBC principles, BRSR Core and the timetable for independent checking, the 28 March 2025 move to "assessment or assurance", the voluntary value chain and green credit disclosures, materiality, GRI, the ISSB standards and the EU's CBAM. Twenty-five calculation and reading exercises use one illustrative company: Scope 1 from IPCC default factors, Scope 2 from the CEA grid factor for FY 2024-25 (0.710 t CO2 per MWh, Version 21.0), PPP-adjusted intensity, energy, water, waste, the lost-time injury frequency rate, wages paid to women, MSME sourcing, payment days and value chain partners. Rules stated as of 9 October 2026 from SEBI's circulars, the LODR and its Master Circular. Linked from the 101 index, the ESG flagship, the catalogue, search, both sitemaps and Mojini.
 
 ### Changed
 
@@ -1586,27 +1600,27 @@ What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](h
 
 ### For Learners
 
-- **BRSR & Sustainability Reporting 101** — how India's listed companies report on environment, people and governance, with worked calculations for emissions, energy, water, safety and wages, and a guide to reading a BRSR critically. [Open the course](/101-courses/brsr-reporting.html)
+- **BRSR & Sustainability Reporting 101** — how India's listed companies report on environment, people and governance, with worked calculations for emissions, energy, water, safety and wages, and a guide to reading a BRSR critically. [Open the course](https://www.impactmojo.in/101-courses/brsr-reporting.html)
 
 ## v10.350.0 — October 9, 2026 (Adaptive Experiments Lab)
 
 ### Added
 
-- **[Adaptive Experiments Lab](/Labs/adaptive-experiments-lab.html)**, the 36th Lab. For programmes that run through WhatsApp, an app or a call centre: a fixed A/B test and a Thompson-sampling bandit run in the browser on simulated users whose true response rates the learner sets; a repeated-experiment simulation that counts how often the ordinary 95% interval contains the truth under each method; a calculator showing when a quick measure such as replies picks a different version from the outcome; and a six-question fit diagnostic. Evidential, the open-source experiment engine from IDinsight and the Agency Fund, is described from its own documentation as a worked example. Sources: Thompson (1933), Russo and coauthors (2018), Kasy and Sautmann (2021), Hadad and coauthors (2021). Linked from the Labs index, the intervention, MEL and causal inference flagships, the catalogue, search and the sitemap.
+- **[Adaptive Experiments Lab](https://www.impactmojo.in/labs/adaptive-experiments-lab.html)**, the 36th Lab. For programmes that run through WhatsApp, an app or a call centre: a fixed A/B test and a Thompson-sampling bandit run in the browser on simulated users whose true response rates the learner sets; a repeated-experiment simulation that counts how often the ordinary 95% interval contains the truth under each method; a calculator showing when a quick measure such as replies picks a different version from the outcome; and a six-question fit diagnostic. Evidential, the open-source experiment engine from IDinsight and the Agency Fund, is described from its own documentation as a worked example. Sources: Thompson (1933), Russo and coauthors (2018), Kasy and Sautmann (2021), Hadad and coauthors (2021). Linked from the Labs index, the intervention, MEL and causal inference flagships, the catalogue, search and the sitemap.
 
 ### For Learners
 
-- **Adaptive Experiments Lab** — run an A/B test and a bandit on simulated users, see what adaptive allocation does to your confidence intervals, and check whether rapid experiments suit your programme. [Open the Lab](/Labs/adaptive-experiments-lab.html)
+- **Adaptive Experiments Lab** — run an A/B test and a bandit on simulated users, see what adaptive allocation does to your confidence intervals, and check whether rapid experiments suit your programme. [Open the Lab](https://www.impactmojo.in/labs/adaptive-experiments-lab.html)
 
 ## v10.349.0 — October 7, 2026 (Power BI in Code Studio)
 
 ### Added
 
-- **[Power BI for M&E Dashboards](/code/powerbi.html)**, a guided Code Studio course in eight modules. It covers Power Query M for cleaning a survey export, a one-district-to-many-households model, DAX measures and CALCULATE, population-weighted means with SUMX, accessible report pages, and the Publish to web setting that makes a report and its data public. Power BI runs only on Windows, so the page shows M and DAX to type into Power BI Desktop and checks each number in R. Linked from the Code Studio index, the flagship Power BI course, search and the sitemap.
+- **[Power BI for M&E Dashboards](https://www.impactmojo.in/code/powerbi.html)**, a guided Code Studio course in eight modules. It covers Power Query M for cleaning a survey export, a one-district-to-many-households model, DAX measures and CALCULATE, population-weighted means with SUMX, accessible report pages, and the Publish to web setting that makes a report and its data public. Power BI runs only on Windows, so the page shows M and DAX to type into Power BI Desktop and checks each number in R. Linked from the Code Studio index, the flagship Power BI course, search and the sitemap.
 
 ### For Learners
 
-- **Power BI for M&E Dashboards** — clean a survey export in Power Query, write DAX measures for coverage rates and weighted means, and share a dashboard without leaking the data behind it. [Start the course](/code/powerbi.html)
+- **Power BI for M&E Dashboards** — clean a survey export in Power Query, write DAX measures for coverage rates and weighted means, and share a dashboard without leaking the data behind it. [Start the course](https://www.impactmojo.in/code/powerbi.html)
 
 ## v10.348.0 — October 7, 2026 (search on phones; roundup post for readers)
 
@@ -1622,7 +1636,7 @@ What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](h
 
 ### Added
 
-- **A roundup post: [New on ImpactMojo, 4 to 7 October 2026](/blog/whats-new-early-october-2026.html).** Everything added from 4 to 7 October, with links.
+- **A roundup post: [New on ImpactMojo, 4 to 7 October 2026](https://www.impactmojo.in/blog/whats-new-early-october-2026.html).** Everything added from 4 to 7 October, with links.
 
 ### Changed
 
@@ -1634,7 +1648,7 @@ What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](h
 
 ### For Learners
 
-- **New on ImpactMojo, 4 to 7 October** — one post listing the October courses, companions and Field Radio videos, with links. [Read it](/blog/whats-new-early-october-2026.html)
+- **New on ImpactMojo, 4 to 7 October** — one post listing the October courses, companions and Field Radio videos, with links. [Read it](https://www.impactmojo.in/blog/whats-new-early-october-2026.html)
 
 ## v10.346.0 — October 7, 2026 (thirteen new reading companions)
 
@@ -1644,20 +1658,20 @@ What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](h
 
 ### For Learners
 
-- **Detecting and Countering Misuse of AI (Anthropic, September 2026)** — The seven harm areas in a provider threat report, what its safeguards caught and missed, and how to read evidence like this without over-reading it. [Read it](/BookSummaries/anthropic-detecting-countering-misuse-ai-companion.html)
-- **The City Through Her Eyes** — A companion to the NBER survey of 4,137 women in Delhi and Bengaluru on harassment in public spaces, the fear it creates and how it shapes work. [Read it](/BookSummaries/beaman-jayachandran-city-through-her-eyes-companion.html)
-- **Cash Transfers and the Indian Household** — A companion to a 2026 framework for what India's farmer and women's cash transfers should do to work, debt and resilience, with its scheme facts checked. [Read it](/BookSummaries/cash-transfers-indian-household-framework-companion.html)
-- **Causality in Policy Studies** — A companion to an open-access toolbox of causal methods, with a guide to matching your evaluation question to a technique. [Read it](/BookSummaries/causality-in-policy-companion.html)
-- **Provincializing Europe** — A chapter-by-chapter companion to Dipesh Chakrabarty's argument that European thought is both indispensable and inadequate for understanding modern India. [Read it](/BookSummaries/chakrabarty-provincializing-europe-companion.html)
-- **The Emergence of Critical Realist Grounded Theory** — A step-by-step companion to coding for causal mechanisms, with worksheets for qualitative evaluation teams. [Read it](/BookSummaries/critical-realist-grounded-theory-companion.html)
-- **Black Skin, White Masks** — A chapter-by-chapter companion to Fanon's study of colonialism and the mind, with tools for applying it to programme design. [Read it](/BookSummaries/fanon-black-skin-white-masks-companion.html)
-- **Knowledge/Nation** — How India's humanities and social sciences grew inside the nation, chapter by chapter, with the book's factual errors flagged. [Read it](/BookSummaries/knowledge-nation-humanities-social-sciences-companion.html)
-- **Politics of Piety (Saba Mahmood)** — A guided companion to the classic ethnography that asks whether agency is always resistance, with tools for reading measures of women's agency. [Read it](/BookSummaries/mahmood-politics-of-piety-companion.html)
-- **Modernity, Religion-Making, and the Postsecular** — A section-by-section companion to Mandair and Dressler's account of how religion and the secular were made together, linked to the Geertz and Asad companions. [Read it](/BookSummaries/mandair-dressler-religion-making-companion.html)
-- **Ease of Doing R&D in India** — NITI Aayog's 2026 report on why research is slow to fund, staff and translate, with its evidence checked. [Read it](/BookSummaries/niti-ease-of-doing-research-development-companion.html)
-- **Towards Ethical Journalism (NNSW)** — What 606 Indian news items in eight languages show about how sex workers are reported, and the twelve guidelines the study proposes for newsrooms. [Read it](/BookSummaries/nnsw-towards-ethical-journalism-companion.html)
-- **The Oxford Handbook of the Philosophy of Suicide (Cholbi and Stellino, eds)** — A part-by-part guide to the philosophical arguments on definition, rights and the ethics of prevention, with India's legal context. [Read it](/BookSummaries/oxford-handbook-philosophy-suicide-companion.html)
-- **Unsettling the Coloniality of Being** — A section-by-section companion to Sylvia Wynter's essay on 'Man' and its claim to speak for the human, with a tool for reading development indicators. [Read it](/BookSummaries/wynter-unsettling-coloniality-companion.html)
+- **Detecting and Countering Misuse of AI (Anthropic, September 2026)** — The seven harm areas in a provider threat report, what its safeguards caught and missed, and how to read evidence like this without over-reading it. [Read it](https://www.impactmojo.in/booksummaries/anthropic-detecting-countering-misuse-ai-companion.html)
+- **The City Through Her Eyes** — A companion to the NBER survey of 4,137 women in Delhi and Bengaluru on harassment in public spaces, the fear it creates and how it shapes work. [Read it](https://www.impactmojo.in/booksummaries/beaman-jayachandran-city-through-her-eyes-companion.html)
+- **Cash Transfers and the Indian Household** — A companion to a 2026 framework for what India's farmer and women's cash transfers should do to work, debt and resilience, with its scheme facts checked. [Read it](https://www.impactmojo.in/booksummaries/cash-transfers-indian-household-framework-companion.html)
+- **Causality in Policy Studies** — A companion to an open-access toolbox of causal methods, with a guide to matching your evaluation question to a technique. [Read it](https://www.impactmojo.in/booksummaries/causality-in-policy-companion.html)
+- **Provincializing Europe** — A chapter-by-chapter companion to Dipesh Chakrabarty's argument that European thought is both indispensable and inadequate for understanding modern India. [Read it](https://www.impactmojo.in/booksummaries/chakrabarty-provincializing-europe-companion.html)
+- **The Emergence of Critical Realist Grounded Theory** — A step-by-step companion to coding for causal mechanisms, with worksheets for qualitative evaluation teams. [Read it](https://www.impactmojo.in/booksummaries/critical-realist-grounded-theory-companion.html)
+- **Black Skin, White Masks** — A chapter-by-chapter companion to Fanon's study of colonialism and the mind, with tools for applying it to programme design. [Read it](https://www.impactmojo.in/booksummaries/fanon-black-skin-white-masks-companion.html)
+- **Knowledge/Nation** — How India's humanities and social sciences grew inside the nation, chapter by chapter, with the book's factual errors flagged. [Read it](https://www.impactmojo.in/booksummaries/knowledge-nation-humanities-social-sciences-companion.html)
+- **Politics of Piety (Saba Mahmood)** — A guided companion to the classic ethnography that asks whether agency is always resistance, with tools for reading measures of women's agency. [Read it](https://www.impactmojo.in/booksummaries/mahmood-politics-of-piety-companion.html)
+- **Modernity, Religion-Making, and the Postsecular** — A section-by-section companion to Mandair and Dressler's account of how religion and the secular were made together, linked to the Geertz and Asad companions. [Read it](https://www.impactmojo.in/booksummaries/mandair-dressler-religion-making-companion.html)
+- **Ease of Doing R&D in India** — NITI Aayog's 2026 report on why research is slow to fund, staff and translate, with its evidence checked. [Read it](https://www.impactmojo.in/booksummaries/niti-ease-of-doing-research-development-companion.html)
+- **Towards Ethical Journalism (NNSW)** — What 606 Indian news items in eight languages show about how sex workers are reported, and the twelve guidelines the study proposes for newsrooms. [Read it](https://www.impactmojo.in/booksummaries/nnsw-towards-ethical-journalism-companion.html)
+- **The Oxford Handbook of the Philosophy of Suicide (Cholbi and Stellino, eds)** — A part-by-part guide to the philosophical arguments on definition, rights and the ethics of prevention, with India's legal context. [Read it](https://www.impactmojo.in/booksummaries/oxford-handbook-philosophy-suicide-companion.html)
+- **Unsettling the Coloniality of Being** — A section-by-section companion to Sylvia Wynter's essay on 'Man' and its claim to speak for the human, with a tool for reading development indicators. [Read it](https://www.impactmojo.in/booksummaries/wynter-unsettling-coloniality-companion.html)
 
 ## v10.345.0 — October 7, 2026 (four new Field Radio videos)
 
@@ -1667,10 +1681,10 @@ What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](h
 
 ### For Learners
 
-- **Why causal inference** — improvement is not the same as impact, and how the counterfactual decides the method. [Listen](/field-radio.html#vs-09)
-- **What rigorous measurement looks like: the WEAI** — five domains of women's empowerment in agriculture, and why the index was tested and revised. [Listen](/field-radio.html#vs-10)
-- **Feminist evaluation: whose knowledge counts** — three questions about power to ask of any evaluation. [Listen](/field-radio.html#vs-11)
-- **Community score cards as an MEL practice** — from a score of two out of five to an action agenda, and closing the loop. [Listen](/field-radio.html#vs-12)
+- **Why causal inference** — improvement is not the same as impact, and how the counterfactual decides the method. [Listen](https://www.impactmojo.in/field-radio.html#vs-09)
+- **What rigorous measurement looks like: the WEAI** — five domains of women's empowerment in agriculture, and why the index was tested and revised. [Listen](https://www.impactmojo.in/field-radio.html#vs-10)
+- **Feminist evaluation: whose knowledge counts** — three questions about power to ask of any evaluation. [Listen](https://www.impactmojo.in/field-radio.html#vs-11)
+- **Community score cards as an MEL practice** — from a score of two out of five to an action agenda, and closing the loop. [Listen](https://www.impactmojo.in/field-radio.html#vs-12)
 
 ## v10.344.0 — October 7, 2026 (deck metadata and deck specs)
 
@@ -1756,26 +1770,26 @@ What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](h
 
 Twenty new free foundational courses, each a native 100-slide deck written for practitioners in South Asia. Every deck was checked against primary sources (statutes, court judgments, official survey reports and the original papers) before publication.
 
-- **Research Methods 101** — the research process from an answerable question to design, sampling, validity, secondary data from NFHS, PLFS and the Census, ethics under the ICMR 2017 guidelines, pre-registration and write-up. [Open it](/101-courses/research-methods.html).
-- **Quantitative Methods 101** — reading and commissioning quantitative work: levels of measurement, survey weights and design effects in NFHS and PLFS, confidence intervals, p-values, regression, effect sizes and power. [Open it](/101-courses/quant-methods.html).
-- **Causal Inference 101** — potential outcomes, selection bias, causal diagrams, randomisation, difference-in-differences, regression discontinuity, instrumental variables, matching and synthetic control, and how to read a causal claim in a policy report. [Open it](/101-courses/causal-inference.html).
-- **Programme Design 101** — from problem tree to implementation plan: stakeholder and power analysis, delivery models, targeting, theory of change, cost per outcome, risk and safeguarding, adaptive management and design for scale. [Open it](/101-courses/programme-design.html).
-- **Participatory Methods 101** — Freire, Fals-Borda and Chambers, the participation ladders, PRA tools, Gram Sabhas and PESA, social audits, Photovoice and Most Significant Change, with the evidence and the risk of elite capture. [Open it](/101-courses/participatory-methods.html).
-- **Gender & Development 101** — WID to GAD, practical and strategic gender needs, household bargaining, women's work in PLFS, unpaid care in the Time Use Survey, the PWDVA and POSH Acts and political representation. [Open it](/101-courses/gender-dev.html).
-- **Caste Studies 101** — varna and jati, the colonial census, Phule and Ambedkar, Article 17 and the atrocities law, reservations from Indra Sawhney to Davinder Singh, caste in land and labour markets, and caste data. [Open it](/101-courses/caste-studies.html).
-- **Human Rights 101** — the UDHR and the two Covenants, ratification across South Asia, the UN treaty bodies and the UPR, Article 21 and public interest litigation, the NHRC, civic space law and a rights-based approach to programmes. [Open it](/101-courses/human-rights.html).
-- **Child Rights 101** — the UNCRC and its four principles, the JJ Act 2015, POCSO 2012, the RTE Act 2009, child labour and child marriage law, Mission Vatsalya, and child participation, consent and assent. [Open it](/101-courses/child-rights.html).
-- **Governance & Accountability 101** — how governance is measured, the long and short routes of accountability, the 73rd and 74th Amendments, the RTI Act and its amendments, social audit, the Lokpal, the CAG and what improves services. [Open it](/101-courses/governance-accountability.html).
-- **Public Policy 101** — the policy cycle and its critics, policy instruments, how policy is made in India from Cabinet to Parliament's committees and the courts, implementation, and cases from MGNREGA to Aadhaar-linked DBT. [Open it](/101-courses/public-policy-101.html).
-- **Aid & Philanthropy 101** — the OECD definition of ODA, the 0.7% target, the aid debates, the 2025 aid cuts, CSR under section 135, the FCRA and its 2020 amendment, effective altruism and trust-based philanthropy. [Open it](/101-courses/aid-philanthropy.html).
-- **Inclusive Education 101** — CRPD Article 24, the RTE Act and the RPwD Act 2016, NEP 2020 chapter 6, who is left out of school and why, universal design for learning, multilingual education and a school audit checklist. [Open it](/101-courses/inclusive-education.html).
-- **Education Policy 101** — returns to schooling and the learning crisis, the RTE Act, NEP 2020, ASER 2024, PARAKH and UDISE+ data, the education budget, teachers, private schools and the evidence on what works. [Open it](/101-courses/education-policy.html).
-- **Foundational Literacy & Numeracy 101** — how children learn to read in alphabetic and akshara scripts, early number sense, ASER, FLS 2022 and PARAKH, NIPUN Bharat and Teaching at the Right Level. [Open it](/101-courses/fln.html).
-- **Mental Health 101** — the burden from WHO, GBD India and the National Mental Health Survey, the Mental Healthcare Act 2017, Tele-MANAS, task-sharing programmes and screening tools such as PHQ-9 and GAD-7. [Open it](/101-courses/mental-health.html).
-- **Nutrition 101** — stunting, wasting, anaemia and overweight, the WHO growth standards, India's figures from NFHS-6, NFHS-5 and CNNS, the National Food Security Act, Poshan 2.0 and the intervention evidence. [Open it](/101-courses/nutrition.html).
-- **Social Determinants of Health 101** — the WHO Commission's framework, the social gradient, gaps by wealth, caste, gender and place in NFHS-5, out-of-pocket spending and PM-JAY, and an equity lens for programmes. [Open it](/101-courses/social-determinants-health.html).
-- **Media & Communications 101** — media ownership, community radio, platforms and misinformation, Article 19 and the press freedom cases, defamation and the IT Rules, writing op-eds and data stories, and working with journalists. [Open it](/101-courses/media-comms.html).
-- **Digital Rights & AI 101** — rights online, Puttaswamy, Shreya Singhal and Anuradha Bhasin, internet shutdowns in South Asia, the Telecommunications Act 2023, surveillance, digital public infrastructure, algorithmic bias and AI in welfare. [Open it](/101-courses/digital-rights-ai.html).
+- **Research Methods 101** — the research process from an answerable question to design, sampling, validity, secondary data from NFHS, PLFS and the Census, ethics under the ICMR 2017 guidelines, pre-registration and write-up. [Open it](https://www.impactmojo.in/101-courses/research-methods.html).
+- **Quantitative Methods 101** — reading and commissioning quantitative work: levels of measurement, survey weights and design effects in NFHS and PLFS, confidence intervals, p-values, regression, effect sizes and power. [Open it](https://www.impactmojo.in/101-courses/quant-methods.html).
+- **Causal Inference 101** — potential outcomes, selection bias, causal diagrams, randomisation, difference-in-differences, regression discontinuity, instrumental variables, matching and synthetic control, and how to read a causal claim in a policy report. [Open it](https://www.impactmojo.in/101-courses/causal-inference.html).
+- **Programme Design 101** — from problem tree to implementation plan: stakeholder and power analysis, delivery models, targeting, theory of change, cost per outcome, risk and safeguarding, adaptive management and design for scale. [Open it](https://www.impactmojo.in/101-courses/programme-design.html).
+- **Participatory Methods 101** — Freire, Fals-Borda and Chambers, the participation ladders, PRA tools, Gram Sabhas and PESA, social audits, Photovoice and Most Significant Change, with the evidence and the risk of elite capture. [Open it](https://www.impactmojo.in/101-courses/participatory-methods.html).
+- **Gender & Development 101** — WID to GAD, practical and strategic gender needs, household bargaining, women's work in PLFS, unpaid care in the Time Use Survey, the PWDVA and POSH Acts and political representation. [Open it](https://www.impactmojo.in/101-courses/gender-dev.html).
+- **Caste Studies 101** — varna and jati, the colonial census, Phule and Ambedkar, Article 17 and the atrocities law, reservations from Indra Sawhney to Davinder Singh, caste in land and labour markets, and caste data. [Open it](https://www.impactmojo.in/101-courses/caste-studies.html).
+- **Human Rights 101** — the UDHR and the two Covenants, ratification across South Asia, the UN treaty bodies and the UPR, Article 21 and public interest litigation, the NHRC, civic space law and a rights-based approach to programmes. [Open it](https://www.impactmojo.in/101-courses/human-rights.html).
+- **Child Rights 101** — the UNCRC and its four principles, the JJ Act 2015, POCSO 2012, the RTE Act 2009, child labour and child marriage law, Mission Vatsalya, and child participation, consent and assent. [Open it](https://www.impactmojo.in/101-courses/child-rights.html).
+- **Governance & Accountability 101** — how governance is measured, the long and short routes of accountability, the 73rd and 74th Amendments, the RTI Act and its amendments, social audit, the Lokpal, the CAG and what improves services. [Open it](https://www.impactmojo.in/101-courses/governance-accountability.html).
+- **Public Policy 101** — the policy cycle and its critics, policy instruments, how policy is made in India from Cabinet to Parliament's committees and the courts, implementation, and cases from MGNREGA to Aadhaar-linked DBT. [Open it](https://www.impactmojo.in/101-courses/public-policy-101.html).
+- **Aid & Philanthropy 101** — the OECD definition of ODA, the 0.7% target, the aid debates, the 2025 aid cuts, CSR under section 135, the FCRA and its 2020 amendment, effective altruism and trust-based philanthropy. [Open it](https://www.impactmojo.in/101-courses/aid-philanthropy.html).
+- **Inclusive Education 101** — CRPD Article 24, the RTE Act and the RPwD Act 2016, NEP 2020 chapter 6, who is left out of school and why, universal design for learning, multilingual education and a school audit checklist. [Open it](https://www.impactmojo.in/101-courses/inclusive-education.html).
+- **Education Policy 101** — returns to schooling and the learning crisis, the RTE Act, NEP 2020, ASER 2024, PARAKH and UDISE+ data, the education budget, teachers, private schools and the evidence on what works. [Open it](https://www.impactmojo.in/101-courses/education-policy.html).
+- **Foundational Literacy & Numeracy 101** — how children learn to read in alphabetic and akshara scripts, early number sense, ASER, FLS 2022 and PARAKH, NIPUN Bharat and Teaching at the Right Level. [Open it](https://www.impactmojo.in/101-courses/fln.html).
+- **Mental Health 101** — the burden from WHO, GBD India and the National Mental Health Survey, the Mental Healthcare Act 2017, Tele-MANAS, task-sharing programmes and screening tools such as PHQ-9 and GAD-7. [Open it](https://www.impactmojo.in/101-courses/mental-health.html).
+- **Nutrition 101** — stunting, wasting, anaemia and overweight, the WHO growth standards, India's figures from NFHS-6, NFHS-5 and CNNS, the National Food Security Act, Poshan 2.0 and the intervention evidence. [Open it](https://www.impactmojo.in/101-courses/nutrition.html).
+- **Social Determinants of Health 101** — the WHO Commission's framework, the social gradient, gaps by wealth, caste, gender and place in NFHS-5, out-of-pocket spending and PM-JAY, and an equity lens for programmes. [Open it](https://www.impactmojo.in/101-courses/social-determinants-health.html).
+- **Media & Communications 101** — media ownership, community radio, platforms and misinformation, Article 19 and the press freedom cases, defamation and the IT Rules, writing op-eds and data stories, and working with journalists. [Open it](https://www.impactmojo.in/101-courses/media-comms.html).
+- **Digital Rights & AI 101** — rights online, Puttaswamy, Shreya Singhal and Anuradha Bhasin, internet shutdowns in South Asia, the Telecommunications Act 2023, surveillance, digital public infrastructure, algorithmic bias and AI in welfare. [Open it](https://www.impactmojo.in/101-courses/digital-rights-ai.html).
 
 ### Changed
 
@@ -2139,7 +2153,7 @@ Twenty new free foundational courses, each a native 100-slide deck written for p
 
 ### For Learners
 
-- **ImpactLex now tells you how each entry was written** — whether an editor has reviewed it, whether a language model wrote the first draft, and whether it carries a citation. A new filter lets you see only the reviewed entries, or only the ones with a source. 159 of 494 entries have not been reviewed yet and 460 carry no citation; the page says so on each one instead of leaving you to guess. [Open the library](/impactlex/).
+- **ImpactLex now tells you how each entry was written** — whether an editor has reviewed it, whether a language model wrote the first draft, and whether it carries a citation. A new filter lets you see only the reviewed entries, or only the ones with a source. 159 of 494 entries have not been reviewed yet and 460 carry no citation; the page says so on each one instead of leaving you to guess. [Open the library](https://www.impactmojo.in/impactlex/).
 
 ### Added
 
@@ -2157,7 +2171,7 @@ Twenty new free foundational courses, each a native 100-slide deck written for p
 
 ### For Learners
 
-- **Development Finance 101** — the 59th foundational course, and the one that covers the money arriving from outside the budget: who lends, on what terms, and who can complain. 116 slides across twelve modules. [Open it](/101-courses/development-finance.html).
+- **Development Finance 101** — the 59th foundational course, and the one that covers the money arriving from outside the budget: who lends, on what terms, and who can complain. 116 slides across twelve modules. [Open it](https://www.impactmojo.in/101-courses/development-finance.html).
 
 ### Added
 
@@ -2179,7 +2193,7 @@ Twenty new free foundational courses, each a native 100-slide deck written for p
 
 ### For Learners
 
-- **The Political Economy of Development Finance** — a new Deep Dive: 26 readings on the institutions behind infrastructure and climate money, the shift from lending to de-risking private capital, and the complaint machinery most affected communities never reach. [Read it](/DeepDives/development-finance-infrastructure.html).
+- **The Political Economy of Development Finance** — a new Deep Dive: 26 readings on the institutions behind infrastructure and climate money, the shift from lending to de-risking private capital, and the complaint machinery most affected communities never reach. [Read it](https://www.impactmojo.in/deepdives/development-finance-infrastructure.html).
 
 ### Added
 
@@ -2203,7 +2217,7 @@ Twenty new free foundational courses, each a native 100-slide deck written for p
 
 ### For Learners
 
-- **Every Field Radio clip is now findable in site search** — search a topic, a speaker, or a phrase you half-remember hearing, and the result opens the station on that clip. [Try it](/field-radio.html).
+- **Every Field Radio clip is now findable in site search** — search a topic, a speaker, or a phrase you half-remember hearing, and the result opens the station on that clip. [Try it](https://www.impactmojo.in/field-radio.html).
 
 ### Added
 
@@ -2227,9 +2241,9 @@ Twenty new free foundational courses, each a native 100-slide deck written for p
 
 ### For Learners
 
-- **Designing gender-sensitive FGDs and KIIs** — a five-minute Field Radio short on the three design decisions that shape what a focus group can tell you: whose experience you need to understand, who else is in the room, and who is asking. [Listen](/field-radio.html).
+- **Designing gender-sensitive FGDs and KIIs** — a five-minute Field Radio short on the three design decisions that shape what a focus group can tell you: whose experience you need to understand, who else is in the room, and who is asking. [Listen](https://www.impactmojo.in/field-radio.html).
 
-- **What gender-sensitive MEL actually asks** — a three-minute short on why sex-disaggregated participation counts are the start of the question rather than the answer. Sixty women in a hundred-person training says nothing about whether they could attend regularly, use the skill afterwards, or keep the income. [Listen](/field-radio.html).
+- **What gender-sensitive MEL actually asks** — a three-minute short on why sex-disaggregated participation counts are the start of the question rather than the answer. Sixty women in a hundred-person training says nothing about whether they could attend regularly, use the skill afterwards, or keep the income. [Listen](https://www.impactmojo.in/field-radio.html).
 
 ### Added
 
@@ -2245,7 +2259,7 @@ Twenty new free foundational courses, each a native 100-slide deck written for p
 
 ### For Learners
 
-- **Thirty-seven threat groups, and nothing to divide them by** — a new Data Note counting the threat groups in Anthropic's September 2026 AI misuse report, and explaining why the number cannot be read as a measure of anything. [Read it](/DataNotes/thirty-seven-threat-groups.html).
+- **Thirty-seven threat groups, and nothing to divide them by** — a new Data Note counting the threat groups in Anthropic's September 2026 AI misuse report, and explaining why the number cannot be read as a measure of anything. [Read it](https://www.impactmojo.in/datanotes/thirty-seven-threat-groups.html).
 
 ### Added
 
@@ -2263,7 +2277,7 @@ Twenty new free foundational courses, each a native 100-slide deck written for p
 
 ### For Learners
 
-- **Rural Non-Farm Enterprise in India** — a new Deep Dive: 28 readings on why so few of India's 43 million rural enterprises ever hire a single person, from the management-practice experiments to the household-diversion finding on women's returns to capital. [Read it](/DeepDives/rural-non-farm-enterprise-india.html).
+- **Rural Non-Farm Enterprise in India** — a new Deep Dive: 28 readings on why so few of India's 43 million rural enterprises ever hire a single person, from the management-practice experiments to the household-diversion finding on women's returns to capital. [Read it](https://www.impactmojo.in/deepdives/rural-non-farm-enterprise-india.html).
 
 ### Added
 
@@ -2291,15 +2305,15 @@ Twenty new free foundational courses, each a native 100-slide deck written for p
 
 ### For Learners
 
-- **Theories of Change in Reality** — twenty-six evaluators on what has actually happened to the theory of change: how a way of thinking became a deliverable, and whether the tool has hit its ceiling or is simply being used badly. [Read it](/BookSummaries/theories-of-change-in-reality-companion.html).
+- **Theories of Change in Reality** — twenty-six evaluators on what has actually happened to the theory of change: how a way of thinking became a deliverable, and whether the tool has hit its ceiling or is simply being used badly. [Read it](https://www.impactmojo.in/booksummaries/theories-of-change-in-reality-companion.html).
 
-- **The SROI of Four Microfinance Projects** — a social return calculation with the arithmetic left in. Four lenders, ratios from 2.33 to 6.97, and the table showing two of the four return less than a euro per euro once you count only money. [Read it](/BookSummaries/sroi-microfinance-eif-companion.html).
+- **The SROI of Four Microfinance Projects** — a social return calculation with the arithmetic left in. Four lenders, ratios from 2.33 to 6.97, and the table showing two of the four return less than a euro per euro once you count only money. [Read it](https://www.impactmojo.in/booksummaries/sroi-microfinance-eif-companion.html).
 
-- **Women Leadership, Decentralised Governance and Development** — thirty years and roughly 1.5 million elected women later, twelve studies from seven Indian states on what the panchayat quota produced. [Read it](/BookSummaries/women-leadership-decentralised-governance-companion.html).
+- **Women Leadership, Decentralised Governance and Development** — thirty years and roughly 1.5 million elected women later, twelve studies from seven Indian states on what the panchayat quota produced. [Read it](https://www.impactmojo.in/booksummaries/women-leadership-decentralised-governance-companion.html).
 
-- **Practice and Procedure of Parliament** — a navigational companion to Kaul and Shakdher, the Lok Sabha's own procedural reference. Which instrument, at which stage, and what an advocacy plan can actually do. [Read it](/BookSummaries/kaul-shakdher-practice-procedure-parliament-companion.html).
+- **Practice and Procedure of Parliament** — a navigational companion to Kaul and Shakdher, the Lok Sabha's own procedural reference. Which instrument, at which stage, and what an advocacy plan can actually do. [Read it](https://www.impactmojo.in/booksummaries/kaul-shakdher-practice-procedure-parliament-companion.html).
 
-- **Religion As a Cultural System** and **Anthropological Conceptions of Religion** — Geertz's definition and Talal Asad's reply, as a pair. Read together they are a short course in what a universal category costs, which is a question development has of its own vocabulary. [Geertz](/BookSummaries/geertz-religion-cultural-system-companion.html) · [Asad](/BookSummaries/asad-anthropological-conceptions-religion-companion.html).
+- **Religion As a Cultural System** and **Anthropological Conceptions of Religion** — Geertz's definition and Talal Asad's reply, as a pair. Read together they are a short course in what a universal category costs, which is a question development has of its own vocabulary. [Geertz](https://www.impactmojo.in/booksummaries/geertz-religion-cultural-system-companion.html) · [Asad](https://www.impactmojo.in/booksummaries/asad-anthropological-conceptions-religion-companion.html).
 
 ### Added
 
@@ -2355,9 +2369,9 @@ Twenty new free foundational courses, each a native 100-slide deck written for p
 
 ### For Learners
 
-- **Six free workshops you can facilitate yourself** — 45 minutes each, up to 30 people, on denominators in gender data, the assumption hiding in a theory of change, indicators beyond the headcount, what an attribution claim can carry, what a dataset refuses to count, and asking a question that can do harm. Download, edit and run them with your own team. [Facilitator Kits](/facilitator-kits/).
+- **Six free workshops you can facilitate yourself** — 45 minutes each, up to 30 people, on denominators in gender data, the assumption hiding in a theory of change, indicators beyond the headcount, what an attribution claim can carry, what a dataset refuses to count, and asking a question that can do harm. Download, edit and run them with your own team. [Facilitator Kits](https://www.impactmojo.in/facilitator-kits/).
 
-- **A post on why a workshop should be a text file** — what a deck loses, what the format actually is, and the bet we are taking by giving away material people currently pay us for. [Read it](/blog/a-workshop-should-be-a-text-file.html).
+- **A post on why a workshop should be a text file** — what a deck loses, what the format actually is, and the bet we are taking by giving away material people currently pay us for. [Read it](https://www.impactmojo.in/blog/a-workshop-should-be-a-text-file.html).
 
 ### Added
 
@@ -2399,7 +2413,7 @@ Twenty new free foundational courses, each a native 100-slide deck written for p
 
 ### For Learners
 
-- **Six new 101 courses on research methods** — a Learning Loops post on the six free foundational courses added this week: Systematic Reviews & Evidence Synthesis, Academic Writing & Publishing, Time Series Analysis, Structural Equation Modelling, Statistics Without Code and Qualitative Analysis Software. What each one covers, the position each one takes, the facts checked before shipping, and the Indian-language models now on the roadmap. [Read it](/blog/six-new-research-methods-courses.html).
+- **Six new 101 courses on research methods** — a Learning Loops post on the six free foundational courses added this week: Systematic Reviews & Evidence Synthesis, Academic Writing & Publishing, Time Series Analysis, Structural Equation Modelling, Statistics Without Code and Qualitative Analysis Software. What each one covers, the position each one takes, the facts checked before shipping, and the Indian-language models now on the roadmap. [Read it](https://www.impactmojo.in/blog/six-new-research-methods-courses.html).
 
 ### Added
 
@@ -2554,7 +2568,7 @@ Twenty new free foundational courses, each a native 100-slide deck written for p
 
 ### For Learners
 
-- **A roundup of every gender-related resource on the platform** — three flagship courses, six 101 decks, three Studios, three Fundamentals pages, two deep dives, six reading companions, a timeline, a game, a challenge and the printable handouts, with what each one is for. It also names three gaps we have not filled. [Read it](/blog/gender-on-impactmojo-a-roundup.html).
+- **A roundup of every gender-related resource on the platform** — three flagship courses, six 101 decks, three Studios, three Fundamentals pages, two deep dives, six reading companions, a timeline, a game, a challenge and the printable handouts, with what each one is for. It also names three gaps we have not filled. [Read it](https://www.impactmojo.in/blog/gender-on-impactmojo-a-roundup.html).
 
 - **Three flagship courses are findable from the homepage again** — Sustainability & ESG, Social Movements, and the new Gender-Sensitive MEL. If you started one of them, the "continue where you left off" card now works for it too.
 
@@ -3754,7 +3768,7 @@ Twenty new free foundational courses, each a native 100-slide deck written for p
 
 ### For Learners
 
-- **The RTI Act, 2005 — Annotated for the Development Sector** (`/products/rti-annotated/`) — a new kind of ImpactMojo product: the actual statute, reproduced word-for-word from the authoritative India Code text, with a plain-language reading and a **development-sector practitioner's note** beside each of the seven core sections (§§ 3, 4, 6, 7, 8, 19, 20) — RTI as the spine of a social audit, the "no reason required" shield, the public-interest override, the penalty clause as leverage. A 10-page print-ready PDF, ₹350. The first in an Annotated Bare Acts line — the paid companion to the free [RTI Act for the Social Sector](/law-guides/) explainer.
+- **The RTI Act, 2005 — Annotated for the Development Sector** (`/products/rti-annotated/`) — a new kind of ImpactMojo product: the actual statute, reproduced word-for-word from the authoritative India Code text, with a plain-language reading and a **development-sector practitioner's note** beside each of the seven core sections (§§ 3, 4, 6, 7, 8, 19, 20) — RTI as the spine of a social audit, the "no reason required" shield, the public-interest override, the penalty clause as leverage. A 10-page print-ready PDF, ₹350. The first in an Annotated Bare Acts line — the paid companion to the free [RTI Act for the Social Sector](https://www.impactmojo.in/law-guides/) explainer.
 - **Related free courses on the law notes page** — the Constitution & Law course-notes product now cross-links the free courses that pair with it (Indian Constitution 101, Public Policy, Public Choice, Nothing About Us Without Us, Environmental Justice 101, Social Movements).
 
 ## v10.162.0 — July 29, 2026 (Challenge submissions: optional feedback email)
@@ -4099,7 +4113,7 @@ Fourteen new interactive Reading Companions, each grounded in the full text of t
 
 ### For Learners
 
-- **Indian Data Navigator** now lives in the **Dataverse** at [`/dataverse-india.html`](/dataverse.html) instead of Labs. It's a guide to India's data *sources* — which is exactly what the Dataverse is for — rather than a build-something workbench, so it's a better fit there. Same tool, same features (search, filter, shortlist, export a data-sourcing plan); the old link redirects automatically. It's now featured at the top of the Dataverse.
+- **Indian Data Navigator** now lives in the **Dataverse** at [`/dataverse-india.html`](https://www.impactmojo.in/dataverse.html) instead of Labs. It's a guide to India's data *sources* — which is exactly what the Dataverse is for — rather than a build-something workbench, so it's a better fit there. Same tool, same features (search, filter, shortlist, export a data-sourcing plan); the old link redirects automatically. It's now featured at the top of the Dataverse.
 
 ## v10.125.0 — July 15, 2026 (Two data-literacy labs — Indian Data Navigator & Why City Boundaries Lie)
 
@@ -4962,17 +4976,17 @@ The Interactive Labs collection grows from 16 to 27, with three new tracks — R
 
 ### For Learners
 
-- **Every Live Case Challenge now comes with downloadable case materials.** All 9 challenges have a full case packet — realistic documents and datasets to actually work the problem: a flawed logframe to redesign, a deliberately-bad nutrition dashboard plus a sample CSV, an anonymised AI-targeting dataset with built-in bias to audit, two costed nutrition interventions to compare, a GESI programme + mid-term review, Gandhi's writings and a satyagraha framework, an RTI Act primer + PMGSY guide + application template, an adolescent-nutrition KAP survey + BCC template, and a field-team profile + SEL competency framework. [Browse the challenges](/challenges.html)
+- **Every Live Case Challenge now comes with downloadable case materials.** All 9 challenges have a full case packet — realistic documents and datasets to actually work the problem: a flawed logframe to redesign, a deliberately-bad nutrition dashboard plus a sample CSV, an anonymised AI-targeting dataset with built-in bias to audit, two costed nutrition interventions to compare, a GESI programme + mid-term review, Gandhi's writings and a satyagraha framework, an RTI Act primer + PMGSY guide + application template, an adolescent-nutrition KAP survey + BCC template, and a field-team profile + SEL competency framework. [Browse the challenges](https://www.impactmojo.in/challenges.html)
 
 ## v10.78.0 — June 11, 2026 (Five canonical companions + a link & gating sweep)
 
 ### For Learners
 
-- **Poor Economics** (Banerjee & Duflo) — an interactive companion to the Nobel-winning case for fighting poverty through rigorously-tested interventions. [Read it](/BookSummaries/poor-economics-companion.html)
-- **Why Nations Fail** (Acemoglu & Robinson) — a companion to the Nobel-winning theory of inclusive versus extractive institutions. [Read it](/BookSummaries/why-nations-fail-companion.html)
-- **Development as Freedom** (Amartya Sen) — a companion to Sen's reframing of development as the expansion of human freedoms and the capability approach. [Read it](/BookSummaries/development-as-freedom-companion.html)
-- **Capital in the Twenty-First Century** (Piketty) — a companion to the landmark study of wealth and inequality. [Read it](/BookSummaries/capital-in-the-21st-century-companion.html)
-- **India After Gandhi** (Ramachandra Guha) — a companion to the definitive history of the world's largest democracy. [Read it](/BookSummaries/india-after-gandhi-companion.html)
+- **Poor Economics** (Banerjee & Duflo) — an interactive companion to the Nobel-winning case for fighting poverty through rigorously-tested interventions. [Read it](https://www.impactmojo.in/booksummaries/poor-economics-companion.html)
+- **Why Nations Fail** (Acemoglu & Robinson) — a companion to the Nobel-winning theory of inclusive versus extractive institutions. [Read it](https://www.impactmojo.in/booksummaries/why-nations-fail-companion.html)
+- **Development as Freedom** (Amartya Sen) — a companion to Sen's reframing of development as the expansion of human freedoms and the capability approach. [Read it](https://www.impactmojo.in/booksummaries/development-as-freedom-companion.html)
+- **Capital in the Twenty-First Century** (Piketty) — a companion to the landmark study of wealth and inequality. [Read it](https://www.impactmojo.in/booksummaries/capital-in-the-21st-century-companion.html)
+- **India After Gandhi** (Ramachandra Guha) — a companion to the definitive history of the world's largest democracy. [Read it](https://www.impactmojo.in/booksummaries/india-after-gandhi-companion.html)
 
 ### Fixed
 
@@ -4984,7 +4998,7 @@ The Interactive Labs collection grows from 16 to 27, with three new tracks — R
 
 ### For Learners
 
-- **"Who owns India" — a new chart in The Long View** showing India's wealth concentration: two bars on one scale (the population, then total wealth, split among the same groups) with ribbons linking each. The bottom half of Indians hold about 6% of the wealth; the top 1% hold 40%. Built from the World Inequality Lab's *Income and Wealth Inequality in India, 1922–2023*. [See it](/the-long-view.html)
+- **"Who owns India" — a new chart in The Long View** showing India's wealth concentration: two bars on one scale (the population, then total wealth, split among the same groups) with ribbons linking each. The bottom half of Indians hold about 6% of the wealth; the top 1% hold 40%. Built from the World Inequality Lab's *Income and Wealth Inequality in India, 1922–2023*. [See it](https://www.impactmojo.in/the-long-view.html)
 - **A new "great" in the gallery** — PerThirtySix's *American Wealth Inequality*, the visualization that inspired the India chart, added to The Classics & Greats.
 
 ### Added
@@ -5005,7 +5019,7 @@ The Interactive Labs collection grows from 16 to 27, with three new tracks — R
 
 ### For Learners
 
-- **The Evaluation Essentials Kit now includes every product** — all 12 templates, all four workbooks, both trainer decks, plus the four refreshers, two formulae posters and three field checklists. That's 27 products (worth ₹6,373 bought separately) in one download for **₹2,499** — over 60% off. [Get the kit](/products/evaluation-essentials-kit/)
+- **The Evaluation Essentials Kit now includes every product** — all 12 templates, all four workbooks, both trainer decks, plus the four refreshers, two formulae posters and three field checklists. That's 27 products (worth ₹6,373 bought separately) in one download for **₹2,499** — over 60% off. [Get the kit](https://www.impactmojo.in/products/evaluation-essentials-kit/)
 
 ### Changed
 
@@ -5016,8 +5030,8 @@ The Interactive Labs collection grows from 16 to 27, with three new tracks — R
 ### For Learners
 
 - **Two new premium Excel calculators** join the Products & Kits store — each an editable spreadsheet plus a Word companion guide:
-  - **Evaluation & Research Costing Calculator** (₹12,000) — cost any study from the ground up: turn a sample size into enumerator-days, then a funder-ready budget with phase splits, three scenarios and India 2026 benchmarks. [View](/products/evaluation-costing-calculator/)
-  - **Programme Unit Economics & Pricing Calculator** (₹15,000) — price a product or training line and test whether the model works: unit economics, LTV vs CAC, market sizing, and a five-year path to break-even. [View](/products/unit-economics-calculator/)
+  - **Evaluation & Research Costing Calculator** (₹12,000) — cost any study from the ground up: turn a sample size into enumerator-days, then a funder-ready budget with phase splits, three scenarios and India 2026 benchmarks. [View](https://www.impactmojo.in/products/evaluation-costing-calculator/)
+  - **Programme Unit Economics & Pricing Calculator** (₹15,000) — price a product or training line and test whether the model works: unit economics, LTV vs CAC, market sizing, and a five-year path to break-even. [View](https://www.impactmojo.in/products/unit-economics-calculator/)
 - **Refreshed product samples** — the free watermarked previews across the store now reflect the rewritten v2.0 templates, with fuller worked sections.
 
 - **Every Excel template now comes with a Word companion guide** (Logframe, Activity Budget & Costing, Proposal Scoring, Stakeholder Map, Results Framework) — delivered together as a zip.
@@ -5031,7 +5045,7 @@ The Interactive Labs collection grows from 16 to 27, with three new tracks — R
 
 ### For Learners
 
-- **Advisory Board Pro** — a new Professional-tier tool where you pose a real development-sector dilemma and a panel of AI advisors (a development economist, a field practitioner, a behavioural scientist, and a critic) debate it from every angle before the moderator synthesises. Add your own discussion points to steer the debate, and export the full transcript. A free read-only preview shows a worked example. [Launch](/premium-tools/advisory-board-pro.html)
+- **Advisory Board Pro** — a new Professional-tier tool where you pose a real development-sector dilemma and a panel of AI advisors (a development economist, a field practitioner, a behavioural scientist, and a critic) debate it from every angle before the moderator synthesises. Add your own discussion points to steer the debate, and export the full transcript. A free read-only preview shows a worked example. [Launch](https://www.impactmojo.in/premium-tools/advisory-board-pro.html)
 
 ### Added
 
@@ -5765,8 +5779,8 @@ The homepage was deliberately left untouched — it has the full nav with Specia
 
 ### Public Choice — 12th flagship course
 
-- New flagship course at [/courses/pubchoice/](/courses/pubchoice/) — *Public Choice: Decisions, Incentives & Institutions*. 13 modules synthesising the Virginia school (rent-seeking), Bloomington school (commons), and New Institutional Economics, with cases from India, Bangladesh, Pakistan, Sri Lanka, and Nepal.
-- 83-term interactive lexicon at [/courses/pubchoice/lexicon.html](/courses/pubchoice/lexicon.html).
+- New flagship course at [/courses/pubchoice/](https://www.impactmojo.in/courses/pubchoice/) — *Public Choice: Decisions, Incentives & Institutions*. 13 modules synthesising the Virginia school (rent-seeking), Bloomington school (commons), and New Institutional Economics, with cases from India, Bangladesh, Pakistan, Sri Lanka, and Nepal.
+- 83-term interactive lexicon at [/courses/pubchoice/lexicon.html](https://www.impactmojo.in/courses/pubchoice/lexicon.html).
 - 13 modules imported to Supabase `course_content` table (matches the convention used by the other 13 flagships: module 1 is preview, 2–13 require auth).
 - Wired into homepage flagship grid, catalog filter (`Flagship (12)`), JSON-LD ItemList, sitemap, and search-index.
 
@@ -5828,8 +5842,8 @@ A new content type: themed annotated reading lists curated by named scholars and
   - Data, Power, and the Global South — *ImpactMojo Editorial*
 - **Mixed media**: each list draws on books, papers, podcasts, datasets, and articles — not just academic citations.
 - **Annotated, not just cited**: every reading carries 2–4 sentences explaining why it matters and how it fits the syllabus.
-- **Open call for curators**: practitioners and scholars who'd like to curate a Deep Dive can pitch via [/contact.html?topic=DeepDive](/contact.html?topic=DeepDive).
-- **Live at**: [/DeepDives/](/DeepDives/) · also linked from the homepage and the Specials nav dropdown.
+- **Open call for curators**: practitioners and scholars who'd like to curate a Deep Dive can pitch via [/contact.html?topic=DeepDive](https://www.impactmojo.in/about.html#contact).
+- **Live at**: [/DeepDives/](https://www.impactmojo.in/deepdives/) · also linked from the homepage and the Specials nav dropdown.
 
 ## v10.21.0 — April 28, 2026
 

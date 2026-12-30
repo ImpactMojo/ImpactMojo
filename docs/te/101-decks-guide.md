@@ -76,12 +76,12 @@ ImpactMojo యొక్క **80 పునాది కోర్సులు** �
 
 | కోర్సు | స్థితి | యాక్సెస్ |
 |--------|--------|--------|
-| MEL Fundamentals | అందుబాటులో | [డెక్ చూడండి](/101-courses/mel-basics.html) |
-| Qualitative Research Methods | అందుబాటులో | [డెక్ చూడండి](/101-courses/qual-methods.html) |
-| Observation to Insight | అందుబాటులో | [డెక్ చూడండి](/101-courses/obs2insight.html) |
-| Visual Ethnography | అందుబాటులో | [డెక్ చూడండి](/101-courses/visual-eth.html) |
-| Research Ethics | అందుబాటులో | [డెక్ చూడండి](/101-courses/research-ethics.html) |
-| Item Response Theory and Qualitative Assessment | అందుబాటులో | [డెక్ చూడండి](/101-courses/irt-basics.html) |
+| MEL Fundamentals | అందుబాటులో | [డెక్ చూడండి](https://www.impactmojo.in/101-courses/mel-basics.html) |
+| Qualitative Research Methods | అందుబాటులో | [డెక్ చూడండి](https://www.impactmojo.in/101-courses/qual-methods.html) |
+| Observation to Insight | అందుబాటులో | [డెక్ చూడండి](https://www.impactmojo.in/101-courses/obs2insight.html) |
+| Visual Ethnography | అందుబాటులో | [డెక్ చూడండి](https://www.impactmojo.in/101-courses/visual-eth.html) |
+| Research Ethics | అందుబాటులో | [డెక్ చూడండి](https://www.impactmojo.in/101-courses/research-ethics.html) |
+| Item Response Theory and Qualitative Assessment | అందుబాటులో | [డెక్ చూడండి](https://www.impactmojo.in/101-courses/irt-basics.html) |
 | BCC and Communications | త్వరలో వస్తుంది | — |
 | Theory of Change Workbench | త్వరలో వస్తుంది | — |
 
@@ -89,13 +89,13 @@ ImpactMojo యొక్క **80 పునాది కోర్సులు** �
 
 | కోర్సు | స్థితి | యాక్సెస్ |
 |--------|--------|--------|
-| Data Literacy for Development | అందుబాటులో | [డెక్ చూడండి](/101-courses/data-lit.html) |
-| Data Feminism | అందుబాటులో | [డెక్ చూడండి](/101-courses/data-feminism.html) |
-| EDA for Humanitarian/Health/Social Data | అందుబాటులో | [డెక్ చూడండి](/101-courses/eda-hhs.html) |
-| Bivariate Analysis | అందుబాటులో | [డెక్ చూడండి](/101-courses/bi-analysis.html) |
-| Multivariate Analysis | అందుబాటులో | [డెక్ చూడండి](/101-courses/multivariate-basics.html) |
-| Econometrics 101 | అందుబాటులో | [డెక్ చూడండి](/101-courses/econometrics-101.html) |
-| Digital Development Ethics | అందుబాటులో | [డెక్ చూడండి](/101-courses/digital-ethics.html) |
+| Data Literacy for Development | అందుబాటులో | [డెక్ చూడండి](https://www.impactmojo.in/101-courses/data-lit.html) |
+| Data Feminism | అందుబాటులో | [డెక్ చూడండి](https://www.impactmojo.in/101-courses/data-feminism.html) |
+| EDA for Humanitarian/Health/Social Data | అందుబాటులో | [డెక్ చూడండి](https://www.impactmojo.in/101-courses/eda-hhs.html) |
+| Bivariate Analysis | అందుబాటులో | [డెక్ చూడండి](https://www.impactmojo.in/101-courses/bi-analysis.html) |
+| Multivariate Analysis | అందుబాటులో | [డెక్ చూడండి](https://www.impactmojo.in/101-courses/multivariate-basics.html) |
+| Econometrics 101 | అందుబాటులో | [డెక్ చూడండి](https://www.impactmojo.in/101-courses/econometrics-101.html) |
+| Digital Development Ethics | అందుబాటులో | [డెక్ చూడండి](https://www.impactmojo.in/101-courses/digital-ethics.html) |
 | Education and Pedagogy | త్వరలో వస్తుంది | — |
 | Social Emotional Learning | త్వరలో వస్తుంది | — |
 | Poverty and Inequality | త్వరలో వస్తుంది | — |
@@ -109,13 +109,13 @@ ImpactMojo యొక్క **80 పునాది కోర్సులు** �
 
 | కోర్సు | స్థితి | యాక్సెస్ |
 |--------|--------|--------|
-| Development Economics | అందుబాటులో | [డెక్ చూడండి](/101-courses/dev-economics.html) |
-| Political Economy | అందుబాటులో | [డెక్ చూడండి](/101-courses/pol-economy.html) |
-| Cost-Effectiveness Analysis | అందుబాటులో | [డెక్ చూడండి](/101-courses/cost-effectiveness.html) |
-| English for Development | అందుబాటులో | [డెక్ చూడండి](/101-courses/eng-dev.html) |
-| Advocacy Fundamentals | అందుబాటులో | [డెక్ చూడండి](/101-courses/advocacy-basics.html) |
-| Livelihoods Fundamentals | అందుబాటులో | [డెక్ చూడండి](/101-courses/work-labour-livelihoods.html) |
-| Climate Essentials | అందుబాటులో | [డెక్ చూడండి](/101-courses/climate-essentials.html) |
+| Development Economics | అందుబాటులో | [డెక్ చూడండి](https://www.impactmojo.in/101-courses/dev-economics.html) |
+| Political Economy | అందుబాటులో | [డెక్ చూడండి](https://www.impactmojo.in/101-courses/pol-economy.html) |
+| Cost-Effectiveness Analysis | అందుబాటులో | [డెక్ చూడండి](https://www.impactmojo.in/101-courses/cost-effectiveness.html) |
+| English for Development | అందుబాటులో | [డెక్ చూడండి](https://www.impactmojo.in/101-courses/eng-dev.html) |
+| Advocacy Fundamentals | అందుబాటులో | [డెక్ చూడండి](https://www.impactmojo.in/101-courses/advocacy-basics.html) |
+| Livelihoods Fundamentals | అందుబాటులో | [డెక్ చూడండి](https://www.impactmojo.in/101-courses/work-labour-livelihoods.html) |
+| Climate Essentials | అందుబాటులో | [డెక్ చూడండి](https://www.impactmojo.in/101-courses/climate-essentials.html) |
 | Post-Truth Politics | డెక్ సిద్ధం (PDF పెండింగ్) | [Gamma లో చూడండి](https://gamma.app/docs/07twqrzjtsnf49j) |
 | Fundraising Fundamentals | డెక్ సిద్ధం (PDF పెండింగ్) | [Gamma లో చూడండి](https://gamma.app/docs/0j6oy9d9f60xevo) |
 | Global Development Architecture | డెక్ సిద్ధం (PDF పెండింగ్) | [Gamma లో చూడండి](https://gamma.app/docs/n6gze051jrfnllw) |
@@ -142,9 +142,9 @@ ImpactMojo యొక్క **80 పునాది కోర్సులు** �
 ### ప్రాథమిక యాక్సెస్
 
 ఏదైనా బ్రౌజర్‌లో `/101-courses/{course-slug}.html` ను సందర్శించండి. ఉదాహరణకు:
-- [/101-courses/data-lit.html](/101-courses/data-lit.html) — Data Literacy for Development
-- [/101-courses/mel-basics.html](/101-courses/mel-basics.html) — MEL Fundamentals
-- [/101-courses/dev-economics.html](/101-courses/dev-economics.html) — Development Economics
+- [/101-courses/data-lit.html](https://www.impactmojo.in/101-courses/data-lit.html) — Data Literacy for Development
+- [/101-courses/mel-basics.html](https://www.impactmojo.in/101-courses/mel-basics.html) — MEL Fundamentals
+- [/101-courses/dev-economics.html](https://www.impactmojo.in/101-courses/dev-economics.html) — Development Economics
 
 ### Gamma ఫాల్‌బ్యాక్
 

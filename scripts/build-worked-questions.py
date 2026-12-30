@@ -32,7 +32,7 @@ NFHS = 'district fact sheets of NFHS-6 (2023-24) and, for the earlier round, NFH
 FILE = lambda f: f'<a href="/data/practice/{f}">{f}</a>'
 SRC_D = f'Figures: {NFHS}, in {FILE("nfhs6-districts.csv")}. Averages count each district once.'
 SRC_L = f'Figures: Election Commission of India results, 2019 and 2024, in {FILE("lok-sabha-2019-2024.csv")}.'
-SRC_H = f'Figures: UNDP, Human Development Report 2025, in {FILE("hdi-south-asia-2025.csv")}.'
+SRC_H = f'Figures: UNDP, Human Development Report 2026, in {FILE("hdi-south-asia-2025.csv")}.'
 
 # ---- causal
 P = have("child_marriage", "child_marriage_2019")
