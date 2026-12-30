@@ -22,7 +22,7 @@ The numbers come from [`data/counts.json`](data/counts.json), and a check in CI 
 | Learn | |
 |---|---|
 | [Flagship courses](https://www.impactmojo.in/courses/) | 23 flagship courses, most of them 12 to 24 hours, each with a lexicon and a self-check |
-| [101 Series](https://www.impactmojo.in/101-courses/) | 84 foundational courses, each about a hundred slides on one topic |
+| [101 Series](https://www.impactmojo.in/101-courses/) | 85 foundational courses, each about a hundred slides on one topic |
 | [Code School](https://www.impactmojo.in/code/) | R, Python, SQL and office software, on development data |
 | [Simulations](https://www.impactmojo.in/Games/) and [Game Library](https://www.impactmojo.in/game-library.html) | 135 games: 18 simulations and 117 puzzles |
 | [Case challenges](https://www.impactmojo.in/challenges.html) | 25 cases with papers to read, a decision to write and a scoring guide |

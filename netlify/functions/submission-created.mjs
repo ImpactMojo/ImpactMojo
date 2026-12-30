@@ -148,6 +148,7 @@ const FILES = {
   "Media & Communications 101, Course Notes": "ImpactMojo-101-Notes-media-comms.pdf",
   "MEL Basics 101, Course Notes": "ImpactMojo-101-Notes-mel-basics.pdf",
   "Mental Health 101, Course Notes": "ImpactMojo-101-Notes-mental-health.pdf",
+  "Migration and Development 101, Course Notes": "ImpactMojo-101-Notes-migration-basics.pdf",
   "Mixed Methods 101, Course Notes": "ImpactMojo-101-Notes-mixed-methods.pdf",
   "Multivariate Analysis 101, Course Notes": "ImpactMojo-101-Notes-multivariate-basics.pdf",
   "Nutrition 101, Course Notes": "ImpactMojo-101-Notes-nutrition.pdf",

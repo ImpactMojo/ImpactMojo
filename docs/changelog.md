@@ -2,12 +2,13 @@
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
-## v10.462.0 - December 30, 2026 (Fieldwork dojos and smaller corrections)
+## v10.462.0 - December 30, 2026 (A migration course, Nepal law guide and fieldwork dojos)
 
 ### For Learners
 
 - **Dojos** has 12 new practice sessions, 68 in all. A seventh series, Fieldwork & Ethics, covers survey questions, sampling, interviewing, data quality in the field, consent, and handling a safeguarding disclosure. The others practise spotting confounding, reading a regression table, writing a one-page policy brief, reading a budget, giving difficult feedback and checking AI output.
-- **Nepal Law for NGOs and Programme Teams** covers registering, foreign money, staff, harassment at work, children, surveys and information requests in Nepal.
+- **Migration and Development 101**: A new free course of 100 slides on migration in South Asia: how it is measured, why people move, seasonal work, the Gulf, remittances, families left behind, refugees, climate, law and what programmes achieve. Printable course notes are ₹149.
+- **Nepal Law for NGOs and Programme Teams**: Registering, foreign money, staff, harassment at work, children, surveys and information requests, under the law of Nepal.
 
 ### Changed
 

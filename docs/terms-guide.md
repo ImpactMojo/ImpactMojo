@@ -13,7 +13,7 @@ You can use ImpactMojo's free content without creating an account. These terms c
 ## What's Free
 
 All core learning content is permanently free:
-- 23 flagship courses and 84 foundational courses
+- 23 flagship courses and 85 foundational courses
 - The games, simulations and Free Studio tools
 - 84 handouts, the ImpactLex glossary, Dev Case Studies, Dev Discourses and the Dataverse
 - No login wall and no trial period

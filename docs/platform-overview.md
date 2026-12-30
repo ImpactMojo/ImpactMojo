@@ -7,7 +7,7 @@ What is on ImpactMojo, section by section. The groups follow the menu at the top
 | Section | What it is | Guide |
 |---|---|---|
 | [Flagship Courses](https://www.impactmojo.in/courses/) | 23 flagship courses for a term or a few weeks, with lexicons, readings and a self-check | [Learning design](learning-design.md) |
-| [101 Series](https://www.impactmojo.in/101-courses/) | 84 foundational courses, one topic each | [101 Series](101-decks-guide.md) |
+| [101 Series](https://www.impactmojo.in/101-courses/) | 85 foundational courses, one topic each | [101 Series](101-decks-guide.md) |
 | [Code School](https://www.impactmojo.in/code/) | Seventeen free courses in R, Python, SQL, Stata, QGIS and other software. Seven run the code in the page | |
 | [Practice Packs](https://www.impactmojo.in/practice-packs/) | 18 packs that each finish one work document | [Practice Packs](practice-packs-guide.md) |
 | [Concept Explorers](https://www.impactmojo.in/fundamentals/) | Interactive diagrams of ideas such as the ladder of participation and the results chain | |

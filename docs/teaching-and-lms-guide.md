@@ -12,7 +12,7 @@ You can use everything free on the site in a class, with credit. The [teaching p
 
 ## LMS export
 
-[LMS export](https://www.impactmojo.in/lms-export.html) makes a package from any of the 107 courses, in your browser.
+[LMS export](https://www.impactmojo.in/lms-export.html) makes a package from any of the 108 courses, in your browser.
 
 | Format | Use it for | Records completion |
 |---|---|---|
