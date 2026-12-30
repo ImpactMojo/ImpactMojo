@@ -211,7 +211,7 @@
       ['/premium-tools/', 'Pro Studio', 'Research tools, exports with a paid plan', 'For researchers'],
       ['/survey-instruments.html', 'Survey Instruments', 'Tested scales, with what to check before use', 'For researchers'],
       ['/bct-repository.html', 'NudgeKit', '203 behaviour change techniques', 'For programme teams'],
-      ['/law-guides/', 'Law Guides', 'Indian laws for the social sector', 'For programme teams'],
+      ['/law-guides/', 'Law Guides', 'Law in India and Nepal for the social sector', 'For programme teams'],
       ['/law-guides/development-law-docket.html', 'Law Docket', 'Court judgments that changed development work', 'For programme teams'],
       ['/teach.html', 'Teach with ImpactMojo', 'Run a course or a workshop with our material', 'For teachers'],
       ['/lms-export.html', 'Courses for Your LMS', 'Download any course for Moodle, Canvas or Blackboard', 'For teachers'],

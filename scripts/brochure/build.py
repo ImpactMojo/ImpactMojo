@@ -235,7 +235,7 @@ def build():
             ("Writing a logframe", "The LogFrame Builder takes you through the table one row at a time. You can export the finished table free of charge.", 6),
             ("Reading an evaluation", "The course on causal inference explains what an evaluation must compare before it can say that a programme caused a change.", 4),
             ("Quoting a figure", "The Data Room has figures on schools, nutrition, work, prisons and air quality. Each figure names its source.", 8),
-            ("Following the law", f"{cap(C['law-guides'])} guides explain Indian laws, including those on foreign funding, CSR, workplace harassment and child protection.", 10),
+            ("Following the law", f"{cap(C['law-guides'])} guides explain the law. Eight cover India, including foreign funding, CSR and workplace harassment, and one covers Nepal.", 10),
             ("Training a team", "There are slides for teaching, handouts for printing and simulations for groups. You can also book a workshop.", 10)]
     p2 = (head("What ImpactMojo offers", "ImpactMojo is a library of courses, tools and data for people who work in development. This page lists six common tasks and the page of this booklet that covers each one.")
           + '<ul class="jobs">' + "".join(f"<li><h3>{a}</h3><p>{b}</p><small>Page {n}</small></li>" for a, b, n in jobs) + "</ul>"
@@ -267,7 +267,7 @@ def build():
           + f'<div class="two t"><p>There are {len(P)} Practice Packs. Each has four modules and helps you write one document for your own programme, such as {e(packs.DOCS["logframe-building"].lower())} or {e(packs.DOCS["programme-costing"].lower())}. The first two modules of every pack are free.</p>'
           f'<p>There are also {C["challenges"]} case challenges. Each one gives the facts of a realistic decision and a guide for scoring your answer. You can work through them alone or with a team.</p></div>')
 
-    st = "".join(f"<div><h3>{e(g)}</h3><ul>{''.join(f'<li><b>{e(n)}</b> {e(w)}</li>' for w, n, _ in t)}</ul></div>" for g, _, t in gst.STUDIO)
+    st = "".join(f"<div><h3>{e(g)}</h3><ul>{''.join(f'<li><b>{e(n)}</b> {e(w)}</li>' for w, n, *_ in t)}</ul></div>" for g, _, t in gst.STUDIO)
     p6 = head("Free Studio", f"The Free Studio has {C['labs']} tools that run in the browser. Each one helps you produce a piece of work, such as a logframe, a sample size or a budget. Your work stays in your browser, and exporting it is free.") + f'<div class="stu">{st}</div>'
 
     sims = "".join(f'<li>{img(f"assets/images/landing/games/{k}.webp", 760)}<h4>{e(gst.SIMS[k][1])}</h4><p>{e(d)}</p></li>' for k, d in SIMS.items())
@@ -323,20 +323,21 @@ def build():
             ("Disability", "This guide covers what the RPwD Act asks of employers and of public buildings."),
             ("Right to information", "This guide covers how to file an application and how to appeal."),
             ("Running an NGO", "This guide covers the choice of legal form, tax registration and yearly filings."),
-            ("Land and forests", "This guide covers land acquisition, consent and the Forest Rights Act.")]
+            ("Land and forests", "This guide covers land acquisition, consent and the Forest Rights Act."),
+            ("Working in Nepal", "This guide covers registration, foreign money, staff, children and surveys in Nepal.")]
     if len(laws) != C["law-guides"]:
         stop("the law guides changed")
     sessions = [("Team workshops", "A workshop takes three days and covers one subject. The standard price is " + first("the workshop price", ("workshops.html",), r"Standard\s+(₹[\d,]+)\s+for up to") + " for a group of up to six people."),
                 ("Coaching", "One-to-one sessions cover careers, research design and data. The price is on a sliding scale."),
                 ("Community", "The WhatsApp group for practitioners is free to join.")]
     if (ROOT / "dojos.html").exists():
-        sessions.insert(0, ("Dojos", "Practice sessions last 90 minutes and are held in Delhi, Bangalore and online. Each one costs " + first("the dojo price", ("dojos.html",), r"[Pp]er session (₹ ?[\d,]+)", r"(₹ ?[\d,]+) per person") + " a person."))
+        sessions.insert(0, ("Dojos", "Practice sessions last 90 minutes and are held in Delhi, Bangalore and online. Each one costs " + first("the dojo price", ("dojos.html",), r"[Pp]er session (₹ ?[\d,]+)", r"(₹ ?[\d,]+) (?:per person|a person for each session)") + " a person."))
     p10 = (head("Law, teaching and practice", "This page lists the law guides, the teaching materials and the sessions you can book.")
-           + "<h3 class='bar'>Guides to Indian law for the social sector</h3>" + rows(laws, "rw c2")
-           + f'<p class="nt">The guides come with a list of {judgments} court judgments that affect NGOs, state programmes and the people they serve. They explain the law and do not replace legal advice.</p>'
+           + "<h3 class='bar'>Guides to the law for the social sector</h3>" + rows(laws, "rw c2")
+           + f'<p class="nt">The guides come with a list of {judgments} court judgments. They do not replace legal advice.</p>'
            + "<h3 class='bar'>Materials for teachers and trainers</h3>"
-           + rows([("Facilitator Kits", f"There are {words(C['facilitator-kits'])} session plans of 45 minutes for up to 30 people. You can download, edit and run them."),
-                   ("Teach with ImpactMojo", "This page matches the courses to syllabi and explains how to run them in a classroom."),
+           + rows([("Facilitator Kits", f"There are {words(C['facilitator-kits'])} session plans of 45 minutes for up to 30 people, and you can edit them."),
+                   ("Teach with ImpactMojo", "This page matches the courses to syllabi and helps you teach with them."),
                    ("LMS Export", "This tool packages a course for Moodle, Canvas or Blackboard in the SCORM or Common Cartridge format."),
                    ("Gradebook", "This tool turns a folder of student work into one marks file on your own computer.")])
            + "<h3 class='bar'>Sessions you can book</h3>" + rows(sessions))

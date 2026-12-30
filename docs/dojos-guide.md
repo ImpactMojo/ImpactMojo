@@ -1,6 +1,6 @@
 # Dojos
 
-A dojo is a short live practice session for a small group. You pick one skill, watch it done, do it yourself and hear what others noticed. [Choose your sessions](https://www.impactmojo.in/dojos.html) from a list of 56.
+A dojo is a short live practice session for a small group. You pick one skill, watch it done, do it yourself and hear what others noticed. [Choose your sessions](https://www.impactmojo.in/dojos.html) from a list of 68.
 
 | | |
 |---|---|
@@ -18,16 +18,17 @@ A dojo is a short live practice session for a small group. You pick one skill, w
 | Practice | 45 |
 | Discussion | 15 |
 
-## The six series
+## The seven series
 
 | Series | Sessions | What you practise |
 |---|---|---|
 | Thinking Clearly | 8 | Defining a problem and testing an argument |
-| Evidence Reasoning | 9 | Judging what a study can support |
-| Political Economy and Implementation | 16 | Reading interests, incentives and delivery |
+| Evidence Reasoning | 12 | Judging what a study can support |
+| Political Economy and Implementation | 18 | Reading interests, incentives and delivery |
 | Methods That Actually Work | 9 | Doing a method well with limited time |
-| Epistemic Hygiene | 8 | Noticing your own errors and bias |
+| Epistemic Hygiene | 9 | Noticing your own errors and bias |
 | Gender, Power and Data | 6 | Asking who is counted and who decides |
+| Fieldwork and Ethics | 6 | Collecting data from people well and keeping them safe |
 
 ## How to book
 

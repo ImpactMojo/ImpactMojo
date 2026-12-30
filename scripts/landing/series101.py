@@ -16,7 +16,7 @@ TRACKS = [
      "time-series stats-without-code eda-hhs irt-basics multivariate-basics obs2insight quant-methods "
      "digital-rights-ai"),
     ("policy", "Policy and economics",
-     "disaster-heat agri-food cost-effectiveness decolonize-dev dev-economics climate-essentials "
+     "migration-basics disaster-heat agri-food cost-effectiveness decolonize-dev dev-economics climate-essentials "
      "inequality-basics fundraising-basics dev-architecture public-finance-budgeting "
      "work-labour-livelihoods advocacy-basics pol-economy public-policy-101 aid-philanthropy "
      "education-policy"),

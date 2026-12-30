@@ -22,7 +22,7 @@ The numbers come from [`data/counts.json`](data/counts.json), and a check in CI 
 | Learn | |
 |---|---|
 | [Flagship courses](https://www.impactmojo.in/courses/) | 23 flagship courses, most of them 12 to 24 hours, each with a lexicon and a self-check |
-| [101 Series](https://www.impactmojo.in/101-courses/) | 84 foundational courses, each about a hundred slides on one topic |
+| [101 Series](https://www.impactmojo.in/101-courses/) | 85 foundational courses, each about a hundred slides on one topic |
 | [Code School](https://www.impactmojo.in/code/) | R, Python, SQL and office software, on development data |
 | [Simulations](https://www.impactmojo.in/Games/) and [Game Library](https://www.impactmojo.in/game-library.html) | 135 games: 18 simulations and 117 puzzles |
 | [Case challenges](https://www.impactmojo.in/challenges.html) | 25 cases with papers to read, a decision to write and a scoring guide |
@@ -39,8 +39,8 @@ The numbers come from [`data/counts.json`](data/counts.json), and a check in CI 
 |---|---|
 | [Data Room](https://www.impactmojo.in/explorers.html) | 26 data explorers built on official surveys and records |
 | [Dataverse](https://www.impactmojo.in/dataverse.html) | 373 datasets, APIs and tools for research on South Asia |
-| [Law Guides](https://www.impactmojo.in/law-guides/) and [Law Docket](https://www.impactmojo.in/law-guides/development-law-docket.html) | 8 law guides, and Indian judgments since 1950 with their present status |
-| [Reading Companions](https://www.impactmojo.in/BookSummaries/) | 191 reading companions to books on development, politics, caste, gender and data |
+| [Law Guides](https://www.impactmojo.in/law-guides/) and [Law Docket](https://www.impactmojo.in/law-guides/development-law-docket.html) | 9 law guides, and Indian judgments since 1950 with their present status |
+| [Reading Companions](https://www.impactmojo.in/BookSummaries/) | 190 reading companions to books on development, politics, caste, gender and data |
 | [Handouts](https://www.impactmojo.in/handouts.html) | 84 handouts to print |
 | [Investigations](https://www.impactmojo.in/DataNotes/), [Deep Dives](https://www.impactmojo.in/DeepDives/), [Timelines](https://www.impactmojo.in/timelines/), [Field Notes](https://www.impactmojo.in/field-notes/) | Claims checked against public data, annotated reading lists, histories, and short observations from fieldwork |
 

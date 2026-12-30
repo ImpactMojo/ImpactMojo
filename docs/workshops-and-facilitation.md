@@ -40,7 +40,7 @@ The [Facilitator Kits](https://www.impactmojo.in/facilitator-kits/) are 6 kits f
 
 A [workshop](https://www.impactmojo.in/workshops.html) runs for three days with a team of up to six, on the team's own material, and ends with a finished document. Prices start at ₹12,000, and at ₹15,000 for advanced topics. Tell us what you need to have at the end and we will design it with you.
 
-There are also ten free webinars on request, with 10 seats each. The workshops page lists them.
+There are also ten free webinars on request, with 10 seats each. The [webinars page](https://www.impactmojo.in/events.html) lists them.
 
 ## Related
 

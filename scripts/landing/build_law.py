@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Write the two front pages of the law section:
 
-    law-guides/index.html                    the eight guides, dates, situations
+    law-guides/index.html                    the nine guides, dates, situations
     law-guides/development-law-docket.html   the judgments, drawn by js/law-docket.js
 
     python3 scripts/landing/build_law.py           # write
@@ -23,7 +23,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import common  # noqa: E402
 from common import ROOT, esc, page, read, unstamp, words  # noqa: E402
-from law_text import CHANGED, CLOCK, DATES, GUIDES, QUESTIONS, SITUATIONS, STOOD_ON, THREADS, TOPICS  # noqa: E402
+from law_text import CHANGED, CLOCK, DATES, GUIDES, QUESTIONS, NEPAL_ON, SITUATIONS, STOOD_ON, THREADS, TOPICS  # noqa: E402
 from sargam import tile  # noqa: E402
 
 common.OWN_CSS = "/css/landing-law.css"
@@ -76,16 +76,16 @@ def index():
     bars = "".join('<li><span>%s</span><i style="--w:%.3f"></i><b>%d</b></li>' % (n[0].upper() + n[1:], k / mx, k) for n, k in spread())
     asks = "".join('<li><a href="%s#%s">%s<span><b>%s</b>%s, %d</span></a></li>'
                    % (DOCKET, i, tile(ic, "sky"), esc(q), esc(case(i)["case"]), case(i)["year"]) for q, i, ic, _ in QUESTIONS[:3])
-    body = f'''<section class="hero"><h1>Indian Laws for the Social Sector</h1>
-<p class="lede">What the law asks of an organisation that does development work in India, with the steps to take and the dates to keep. {words(len(GUIDES)).capitalize()} guides, as the law stood on {STOOD_ON}.</p>
+    body = f'''<section class="hero"><h1>Laws for the Social Sector</h1>
+<p class="lede">What the law asks of an organisation that does development work, with the steps to take and the dates to keep. {words(len(GUIDES) - 1).capitalize()} guides cover India, as the law stood on {STOOD_ON}, and one covers Nepal, as it stood on {NEPAL_ON}.</p>
 <p class="note">Have a lawyer or chartered accountant confirm anything you act on.</p>
-<figure class="clock"><figcaption>How long the law allows</figcaption><ul>{clock}</ul></figure></section>
+<figure class="clock"><figcaption>How long the law in India allows</figcaption><ul>{clock}</ul></figure></section>
 <h2 id="what-has-happened">What has happened?</h2>
 <p class="note">Pick one to see what the law asks of you first.</p>
 <div class="sits">
 {sits}
 </div>
-<h2 id="dates">Dates coming up</h2>
+<h2 id="dates">Dates coming up in India</h2>
 <ol class="leaves" id="lgDates">{dates}</ol>
 <h2 id="guides">The {words(len(GUIDES))} guides</h2>
 <ul class="guides">{guides}</ul>

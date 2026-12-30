@@ -2,6 +2,8 @@
 STOOD_ON = "25 December 2026"
 RTI, FCRA, LAND, POSH = "rti-act-social-sector", "fcra-social-sector", "land-forest-rights-social-sector", "posh-act-social-sector"
 CSR, CHILD, RPWD, NGO = "csr-law-social-sector", "child-protection-social-sector", "rpwd-act-social-sector", "ngo-governance-compliance"
+NEPAL = "nepal-ngo-law"
+NEPAL_ON = "30 December 2026"
 
 # time, what for, guide, days
 CLOCK = [
@@ -20,6 +22,7 @@ SITUATIONS = [
     ("We are hiring, or running services for the public", "Every private establishment, NGOs included, must have an Equal Opportunity Policy and register a copy with the Commissioner. With 20 or more employees you also name a Liaison Officer. Plan a way for people to ask for reasonable accommodation, with a named owner and a budget.", RPWD, "Open the disability rights steps", "User_alt_4", "sky"),
     ("A village faces eviction or loses its land", "Find out first which law is being used to take the land. A family whose forest rights claim is rejected must be told in person and given reasons, and has sixty days to petition the next committee.", LAND, "Open the land and forest steps", "Home_detailed", "blue"),
     ("We are setting up, or closing the year's accounts", "A trust, a society and a Section 8 company carry different duties. All of them now register and file under the Income-tax Act, 2025, and the donation statement, the audit report and the return each have their own date.", NGO, "Open the yearly calendar", "Clipboard_check", "violet"),
+    ("We work in Nepal, or are about to", "A foreign organisation needs the Social Welfare Council's permission before it starts, and then signs an agreement with the Council. A Nepali organisation needs the Council's approval for a project paid for with foreign or government assistance, and the Council has up to 45 days to give it.", NEPAL, "Open the Nepal steps", "Map", "sky"),
 ]
 DATES = [
     ("2026-12-31", "FCRA annual return in Form FC-4 for 2025-26, and the audited accounts on your website", FCRA),
@@ -41,8 +44,10 @@ GUIDES = [
     (RPWD, "The RPwD Act", "Equal opportunity, reasonable accommodation, accessibility and disability in programme design.", "21", "disabilities the Act names, up from 7 in 1995", "blue"),
     (RTI, "The RTI Act", "Applications that get answered, appeals, the rewritten privacy clause, and when your NGO must answer one.", "₹10", "to ask under the central rules, with no reasons given", "slate"),
     (LAND, "Land, forest and resource rights", "Acquisition, Forest Rights Act claims, PESA, land records and the 2023 forest amendment.", "47.07%", "of forest rights claims had a title by 31 October 2026", "violet"),
+    (NEPAL, "Working in Nepal", "Registration, foreign money, staff, harassment, children, surveys and information requests under the law of Nepal.", "45 days", "at most, for the Social Welfare Council to decide on a project", "blue"),
 ]
 CHANGED = [
+    ("8 Dec 2026", "In Nepal, an ordinance says that probation or the kind of contract is no reason to refuse minimum pay, safety or social security. It is before Parliament and may lapse.", NEPAL),
     ("18 Nov 2026", "New guidelines set how the extent of a disability is assessed.", RPWD),
     ("22 Jun 2026", "Each FCRA registration now names its purposes and its States, and an organisation must have used ₹10 lakh of foreign money in two years to count as active.", FCRA),
     ("27 May 2026", "Companies may put up to 10% of a year's CSR spending into zero coupon instruments issued by non-profits on a Social Stock Exchange.", CSR),

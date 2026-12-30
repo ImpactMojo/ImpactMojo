@@ -95,8 +95,8 @@ def build():
 </div>
 </section>
 <section class="dj-who" aria-labelledby="dj-whoh">
-<h2 id="dj-whoh">Six series</h2>
-<p class="note">You can take one session, a whole series, or a mix from all six. Every series opens with an orientation that sets the ground rules.</p>
+<h2 id="dj-whoh">%s series</h2>
+<p class="note">You can take one session, a whole series, or a mix from all of them. Every series opens with an orientation that sets the ground rules.</p>
 <ul>%s</ul>
 </section>
 <section class="dj-ask" id="ask" aria-labelledby="dj-askh">
@@ -117,7 +117,7 @@ def build():
 <p class="note">Coming as a team, or want a session run for your office? Write to <a href="mailto:hello@impactmojo.in">hello@impactmojo.in</a>.</p>
 </form>
 </section>
-<a class="dj-bar" id="bar" href="#mine" hidden></a>""" % (sets, tabs, pieces, bar, jailed, who, price, price)
+<a class="dj-bar" id="bar" href="#mine" hidden></a>""" % (sets, tabs, pieces, bar, jailed, words(len(d["series"])).capitalize(), who, price, price)
 
 
 def main():

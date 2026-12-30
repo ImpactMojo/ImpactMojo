@@ -7,7 +7,7 @@ What is on ImpactMojo, section by section. The groups follow the menu at the top
 | Section | What it is | Guide |
 |---|---|---|
 | [Flagship Courses](https://www.impactmojo.in/courses/) | 23 flagship courses for a term or a few weeks, with lexicons, readings and a self-check | [Learning design](learning-design.md) |
-| [101 Series](https://www.impactmojo.in/101-courses/) | 84 foundational courses, one topic each | [101 Series](101-decks-guide.md) |
+| [101 Series](https://www.impactmojo.in/101-courses/) | 85 foundational courses, one topic each | [101 Series](101-decks-guide.md) |
 | [Code School](https://www.impactmojo.in/code/) | Seventeen free courses in R, Python, SQL, Stata, QGIS and other software. Seven run the code in the page | |
 | [Practice Packs](https://www.impactmojo.in/practice-packs/) | 18 packs that each finish one work document | [Practice Packs](practice-packs-guide.md) |
 | [Concept Explorers](https://www.impactmojo.in/fundamentals/) | Interactive diagrams of ideas such as the ladder of participation and the results chain | |
@@ -24,7 +24,7 @@ What is on ImpactMojo, section by section. The groups follow the menu at the top
 | [Pro Studio](https://www.impactmojo.in/premium-tools/) | 7 tools that are free to try. A paid plan lets you download the result | [Pro Studio](premium-tools-guide.md) |
 | [Survey Instruments](https://www.impactmojo.in/survey-instruments.html) | Validated scales and modules, with licence, languages and scoring | |
 | [NudgeKit](https://www.impactmojo.in/bct-repository.html) | Behaviour change techniques matched to what stands in the way | [NudgeKit](bct-repository-guide.md) |
-| [Law Guides](https://www.impactmojo.in/law-guides/) | 8 law guides for people who run organisations and programmes in India | [Law docket](judgments-standard.md) |
+| [Law Guides](https://www.impactmojo.in/law-guides/) | 9 law guides for people who run organisations and programmes, eight on India and one on Nepal | [Law docket](judgments-standard.md) |
 | [Law Docket](https://www.impactmojo.in/law-guides/development-law-docket.html) | Indian judgments since 1950, with what each changed and whether it still stands | [Law docket](judgments-standard.md) |
 | [Teach](https://www.impactmojo.in/teach.html), [LMS packages](https://www.impactmojo.in/lms-export.html), [Gradebook](https://www.impactmojo.in/gradebook.html), [Facilitator Kits](https://www.impactmojo.in/facilitator-kits/) | Everything for running a class | [Teaching](teaching-and-lms-guide.md) |
 
@@ -43,7 +43,7 @@ What is on ImpactMojo, section by section. The groups follow the menu at the top
 
 | Section | What it is | Guide |
 |---|---|---|
-| [Reading Companions](https://www.impactmojo.in/BookSummaries/) | 191 reading companions, arranged on ten shelves | [Reading companions](book-summaries-guide.md) |
+| [Reading Companions](https://www.impactmojo.in/BookSummaries/) | 190 reading companions, arranged on ten shelves | [Reading companions](book-summaries-guide.md) |
 | [Handouts](https://www.impactmojo.in/handouts.html) | 84 handouts to print or fill in | [Handouts](handouts-guide.md) |
 | [Investigations](https://www.impactmojo.in/DataNotes/) | One public claim at a time, followed to the public data | [Investigations](data-notes-guide.md) |
 | [Deep Dives](https://www.impactmojo.in/DeepDives/) | Annotated reading lists | [Deep Dives](deep-dives-guide.md) |
