@@ -1,0 +1,800 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Trials and Tribulations · Reading Companion | ImpactMojo | ImpactMojo</title>
+<link rel="stylesheet" href="/css/fonts.css?v=1a66a15d">
+<link rel="stylesheet" href="/css/site-chrome.css?v=a4ed6ba6">
+<style>
+/* === ImpactMojo Design System === */
+:root {
+    --im-gradient: linear-gradient(135deg, #0EA5E9 0%, #6366F1 100%);
+    --im-accent: #0EA5E9;
+    --im-nav-bg: rgba(15, 23, 42, 0.95);
+    --im-border: #334155;
+    --im-text-primary: #F1F5F9;
+    --im-text-secondary: #CBD5E1;
+    --im-text-muted: #94A3B8;
+    --im-card-bg: #1E293B;
+    --im-hover-bg: #334155;
+    --im-secondary-bg: #1E293B;
+}
+body { padding-top: 56px !important; }
+.im-topbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 9999;
+    background: var(--im-nav-bg);
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--im-border);
+    padding: 0.5rem 1rem;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 0.75rem; flex-wrap: wrap;
+    font-family: 'Inter', 'Amaranth', sans-serif;
+}
+.im-topbar a { text-decoration: none; }
+.im-topbar-left { display: flex; align-items: center; gap: 0.75rem; }
+.im-topbar-home {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-weight: 700; font-size: 1rem;
+    background: var(--im-gradient);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+.im-topbar-home svg { width: 24px; height: 24px; flex-shrink: 0; stroke: #0EA5E9; }
+.im-topbar-right { display: flex; align-items: center; gap: 0.5rem; }
+.im-premium-btn {
+    background: var(--im-gradient);
+    color: #fff !important; -webkit-text-fill-color: #fff;
+    padding: 0.35rem 0.85rem; border-radius: 6px;
+    font-size: 0.8rem; font-weight: 600;
+    display: flex; align-items: center; gap: 0.35rem;
+    transition: opacity 0.2s; border: none; cursor: pointer;
+}
+.im-browse-btn { display: inline-flex; align-items: center; gap: 0.4rem; font-family: 'Inter', sans-serif; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; color: var(--im-text, #1C1917); background: var(--im-surface, #FFFFFF); border: 1.5px solid var(--im-border, #E2E8F0); padding: 0.5rem 1rem; border-radius: 0.5rem; text-decoration: none; transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease; }
+.im-browse-btn:hover { background: #0A7AAD; color: #FFFFFF; border-color: var(--im-accent, #0EA5E9); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(14, 165, 233, 0.25); }
+.im-browse-btn svg { width: 14px; height: 14px; }
+@media (prefers-color-scheme: dark) { .im-browse-btn { color: rgba(255,255,255,0.9); background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.18); } .im-browse-btn:hover { background: #0A7AAD; border-color: var(--im-accent, #0EA5E9); color: #FFFFFF; } }
+.im-premium-btn:hover { opacity: 0.9; }
+.im-premium-btn svg { width: 14px; height: 14px; }
+.im-theme-selector {
+    display: flex; gap: 2px;
+    background: var(--im-card-bg);
+    border: 1px solid var(--im-border);
+    border-radius: 8px; padding: 2px;
+}
+.im-theme-btn {
+    background: transparent; border: none;
+    color: var(--im-text-secondary);
+    padding: 6px; border-radius: 5px; cursor: pointer;
+    transition: all 0.2s; display: flex; align-items: center;
+    justify-content: center; width: 30px; height: 30px;
+}
+.im-theme-btn:hover { background: var(--im-hover-bg); color: var(--im-text-primary); }
+.im-theme-btn.active { background: #0A7AAD; color: #fff; }
+.im-theme-btn svg { width: 16px; height: 16px; }
+.im-footer {
+    background: var(--im-secondary-bg);
+    border-top: 1px solid var(--im-border);
+    padding: 2rem 1rem; margin-top: auto;
+    font-family: 'Inter', 'Amaranth', sans-serif;
+    color: var(--im-text-secondary);
+}
+.im-footer-content { max-width: 1100px; margin: 0 auto; }
+.im-footer-made {
+    text-align: center; margin-bottom: 1.5rem;
+    font-size: 0.9rem; color: var(--im-text-muted);
+}
+.im-footer-made a { color: var(--im-accent); text-decoration: underline; text-underline-offset: 2px; }
+.im-footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem; margin-bottom: 1.5rem;
+}
+.im-footer-section h4 {
+    font-family: 'Inter', 'Amaranth', sans-serif;
+    color: var(--im-text-primary);
+    font-size: 0.9rem; margin-bottom: 0.75rem; font-weight: 600;
+}
+.im-footer-section ul { list-style: none; padding: 0; margin: 0; }
+.im-footer-section li { margin-bottom: 0.4rem; }
+.im-footer-section a {
+    color: var(--im-text-secondary);
+    text-decoration: none; font-size: 0.85rem; transition: color 0.2s;
+}
+.im-footer-section a:hover { color: var(--im-accent); }
+.im-footer-bottom {
+    text-align: center; padding-top: 1rem;
+    border-top: 1px solid var(--im-border);
+    font-size: 0.8rem; color: var(--im-text-muted);
+}
+.im-footer-bottom p { margin: 0.25rem 0; }
+.im-footer-bottom a { color: var(--im-accent); text-decoration: underline; text-underline-offset: 2px; }
+@media (max-width: 640px) {
+    .im-topbar { padding: 0.4rem 0.75rem; gap: 0.5rem; }
+    .im-topbar-home { font-size: 0.85rem; }
+    .im-topbar-home svg { width: 20px; height: 20px; }
+    .im-topbar-home span { display: none; }
+    .im-premium-btn { padding: 0.3rem 0.6rem; font-size: 0.75rem; }
+    .im-theme-btn { width: 26px; height: 26px; padding: 4px; }
+    .im-theme-btn svg { width: 14px; height: 14px; }
+    .im-footer-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+}
+@media (max-width: 400px) {
+    .im-footer-grid { grid-template-columns: 1fr; }
+}
+/* === End ImpactMojo Design System === */
+
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F8F5F0;--card:#fff;--border:#E8E0D5;--text:#1C1C1C;--muted:#6B6560;
+  --accent:#1A3C34;--accent-light:#EBF5F2;--teal:#1A6B5A;--teal-light:#EBF5F2;
+  --radius:8px;
+}
+body {background:var(--bg);font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;color:var(--text);padding-top:52px} h1, h2, h3 {font-family: 'Amaranth', 'Inter', system-ui, sans-serif;}
+.app{min-height:100vh;display:flex;flex-direction:column}
+nav{background:#1C1C1C;display:flex;align-items:center;gap:20px;padding:0 20px;min-height:52px;flex-wrap:wrap;position:sticky;top:52px;z-index:99}
+.brand{display:flex;align-items:center;gap:8px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.brand-name{font-family:Inter,sans-serif;font-size:13px;font-weight:700;color:#fff;letter-spacing:.05em;text-transform:uppercase}
+.tabs{display:flex;gap:2px;flex-wrap:wrap}
+.tab-btn{background:none;border:none;padding:6px 13px;font-family:Inter,sans-serif;font-size:11px;font-weight:600;color:rgba(255,255,255,.5);cursor:pointer;border-radius:4px;text-transform:uppercase;letter-spacing:.04em;transition:all .15s}
+.tab-btn:hover{color:rgba(255,255,255,.85)}
+.tab-btn.active{color:#fff;background:var(--accent)}
+main{flex:1;padding:32px 20px;max-width:860px;margin:44px auto 0;width:100%}
+.h1{font-family:Inter,sans-serif;font-size:22px;font-weight:700;margin-bottom:8px}
+.sub{color:var(--muted);font-size:15px;margin-bottom:24px;font-family:Inter,sans-serif;line-height:1.5}
+.panel{display:none}.panel.active{display:block}
+
+/* HERO */
+.hero{background:#1C1C1C;color:#fff;border-radius:12px;padding:32px;margin-bottom:20px}
+.day-badge{display:inline-block;background:var(--accent);font-family:Inter,sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:4px 10px;border-radius:4px;margin-bottom:14px}
+.hero h1{font-size:34px;font-weight:700;margin-bottom:4px}
+.hero .auth{font-family:Inter,sans-serif;font-size:13px;color:rgba(255,255,255,.5);margin-bottom:14px}
+.hero .tagline{font-size:15px;color:rgba(255,255,255,.8);line-height:1.6;max-width:620px;margin-bottom:18px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{font-family:Inter,sans-serif;font-size:12px;font-weight:600;padding:3px 10px;border-radius:20px;background:rgba(255,255,255,.12);color:rgba(255,255,255,.8)}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:18px 14px;text-align:center}
+.stat-n{font-size:30px;font-weight:700;color:var(--accent);font-family:Inter,sans-serif}
+.stat-l{font-family:Inter,sans-serif;font-size:12px;color:var(--muted);margin-top:4px}
+.arg{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:22px;margin-bottom:24px}
+.arg p{font-size:15px;line-height:1.75}
+.arg p+p{margin-top:1rem}
+.nav-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.nav-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;text-align:left;cursor:pointer;transition:all .15s}
+.nav-card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.1)}
+.nav-card-label{font-family:Inter,sans-serif;font-size:13px;font-weight:700;color:var(--text);margin-bottom:3px}
+.nav-card-desc{font-family:Inter,sans-serif;font-size:12px;color:var(--muted)}
+
+/* PATHWAYS */
+.pw-tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.pw-btn{font-family:Inter,sans-serif;font-size:13px;font-weight:600;padding:8px 16px;border-radius:6px;border:1.5px solid var(--border);background:var(--card);cursor:pointer;transition:all .15s}
+.pw-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.pw-desc{font-family:Inter,sans-serif;font-size:14px;color:var(--muted);padding:12px 14px;background:var(--accent-light);border-radius:6px;margin-bottom:20px;line-height:1.5}
+.pw-steps{display:flex;flex-direction:column;gap:10px}
+.pw-step{display:flex;gap:14px;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px}
+.step-n{width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-family:Inter,sans-serif;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.step-title{font-family:Inter,sans-serif;font-size:14px;font-weight:700;margin-bottom:3px}
+.step-focus{font-family:Inter,sans-serif;font-size:13px;color:var(--muted);line-height:1.5}
+
+/* SECTIONS */
+.sec-card{background:var(--card);border:1px solid var(--border);border-radius:8px;margin-bottom:8px;overflow:hidden}
+.sec-header{display:flex;align-items:flex-start;gap:14px;padding:16px 18px;cursor:pointer;background:none;border:none;text-align:left;width:100%}
+.sec-num{font-family:Inter,sans-serif;font-size:11px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;min-width:24px;padding-top:2px}
+.sec-title{font-family:Inter,sans-serif;font-size:15px;font-weight:700;margin-bottom:2px}
+.sec-sub{font-family:Inter,sans-serif;font-size:12px;color:var(--muted)}
+.sec-chev{font-size:16px;color:var(--muted);padding-top:2px;margin-left:auto}
+.sec-body{padding:0 18px 18px 56px;border-top:1px solid var(--border)}
+.sec-summary{font-size:15px;line-height:1.75;padding-top:14px;margin-bottom:18px}
+.ideas-label{font-family:Inter,sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:8px}
+.idea-item{display:flex;gap:8px;margin-bottom:7px;font-family:Inter,sans-serif;font-size:13px;line-height:1.55}
+.idea-dot{width:5px;height:5px;border-radius:50%;background:var(--accent);flex-shrink:0;margin-top:6px}
+blockquote{font-style:italic;font-size:14px;color:var(--muted);border-left:3px solid var(--accent);padding-left:12px;margin-bottom:8px;line-height:1.6}
+.dev-toggle{font-family:Inter,sans-serif;font-size:12px;font-weight:600;color:var(--teal);background:var(--teal-light);border:none;padding:7px 12px;border-radius:4px;cursor:pointer;margin-top:10px}
+.dev-text{margin-top:10px;font-family:Inter,sans-serif;font-size:13px;line-height:1.65;background:var(--teal-light);padding:12px;border-radius:6px}
+
+/* CONCEPTS */
+.concept-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px 18px;margin-bottom:8px;cursor:pointer;transition:border-color .15s}
+.concept-card:hover,.concept-card.open{border-color:var(--accent)}
+.concept-term{font-family:Inter,sans-serif;font-size:15px;font-weight:700}
+.concept-def{font-family:Inter,sans-serif;font-size:14px;line-height:1.7;margin-top:10px;padding-top:10px;border-top:1px solid var(--border)}
+.prac-label{font-family:Inter,sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--teal);margin-top:10px;margin-bottom:4px}
+.prac-text{font-family:Inter,sans-serif;font-size:13px;line-height:1.65;color:var(--muted)}
+
+/* TOOLKIT */
+.tool-tabs{display:flex;gap:8px;margin-bottom:22px;flex-wrap:wrap}
+.tool-btn{font-family:Inter,sans-serif;font-size:13px;font-weight:600;padding:8px 16px;border-radius:6px;border:1.5px solid var(--border);background:var(--card);cursor:pointer;transition:all .15s}
+.tool-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.tool-panel{display:none;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:22px}
+.tool-panel.active{display:block}
+.tool-intro{font-family:Inter,sans-serif;font-size:14px;color:var(--muted);margin-bottom:20px;line-height:1.5}
+.fld-label{font-family:Inter,sans-serif;font-size:13px;font-weight:600;margin-bottom:5px;display:block}
+.fld{width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:6px;font-family:Inter,sans-serif;font-size:13px;outline:none;background:var(--bg);margin-bottom:12px}
+.fld:focus{border-color:var(--accent)}
+.output-box{background:var(--accent-light);padding:14px;border-radius:6px;margin-top:16px;font-family:Inter,sans-serif;font-size:14px;line-height:1.65}
+.output-label{font-family:Inter,sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:8px}
+
+/* CONTEXT */
+.conn-card{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:8px;padding:16px 18px;margin-bottom:10px}
+.conn-book{font-family:Inter,sans-serif;font-size:14px;font-weight:700;margin-bottom:5px}
+.conn-text{font-family:Inter,sans-serif;font-size:13px;color:var(--muted);line-height:1.65}
+.crit-item{display:flex;gap:12px;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;margin-bottom:8px}
+.crit-n{width:24px;height:24px;border-radius:50%;background: #402E00;color:#C8910A;font-family:Inter,sans-serif;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.crit-text{font-family:Inter,sans-serif;font-size:13px;line-height:1.65}
+.context-h{font-family:Inter,sans-serif;font-size:16px;font-weight:700;margin-bottom:14px;margin-top:6px}
+
+/* ASK */
+.ask-setup{}
+.setup-steps{display:flex;flex-direction:column;gap:10px;margin-bottom:22px}
+.setup-step{display:flex;gap:12px;font-family:Inter,sans-serif;font-size:14px;line-height:1.5}
+.setup-num{width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.setup-step a{color:var(--accent)}
+.key-row{display:flex;gap:10px}
+.key-input{flex:1;max-width:400px;padding:9px 12px;border:1.5px solid var(--border);border-radius:6px;font-family:Inter,sans-serif;font-size:13px;outline:none}
+.key-btn{padding:9px 22px;background:var(--accent);color:#fff;border:none;border-radius:6px;font-family:Inter,sans-serif;font-size:14px;font-weight:700;cursor:pointer}
+.key-btn:disabled{opacity:.4;cursor:not-allowed}
+.ask-ui{display:flex;flex-direction:column;height:calc(100vh - 180px)}
+.ask-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.ask-hdr-title{font-family:Inter,sans-serif;font-size:18px;font-weight:700}
+.ask-reset{background:none;border:1px solid var(--border);border-radius:4px;padding:4px 10px;font-family:Inter,sans-serif;font-size:12px;color:var(--muted);cursor:pointer}
+.msgs{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:4px;margin-bottom:10px}
+.suggested-label{font-family:Inter,sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:8px}
+.sug-btn{display:block;width:100%;text-align:left;padding:9px 12px;background:var(--card);border:1px solid var(--border);border-radius:6px;font-family:Inter,sans-serif;font-size:13px;cursor:pointer;margin-bottom:6px;transition:all .15s}
+.sug-btn:hover{border-color:var(--accent);background:var(--accent-light)}
+.msg{max-width:85%}
+.msg.user{align-self:flex-end}
+.msg.assistant{align-self:flex-start}
+.msg-text{font-family:Inter,sans-serif;font-size:13px;line-height:1.65;padding:10px 14px;border-radius:8px;white-space:pre-wrap}
+.msg.user .msg-text{background:var(--accent);color:#fff}
+.msg.assistant .msg-text{background:var(--card);border:1px solid var(--border)}
+.typing{display:flex;gap:4px;padding:12px 14px;background:var(--card);border:1px solid var(--border);border-radius:8px}
+.typing span{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:bounce 1.2s infinite}
+.typing span:nth-child(2){animation-delay:.2s}.typing span:nth-child(3){animation-delay:.4s}
+@keyframes bounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
+.ask-input-row{display:flex;gap:8px;border-top:1px solid var(--border);padding-top:10px}
+.ask-input{flex:1;padding:9px 12px;border:1.5px solid var(--border);border-radius:6px;font-family:Inter,sans-serif;font-size:13px;resize:none;outline:none;background:var(--bg)}
+.ask-input:focus{border-color:var(--accent)}
+.ask-send{padding:9px 18px;background:var(--accent);color:#fff;border:none;border-radius:6px;font-family:Inter,sans-serif;font-size:14px;font-weight:700;cursor:pointer}
+.ask-send:disabled{opacity:.4;cursor:not-allowed}
+@media(max-width:640px){.stat-grid{grid-template-columns:repeat(2,1fr)}.nav-grid{grid-template-columns:1fr 1fr}.sec-body{padding-left:18px}}
+
+/* WCAG 2.1 AA (1.4.1 Use of Color): inline anchors in content paragraphs must be distinguishable without relying on color alone. Scoped to <main> so nav/footer button-links are unaffected. */
+main p a[href]:not([class*="btn"]):not([class*="button"]):not([role="button"]),
+main li a[href]:not([class*="btn"]):not([class*="button"]):not([role="button"]) {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+
+/* === Dark Mode === */
+html.dark body { background: #0f172a; color: #e2e8f0; }
+html.dark #root,
+html.dark main,
+html.dark .app,
+html.dark [id^="p-"],
+html.dark .panel { filter: invert(0.88) hue-rotate(180deg); }
+html.dark #root img,
+html.dark #root svg:not([class*="im-"]),
+html.dark main img,
+html.dark main svg:not([class*="im-"]) { filter: invert(1) hue-rotate(180deg); }
+html.dark .im-topbar, html.dark .im-footer { filter: none; }
+/* Phone: the bar carries six controls and ran 100px past the screen, cutting off Premium and the theme buttons. Browse is hidden (the logo goes home), Premium becomes an icon, and the system-theme button goes (light and dark stay), so the bar stays on one row. */
+@media (max-width: 640px) {
+    .im-topbar { flex-wrap: nowrap; }
+    .im-topbar-right { flex: 1 1 0; min-width: 0; flex-wrap: nowrap; justify-content: flex-end; gap: 0.3rem; }
+    .im-browse-btn { display: none !important; }
+    .im-premium-btn { font-size: 0 !important; gap: 0 !important; padding: 0.45rem !important; min-width: 36px; min-height: 36px; justify-content: center; }
+    .im-premium-btn svg { width: 18px; height: 18px; }
+    .im-theme-btn[data-imtheme="system"] { display: none; }
+    .im-theme-btn { width: 34px; height: 34px; }
+    .im-topbar-home, .im-topbar-right .auth-logged-out, .im-topbar-right .auth-logged-in { display: inline-flex; align-items: center; min-height: 36px; }
+    .tab-btn { min-height: 40px; }
+}
+</style>
+<!-- Google Analytics -->
+<script async src="/js/ga-load.js?v=7b6e3dd2"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('consent','default',{analytics_storage:(function(){try{var v=localStorage.getItem('im-analytics-consent');if(v==='granted'||v==='denied')return v;if(localStorage.getItem('cookieConsent')==='true')return 'granted'}catch(e){}return 'denied'})(),ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('config','G-JRCMEB9TBW');</script>
+<!-- SEO meta (autogenerated) -->
+<meta name="description" content="A reading companion to NLU Delhi's preliminary findings on how 961 POCSO cases in 16 districts of India moved from complaint to judgment.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.impactmojo.in/BookSummaries/trials-and-tribulations-pocso-companion.html">
+<meta property="og:title" content="Trials and Tribulations · Reading Companion | ImpactMojo">
+<meta property="og:description" content="A reading companion to NLU Delhi's preliminary findings on how 961 POCSO cases in 16 districts of India moved from complaint to judgment.">
+<meta property="og:image" content="https://www.impactmojo.in/assets/images/og-card.png">
+<meta property="og:url" content="https://www.impactmojo.in/BookSummaries/trials-and-tribulations-pocso-companion.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ImpactMojo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Trials and Tribulations · Reading Companion | ImpactMojo">
+<meta name="twitter:description" content="A reading companion to NLU Delhi's preliminary findings on how 961 POCSO cases in 16 districts of India moved from complaint to judgment.">
+<meta name="twitter:image" content="https://www.impactmojo.in/assets/images/og-card.png">
+<!-- Favicons -->
+<link rel="icon" type="image/png" href="/assets/images/favicon.png">
+<link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+<!-- Translate -->
+<style>
+/* Skip link (WCAG 2.4.1) */
+.im-skip-link { position:absolute; top:-40px; left:0; background:#0EA5E9; color:#fff; padding:8px 16px; z-index:10000; text-decoration:none; font-family:'Inter',sans-serif; font-size:0.85rem; font-weight:600; }
+.im-skip-link:focus { top:0; }
+/* Floating paper plane */
+.im-paper-plane { position:fixed; bottom:2rem; right:2rem; width:60px; height:60px; opacity:0.14; pointer-events:none; z-index:0; animation: imFloat 6s ease-in-out infinite; }
+@keyframes imFloat { 0%,100%{transform:translateY(0) rotate(0deg);} 50%{transform:translateY(-15px) rotate(3deg);} }
+html.dark .im-paper-plane { opacity:0.22; }
+/* Interactive companion CTA */
+.im-interactive-cta { display:inline-flex; align-items:center; gap:0.5rem; background:var(--im-gradient); color:#fff !important; -webkit-text-fill-color:#fff; padding:0.5rem 1rem; border-radius:6px; font-family:'Inter',sans-serif; font-size:0.85rem; font-weight:600; text-decoration:none; margin-top:14px; transition:opacity 0.2s; }
+.im-interactive-cta:hover { opacity:0.9; }
+
+/* === ImpactMojo Brand Override (fonts + dark mode) — v10.21 === */
+html body, html body .app, html body main, html body .panel, html body p, html body li, html body blockquote, html body .sec-summary, html body .arg p, html body .sub, html body .tagline, html body .hero {
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important;
+} html body .hero h1 {
+  font-family: 'Amaranth', Arial, sans-serif !important;
+} h1, h2, h3 {font-family: 'Amaranth', 'Inter', system-ui, sans-serif !important;}
+html body h1, html body h2, html body h3, html body h4, html body h5, html body h6,
+html body .h1, html body .brand-name, html body .day-badge, html body .pill,
+html body .stat-n, html body .stat-l, html body .sec-title, html body .sec-sub, html body .sec-num,
+html body .concept-term, html body .step-title, html body .step-focus, html body .conn-book,
+html body .book-title, html body .tab-btn, html body .pw-btn, html body .tool-btn,
+html body .im-topbar, html body .im-topbar *, html body .im-footer, html body .im-footer * {
+  font-family: 'Inter', 'Amaranth', Helvetica, sans-serif !important;
+}
+html body code, html body pre, html body .mono, html body kbd, html body samp {
+  font-family: 'JetBrains Mono', ui-monospace, monospace !important;
+}
+
+/* Replace filter-invert dark mode with proper token-based dark mode */
+html.dark body { background: #0F172A !important; color: #E2E8F0 !important; }
+html.dark #root, html.dark main, html.dark .app, html.dark [id^="p-"], html.dark .panel,
+html.dark .arg, html.dark .hero, html.dark .stat, html.dark .nav-card, html.dark .pw-step,
+html.dark .sec-card, html.dark .sec-body, html.dark .concept-card, html.dark .tool-panel,
+html.dark .conn-card, html.dark .crit-item, html.dark .msg.assistant .msg-text,
+html.dark .output-box, html.dark .typing, html.dark .ask-input, html.dark .key-input,
+html.dark .fld, html.dark .tool-btn, html.dark .pw-btn, html.dark .sug-btn, html.dark .pw-desc {
+  filter: none !important;
+}
+html.dark { color-scheme: dark; }
+html.dark body,
+html.dark body .app,
+html.dark body main { background: #0F172A !important; color: #E2E8F0 !important; }
+html.dark .hero { background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%) !important; color: #F1F5F9 !important; border: 1px solid #334155; }
+html.dark .hero .auth, html.dark .hero .tagline { color: #CBD5E1 !important; }
+html.dark .stat, html.dark .arg, html.dark .nav-card, html.dark .sec-card, html.dark .pw-step,
+html.dark .concept-card, html.dark .tool-panel, html.dark .conn-card, html.dark .crit-item,
+html.dark .msg.assistant .msg-text { background: #1E293B !important; border-color: #334155 !important; color: #E2E8F0 !important; }
+html.dark .sec-header, html.dark .sec-body { background: transparent !important; color: #E2E8F0 !important; }
+html.dark .sec-body { border-top-color: #334155 !important; }
+html.dark .stat-n { color: #38BDF8 !important; }
+html.dark .stat-l, html.dark .sec-sub, html.dark .sub, html.dark .nav-card-desc,
+html.dark .step-focus, html.dark .pw-desc, html.dark .prac-text, html.dark .conn-text,
+html.dark .ideas-label, html.dark .prac-label, html.dark .output-label, html.dark .suggested-label,
+html.dark .dev-text, html.dark .fld-label { color: #94A3B8 !important; }
+html.dark .h1, html.dark .sec-title, html.dark .concept-term, html.dark .step-title,
+html.dark .nav-card-label, html.dark .conn-book, html.dark .context-h, html.dark .ask-hdr-title { color: #F1F5F9 !important; }
+html.dark blockquote { color: #CBD5E1 !important; border-left-color: #38BDF8 !important; }
+html.dark .pill { background: rgba(56, 189, 248, 0.15) !important; color: #7DD3FC !important; }
+html.dark .day-badge { background: #0369A1 !important; color: #FFFFFF !important; }
+html.dark .tab-btn { color: rgba(226, 232, 240, 0.6) !important; }
+html.dark .tab-btn.active { background: #0369A1 !important; color: #FFFFFF !important; }
+html.dark .tab-btn:hover { color: #F1F5F9 !important; }
+html.dark nav { background: #0F172A !important; border-bottom: 1px solid #334155; }
+html.dark .pw-btn, html.dark .tool-btn { background: #1E293B !important; border-color: #334155 !important; color: #E2E8F0 !important; }
+html.dark .pw-btn.active, html.dark .tool-btn.active { background: #0369A1 !important; border-color: #0369A1 !important; color: #FFFFFF !important; }
+html.dark .pw-desc { background: rgba(14, 165, 233, 0.1) !important; color: #CBD5E1 !important; }
+html.dark .output-box { background: rgba(14, 165, 233, 0.1) !important; color: #E2E8F0 !important; }
+html.dark .step-n, html.dark .setup-num { background: #0369A1 !important; color: #FFFFFF !important; }
+html.dark .sec-num { color: #38BDF8 !important; }
+html.dark .ideas-label, html.dark .prac-label, html.dark .output-label { color: #38BDF8 !important; }
+html.dark .dev-toggle { background: rgba(56, 189, 248, 0.1) !important; color: #7DD3FC !important; }
+html.dark .dev-text { background: rgba(56, 189, 248, 0.08) !important; color: #CBD5E1 !important; }
+html.dark .fld, html.dark .key-input, html.dark .ask-input { background: #0F172A !important; border-color: #334155 !important; color: #E2E8F0 !important; }
+html.dark .msg.user .msg-text { background: #0369A1 !important; color: #FFFFFF !important; }
+html.dark .sug-btn { background: #1E293B !important; border-color: #334155 !important; color: #E2E8F0 !important; }
+html.dark .sug-btn:hover { background: rgba(14, 165, 233, 0.15) !important; border-color: #0EA5E9 !important; }
+html.dark .crit-n { background: rgba(251, 191, 36, 0.15) !important; color: #FCD34D !important; }
+html.dark #root img, html.dark #root svg:not([class*="im-"]),
+html.dark main img, html.dark main svg:not([class*="im-"]) { filter: none !important; }
+html.dark .im-topbar, html.dark .im-footer { filter: none !important; }
+/* === End ImpactMojo Brand Override === */
+
+/* Ethics disclaimer heading — readable in both modes */
+.im-ethics-disclaimer .im-ethics-heading { color: #0F172A !important; }
+html.dark .im-ethics-disclaimer .im-ethics-heading, body.dark-mode .im-ethics-disclaimer .im-ethics-heading { color: #F1F5F9 !important; }
+html.dark .im-ethics-disclaimer, body.dark-mode .im-ethics-disclaimer { background: rgba(56,189,248,0.08) !important; border-left-color: #38BDF8 !important; color: #CBD5E1 !important; }
+</style>
+<link rel="stylesheet" href="/assets/css/booksummary-dark.css?v=d6f60ac6">
+</head>
+<body>
+<a href="#main-content" class="im-skip-link">Skip to content</a>
+<header class="im-topbar" role="banner">
+  <div class="im-topbar-left">
+    <a class="im-topbar-home" href="/" aria-label="ImpactMojo home">
+      <img src="/assets/images/ImpactMojo%20Logo.png" alt="ImpactMojo" width="24" height="24" style="border-radius:4px;">
+      <span>ImpactMojo</span>
+    </a>  </div>
+  <div class="im-topbar-right">
+    <a href="/catalog.html" class="im-browse-btn" title="Browse all content"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Browse</a>
+    
+    <a class="im-premium-btn" href="/premium.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      Membership
+    </a>
+    <div class="im-theme-selector" role="group" aria-label="Theme">
+      <button class="im-theme-btn" data-imtheme="system" title="System theme" aria-label="System theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+      </button>
+      <button class="im-theme-btn" data-imtheme="light" title="Light theme" aria-label="Light theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+      <button class="im-theme-btn" data-imtheme="dark" title="Dark theme" aria-label="Dark theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="app">
+<nav>
+  <div class="brand"><div class="dot"></div><span class="brand-name">ImpactMojo</span></div>
+  <div class="tabs" id="tabbar"></div>
+</nav>
+<main id="main-content">
+  <div class="panel active" id="p-overview"></div>
+  <div class="panel" id="p-pathways"></div>
+  <div class="panel" id="p-sections"></div>
+  <div class="panel" id="p-concepts"></div>
+  <div class="panel" id="p-toolkit"></div>
+  <div class="panel" id="p-context"></div>
+  <div class="panel" id="p-ask"></div>
+</main>
+</div>
+
+<!-- Sargam Icon Sprites -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="si_Direction_alt" viewBox="0 0 24 24" fill="none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="1.5" d="m3 3 18 7.92-7.987 2.093L10.92 21z"/></symbol>
+<symbol id="si_Flare" viewBox="0 0 24 24" fill="none"><g clip-path="url(#clip_si_Flare)"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="1.5" d="M7 12H1m22 0h-6m-5 5v6m3.536-7.464 1.414 1.414m-9.9-9.9 1.414 1.414m7.072 0L16.95 7.05m-9.9 9.9 1.414-1.414M12 1v6m2 5a2 2 0 1 1-4 0 2 2 0 0 1 4 0"/></g><defs><clipPath id="clip_si_Flare"><path fill="#fff" d="M0 0h24v24H0z"/></clipPath></defs></symbol>
+<symbol id="si_Info" viewBox="0 0 24 24" fill="none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="1.5" d="M12 8h.008M12 16v-5m10 1c0 5.523-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2s10 4.477 10 10"/></symbol>
+<symbol id="si_Lock" viewBox="0 0 24 24" fill="none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="1.5" d="M8 10V7c0-2.21 1.79-4 4-4s4 1.79 4 4v3m-4 5a1 1 0 1 0 0-2 1 1 0 0 0 0 2m0 0v3m-5.4-8h10.8c.88 0 1.6.72 1.6 1.6v7c0 1.32-1.08 2.4-2.4 2.4H7.4C6.08 21 5 19.92 5 18.6v-7c0-.88.72-1.6 1.6-1.6"/></symbol>
+<symbol id="si_Lightning" viewBox="0 0 24 24" fill="none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="1.5" d="m12.667 10.5 1.25-7.5L6 13h5l-1.25 7.5 7.917-10z" clip-rule="evenodd"/></symbol>
+<symbol id="si_Library_books" viewBox="0 0 24 24" fill="none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="1.5" d="M10 11h8m-8 3h4m-4-6h8m2 14H8.4C5.42 22 3 19.58 3 16.6V5m5.4-2h11.2A2.4 2.4 0 0 1 22 5.4v11.2a2.4 2.4 0 0 1-2.4 2.4H8.4A2.4 2.4 0 0 1 6 16.6V5.4A2.4 2.4 0 0 1 8.4 3"/></symbol>
+<symbol id="si_Book" viewBox="0 0 24 24" fill="none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="1.5" d="M12 7.333C12 5.5 10.5 4 8.667 4H2v12h6.708C12 16 12 19.334 12 19.334m0-12C12 5.5 13.5 4 15.333 4H22v12h-6.667C12 16 12 19.334 12 19.334m0-12v12m1.875 1.124A2.58 2.58 0 0 1 16.167 19H21m-10.875 1.458A2.54 2.54 0 0 0 7.833 19H3"/></symbol>
+<symbol id="si_Article" viewBox="0 0 24 24" fill="none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="1.5" d="M8 12h8m-8 3h4M8 9h8M4.4 4h15.2A2.4 2.4 0 0 1 22 6.4v11.2a2.4 2.4 0 0 1-2.4 2.4H4.4A2.4 2.4 0 0 1 2 17.6V6.4A2.4 2.4 0 0 1 4.4 4"/></symbol>
+<symbol id="si_Mail" viewBox="0 0 24 24" fill="none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m5 7.06 6.87 5.89c.07.06.19.06.26 0L19 7.06M3.2 4h17.6c.66 0 1.2.54 1.2 1.2v12.4c0 1.32-1.08 2.4-2.4 2.4H4.4C3.08 20 2 18.92 2 17.6V5.2C2 4.54 2.54 4 3.2 4"/></symbol>
+<symbol id="si_Help" viewBox="0 0 24 24" fill="none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="1.5" d="M11.83 14v-.621a2.33 2.33 0 0 1 1.164-2.02c1.126-.66 1.514-2.057.854-3.183s-2.057-1.514-3.183-.854C9.965 7.75 9.5 8.487 9.5 9.341M12 17h-.008M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12s4.477 10 10 10 10-4.477 10-10"/></symbol>
+<symbol id="si_Heart" viewBox="0 0 24 24" fill="none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16.696 3C14.652 3 12.887 4.197 12 5.943 11.113 4.197 9.348 3 7.304 3 4.374 3 2 5.457 2 8.481s1.817 5.796 4.165 8.073S12 21 12 21s3.374-2.133 5.835-4.446C20.46 14.088 22 11.514 22 8.481S19.626 3 16.696 3"/></symbol>
+<symbol id="si_Globe_detailed" viewBox="0 0 24 24" fill="none"><path stroke="currentColor" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="1.5" d="M22 12c0 5.523-4.477 10-10 10m10-10c0-5.523-4.477-10-10-10m10 10H2m10 10C6.477 22 2 17.523 2 12m10 10 .66-.31c2.1-2.71 3.34-6.14 3.34-9.78s-1.22-7-3.27-9.69L12 2m0 20-.73-.31A15.94 15.94 0 0 1 8 12c0-3.64 1.24-7.07 3.34-9.78L12 2M2 12C2 6.477 6.477 2 12 2m7.14 17c-1.82-1.85-4.34-3-7.14-3s-5.33 1.15-7.14 3M19.14 5C17.33 6.85 14.8 8 12 8S6.68 6.85 4.86 5"/></symbol>
+</svg>
+
+
+<div id="root"></div>
+<script>
+const DATA = {"title": "Trials and Tribulations: Preliminary Findings on the Adjudication of POCSO Cases in India", "dayBadge": "Law and Child Rights", "author": "Centre for Child Rights & Juvenile Justice, National Law University, Delhi. December 2022. Contributors listed: Mihira Sood, Pallvi Hooda, Shivangi, Shikhar and Faraz Akhtar. Supported by UNICEF. Design by Manoj Murali; printed by The Printways. © National Law University Delhi, 2022. 54 pages.", "tagline": "What 961 disposed cases in 16 districts show about how India's child sexual offences law works between the police station and the judgment.", "pills": ["POCSO Act 2012", "Trial courts", "16 districts", "Hostile witnesses", "Child-friendly procedure", "Compensation"], "stats": [{"n": "10", "l": "Sections"}, {"n": "12", "l": "Key concepts"}, {"n": "961", "l": "Disposed cases studied"}, {"n": "8", "l": "States covered"}], "argument": ["The report studies how the Protection of Children from Sexual Offences (POCSO) Act, 2012 is applied after a complaint is made. Its material is 961 disposed cases from 16 districts in eight states, in the financial years 2014-15, 2016-17 and 2019-20.", "Most of these cases failed at trial. The report counts 846 acquittals, and in 80.59 per cent of the acquittals it records that a witness turned hostile, most often the child.", "The protections that the law promises around the trial were seldom provided. Compensation was granted in 72 of the 961 cases, and a support person, translator or special educator was recorded in eight.", "The authors also question part of the law itself. They argue that prosecuting consensual relationships between teenagers, together with mandatory reporting, fills courts with cases that no one wishes to pursue.", "They call the findings preliminary, and they say the purpose was to find trends and causes of delay without ranking states or blaming judges."], "accent": "#1F3A5F", "accent_light": "#E8EEF6", "pathways": [{"label": "Short reading", "desc": "The study, its main result and its recommendations.", "steps": [{"section": "What the study set out to do", "focus": "Aims and the limits the authors state."}, {"section": "Sample, courts and years", "focus": "What the 961 cases can and cannot represent."}, {"section": "Outcomes and hostile witnesses", "focus": "The central finding."}, {"section": "Conclusions and recommendations", "focus": "What the authors ask for."}]}, {"label": "For child protection workers", "desc": "The points at which a child meets the system.", "steps": [{"section": "Reporting an offence", "focus": "Who reports, to whom and how fast."}, {"section": "Medical and electronic evidence", "focus": "Consent, examiners and recording."}, {"section": "Compensation and support", "focus": "Support persons, counselling and money."}, {"section": "Children, accused persons and relationships", "focus": "What the data say about age and relationship."}]}, {"label": "For researchers", "desc": "How court data behave.", "steps": [{"section": "Sample, courts and years", "focus": "Selection, thin cells and discarded data."}, {"section": "Offences, places and charges", "focus": "Classification problems."}, {"section": "Time taken from complaint to judgment", "focus": "Measuring delay by stage."}, {"section": "Outcomes and hostile witnesses", "focus": "Association and cause."}]}], "sections": [{"title": "What the study set out to do", "subtitle": "Chapter I, pages 4-5", "summary": "The opening chapter explains why the authors looked at implementation. The POCSO Act was passed in 2012 to define sexual offences against children, to secure quick trials and to make the process fit for a child. The authors accept those aims and ask what happens to cases in practice, from the report to the police up to the judgment. They want to see which stage takes longest, where, and for what reason. They say that they did not set out to rank states or to blame judges, since many delays lie outside a judge's control. They also state a disagreement with the law. They regard the blanket criminalisation of consensual sexual relationships between teenagers, and the duty on everyone to report, as out of step with adolescent development and as a burden on courts. The chapter then warns readers about the data. Trial courts keep uneven records, the questionnaires came back with gaps, and most cases collapse before evidence is fully led, so answers about later stages describe only a minority of cases.", "ideas": ["The study is about implementation from complaint to judgment.", "The authors hold a stated view against criminalising consensual teenage relationships.", "Record keeping in trial courts limits what can be known.", "Comparison between districts is meant to locate problems."], "quotes": [], "devEcon": "Read the authors' position on teenage relationships before the tables, because it shapes the recommendations. If you plan a similar study, visit the record rooms first and list which fields are filled. Agree with the courts on how results will be shown, so that a district with better records does not look worse than one that reports nothing."}, {"title": "Sample, courts and years", "subtitle": "Chapter II, pages 6-7", "summary": "The study covers eight states, with two districts in each. They are Prakasam and Visakhapatnam in Andhra Pradesh, Dhubri and Kamrup Metro in Assam, Jhajjar and Jind in Haryana, Banaskantha and Surat in Gujarat, Ernakulam and Thiruvananthapuram in Kerala, Jajpur and Sambalpur in Odisha, Pratapgarh and Sawai Madhopur in Rajasthan, and Barabanki and Kushinagar in Uttar Pradesh. The unit is a disposed case, and pending cases are left out. The 961 cases fall in three financial years, with 129 in 2014-15, 385 in 2016-17 and 447 in 2019-20. A questionnaire of 71 questions went to POCSO judges through the High Courts. The team then drew up to ten cases at random for each district and period and read 381 judgments, of which 138 were translated from Hindi or Gujarati. Interviews with POCSO judges added context. Some districts had one or two cases in the first period, and Dhubri's 2014-15 data had to be discarded because the cases had been selected by date of incident.", "ideas": ["Only disposed cases are counted, so pending cases are invisible.", "The first period holds 129 cases across all districts.", "381 judgments were read in addition to the questionnaire.", "Several district and year cells hold one or two cases."], "quotes": [], "devEcon": "Quote these figures as findings about 961 disposed cases in 16 districts. Do not present them as rates for India or for a state. Avoid any district percentage from 2014-15 unless you check the number of cases beneath it. When commissioning such work, ask for a sampling note that says how the districts were chosen, which this report does not explain in detail."}, {"title": "Reporting an offence", "subtitle": "Chapter III, pages 8-11", "summary": "This chapter looks at the first contact with the police. The law expects a Special Juvenile Police Unit or the local police to receive the report, and the rules call for a woman officer and a setting where the child is at ease. The report finds that the special units play almost no visible part and that the officers who recorded cases were mostly men. Nearly half of the cases were reported on the day of the incident or the next day, and 34.7 per cent were reported within two to 30 days. Judgments and interviews give reasons for delay, which include consultation within the family, threats, shame and attempts at compromise. The authors compare outcomes by speed of reporting. The conviction rate was 13 per cent where the report came within 30 days and below nine per cent where it came later. This is an association in a set of disposed cases, and the report does not show that early reporting itself produced the convictions.", "ideas": ["Special Juvenile Police Units were largely absent from the process.", "Nearly half of the cases were reported by the next day.", "Families delay for reasons that include fear, shame and pressure to settle.", "Later reporting went with fewer convictions."], "quotes": [], "devEcon": "Map who receives a complaint in your district, at what hour, and whether a trained woman officer is on duty. Work with families on the fears that cause delay, and avoid any message that blames them for it. Tell frontline workers that a late report is still a valid report. Track time from disclosure to complaint in your own case records, with the reason given."}, {"title": "Offences, places and charges", "subtitle": "Chapter IV, pages 12-15", "summary": "The chapter classifies the 961 cases by offence, by whether the abuse was a single incident or continued over time, and by place. Penetrative sexual assault accounts for 69.5 per cent of cases, non-penetrative assault for 23.5 per cent, and sexual harassment for a little over five per cent. Sustained abuse was recorded rarely, and the authors suspect that courts sometimes treated continuing abuse as a single incident. That matters because repeated abuse is an aggravated offence under the Act and carries a heavier sentence. The report also counts 164 cases in which the facts pointed to an aggravated offence and the charge was for the ordinary offence. The share differed widely between states, with Kerala at 33.5 per cent, Andhra Pradesh at 14 per cent and Odisha at 3.6 per cent. The child's own home was the most common place, followed by the home of the accused. The figures for sustained abuse need care, because the percentage and the number of cases printed for 2019-20 do not agree.", "ideas": ["Penetrative assault makes up about seven in ten cases.", "Aggravated facts were charged as ordinary offences in 164 cases.", "Homes were the most common places of abuse.", "The printed figures on sustained abuse are inconsistent."], "quotes": [], "devEcon": "Train police and prosecutors to check a complaint against the list of aggravating circumstances before the charge is framed. Ask at intake whether the abuse happened more than once, with an interviewer trained for children. In prevention work, spend time on homes and known places, since a message about danger from outside would miss where most of these offences took place."}, {"title": "Children, accused persons and relationships", "subtitle": "Chapter V, pages 16-24", "summary": "The chapter describes the people in the cases in aggregate. Victims aged 15 or older were 61 per cent, and those aged 11 to 14 were 25.9 per cent. Girls were about 96 per cent. No case recorded a transgender child, and 14 cases recorded a child with a disability. Among the accused, 56.8 per cent were aged 21 to 30 and 18.3 per cent were aged 18 to 20. Accused persons under 18 are absent because their cases go to Juvenile Justice Boards. In 57.9 per cent of cases the accused was recorded as a stranger, while national crime figures say that the accused is known to the victim in 96 per cent of cases. The authors conclude that courts understood the question in different ways. Consent was argued in 27 cases. The authors believe that consensual relationships are more common than this shows, since judges said so in interviews. They found acquittals to be more frequent in such cases.", "ideas": ["Three in five victims were 15 or older.", "Boys and transgender children hardly appear in the data.", "The finding on strangers conflicts with national figures and reflects how the question was read.", "Consent was argued in 27 cases, and judges said the true number is higher."], "quotes": [], "devEcon": "Do not quote the 57.9 per cent figure on strangers without the authors' warning. Define relationship categories in writing before collecting data, with examples. Design outreach for boys, transgender children and children with disabilities, and treat their low numbers as a possible sign of missing reports. Keep the debate on teenage relationships separate from cases of coercion, because the two need different services."}, {"title": "Time taken from complaint to judgment", "subtitle": "Chapter VI, pages 25-35", "summary": "This chapter follows a case through its stages. A First Information Report was registered within a day of the complaint in 91 per cent of cases, so registration was quick once a complaint had been made. Later steps were slower. The accused was arrested on the same or the next day in 31.4 per cent of cases, within two to 30 days in 40.79 per cent, and within one to six months in 15.3 per cent. The child's statement before a magistrate, under section 164 of the Code of Criminal Procedure, was recorded by the next day in 12 per cent of cases, within a month in a further 37.6 per cent, and after more than six months in nearly seven per cent. Medical examination on the day of the complaint took place in 18 per cent. The longest part of the trial was the taking of evidence. In most districts the average trial ran past 365 days, although section 35 of the Act asks courts to finish within one year as far as possible.", "ideas": ["Registration of the complaint was prompt in nine cases out of ten.", "The magistrate's statement was often delayed by weeks or months.", "The evidence stage took longest.", "Most districts exceeded the one-year aim on average."], "quotes": [], "devEcon": "Measure each stage separately, since a single figure for the length of a case hides the cause of delay. Start with the statement before the magistrate and the medical examination, which the district can improve on its own. Ask the district court for the number of adjournments at the evidence stage and the reason for each. Tell families in advance how long the process may take."}, {"title": "Medical and electronic evidence", "subtitle": "Chapter VII, pages 36-43", "summary": "The chapter asks how courts used medical, scientific and electronic evidence. A medical examination was carried out in 80.02 per cent of cases. Where it was not, refusal of consent explained 7.7 per cent, and most files gave no reason. The law asks for a woman doctor to examine a girl, and in most cases the examiner was a man. The judgments still showed the two-finger test in Prakasam in 2014 and in Jind and Jajpur in 2017. The Supreme Court had held in Lillu v State of Haryana (2013) that the test violates the rights of survivors, and health ministry guidelines had barred it in 2014. Scientific evidence was used in 36 per cent of cases. Electronic summons were used in 9.6 per cent. Audio-video recording of the child's statement before the magistrate was found in three per cent, in four districts. The conviction rate was 19 per cent where a recording existed and ten per cent where none did, a comparison that rests on few cases.", "ideas": ["Four in five children were medically examined.", "A banned test still appeared in some judgments.", "Scientific evidence was used in about a third of cases.", "Recording of statements was rare, so its effect cannot be judged from these numbers."], "quotes": [], "devEcon": "Check whether your district hospital has a woman examiner on call and a written protocol that bars the two-finger test. Ask the magistrate's court whether it has working recording equipment and who maintains it. Request recording for children who may find repeated questioning hard. Do not claim that recording raises convictions on this evidence. Explain consent for the examination to the child in words she understands."}, {"title": "Outcomes and hostile witnesses", "subtitle": "Chapter VIII, pages 44-47", "summary": "The report's central finding is in this chapter. Of the 961 cases, 846 ended in acquittal, 10.53 per cent in conviction and 1.25 per cent in partial conviction. The report prints the acquittal share as 88.2 per cent, and 846 of 961 works out to 88.0 per cent. In 80.59 per cent of the acquittals a witness had turned hostile. The child was the most frequent hostile witness, followed by parents and other material witnesses. Where a witness turned hostile, 96.8 per cent of cases ended in acquittal. The authors link this to romantic relationships, to accused persons within the family and to compromise. Other reasons in the judgments include doubt about the child's age and lapses in investigation. Legal representation also went with outcomes. Nine per cent of cases ended in conviction where the accused had a private lawyer, against 22 per cent where the accused had legal aid. Where the victim had her own lawyer the rate was 15 per cent, against ten per cent with the prosecutor alone.", "ideas": ["846 of 961 cases ended in acquittal.", "Hostile witnesses are recorded in four acquittals out of five.", "Family pressure, relationships and compromise lie behind many withdrawals.", "Representation is associated with outcomes on both sides."], "quotes": [], "devEcon": "Treat a hostile witness as a sign of missing protection and ask what happened between the complaint and the testimony. Offer contact through the whole trial, with help on travel, safety and money. Fund lawyers for victims, and measure results with care, since families who hire a lawyer may differ from others. Judge a programme by whether children were safe and heard, along with the verdict."}, {"title": "Compensation and support", "subtitle": "Chapter IX, pages 48-52", "summary": "The Act and its rules allow a Special Court to order compensation, including an interim payment before the verdict. The Supreme Court repeated this power in Eera v State (NCT of Delhi). In the study period compensation was granted in 72 of 961 cases, or 7.5 per cent. The amount was known in only 16 of those, and it ranged from Rs 10,000 to Rs 6,00,000. Some judges granted interim compensation only on application, and some orders depended on the fine being recovered from the accused. Support was also thin. A support person, translator or special educator was recorded in eight cases, six of them in Jhajjar. Psychological support was reported in 26.5 per cent of cases. Interviews showed that this often meant a judge speaking kindly to the child or a parent being present. Judges reported enough trained staff in 274 of the 961 cases, and in none of the cases from Odisha and Uttar Pradesh. The authors state that parents and officials cannot stand in for a support person.", "ideas": ["Compensation was granted in 72 of 961 cases.", "A support person or specialist was recorded in eight cases.", "Reported psychological support often had no professional behind it.", "Practice on interim compensation varied between judges."], "quotes": [], "devEcon": "Help families apply for interim compensation in writing at the first hearing, and record the amount, the date ordered and the date paid. Ask the District Child Protection Unit for its current list of support persons, interpreters and special educators, and test whether they can be reached. In surveys of services, ask who provided the counselling and with what training, because a yes or no question produced misleading answers here."}, {"title": "Conclusions and recommendations", "subtitle": "Chapter X, pages 53-54", "summary": "The final chapter groups the problems under three heads. The first is the burden of cases that are not pursued, which the authors describe as largely consensual. The second is weak evidence, caused by poor handling, poor infrastructure and low awareness. The third is delay, caused by procedural hurdles, paper summons and a shortage of trained staff. The recommendations follow. The authors want changes to the law on mandatory reporting and on consensual relationships where one or both persons are under 18. They suggest that a lower age, joined with an age-proximity clause, could be explored in consultation with child experts. They ask for better infrastructure, clear guidelines to judges on compensation, summons and support persons, interim compensation on the court's own motion, protection for witnesses, regular joint training, and better judicial data that protects anonymity. They describe these recommendations as preliminary and as based on a first analysis, and they hope that the work will lead to further research and guide policy makers.", "ideas": ["Three heads of difficulty are unpursued cases, weak evidence and delay.", "A lower age with a proximity clause is offered as a subject for consultation.", "Interim compensation should come without an application.", "The recommendations are described as preliminary."], "quotes": [], "devEcon": "Separate the administrative proposals from the legislative one. Recording equipment, summons, support persons and compensation can be improved now, through the High Court and the district administration. The proposal on age is contested and needs evidence from adolescents, families and courts. When you cite the report in an advocacy paper, say which of its proposals you support and mention that the authors call them preliminary."}], "concepts": [{"term": "POCSO Act", "definition": "The Protection of Children from Sexual Offences Act, 2012, which defines sexual offences against persons under 18 and sets out special procedures.", "practitionerNote": "Read the Act with its rules, because support persons and compensation are detailed in the rules."}, {"term": "Special Court", "definition": "A court designated under the Act to try these offences.", "practitionerNote": "Find out which court in your district is designated and how many other cases it hears."}, {"term": "Disposed case", "definition": "A case in which the trial court has given its decision.", "practitionerNote": "A sample of disposed cases says nothing about those still waiting."}, {"term": "Hostile witness", "definition": "A witness who withdraws or contradicts an earlier statement in court.", "practitionerNote": "Look for pressure, compromise or fatigue before calling a complaint false."}, {"term": "Aggravated offence", "definition": "An offence made more serious by listed circumstances such as the position of the accused or repetition.", "practitionerNote": "The report found 164 cases with such facts and a lesser charge."}, {"term": "Section 164 statement", "definition": "A statement made before a magistrate under the Code of Criminal Procedure, which was in force during the study.", "practitionerNote": "The equivalent provision is now section 183 of the Bharatiya Nagarik Suraksha Sanhita."}, {"term": "Special Juvenile Police Unit", "definition": "A police unit meant to deal with children.", "practitionerNote": "The study found that its role in these cases was hardly visible."}, {"term": "Support person", "definition": "A person assigned to help the child through investigation and trial.", "practitionerNote": "The authors say that parents and authorities cannot take this place."}, {"term": "Interim compensation", "definition": "Money ordered before the case ends, for immediate needs and rehabilitation.", "practitionerNote": "Apply early and in writing, since practice differs between courts."}, {"term": "Mandatory reporting", "definition": "The legal duty to report a suspected offence against a child.", "practitionerNote": "Discuss it with health and school staff, because it may affect whether adolescents seek care."}, {"term": "Age-proximity clause", "definition": "A rule that treats persons close in age differently from others.", "practitionerNote": "The report defines proximity in its own data as a gap of three years or less."}, {"term": "Two-finger test", "definition": "An intrusive examination that the Supreme Court has held to violate the rights of survivors.", "practitionerNote": "Its appearance in later judgments shows that a ruling needs training and supervision behind it."}], "tools": [{"label": "District check on child-friendly procedure", "intro": "This checklist is ours. It turns the gaps recorded in the report into questions that a child protection worker, lawyer or district official can ask locally. Use it for the district as a whole and never enter details of an individual child.", "html": "<div class='tool-body'><p><b>Reporting</b></p><p>1. Is a trained woman officer available at every hour to receive a complaint? (Chapter III)</p><p>2. Does the Special Juvenile Police Unit take part in these cases?</p><p><b>Charge and statement</b></p><p>3. Does the prosecutor check the facts against the list of aggravated offences before charges are framed? (Chapter IV)</p><p>4. How many days pass, on average, before the magistrate records the child's statement? (Chapter VI)</p><p>5. Does the equipment for audio-video recording work today? (Chapter VII)</p><p><b>Medical care</b></p><p>6. Is a woman doctor on call for examinations?</p><p>7. Does the hospital protocol bar the two-finger test in writing?</p><p><b>Trial</b></p><p>8. How many hearings at the evidence stage were adjourned in the last quarter, and why?</p><p>9. Who stays in contact with the family between the complaint and the testimony? (Chapter VIII)</p><p><b>Support</b></p><p>10. Is there a current list of support persons, interpreters and special educators with working telephone numbers? (Chapter IX)</p><p>11. In how many cases was interim compensation ordered in the last year, and in how many was it paid?</p><p>12. Who gives counselling, and what training do they have?</p><p><b>Reading the result.</b> Mark each answer as yes, no or not known. Begin with the answers that are not known, because the report found that missing records hide the problem.</p></div>"}, {"label": "Reading a percentage from court data", "intro": "A worksheet of ours for checking any figure taken from this report or a similar one.", "html": "<div class='tool-body'><p><b>1. Base.</b> How many cases stand behind the percentage? Write the number beside it.</p><p><b>2. Selection.</b> Are these disposed cases, pending cases or registered cases?</p><p><b>3. Definition.</b> Did every court read the question in the same way? The report's figure on strangers shows what happens when they did not.</p><p><b>4. Arithmetic.</b> Recalculate the figure. For example, 846 divided by 961 gives 88.0 per cent, and the report prints 88.2.</p><p><b>5. Cause.</b> Could another difference between the groups explain the result? Families who hire a lawyer may differ from those who do not.</p><p><b>6. Sentence.</b> Write the finding with its base, place and years. A dummy example is: in 40 disposed cases from District A in 2019-20, 30 ended in acquittal.</p></div>"}], "connections": [{"book": "A Decade of POCSO (Vidhi Centre for Legal Policy, 2022)", "text": "A study of electronic court records published in the same year. It reports that 43.44 per cent of trials ended in acquittal and 14.03 per cent in conviction. The acquittal share is about half of the one found here, and the two studies count different sets of cases and other ways of closing a case, so compare the methods first."}, {"book": "Law Commission of India, Report No. 283 on the age of consent under the POCSO Act (2023)", "text": "The Commission advised against changing the age of 18 and suggested guided judicial discretion in sentencing for cases involving tacit approval by persons aged 16 to 18. It offers the opposing view to this report's proposal."}, {"book": "Study on Child Abuse: India 2007 (Ministry of Women and Child Development)", "text": "The government survey reported that 53 per cent of the children questioned had faced one or more forms of sexual abuse. Read it beside this report to see how far court cases are from the extent of abuse, and note that it is a survey of self-reports."}, {"book": "Lillu v State of Haryana, Supreme Court of India (2013)", "text": "The judgment that the report cites on the two-finger test. Reading it with Chapter VII shows the distance between a ruling and hospital practice."}, {"book": "We the Women of India v Union of India, Supreme Court of India (18 August 2023)", "text": "The Court gave directions on support persons under section 39 of the Act. It came after this report and deals with the gap that Chapter IX records."}], "southAsia": ["In India, the Supreme Court on 9 January 2026 asked the Union government to consider a clause that would exempt consensual adolescent relationships from the Act. The question raised in Chapter V therefore remains open in law and policy.", "In Pakistan, the Anti-Rape (Investigation and Trial) Act, 2021 provides for special courts, anti-rape crisis cells, legal assistance, independent support advisers, victim and witness protection and trials in camera. A study built like this one could test how many cases receive each of these.", "In Bangladesh, rape and other serious offences against women and children are tried by tribunals under the Nari o Shishu Nirjatan Daman Ain, 2000. The law sets time limits for investigation and trial, so the stage-by-stage method of Chapter VI would suit a study there.", "In Nepal, the Act Relating to Children, 2018 brings child rights and offences against children into one law and provides for a juvenile court. Researchers could ask how far court practice matches it.", "In Sri Lanka, UNICEF officials said in 2012 that about 4,000 child abuse cases were before the high courts and that prosecution could take as long as six years. The figure is old, and it shows that delay in these cases is a regional concern."], "critiques": ["The sample is 16 districts chosen from eight states, and the report gives little explanation of how they were selected. The results should not be read as national or state averages.", "Only disposed cases are included. Cases still pending may be longer, more contested or more serious, so the picture of time and outcome is partial.", "The first period has 129 cases, and some districts have one or two. Percentages for those cells carry almost no information, although the charts display them.", "Some printed figures do not agree. The number of boys in the text adds up to more than the chart shows, the count of sustained abuse in 2019-20 does not match its percentage, and the acquittal share is slightly off.", "Children and families were not interviewed. The reasons for turning hostile come from judgments and judges, who see the family only in court.", "The claim that unpursued cases are largely consensual rests on interviews with judges, while consent was argued in 27 cases. The Law Commission of India later weighed the same question and advised keeping the age at 18.", "The data end in 2019-20. Since then the POCSO Rules of 2020 have come into use, the Supreme Court has given directions on support persons, and new criminal procedure has applied from 1 July 2024."], "suggested": ["What do the 961 cases represent, and what do they leave out?", "Why did witnesses turn hostile, according to the report?", "How long did each stage of a case take?", "What does the report say about consensual teenage relationships, and who disagrees?", "Which support services were missing in the cases studied?", "Which figures in the report should be quoted with caution?"], "systemPrompt": "You are a study companion for 'Trials and Tribulations: Preliminary Findings on the Adjudication of POCSO Cases in India', Centre for Child Rights & Juvenile Justice, National Law University, Delhi, December 2022 (54 pages, supported by UNICEF). The study covers 961 disposed cases from 16 districts, two in each of eight states (Andhra Pradesh, Assam, Haryana, Gujarat, Kerala, Odisha, Rajasthan, Uttar Pradesh), in the financial years 2014-15 (129), 2016-17 (385) and 2019-20 (447). It used a 71-question questionnaire to POCSO judges, 381 randomly drawn judgments and interviews with judges. Main findings: nearly half the cases were reported by the next day; penetrative assault in 69.5 per cent; aggravated facts charged as ordinary offences in 164 cases; victims aged 15 or older in 61 per cent; FIR within a day in 91 per cent; evidence is the longest stage and most districts average over 365 days; medical examination in 80.02 per cent; scientific evidence in 36 per cent; 846 acquittals, 10.53 per cent convictions, 1.25 per cent partial; hostile witnesses in 80.59 per cent of acquittals; compensation in 72 cases; support person or specialist in eight. Recommendations: revisit mandatory reporting and consensual cases, explore a lower age with a proximity clause after consultation, better infrastructure, guidelines, interim compensation on the court's own motion, witness protection, training and data. The authors call the findings preliminary. Limits: disposed cases only, small cells in 2014-15, no interviews with children or families, and some inconsistent printed figures. The figure of 57.9 per cent for strangers reflects uneven reading of the question. Later developments, such as Law Commission Report 283 of 2023 and the Supreme Court's request of 9 January 2026, are outside the report, and you must say so. Never describe, speculate about or help identify any individual child or case. If a user discloses abuse or danger, encourage contact with local child protection services, and in India mention Childline 1098. Do not give legal advice on a live case. If something is not in the report, say that it is not there. Use plain sentences and give chapter numbers."};
+
+// Tab management
+const ALL_TABS = [
+  {id:"overview",label:"Overview"},
+  {id:"pathways",label:"Pathways"},
+  {id:"sections",label:"Sections"},
+  {id:"concepts",label:"Concepts"},
+  {id:"toolkit",label:"Toolkit"},
+  {id:"context",label:"Context"},
+  {id:"ask",label:"Ask"},
+];
+// Only show a tab when it actually has content — otherwise it opens to a blank
+// panel (e.g. pathways is left empty for most books). Overview and Ask always show.
+function __hasTab(id){
+  const has = a => Array.isArray(a) && a.length > 0;
+  switch(id){
+    case "pathways": return has(DATA.pathways);
+    case "sections": return has(DATA.sections);
+    case "concepts": return has(DATA.concepts);
+    case "toolkit":  return has(DATA.tools);
+    case "context":  return has(DATA.southAsia)||has(DATA.critiques)||has(DATA.connections)||has(DATA.suggested);
+    case "ask":      return !!DATA.systemPrompt;
+    default: return true;
+  }
+}
+const TABS = ALL_TABS.filter(t => __hasTab(t.id));
+
+const tabbar = document.getElementById("tabbar");
+TABS.forEach(t => {
+  const btn = document.createElement("button");
+  btn.className = "tab-btn" + (t.id === "overview" ? " active" : "");
+  btn.textContent = t.label;
+  btn.onclick = () => switchTab(t.id);
+  tabbar.appendChild(btn);
+});
+
+function switchTab(id) {
+  document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById("p-" + id).classList.add("active");
+  tabbar.querySelectorAll(".tab-btn")[TABS.findIndex(t=>t.id===id)].classList.add("active");
+}
+
+// OVERVIEW
+(function() {
+  const el = document.getElementById("p-overview");
+  el.innerHTML = `
+    <div class="hero">
+      <div class="day-badge">${DATA.dayBadge}</div>
+      <h1>${DATA.title}</h1>
+      <div class="auth">${DATA.author}</div>
+      <div class="tagline">${DATA.tagline}</div>
+      <div class="pills">${DATA.pills.map(p=>`<span class="pill">${p}</span>`).join("")}</div>
+    </div>
+    <div class="stat-grid">
+      ${DATA.stats.map(s=>`<div class="stat"><div class="stat-n">${s.n}</div><div class="stat-l">${s.l}</div></div>`).join("")}
+    </div>
+    <div class="arg">
+      <div class="h1">The central argument</div>
+      ${DATA.argument.map(p=>`<p>${p}</p>`).join("")}
+    </div>
+    <div class="h1" style="margin-top:24px">What's in this companion</div>
+    <div class="nav-grid">
+      ${[["pathways","Learning Pathways","Structured reading routes by role"],["sections","Section by Section","Full analysis with dev econ connections"],["concepts","Concepts & Frameworks","Key terms with practitioner notes"],["toolkit","Practitioner Toolkit","Interactive tools"],["context","Book in Context","Connections and assessment"],["ask","Ask the Book","Gemini-powered Q&A"]].filter(([id])=>__hasTab(id)).map(([id,label,desc])=>`<button class="nav-card" onclick="switchTab('${id}')" ><div class="nav-card-label">${label}</div><div class="nav-card-desc">${desc}</div></button>`).join("")}
+    </div>
+  `;
+})();
+
+// PATHWAYS
+(function() {
+  const el = document.getElementById("p-pathways");
+  let active = 0;
+  function render() {
+    const pw = DATA.pathways[active];
+    if (!pw) { el.innerHTML = ""; return; }
+    el.innerHTML = `
+      <div class="h1">Learning Pathways</div>
+      <div class="sub">Three structured routes through the book based on your role.</div>
+      <div class="pw-tabs">
+        ${DATA.pathways.map((p,i)=>`<button class="pw-btn ${i===active?"active":""}" onclick="__pw(${i})">${p.label}</button>`).join("")}
+      </div>
+      <div class="pw-desc">${pw.desc}</div>
+      <div class="pw-steps">
+        ${pw.steps.map((s,i)=>`<div class="pw-step"><div class="step-n">${i+1}</div><div><div class="step-title">${s.section}</div><div class="step-focus">${s.focus}</div></div></div>`).join("")}
+      </div>
+    `;
+  }
+  window.__pw = (i) => { active = i; render(); };
+  render();
+})();
+
+// SECTIONS
+(function() {
+  const el = document.getElementById("p-sections");
+  let openId = null;
+  let showDev = {};
+  function render() {
+    el.innerHTML = `
+      <div class="h1">Section by Section</div>
+      <div class="sub">All sections with full analysis and development economics connections.</div>
+      ${DATA.sections.map((s,i)=>`
+        <div class="sec-card">
+          <button class="sec-header" onclick="__sec(${i})">
+            <div class="sec-num">§${i+1}</div>
+            <div class="sec-title-block"><div class="sec-title">${s.title}</div><div class="sec-sub">${s.subtitle}</div></div>
+            <div class="sec-chev">${openId===i?"−":"+"}</div>
+          </button>
+          ${openId===i?`<div class="sec-body">
+            <div class="sec-summary">${s.summary}</div>
+            <div class="ideas-label">Key ideas</div>
+            ${s.ideas.map(idea=>`<div class="idea-item"><span class="idea-dot"></span><span>${idea}</span></div>`).join("")}
+            <div class="ideas-label" style="margin-top:14px">Key quotes</div>
+            ${s.quotes.map(q=>`<blockquote>${q}</blockquote>`).join("")}
+            <button class="dev-toggle" onclick="__dev(${i})">${showDev[i]?"Hide":"Show"} development economics connection</button>
+            ${showDev[i]?`<div class="dev-text">${s.devEcon}</div>`:""}
+          </div>`:""}
+        </div>
+      `).join("")}
+    `;
+  }
+  window.__sec = (i) => { openId = openId===i?null:i; render(); };
+  window.__dev = (i) => { showDev[i]=!showDev[i]; render(); };
+  render();
+})();
+
+// CONCEPTS
+(function() {
+  const el = document.getElementById("p-concepts");
+  let open = null;
+  function render() {
+    el.innerHTML = `
+      <div class="h1">Concepts & Frameworks</div>
+      <div class="sub">Key terms with definitions and practitioner notes. Click to expand.</div>
+      ${DATA.concepts.map((c,i)=>`
+        <div class="concept-card ${open===i?"open":""}" onclick="__con(${i})">
+          <div class="concept-term">${c.term}</div>
+          ${open===i?`<div class="concept-def">${c.definition}</div><div class="prac-label">Practitioner note</div><div class="prac-text">${c.practitionerNote}</div>`:""}
+        </div>
+      `).join("")}
+    `;
+  }
+  window.__con = (i) => { open = open===i?null:i; render(); };
+  render();
+})();
+
+// TOOLKIT  
+(function() {
+  const el = document.getElementById("p-toolkit");
+  el.innerHTML = `
+    <div class="h1">Practitioner Toolkit</div>
+    <div class="sub">Interactive tools derived from the book. Use for personal practice or programme design.</div>
+    <div class="tool-tabs">
+      ${DATA.tools.map((t,i)=>`<button class="tool-btn ${i===0?"active":""}" onclick="__tool(${i})">${t.label}</button>`).join("")}
+    </div>
+    ${DATA.tools.map((t,i)=>`
+      <div class="tool-panel ${i===0?"active":""}" id="toolp-${i}">
+        <div class="tool-intro">${t.intro}</div>
+        ${t.html}
+      </div>
+    `).join("")}
+  `;
+  window.__tool = (i) => {
+    document.querySelectorAll(".tool-btn").forEach((b,j)=>b.classList.toggle("active",i===j));
+    document.querySelectorAll(".tool-panel").forEach((p,j)=>p.classList.toggle("active",i===j));
+  };
+})();
+
+// CONTEXT
+(function() {
+  const el = document.getElementById("p-context");
+  el.innerHTML = `
+    <div class="h1">Book in Context</div>
+    <div class="sub">How this book fits within the broader literature, and an honest assessment of its limits.</div>
+    <div class="context-h">Connected works</div>
+    ${DATA.connections.map(c=>`<div class="conn-card"><div class="conn-book">${c.book}</div><div class="conn-text">${c.text}</div></div>`).join("")}
+    <div class="context-h" style="margin-top:24px">Honest assessment</div>
+    <div class="sub">Limits and qualifications for the ImpactMojo context:</div>
+    ${DATA.critiques.map((c,i)=>`<div class="crit-item"><div class="crit-n">${i+1}</div><div class="crit-text">${c}</div></div>`).join("")}
+  `;
+})();
+
+// ASK
+(function() {
+  const el = document.getElementById("p-ask");
+  let apiKey = "", msgs = [], loading = false;
+  
+  function renderSetup() {
+    el.innerHTML = `
+      <div class="ask-setup">
+        <div class="h1">Ask the Book</div>
+        <div class="sub">AI-powered Q&A using Google Gemini. Requires a Google AI Studio API key.</div>
+        <div class="setup-steps">
+          <div class="setup-step"><span class="setup-num">1</span><span>Go to <a href="https://aistudio.google.com/app/apikey" target="_blank">aistudio.google.com/app/apikey</a> and create a free API key.</span></div>
+          <div class="setup-step"><span class="setup-num">2</span><span>Paste it below. The key stays in your browser only and is never stored.</span></div>
+        </div>
+        <div class="key-row">
+          <input class="key-input" type="password" id="key-in" placeholder="AIza..." oninput="document.getElementById('key-submit').disabled=!this.value.trim()"/>
+          <button class="key-btn" id="key-submit" disabled onclick="__setKey()">Connect</button>
+        </div>
+      </div>
+    `;
+  }
+  
+  function __esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+  function renderChat() {
+    el.innerHTML = `
+      <div class="ask-ui">
+        <div class="ask-hdr"><span class="ask-hdr-title">Ask the Book</span><button class="ask-reset" onclick="__resetKey()">Change key</button></div>
+        <div class="msgs" id="msgs-box">
+          ${msgs.length===0?`<div><div class="suggested-label">Suggested questions</div>${DATA.suggested.map((q,i)=>`<button class="sug-btn" onclick="__ask(DATA.suggested[${i}])">${__esc(q)}</button>`).join("")}</div>`:""}
+          ${msgs.map(m=>`<div class="msg ${m.role}"><div class="msg-text">${__esc(m.content)}</div></div>`).join("")}
+          ${loading?`<div class="msg assistant"><div class="typing"><span></span><span></span><span></span></div></div>`:""}
+        </div>
+        <div class="ask-input-row">
+          <textarea class="ask-input" id="ask-in" rows="2" placeholder="Ask about the book..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();__sendAsk()}"></textarea>
+          <button class="ask-send" id="ask-send" onclick="__sendAsk()">Send</button>
+        </div>
+      </div>
+    `;
+    const box = document.getElementById("msgs-box");
+    if(box) box.scrollTop = box.scrollHeight;
+  }
+  
+  window.__setKey = () => {
+    const v = document.getElementById("key-in").value.trim();
+    if(v) { apiKey = v; renderChat(); }
+  };
+  window.__resetKey = () => { apiKey=""; msgs=[]; renderSetup(); };
+  window.__ask = (q) => {
+    document.getElementById("ask-in").value = q;
+    __sendAsk();
+  };
+  window.__sendAsk = async () => {
+    const inp = document.getElementById("ask-in");
+    if(!inp) return;
+    const q = inp.value.trim();
+    if(!q || loading) return;
+    inp.value = "";
+    msgs.push({role:"user",content:q});
+    loading = true; renderChat();
+    try {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent?key=${apiKey}`,{
+        method:"POST", headers:{"Content-Type":"application/json"},
+        body: JSON.stringify({
+          system_instruction:{parts:[{text:DATA.systemPrompt}]},
+          contents: msgs.map(m=>{return{role:m.role==="assistant"?"model":"user",parts:[{text:m.content}]}}).slice(0,-1).concat([{role:"user",parts:[{text:q}]}]),
+          generationConfig:{maxOutputTokens:4096,thinkingConfig:{thinkingLevel:"low"}}
+        })
+      });
+      const data = await res.json();
+      if(!res.ok) throw new Error(data.error?.message||"API error");
+      const reply = data?.candidates?.[0]?.content?.parts?.map(p=>p.text).join("")||"No response.";
+      msgs.push({role:"assistant",content:reply});
+    } catch(e) {
+      msgs.push({role:"assistant",content:"Error: "+e.message});
+    }
+    loading = false; renderChat();
+  };
+  
+  renderSetup();
+})();
+</script>
+
+<!-- ImpactMojo Footer -->
+<!-- Ethics & Copyright Disclaimer -->
+<section class="im-ethics-disclaimer" style="max-width:1100px;margin:2rem auto 1rem;padding:1.25rem 1.5rem;background:rgba(14,165,233,0.06);border-left:4px solid #0EA5E9;border-radius:8px;font-family:'Inter','Amaranth',sans-serif;font-size:0.85rem;line-height:1.65;color:#475569;">
+  <p class="im-ethics-heading" style="margin:0 0 0.5rem;font-weight:600;">A note on books, authors, and intellectual labour</p>
+  <p style="margin:0;">This companion is a free study guide, written in our own words with short quotations. It does not reproduce the text and it does not replace it. Please buy or borrow the book, or read the free edition where the author or publisher offers one.</p>
+</section>
+
+<footer class="im-footer" role="contentinfo">
+<div class="im-footer-content">
+<p class="im-footer-made">Made with <svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="display:inline-block;vertical-align:middle;color:#EF4444;"><use href="#si_Heart"/></svg> by <a href="https://www.pinpointventures.in" rel="noopener noreferrer" target="_blank">PinPoint Ventures</a></p>
+<div class="im-footer-grid">
+<div class="im-footer-section">
+<h4><svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="display:inline-block;vertical-align:middle;margin-right:4px;"><use href="#si_Info"/></svg> About ImpactMojo</h4>
+<ul>
+<li><a href="../about.html">About Us</a></li>
+<li><a href="../about.html#contact">Contact</a></li>
+<li><a href="https://github.com/ImpactMojo/ImpactMojo" rel="noopener noreferrer" target="_blank"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="display:inline-block;vertical-align:middle;margin-right:3px;"><use href="#si_Globe_detailed"/></svg> GitHub</a></li>
+<li><a href="../about.html#transparency">Transparency</a></li>
+</ul>
+</div>
+<div class="im-footer-section">
+<h4><svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="display:inline-block;vertical-align:middle;margin-right:4px;"><use href="#si_Lock"/></svg> Legal</h4>
+<ul>
+<li><a href="../privacy-policy.html">Privacy Policy</a></li>
+<li><a href="../terms-of-service.html">Terms of Service</a></li>
+<li><a href="../disclaimer.html">Disclaimer</a></li>
+<li><a href="../data-protection.html">Data Protection</a></li>
+</ul>
+</div>
+<div class="im-footer-section">
+<h4><svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="display:inline-block;vertical-align:middle;margin-right:4px;"><use href="#si_Lightning"/></svg> Quick Links</h4>
+<ul>
+<li><a href="../catalog.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="display:inline-block;vertical-align:middle;margin-right:3px;"><use href="#si_Library_books"/></svg> All Courses</a></li>
+<li><a href="../premium.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="display:inline-block;vertical-align:middle;margin-right:3px;"><use href="#si_Flare"/></svg> Membership</a></li>
+<li><a href="../coaching.html">Coaching</a></li>
+</ul>
+</div>
+<div class="im-footer-section">
+<h4><svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="display:inline-block;vertical-align:middle;margin-right:4px;"><use href="#si_Book"/></svg> Resources</h4>
+<ul>
+<li><a href="../handouts.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="display:inline-block;vertical-align:middle;margin-right:3px;"><use href="#si_Article"/></svg> Handouts</a></li>
+<li><a href="../blog.html">Blog</a></li>
+<li><a href="../faq.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="display:inline-block;vertical-align:middle;margin-right:3px;"><use href="#si_Help"/></svg> FAQ</a></li>
+<li><a href="../sitemap.html">Sitemap</a></li>
+<li><a href="/docs/" rel="noopener noreferrer" target="_blank">Documentation</a></li>
+</ul>
+</div>
+</div>
+<div class="im-footer-bottom">
+<p>&copy; 2026 ImpactMojo. All content for educational purposes only.</p>
+<p>Released under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" rel="noopener noreferrer license" target="_blank">CC BY-NC-ND 4.0</a> | Supported by <a href="https://www.pinpointventures.in" rel="noopener noreferrer" target="_blank">PinPoint Ventures</a></p>
+</div>
+</div>
+</footer>
+
+<script src="/js/theme.js?v=ca787a55"></script>
+
+
+<!-- Supabase Auth -->
+<script src="/js/vendor/supabase-js-2.114.0.js?v=4a66e488"></script>
+<script src="/js/state-manager.js?v=c60b8cc8"></script>
+<script src="/js/config.js?v=7c56119b"></script>
+<script src="/js/auth.js?v=1e729646"></script>
+
+<!-- Floating paper plane (ImpactMojo decorative element) -->
+<script src="/js/planes.js?v=3bcea229" defer></script>
+<script src="/js/translate-sarvam.js?v=a15ba5ec" defer></script>
+  <script src="/js/site-chrome.js?v=2c79d990" defer></script>
+</body>
+</html>

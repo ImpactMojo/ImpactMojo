@@ -1,0 +1,800 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Understanding Populism · Reading Companion | ImpactMojo | ImpactMojo</title>
+<link rel="stylesheet" href="/css/fonts.css?v=1a66a15d">
+<link rel="stylesheet" href="/css/site-chrome.css?v=a4ed6ba6">
+<style>
+/* === ImpactMojo Design System === */
+:root {
+    --im-gradient: linear-gradient(135deg, #0EA5E9 0%, #6366F1 100%);
+    --im-accent: #0EA5E9;
+    --im-nav-bg: rgba(15, 23, 42, 0.95);
+    --im-border: #334155;
+    --im-text-primary: #F1F5F9;
+    --im-text-secondary: #CBD5E1;
+    --im-text-muted: #94A3B8;
+    --im-card-bg: #1E293B;
+    --im-hover-bg: #334155;
+    --im-secondary-bg: #1E293B;
+}
+body { padding-top: 56px !important; }
+.im-topbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 9999;
+    background: var(--im-nav-bg);
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--im-border);
+    padding: 0.5rem 1rem;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 0.75rem; flex-wrap: wrap;
+    font-family: 'Inter', 'Amaranth', sans-serif;
+}
+.im-topbar a { text-decoration: none; }
+.im-topbar-left { display: flex; align-items: center; gap: 0.75rem; }
+.im-topbar-home {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-weight: 700; font-size: 1rem;
+    background: var(--im-gradient);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+.im-topbar-home svg { width: 24px; height: 24px; flex-shrink: 0; stroke: #0EA5E9; }
+.im-topbar-right { display: flex; align-items: center; gap: 0.5rem; }
+.im-premium-btn {
+    background: var(--im-gradient);
+    color: #fff !important; -webkit-text-fill-color: #fff;
+    padding: 0.35rem 0.85rem; border-radius: 6px;
+    font-size: 0.8rem; font-weight: 600;
+    display: flex; align-items: center; gap: 0.35rem;
+    transition: opacity 0.2s; border: none; cursor: pointer;
+}
+.im-browse-btn { display: inline-flex; align-items: center; gap: 0.4rem; font-family: 'Inter', sans-serif; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; color: var(--im-text, #1C1917); background: var(--im-surface, #FFFFFF); border: 1.5px solid var(--im-border, #E2E8F0); padding: 0.5rem 1rem; border-radius: 0.5rem; text-decoration: none; transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease; }
+.im-browse-btn:hover { background: #0A7AAD; color: #FFFFFF; border-color: var(--im-accent, #0EA5E9); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(14, 165, 233, 0.25); }
+.im-browse-btn svg { width: 14px; height: 14px; }
+@media (prefers-color-scheme: dark) { .im-browse-btn { color: rgba(255,255,255,0.9); background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.18); } .im-browse-btn:hover { background: #0A7AAD; border-color: var(--im-accent, #0EA5E9); color: #FFFFFF; } }
+.im-premium-btn:hover { opacity: 0.9; }
+.im-premium-btn svg { width: 14px; height: 14px; }
+.im-theme-selector {
+    display: flex; gap: 2px;
+    background: var(--im-card-bg);
+    border: 1px solid var(--im-border);
+    border-radius: 8px; padding: 2px;
+}
+.im-theme-btn {
+    background: transparent; border: none;
+    color: var(--im-text-secondary);
+    padding: 6px; border-radius: 5px; cursor: pointer;
+    transition: all 0.2s; display: flex; align-items: center;
+    justify-content: center; width: 30px; height: 30px;
+}
+.im-theme-btn:hover { background: var(--im-hover-bg); color: var(--im-text-primary); }
+.im-theme-btn.active { background: #0A7AAD; color: #fff; }
+.im-theme-btn svg { width: 16px; height: 16px; }
+.im-footer {
+    background: var(--im-secondary-bg);
+    border-top: 1px solid var(--im-border);
+    padding: 2rem 1rem; margin-top: auto;
+    font-family: 'Inter', 'Amaranth', sans-serif;
+    color: var(--im-text-secondary);
+}
+.im-footer-content { max-width: 1100px; margin: 0 auto; }
+.im-footer-made {
+    text-align: center; margin-bottom: 1.5rem;
+    font-size: 0.9rem; color: var(--im-text-muted);
+}
+.im-footer-made a { color: var(--im-accent); text-decoration: underline; text-underline-offset: 2px; }
+.im-footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem; margin-bottom: 1.5rem;
+}
+.im-footer-section h4 {
+    font-family: 'Inter', 'Amaranth', sans-serif;
+    color: var(--im-text-primary);
+    font-size: 0.9rem; margin-bottom: 0.75rem; font-weight: 600;
+}
+.im-footer-section ul { list-style: none; padding: 0; margin: 0; }
+.im-footer-section li { margin-bottom: 0.4rem; }
+.im-footer-section a {
+    color: var(--im-text-secondary);
+    text-decoration: none; font-size: 0.85rem; transition: color 0.2s;
+}
+.im-footer-section a:hover { color: var(--im-accent); }
+.im-footer-bottom {
+    text-align: center; padding-top: 1rem;
+    border-top: 1px solid var(--im-border);
+    font-size: 0.8rem; color: var(--im-text-muted);
+}
+.im-footer-bottom p { margin: 0.25rem 0; }
+.im-footer-bottom a { color: var(--im-accent); text-decoration: underline; text-underline-offset: 2px; }
+@media (max-width: 640px) {
+    .im-topbar { padding: 0.4rem 0.75rem; gap: 0.5rem; }
+    .im-topbar-home { font-size: 0.85rem; }
+    .im-topbar-home svg { width: 20px; height: 20px; }
+    .im-topbar-home span { display: none; }
+    .im-premium-btn { padding: 0.3rem 0.6rem; font-size: 0.75rem; }
+    .im-theme-btn { width: 26px; height: 26px; padding: 4px; }
+    .im-theme-btn svg { width: 14px; height: 14px; }
+    .im-footer-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+}
+@media (max-width: 400px) {
+    .im-footer-grid { grid-template-columns: 1fr; }
+}
+/* === End ImpactMojo Design System === */
+
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F8F5F0;--card:#fff;--border:#E8E0D5;--text:#1C1C1C;--muted:#6B6560;
+  --accent:#1A3C34;--accent-light:#EBF5F2;--teal:#1A6B5A;--teal-light:#EBF5F2;
+  --radius:8px;
+}
+body {background:var(--bg);font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;color:var(--text);padding-top:52px} h1, h2, h3 {font-family: 'Amaranth', 'Inter', system-ui, sans-serif;}
+.app{min-height:100vh;display:flex;flex-direction:column}
+nav{background:#1C1C1C;display:flex;align-items:center;gap:20px;padding:0 20px;min-height:52px;flex-wrap:wrap;position:sticky;top:52px;z-index:99}
+.brand{display:flex;align-items:center;gap:8px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.brand-name{font-family:Inter,sans-serif;font-size:13px;font-weight:700;color:#fff;letter-spacing:.05em;text-transform:uppercase}
+.tabs{display:flex;gap:2px;flex-wrap:wrap}
+.tab-btn{background:none;border:none;padding:6px 13px;font-family:Inter,sans-serif;font-size:11px;font-weight:600;color:rgba(255,255,255,.5);cursor:pointer;border-radius:4px;text-transform:uppercase;letter-spacing:.04em;transition:all .15s}
+.tab-btn:hover{color:rgba(255,255,255,.85)}
+.tab-btn.active{color:#fff;background:var(--accent)}
+main{flex:1;padding:32px 20px;max-width:860px;margin:44px auto 0;width:100%}
+.h1{font-family:Inter,sans-serif;font-size:22px;font-weight:700;margin-bottom:8px}
+.sub{color:var(--muted);font-size:15px;margin-bottom:24px;font-family:Inter,sans-serif;line-height:1.5}
+.panel{display:none}.panel.active{display:block}
+
+/* HERO */
+.hero{background:#1C1C1C;color:#fff;border-radius:12px;padding:32px;margin-bottom:20px}
+.day-badge{display:inline-block;background:var(--accent);font-family:Inter,sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:4px 10px;border-radius:4px;margin-bottom:14px}
+.hero h1{font-size:34px;font-weight:700;margin-bottom:4px}
+.hero .auth{font-family:Inter,sans-serif;font-size:13px;color:rgba(255,255,255,.5);margin-bottom:14px}
+.hero .tagline{font-size:15px;color:rgba(255,255,255,.8);line-height:1.6;max-width:620px;margin-bottom:18px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{font-family:Inter,sans-serif;font-size:12px;font-weight:600;padding:3px 10px;border-radius:20px;background:rgba(255,255,255,.12);color:rgba(255,255,255,.8)}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:18px 14px;text-align:center}
+.stat-n{font-size:30px;font-weight:700;color:var(--accent);font-family:Inter,sans-serif}
+.stat-l{font-family:Inter,sans-serif;font-size:12px;color:var(--muted);margin-top:4px}
+.arg{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:22px;margin-bottom:24px}
+.arg p{font-size:15px;line-height:1.75}
+.arg p+p{margin-top:1rem}
+.nav-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.nav-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;text-align:left;cursor:pointer;transition:all .15s}
+.nav-card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.1)}
+.nav-card-label{font-family:Inter,sans-serif;font-size:13px;font-weight:700;color:var(--text);margin-bottom:3px}
+.nav-card-desc{font-family:Inter,sans-serif;font-size:12px;color:var(--muted)}
+
+/* PATHWAYS */
+.pw-tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.pw-btn{font-family:Inter,sans-serif;font-size:13px;font-weight:600;padding:8px 16px;border-radius:6px;border:1.5px solid var(--border);background:var(--card);cursor:pointer;transition:all .15s}
+.pw-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.pw-desc{font-family:Inter,sans-serif;font-size:14px;color:var(--muted);padding:12px 14px;background:var(--accent-light);border-radius:6px;margin-bottom:20px;line-height:1.5}
+.pw-steps{display:flex;flex-direction:column;gap:10px}
+.pw-step{display:flex;gap:14px;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px}
+.step-n{width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-family:Inter,sans-serif;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.step-title{font-family:Inter,sans-serif;font-size:14px;font-weight:700;margin-bottom:3px}
+.step-focus{font-family:Inter,sans-serif;font-size:13px;color:var(--muted);line-height:1.5}
+
+/* SECTIONS */
+.sec-card{background:var(--card);border:1px solid var(--border);border-radius:8px;margin-bottom:8px;overflow:hidden}
+.sec-header{display:flex;align-items:flex-start;gap:14px;padding:16px 18px;cursor:pointer;background:none;border:none;text-align:left;width:100%}
+.sec-num{font-family:Inter,sans-serif;font-size:11px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;min-width:24px;padding-top:2px}
+.sec-title{font-family:Inter,sans-serif;font-size:15px;font-weight:700;margin-bottom:2px}
+.sec-sub{font-family:Inter,sans-serif;font-size:12px;color:var(--muted)}
+.sec-chev{font-size:16px;color:var(--muted);padding-top:2px;margin-left:auto}
+.sec-body{padding:0 18px 18px 56px;border-top:1px solid var(--border)}
+.sec-summary{font-size:15px;line-height:1.75;padding-top:14px;margin-bottom:18px}
+.ideas-label{font-family:Inter,sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:8px}
+.idea-item{display:flex;gap:8px;margin-bottom:7px;font-family:Inter,sans-serif;font-size:13px;line-height:1.55}
+.idea-dot{width:5px;height:5px;border-radius:50%;background:var(--accent);flex-shrink:0;margin-top:6px}
+blockquote{font-style:italic;font-size:14px;color:var(--muted);border-left:3px solid var(--accent);padding-left:12px;margin-bottom:8px;line-height:1.6}
+.dev-toggle{font-family:Inter,sans-serif;font-size:12px;font-weight:600;color:var(--teal);background:var(--teal-light);border:none;padding:7px 12px;border-radius:4px;cursor:pointer;margin-top:10px}
+.dev-text{margin-top:10px;font-family:Inter,sans-serif;font-size:13px;line-height:1.65;background:var(--teal-light);padding:12px;border-radius:6px}
+
+/* CONCEPTS */
+.concept-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px 18px;margin-bottom:8px;cursor:pointer;transition:border-color .15s}
+.concept-card:hover,.concept-card.open{border-color:var(--accent)}
+.concept-term{font-family:Inter,sans-serif;font-size:15px;font-weight:700}
+.concept-def{font-family:Inter,sans-serif;font-size:14px;line-height:1.7;margin-top:10px;padding-top:10px;border-top:1px solid var(--border)}
+.prac-label{font-family:Inter,sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--teal);margin-top:10px;margin-bottom:4px}
+.prac-text{font-family:Inter,sans-serif;font-size:13px;line-height:1.65;color:var(--muted)}
+
+/* TOOLKIT */
+.tool-tabs{display:flex;gap:8px;margin-bottom:22px;flex-wrap:wrap}
+.tool-btn{font-family:Inter,sans-serif;font-size:13px;font-weight:600;padding:8px 16px;border-radius:6px;border:1.5px solid var(--border);background:var(--card);cursor:pointer;transition:all .15s}
+.tool-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.tool-panel{display:none;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:22px}
+.tool-panel.active{display:block}
+.tool-intro{font-family:Inter,sans-serif;font-size:14px;color:var(--muted);margin-bottom:20px;line-height:1.5}
+.fld-label{font-family:Inter,sans-serif;font-size:13px;font-weight:600;margin-bottom:5px;display:block}
+.fld{width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:6px;font-family:Inter,sans-serif;font-size:13px;outline:none;background:var(--bg);margin-bottom:12px}
+.fld:focus{border-color:var(--accent)}
+.output-box{background:var(--accent-light);padding:14px;border-radius:6px;margin-top:16px;font-family:Inter,sans-serif;font-size:14px;line-height:1.65}
+.output-label{font-family:Inter,sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:8px}
+
+/* CONTEXT */
+.conn-card{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:8px;padding:16px 18px;margin-bottom:10px}
+.conn-book{font-family:Inter,sans-serif;font-size:14px;font-weight:700;margin-bottom:5px}
+.conn-text{font-family:Inter,sans-serif;font-size:13px;color:var(--muted);line-height:1.65}
+.crit-item{display:flex;gap:12px;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;margin-bottom:8px}
+.crit-n{width:24px;height:24px;border-radius:50%;background: #402E00;color:#C8910A;font-family:Inter,sans-serif;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.crit-text{font-family:Inter,sans-serif;font-size:13px;line-height:1.65}
+.context-h{font-family:Inter,sans-serif;font-size:16px;font-weight:700;margin-bottom:14px;margin-top:6px}
+
+/* ASK */
+.ask-setup{}
+.setup-steps{display:flex;flex-direction:column;gap:10px;margin-bottom:22px}
+.setup-step{display:flex;gap:12px;font-family:Inter,sans-serif;font-size:14px;line-height:1.5}
+.setup-num{width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.setup-step a{color:var(--accent)}
+.key-row{display:flex;gap:10px}
+.key-input{flex:1;max-width:400px;padding:9px 12px;border:1.5px solid var(--border);border-radius:6px;font-family:Inter,sans-serif;font-size:13px;outline:none}
+.key-btn{padding:9px 22px;background:var(--accent);color:#fff;border:none;border-radius:6px;font-family:Inter,sans-serif;font-size:14px;font-weight:700;cursor:pointer}
+.key-btn:disabled{opacity:.4;cursor:not-allowed}
+.ask-ui{display:flex;flex-direction:column;height:calc(100vh - 180px)}
+.ask-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.ask-hdr-title{font-family:Inter,sans-serif;font-size:18px;font-weight:700}
+.ask-reset{background:none;border:1px solid var(--border);border-radius:4px;padding:4px 10px;font-family:Inter,sans-serif;font-size:12px;color:var(--muted);cursor:pointer}
+.msgs{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:4px;margin-bottom:10px}
+.suggested-label{font-family:Inter,sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:8px}
+.sug-btn{display:block;width:100%;text-align:left;padding:9px 12px;background:var(--card);border:1px solid var(--border);border-radius:6px;font-family:Inter,sans-serif;font-size:13px;cursor:pointer;margin-bottom:6px;transition:all .15s}
+.sug-btn:hover{border-color:var(--accent);background:var(--accent-light)}
+.msg{max-width:85%}
+.msg.user{align-self:flex-end}
+.msg.assistant{align-self:flex-start}
+.msg-text{font-family:Inter,sans-serif;font-size:13px;line-height:1.65;padding:10px 14px;border-radius:8px;white-space:pre-wrap}
+.msg.user .msg-text{background:var(--accent);color:#fff}
+.msg.assistant .msg-text{background:var(--card);border:1px solid var(--border)}
+.typing{display:flex;gap:4px;padding:12px 14px;background:var(--card);border:1px solid var(--border);border-radius:8px}
+.typing span{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:bounce 1.2s infinite}
+.typing span:nth-child(2){animation-delay:.2s}.typing span:nth-child(3){animation-delay:.4s}
+@keyframes bounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
+.ask-input-row{display:flex;gap:8px;border-top:1px solid var(--border);padding-top:10px}
+.ask-input{flex:1;padding:9px 12px;border:1.5px solid var(--border);border-radius:6px;font-family:Inter,sans-serif;font-size:13px;resize:none;outline:none;background:var(--bg)}
+.ask-input:focus{border-color:var(--accent)}
+.ask-send{padding:9px 18px;background:var(--accent);color:#fff;border:none;border-radius:6px;font-family:Inter,sans-serif;font-size:14px;font-weight:700;cursor:pointer}
+.ask-send:disabled{opacity:.4;cursor:not-allowed}
+@media(max-width:640px){.stat-grid{grid-template-columns:repeat(2,1fr)}.nav-grid{grid-template-columns:1fr 1fr}.sec-body{padding-left:18px}}
+
+/* WCAG 2.1 AA (1.4.1 Use of Color): inline anchors in content paragraphs must be distinguishable without relying on color alone. Scoped to <main> so nav/footer button-links are unaffected. */
+main p a[href]:not([class*="btn"]):not([class*="button"]):not([role="button"]),
+main li a[href]:not([class*="btn"]):not([class*="button"]):not([role="button"]) {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+
+/* === Dark Mode === */
+html.dark body { background: #0f172a; color: #e2e8f0; }
+html.dark #root,
+html.dark main,
+html.dark .app,
+html.dark [id^="p-"],
+html.dark .panel { filter: invert(0.88) hue-rotate(180deg); }
+html.dark #root img,
+html.dark #root svg:not([class*="im-"]),
+html.dark main img,
+html.dark main svg:not([class*="im-"]) { filter: invert(1) hue-rotate(180deg); }
+html.dark .im-topbar, html.dark .im-footer { filter: none; }
+/* Phone: the bar carries six controls and ran 100px past the screen, cutting off Premium and the theme buttons. Browse is hidden (the logo goes home), Premium becomes an icon, and the system-theme button goes (light and dark stay), so the bar stays on one row. */
+@media (max-width: 640px) {
+    .im-topbar { flex-wrap: nowrap; }
+    .im-topbar-right { flex: 1 1 0; min-width: 0; flex-wrap: nowrap; justify-content: flex-end; gap: 0.3rem; }
+    .im-browse-btn { display: none !important; }
+    .im-premium-btn { font-size: 0 !important; gap: 0 !important; padding: 0.45rem !important; min-width: 36px; min-height: 36px; justify-content: center; }
+    .im-premium-btn svg { width: 18px; height: 18px; }
+    .im-theme-btn[data-imtheme="system"] { display: none; }
+    .im-theme-btn { width: 34px; height: 34px; }
+    .im-topbar-home, .im-topbar-right .auth-logged-out, .im-topbar-right .auth-logged-in { display: inline-flex; align-items: center; min-height: 36px; }
+    .tab-btn { min-height: 40px; }
+}
+</style>
+<!-- Google Analytics -->
+<script async src="/js/ga-load.js?v=7b6e3dd2"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('consent','default',{analytics_storage:(function(){try{var v=localStorage.getItem('im-analytics-consent');if(v==='granted'||v==='denied')return v;if(localStorage.getItem('cookieConsent')==='true')return 'granted'}catch(e){}return 'denied'})(),ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('config','G-JRCMEB9TBW');</script>
+<!-- SEO meta (autogenerated) -->
+<meta name="description" content="An interactive reading companion to Guasti and Zulianello's 2026 open-access collection on populism: definitions, six myths, Modi and the BJP, voters, responses and effects on public policy.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.impactmojo.in/BookSummaries/understanding-populism-myth-reality-companion.html">
+<meta property="og:title" content="Understanding Populism · Reading Companion | ImpactMojo">
+<meta property="og:description" content="An interactive reading companion to Guasti and Zulianello's 2026 open-access collection on populism: definitions, six myths, Modi and the BJP, voters, responses and effects on public policy.">
+<meta property="og:image" content="https://www.impactmojo.in/assets/images/og-card.png">
+<meta property="og:url" content="https://www.impactmojo.in/BookSummaries/understanding-populism-myth-reality-companion.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ImpactMojo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Understanding Populism · Reading Companion | ImpactMojo">
+<meta name="twitter:description" content="An interactive reading companion to Guasti and Zulianello's 2026 open-access collection on populism: definitions, six myths, Modi and the BJP, voters, responses and effects on public policy.">
+<meta name="twitter:image" content="https://www.impactmojo.in/assets/images/og-card.png">
+<!-- Favicons -->
+<link rel="icon" type="image/png" href="/assets/images/favicon.png">
+<link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+<!-- Translate -->
+<style>
+/* Skip link (WCAG 2.4.1) */
+.im-skip-link { position:absolute; top:-40px; left:0; background:#0EA5E9; color:#fff; padding:8px 16px; z-index:10000; text-decoration:none; font-family:'Inter',sans-serif; font-size:0.85rem; font-weight:600; }
+.im-skip-link:focus { top:0; }
+/* Floating paper plane */
+.im-paper-plane { position:fixed; bottom:2rem; right:2rem; width:60px; height:60px; opacity:0.14; pointer-events:none; z-index:0; animation: imFloat 6s ease-in-out infinite; }
+@keyframes imFloat { 0%,100%{transform:translateY(0) rotate(0deg);} 50%{transform:translateY(-15px) rotate(3deg);} }
+html.dark .im-paper-plane { opacity:0.22; }
+/* Interactive companion CTA */
+.im-interactive-cta { display:inline-flex; align-items:center; gap:0.5rem; background:var(--im-gradient); color:#fff !important; -webkit-text-fill-color:#fff; padding:0.5rem 1rem; border-radius:6px; font-family:'Inter',sans-serif; font-size:0.85rem; font-weight:600; text-decoration:none; margin-top:14px; transition:opacity 0.2s; }
+.im-interactive-cta:hover { opacity:0.9; }
+
+/* === ImpactMojo Brand Override (fonts + dark mode) — v10.21 === */
+html body, html body .app, html body main, html body .panel, html body p, html body li, html body blockquote, html body .sec-summary, html body .arg p, html body .sub, html body .tagline, html body .hero {
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important;
+} html body .hero h1 {
+  font-family: 'Amaranth', Arial, sans-serif !important;
+} h1, h2, h3 {font-family: 'Amaranth', 'Inter', system-ui, sans-serif !important;}
+html body h1, html body h2, html body h3, html body h4, html body h5, html body h6,
+html body .h1, html body .brand-name, html body .day-badge, html body .pill,
+html body .stat-n, html body .stat-l, html body .sec-title, html body .sec-sub, html body .sec-num,
+html body .concept-term, html body .step-title, html body .step-focus, html body .conn-book,
+html body .book-title, html body .tab-btn, html body .pw-btn, html body .tool-btn,
+html body .im-topbar, html body .im-topbar *, html body .im-footer, html body .im-footer * {
+  font-family: 'Inter', 'Amaranth', Helvetica, sans-serif !important;
+}
+html body code, html body pre, html body .mono, html body kbd, html body samp {
+  font-family: 'JetBrains Mono', ui-monospace, monospace !important;
+}
+
+/* Replace filter-invert dark mode with proper token-based dark mode */
+html.dark body { background: #0F172A !important; color: #E2E8F0 !important; }
+html.dark #root, html.dark main, html.dark .app, html.dark [id^="p-"], html.dark .panel,
+html.dark .arg, html.dark .hero, html.dark .stat, html.dark .nav-card, html.dark .pw-step,
+html.dark .sec-card, html.dark .sec-body, html.dark .concept-card, html.dark .tool-panel,
+html.dark .conn-card, html.dark .crit-item, html.dark .msg.assistant .msg-text,
+html.dark .output-box, html.dark .typing, html.dark .ask-input, html.dark .key-input,
+html.dark .fld, html.dark .tool-btn, html.dark .pw-btn, html.dark .sug-btn, html.dark .pw-desc {
+  filter: none !important;
+}
+html.dark { color-scheme: dark; }
+html.dark body,
+html.dark body .app,
+html.dark body main { background: #0F172A !important; color: #E2E8F0 !important; }
+html.dark .hero { background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%) !important; color: #F1F5F9 !important; border: 1px solid #334155; }
+html.dark .hero .auth, html.dark .hero .tagline { color: #CBD5E1 !important; }
+html.dark .stat, html.dark .arg, html.dark .nav-card, html.dark .sec-card, html.dark .pw-step,
+html.dark .concept-card, html.dark .tool-panel, html.dark .conn-card, html.dark .crit-item,
+html.dark .msg.assistant .msg-text { background: #1E293B !important; border-color: #334155 !important; color: #E2E8F0 !important; }
+html.dark .sec-header, html.dark .sec-body { background: transparent !important; color: #E2E8F0 !important; }
+html.dark .sec-body { border-top-color: #334155 !important; }
+html.dark .stat-n { color: #38BDF8 !important; }
+html.dark .stat-l, html.dark .sec-sub, html.dark .sub, html.dark .nav-card-desc,
+html.dark .step-focus, html.dark .pw-desc, html.dark .prac-text, html.dark .conn-text,
+html.dark .ideas-label, html.dark .prac-label, html.dark .output-label, html.dark .suggested-label,
+html.dark .dev-text, html.dark .fld-label { color: #94A3B8 !important; }
+html.dark .h1, html.dark .sec-title, html.dark .concept-term, html.dark .step-title,
+html.dark .nav-card-label, html.dark .conn-book, html.dark .context-h, html.dark .ask-hdr-title { color: #F1F5F9 !important; }
+html.dark blockquote { color: #CBD5E1 !important; border-left-color: #38BDF8 !important; }
+html.dark .pill { background: rgba(56, 189, 248, 0.15) !important; color: #7DD3FC !important; }
+html.dark .day-badge { background: #0369A1 !important; color: #FFFFFF !important; }
+html.dark .tab-btn { color: rgba(226, 232, 240, 0.6) !important; }
+html.dark .tab-btn.active { background: #0369A1 !important; color: #FFFFFF !important; }
+html.dark .tab-btn:hover { color: #F1F5F9 !important; }
+html.dark nav { background: #0F172A !important; border-bottom: 1px solid #334155; }
+html.dark .pw-btn, html.dark .tool-btn { background: #1E293B !important; border-color: #334155 !important; color: #E2E8F0 !important; }
+html.dark .pw-btn.active, html.dark .tool-btn.active { background: #0369A1 !important; border-color: #0369A1 !important; color: #FFFFFF !important; }
+html.dark .pw-desc { background: rgba(14, 165, 233, 0.1) !important; color: #CBD5E1 !important; }
+html.dark .output-box { background: rgba(14, 165, 233, 0.1) !important; color: #E2E8F0 !important; }
+html.dark .step-n, html.dark .setup-num { background: #0369A1 !important; color: #FFFFFF !important; }
+html.dark .sec-num { color: #38BDF8 !important; }
+html.dark .ideas-label, html.dark .prac-label, html.dark .output-label { color: #38BDF8 !important; }
+html.dark .dev-toggle { background: rgba(56, 189, 248, 0.1) !important; color: #7DD3FC !important; }
+html.dark .dev-text { background: rgba(56, 189, 248, 0.08) !important; color: #CBD5E1 !important; }
+html.dark .fld, html.dark .key-input, html.dark .ask-input { background: #0F172A !important; border-color: #334155 !important; color: #E2E8F0 !important; }
+html.dark .msg.user .msg-text { background: #0369A1 !important; color: #FFFFFF !important; }
+html.dark .sug-btn { background: #1E293B !important; border-color: #334155 !important; color: #E2E8F0 !important; }
+html.dark .sug-btn:hover { background: rgba(14, 165, 233, 0.15) !important; border-color: #0EA5E9 !important; }
+html.dark .crit-n { background: rgba(251, 191, 36, 0.15) !important; color: #FCD34D !important; }
+html.dark #root img, html.dark #root svg:not([class*="im-"]),
+html.dark main img, html.dark main svg:not([class*="im-"]) { filter: none !important; }
+html.dark .im-topbar, html.dark .im-footer { filter: none !important; }
+/* === End ImpactMojo Brand Override === */
+
+/* Ethics disclaimer heading — readable in both modes */
+.im-ethics-disclaimer .im-ethics-heading { color: #0F172A !important; }
+html.dark .im-ethics-disclaimer .im-ethics-heading, body.dark-mode .im-ethics-disclaimer .im-ethics-heading { color: #F1F5F9 !important; }
+html.dark .im-ethics-disclaimer, body.dark-mode .im-ethics-disclaimer { background: rgba(56,189,248,0.08) !important; border-left-color: #38BDF8 !important; color: #CBD5E1 !important; }
+</style>
+<link rel="stylesheet" href="/assets/css/booksummary-dark.css?v=d6f60ac6">
+</head>
+<body>
+<a href="#main-content" class="im-skip-link">Skip to content</a>
+<header class="im-topbar" role="banner">
+  <div class="im-topbar-left">
+    <a class="im-topbar-home" href="/" aria-label="ImpactMojo home">
+      <img src="/assets/images/ImpactMojo%20Logo.png" alt="ImpactMojo" width="24" height="24" style="border-radius:4px;">
+      <span>ImpactMojo</span>
+    </a>  </div>
+  <div class="im-topbar-right">
+    <a href="/catalog.html" class="im-browse-btn" title="Browse all content"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Browse</a>
+    
+    <a class="im-premium-btn" href="/premium.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      Membership
+    </a>
+    <div class="im-theme-selector" role="group" aria-label="Theme">
+      <button class="im-theme-btn" data-imtheme="system" title="System theme" aria-label="System theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+      </button>
+      <button class="im-theme-btn" data-imtheme="light" title="Light theme" aria-label="Light theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+      <button class="im-theme-btn" data-imtheme="dark" title="Dark theme" aria-label="Dark theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="app">
+<nav>
+  <div class="brand"><div class="dot"></div><span class="brand-name">ImpactMojo</span></div>
+  <div class="tabs" id="tabbar"></div>
+</nav>
+<main id="main-content">
+  <div class="panel active" id="p-overview"></div>
+  <div class="panel" id="p-pathways"></div>
+  <div class="panel" id="p-sections"></div>
+  <div class="panel" id="p-concepts"></div>
+  <div class="panel" id="p-toolkit"></div>
+  <div class="panel" id="p-context"></div>
+  <div class="panel" id="p-ask"></div>
+</main>
+</div>
+
+<!-- Sargam Icon Sprites -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="si_Direction_alt" viewBox="0 0 24 24" fill="none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="1.5" d="m3 3 18 7.92-7.987 2.093L10.92 21z"/></symbol>
+<symbol id="si_Flare" viewBox="0 0 24 24" fill="none"><g clip-path="url(#clip_si_Flare)"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="1.5" d="M7 12H1m22 0h-6m-5 5v6m3.536-7.464 1.414 1.414m-9.9-9.9 1.414 1.414m7.072 0L16.95 7.05m-9.9 9.9 1.414-1.414M12 1v6m2 5a2 2 0 1 1-4 0 2 2 0 0 1 4 0"/></g><defs><clipPath id="clip_si_Flare"><path fill="#fff" d="M0 0h24v24H0z"/></clipPath></defs></symbol>
+<symbol id="si_Info" viewBox="0 0 24 24" fill="none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="1.5" d="M12 8h.008M12 16v-5m10 1c0 5.523-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2s10 4.477 10 10"/></symbol>
+<symbol id="si_Lock" viewBox="0 0 24 24" fill="none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="1.5" d="M8 10V7c0-2.21 1.79-4 4-4s4 1.79 4 4v3m-4 5a1 1 0 1 0 0-2 1 1 0 0 0 0 2m0 0v3m-5.4-8h10.8c.88 0 1.6.72 1.6 1.6v7c0 1.32-1.08 2.4-2.4 2.4H7.4C6.08 21 5 19.92 5 18.6v-7c0-.88.72-1.6 1.6-1.6"/></symbol>
+<symbol id="si_Lightning" viewBox="0 0 24 24" fill="none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="1.5" d="m12.667 10.5 1.25-7.5L6 13h5l-1.25 7.5 7.917-10z" clip-rule="evenodd"/></symbol>
+<symbol id="si_Library_books" viewBox="0 0 24 24" fill="none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="1.5" d="M10 11h8m-8 3h4m-4-6h8m2 14H8.4C5.42 22 3 19.58 3 16.6V5m5.4-2h11.2A2.4 2.4 0 0 1 22 5.4v11.2a2.4 2.4 0 0 1-2.4 2.4H8.4A2.4 2.4 0 0 1 6 16.6V5.4A2.4 2.4 0 0 1 8.4 3"/></symbol>
+<symbol id="si_Book" viewBox="0 0 24 24" fill="none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="1.5" d="M12 7.333C12 5.5 10.5 4 8.667 4H2v12h6.708C12 16 12 19.334 12 19.334m0-12C12 5.5 13.5 4 15.333 4H22v12h-6.667C12 16 12 19.334 12 19.334m0-12v12m1.875 1.124A2.58 2.58 0 0 1 16.167 19H21m-10.875 1.458A2.54 2.54 0 0 0 7.833 19H3"/></symbol>
+<symbol id="si_Article" viewBox="0 0 24 24" fill="none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="1.5" d="M8 12h8m-8 3h4M8 9h8M4.4 4h15.2A2.4 2.4 0 0 1 22 6.4v11.2a2.4 2.4 0 0 1-2.4 2.4H4.4A2.4 2.4 0 0 1 2 17.6V6.4A2.4 2.4 0 0 1 4.4 4"/></symbol>
+<symbol id="si_Mail" viewBox="0 0 24 24" fill="none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m5 7.06 6.87 5.89c.07.06.19.06.26 0L19 7.06M3.2 4h17.6c.66 0 1.2.54 1.2 1.2v12.4c0 1.32-1.08 2.4-2.4 2.4H4.4C3.08 20 2 18.92 2 17.6V5.2C2 4.54 2.54 4 3.2 4"/></symbol>
+<symbol id="si_Help" viewBox="0 0 24 24" fill="none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="1.5" d="M11.83 14v-.621a2.33 2.33 0 0 1 1.164-2.02c1.126-.66 1.514-2.057.854-3.183s-2.057-1.514-3.183-.854C9.965 7.75 9.5 8.487 9.5 9.341M12 17h-.008M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12s4.477 10 10 10 10-4.477 10-10"/></symbol>
+<symbol id="si_Heart" viewBox="0 0 24 24" fill="none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16.696 3C14.652 3 12.887 4.197 12 5.943 11.113 4.197 9.348 3 7.304 3 4.374 3 2 5.457 2 8.481s1.817 5.796 4.165 8.073S12 21 12 21s3.374-2.133 5.835-4.446C20.46 14.088 22 11.514 22 8.481S19.626 3 16.696 3"/></symbol>
+<symbol id="si_Globe_detailed" viewBox="0 0 24 24" fill="none"><path stroke="currentColor" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="1.5" d="M22 12c0 5.523-4.477 10-10 10m10-10c0-5.523-4.477-10-10-10m10 10H2m10 10C6.477 22 2 17.523 2 12m10 10 .66-.31c2.1-2.71 3.34-6.14 3.34-9.78s-1.22-7-3.27-9.69L12 2m0 20-.73-.31A15.94 15.94 0 0 1 8 12c0-3.64 1.24-7.07 3.34-9.78L12 2M2 12C2 6.477 6.477 2 12 2m7.14 17c-1.82-1.85-4.34-3-7.14-3s-5.33 1.15-7.14 3M19.14 5C17.33 6.85 14.8 8 12 8S6.68 6.85 4.86 5"/></symbol>
+</svg>
+
+
+<div id="root"></div>
+<script>
+const DATA = {"title": "Understanding Populism", "dayBadge": "Political Science", "author": "Petra Guasti and Mattia Zulianello (eds.) | Understanding Populism: Between Myth and Reality. First edition. Prague: Charles University, Karolinum Press, 2026. ISBN 978-80-246-6256-5; ISBN 978-80-246-6264-0 (pdf). https://doi.org/10.14712/9788024662640. CC BY 4.0. Reviewed by Martin Bull and Daniele Albertazzi. An introduction and six parts, with 101 short chapters by 113 contributors.", "tagline": "An open-access collection of 101 short chapters that tests common beliefs about populism, with the parts that matter most for South Asian readers drawn out.", "pills": ["People and elite", "Host ideology", "Six myths", "Modi and the BJP", "School closures", "Welfare chauvinism", "Responses"], "stats": [{"n": "11", "l": "Sections"}, {"n": "14", "l": "Key concepts"}, {"n": "101", "l": "Short chapters"}, {"n": "113", "l": "Contributors"}], "argument": ["Populism can be defined. It sets a pure people against a corrupt elite and claims that politics should follow a single general will.", "It is thin and needs a host ideology, so populist parties differ widely on policy and in the harm or good they may do.", "Common beliefs about charismatic leaders, objective crises and one type of voter do not hold up well against research.", "Many populist parties are now part of normal politics and of government, and some still work against liberal limits on power.", "Responses should take grievances seriously, protect institutions and avoid copying the moral division that populists use."], "accent": "#5B21B6", "accent_light": "#EDE9FE", "pathways": [{"label": "I need a clear definition", "desc": "For reports, teaching and media work", "steps": [{"section": "What populism is and what it carries", "focus": "The definition and the host ideology"}, {"section": "Telling populism from its neighbours", "focus": "Nativism, technocracy and distrust"}, {"section": "Varieties of ideology", "focus": "When labels mislead"}]}, {"label": "I work in South Asia", "desc": "India in the book and lessons to test elsewhere", "steps": [{"section": "Narendra Modi and the BJP", "focus": "Performance, digital campaigns and members"}, {"section": "Populists inside the mainstream", "focus": "Negative integration"}, {"section": "Citizens, places and grievances", "focus": "Services, recognition and support"}]}, {"label": "I am planning a response", "desc": "Civil society, parties and public bodies", "steps": [{"section": "Why populism spreads and how others respond", "focus": "Exclusion, assemblies and caution"}, {"section": "Populism and constitutional democracy", "focus": "What to protect first"}, {"section": "Policy, public services and the world", "focus": "Eligibility rules and aid"}]}], "sections": [{"title": "What populism is and what it carries", "subtitle": "Introduction, myths 1 and 2, pages 15-28", "summary": "Mattia Zulianello's introduction is written as a conversation with a student and answers six common myths. The first is that populism cannot be defined. He uses a working definition from recent scholarship. Populism is a set of ideas that divides society into a pure people and a corrupt elite and holds that politics should follow the general will. Both groups are moral constructs. A banker can speak for the people and a minister can attack the elite, because membership depends on supposed virtue and has little to do with income or office. The second myth is that populism implies a fixed programme. In this account it is a thin set of ideas that attaches to a fuller host ideology. Joined to nativism and authoritarianism it gives the populist radical right. Joined to socialism it gives inclusive left-wing versions. Valence populists campaign on matters nearly everyone supports, such as clean government, and agrarian populists speak for farmers. The introduction separates the radical right, which accepts elections while opposing liberal limits on power, from the extreme right, which rejects democracy itself. It names India's Bharatiya Janata Party among populist radical right parties.", "ideas": ["The people in populist speech are imagined as one body with one will, so disagreement looks like betrayal.", "Populism alone gives no position on taxes, migration or welfare. The host ideology does that.", "Zulianello compares nativism and authoritarianism to the main course and populism to seasoning in radical right parties.", "Opposition to the European Union, distrust of politicians and nationalism can each exist without populism."], "quotes": ["the distinction between “the people” and “the elite” is not objective or directly observable; rather, it is a political construct"], "devEcon": "Before you call a party or a speech populist in a report, write down who the people are, who the elite are and what general will is claimed. If you cannot fill in all three, use a more exact word such as nationalist, clientelist or authoritarian. Then name the host ideology, since that is what will shape policy on welfare, land, migration or minority rights."}, {"title": "Leaders, crises and voters", "subtitle": "Introduction, myths 3 to 5, pages 28-37", "summary": "Three further myths concern causes. The first says that populism depends on a charismatic leader. Early cases such as the Russian narodniks and the People's Party in the United States had no single dominant figure, and charisma exists only when followers grant it. Party organisation matters too. The second says that populism appears only in an objective crisis. Zulianello answers that populists help to create the sense of crisis, by linking separate problems and naming culprits. Economic hardship can help them, as can mainstream parties that have grown alike, while social media spreads messages and does not by itself cause support. The third says that there is one kind of populist voter. Research cited in the introduction finds that a single electorate does not seem to exist, because supporters differ between countries and between left and right. Populist attitudes are common and must be activated by events and by parties before they affect votes. It also reports that men are more inclined than women to vote for the populist radical right, though the gap varies and is smaller where a woman leads the party.", "ideas": ["A leader is usually presented as both ordinary, like the people, and exceptional, able to act for them.", "Crisis is partly a performance. The same event can be described as a failure, a scandal or an emergency.", "Holding populist attitudes and voting for a populist party are separate things.", "The gender gap appears to reflect how much weight voters give to these issues and to social stigma, more than a difference in views."], "quotes": [], "devEcon": "Drop the single profile of the angry voter from your analysis. When surveying attitudes, ask separate questions on trust, on views of the elite, on migration or minorities and on voting. When communicating about a shock such as floods or price rises, give the public a clear account early of what happened and who is responsible for what, because silence leaves the naming of culprits to others."}, {"title": "Populists inside the mainstream", "subtitle": "Introduction, myth 6, pages 37-45", "summary": "The last myth is that populism lives outside normal politics and ends on entering government. Because the elite is defined morally, leaders in office can say that they still serve the people while real power lies with judges, bureaucrats, lobbies or foreign institutions. The introduction then sets out three demands on parties in a democracy. They should be accountable to voters, responsible towards laws and long-term duties, and responsive to what people want. Populists accuse others of losing responsiveness. Zulianello reviews the debate on whether populism is a threat to democracy or a corrective, and leaves room for both. He then describes integration. More than 40 per cent of populist parties in Europe have served in national government, and about two-thirds are accepted by other parties as allies or possible allies. He calls it negative integration when a party takes part in the system while still opposing its liberal rules, and offers the BJP as one example. A party can also become fully integrated, either by giving up its populism or by changing the political order to suit itself, as he argues happened in Hungary.", "ideas": ["Holding office does not end anti-elite speech. The target moves to courts, media, civil servants or outside powers.", "Responsiveness and responsibility can pull against each other when popular wishes meet legal or fiscal limits.", "Integration is described without approval. The words negative and positive here refer to a party's relation to the system.", "European figures in this section count parties in Europe and should not be applied elsewhere."], "quotes": [], "devEcon": "In a country with populists in office, track institutions as well as speeches. Keep a dated record of changes to courts, audit bodies, election commissions, broadcasters and rules on civil society funding. The introduction suggests asking whether a party has accepted limits on power or has altered them. That is a clearer question for a risk note than whether the party has become moderate."}, {"title": "Telling populism from its neighbours", "subtitle": "Part I, What populism is and what it is not, pages 49-82", "summary": "Part I has ten short chapters that separate populism from ideas it is often confused with. Davide Vittori argues that all parts of the definition must be present, so distrust or support for referendums is not enough. Stijn van Kessel separates populism from nativism and records a disagreement, since writers who follow Ernesto Laclau and Chantal Mouffe do not see populism as illiberal by nature. Dani Filc replaces the simple left-right question with one about who is included and who is left out in material, political and symbolic terms. Two chapters treat communication as performance and as a strategy used by degrees. Petra Guasti compares populism with technocracy. One claims to know the people's will and the other the correct answer, and both leave little room for bargaining between parties. The two can combine in technocratic populism. Other chapters cover Euroscepticism and sovereignism. The final chapter, by Vlastimil Havlík and Alena Kluknavská, turns to opponents of populism. Drawing on Italy, Czechia and Greece, they show that anti-populists can copy the same moral division, with themselves as saviours, and can deepen polarisation while calling for calm.", "ideas": ["More populist language does not automatically bring more votes, according to Bartek Pytlas.", "Inclusion is always partial. A movement can bring in poor citizens and still exclude migrants or a minority.", "Technocracy is also a claim to rule without pluralism, which matters for expert-led reform.", "Attacks on populists that rest on contempt can push policy debate aside."], "quotes": [], "devEcon": "Development agencies often stand on the technocratic side. When you defend a programme with expertise alone, you may confirm the story that decisions are taken elsewhere by people who do not listen. Show the choice, the trade-off and who loses from it, and let elected bodies decide in public. In advocacy, criticise a measure and its effects. Avoid language that treats supporters as ignorant."}, {"title": "Varieties of ideology", "subtitle": "Part II, Ideology and political positions, pages 83-149", "summary": "Part II contains 20 chapters on particular parties and forms. Several are about Italy. Leonardo Puleo and Gianluca Piccolino say that calling Brothers of Italy fascist or neo-fascist is misleading and hides the threat it may pose to liberal protections. Arianna Giovannini and Davide Vampa trace the League, which reached 34.3 per cent in the 2019 European election after turning from a northern regional party into a national one, and then declined. Francesca Feo and others examine how radical right parties use the language of women's rights against migrants, which is called femonationalism. Marta Lorimer shows that the European Union has given visibility and money to parties that oppose it. Further chapters distinguish the radical from the extreme right, and argue that Vladimir Putin is better described as a statist and imperialist who uses populism at times. The range widens to Volodymyr Zelensky's valence populism, farmers' populism in the Netherlands, Peronism in Argentina and the Czech parties ANO and SPD. Donatella Bonansinga reminds readers that all politics uses emotion, so feeling is a poor marker of populism.", "ideas": ["A label such as fascist carries a historical claim that has to be shown.", "Women's rights can be used as an argument for excluding a minority, with little change in women's own position.", "Peronism has moved from left to neoliberal positions and back, which shows how loosely populism ties to policy.", "In an Italian study, posts with populist rhetoric were more likely to spread, including among voters who do not support populists."], "quotes": [], "devEcon": "When women's safety or dignity is used to justify action against a community, ask for the budget, the services and the prosecutions that would help women. Compare those with the measures aimed at the group. This simple comparison helps women's organisations in any country to answer without being drawn into either camp. Check how a party voted on inheritance, work and violence before citing its slogans."}, {"title": "Leaders, members and digital platforms", "subtitle": "Part III, Leadership and organisation, pages 151-188", "summary": "Part III asks how populists organise. Adrian Favero argues that followers often do not see their leaders as charismatic and that party structure can outlast a leader, as he found with the Swiss People's Party. Diego Ceccobelli discusses authenticity, which helps populists and also helps leaders who are not populist. Federica Nunziata describes platform leadership, in which a leader uses digital networks alongside the party. Her cases are Donald Trump, Jair Bolsonaro and Narendra Modi. Sofia Ammassari interviewed 82 members of the BJP, Italy's League and the Sweden Democrats. She found that grievance alone does not lead people to join. They also believe that joining will make a difference. Filippo Tronconi and Michal Malý study online voting on the Five Star Movement's Rousseau platform, used from 2016 to 2021. It promised direct participation, and control stayed with the leaders. Favero's second chapter shows radical right parties gaining a normal image through local events and help to residents. Sabine Volk writes on mobilisation from below. Silvija Vuković looks at computer programs put forward as candidates, whose supporters claim that they cannot be corrupted.", "ideas": ["Charisma describes a relation. It has to be checked with followers.", "Members join because they feel capable as well as aggrieved.", "A platform that lets members vote on questions chosen by the leadership can strengthen central control.", "Local service builds legitimacy that national speeches cannot."], "quotes": [], "devEcon": "If you design a digital participation tool for a party, a city or a scheme, publish who sets the questions, who can see the count and what happens after a vote. Those three points decide whether the tool shares power. For community organisers, Ammassari's finding is useful. People join when they are angry and also see a route to act, so offer a specific task along with the criticism."}, {"title": "Narendra Modi and the BJP", "subtitle": "Part III, chapters 2, 4 and 8, pages 155-175", "summary": "Three chapters in Part III deal with India. Proma Raychaudhury describes the BJP as a populist radical right party rooted in Hindutva, which she calls an exclusivist doctrine that treats Muslims and Christians as outsiders. She credits the party's success since 2014 to a mix of nationalism, a managerial style, direct benefit transfers to poorer citizens and compliant mainstream media. Her main subject is performance. Modi appears as an outsider, a strongman, a pro-business administrator and a renouncer, and his dress changes with the audience. She argues that his public tears do not weaken the strongman image. In her reading they make him human to supporters, turn criticism into an attack on him and draw followers to his defence. Federica Nunziata adds the digital side. She says the 2014 campaign stressed development, and the 2019 campaign moved to security and a more openly nationalist message. Sofia Ammassari's interviews place BJP members beside Italian and Swedish ones and find similar reasons for joining. These are the authors' interpretations. The BJP and its supporters would dispute several of them, and the chapters do not set out that side.", "ideas": ["Raychaudhury asks scholars to study vulnerability along with masculinity, because it ties followers to a leader.", "Welfare transfers sent directly to citizens can also carry a personal political message.", "The chapters draw on published studies, press reports and interviews. They do not present new survey data on Indian voters.", "The account of election results stops before the 2024 general election."], "quotes": ["Emotional connections among populist leaders and their supporters are driven primarily by vulnerability."], "devEcon": "For anyone running cash transfers or welfare schemes in South Asia, the practical question is attribution. Record whose name and picture appear on the card, the message and the bank slip, and whether citizens know the legal basis of the entitlement. Where people think a benefit is a personal gift, they may fear losing it if they complain. Put the law, the amount and the grievance number on every notice."}, {"title": "Why populism spreads and how others respond", "subtitle": "Part IV, Political opportunity structure, pages 189-237", "summary": "Part IV moves from the parties to the setting. Léonie de Jonge compares the Benelux countries. Right-wing populists did well in the Netherlands and Flanders and poorly in Luxembourg and Wallonia, where mainstream parties and media refused early to cooperate with them. She adds that whether such exclusion is good for democracy is another question. Laura Jacobs describes how social media helps populist messages travel. Alexandra Snipes and Jakub Wondreys find that French and Italian newspapers often presented Marine Le Pen and Giorgia Meloni as professional and moderate, which may soften their parties' image. Case chapters cover Italy, France, Slovakia, Bolivia and Turkey. In Slovakia, a populist who won on competence lost support after handling a real crisis badly. Three chapters discuss answers. Marie-Isabel Theuwis and Rosa Kindt suggest that populist attitudes work like a thermometer of how well democracy is felt to work. Kristof Jacobs reports that citizens with such attitudes are as satisfied as others with citizens' assemblies, while populist parties support the results only when they agree with them. Anthoula Malkopoulou warns against banning populists and against treating them as ordinary rivals.", "ideas": ["Early and complete refusal by mainstream parties limited radical right parties in some places. Late or partial refusal did less.", "Crisis helps populists in opposition and tests them in office.", "In one study cited, taking part in deliberation lowered citizens' populist attitudes.", "Malkopoulou points out that populists often weaken courts and media through formally legal steps, which ordinary criminal law does not catch."], "quotes": [], "devEcon": "If you run a citizens' assembly or a social audit, plan for two audiences. Participants may leave with more trust if they see a response. Parties will pick the findings they like. Before the first meeting, get a written promise from the authority to answer every recommendation with reasons and a date. Without it, an assembly may confirm the belief that nobody listens."}, {"title": "Citizens, places and grievances", "subtitle": "Part V, Populist voters and their context, pages 239-289", "summary": "Part V has 16 chapters on supporters. Yaoyao Dai argues that much of what is credited to populism belongs to the host ideology, because studies rarely separate the two. In a survey experiment with 1,000 Italians, Matteo Casiraghi and co-authors find that people recognise a populist mainly by language, with ideology and career mattering little. Maurits Meijers and Andrej Zaslove report that citizens with populist views support most liberal democratic principles as much as others do. They are unhappy with what governments deliver. Niels Nyholt uses Danish polling stations to study school closures between 2005 and 2019. In badly affected areas, support for right-wing populists rose by about one percentage point at the next local election and three points at the one after, against areas with no closures. Giovanni Carrosio's 72 focus groups in rural Italy found demands for recognition. People said that rules were written for cities and that participatory meetings changed little. Other chapters cover welfare, conspiracy beliefs, nostalgia, journalism and Covid-19 in Czechia, where populist attitudes turned into opposition in stages.", "ideas": ["Nyholt compares changes over time in affected and unaffected precincts. Earlier trends were similar, which supports a causal reading.", "His parties won about 10 per cent in these elections, so a rise of three points is large.", "David Andreas Bell finds that feelings about one's economic position matter more than objective conditions for welfare chauvinism.", "Mirko Crulli shows that support also exists in prosperous cities, so a simple urban and rural split misleads."], "quotes": [], "devEcon": "Closing or merging schools and clinics carries a political cost that rarely appears in the savings estimate. Before a merger, publish travel times, hold a hearing with power to change the plan and fund transport from the first day. Several South Asian governments have merged small schools, so the Danish study offers a question worth testing locally. Do not assume the same effect, since parties and services differ."}, {"title": "Populism and constitutional democracy", "subtitle": "Part VI, chapters on institutions, pages 291-318", "summary": "The first group in Part VI asks what populists do to democratic institutions. Giuseppe Martinico rejects the claim that constitutional limits are undemocratic. Courts and procedures protect minorities and let a people form through argument. Jasmin Sarah König and Tilko Swalve examine constitutional changes under populist governments in Europe and Latin America. In Europe such changes went with lower democratic quality. In Latin America they went with somewhat better liberal institutions overall and no gain in participation. The authors warn against drawing general rules from Hungary alone, and suggest that host ideology and earlier democratic quality may explain the difference. Michael Bauer is more alarmed. He argues that populists in office can remake the civil service and other institutions so that later governments inherit damaged tools. David Jágr shows Czech parliamentary time shifting from legislative work to performance. Lasse Thomassen uses the attack on the United States Capitol on 6 January 2021 to ask who may speak as the people. Anca Turcu describes how ruling parties in Hungary and Turkey keep an outsider image by blaming the European Union.", "ideas": ["The evidence on constitutions differs by region, so region and ideology must be stated with any claim.", "Damage to administration can last after a change of government.", "European left-wing populists in Spain, Greece and Germany became more moderate in office on some points, according to Jan Philipp Thomeczek.", "An outside enemy lets a long-serving government go on speaking as an opposition."], "quotes": [], "devEcon": "Protect routine administration. Appointment rules, transfer records, published minutes and open data are dull and they show interference early. Civil society groups can keep a simple register of transfers in key posts and of bills passed without committee review. For constitutional advocacy, use evidence from countries close to your own in party system and court powers, and avoid citing Hungary as if it settled the question."}, {"title": "Policy, public services and the world", "subtitle": "Part VI, chapters on policy and foreign relations, pages 318-366", "summary": "The remaining chapters follow populists into policy. Juliana Chueri argues that radical right parties in Europe are building a two-part welfare state. Pensioners and citizens with long work records are treated as deserving. Migrants and the long-term unemployed face conditions and checks. Motoshi Suzuki links these parties to development aid. When aid fails to reduce migration, they press coalition partners for a punitive line, and their effect is larger where constitutional checks are weak. Alessia Donà writes on Italy under Giorgia Meloni and sees gender equality policy moving backwards. Andrea Pető discusses attacks on academic freedom, and Mauricio Dussauge-Laguna is critical of governance in Mexico under Andrés Manuel López Obrador. Hakkı Taş finds that populist rule goes with a weaker military veto and stronger personal control by the leader. Others look at local government, polarisation and stigma. Angelos Chryssogelos argues that populists do not always break with established foreign policy, and mentions Modi's active diplomacy on climate and United Nations reform. Several of these chapters are openly critical in tone and state the author's own view.", "ideas": ["The deserving and undeserving division can spread to mainstream parties.", "Suzuki's work concerns donor governments, so its effects are felt in recipient countries.", "A foreign policy may keep its content and change its style, with more use at home.", "Local councils deserve study, since national debate hides what parties do in office there."], "quotes": [], "devEcon": "Watch the wording of eligibility rules. When a scheme adds conditions, police checks or citizenship tests, ask what evidence of misuse supports them and how many eligible people will drop out. For organisations funded by European donors, follow coalition agreements in those countries. A shift from poverty goals to migration control can appear in a call for proposals months after a cabinet is formed."}], "concepts": [{"term": "Populism", "definition": "A set of ideas that opposes a pure people to a corrupt elite and calls for politics to follow the general will.", "practitionerNote": "Check for all three parts before using the word."}, {"term": "Thin ideology", "definition": "A narrow set of ideas that must join a fuller one to give a programme.", "practitionerNote": "Look for the host ideology to predict policy."}, {"term": "Host ideology", "definition": "The fuller set of beliefs, such as nativism or socialism, that populism attaches to.", "practitionerNote": "Most policy effects credited to populism may come from here."}, {"term": "Nativism", "definition": "The belief that a state should belong to a native group and that others threaten it.", "practitionerNote": "Can exist without populism."}, {"term": "Populist radical right", "definition": "Parties that combine nativism, authoritarian views on order and populism while accepting elections.", "practitionerNote": "The book places the BJP here, a classification that its supporters may dispute."}, {"term": "Valence populism", "definition": "Populism built on goals nearly everyone shares, such as honest or competent government.", "practitionerNote": "Ask what policies follow after the slogan."}, {"term": "Technocratic populism", "definition": "A mix of claims to speak for the people and claims to expert management.", "practitionerNote": "Common in reform campaigns. Ask who can contest the experts."}, {"term": "Negative integration", "definition": "A party takes part in the political system while still opposing its liberal rules.", "practitionerNote": "Watch institutions as well as speeches."}, {"term": "Attitude activation", "definition": "Existing views become politically important after an event and a party gives them direction.", "practitionerNote": "Attitudes in a survey do not predict votes by themselves."}, {"term": "Welfare chauvinism", "definition": "Support for social benefits limited to those seen as belonging to the nation.", "practitionerNote": "Read eligibility clauses and document demands."}, {"term": "Femonationalism", "definition": "Use of women's rights language to justify hostility to migrants or minorities.", "practitionerNote": "Compare the claim with spending on services for women."}, {"term": "Cordon sanitaire", "definition": "An agreement among other parties, and sometimes media, not to cooperate with a party.", "practitionerNote": "Timing matters, and the democratic cost is debated."}, {"term": "Recognition", "definition": "The sense that rulers see and respect the character and knowledge of a place or group.", "practitionerNote": "Hold hearings that can change a decision."}, {"term": "Affective polarisation", "definition": "Dislike and distrust of supporters of other parties, apart from disagreement on issues.", "practitionerNote": "Measure it separately from policy distance."}], "tools": [{"label": "Check the label worksheet", "intro": "This worksheet is ours, built from the definitions and warnings in the book. Use it before you call a party, a leader or a policy populist.", "html": "<div class='tool-body'><p><b>1. The text</b> Copy one speech, manifesto page or post. Note the date, place and speaker.</p><p><b>2. The people</b> Who are they? Who is left out of the description?</p><p><b>3. The elite</b> Who is accused? Are they accused of a wrong act, or of being corrupt by nature?</p><p><b>4. The general will</b> Is one true will claimed? Are courts, press or parties described as obstacles to it?</p><p><b>5. The host ideology</b> Nativism, socialism, neoliberalism, farmers' interests, religion or clean government? Quote a policy that shows it.</p><p><b>6. A better word</b> If any of steps 2 to 4 is empty, choose nationalist, authoritarian, clientelist, Eurosceptic or simply critical of the government.</p><p><b>7. The institution test</b> List actions taken towards courts, election bodies, media, universities and civil society. Give dates.</p><p><b>8. The reply</b> Write two sentences that answer the grievance and criticise the measure. Remove any word that insults supporters.</p><p><b>Dummy example</b> 'Dummy Party X says that honest villagers are ruled by thieves in the capital and that judges block the villagers' will.' Steps 2, 3 and 4 are filled. Step 5 still needs a policy before the label tells you much.</p></div>"}], "connections": [{"book": "The Populist Zeitgeist (Cas Mudde, Government and Opposition, 2004)", "text": "The article behind the definition that most chapters use. Reading it first makes the introduction easier to follow."}, {"book": "On Populist Reason (Ernesto Laclau, 2005)", "text": "The main alternative tradition. Laclau sees populism as a way of building a political people out of unmet demands. Van Kessel's chapter mentions this view and the collection gives it less room."}, {"book": "What Is Populism? (Jan-Werner Müller, 2016)", "text": "Argues that populists are always anti-pluralist because they claim that they alone represent the people. Compare it with the chapter by Meijers and Zaslove on citizens."}, {"book": "I Am the People: Reflections on Popular Sovereignty Today (Partha Chatterjee, 2020)", "text": "Traces populism through the welfare state and neoliberal reform, with close attention to India. It supplies the history that short chapters leave out."}, {"book": "Righteous Demagogues: Populist Politics in South Asia and Beyond (Adnan Naseemullah and Pradeep Chhibber, 2024)", "text": "A comparative study built on South Asian cases, covering Indira Gandhi, Zulfikar Bhutto, Narendra Modi and Imran Khan. It fills the largest regional gap in this collection."}, {"book": "Modi's India: Hindu Nationalism and the Rise of Ethnic Democracy (Christophe Jaffrelot, 2021)", "text": "A long critical account of the period that Raychaudhury covers in three pages. Read it with sources that take a different view of the government."}], "southAsia": ["India is the only South Asian country the book studies. Modi and the BJP appear in chapters by Raychaudhury, Nunziata and Ammassari, and in the introduction as an example of negative integration.", "The classification of the BJP as a populist radical right party comes from the authors and the studies they cite. It is contested, and a fair discussion should include how the party describes itself and how Indian scholars differ.", "Raychaudhury writes that the BJP has raised its vote share consistently since 2014. In the 2024 general election the party's national vote share slipped a little and it lost its single-party majority, so this passage is dated.", "Pakistan and Imran Khan, Sri Lanka and the Rajapaksa family, and Bangladesh under Sheikh Hasina are not studied. Readers there will need other sources before applying the framework.", "Nepal's protests in 2025 were directed at a political class seen as corrupt. The book's distinction between justified anger at leaders and a full populist worldview is a useful one to apply with care.", "Direct benefit transfers are named as part of the BJP's appeal. Cash and food schemes in Pakistan, Bangladesh and Sri Lanka raise the same question of whether an entitlement is seen as law or as a leader's gift.", "Suzuki's chapter concerns European donors. Aid-funded programmes in Nepal, Bangladesh, Pakistan and Afghanistan can be affected when migration control becomes a donor's goal."], "critiques": ["Coverage is mainly European, with many chapters on Italy and Czechia. General statements about populism often rest on these cases.", "The chapters are very short and grew mostly from blog posts. Many report a study without its method, sample or margin of error, and the reader has to find the original article.", "The editors adopt one definition of populism. The tradition of Laclau and Mouffe appears briefly, so the reader sees less of the case for populism as democratic renewal.", "South Asia is reduced to one party and one leader. Caste, federal politics, regional parties and the long history of populist welfare in Indian states are almost absent.", "Some chapters are strongly worded opinion, for example on Mexico, Italy's gender policy and the danger of populists in office. The parties described are not given a reply.", "Several chapters describe events of 2022 and 2023 as current. Check election results and office holders before repeating them.", "Popular grievances about corruption or neglect are discussed by some authors and treated by others mainly as a tool of leaders. The two approaches are never brought together in a concluding chapter."], "suggested": ["Explain the six myths in the introduction, with one example for each.", "How does the book separate populism from nationalism, nativism and distrust?", "What do the chapters on Modi claim, and what evidence do they use?", "What did the Danish study of school closures find, and how was it done?", "Do citizens' assemblies reduce populist attitudes?", "Which parts of the book are research findings and which are opinion?", "How well would the framework fit Pakistan, Sri Lanka or Bangladesh?"], "systemPrompt": "You are a study companion for 'Understanding Populism: Between Myth and Reality', edited by Petra Guasti and Mattia Zulianello (Karolinum Press, Prague, 2026, CC BY 4.0), an introduction and six parts with 101 short chapters by 113 contributors. Answer from that text. Core facts: populism is defined as a set of ideas opposing a pure people to a corrupt elite and claiming the general will; it is thin and joins host ideologies; the introduction answers six myths (concept, policy position, leader, crisis, voter, mainstream). Part I separates populism from nativism, technocracy, Euroscepticism and sovereignism. Part II covers varieties of ideology. Part III covers leaders and organisation, including Raychaudhury, Nunziata and Ammassari on Modi and the BJP. Part IV covers opportunity and responses. Part V covers voters, including Nyholt on Danish school closures (about one percentage point, then three) and Carrosio on recognition. Part VI covers effects on constitutions, welfare, aid, gender, the military and foreign policy. Attribute every contested political claim, including the classification of the BJP, to its author, and say that parties described may dispute it. Treat all parties and leaders even-handedly and do not advise users how to vote. Say that Pakistan, Sri Lanka, Bangladesh and Nepal are not studied in the book. Point out when a chapter is an opinion or is dated. Say clearly when something is not in the work. Users are development practitioners and students, many in South Asia."};
+
+// Tab management
+const ALL_TABS = [
+  {id:"overview",label:"Overview"},
+  {id:"pathways",label:"Pathways"},
+  {id:"sections",label:"Sections"},
+  {id:"concepts",label:"Concepts"},
+  {id:"toolkit",label:"Toolkit"},
+  {id:"context",label:"Context"},
+  {id:"ask",label:"Ask"},
+];
+// Only show a tab when it actually has content — otherwise it opens to a blank
+// panel (e.g. pathways is left empty for most books). Overview and Ask always show.
+function __hasTab(id){
+  const has = a => Array.isArray(a) && a.length > 0;
+  switch(id){
+    case "pathways": return has(DATA.pathways);
+    case "sections": return has(DATA.sections);
+    case "concepts": return has(DATA.concepts);
+    case "toolkit":  return has(DATA.tools);
+    case "context":  return has(DATA.southAsia)||has(DATA.critiques)||has(DATA.connections)||has(DATA.suggested);
+    case "ask":      return !!DATA.systemPrompt;
+    default: return true;
+  }
+}
+const TABS = ALL_TABS.filter(t => __hasTab(t.id));
+
+const tabbar = document.getElementById("tabbar");
+TABS.forEach(t => {
+  const btn = document.createElement("button");
+  btn.className = "tab-btn" + (t.id === "overview" ? " active" : "");
+  btn.textContent = t.label;
+  btn.onclick = () => switchTab(t.id);
+  tabbar.appendChild(btn);
+});
+
+function switchTab(id) {
+  document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById("p-" + id).classList.add("active");
+  tabbar.querySelectorAll(".tab-btn")[TABS.findIndex(t=>t.id===id)].classList.add("active");
+}
+
+// OVERVIEW
+(function() {
+  const el = document.getElementById("p-overview");
+  el.innerHTML = `
+    <div class="hero">
+      <div class="day-badge">${DATA.dayBadge}</div>
+      <h1>${DATA.title}</h1>
+      <div class="auth">${DATA.author}</div>
+      <div class="tagline">${DATA.tagline}</div>
+      <div class="pills">${DATA.pills.map(p=>`<span class="pill">${p}</span>`).join("")}</div>
+    </div>
+    <div class="stat-grid">
+      ${DATA.stats.map(s=>`<div class="stat"><div class="stat-n">${s.n}</div><div class="stat-l">${s.l}</div></div>`).join("")}
+    </div>
+    <div class="arg">
+      <div class="h1">The central argument</div>
+      ${DATA.argument.map(p=>`<p>${p}</p>`).join("")}
+    </div>
+    <div class="h1" style="margin-top:24px">What's in this companion</div>
+    <div class="nav-grid">
+      ${[["pathways","Learning Pathways","Structured reading routes by role"],["sections","Section by Section","Full analysis with dev econ connections"],["concepts","Concepts & Frameworks","Key terms with practitioner notes"],["toolkit","Practitioner Toolkit","Interactive tools"],["context","Book in Context","Connections and assessment"],["ask","Ask the Book","Gemini-powered Q&A"]].filter(([id])=>__hasTab(id)).map(([id,label,desc])=>`<button class="nav-card" onclick="switchTab('${id}')" ><div class="nav-card-label">${label}</div><div class="nav-card-desc">${desc}</div></button>`).join("")}
+    </div>
+  `;
+})();
+
+// PATHWAYS
+(function() {
+  const el = document.getElementById("p-pathways");
+  let active = 0;
+  function render() {
+    const pw = DATA.pathways[active];
+    if (!pw) { el.innerHTML = ""; return; }
+    el.innerHTML = `
+      <div class="h1">Learning Pathways</div>
+      <div class="sub">Three structured routes through the book based on your role.</div>
+      <div class="pw-tabs">
+        ${DATA.pathways.map((p,i)=>`<button class="pw-btn ${i===active?"active":""}" onclick="__pw(${i})">${p.label}</button>`).join("")}
+      </div>
+      <div class="pw-desc">${pw.desc}</div>
+      <div class="pw-steps">
+        ${pw.steps.map((s,i)=>`<div class="pw-step"><div class="step-n">${i+1}</div><div><div class="step-title">${s.section}</div><div class="step-focus">${s.focus}</div></div></div>`).join("")}
+      </div>
+    `;
+  }
+  window.__pw = (i) => { active = i; render(); };
+  render();
+})();
+
+// SECTIONS
+(function() {
+  const el = document.getElementById("p-sections");
+  let openId = null;
+  let showDev = {};
+  function render() {
+    el.innerHTML = `
+      <div class="h1">Section by Section</div>
+      <div class="sub">All sections with full analysis and development economics connections.</div>
+      ${DATA.sections.map((s,i)=>`
+        <div class="sec-card">
+          <button class="sec-header" onclick="__sec(${i})">
+            <div class="sec-num">§${i+1}</div>
+            <div class="sec-title-block"><div class="sec-title">${s.title}</div><div class="sec-sub">${s.subtitle}</div></div>
+            <div class="sec-chev">${openId===i?"−":"+"}</div>
+          </button>
+          ${openId===i?`<div class="sec-body">
+            <div class="sec-summary">${s.summary}</div>
+            <div class="ideas-label">Key ideas</div>
+            ${s.ideas.map(idea=>`<div class="idea-item"><span class="idea-dot"></span><span>${idea}</span></div>`).join("")}
+            <div class="ideas-label" style="margin-top:14px">Key quotes</div>
+            ${s.quotes.map(q=>`<blockquote>${q}</blockquote>`).join("")}
+            <button class="dev-toggle" onclick="__dev(${i})">${showDev[i]?"Hide":"Show"} development economics connection</button>
+            ${showDev[i]?`<div class="dev-text">${s.devEcon}</div>`:""}
+          </div>`:""}
+        </div>
+      `).join("")}
+    `;
+  }
+  window.__sec = (i) => { openId = openId===i?null:i; render(); };
+  window.__dev = (i) => { showDev[i]=!showDev[i]; render(); };
+  render();
+})();
+
+// CONCEPTS
+(function() {
+  const el = document.getElementById("p-concepts");
+  let open = null;
+  function render() {
+    el.innerHTML = `
+      <div class="h1">Concepts & Frameworks</div>
+      <div class="sub">Key terms with definitions and practitioner notes. Click to expand.</div>
+      ${DATA.concepts.map((c,i)=>`
+        <div class="concept-card ${open===i?"open":""}" onclick="__con(${i})">
+          <div class="concept-term">${c.term}</div>
+          ${open===i?`<div class="concept-def">${c.definition}</div><div class="prac-label">Practitioner note</div><div class="prac-text">${c.practitionerNote}</div>`:""}
+        </div>
+      `).join("")}
+    `;
+  }
+  window.__con = (i) => { open = open===i?null:i; render(); };
+  render();
+})();
+
+// TOOLKIT  
+(function() {
+  const el = document.getElementById("p-toolkit");
+  el.innerHTML = `
+    <div class="h1">Practitioner Toolkit</div>
+    <div class="sub">Interactive tools derived from the book. Use for personal practice or programme design.</div>
+    <div class="tool-tabs">
+      ${DATA.tools.map((t,i)=>`<button class="tool-btn ${i===0?"active":""}" onclick="__tool(${i})">${t.label}</button>`).join("")}
+    </div>
+    ${DATA.tools.map((t,i)=>`
+      <div class="tool-panel ${i===0?"active":""}" id="toolp-${i}">
+        <div class="tool-intro">${t.intro}</div>
+        ${t.html}
+      </div>
+    `).join("")}
+  `;
+  window.__tool = (i) => {
+    document.querySelectorAll(".tool-btn").forEach((b,j)=>b.classList.toggle("active",i===j));
+    document.querySelectorAll(".tool-panel").forEach((p,j)=>p.classList.toggle("active",i===j));
+  };
+})();
+
+// CONTEXT
+(function() {
+  const el = document.getElementById("p-context");
+  el.innerHTML = `
+    <div class="h1">Book in Context</div>
+    <div class="sub">How this book fits within the broader literature, and an honest assessment of its limits.</div>
+    <div class="context-h">Connected works</div>
+    ${DATA.connections.map(c=>`<div class="conn-card"><div class="conn-book">${c.book}</div><div class="conn-text">${c.text}</div></div>`).join("")}
+    <div class="context-h" style="margin-top:24px">Honest assessment</div>
+    <div class="sub">Limits and qualifications for the ImpactMojo context:</div>
+    ${DATA.critiques.map((c,i)=>`<div class="crit-item"><div class="crit-n">${i+1}</div><div class="crit-text">${c}</div></div>`).join("")}
+  `;
+})();
+
+// ASK
+(function() {
+  const el = document.getElementById("p-ask");
+  let apiKey = "", msgs = [], loading = false;
+  
+  function renderSetup() {
+    el.innerHTML = `
+      <div class="ask-setup">
+        <div class="h1">Ask the Book</div>
+        <div class="sub">AI-powered Q&A using Google Gemini. Requires a Google AI Studio API key.</div>
+        <div class="setup-steps">
+          <div class="setup-step"><span class="setup-num">1</span><span>Go to <a href="https://aistudio.google.com/app/apikey" target="_blank">aistudio.google.com/app/apikey</a> and create a free API key.</span></div>
+          <div class="setup-step"><span class="setup-num">2</span><span>Paste it below. The key stays in your browser only and is never stored.</span></div>
+        </div>
+        <div class="key-row">
+          <input class="key-input" type="password" id="key-in" placeholder="AIza..." oninput="document.getElementById('key-submit').disabled=!this.value.trim()"/>
+          <button class="key-btn" id="key-submit" disabled onclick="__setKey()">Connect</button>
+        </div>
+      </div>
+    `;
+  }
+  
+  function __esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+  function renderChat() {
+    el.innerHTML = `
+      <div class="ask-ui">
+        <div class="ask-hdr"><span class="ask-hdr-title">Ask the Book</span><button class="ask-reset" onclick="__resetKey()">Change key</button></div>
+        <div class="msgs" id="msgs-box">
+          ${msgs.length===0?`<div><div class="suggested-label">Suggested questions</div>${DATA.suggested.map((q,i)=>`<button class="sug-btn" onclick="__ask(DATA.suggested[${i}])">${__esc(q)}</button>`).join("")}</div>`:""}
+          ${msgs.map(m=>`<div class="msg ${m.role}"><div class="msg-text">${__esc(m.content)}</div></div>`).join("")}
+          ${loading?`<div class="msg assistant"><div class="typing"><span></span><span></span><span></span></div></div>`:""}
+        </div>
+        <div class="ask-input-row">
+          <textarea class="ask-input" id="ask-in" rows="2" placeholder="Ask about the book..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();__sendAsk()}"></textarea>
+          <button class="ask-send" id="ask-send" onclick="__sendAsk()">Send</button>
+        </div>
+      </div>
+    `;
+    const box = document.getElementById("msgs-box");
+    if(box) box.scrollTop = box.scrollHeight;
+  }
+  
+  window.__setKey = () => {
+    const v = document.getElementById("key-in").value.trim();
+    if(v) { apiKey = v; renderChat(); }
+  };
+  window.__resetKey = () => { apiKey=""; msgs=[]; renderSetup(); };
+  window.__ask = (q) => {
+    document.getElementById("ask-in").value = q;
+    __sendAsk();
+  };
+  window.__sendAsk = async () => {
+    const inp = document.getElementById("ask-in");
+    if(!inp) return;
+    const q = inp.value.trim();
+    if(!q || loading) return;
+    inp.value = "";
+    msgs.push({role:"user",content:q});
+    loading = true; renderChat();
+    try {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent?key=${apiKey}`,{
+        method:"POST", headers:{"Content-Type":"application/json"},
+        body: JSON.stringify({
+          system_instruction:{parts:[{text:DATA.systemPrompt}]},
+          contents: msgs.map(m=>{return{role:m.role==="assistant"?"model":"user",parts:[{text:m.content}]}}).slice(0,-1).concat([{role:"user",parts:[{text:q}]}]),
+          generationConfig:{maxOutputTokens:4096,thinkingConfig:{thinkingLevel:"low"}}
+        })
+      });
+      const data = await res.json();
+      if(!res.ok) throw new Error(data.error?.message||"API error");
+      const reply = data?.candidates?.[0]?.content?.parts?.map(p=>p.text).join("")||"No response.";
+      msgs.push({role:"assistant",content:reply});
+    } catch(e) {
+      msgs.push({role:"assistant",content:"Error: "+e.message});
+    }
+    loading = false; renderChat();
+  };
+  
+  renderSetup();
+})();
+</script>
+
+<!-- ImpactMojo Footer -->
+<!-- Ethics & Copyright Disclaimer -->
+<section class="im-ethics-disclaimer" style="max-width:1100px;margin:2rem auto 1rem;padding:1.25rem 1.5rem;background:rgba(14,165,233,0.06);border-left:4px solid #0EA5E9;border-radius:8px;font-family:'Inter','Amaranth',sans-serif;font-size:0.85rem;line-height:1.65;color:#475569;">
+  <p class="im-ethics-heading" style="margin:0 0 0.5rem;font-weight:600;">A note on books, authors, and intellectual labour</p>
+  <p style="margin:0;">This companion is a free study guide, written in our own words with short quotations. It does not reproduce the text and it does not replace it. Please buy or borrow the book, or read the free edition where the author or publisher offers one.</p>
+</section>
+
+<footer class="im-footer" role="contentinfo">
+<div class="im-footer-content">
+<p class="im-footer-made">Made with <svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="display:inline-block;vertical-align:middle;color:#EF4444;"><use href="#si_Heart"/></svg> by <a href="https://www.pinpointventures.in" rel="noopener noreferrer" target="_blank">PinPoint Ventures</a></p>
+<div class="im-footer-grid">
+<div class="im-footer-section">
+<h4><svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="display:inline-block;vertical-align:middle;margin-right:4px;"><use href="#si_Info"/></svg> About ImpactMojo</h4>
+<ul>
+<li><a href="../about.html">About Us</a></li>
+<li><a href="../about.html#contact">Contact</a></li>
+<li><a href="https://github.com/ImpactMojo/ImpactMojo" rel="noopener noreferrer" target="_blank"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="display:inline-block;vertical-align:middle;margin-right:3px;"><use href="#si_Globe_detailed"/></svg> GitHub</a></li>
+<li><a href="../about.html#transparency">Transparency</a></li>
+</ul>
+</div>
+<div class="im-footer-section">
+<h4><svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="display:inline-block;vertical-align:middle;margin-right:4px;"><use href="#si_Lock"/></svg> Legal</h4>
+<ul>
+<li><a href="../privacy-policy.html">Privacy Policy</a></li>
+<li><a href="../terms-of-service.html">Terms of Service</a></li>
+<li><a href="../disclaimer.html">Disclaimer</a></li>
+<li><a href="../data-protection.html">Data Protection</a></li>
+</ul>
+</div>
+<div class="im-footer-section">
+<h4><svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="display:inline-block;vertical-align:middle;margin-right:4px;"><use href="#si_Lightning"/></svg> Quick Links</h4>
+<ul>
+<li><a href="../catalog.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="display:inline-block;vertical-align:middle;margin-right:3px;"><use href="#si_Library_books"/></svg> All Courses</a></li>
+<li><a href="../premium.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="display:inline-block;vertical-align:middle;margin-right:3px;"><use href="#si_Flare"/></svg> Membership</a></li>
+<li><a href="../coaching.html">Coaching</a></li>
+</ul>
+</div>
+<div class="im-footer-section">
+<h4><svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="display:inline-block;vertical-align:middle;margin-right:4px;"><use href="#si_Book"/></svg> Resources</h4>
+<ul>
+<li><a href="../handouts.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="display:inline-block;vertical-align:middle;margin-right:3px;"><use href="#si_Article"/></svg> Handouts</a></li>
+<li><a href="../blog.html">Blog</a></li>
+<li><a href="../faq.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="display:inline-block;vertical-align:middle;margin-right:3px;"><use href="#si_Help"/></svg> FAQ</a></li>
+<li><a href="../sitemap.html">Sitemap</a></li>
+<li><a href="/docs/" rel="noopener noreferrer" target="_blank">Documentation</a></li>
+</ul>
+</div>
+</div>
+<div class="im-footer-bottom">
+<p>&copy; 2026 ImpactMojo. All content for educational purposes only.</p>
+<p>Released under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" rel="noopener noreferrer license" target="_blank">CC BY-NC-ND 4.0</a> | Supported by <a href="https://www.pinpointventures.in" rel="noopener noreferrer" target="_blank">PinPoint Ventures</a></p>
+</div>
+</div>
+</footer>
+
+<script src="/js/theme.js?v=ca787a55"></script>
+
+
+<!-- Supabase Auth -->
+<script src="/js/vendor/supabase-js-2.114.0.js?v=4a66e488"></script>
+<script src="/js/state-manager.js?v=c60b8cc8"></script>
+<script src="/js/config.js?v=7c56119b"></script>
+<script src="/js/auth.js?v=1e729646"></script>
+
+<!-- Floating paper plane (ImpactMojo decorative element) -->
+<script src="/js/planes.js?v=3bcea229" defer></script>
+<script src="/js/translate-sarvam.js?v=a15ba5ec" defer></script>
+  <script src="/js/site-chrome.js?v=2c79d990" defer></script>
+</body>
+</html>

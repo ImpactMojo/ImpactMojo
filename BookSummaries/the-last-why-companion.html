@@ -1,0 +1,800 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>The Last Why · Reading Companion | ImpactMojo | ImpactMojo</title>
+<link rel="stylesheet" href="/css/fonts.css?v=1a66a15d">
+<link rel="stylesheet" href="/css/site-chrome.css?v=a4ed6ba6">
+<style>
+/* === ImpactMojo Design System === */
+:root {
+    --im-gradient: linear-gradient(135deg, #0EA5E9 0%, #6366F1 100%);
+    --im-accent: #0EA5E9;
+    --im-nav-bg: rgba(15, 23, 42, 0.95);
+    --im-border: #334155;
+    --im-text-primary: #F1F5F9;
+    --im-text-secondary: #CBD5E1;
+    --im-text-muted: #94A3B8;
+    --im-card-bg: #1E293B;
+    --im-hover-bg: #334155;
+    --im-secondary-bg: #1E293B;
+}
+body { padding-top: 56px !important; }
+.im-topbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 9999;
+    background: var(--im-nav-bg);
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--im-border);
+    padding: 0.5rem 1rem;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 0.75rem; flex-wrap: wrap;
+    font-family: 'Inter', 'Amaranth', sans-serif;
+}
+.im-topbar a { text-decoration: none; }
+.im-topbar-left { display: flex; align-items: center; gap: 0.75rem; }
+.im-topbar-home {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-weight: 700; font-size: 1rem;
+    background: var(--im-gradient);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+.im-topbar-home svg { width: 24px; height: 24px; flex-shrink: 0; stroke: #0EA5E9; }
+.im-topbar-right { display: flex; align-items: center; gap: 0.5rem; }
+.im-premium-btn {
+    background: var(--im-gradient);
+    color: #fff !important; -webkit-text-fill-color: #fff;
+    padding: 0.35rem 0.85rem; border-radius: 6px;
+    font-size: 0.8rem; font-weight: 600;
+    display: flex; align-items: center; gap: 0.35rem;
+    transition: opacity 0.2s; border: none; cursor: pointer;
+}
+.im-browse-btn { display: inline-flex; align-items: center; gap: 0.4rem; font-family: 'Inter', sans-serif; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; color: var(--im-text, #1C1917); background: var(--im-surface, #FFFFFF); border: 1.5px solid var(--im-border, #E2E8F0); padding: 0.5rem 1rem; border-radius: 0.5rem; text-decoration: none; transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease; }
+.im-browse-btn:hover { background: #0A7AAD; color: #FFFFFF; border-color: var(--im-accent, #0EA5E9); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(14, 165, 233, 0.25); }
+.im-browse-btn svg { width: 14px; height: 14px; }
+@media (prefers-color-scheme: dark) { .im-browse-btn { color: rgba(255,255,255,0.9); background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.18); } .im-browse-btn:hover { background: #0A7AAD; border-color: var(--im-accent, #0EA5E9); color: #FFFFFF; } }
+.im-premium-btn:hover { opacity: 0.9; }
+.im-premium-btn svg { width: 14px; height: 14px; }
+.im-theme-selector {
+    display: flex; gap: 2px;
+    background: var(--im-card-bg);
+    border: 1px solid var(--im-border);
+    border-radius: 8px; padding: 2px;
+}
+.im-theme-btn {
+    background: transparent; border: none;
+    color: var(--im-text-secondary);
+    padding: 6px; border-radius: 5px; cursor: pointer;
+    transition: all 0.2s; display: flex; align-items: center;
+    justify-content: center; width: 30px; height: 30px;
+}
+.im-theme-btn:hover { background: var(--im-hover-bg); color: var(--im-text-primary); }
+.im-theme-btn.active { background: #0A7AAD; color: #fff; }
+.im-theme-btn svg { width: 16px; height: 16px; }
+.im-footer {
+    background: var(--im-secondary-bg);
+    border-top: 1px solid var(--im-border);
+    padding: 2rem 1rem; margin-top: auto;
+    font-family: 'Inter', 'Amaranth', sans-serif;
+    color: var(--im-text-secondary);
+}
+.im-footer-content { max-width: 1100px; margin: 0 auto; }
+.im-footer-made {
+    text-align: center; margin-bottom: 1.5rem;
+    font-size: 0.9rem; color: var(--im-text-muted);
+}
+.im-footer-made a { color: var(--im-accent); text-decoration: underline; text-underline-offset: 2px; }
+.im-footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem; margin-bottom: 1.5rem;
+}
+.im-footer-section h4 {
+    font-family: 'Inter', 'Amaranth', sans-serif;
+    color: var(--im-text-primary);
+    font-size: 0.9rem; margin-bottom: 0.75rem; font-weight: 600;
+}
+.im-footer-section ul { list-style: none; padding: 0; margin: 0; }
+.im-footer-section li { margin-bottom: 0.4rem; }
+.im-footer-section a {
+    color: var(--im-text-secondary);
+    text-decoration: none; font-size: 0.85rem; transition: color 0.2s;
+}
+.im-footer-section a:hover { color: var(--im-accent); }
+.im-footer-bottom {
+    text-align: center; padding-top: 1rem;
+    border-top: 1px solid var(--im-border);
+    font-size: 0.8rem; color: var(--im-text-muted);
+}
+.im-footer-bottom p { margin: 0.25rem 0; }
+.im-footer-bottom a { color: var(--im-accent); text-decoration: underline; text-underline-offset: 2px; }
+@media (max-width: 640px) {
+    .im-topbar { padding: 0.4rem 0.75rem; gap: 0.5rem; }
+    .im-topbar-home { font-size: 0.85rem; }
+    .im-topbar-home svg { width: 20px; height: 20px; }
+    .im-topbar-home span { display: none; }
+    .im-premium-btn { padding: 0.3rem 0.6rem; font-size: 0.75rem; }
+    .im-theme-btn { width: 26px; height: 26px; padding: 4px; }
+    .im-theme-btn svg { width: 14px; height: 14px; }
+    .im-footer-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+}
+@media (max-width: 400px) {
+    .im-footer-grid { grid-template-columns: 1fr; }
+}
+/* === End ImpactMojo Design System === */
+
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F8F5F0;--card:#fff;--border:#E8E0D5;--text:#1C1C1C;--muted:#6B6560;
+  --accent:#1A3C34;--accent-light:#EBF5F2;--teal:#1A6B5A;--teal-light:#EBF5F2;
+  --radius:8px;
+}
+body {background:var(--bg);font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;color:var(--text);padding-top:52px} h1, h2, h3 {font-family: 'Amaranth', 'Inter', system-ui, sans-serif;}
+.app{min-height:100vh;display:flex;flex-direction:column}
+nav{background:#1C1C1C;display:flex;align-items:center;gap:20px;padding:0 20px;min-height:52px;flex-wrap:wrap;position:sticky;top:52px;z-index:99}
+.brand{display:flex;align-items:center;gap:8px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.brand-name{font-family:Inter,sans-serif;font-size:13px;font-weight:700;color:#fff;letter-spacing:.05em;text-transform:uppercase}
+.tabs{display:flex;gap:2px;flex-wrap:wrap}
+.tab-btn{background:none;border:none;padding:6px 13px;font-family:Inter,sans-serif;font-size:11px;font-weight:600;color:rgba(255,255,255,.5);cursor:pointer;border-radius:4px;text-transform:uppercase;letter-spacing:.04em;transition:all .15s}
+.tab-btn:hover{color:rgba(255,255,255,.85)}
+.tab-btn.active{color:#fff;background:var(--accent)}
+main{flex:1;padding:32px 20px;max-width:860px;margin:44px auto 0;width:100%}
+.h1{font-family:Inter,sans-serif;font-size:22px;font-weight:700;margin-bottom:8px}
+.sub{color:var(--muted);font-size:15px;margin-bottom:24px;font-family:Inter,sans-serif;line-height:1.5}
+.panel{display:none}.panel.active{display:block}
+
+/* HERO */
+.hero{background:#1C1C1C;color:#fff;border-radius:12px;padding:32px;margin-bottom:20px}
+.day-badge{display:inline-block;background:var(--accent);font-family:Inter,sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:4px 10px;border-radius:4px;margin-bottom:14px}
+.hero h1{font-size:34px;font-weight:700;margin-bottom:4px}
+.hero .auth{font-family:Inter,sans-serif;font-size:13px;color:rgba(255,255,255,.5);margin-bottom:14px}
+.hero .tagline{font-size:15px;color:rgba(255,255,255,.8);line-height:1.6;max-width:620px;margin-bottom:18px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{font-family:Inter,sans-serif;font-size:12px;font-weight:600;padding:3px 10px;border-radius:20px;background:rgba(255,255,255,.12);color:rgba(255,255,255,.8)}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:18px 14px;text-align:center}
+.stat-n{font-size:30px;font-weight:700;color:var(--accent);font-family:Inter,sans-serif}
+.stat-l{font-family:Inter,sans-serif;font-size:12px;color:var(--muted);margin-top:4px}
+.arg{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:22px;margin-bottom:24px}
+.arg p{font-size:15px;line-height:1.75}
+.arg p+p{margin-top:1rem}
+.nav-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.nav-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;text-align:left;cursor:pointer;transition:all .15s}
+.nav-card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.1)}
+.nav-card-label{font-family:Inter,sans-serif;font-size:13px;font-weight:700;color:var(--text);margin-bottom:3px}
+.nav-card-desc{font-family:Inter,sans-serif;font-size:12px;color:var(--muted)}
+
+/* PATHWAYS */
+.pw-tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.pw-btn{font-family:Inter,sans-serif;font-size:13px;font-weight:600;padding:8px 16px;border-radius:6px;border:1.5px solid var(--border);background:var(--card);cursor:pointer;transition:all .15s}
+.pw-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.pw-desc{font-family:Inter,sans-serif;font-size:14px;color:var(--muted);padding:12px 14px;background:var(--accent-light);border-radius:6px;margin-bottom:20px;line-height:1.5}
+.pw-steps{display:flex;flex-direction:column;gap:10px}
+.pw-step{display:flex;gap:14px;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px}
+.step-n{width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-family:Inter,sans-serif;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.step-title{font-family:Inter,sans-serif;font-size:14px;font-weight:700;margin-bottom:3px}
+.step-focus{font-family:Inter,sans-serif;font-size:13px;color:var(--muted);line-height:1.5}
+
+/* SECTIONS */
+.sec-card{background:var(--card);border:1px solid var(--border);border-radius:8px;margin-bottom:8px;overflow:hidden}
+.sec-header{display:flex;align-items:flex-start;gap:14px;padding:16px 18px;cursor:pointer;background:none;border:none;text-align:left;width:100%}
+.sec-num{font-family:Inter,sans-serif;font-size:11px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;min-width:24px;padding-top:2px}
+.sec-title{font-family:Inter,sans-serif;font-size:15px;font-weight:700;margin-bottom:2px}
+.sec-sub{font-family:Inter,sans-serif;font-size:12px;color:var(--muted)}
+.sec-chev{font-size:16px;color:var(--muted);padding-top:2px;margin-left:auto}
+.sec-body{padding:0 18px 18px 56px;border-top:1px solid var(--border)}
+.sec-summary{font-size:15px;line-height:1.75;padding-top:14px;margin-bottom:18px}
+.ideas-label{font-family:Inter,sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:8px}
+.idea-item{display:flex;gap:8px;margin-bottom:7px;font-family:Inter,sans-serif;font-size:13px;line-height:1.55}
+.idea-dot{width:5px;height:5px;border-radius:50%;background:var(--accent);flex-shrink:0;margin-top:6px}
+blockquote{font-style:italic;font-size:14px;color:var(--muted);border-left:3px solid var(--accent);padding-left:12px;margin-bottom:8px;line-height:1.6}
+.dev-toggle{font-family:Inter,sans-serif;font-size:12px;font-weight:600;color:var(--teal);background:var(--teal-light);border:none;padding:7px 12px;border-radius:4px;cursor:pointer;margin-top:10px}
+.dev-text{margin-top:10px;font-family:Inter,sans-serif;font-size:13px;line-height:1.65;background:var(--teal-light);padding:12px;border-radius:6px}
+
+/* CONCEPTS */
+.concept-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px 18px;margin-bottom:8px;cursor:pointer;transition:border-color .15s}
+.concept-card:hover,.concept-card.open{border-color:var(--accent)}
+.concept-term{font-family:Inter,sans-serif;font-size:15px;font-weight:700}
+.concept-def{font-family:Inter,sans-serif;font-size:14px;line-height:1.7;margin-top:10px;padding-top:10px;border-top:1px solid var(--border)}
+.prac-label{font-family:Inter,sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--teal);margin-top:10px;margin-bottom:4px}
+.prac-text{font-family:Inter,sans-serif;font-size:13px;line-height:1.65;color:var(--muted)}
+
+/* TOOLKIT */
+.tool-tabs{display:flex;gap:8px;margin-bottom:22px;flex-wrap:wrap}
+.tool-btn{font-family:Inter,sans-serif;font-size:13px;font-weight:600;padding:8px 16px;border-radius:6px;border:1.5px solid var(--border);background:var(--card);cursor:pointer;transition:all .15s}
+.tool-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.tool-panel{display:none;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:22px}
+.tool-panel.active{display:block}
+.tool-intro{font-family:Inter,sans-serif;font-size:14px;color:var(--muted);margin-bottom:20px;line-height:1.5}
+.fld-label{font-family:Inter,sans-serif;font-size:13px;font-weight:600;margin-bottom:5px;display:block}
+.fld{width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:6px;font-family:Inter,sans-serif;font-size:13px;outline:none;background:var(--bg);margin-bottom:12px}
+.fld:focus{border-color:var(--accent)}
+.output-box{background:var(--accent-light);padding:14px;border-radius:6px;margin-top:16px;font-family:Inter,sans-serif;font-size:14px;line-height:1.65}
+.output-label{font-family:Inter,sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:8px}
+
+/* CONTEXT */
+.conn-card{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:8px;padding:16px 18px;margin-bottom:10px}
+.conn-book{font-family:Inter,sans-serif;font-size:14px;font-weight:700;margin-bottom:5px}
+.conn-text{font-family:Inter,sans-serif;font-size:13px;color:var(--muted);line-height:1.65}
+.crit-item{display:flex;gap:12px;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;margin-bottom:8px}
+.crit-n{width:24px;height:24px;border-radius:50%;background: #402E00;color:#C8910A;font-family:Inter,sans-serif;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.crit-text{font-family:Inter,sans-serif;font-size:13px;line-height:1.65}
+.context-h{font-family:Inter,sans-serif;font-size:16px;font-weight:700;margin-bottom:14px;margin-top:6px}
+
+/* ASK */
+.ask-setup{}
+.setup-steps{display:flex;flex-direction:column;gap:10px;margin-bottom:22px}
+.setup-step{display:flex;gap:12px;font-family:Inter,sans-serif;font-size:14px;line-height:1.5}
+.setup-num{width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.setup-step a{color:var(--accent)}
+.key-row{display:flex;gap:10px}
+.key-input{flex:1;max-width:400px;padding:9px 12px;border:1.5px solid var(--border);border-radius:6px;font-family:Inter,sans-serif;font-size:13px;outline:none}
+.key-btn{padding:9px 22px;background:var(--accent);color:#fff;border:none;border-radius:6px;font-family:Inter,sans-serif;font-size:14px;font-weight:700;cursor:pointer}
+.key-btn:disabled{opacity:.4;cursor:not-allowed}
+.ask-ui{display:flex;flex-direction:column;height:calc(100vh - 180px)}
+.ask-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.ask-hdr-title{font-family:Inter,sans-serif;font-size:18px;font-weight:700}
+.ask-reset{background:none;border:1px solid var(--border);border-radius:4px;padding:4px 10px;font-family:Inter,sans-serif;font-size:12px;color:var(--muted);cursor:pointer}
+.msgs{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:4px;margin-bottom:10px}
+.suggested-label{font-family:Inter,sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:8px}
+.sug-btn{display:block;width:100%;text-align:left;padding:9px 12px;background:var(--card);border:1px solid var(--border);border-radius:6px;font-family:Inter,sans-serif;font-size:13px;cursor:pointer;margin-bottom:6px;transition:all .15s}
+.sug-btn:hover{border-color:var(--accent);background:var(--accent-light)}
+.msg{max-width:85%}
+.msg.user{align-self:flex-end}
+.msg.assistant{align-self:flex-start}
+.msg-text{font-family:Inter,sans-serif;font-size:13px;line-height:1.65;padding:10px 14px;border-radius:8px;white-space:pre-wrap}
+.msg.user .msg-text{background:var(--accent);color:#fff}
+.msg.assistant .msg-text{background:var(--card);border:1px solid var(--border)}
+.typing{display:flex;gap:4px;padding:12px 14px;background:var(--card);border:1px solid var(--border);border-radius:8px}
+.typing span{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:bounce 1.2s infinite}
+.typing span:nth-child(2){animation-delay:.2s}.typing span:nth-child(3){animation-delay:.4s}
+@keyframes bounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
+.ask-input-row{display:flex;gap:8px;border-top:1px solid var(--border);padding-top:10px}
+.ask-input{flex:1;padding:9px 12px;border:1.5px solid var(--border);border-radius:6px;font-family:Inter,sans-serif;font-size:13px;resize:none;outline:none;background:var(--bg)}
+.ask-input:focus{border-color:var(--accent)}
+.ask-send{padding:9px 18px;background:var(--accent);color:#fff;border:none;border-radius:6px;font-family:Inter,sans-serif;font-size:14px;font-weight:700;cursor:pointer}
+.ask-send:disabled{opacity:.4;cursor:not-allowed}
+@media(max-width:640px){.stat-grid{grid-template-columns:repeat(2,1fr)}.nav-grid{grid-template-columns:1fr 1fr}.sec-body{padding-left:18px}}
+
+/* WCAG 2.1 AA (1.4.1 Use of Color): inline anchors in content paragraphs must be distinguishable without relying on color alone. Scoped to <main> so nav/footer button-links are unaffected. */
+main p a[href]:not([class*="btn"]):not([class*="button"]):not([role="button"]),
+main li a[href]:not([class*="btn"]):not([class*="button"]):not([role="button"]) {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+
+/* === Dark Mode === */
+html.dark body { background: #0f172a; color: #e2e8f0; }
+html.dark #root,
+html.dark main,
+html.dark .app,
+html.dark [id^="p-"],
+html.dark .panel { filter: invert(0.88) hue-rotate(180deg); }
+html.dark #root img,
+html.dark #root svg:not([class*="im-"]),
+html.dark main img,
+html.dark main svg:not([class*="im-"]) { filter: invert(1) hue-rotate(180deg); }
+html.dark .im-topbar, html.dark .im-footer { filter: none; }
+/* Phone: the bar carries six controls and ran 100px past the screen, cutting off Premium and the theme buttons. Browse is hidden (the logo goes home), Premium becomes an icon, and the system-theme button goes (light and dark stay), so the bar stays on one row. */
+@media (max-width: 640px) {
+    .im-topbar { flex-wrap: nowrap; }
+    .im-topbar-right { flex: 1 1 0; min-width: 0; flex-wrap: nowrap; justify-content: flex-end; gap: 0.3rem; }
+    .im-browse-btn { display: none !important; }
+    .im-premium-btn { font-size: 0 !important; gap: 0 !important; padding: 0.45rem !important; min-width: 36px; min-height: 36px; justify-content: center; }
+    .im-premium-btn svg { width: 18px; height: 18px; }
+    .im-theme-btn[data-imtheme="system"] { display: none; }
+    .im-theme-btn { width: 34px; height: 34px; }
+    .im-topbar-home, .im-topbar-right .auth-logged-out, .im-topbar-right .auth-logged-in { display: inline-flex; align-items: center; min-height: 36px; }
+    .tab-btn { min-height: 40px; }
+}
+</style>
+<!-- Google Analytics -->
+<script async src="/js/ga-load.js?v=7b6e3dd2"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('consent','default',{analytics_storage:(function(){try{var v=localStorage.getItem('im-analytics-consent');if(v==='granted'||v==='denied')return v;if(localStorage.getItem('cookieConsent')==='true')return 'granted'}catch(e){}return 'denied'})(),ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('config','G-JRCMEB9TBW');</script>
+<!-- SEO meta (autogenerated) -->
+<meta name="description" content="A study guide to Shashidhar S A's 2026 book on rebuilding monitoring and evaluation from first principles, with questions, limits and South Asian cases.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.impactmojo.in/BookSummaries/the-last-why-companion.html">
+<meta property="og:title" content="The Last Why · Reading Companion | ImpactMojo">
+<meta property="og:description" content="A study guide to Shashidhar S A's 2026 book on rebuilding monitoring and evaluation from first principles, with questions, limits and South Asian cases.">
+<meta property="og:image" content="https://www.impactmojo.in/assets/images/og-card.png">
+<meta property="og:url" content="https://www.impactmojo.in/BookSummaries/the-last-why-companion.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ImpactMojo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Last Why · Reading Companion | ImpactMojo">
+<meta name="twitter:description" content="A study guide to Shashidhar S A's 2026 book on rebuilding monitoring and evaluation from first principles, with questions, limits and South Asian cases.">
+<meta name="twitter:image" content="https://www.impactmojo.in/assets/images/og-card.png">
+<!-- Favicons -->
+<link rel="icon" type="image/png" href="/assets/images/favicon.png">
+<link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+<!-- Translate -->
+<style>
+/* Skip link (WCAG 2.4.1) */
+.im-skip-link { position:absolute; top:-40px; left:0; background:#0EA5E9; color:#fff; padding:8px 16px; z-index:10000; text-decoration:none; font-family:'Inter',sans-serif; font-size:0.85rem; font-weight:600; }
+.im-skip-link:focus { top:0; }
+/* Floating paper plane */
+.im-paper-plane { position:fixed; bottom:2rem; right:2rem; width:60px; height:60px; opacity:0.14; pointer-events:none; z-index:0; animation: imFloat 6s ease-in-out infinite; }
+@keyframes imFloat { 0%,100%{transform:translateY(0) rotate(0deg);} 50%{transform:translateY(-15px) rotate(3deg);} }
+html.dark .im-paper-plane { opacity:0.22; }
+/* Interactive companion CTA */
+.im-interactive-cta { display:inline-flex; align-items:center; gap:0.5rem; background:var(--im-gradient); color:#fff !important; -webkit-text-fill-color:#fff; padding:0.5rem 1rem; border-radius:6px; font-family:'Inter',sans-serif; font-size:0.85rem; font-weight:600; text-decoration:none; margin-top:14px; transition:opacity 0.2s; }
+.im-interactive-cta:hover { opacity:0.9; }
+
+/* === ImpactMojo Brand Override (fonts + dark mode) — v10.21 === */
+html body, html body .app, html body main, html body .panel, html body p, html body li, html body blockquote, html body .sec-summary, html body .arg p, html body .sub, html body .tagline, html body .hero {
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important;
+} html body .hero h1 {
+  font-family: 'Amaranth', Arial, sans-serif !important;
+} h1, h2, h3 {font-family: 'Amaranth', 'Inter', system-ui, sans-serif !important;}
+html body h1, html body h2, html body h3, html body h4, html body h5, html body h6,
+html body .h1, html body .brand-name, html body .day-badge, html body .pill,
+html body .stat-n, html body .stat-l, html body .sec-title, html body .sec-sub, html body .sec-num,
+html body .concept-term, html body .step-title, html body .step-focus, html body .conn-book,
+html body .book-title, html body .tab-btn, html body .pw-btn, html body .tool-btn,
+html body .im-topbar, html body .im-topbar *, html body .im-footer, html body .im-footer * {
+  font-family: 'Inter', 'Amaranth', Helvetica, sans-serif !important;
+}
+html body code, html body pre, html body .mono, html body kbd, html body samp {
+  font-family: 'JetBrains Mono', ui-monospace, monospace !important;
+}
+
+/* Replace filter-invert dark mode with proper token-based dark mode */
+html.dark body { background: #0F172A !important; color: #E2E8F0 !important; }
+html.dark #root, html.dark main, html.dark .app, html.dark [id^="p-"], html.dark .panel,
+html.dark .arg, html.dark .hero, html.dark .stat, html.dark .nav-card, html.dark .pw-step,
+html.dark .sec-card, html.dark .sec-body, html.dark .concept-card, html.dark .tool-panel,
+html.dark .conn-card, html.dark .crit-item, html.dark .msg.assistant .msg-text,
+html.dark .output-box, html.dark .typing, html.dark .ask-input, html.dark .key-input,
+html.dark .fld, html.dark .tool-btn, html.dark .pw-btn, html.dark .sug-btn, html.dark .pw-desc {
+  filter: none !important;
+}
+html.dark { color-scheme: dark; }
+html.dark body,
+html.dark body .app,
+html.dark body main { background: #0F172A !important; color: #E2E8F0 !important; }
+html.dark .hero { background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%) !important; color: #F1F5F9 !important; border: 1px solid #334155; }
+html.dark .hero .auth, html.dark .hero .tagline { color: #CBD5E1 !important; }
+html.dark .stat, html.dark .arg, html.dark .nav-card, html.dark .sec-card, html.dark .pw-step,
+html.dark .concept-card, html.dark .tool-panel, html.dark .conn-card, html.dark .crit-item,
+html.dark .msg.assistant .msg-text { background: #1E293B !important; border-color: #334155 !important; color: #E2E8F0 !important; }
+html.dark .sec-header, html.dark .sec-body { background: transparent !important; color: #E2E8F0 !important; }
+html.dark .sec-body { border-top-color: #334155 !important; }
+html.dark .stat-n { color: #38BDF8 !important; }
+html.dark .stat-l, html.dark .sec-sub, html.dark .sub, html.dark .nav-card-desc,
+html.dark .step-focus, html.dark .pw-desc, html.dark .prac-text, html.dark .conn-text,
+html.dark .ideas-label, html.dark .prac-label, html.dark .output-label, html.dark .suggested-label,
+html.dark .dev-text, html.dark .fld-label { color: #94A3B8 !important; }
+html.dark .h1, html.dark .sec-title, html.dark .concept-term, html.dark .step-title,
+html.dark .nav-card-label, html.dark .conn-book, html.dark .context-h, html.dark .ask-hdr-title { color: #F1F5F9 !important; }
+html.dark blockquote { color: #CBD5E1 !important; border-left-color: #38BDF8 !important; }
+html.dark .pill { background: rgba(56, 189, 248, 0.15) !important; color: #7DD3FC !important; }
+html.dark .day-badge { background: #0369A1 !important; color: #FFFFFF !important; }
+html.dark .tab-btn { color: rgba(226, 232, 240, 0.6) !important; }
+html.dark .tab-btn.active { background: #0369A1 !important; color: #FFFFFF !important; }
+html.dark .tab-btn:hover { color: #F1F5F9 !important; }
+html.dark nav { background: #0F172A !important; border-bottom: 1px solid #334155; }
+html.dark .pw-btn, html.dark .tool-btn { background: #1E293B !important; border-color: #334155 !important; color: #E2E8F0 !important; }
+html.dark .pw-btn.active, html.dark .tool-btn.active { background: #0369A1 !important; border-color: #0369A1 !important; color: #FFFFFF !important; }
+html.dark .pw-desc { background: rgba(14, 165, 233, 0.1) !important; color: #CBD5E1 !important; }
+html.dark .output-box { background: rgba(14, 165, 233, 0.1) !important; color: #E2E8F0 !important; }
+html.dark .step-n, html.dark .setup-num { background: #0369A1 !important; color: #FFFFFF !important; }
+html.dark .sec-num { color: #38BDF8 !important; }
+html.dark .ideas-label, html.dark .prac-label, html.dark .output-label { color: #38BDF8 !important; }
+html.dark .dev-toggle { background: rgba(56, 189, 248, 0.1) !important; color: #7DD3FC !important; }
+html.dark .dev-text { background: rgba(56, 189, 248, 0.08) !important; color: #CBD5E1 !important; }
+html.dark .fld, html.dark .key-input, html.dark .ask-input { background: #0F172A !important; border-color: #334155 !important; color: #E2E8F0 !important; }
+html.dark .msg.user .msg-text { background: #0369A1 !important; color: #FFFFFF !important; }
+html.dark .sug-btn { background: #1E293B !important; border-color: #334155 !important; color: #E2E8F0 !important; }
+html.dark .sug-btn:hover { background: rgba(14, 165, 233, 0.15) !important; border-color: #0EA5E9 !important; }
+html.dark .crit-n { background: rgba(251, 191, 36, 0.15) !important; color: #FCD34D !important; }
+html.dark #root img, html.dark #root svg:not([class*="im-"]),
+html.dark main img, html.dark main svg:not([class*="im-"]) { filter: none !important; }
+html.dark .im-topbar, html.dark .im-footer { filter: none !important; }
+/* === End ImpactMojo Brand Override === */
+
+/* Ethics disclaimer heading — readable in both modes */
+.im-ethics-disclaimer .im-ethics-heading { color: #0F172A !important; }
+html.dark .im-ethics-disclaimer .im-ethics-heading, body.dark-mode .im-ethics-disclaimer .im-ethics-heading { color: #F1F5F9 !important; }
+html.dark .im-ethics-disclaimer, body.dark-mode .im-ethics-disclaimer { background: rgba(56,189,248,0.08) !important; border-left-color: #38BDF8 !important; color: #CBD5E1 !important; }
+</style>
+<link rel="stylesheet" href="/assets/css/booksummary-dark.css?v=d6f60ac6">
+</head>
+<body>
+<a href="#main-content" class="im-skip-link">Skip to content</a>
+<header class="im-topbar" role="banner">
+  <div class="im-topbar-left">
+    <a class="im-topbar-home" href="/" aria-label="ImpactMojo home">
+      <img src="/assets/images/ImpactMojo%20Logo.png" alt="ImpactMojo" width="24" height="24" style="border-radius:4px;">
+      <span>ImpactMojo</span>
+    </a>  </div>
+  <div class="im-topbar-right">
+    <a href="/catalog.html" class="im-browse-btn" title="Browse all content"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Browse</a>
+    
+    <a class="im-premium-btn" href="/premium.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      Membership
+    </a>
+    <div class="im-theme-selector" role="group" aria-label="Theme">
+      <button class="im-theme-btn" data-imtheme="system" title="System theme" aria-label="System theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+      </button>
+      <button class="im-theme-btn" data-imtheme="light" title="Light theme" aria-label="Light theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+      <button class="im-theme-btn" data-imtheme="dark" title="Dark theme" aria-label="Dark theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="app">
+<nav>
+  <div class="brand"><div class="dot"></div><span class="brand-name">ImpactMojo</span></div>
+  <div class="tabs" id="tabbar"></div>
+</nav>
+<main id="main-content">
+  <div class="panel active" id="p-overview"></div>
+  <div class="panel" id="p-pathways"></div>
+  <div class="panel" id="p-sections"></div>
+  <div class="panel" id="p-concepts"></div>
+  <div class="panel" id="p-toolkit"></div>
+  <div class="panel" id="p-context"></div>
+  <div class="panel" id="p-ask"></div>
+</main>
+</div>
+
+<!-- Sargam Icon Sprites -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="si_Direction_alt" viewBox="0 0 24 24" fill="none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="1.5" d="m3 3 18 7.92-7.987 2.093L10.92 21z"/></symbol>
+<symbol id="si_Flare" viewBox="0 0 24 24" fill="none"><g clip-path="url(#clip_si_Flare)"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="1.5" d="M7 12H1m22 0h-6m-5 5v6m3.536-7.464 1.414 1.414m-9.9-9.9 1.414 1.414m7.072 0L16.95 7.05m-9.9 9.9 1.414-1.414M12 1v6m2 5a2 2 0 1 1-4 0 2 2 0 0 1 4 0"/></g><defs><clipPath id="clip_si_Flare"><path fill="#fff" d="M0 0h24v24H0z"/></clipPath></defs></symbol>
+<symbol id="si_Info" viewBox="0 0 24 24" fill="none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="1.5" d="M12 8h.008M12 16v-5m10 1c0 5.523-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2s10 4.477 10 10"/></symbol>
+<symbol id="si_Lock" viewBox="0 0 24 24" fill="none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="1.5" d="M8 10V7c0-2.21 1.79-4 4-4s4 1.79 4 4v3m-4 5a1 1 0 1 0 0-2 1 1 0 0 0 0 2m0 0v3m-5.4-8h10.8c.88 0 1.6.72 1.6 1.6v7c0 1.32-1.08 2.4-2.4 2.4H7.4C6.08 21 5 19.92 5 18.6v-7c0-.88.72-1.6 1.6-1.6"/></symbol>
+<symbol id="si_Lightning" viewBox="0 0 24 24" fill="none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="1.5" d="m12.667 10.5 1.25-7.5L6 13h5l-1.25 7.5 7.917-10z" clip-rule="evenodd"/></symbol>
+<symbol id="si_Library_books" viewBox="0 0 24 24" fill="none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="1.5" d="M10 11h8m-8 3h4m-4-6h8m2 14H8.4C5.42 22 3 19.58 3 16.6V5m5.4-2h11.2A2.4 2.4 0 0 1 22 5.4v11.2a2.4 2.4 0 0 1-2.4 2.4H8.4A2.4 2.4 0 0 1 6 16.6V5.4A2.4 2.4 0 0 1 8.4 3"/></symbol>
+<symbol id="si_Book" viewBox="0 0 24 24" fill="none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="1.5" d="M12 7.333C12 5.5 10.5 4 8.667 4H2v12h6.708C12 16 12 19.334 12 19.334m0-12C12 5.5 13.5 4 15.333 4H22v12h-6.667C12 16 12 19.334 12 19.334m0-12v12m1.875 1.124A2.58 2.58 0 0 1 16.167 19H21m-10.875 1.458A2.54 2.54 0 0 0 7.833 19H3"/></symbol>
+<symbol id="si_Article" viewBox="0 0 24 24" fill="none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="1.5" d="M8 12h8m-8 3h4M8 9h8M4.4 4h15.2A2.4 2.4 0 0 1 22 6.4v11.2a2.4 2.4 0 0 1-2.4 2.4H4.4A2.4 2.4 0 0 1 2 17.6V6.4A2.4 2.4 0 0 1 4.4 4"/></symbol>
+<symbol id="si_Mail" viewBox="0 0 24 24" fill="none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m5 7.06 6.87 5.89c.07.06.19.06.26 0L19 7.06M3.2 4h17.6c.66 0 1.2.54 1.2 1.2v12.4c0 1.32-1.08 2.4-2.4 2.4H4.4C3.08 20 2 18.92 2 17.6V5.2C2 4.54 2.54 4 3.2 4"/></symbol>
+<symbol id="si_Help" viewBox="0 0 24 24" fill="none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="1.5" d="M11.83 14v-.621a2.33 2.33 0 0 1 1.164-2.02c1.126-.66 1.514-2.057.854-3.183s-2.057-1.514-3.183-.854C9.965 7.75 9.5 8.487 9.5 9.341M12 17h-.008M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12s4.477 10 10 10 10-4.477 10-10"/></symbol>
+<symbol id="si_Heart" viewBox="0 0 24 24" fill="none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16.696 3C14.652 3 12.887 4.197 12 5.943 11.113 4.197 9.348 3 7.304 3 4.374 3 2 5.457 2 8.481s1.817 5.796 4.165 8.073S12 21 12 21s3.374-2.133 5.835-4.446C20.46 14.088 22 11.514 22 8.481S19.626 3 16.696 3"/></symbol>
+<symbol id="si_Globe_detailed" viewBox="0 0 24 24" fill="none"><path stroke="currentColor" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="1.5" d="M22 12c0 5.523-4.477 10-10 10m10-10c0-5.523-4.477-10-10-10m10 10H2m10 10C6.477 22 2 17.523 2 12m10 10 .66-.31c2.1-2.71 3.34-6.14 3.34-9.78s-1.22-7-3.27-9.69L12 2m0 20-.73-.31A15.94 15.94 0 0 1 8 12c0-3.64 1.24-7.07 3.34-9.78L12 2M2 12C2 6.477 6.477 2 12 2m7.14 17c-1.82-1.85-4.34-3-7.14-3s-5.33 1.15-7.14 3M19.14 5C17.33 6.85 14.8 8 12 8S6.68 6.85 4.86 5"/></symbol>
+</svg>
+
+
+<div id="root"></div>
+<script>
+const DATA = {"title": "The Last Why", "dayBadge": "Monitoring & Evaluation", "author": "Shashidhar S A | The Last Why: How to Think from First Principles, in Evidence, Work and Life. First edition, 2026. Copyright Shashidhar S A, 2026. The author also lists Giants of Evidence, Frames That Fit, and If, Then, Because: The A to Z of Theory of Change.", "tagline": "An Indian practitioner asks what monitoring and evaluation is for, takes each habit back to its reason, and builds a system again from what is left.", "pills": ["First principles", "Monitoring and evaluation", "Ten principles", "Fewer measures", "Fair comparison", "Small organisations", "Heavy systems"], "stats": [{"n": "12", "l": "Sections"}, {"n": "14", "l": "Key concepts"}, {"n": "10", "l": "Principles in the book"}, {"n": "24", "l": "Methods in its atlas"}], "argument": ["Much of monitoring and evaluation is inherited. Forms, indicators and reports are kept because someone once asked for them. The book asks for the reason behind each and drops what has none (Part Zero).", "The reasons go down to a small set of facts about time, attention, signs and places, and to one promise about respecting other people's lives. The author draws ten principles from these and invites readers to disprove them (pages 44 to 55).", "Evidence matters when it can change a choice or meet a duty. A measure that does neither costs time that field staff and the people they serve cannot get back (Chapters 1 and 8).", "The same reasoning yields different systems for a single programme, a large organisation, a state scheme, a reading room and an office buried in forms (Chapters 11 to 15)."], "accent": "#1F4E79", "accent_light": "#E6EEF6", "pathways": [{"label": "Cutting a heavy reporting load", "desc": "For managers whose teams spend more time on forms than on people.", "steps": [{"section": "Use and Bet", "focus": "Ask what decision each measure serves."}, {"section": "Proportion and Loop", "focus": "Match the effort to the size of the decision."}, {"section": "Small teams and heavy systems", "focus": "Survey first, and protect safety and consent before cutting."}]}, {"label": "Judging whether a programme worked", "desc": "For evaluators and those who commission them.", "steps": [{"section": "Meaning", "focus": "Check what the number stands in for."}, {"section": "Comparison and Doubt", "focus": "Find what would have happened anyway and how wrong you may be."}, {"section": "Context", "focus": "Ask whether the reason for success exists in the next place."}]}, {"label": "Starting from nothing", "desc": "For a new team writing its first plan.", "steps": [{"section": "What a first principle is and how to use one", "focus": "Learn the method on one small habit."}, {"section": "People, and who says what is good", "focus": "Ask the people concerned before fixing the measures."}, {"section": "Building a system for one programme", "focus": "Follow the fictional example, then work with the book's own pages."}]}, {"label": "Working at scale", "desc": "For staff of missions, departments and large organisations.", "steps": [{"section": "An organisation and a system at scale", "focus": "Separate what each level needs."}, {"section": "Ownership, and any new tool", "focus": "Name who will keep the system after you leave."}]}], "sections": [{"title": "What a first principle is and how to use one", "subtitle": "Part Zero, A and B, pages 8 to 31", "summary": "The book opens with Eratosthenes, who estimated the size of the Earth from a shadow and some geometry, without travelling round it. The story introduces the central term. A first principle is something that holds by itself, reached by asking why until there is nothing further beneath. The author contrasts this with two easier ways of deciding, which are to repeat what was done before and to copy what others do. Both are often sensible, and both fail when conditions change. He distinguishes facts of nature, measured facts, firm limits and values that people hold, since each is tested in a different way. A method follows, in which a team states the problem, lists what it has assumed, questions each assumption, and rebuilds from what survives with a small trial. The container ship of 1956 is one true example. A fictional trust in Karnataka is another. It replaces a survey of 60 questions sent to 3,000 graduates with 12 questions put to 400 chosen at random, and learns more for about a tenth of the cost.", "ideas": ["Habit and imitation are useful until the conditions that made them work have gone.", "Values are treated as a kind of bedrock, to be named openly as values.", "The method ends in a small test, so that sound reasoning still has to meet the world.", "In the fictional survey, a high response from a small random group is worth more than a low response from everybody."], "quotes": ["Stop when one more why would no longer change what you build."], "devEcon": "Try this on one inherited practice this week, such as a monthly form or an annual survey. Write down who first asked for it and what you have assumed about it. Test each assumption against a document, a number or a person who would know. Rebuild only that one item and run it beside the old one for a month. The worked pages in Chapter B are worth doing with colleagues, from the book itself."}, {"title": "Limits, terms and the ground beneath", "subtitle": "Part Zero, C to E, pages 32 to 55", "summary": "A chapter on when to leave the method alone comes early, which is to the author's credit. China's campaign against sparrows from 1958 to 1960 shows confident reasoning that ignored how much was unknown, since the birds also ate insects. The surgical safety checklist shows the opposite. In the first study deaths fell from 1.5 to 0.8 per cent, yet its adoption across Ontario brought little change, and this suggests that a borrowed form needs its reason to travel with it. The next chapter separates the four words in monitoring, evaluation, accountability and learning, with Florence Nightingale's work as the true story. The last sets out what the ten principles rest on. The author names seven facts, about matters such as time running one way and signs being incomplete, and one promise, that other people's lives are their own. He says that the facts would serve a spy as well as a teacher and that the promise makes the difference. Readers are asked to look for a place where any of them is false.", "ideas": ["Reasoning from the ground up is risky where knowledge is thin and errors cannot be undone.", "A tested routine should be followed until someone understands why it exists.", "The four words name different jobs and serve different people.", "Ethics enters as a promise that people keep. The book does not claim to derive it from facts."], "quotes": ["A first principle that may not be questioned is only a habit with a louder voice."], "devEcon": "Before you redesign anything, ask what would happen if you were wrong. Where the answer involves safety, medicine or money held for others, keep the existing rule and study it first. When you do pass on a checklist or a form, pass on the reason in a sentence beside it. Write your own promise to the people you serve and read it at the start of each evaluation."}, {"title": "Use and Bet", "subtitle": "Chapters 1 and 2, pages 56 to 99", "summary": "The first two principles concern the reason for looking at all. Use says that information is worth collecting when it can change a choice or meet a duty. William Foege's work on smallpox in 1966 gives the true story, in which scarce vaccine went where the disease was reported. In the fictional case, an officer reviews 42 indicators and finds that 37 serve neither a decision nor an obligation. Bet says that every programme is a guess about how change will happen, made with other people's time and money. The Wright brothers' tests of wing data in 1901 stand for the habit of testing the doubtful part first. A story of tablets locked in a cupboard shows a programme whose first link had failed while everyone measured the last. The author also describes a real programme in Bangladesh that paid for seasonal travel to find work. Early trials were promising, a test at larger scale did not repeat the result, and the organisation closed it. He treats that decision as evidence being used well.", "ideas": ["An indicator needs a named user and a date by which that person must decide.", "Duties such as safety and lawful reporting are kept even when no decision follows.", "A theory of change is useful when it shows the weakest link and has it tested first.", "Stopping a programme after a fair test is a success of evaluation."], "quotes": ["Learning is a change in what someone does next. Evidence that arrives after the choice is history."], "devEcon": "List your indicators and write beside each the last decision it changed, with the date and the person. Those left blank are candidates to drop, unless a law, a safety rule or a contract requires them. Next, write your programme as a chain and circle the link you would least like to bet on. Put the next month's evaluation money there. The chapters contain exercises for both tasks, so work from those pages."}, {"title": "People, and who says what is good", "subtitle": "Chapter 3 and the first interlude, pages 100 to 129", "summary": "The third principle states that people whose lives a programme touches have a right to be asked, told and heard, and that they know things nobody else does. The Jaipur Foot of 1968 is the true story: an artificial limb designed around how Indian users sit, squat and walk. A fictional survey finds 92 per cent of people satisfied and then asks what they would have risked by saying otherwise. Two Indian cases show accountability in public. Samuel Paul's report cards had Bangalore households rate their public services in 1993 and again in 1999. The Mazdoor Kisan Shakti Sangathan's public hearings in Rajasthan later shaped the social audits of the rural employment law. The interlude that follows is among the best parts of the book. It uses N. S. Jodha's study of two Rajasthan villages, where 35 of 95 households had lower measured incomes but described themselves as better off, because they depended less on patrons and had more choice. He reports that one sign, milk at home, went the other way.", "ideas": ["Satisfaction scores need to be read with the power of the person asking in mind.", "Asking creates a duty to report back what was done.", "Public checking of records turns the people served into examiners.", "Whose idea of a good life is being measured has to be settled before the measuring starts."], "quotes": ["First ask what is good, and whose good it is. Then measure."], "devEcon": "Hold a discussion on what a better life would look like before you write outcome indicators, and hold it separately with women, with labourers and with groups that are usually silent. Put at least one of their terms into the results framework. Tell people within a month what you did with what they said. If you cannot promise that, collect less."}, {"title": "Meaning", "subtitle": "Chapter 4, pages 130 to 151", "summary": "The fourth principle is about measurement. A number stands in for something we care about, and the two may move apart. The baseball team that found value in overlooked statistics opens the chapter. The fictional case concerns a reading test counted in words a minute. Children become quicker, and a visitor who asks them about the passage finds that many have not understood it. The author introduces Goodhart's warning of 1975 and Campbell's of 1976, which say in different ways that a measure under pressure is likely to be distorted. He then describes India's Annual Status of Education Report. By the middle of the 2000s nearly all children aged six to fourteen were enrolled, while the survey, which visits homes and asks children to read, reported in 2018 that only half of those in Class 5 could read a text meant for Class 2. Enrolment had been standing in for learning. The remedy proposed is simple: go and look at the thing itself, for a few of the people counted, at regular times.", "ideas": ["Every indicator is a substitute, so write down what it is a substitute for.", "Pressure to improve a number makes it a worse guide to what it was meant to show.", "Two unlike measures of the same thing are safer than one precise measure.", "Definitions such as placed, trained or reached hide large differences."], "quotes": ["A number stands in for something we care about, and the two can drift apart."], "devEcon": "Choose the figure your organisation is proudest of. Pick ten of the people it counts at random and visit or call them to see whether the thing itself is present. Write down every way the figure could rise while life stays the same. If a payment or a promotion depends on it, have someone outside the reporting line do the checking. Share the result inside before anyone outside asks."}, {"title": "Comparison and Doubt", "subtitle": "Chapters 5 and 6, pages 152 to 195", "summary": "These chapters contain the core of evaluation. Comparison says that change can be judged only against something else. John Snow's study of cholera in London in 1854 is the true story. In the fictional villages with new wells, yields rose from 10 to 13 quintals an acre, which looks like a gain of 3. Villages still waiting for wells rose by 2.4 in the same rains, so the wells account for about 0.6. Bihar's bicycles for schoolgirls supply a real case of the same reasoning. Doubt says that every finding is wrong to some extent, through chance, bias or simple error, and that the reader should be told how far. Richard Feynman's inquiry into the Challenger disaster shows the harm done when managers put the risk of failure at 1 in 100,000 and engineers nearer 1 in 100. In a fictional health project, mothers report 92 per cent exclusive breastfeeding, while a more careful method gives 61 per cent, with a margin of 7. Statistical ideas are explained in words and pictures, and technical detail is left to other books.", "ideas": ["Before and after figures mix the programme with weather, prices and other schemes.", "People who are waiting for a programme often provide the fairest comparison.", "A larger sample reduces chance. It does nothing about bias.", "The right level of certainty depends on what the decision could cost."], "quotes": [], "devEcon": "For your next report, add one line on what happened to people who did not receive the programme, even if you can offer only district figures. Add a second line on the most likely way in which your result is wrong, and in which direction. If places in a programme are limited, propose a public draw, which is fair to applicants and gives you a comparison. For designs and sample sizes, use a technical text or a statistician."}, {"title": "Context", "subtitle": "Chapter 7, pages 196 to 217, and the interlude that follows", "summary": "The seventh principle deals with copying. Mobile money gives the true story. Fourteen months after launch, M-Pesa had 2.7 million users in Kenya and 280,000 in Tanzania, although the product was much the same. A review found several causes together, among them the share of phone users each network held and the steady flow of money from Nairobi to the villages. A fictional savings group that works in the hills fails on the coast for reasons of the same kind. The author proposes that anyone borrowing a programme should state the reason it worked and then ask whether that reason is present in the new place. The large real example is the graduation approach designed by BRAC in Bangladesh for the poorest families. Trials in six countries reported in 2015 found lasting gains in five. Bihar adopted it in 2018 and altered it, reaching families who had lost a livelihood when alcohol was prohibited and working through women's self-help groups. The interlude then asks what a single story can prove, and concludes that it can show that something is possible and cannot show how common it is.", "ideas": ["A finding is about a place and time until its reason is understood.", "Separate what must be kept from what should change when a programme moves.", "Local institutions, such as agents or savings groups, often carry the effect.", "One story can disprove a claim that something never happens. It cannot give a rate."], "quotes": ["A result travels only when its reasons travel."], "devEcon": "When a donor or a ministry asks you to replicate something, write one sentence giving the reason it worked. Then list three facts that must be true in your district for that reason to hold, and check them before signing. Record what you changed and why, so that a later evaluator can tell a changed programme from a badly run one. The Bihar case is a good model for a staff discussion."}, {"title": "Proportion and Loop", "subtitle": "Chapters 8 and 9, pages 224 to 269", "summary": "Proportion asks how much evidence is enough. In 1971 Dilip Mahalanabis treated refugees with cholera at Bangaon, in West Bengal, and ran out of intravenous fluid. He gave a drink of salts and glucose instead. Among 3,703 patients 3.6 per cent died, against 20 to 30 per cent in camps that relied on the drip alone. There was no time for a perfect study. The author's rule is to look at the size of the decision and at whether it can be undone. India's Sample Registration System shows the other side, since a sample of under one in a hundred people gives the country yearly death rates. Loop says that learning has taken place when someone does something differently. The car plant in California run by Toyota and General Motors from the 1980s let any worker signal a problem, and absence from work fell from about 20 per cent to 2. In the fictional story, a presentation of 40 slides becomes a single page with one decision on it, and the meeting changes with it.", "ideas": ["A decision that can be reversed cheaply needs little evidence. One that cannot needs a great deal.", "The time of the people answering questions belongs in the cost.", "A finding needs a meeting, an owner and a date, or it will be admired and forgotten.", "Problems are reported early only where reporting them is safe."], "quotes": [], "devEcon": "Before approving a study, compare its cost with the cost of the decision it will inform. If a study costs more than the mistake it might prevent, shorten it. Fix the date of the decision first and count back to the fieldwork. In the review meeting, spend the first minutes on what was decided last time and what happened. Thank the person who brings bad news, in front of others."}, {"title": "Ownership, and any new tool", "subtitle": "Chapter 10 and the interlude, pages 270 to 301", "summary": "The tenth principle is that whatever nobody looks after falls apart. The milk cooperative of Kaira district, begun in 1946 and later known as Amul, is the true story of people who own the scales as well as the milk. Its fictional partner is a familiar one. A capable officer builds a fine system and leaves, and within a few months nobody can run it. The author's advice concerns named keepers and deputies, written instructions, local skills and costs that the organisation can meet after a grant ends. The interlude is about new tools, including those that produce text and predictions. It begins with Clever Hans, the horse that seemed to do arithmetic and was in fact reading its questioner's face. The author offers questions to put to any tool, whatever it is called by the time the book is read, and his main point is about responsibility. A tool can produce an answer. A person has to stand behind it, explain it and put things right when it is wrong. He names no products and says that this is deliberate.", "ideas": ["A system that depends on one person has not yet been handed over.", "Those who collect data should be able to see and use it.", "Ask what a tool is responding to before trusting that it understands.", "Accountability cannot be passed to software."], "quotes": ["If it stops when you leave, you built a performance, not a system.", "A tool can give you an answer. It cannot owe you one."], "devEcon": "Go on leave for two weeks and see what stops. That is your handover list. Name a keeper and a deputy for each routine, and check that the yearly cost can be met without the present grant. For any automated tool, keep a sample checked by hand, record who approved each use, and find out where the data of the people you serve is stored. Work through the author's questions with your team before buying."}, {"title": "Building a system for one programme", "subtitle": "Chapter 11, pages 302 to 329", "summary": "The last part of the book puts the principles to work, and the first build is a single programme. The true story is BRAC's teaching of oral rehydration in Bangladesh in the 1980s. Visits to homes were easy to count and proved little, so BRAC drew mothers at random some weeks later and asked them to make the drink. The worker's pay depended on what those mothers could do. The fictional programme trains young women in Madhugiri, Karnataka, as solar technicians. Its funder sends a template with 38 indicators. The team starts from the decisions that it, the funder and the trainees must make, states the guess on which the programme rests, talks to young women and their families, and is left with six measures. It then fixes how sure it needs to be, who looks at what and when, who keeps each part and what it will cost, which is about 7 per cent of the budget. The author suggests how to discuss this with a funder and shows a finished plan. The steps and forms should be used from the book.", "ideas": ["Decisions come first and indicators later.", "BRAC measured what a mother could do some weeks after she was taught.", "Most funders can accept fewer measures if their own duties are met and mapped.", "Safety is among the measures that stay."], "quotes": [], "devEcon": "Before opening a results template, write down who will decide what in the next year and when. Take that page to the funder at the start, along with a table showing how your measures meet their requirements. Copy BRAC's idea at small scale: each month draw a few participants by lot and see whether they can do what they were taught. Use the book's chapter as a workbook for the rest, since its value lies in the sequence."}, {"title": "An organisation and a system at scale", "subtitle": "Chapters 12 and 13, pages 330 to 381", "summary": "Chapter 12 asks what an organisation with many programmes should measure. Around 2011 Oxfam Great Britain had about 1,200 projects. Its evaluation staff argued that adding up outcomes across them would mean little. All projects reported what they did, and a random sample of mature ones was evaluated with care. The fictional trust keeps five shared measures at most, defines each word once and picks a few questions for the year. Chapter 13 moves to a state skill mission. Institutes report that 92 in 100 graduates are placed. An outside check that calls graduates finds 41. The gap comes from what placed was allowed to mean and from bonuses tied to the figure. The author's answer has several parts: give each level only what it needs, cut the list by asking how each item will be used, check a sample from outside, pay only on checked figures, and roll the programme out in an order that allows comparison. The true story here is the district health information work that began in South Africa in 1994 and spread to many countries.", "ideas": ["Adding unlike results produces a large number with no meaning.", "A shared measure needs a single written definition.", "Money tied to self-reported figures will change the figures.", "A small independent check protects a large reporting system."], "quotes": [], "devEcon": "If you work in a department or a mission, ask for one thing this year: an independent call to a random sample of the people counted as successes. Print the reported and the checked figures side by side. Take bonuses off any number that the person being paid also reports. When a scheme will reach districts in stages, ask for the order to be drawn by lot where districts are equally ready."}, {"title": "Small teams and heavy systems", "subtitle": "Chapters 14 and 15, pages 382 to 429, with the atlas and closing pages", "summary": "Two very different cases end the build chapters. The first is a fictional reading room run by two people for 72 children. Its whole system takes about three and a half hours a week. It keeps a register, a short reading check and conversations with parents, and borrows the reading card and the district figures of a national survey. Three duties are never skipped however small the team: consent, safety and money. The true story is the work in Vietnam in 1990 and 1991 that looked for poor families whose children were well fed and learned from what they did. The second case is an old and overloaded system. The restoration of Humayun's Tomb in Delhi, where about a million kilograms of concrete were taken off the roof, supplies the image. The author explains that adding a form is easy and removing one is hard, so systems grow. He advises a full survey before any cut, protection of what bears weight, and talks with those who asked for each item. An atlas of 24 methods, worked answers, a glossary and sources complete the book.", "ideas": ["Small size reduces the paperwork and leaves the duties to people unchanged.", "Borrowing a tested tool is better than inventing one.", "Weight builds up because the person who asks for a form does not pay for it.", "Cutting without a survey may remove the one check that kept the numbers honest."], "quotes": ["Good evidence is not a matter of budget. It is a matter of knowing why."], "devEcon": "Ask a sample of staff to note their hours on data for two weeks, and multiply by their pay. That figure starts the conversation with directors and funders. Mark the items on safety, consent, money and law as protected before anyone proposes a cut. Remove a few things, wait a quarter and see who notices. In a small group, skip the framework, keep the register and the three duties, and read Chapter 14 in the original."}], "concepts": [{"term": "First principle", "definition": "A truth or a held value that stands without further support and on which other things can be built.", "practitionerNote": "Ask what kind it is: a fact to check, a limit to respect or a value to agree on."}, {"term": "Bedrock and habit", "definition": "The book's contrast between what holds by itself and what is done because it has been done before.", "practitionerNote": "Habits are not always wrong. Find out what they are protecting."}, {"term": "MEAL", "definition": "Monitoring, evaluation, accountability and learning, four jobs that the book keeps apart.", "practitionerNote": "Label every routine with one of the four. Unlabelled routines are the first to review."}, {"term": "Decision or duty", "definition": "The test for keeping a measure: it can change a choice, or something is owed.", "practitionerNote": "Record the name of the decider and the date."}, {"term": "Riskiest link", "definition": "The step in a theory of change that is most doubtful and on which the rest depends.", "practitionerNote": "Spend early evaluation money here."}, {"term": "Proxy", "definition": "A thing that can be counted, standing in for a thing that cannot.", "practitionerNote": "Plan a direct look at the real thing for a few cases every quarter."}, {"term": "Goodhart's and Campbell's warnings", "definition": "Statements from 1975 and 1976 that measures used for control tend to lose their meaning.", "practitionerNote": "Expect this wherever funds, posts or rankings depend on a figure."}, {"term": "What would have happened anyway", "definition": "The change that would have come without the programme, estimated through a comparison.", "practitionerNote": "Waiting lists and staged roll-outs give you this cheaply."}, {"term": "Chance, bias and error", "definition": "Three separate ways in which a finding can be wrong.", "practitionerNote": "More interviews reduce only the first."}, {"term": "One-way and two-way doors", "definition": "A familiar image, used in the book, for decisions that cannot be undone and those that can.", "practitionerNote": "Save strong evidence for the first kind."}, {"term": "Shared core", "definition": "A very small set of measures that all programmes of an organisation count in the same way.", "practitionerNote": "Agree the definitions in writing before you add up anything."}, {"term": "Outside check", "definition": "A small random sample examined by people who gain nothing from the result.", "practitionerNote": "Publish the reported figure beside the checked one."}, {"term": "Load-bearing items", "definition": "The parts of a heavy system that decisions, safety or honesty depend on.", "practitionerNote": "Name and protect these before cutting."}, {"term": "Positive deviance", "definition": "Finding people who do well in the same hard conditions and learning from what they do.", "practitionerNote": "Let neighbours do the finding, and be careful not to expose individuals."}], "tools": [{"label": "One measure, seven questions", "intro": "This one-page review is ours. It was written after reading the book and applies its general argument to a single indicator. It is not one of the author's worksheets, which are fuller and should be used from the book.", "html": "<div class='tool-body'><p><b>1. Name it.</b> Write the indicator exactly as it appears in the form, and the year it was first collected.</p><p><b>2. Who decides?</b> Name the person who used it last and what changed. If nobody can be named, write none.</p><p><b>3. What is owed?</b> Note any law, safety rule or signed agreement that requires it. Read the clause and do not rely on memory.</p><p><b>4. What does it stand for?</b> Finish the sentence: we count this because we care about. Then write one way the count could rise without that thing improving.</p><p><b>5. Compared with what?</b> Write the comparison you have now, and a better one you could afford.</p><p><b>6. What does it cost?</b> Minutes for each person who answers, multiplied by the number of people. Add staff hours.</p><p><b>7. Who keeps it?</b> Name a keeper and a deputy, and a date for the next review.</p><p><b>Decide.</b> Keep, change, collect from a sample, or stop. If you stop, tell the people who used to receive it and ask them to object within a month.</p><p><b>Dummy example.</b> Number of meetings held. Last decision: none. Owed: yes, in one grant agreement until March. Stands for: women having a say. Cost: 40 staff hours a year. Decision: keep until March, then replace with a yearly conversation about which decisions women changed.</p></div>"}], "connections": [{"book": "Michael Quinn Patton, Utilization-Focused Evaluation", "text": "The standard work on designing evaluation around the people who will use it. It gives the longer professional background to the book's first principle."}, {"book": "Paul Gertler and colleagues, Impact Evaluation in Practice, second edition (World Bank, 2016)", "text": "A free textbook on comparison groups, random assignment and sample size. Go to it for the technical detail that Chapters 5 and 6 leave out."}, {"book": "N. S. Jodha, Poverty Debate in India: A Minority View (Economic and Political Weekly, 1988)", "text": "The kind of village study on which the first interlude rests. It sets income figures beside the changes that households themselves valued."}, {"book": "Ray Pawson and Nick Tilley, Realistic Evaluation (1997)", "text": "Asks what works for whom, in what circumstances and why. It is a fuller treatment of the argument in the chapter on context."}, {"book": "Nancy Cartwright and Jeremy Hardie, Evidence-Based Policy: A Practical Guide to Doing It Better (Oxford University Press, 2012)", "text": "Two authors with philosophical training work out what must be true for a result found there to hold here. Read it beside Chapter 7."}, {"book": "Rick Davies and Jess Dart, The 'Most Significant Change' (MSC) Technique (2005)", "text": "A method for collecting and choosing among accounts of change. It suits questions about whose idea of good is being used."}, {"book": "Shashidhar S A, If, Then, Because: The A to Z of Theory of Change", "text": "Listed by the author among his other books. By its title it deals with the subject of Chapter 2. We have not read it."}], "southAsia": ["The book is written from India, and its fictional programmes are set mostly in Karnataka. Many of its true cases are Indian too, among them the Bangalore report cards, social audits in Rajasthan and Andhra Pradesh, the ASER survey, the Sample Registration System and the Bihar livelihoods mission.", "Bangladesh supplies some of the strongest true cases: BRAC's rehydration teaching, its graduation approach, and the seasonal travel programme that was closed after a test at scale. They show a national organisation testing its own work and acting on the result.", "Pakistan has its own citizen-led ASER survey, and Bangladesh's statistics bureau runs a sample system for births and deaths. Readers there can follow Chapters 4 and 8 with local data in place of the Indian examples.", "Nepal, Sri Lanka, Bhutan, the Maldives and Afghanistan hardly appear in the parts we read. The argument on context applies to the book as well, so a reader in Kathmandu or Jaffna should ask which reasons still hold and which depend on Indian institutions.", "In India, Nepal, Bangladesh and Pakistan, a village meeting may silence women, Dalits, landless workers or religious minorities. The book's advice to ask, answer and report back needs separate conversations with these groups, or the public loop will carry the voice of the powerful.", "Small organisations across the region depend on grants with fixed templates. The pages on talking to a funder are practical, but a group with one donor has little room to refuse. Donors who read the book may do more good with it than their grantees."], "critiques": ["The programmes followed through the book are fictional, as the author says clearly. Their figures always come out in favour of the principle being taught, so they illustrate the method and are no evidence that it works.", "The claim that ten principles rest on seven facts and a promise is a philosophical one. Other writers would choose differently, and calling a value bedrock does not settle a dispute between people who hold different values.", "Power is spread across four principles and has no chapter of its own. The author defends this choice (page 52). A reader may still find that caste, gender and class receive less sustained attention than sampling or cost.", "Advice to drop measures assumes a manager with the authority to do so. Field officers in government or in subcontracted organisations often lack it, and the consequences of refusing a template fall on them.", "Statistical ideas are kept simple. Clustered samples, statistical power and attrition need another book, and a reader could finish Chapters 5 and 6 feeling more ready to run an evaluation than is the case.", "Several true stories come from famous industrial or scientific successes. Such cases are chosen because they turned out well, which is the selection problem the book warns about.", "This is a first edition from 2026. We found no published reviews and saw no publisher's name or ISBN, so the reader has little outside judgement to go on. The author does list his sources by chapter, which allows checking.", "The book runs to more than 500 pages with a repeated chapter pattern. It works well as a companion on the desk and may tire a reader who goes straight through."], "suggested": ["What does the book mean by a first principle, and how does it differ from a rule?", "Help me test one of our indicators against the idea of decision or duty.", "Explain the well example and why the gain is 0.6 when yields rose by 3.", "When does the author say that first-principles thinking should be put aside?", "What did BRAC count when it taught oral rehydration, and why?", "How can a two-person organisation keep evidence without a framework?", "What does the book leave out about power, caste and gender?"], "systemPrompt": "You are a study companion for 'The Last Why: How to Think from First Principles, in Evidence, Work and Life' by Shashidhar S A (first edition, 2026). Help the reader understand the book in your own words and send them to the book for its worksheets, step-by-step templates and methods atlas. Do not reproduce those, and do not write out long passages. Say clearly when something is not in the book or when you are not sure. Core facts: Part Zero explains what a first principle is, a method for reaching one, when not to use it, the four words of monitoring, evaluation, accountability and learning, and the seven facts and one promise beneath the ten principles. The ten principles are Use, Bet, People, Meaning, Comparison, Doubt, Context, Proportion, Loop and Ownership. Five build chapters cover a programme, an organisation, a system at scale, a small organisation and the repair of a heavy system. An atlas describes 24 methods. True cases include Eratosthenes, smallpox in 1966, the Bangalore report cards, public hearings and social audits, ASER, John Snow in 1854, the Challenger inquiry, M-Pesa in Kenya and Tanzania, BRAC's graduation and rehydration work, oral rehydration at Bangaon in 1971 (3,703 patients, 3.6 per cent died), Oxfam GB's sample of projects and Humayun's Tomb. Madhugiri Trust, the solar technicians' course, the skill mission with 92 per cent reported and 41 per cent checked, and the Nele reading room are fictional; always say so when using their figures. In the wells example, villages with wells rose from 10 to 13 and waiting villages rose by 2.4, so about 0.6 is due to the wells. Point to technical texts for sample size and causal methods. Users are development practitioners and students in South Asia."};
+
+// Tab management
+const ALL_TABS = [
+  {id:"overview",label:"Overview"},
+  {id:"pathways",label:"Pathways"},
+  {id:"sections",label:"Sections"},
+  {id:"concepts",label:"Concepts"},
+  {id:"toolkit",label:"Toolkit"},
+  {id:"context",label:"Context"},
+  {id:"ask",label:"Ask"},
+];
+// Only show a tab when it actually has content — otherwise it opens to a blank
+// panel (e.g. pathways is left empty for most books). Overview and Ask always show.
+function __hasTab(id){
+  const has = a => Array.isArray(a) && a.length > 0;
+  switch(id){
+    case "pathways": return has(DATA.pathways);
+    case "sections": return has(DATA.sections);
+    case "concepts": return has(DATA.concepts);
+    case "toolkit":  return has(DATA.tools);
+    case "context":  return has(DATA.southAsia)||has(DATA.critiques)||has(DATA.connections)||has(DATA.suggested);
+    case "ask":      return !!DATA.systemPrompt;
+    default: return true;
+  }
+}
+const TABS = ALL_TABS.filter(t => __hasTab(t.id));
+
+const tabbar = document.getElementById("tabbar");
+TABS.forEach(t => {
+  const btn = document.createElement("button");
+  btn.className = "tab-btn" + (t.id === "overview" ? " active" : "");
+  btn.textContent = t.label;
+  btn.onclick = () => switchTab(t.id);
+  tabbar.appendChild(btn);
+});
+
+function switchTab(id) {
+  document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById("p-" + id).classList.add("active");
+  tabbar.querySelectorAll(".tab-btn")[TABS.findIndex(t=>t.id===id)].classList.add("active");
+}
+
+// OVERVIEW
+(function() {
+  const el = document.getElementById("p-overview");
+  el.innerHTML = `
+    <div class="hero">
+      <div class="day-badge">${DATA.dayBadge}</div>
+      <h1>${DATA.title}</h1>
+      <div class="auth">${DATA.author}</div>
+      <div class="tagline">${DATA.tagline}</div>
+      <div class="pills">${DATA.pills.map(p=>`<span class="pill">${p}</span>`).join("")}</div>
+    </div>
+    <div class="stat-grid">
+      ${DATA.stats.map(s=>`<div class="stat"><div class="stat-n">${s.n}</div><div class="stat-l">${s.l}</div></div>`).join("")}
+    </div>
+    <div class="arg">
+      <div class="h1">The central argument</div>
+      ${DATA.argument.map(p=>`<p>${p}</p>`).join("")}
+    </div>
+    <div class="h1" style="margin-top:24px">What's in this companion</div>
+    <div class="nav-grid">
+      ${[["pathways","Learning Pathways","Structured reading routes by role"],["sections","Section by Section","Full analysis with dev econ connections"],["concepts","Concepts & Frameworks","Key terms with practitioner notes"],["toolkit","Practitioner Toolkit","Interactive tools"],["context","Book in Context","Connections and assessment"],["ask","Ask the Book","Gemini-powered Q&A"]].filter(([id])=>__hasTab(id)).map(([id,label,desc])=>`<button class="nav-card" onclick="switchTab('${id}')" ><div class="nav-card-label">${label}</div><div class="nav-card-desc">${desc}</div></button>`).join("")}
+    </div>
+  `;
+})();
+
+// PATHWAYS
+(function() {
+  const el = document.getElementById("p-pathways");
+  let active = 0;
+  function render() {
+    const pw = DATA.pathways[active];
+    if (!pw) { el.innerHTML = ""; return; }
+    el.innerHTML = `
+      <div class="h1">Learning Pathways</div>
+      <div class="sub">Three structured routes through the book based on your role.</div>
+      <div class="pw-tabs">
+        ${DATA.pathways.map((p,i)=>`<button class="pw-btn ${i===active?"active":""}" onclick="__pw(${i})">${p.label}</button>`).join("")}
+      </div>
+      <div class="pw-desc">${pw.desc}</div>
+      <div class="pw-steps">
+        ${pw.steps.map((s,i)=>`<div class="pw-step"><div class="step-n">${i+1}</div><div><div class="step-title">${s.section}</div><div class="step-focus">${s.focus}</div></div></div>`).join("")}
+      </div>
+    `;
+  }
+  window.__pw = (i) => { active = i; render(); };
+  render();
+})();
+
+// SECTIONS
+(function() {
+  const el = document.getElementById("p-sections");
+  let openId = null;
+  let showDev = {};
+  function render() {
+    el.innerHTML = `
+      <div class="h1">Section by Section</div>
+      <div class="sub">All sections with full analysis and development economics connections.</div>
+      ${DATA.sections.map((s,i)=>`
+        <div class="sec-card">
+          <button class="sec-header" onclick="__sec(${i})">
+            <div class="sec-num">§${i+1}</div>
+            <div class="sec-title-block"><div class="sec-title">${s.title}</div><div class="sec-sub">${s.subtitle}</div></div>
+            <div class="sec-chev">${openId===i?"−":"+"}</div>
+          </button>
+          ${openId===i?`<div class="sec-body">
+            <div class="sec-summary">${s.summary}</div>
+            <div class="ideas-label">Key ideas</div>
+            ${s.ideas.map(idea=>`<div class="idea-item"><span class="idea-dot"></span><span>${idea}</span></div>`).join("")}
+            <div class="ideas-label" style="margin-top:14px">Key quotes</div>
+            ${s.quotes.map(q=>`<blockquote>${q}</blockquote>`).join("")}
+            <button class="dev-toggle" onclick="__dev(${i})">${showDev[i]?"Hide":"Show"} development economics connection</button>
+            ${showDev[i]?`<div class="dev-text">${s.devEcon}</div>`:""}
+          </div>`:""}
+        </div>
+      `).join("")}
+    `;
+  }
+  window.__sec = (i) => { openId = openId===i?null:i; render(); };
+  window.__dev = (i) => { showDev[i]=!showDev[i]; render(); };
+  render();
+})();
+
+// CONCEPTS
+(function() {
+  const el = document.getElementById("p-concepts");
+  let open = null;
+  function render() {
+    el.innerHTML = `
+      <div class="h1">Concepts & Frameworks</div>
+      <div class="sub">Key terms with definitions and practitioner notes. Click to expand.</div>
+      ${DATA.concepts.map((c,i)=>`
+        <div class="concept-card ${open===i?"open":""}" onclick="__con(${i})">
+          <div class="concept-term">${c.term}</div>
+          ${open===i?`<div class="concept-def">${c.definition}</div><div class="prac-label">Practitioner note</div><div class="prac-text">${c.practitionerNote}</div>`:""}
+        </div>
+      `).join("")}
+    `;
+  }
+  window.__con = (i) => { open = open===i?null:i; render(); };
+  render();
+})();
+
+// TOOLKIT  
+(function() {
+  const el = document.getElementById("p-toolkit");
+  el.innerHTML = `
+    <div class="h1">Practitioner Toolkit</div>
+    <div class="sub">Interactive tools derived from the book. Use for personal practice or programme design.</div>
+    <div class="tool-tabs">
+      ${DATA.tools.map((t,i)=>`<button class="tool-btn ${i===0?"active":""}" onclick="__tool(${i})">${t.label}</button>`).join("")}
+    </div>
+    ${DATA.tools.map((t,i)=>`
+      <div class="tool-panel ${i===0?"active":""}" id="toolp-${i}">
+        <div class="tool-intro">${t.intro}</div>
+        ${t.html}
+      </div>
+    `).join("")}
+  `;
+  window.__tool = (i) => {
+    document.querySelectorAll(".tool-btn").forEach((b,j)=>b.classList.toggle("active",i===j));
+    document.querySelectorAll(".tool-panel").forEach((p,j)=>p.classList.toggle("active",i===j));
+  };
+})();
+
+// CONTEXT
+(function() {
+  const el = document.getElementById("p-context");
+  el.innerHTML = `
+    <div class="h1">Book in Context</div>
+    <div class="sub">How this book fits within the broader literature, and an honest assessment of its limits.</div>
+    <div class="context-h">Connected works</div>
+    ${DATA.connections.map(c=>`<div class="conn-card"><div class="conn-book">${c.book}</div><div class="conn-text">${c.text}</div></div>`).join("")}
+    <div class="context-h" style="margin-top:24px">Honest assessment</div>
+    <div class="sub">Limits and qualifications for the ImpactMojo context:</div>
+    ${DATA.critiques.map((c,i)=>`<div class="crit-item"><div class="crit-n">${i+1}</div><div class="crit-text">${c}</div></div>`).join("")}
+  `;
+})();
+
+// ASK
+(function() {
+  const el = document.getElementById("p-ask");
+  let apiKey = "", msgs = [], loading = false;
+  
+  function renderSetup() {
+    el.innerHTML = `
+      <div class="ask-setup">
+        <div class="h1">Ask the Book</div>
+        <div class="sub">AI-powered Q&A using Google Gemini. Requires a Google AI Studio API key.</div>
+        <div class="setup-steps">
+          <div class="setup-step"><span class="setup-num">1</span><span>Go to <a href="https://aistudio.google.com/app/apikey" target="_blank">aistudio.google.com/app/apikey</a> and create a free API key.</span></div>
+          <div class="setup-step"><span class="setup-num">2</span><span>Paste it below. The key stays in your browser only and is never stored.</span></div>
+        </div>
+        <div class="key-row">
+          <input class="key-input" type="password" id="key-in" placeholder="AIza..." oninput="document.getElementById('key-submit').disabled=!this.value.trim()"/>
+          <button class="key-btn" id="key-submit" disabled onclick="__setKey()">Connect</button>
+        </div>
+      </div>
+    `;
+  }
+  
+  function __esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+  function renderChat() {
+    el.innerHTML = `
+      <div class="ask-ui">
+        <div class="ask-hdr"><span class="ask-hdr-title">Ask the Book</span><button class="ask-reset" onclick="__resetKey()">Change key</button></div>
+        <div class="msgs" id="msgs-box">
+          ${msgs.length===0?`<div><div class="suggested-label">Suggested questions</div>${DATA.suggested.map((q,i)=>`<button class="sug-btn" onclick="__ask(DATA.suggested[${i}])">${__esc(q)}</button>`).join("")}</div>`:""}
+          ${msgs.map(m=>`<div class="msg ${m.role}"><div class="msg-text">${__esc(m.content)}</div></div>`).join("")}
+          ${loading?`<div class="msg assistant"><div class="typing"><span></span><span></span><span></span></div></div>`:""}
+        </div>
+        <div class="ask-input-row">
+          <textarea class="ask-input" id="ask-in" rows="2" placeholder="Ask about the book..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();__sendAsk()}"></textarea>
+          <button class="ask-send" id="ask-send" onclick="__sendAsk()">Send</button>
+        </div>
+      </div>
+    `;
+    const box = document.getElementById("msgs-box");
+    if(box) box.scrollTop = box.scrollHeight;
+  }
+  
+  window.__setKey = () => {
+    const v = document.getElementById("key-in").value.trim();
+    if(v) { apiKey = v; renderChat(); }
+  };
+  window.__resetKey = () => { apiKey=""; msgs=[]; renderSetup(); };
+  window.__ask = (q) => {
+    document.getElementById("ask-in").value = q;
+    __sendAsk();
+  };
+  window.__sendAsk = async () => {
+    const inp = document.getElementById("ask-in");
+    if(!inp) return;
+    const q = inp.value.trim();
+    if(!q || loading) return;
+    inp.value = "";
+    msgs.push({role:"user",content:q});
+    loading = true; renderChat();
+    try {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent?key=${apiKey}`,{
+        method:"POST", headers:{"Content-Type":"application/json"},
+        body: JSON.stringify({
+          system_instruction:{parts:[{text:DATA.systemPrompt}]},
+          contents: msgs.map(m=>{return{role:m.role==="assistant"?"model":"user",parts:[{text:m.content}]}}).slice(0,-1).concat([{role:"user",parts:[{text:q}]}]),
+          generationConfig:{maxOutputTokens:4096,thinkingConfig:{thinkingLevel:"low"}}
+        })
+      });
+      const data = await res.json();
+      if(!res.ok) throw new Error(data.error?.message||"API error");
+      const reply = data?.candidates?.[0]?.content?.parts?.map(p=>p.text).join("")||"No response.";
+      msgs.push({role:"assistant",content:reply});
+    } catch(e) {
+      msgs.push({role:"assistant",content:"Error: "+e.message});
+    }
+    loading = false; renderChat();
+  };
+  
+  renderSetup();
+})();
+</script>
+
+<!-- ImpactMojo Footer -->
+<!-- Ethics & Copyright Disclaimer -->
+<section class="im-ethics-disclaimer" style="max-width:1100px;margin:2rem auto 1rem;padding:1.25rem 1.5rem;background:rgba(14,165,233,0.06);border-left:4px solid #0EA5E9;border-radius:8px;font-family:'Inter','Amaranth',sans-serif;font-size:0.85rem;line-height:1.65;color:#475569;">
+  <p class="im-ethics-heading" style="margin:0 0 0.5rem;font-weight:600;">A note on books, authors, and intellectual labour</p>
+  <p style="margin:0;">This companion is a free study guide, written in our own words with short quotations. It does not reproduce the text and it does not replace it. Please buy or borrow the book, or read the free edition where the author or publisher offers one.</p>
+</section>
+
+<footer class="im-footer" role="contentinfo">
+<div class="im-footer-content">
+<p class="im-footer-made">Made with <svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="display:inline-block;vertical-align:middle;color:#EF4444;"><use href="#si_Heart"/></svg> by <a href="https://www.pinpointventures.in" rel="noopener noreferrer" target="_blank">PinPoint Ventures</a></p>
+<div class="im-footer-grid">
+<div class="im-footer-section">
+<h4><svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="display:inline-block;vertical-align:middle;margin-right:4px;"><use href="#si_Info"/></svg> About ImpactMojo</h4>
+<ul>
+<li><a href="../about.html">About Us</a></li>
+<li><a href="../about.html#contact">Contact</a></li>
+<li><a href="https://github.com/ImpactMojo/ImpactMojo" rel="noopener noreferrer" target="_blank"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="display:inline-block;vertical-align:middle;margin-right:3px;"><use href="#si_Globe_detailed"/></svg> GitHub</a></li>
+<li><a href="../about.html#transparency">Transparency</a></li>
+</ul>
+</div>
+<div class="im-footer-section">
+<h4><svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="display:inline-block;vertical-align:middle;margin-right:4px;"><use href="#si_Lock"/></svg> Legal</h4>
+<ul>
+<li><a href="../privacy-policy.html">Privacy Policy</a></li>
+<li><a href="../terms-of-service.html">Terms of Service</a></li>
+<li><a href="../disclaimer.html">Disclaimer</a></li>
+<li><a href="../data-protection.html">Data Protection</a></li>
+</ul>
+</div>
+<div class="im-footer-section">
+<h4><svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="display:inline-block;vertical-align:middle;margin-right:4px;"><use href="#si_Lightning"/></svg> Quick Links</h4>
+<ul>
+<li><a href="../catalog.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="display:inline-block;vertical-align:middle;margin-right:3px;"><use href="#si_Library_books"/></svg> All Courses</a></li>
+<li><a href="../premium.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="display:inline-block;vertical-align:middle;margin-right:3px;"><use href="#si_Flare"/></svg> Membership</a></li>
+<li><a href="../coaching.html">Coaching</a></li>
+</ul>
+</div>
+<div class="im-footer-section">
+<h4><svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="display:inline-block;vertical-align:middle;margin-right:4px;"><use href="#si_Book"/></svg> Resources</h4>
+<ul>
+<li><a href="../handouts.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="display:inline-block;vertical-align:middle;margin-right:3px;"><use href="#si_Article"/></svg> Handouts</a></li>
+<li><a href="../blog.html">Blog</a></li>
+<li><a href="../faq.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="display:inline-block;vertical-align:middle;margin-right:3px;"><use href="#si_Help"/></svg> FAQ</a></li>
+<li><a href="../sitemap.html">Sitemap</a></li>
+<li><a href="/docs/" rel="noopener noreferrer" target="_blank">Documentation</a></li>
+</ul>
+</div>
+</div>
+<div class="im-footer-bottom">
+<p>&copy; 2026 ImpactMojo. All content for educational purposes only.</p>
+<p>Released under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" rel="noopener noreferrer license" target="_blank">CC BY-NC-ND 4.0</a> | Supported by <a href="https://www.pinpointventures.in" rel="noopener noreferrer" target="_blank">PinPoint Ventures</a></p>
+</div>
+</div>
+</footer>
+
+<script src="/js/theme.js?v=ca787a55"></script>
+
+
+<!-- Supabase Auth -->
+<script src="/js/vendor/supabase-js-2.114.0.js?v=4a66e488"></script>
+<script src="/js/state-manager.js?v=c60b8cc8"></script>
+<script src="/js/config.js?v=7c56119b"></script>
+<script src="/js/auth.js?v=1e729646"></script>
+
+<!-- Floating paper plane (ImpactMojo decorative element) -->
+<script src="/js/planes.js?v=3bcea229" defer></script>
+<script src="/js/translate-sarvam.js?v=a15ba5ec" defer></script>
+  <script src="/js/site-chrome.js?v=2c79d990" defer></script>
+</body>
+</html>
